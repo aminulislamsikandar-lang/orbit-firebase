@@ -271,6 +271,7 @@ const I={
  cp:ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>'),
  ok:ic('<path d="M5 13l4 4L19 7"/>'),
  ready:ic('<path d="M13 2L4 14h8l-1 8 9-12h-8z"/>'),
+ shr:ic('<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/>'),
  chev:ic('<path d="M6 9l6 6 6-6"/>'),
  menu:ic('<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/>'),
  close:ic('<path d="M6 6l12 12"/><path d="M18 6L6 18"/>'),
@@ -726,7 +727,7 @@ function tblHTML(q){
 }
 function qHTML(q){
  const a=ANS[q.id]||{},txt=srcText(q.id),has=!!a.text,open=has&&!!OPEN[q.id],qm=!!ui(q.id).qm;
- return `<div class="card q ${has?'can':''}" data-qid="${q.id}"><button class="ic qdots ${has?'':'nochev'}" data-act="qm" data-id="${q.id}" aria-haspopup="menu" aria-expanded="${!!qm}" title="Aur options" aria-label="Question options">${I.more}</button>${qm?`<div class="qmenu" role="menu">${READY.ids[q.id]&&!has&&!a.loading?`<button class="qmi" role="menuitem" data-act="qready" data-id="${q.id}">${I.ready}<span>Ready answer</span></button>`:''}<button class="qmi" role="menuitem" data-act="pin" data-id="${q.id}">${I.pin}<span>${isPinned(q.id)?'Pin hatao':'Pin karo'}</span></button><button class="qmi" role="menuitem" data-act="qtr" data-id="${q.id}">${I.tr}<span>${ui(q.id).qt?'Translation chhupao':'Translate question'}</span></button><button class="qmi" role="menuitem" data-act="qcp" data-id="${q.id}">${ui(q.id).qcp==='ok'?I.ok:I.cp}<span>${ui(q.id).qcp==='ok'?'Copy ho gaya':ui(q.id).qcp==='err'?'Copy nahi hua':'Copy question'}</span></button>${window.ACHECK?ACHECK.menuItem(q.id):''}${qvMenuVideos(q.id)}${qvMenuItem(q.id)}<button class="qmi" role="menuitem" data-act="qrep" data-id="${q.id}">${I.flag}<span>${esc(L4({hing:'Galti report karo',en:'Report a mistake',as:'ভুল জনাওক',bn:'ভুল জানাও'}))}</span></button></div>`:''}<div class="qb" ${has?`role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(q.label||('Q'+q.no+'.'))} Answer ${open?'chhupao':'dikhao'}"`:''}><div class="qbody"><div class="qn">${esc(q.label||('Q'+q.no+'.'))}${isPinned(q.id)?`<span class="pmark" title="Pinned" role="img" aria-label="Pinned">${I.pin}</span>`:''}</div>${q.text?`<p dir="auto">${esc(q.text)}</p>`:''}
+ return `<div class="card q ${has?'can':''}" data-qid="${q.id}"><button class="ic qdots ${has?'':'nochev'}" data-act="qm" data-id="${q.id}" aria-haspopup="menu" aria-expanded="${!!qm}" title="Aur options" aria-label="Question options">${I.more}</button>${qm?`<div class="qmenu" role="menu">${READY.ids[q.id]&&!has&&!a.loading?`<button class="qmi" role="menuitem" data-act="qready" data-id="${q.id}">${I.ready}<span>Ready answer</span></button>`:''}<button class="qmi" role="menuitem" data-act="pin" data-id="${q.id}">${I.pin}<span>${isPinned(q.id)?'Pin hatao':'Pin karo'}</span></button><button class="qmi" role="menuitem" data-act="qtr" data-id="${q.id}">${I.tr}<span>${ui(q.id).qt?'Translation chhupao':'Translate question'}</span></button><button class="qmi" role="menuitem" data-act="qcp" data-id="${q.id}">${ui(q.id).qcp==='ok'?I.ok:I.cp}<span>${ui(q.id).qcp==='ok'?'Copy ho gaya':ui(q.id).qcp==='err'?'Copy nahi hua':'Copy question'}</span></button>${readyShareItem(q.id)}${window.ACHECK?ACHECK.menuItem(q.id):''}${qvMenuVideos(q.id)}${qvMenuItem(q.id)}<button class="qmi" role="menuitem" data-act="qrep" data-id="${q.id}">${I.flag}<span>${esc(L4({hing:'Galti report karo',en:'Report a mistake',as:'ভুল জনাওক',bn:'ভুল জানাও'}))}</span></button></div>`:''}<div class="qb" ${has?`role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(q.label||('Q'+q.no+'.'))} Answer ${open?'chhupao':'dikhao'}"`:''}><div class="qbody"><div class="qn">${esc(q.label||('Q'+q.no+'.'))}${isPinned(q.id)?`<span class="pmark" title="Pinned" role="img" aria-label="Pinned">${I.pin}</span>`:''}</div>${q.text?`<p dir="auto">${esc(q.text)}</p>`:''}
  ${tblHTML(q)}${figHTML(q.fig)}
  ${(q.parts||[]).map((p,i)=>`<p class="pt" dir="auto">${esc(p)}</p>${figHTML(q.figs&&q.figs[i])}`).join('')}
  ${(q.options||[]).map(p=>`<p class="pt" dir="auto">${esc(p)}</p>`).join('')}</div>${has?`<span class="chev ${open?'open':''}">${I.chev}</span>`:''}</div>
@@ -1255,6 +1256,28 @@ async function ask(id,fresh,ready){
  draw();
  if(OPEN[id]&&ANS[id]&&ANS[id].text)ensureImg(id);
 }
+// Admin only (admin mode ON): share this question's answer + the extras already made (Mnemonic, Analogy, ...) with every student. They see them from
+// "Ready answer" and the extra chips without an AI call. Server: /api/ready/share (admin check, same plan gate for students). Own questions are never shared.
+function readyShareItem(id){
+ if(!(window.QVideo&&QVideo.active&&QVideo.active())||((IDX[rid(id)]||{}).course||{}).custom)return '';
+ const a=ANS[id];if(!(a&&a.text&&!a.loading))return '';
+ return `<button class="qmi" role="menuitem" data-act="qshare" data-id="${id}">${I.shr}<span>Students ke liye share karo</span></button><button class="qmi" role="menuitem" data-act="qunshare" data-id="${id}">${I.close}<span>Share hatao</span></button>`;
+}
+async function shareReady(id,off){
+ const u=ui(id),a=ANS[id];
+ if(!off&&!(a&&a.text))return;
+ OPEN[id]=true;u.msg=off?'Share hata raha hu…':'Share ho raha hai…';draw();
+ try{
+  if(off){const j=await api('/api/ready/unshare',{id});u.msg=j.ok?'Share hat gaya. Ab sirf normal ready answer rahega.':'Is question ka share nahi tha.'}
+  else{
+   const extras={};
+   for(const k in MR){if(k.startsWith(id+'|')){const kind=k.slice(id.length+1),m=MR[k];if(kind&&kind.indexOf('|')<0&&m&&m.text&&!m.loading)extras[kind]=m.text}}
+   const j=await api('/api/ready/share',{id,text:a.text,extras}),n=(j.kinds||[]).length;
+   u.msg='Share ho gaya: answer'+(n?' + '+n+' extra ('+j.kinds.join(', ')+')':'')+'. Ab students ko Ready answer me milega.';
+  }
+ }catch(e){u.msg=errMsg(e)}
+ draw();
+}
 function toggleOpen(id,kb){
  if(!(ANS[id]&&ANS[id].text))return;
  const u=ui(id);
@@ -1464,6 +1487,8 @@ document.addEventListener('click',e=>{
  else if(act==='qtr'){const u=ui(id);if(u.qt){u.qt=null;u.qm=false;draw()}else qTr(id,dLang(id))}
  else if(act==='qcp')qCopy(id);
  else if(act==='qready'){ui(id).qm=false;ask(id,false,true)}
+ else if(act==='qshare'){ui(id).qm=false;shareReady(id)}
+ else if(act==='qunshare'){ui(id).qm=false;shareReady(id,true)}
  else if(act==='qrep'){ui(id).qm=false;draw();if(window.REPORT)REPORT.open(reportCtx(id))}
  else if(act==='qtrset')qTr(id,b.dataset.to);
  else if(act==='setl'){ST.tlang=b.dataset.v;LS.cid='';stSave();draw()}

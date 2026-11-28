@@ -90,7 +90,7 @@ app.use('/api', async (req, res, next) => {
 // Until here nobody has been read: a request without a valid login is answered 401 before any body is parsed (a 4 MB body or broken JSON from
 // a stranger costs the server nothing). Every limit below is unchanged. /csp-report has its own small parser above and needs no login.
 app.use('/api/ask', jsonImage);   // prompt box: a question can carry up to 2 photos / PDFs. The body is read here first; the generic parser below then skips it (body already parsed).
-app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
+app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
 
 
 // ---- Course lock: a student may use only the one course they chose (Firestore studentCourse/<uid>, see course-lock-core.js) ----
@@ -1099,6 +1099,27 @@ app.post('/api/qtranslate', async (req, res) => {
   res.json({ text: r.text });
 });
 
+// ---- Ready answer, admin share: the admin shares the answer on screen together with the extras already made for it (Mnemonic, Analogy, ...). ----
+// Students get them through /api/answer/ready and /api/more behind the same course lock and free-plan gate as every other answer: no AI call.
+// Story / Example are not part of this (they have their own approval, aireview.js). Own (custom) questions are never shared.
+app.post('/api/ready/share', async (req, res) => {
+  if (!isAdminReq(req)) return res.status(403).json({ error: 'Sirf admin share kar sakta hai.' });
+  const b = req.body || {}, hit = typeof b.id === 'string' ? BY_ID.get(b.id) : null;
+  if (!hit) return res.status(400).json({ error: 'Unknown question.' });
+  const text = READYC.cleanText(b.text);
+  if (text.length < 20) return res.status(400).json({ error: 'Pehle AI Answer banao, phir share karo.' });
+  const extras = READYC.cleanExtras(b.extras, Object.keys(profileFor(hit.course).kinds));
+  if (!(await READY.share(b.id, text, extras, qsig(hit.q)))) return res.status(503).json({ error: 'Share save nahi hua. Thodi der baad dobara try karo.' });
+  CACHE.set(b.id + '|en', text);
+  res.json({ ok: true, kinds: Object.keys(extras) });
+});
+app.post('/api/ready/unshare', async (req, res) => {
+  if (!isAdminReq(req)) return res.status(403).json({ error: 'Sirf admin ye kar sakta hai.' });
+  const id = (req.body || {}).id;
+  if (typeof id !== 'string' || !BY_ID.get(id)) return res.status(400).json({ error: 'Unknown question.' });
+  res.json({ ok: await READY.unshare(id) });
+});
+
 // ---- lesson reader: translate one paragraph of the chapter text ------------
 const COURSE_BY_ID = new Map(QUIZ.courses.map(c => [c.id, c]));
 const lessonOf = (cid, no) => { const c = COURSE_BY_ID.get(cid); const ch = c && c.chapters.find(x => x.no === +no); return c && ch ? { course: c, ch } : null; };
@@ -1162,6 +1183,12 @@ app.post('/api/more', async (req, res) => {
   if (!extra && !Object.prototype.hasOwnProperty.call(P.kinds, kind)) return res.status(400).json({ error: 'Ye option supported nahi hai.' });
   // Kahani / Example are written by the admin and approved before students see them (public/aireview.js, firestore.rules `aicontent`); a student's own question stays private and is allowed
   if (extra && !req.customHit && !isAdminReq(req)) return res.status(403).json({ error: 'Ye content admin check karke dikhata hai. Abhi taiyar nahi hai.' });
+  // The admin shared this question's extras (Mnemonic, Analogy ...): show them as they are, no AI call. Only when the student looks at the same answer
+  // (or sends none), and not for "Dobara banao" (fresh): that one asks the AI for a new version of the student's own.
+  if (!extra && !req.customHit && !req.body.fresh) {
+    const f = await READY.getFull(id, qsig(q)), shared = f && f.shared ? f.extras[kind] : '', sent = clientText(req.body.text);
+    if (shared && (!sent || hash(sent.trim()) === hash(f.text.trim()))) return res.json({ text: shared, cached: true, shared: true });
+  }
   const base = clientText(req.body.text) || CACHE.get(id + '|en');
   if (!base) return res.status(400).json({ error: 'Pehle AI Answer banao, phir ye option use karo.' });
   // a story or example is kept per student, never shared through the server cache with other students
