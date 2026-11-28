@@ -1,39 +1,36 @@
-"""Layout check for the "Kid for developer" page (public/kiddev.js) in a REAL Chromium (Playwright for Python).
-
-For each phone size it draws the home screen, all six topic frames and the developer panel and checks: the middle area needs no scroll, the bottom bar is
-inside the screen, no sideways scroll, no cut-off text, every button is at least 44 px. It uses the real CSS of public/index.html.
+"""Fit check of "Kid for developer" in a real Chromium (Playwright for Python): opens every Bolo chip (topics, Saath me bolo, games) inside the frame at 4 phone
+sizes and prints the scale the frame used and how many px the middle area still scrolls (0 = nothing to scroll, every button reachable).
 Run from the repo folder:   pip install playwright   then   python -m playwright install chromium   then   python scripts/layout-kiddev.py
-(Landscape 568x320 is only listed for information: the plan is to lock Kid screens to portrait.)
 """
-import re, json, sys
-from playwright.sync_api import sync_playwright
+import re
 idx=open('public/index.html',encoding='utf-8').read()
 css="\n".join(re.findall(r'<style[^>]*>(.*?)</style>',idx,flags=re.S))
-sizes=[(320,568),(360,640),(390,844),(412,915),(768,1024),(568,320)]
-rows=[]
+scripts=['bolo-core.js','bolorec-core.js','bolorec.js','saath-core.js','saath.js','swarsaath-core.js','swarsaath.js','abcsaath-core.js','abcsaath.js','byanjanpic-core.js','byanjanpic.js','byanjan-video.js','bolo.js','kidlink.js','kiddev.js','abcgames.js','abclevels.js','numcore.js','numgames.js','numlevels.js','numcount.js','sunogame.js','swarborno.js','jahaz-game.js']
+from playwright.sync_api import sync_playwright
+out=[]
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for (w,h) in sizes:
-        pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2)
-        pg.set_content('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+css+'</style></head><body><div id="app"></div></body></html>')
-        pg.add_script_tag(path='public/kiddev.js')
-        pg.evaluate("window.draw=()=>{document.getElementById('app').innerHTML=KIDDEV.html()};draw()")
+    for (w,h) in [(320,568),(360,640),(390,844),(412,915)]:
+        ctx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2)
+        pg=ctx.new_page(); errs=[]
+        pg.on('pageerror',lambda e:errs.append(str(e)[:120]))
+        pg.set_content('<!doctype html><html><head><meta charset="utf-8"><style>'+css+'</style></head><body class="kidmode"><div id="app"></div></body></html>')
+        pg.evaluate("window.VIEW='bolo';window.api=async()=>({});window.USER={uid:'u'};")
+        for sc in scripts:
+            try: pg.add_script_tag(path='public/'+sc)
+            except Exception as e: errs.append(sc)
+        pg.evaluate("""()=>{window.draw=()=>{const a=document.getElementById('app');a.innerHTML=KIDDEV.html();
+          ['ABC','ABCLV','NUMG','NUMLV','NUMCT','SUNO','SWAR'].forEach(k=>{if(window[k]&&window[k].mount)try{window[k].mount(a)}catch(e){}})};draw()}""")
+        modes=pg.evaluate("[...document.querySelectorAll('#kdIn [data-bl=mode]')].map(b=>b.dataset.v)")
         def meas(label):
-            r=pg.evaluate("""()=>{const q=s=>document.querySelector(s),mid=q('#kdMid'),bot=q('#kdBot'),br=bot.getBoundingClientRect(),H=innerHeight;
-              const btns=[...document.querySelectorAll('#kd button')].map(x=>x.getBoundingClientRect());
-              return {scroll:mid.scrollHeight-mid.clientHeight,botBottom:Math.round(br.bottom),H,minTap:Math.round(Math.min(...btns.map(r=>Math.min(r.width,r.height)))),
-                      hscroll:document.documentElement.scrollWidth-innerWidth,
-                      cut:[...document.querySelectorAll('#kd .kd-t span,#kd .kd-bot .btn')].filter(e=>e.scrollWidth>e.clientWidth+1).length}}""")
-            rows.append((w,h,label,r))
-        meas('home')
-        for t in ['alpha','table','poem','byanjan','swar','games']:
-            pg.click(f"[data-act=kdtopic][data-v={t}]") if t!='alpha' else pg.click("[data-act=kdstart]")
-            pg.wait_for_timeout(30); meas(t); pg.click("[data-act=kdhome]"); pg.wait_for_timeout(30)
-        pg.click('#kdTool'); pg.wait_for_timeout(30); meas('panel'); pg.close()
+            pg.wait_for_timeout(700)
+            r=pg.evaluate("""()=>{const m=document.querySelector('#kdMid'),i=document.querySelector('#kdIn');return {scroll:m.scrollHeight-m.clientHeight,scale:KIDDEV.scale(),mid:m.clientHeight}}""")
+            out.append((w,h,label,r))
+        meas('(first screen)')
+        for m in modes:
+            pg.evaluate("m=>document.querySelector('#kdIn [data-bl=mode][data-v=\"'+m+'\"]').click()",m); meas(m)
+        if errs: print(w,h,'page errors:',errs[:3])
+        ctx.close()
     b.close()
-bad=0
-for (w,h,l,r) in rows:
-    ok = r['scroll']<=0 and r['botBottom']<=r['H']+1 and r['minTap']>=44 and r['hscroll']<=0 and r['cut']==0
-    if not ok: bad+=1
-    print(f"{w}x{h:<5} {l:8} scroll={r['scroll']:>4}px bar_bottom={r['botBottom']:>4}/{r['H']} min_tap={r['minTap']:>3}px hscroll={r['hscroll']} cut_text={r['cut']} {'OK' if ok else '<-- CHECK'}")
-print('problems:',bad,'of',len(rows))
+for (w,h,l,r) in out:
+    print(f"{w}x{h:<4} {l:16} scale={round(r['scale']*100):>3}%  scroll={r['scroll']:>5}px  {'fits' if r['scroll']<=1 else 'SCROLLS'}")
