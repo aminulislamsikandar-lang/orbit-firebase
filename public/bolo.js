@@ -487,7 +487,7 @@
     if (document.getElementById('blJahaz') || !g.JAHAZ_HTML) return;
     reset(); stopSay();
     const f = document.createElement('iframe');
-    f.id = 'blJahaz'; f.srcdoc = g.JAHAZ_HTML || ''; f.title = 'Orbit Jahaz'; f.setAttribute('allow', 'autoplay');
+    f.setAttribute('sandbox', 'allow-scripts'); f.id = 'blJahaz'; f.srcdoc = g.JAHAZ_HTML || ''; f.title = 'Orbit Jahaz';   // sandboxed like the animation viewer: the game cannot touch Orbit's data
     f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2000;background:#eef2f6';
     document.body.appendChild(f);
   }
