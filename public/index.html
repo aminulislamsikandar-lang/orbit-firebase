@@ -1091,6 +1091,7 @@ function draw(){
  document.body.classList.toggle('kidmode',!!(USER&&(KID_STEP||(COURSE&&COURSE.kid===true))));   // Kid screens are the only colourful ones
  const KIDM=kidOn();if(KIDM)VIEW=KIDROLE==='parent'?'kidparent':KIDROLE==='mentor'?'kidmentor':'bolo';   // Kid mode: the child sees only Bolo, the parent only the parent screen
  const needCourse=!!USER&&(COURSE_STATE!=='set'||(COURSE&&COURSE.kid===true&&!KIDROLE))&&!(PEEK&&VIEW==='study');   // logged in but no course yet (or still loading it): only the course screen is shown
+ if(needCourse&&KID_STEP==='dev'&&window.KIDDEV)VIEW='bolo';   // "Kid for developer" shows the real Bolo topics / games: Bolo's own screen checks and the games' mount() below need VIEW==='bolo'
  let body;
  if(needCourse){openSide(false,true);body=courseGateHTML()}
  else if(KIDM){openSide(false,true);body=KIDROLE==='parent'?(window.KIDLINK?KIDLINK.parentHTML():''):KIDROLE==='mentor'?(window.KIDLINK?KIDLINK.mentorHTML():''):(window.BOLO?(BOLO.kidStart&&BOLO.kidStart(),(window.KIDLINK&&KIDLINK.kidBannerHTML?KIDLINK.kidBannerHTML():'')+BOLO.viewHTML()):'')}

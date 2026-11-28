@@ -75,7 +75,7 @@ async function boot(db, uid, { role } = {}) {
       w.fetch = async url => /questions\.json$/.test(url) ? { ok: true, json: async () => QDATA } : { ok: false, json: async () => ({}) };
       if (role) w.localStorage.setItem('orbit_kidrole_v1_' + uid, role);
       w.CLOUD = cloudFor(db, uid);
-      for (const f of ['bolo-core.js', 'byanjan-video.js', 'bolo.js', 'bolorec-core.js', 'bolorec.js', 'kidlink.js', 'kiddev.js']) w.eval(read('public/' + f));
+      for (const f of ['bolo-core.js', 'bolorec-core.js', 'bolorec.js', 'saath-core.js', 'saath.js', 'swarsaath-core.js', 'swarsaath.js', 'abcsaath-core.js', 'abcsaath.js', 'byanjanpic-core.js', 'byanjanpic.js', 'byanjan-video.js', 'bolo.js', 'kidlink.js', 'kiddev.js', 'abcgames.js', 'abclevels.js', 'numcore.js', 'numgames.js', 'numlevels.js', 'numcount.js', 'sunogame.js', 'swarborno.js']) w.eval(read('public/' + f));   // the same order as index.html
     }
   });
   const w = dom.window;
@@ -112,28 +112,62 @@ async function boot(db, uid, { role } = {}) {
   t('home: counter starts at 0 and the tool button is there', txt(d, '#kdTaps') === '0 taps' && !!d.querySelector('#kdTool'));
   t('nothing about the role is saved', kid.w.localStorage.getItem('orbit_kidrole_v1_kd1') === null);
 
-  // ---- Shuru karo = 1 tap to a topic ----
-  kid.click('[data-act=kdstart]'); await tick(40);
-  t('Shuru karo opens A se Z in ONE tap (counter says 1 tap)', txt(d, '.kd-top b') === 'A se Z' && !!d.querySelector('.kd-big') && txt(d, '#kdTaps') === '1 tap');
-  t('the topic frame has the same top bar and bottom bar, and a Home back arrow', !!d.querySelector('[data-act=kdhome]') && !!d.querySelector('#kdBot .btn'));
+  // ---- the real topics inside the frame ----
+  const act = () => kid.w.BOLO.activity();
+  let leaves = 0; const realLeave = kid.w.BOLO.leave; kid.w.BOLO.leave = function () { leaves++; return realLeave.apply(this, arguments); };
+  kid.click('[data-act=kdstart]'); await tick(60);
+  t('Shuru karo opens the REAL A se Z topic in ONE tap (counter says 1 tap, Bolo says A se Z)', txt(d, '.kd-top b') === 'A se Z' && act() === 'A se Z' && txt(d, '#kdTaps') === '1 tap' && !!d.querySelector('.kd-bolo .bl-stage, .kd-bolo .card'));
+  t('Bolo\'s own topic chip row and the parent panel are inside but hidden by the frame', !!d.querySelector('.kd-bolo .bl-chips[aria-label="Kya bolna hai"]') && d.querySelector('#kdSty').textContent.includes('.bl-chips[aria-label="Kya bolna hai"]') && d.querySelector('#kdSty').textContent.includes('#blPar'));
   t('the last topic is stored under this page\'s own key only', kid.w.localStorage.getItem('orbit_kiddev_v1') === 'alpha' && kid.w.localStorage.getItem('orbit_kidrole_v1_kd1') === null);
-  kid.click('[data-act=kdhome]'); await tick(30);
-  t('the arrow goes back to the tiles', d.querySelectorAll('.kd-g .kd-t').length === 6 && txt(d, '#kdTaps') === '2 taps');
-  kid.click('.kd-t[data-v=poem]'); await tick(30);
-  t('a tile opens its topic with its own colour', txt(d, '.kd-top b') === 'Poem' && /#2eaa64/i.test(d.querySelector('.kd-big').getAttribute('style')));
-  kid.click('[data-act=kdhome]'); await tick(30);
-  t('now Shuru karo resumes Poem and the Poem tile is marked', /Poem/.test(txt(d, '#kdBot .btn')) && d.querySelector('.kd-t[data-v=poem]').getAttribute('aria-current') === 'true' && d.querySelectorAll('.kd-t[aria-current=true]').length === 1);
-  kid.click('.kd-t[data-v=byanjan]'); await tick(30);
-  t('byanjan: two big buttons, \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb and Bolo', [...d.querySelectorAll('#kdBot .btn')].map(b => b.textContent).join() === '\u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb,Bolo');
-  kid.click('[data-act=kdhome]'); kid.click('.kd-t[data-v=swar]'); await tick(30);
-  t('swar: two big buttons, \u09b8\u09cd\u09ac\u09f0 \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb and Bolo', [...d.querySelectorAll('#kdBot .btn')].map(b => b.textContent).join() === '\u09b8\u09cd\u09ac\u09f0 \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb,Bolo');
-  kid.click('[data-act=kdhome]'); kid.click('.kd-t[data-v=games]'); await tick(30);
-  t('games: one big button', d.querySelectorAll('#kdBot .btn').length === 1 && txt(d, '.kd-top b') === 'Games');
-  const before = txt(d, '#kdTaps'); kid.click('#kdBot .btn'); await tick(30);
-  t('a demo button counts as a tap and does nothing else', txt(d, '#kdTaps') !== before && txt(d, '.kd-top b') === 'Games');
+  t('A se Z: bottom bar has the A\u2013Z Saath me bolo and Bolo, Bolo is the pressed one', [...d.querySelectorAll('#kdBot .btn')].map(b => b.textContent).join() === 'A\u2013Z \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb,Bolo' && d.querySelectorAll('#kdBot .btn[aria-pressed=true]').length === 1 && d.querySelector('#kdBot .btn[aria-pressed=true]').textContent === 'Bolo');
+  kid.click('#kdBot .btn[aria-pressed=false]'); await tick(60);
+  t('the bottom bar switches to the real A\u2013Z Saath me bolo (one more tap) and back', act() === 'A\u2013Z \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb' && txt(d, '#kdTaps') === '2 taps' && d.querySelector('#kdBot .btn[aria-pressed=true]').textContent !== 'Bolo');
+  kid.click('#kdBot .btn[aria-pressed=false]'); await tick(60);
+  t('...back to Bolo', act() === 'A se Z');
+  kid.click('[data-act=kdhome]'); await tick(40);
+  t('the arrow goes back to the tiles and stops Bolo', d.querySelectorAll('.kd-g .kd-t').length === 6 && leaves >= 1);
+  kid.click('.kd-t[data-v=table]'); await tick(60);
+  t('Table: the real Table topic with its table-number chips', act() === 'Table 2' && !!d.querySelector('.kd-bolo .bl-chips[aria-label="Kiska table?"]') && d.querySelectorAll('#kdBot .btn').length === 1 && txt(d, '#kdBot .btn') === 'Kuch aur');
+  kid.click('.kd-bolo [data-bl=table][data-v="5"]'); await tick(60);
+  t('Bolo\'s own buttons work inside the frame: table 5, and the tap is counted', act() === 'Table 5' && /5/.test(txt(d, '.kd-bolo .bl-chips[aria-label="Kiska table?"] [aria-pressed=true]')));
+  kid.click('[data-act=kdhome]'); kid.click('.kd-t[data-v=poem]'); await tick(60);
+  t('Poem: the real Poem topic with its poem chips', act() === 'Poem' && !!d.querySelector('.kd-bolo .bl-chips[aria-label="Kaun si poem?"]'));
+  kid.click('[data-act=kdhome]'); await tick(40);
+  t('Shuru karo now resumes Poem and the Poem tile is marked', /Poem/.test(txt(d, '#kdBot .btn')) && d.querySelector('.kd-t[data-v=poem]').getAttribute('aria-current') === 'true' && d.querySelectorAll('.kd-t[aria-current=true]').length === 1);
+  kid.click('.kd-t[data-v=byanjan]'); await tick(60);
+  t('byanjan: the real topic, two pills (letters, ka-kal), bottom bar Saath me bolo + Bolo', act() === '\u09ac\u09cd\u09af\u099e\u09cd\u099c\u09a8' && d.querySelectorAll('.kd-pills button').length === 2 && [...d.querySelectorAll('#kdBot .btn')].map(b => b.textContent).join() === '\u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb,Bolo');
+  kid.click('.kd-pills button[data-v=asvyanjan]'); await tick(60);
+  t('the second pill opens the real ka-kal topic', act() === '\u0995 \u2013 \u0995\u09b2' && d.querySelector('.kd-pills button[data-v=asvyanjan]').getAttribute('aria-pressed') === 'true');
+  kid.click('#kdBot .btn[aria-pressed=false]'); await tick(60);
+  t('the bottom bar opens the real Saath me bolo', act() === '\u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb');
+  kid.click('#kdBot .btn[aria-pressed=false]'); await tick(60);
+  t('Bolo brings back the pill that was chosen (ka-kal)', act() === '\u0995 \u2013 \u0995\u09b2');
+  kid.click('[data-act=kdhome]'); kid.click('.kd-t[data-v=swar]'); await tick(60);
+  t('swar: the real Swar-borno topic, bottom bar Swar saath me bolo + Bolo', act() === '\u09b8\u09cd\u09ac\u09f0-\u09ac\u09f0\u09cd\u09a3' && [...d.querySelectorAll('#kdBot .btn')].map(b => b.textContent).join() === '\u09b8\u09cd\u09ac\u09f0 \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb,Bolo');
+  kid.click('#kdBot .btn[aria-pressed=false]'); await tick(60);
+  t('...and it opens the real Swar saath me bolo', act() === '\u09b8\u09cd\u09ac\u09f0 \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb');
+
+  // ---- Games: 6 tiles, each opens the real game ----
+  kid.click('[data-act=kdhome]'); kid.click('.kd-t[data-v=games]'); await tick(60);
+  t('Games: its own 6 tiles (ABC Games, ABC Levels, 123 Games, 123 Levels, 123 Ginti, Suno Game) and one bottom button', [...d.querySelectorAll('[data-act=kdgame]')].map(b => b.dataset.v).join() === 'abc,abclv,numg,numlv,numct,suno' && d.querySelectorAll('#kdBot .btn').length === 1 && txt(d, '#kdBot .btn') === 'Kuch aur');
+  const NAMES = { abc: 'ABC Games', abclv: 'ABC Levels', numg: '123 Games', numlv: '123 Levels', numct: '123 Ginti', suno: 'Suno Game' };
+  const MOD = { abc: 'ABC', abclv: 'ABCLV', numg: 'NUMG', numlv: 'NUMLV', numct: 'NUMCT', suno: 'SUNO' };
+  let allOpen = true, mounted = true;
+  for (const id of Object.keys(NAMES)) {
+    let m = 0; const M = kid.w[MOD[id]]; const real = M.mount; M.mount = function () { m++; return real.apply(this, arguments); };
+    kid.click('[data-act=kdgame][data-v=' + id + ']'); await tick(80);
+    if (!(act() === NAMES[id] && txt(d, '.kd-top b') === NAMES[id] && d.querySelector('.kd-bolo') && d.querySelector('.kd-bolo').children.length > 0 && txt(d, '#kdBot .btn') === 'Games')) { allOpen = false; console.log('  game not open:', id, act(), txt(d, '.kd-top b')); }
+    if (m < 1) { mounted = false; console.log('  game not mounted:', id); }
+    M.mount = real;
+    kid.click('.kd-top [data-act=kdgames]'); await tick(50);
+    if (d.querySelectorAll('[data-act=kdgame]').length !== 6) allOpen = false;
+  }
+  t('every one of the 6 games opens the REAL game inside the frame (title, content, back to the list)', allOpen);
+  t('index.html\'s mount() of each game runs for it (the game is live, not only drawn)', mounted);
+  const lv = leaves; kid.click('.kd-top [data-act=kdhome]'); await tick(40);
+  t('going home from Games stops the game / Bolo', leaves > lv && d.querySelectorAll('.kd-g .kd-t').length === 6);
 
   // ---- developer panel ----
-  kid.click('[data-act=kdhome]'); await tick(30);
   const n = txt(d, '#kdTaps');
   kid.click('#kdTool'); await tick(40);
   t('the tool button opens the panel with size, dvh and fit rows; its buttons are not child taps', !!d.querySelector('#kdPn') && /\d+ x \d+ px/.test(txt(d, '#kdSize')) && txt(d, '#kdDvh').length > 3 && txt(d, '#kdFit').length > 3 && txt(d, '#kdTaps') === n);
@@ -168,6 +202,7 @@ async function boot(db, uid, { role } = {}) {
   t('the service worker keeps kiddev.js for offline use', sw.includes("'/kiddev.js'"));
   t('the dev page never uses the network, sessionStorage, innerHTML or eval', !/sessionStorage|fetch\(|XMLHttpRequest|innerHTML|eval\(/.test(src));
   t('the only storage key is orbit_kiddev_v1 (the last topic)', (src.match(/localStorage\.(get|set|remove)Item\(/g) || []).length === 2 && /KEY = 'orbit_kiddev_v1'/.test(src) && !/orbit_kidrole/.test(src));
-  t('it only reads the old screens, nothing in them is called: no BOLO / KIDLINK / SAATH in the dev page', !/BOLO|KIDLINK|SAATH|SWAR/.test(src.replace(/^[\s\S]*?\*\/\n/, '')));
+  t('the dev page only calls Bolo through its public API (BOLO.viewHTML / leave) and Bolo\'s own topic chips: no other module is called', !/KIDLINK|SAATH\.|SWAR\.|ABC\.|NUMG\.|SUNO\.|BOLOREC/.test(src.replace(/^[\s\S]*?\*\/\n/, '')) && /BOLO\.viewHTML/.test(src) && /BOLO\.leave/.test(src));
+  t('index.html: the dev page counts as the Bolo view so Bolo and the games work in it', /if\(needCourse&&KID_STEP===.dev.&&window\.KIDDEV\)VIEW=.bolo./.test(idx));
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();
