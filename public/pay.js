@@ -88,7 +88,7 @@
     if (busy) return Promise.resolve(false);
     busy = true; say('Payment shuru ho raha hai...');
     try { fetch((g.ORBIT_API || '') + '/api/ping').catch(function () {}); } catch (e) { /* wakes the free server */ }
-    return pending().then(function (paid) {
+    return (g.REFER && g.REFER.applyStored ? g.REFER.applyStored().catch(function () {}) : Promise.resolve()).then(function () { return pending(); }).then(function (paid) {   // a friend's ?ref= code is applied before the payment, so the referrer is paid for it
       if (paid) return true;
       return api('/api/pay/order', {}).then(function (o) { return loadCheckout().then(function () { return open(o); }); });
     }).catch(function (e) { say((e && e.message) || 'Kuch gadbad hui. Dobara try karo.'); return false; })

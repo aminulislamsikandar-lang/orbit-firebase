@@ -1,7 +1,7 @@
 // pay-routes.js - the payment routes: create order, verify payment (the student's browser), and the Razorpay webhook (Razorpay itself: unlocks a payment the browser never confirmed, takes days back after a full refund). Dependencies are passed in, so tests/pay.test.js runs them with fakes.
 // Each handler returns { status, body }. server.js turns that into the HTTP answer. The login check already ran (req.user).
 'use strict';
-const P = require('./pay-core');
+const P = require('./pay-core'), RC = require('./referral-core');
 
 const RZP = 'https://api.razorpay.com/v1/orders';
 const toMs = v => (v && typeof v.toMillis === 'function') ? v.toMillis() : (v instanceof Date ? v.getTime() : (Number(v) || 0));
@@ -18,14 +18,22 @@ function make({ db, Timestamp, env, fetchFn, now }) {
   };
   // One payment can unlock only once: payments/<payment id> is created together with the subscription, in one transaction.
   // The browser (verify) and Razorpay (webhook) can both report the same payment; whoever comes second changes nothing.
-  async function unlock(uid, oid, pid, amount, days) {
-    const payRef = db.collection('payments').doc(pid), subRef = db.collection('subscriptions').doc(uid);
+  // Referral: if this student applied a referral code (referredBy/<uid>), the same transaction writes commissions/<payment id> for the referrer (a fixed amount, once per payment).
+  async function unlock(cfg, uid, oid, pid, amount, days) {
+    const payRef = db.collection('payments').doc(pid), subRef = db.collection('subscriptions').doc(uid), rbRef = db.collection('referredBy').doc(uid);
     return db.runTransaction(async tx => {
       const p = await tx.get(payRef), s = await tx.get(subRef), cur = s.exists ? toMs((s.data() || {}).until) : 0;
+      const rb = cfg.refPaise > 0 ? await tx.get(rbRef) : null;   // every read happens before the first write
       if (p.exists) return { until: cur, fresh: false };
       const t = clock(), until = P.nextUntil(cur, t, days);
       tx.set(payRef, { uid, orderId: oid, amount, days, at: Timestamp.fromMillis(t) });
       tx.set(subRef, { until: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
+      const d = rb && rb.exists ? (rb.data() || {}) : null, ref = d && typeof d.referrerUid === 'string' ? d.referrerUid : '';
+      const amt = RC.commissionOf(cfg.refPaise, amount);
+      if (ref && ref !== uid && amt > 0 && !(cfg.refMode === 'first' && d.locked)) {
+        tx.set(db.collection('commissions').doc(pid), { referrerUid: ref, amount: amt, status: 'ready', at: t, holdUntil: t + cfg.refHoldDays * 86400000, payer: uid });
+        tx.set(rbRef, { locked: true }, { merge: true });   // from the first reward on, the friend's code can not be changed
+      }
       return { until, fresh: true };
     });
   }
@@ -64,7 +72,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
     const days = parseInt(n.days, 10);
     if (!Number.isFinite(days) || days < 1 || days > 3650) return reply(400, { code: 'bad_request', error: 'Payment ki details galat hain.' });
 
-    const untilMs = (await unlock(uid, oid, pid, o.amount, days)).until;
+    const untilMs = (await unlock(cfg, uid, oid, pid, o.amount, days)).until;
     return reply(200, { ok: true, until: untilMs });
   }
 
@@ -89,7 +97,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       if (o.status !== 'paid') return reply(409, { error: 'Order abhi paid nahi dikh raha.' });
       const days = parseInt(n.days, 10);
       if (!Number.isFinite(days) || days < 1 || days > 3650) return reply(200, { ignored: 'bad_days' });
-      const r = await unlock(n.uid, oid, pid, o.amount, days);
+      const r = await unlock(cfg, n.uid, oid, pid, o.amount, days);
       return reply(200, r.fresh ? { ok: true, did: 'unlocked ' + pid } : { ok: true, already: true });
     }
 
@@ -114,8 +122,13 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       if (ids.includes(rid)) return { skipped: 'seen' };
       const subRef = db.collection('subscriptions').doc(d.uid), s = await tx.get(subRef);   // every read happens before the first write
       const refunded = (Number(d.refunded) || 0) + amount, full = refunded >= (Number(d.amount) || Infinity) && !d.revoked, t = clock();
+      // A full refund also cancels the referral reward of that payment. Not paid out yet: it is voided. Already paid out: the amount becomes the referrer's debt, taken off the next payout.
+      const commRef = db.collection('commissions').doc(pid), cm = full ? await tx.get(commRef) : null, cd = cm && cm.exists ? (cm.data() || {}) : null;
+      const rrRef = cd && cd.status === 'paid' && typeof cd.referrerUid === 'string' ? db.collection('referrers').doc(cd.referrerUid) : null, rr = rrRef ? await tx.get(rrRef) : null;
       const upd = { refundIds: ids.concat([rid]).slice(-20), refunded, refundedAt: Timestamp.fromMillis(t) };
       if (full) {
+        if (cd && (cd.status === 'ready' || cd.status === 'claimed')) tx.set(commRef, { status: 'void', voidedAt: t }, { merge: true });
+        else if (rrRef && rr && rr.exists) { tx.set(commRef, { status: 'void', voidedAt: t, wasPaid: true }, { merge: true }); tx.set(rrRef, { debt: (Number((rr.data() || {}).debt) || 0) + (Math.floor(Number(cd.amount)) || 0) }, { merge: true }); }
         upd.revoked = true;
         tx.set(subRef, { until: Timestamp.fromMillis(P.afterRefund(s.exists ? toMs((s.data() || {}).until) : 0, t, Number(d.days) || 0)), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
       }

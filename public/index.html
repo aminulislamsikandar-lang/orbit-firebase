@@ -254,6 +254,7 @@ const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 const I={
  plus:ic('<path d="M12 5v14"/><path d="M5 12h14"/>'),
+ gift:ic('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'),
  abc:ic('<path d="M5 20L12 4l7 16"/><path d="M8.5 14h7"/>'),
  ai:ic('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'),
  recall:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
@@ -1104,6 +1105,7 @@ function draw(){
  else if(VIEW==='vlab')body=window.VLAB?VLAB.viewHTML():'';
  else if(VIEW==='models3d')body=window.M3D?M3D.viewHTML():'';
  else if(VIEW==='abc')body=window.ABC?ABC.viewHTML():'';
+ else if(VIEW==='refer')body=window.REFER?REFER.viewHTML():'';
  else if(VIEW==='ai')body=window.PARENT_KEY?PARENT_KEY.viewHTML():'';
  else if(VIEW==='recall')body=window.RECALL?RECALL.viewHTML():'';
  else if(VIEW==='class')body=window.CLASSROOM?CLASSROOM.viewHTML():'';
@@ -1127,6 +1129,7 @@ else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML():'';
  if(VIEW==='vlab'&&window.VLAB)VLAB.mount($('#app'));
  if(VIEW==='models3d'&&window.M3D)M3D.mount($('#app'));
  if(VIEW==='abc'&&window.ABC)ABC.mount($('#app'));
+ if(VIEW==='refer'&&window.REFER)REFER.mount($('#app'));
  if(VIEW==='bolo'){if(window.ABC)ABC.mount($('#app'));if(window.ABCLV)ABCLV.mount($('#app'));if(window.NUMG)NUMG.mount($('#app'));if(window.NUMLV)NUMLV.mount($('#app'));if(window.NUMCT)NUMCT.mount($('#app'));if(window.SUNO)SUNO.mount($('#app'));if(window.SWAR)SWAR.mount($('#app'))}   // ABC Games, ABC Levels, 123 Games and 123 Levels now live inside the Bolo page (they mount only when their topic is open)
  if(window.AVATAR)AVATAR.set(anySay());
  if(window.STUDY)STUDY.sync();
@@ -1141,7 +1144,7 @@ function drawSide(){
  // One item per section. Pages that share a section (Favourite + Pinned, the two Videos pages, ...) show tabs at the top of the page; see SGROUPS.
  const item=(v,ico,label,badge,alts)=>`<button class="sitem" data-act="nav" data-v="${v}" ${VIEW===v||(alts&&alts.includes(VIEW))?'aria-current="page"':''}>${I[ico]}<span>${label}</span>${badge!=null?`<span class="sbadge">${badge}</span>`:''}</button>`;
  $('#side').innerHTML=`<div class="shead"><div class="logo" style="font-size:22px">${LOGO}Orbit</div><button class="ic" data-act="close" aria-label="Menu band karo">${I.close}</button></div>
- ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('recall','recall','Recall AI')}${item('bolo','mic','Bolo aur voice',null,['read','talk'])}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('class','class','Meri progress',null,['report','study'])}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}
+ ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('recall','recall','Recall AI')}${item('bolo','mic','Bolo aur voice',null,['read','talk'])}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('class','class','Meri progress',null,['report','study'])}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}
  <div class="sgap"></div><div class="sline"></div>
  ${item('settings','set','Settings',null,['ai','topper','faculty','dev'])}${item('login','login',USER?'Account':'Log in')}`;
 }
@@ -1176,7 +1179,7 @@ function go(v){
  if(kidOn())return;   // Kid mode: no other page
  if(v==='home'){openSide(false,true);navTo({page:'home'});return}
  stopSay();
- VIEW=v;if(window.BOLO&&v!=='bolo')BOLO.leave();if(v==='class'&&window.CLASSROOM)CLASSROOM.refresh();if(window.VOICE&&v!=='read'&&v!=='talk')VOICE.leave();if(window.VLAB&&v!=='vlab')VLAB.leave();if(window.STUDY&&v!=='study')STUDY.leave();if(window.M3D&&v!=='models3d')M3D.leave();if(window.ABC&&v!=='abc')ABC.leave();
+ VIEW=v;if(window.BOLO&&v!=='bolo')BOLO.leave();if(v==='class'&&window.CLASSROOM)CLASSROOM.refresh();if(window.VOICE&&v!=='read'&&v!=='talk')VOICE.leave();if(window.VLAB&&v!=='vlab')VLAB.leave();if(window.STUDY&&v!=='study')STUDY.leave();if(window.M3D&&v!=='models3d')M3D.leave();if(window.ABC&&v!=='abc')ABC.leave();if(window.REFER&&v!=='refer')REFER.leave();
  draw();openSide(false,true);window.scrollTo(0,0);
  try{if(!(history.state&&history.state.view===v))history.pushState({nav:NAV,view:v},'')}catch(e){}
 }
@@ -1639,6 +1642,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/studytime.js"></script>
 <script src="/promptbox.js"></script>
 <script src="/pay.js"></script>
+<script src="/referral.js"></script>
 <script src="/plan.js"></script>
 <script type="module">import('/cloud.js').catch(e=>window.onCloudFail&&window.onCloudFail(e))</script>
 </body>

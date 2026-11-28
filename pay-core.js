@@ -11,6 +11,7 @@ const REFUND_RE = /^rfnd_[A-Za-z0-9]{6,40}$/;
 const num = (v, min, max, dflt) => { const n = Number(v); return Number.isFinite(n) && n >= min && n <= max ? n : dflt; };
 
 // Render env: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, PAY_AMOUNT_RUPEES (default 99), PAY_DAYS (default 365), RAZORPAY_WEBHOOK_SECRET (the webhook's own secret, not the Key Secret).
+// Referral (see referral-core.js): REF_AMOUNT_RUPEES (fixed reward for the referrer, default 50, 0 = referral off), REF_MODE (every = on every payment of the friend, first = only the first), REF_HOLD_DAYS (days before a reward can be paid out, default 0).
 function readConfig(env) {
   const e = env || {};
   const keyId = String(e.RAZORPAY_KEY_ID || '').trim(), keySecret = String(e.RAZORPAY_KEY_SECRET || '').trim();
@@ -21,7 +22,10 @@ function readConfig(env) {
     webhookSecret: String(e.RAZORPAY_WEBHOOK_SECRET || '').trim(),
     test: /^rzp_test_/.test(keyId),
     amountPaise: Math.round(rupees * 100),
-    days: Math.floor(num(e.PAY_DAYS, 1, 3650, 365))
+    days: Math.floor(num(e.PAY_DAYS, 1, 3650, 365)),
+    refPaise: Math.round(num(e.REF_AMOUNT_RUPEES, 0, 5000, 50) * 100),
+    refMode: /^first$/i.test(String(e.REF_MODE || '').trim()) ? 'first' : 'every',
+    refHoldDays: Math.floor(num(e.REF_HOLD_DAYS, 0, 30, 0))
   };
 }
 

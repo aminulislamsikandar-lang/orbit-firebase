@@ -2136,6 +2136,24 @@ const payRoute = h => async (req, res) => {
 };
 app.post('/api/pay/order', payRoute(PAY.order));
 app.post('/api/pay/verify', payRoute(PAY.verify));
+
+// ---- Referral (referral-core.js, referral-routes.js, public/referral.js, docs/PAYMENTS.md): a friend's payment earns the referrer a fixed reward; the owner pays it by UPI against a 6-digit payout code. ----
+// Render env (all optional): REF_AMOUNT_RUPEES (default 50, 0 = off), REF_MODE (every | first), REF_HOLD_DAYS (default 0). The collections are written by the server only (Firestore rules give a browser no access).
+const REFR = require('./referral-routes').make({ db: FSDB, Timestamp: admin.firestore.Timestamp, env: process.env, now: Date.now });
+const refRoute = h => async (req, res) => {
+  if (PAYLIM.hit(rateKey(req))) return res.status(429).json({ error: 'Bahut zyada koshish. Ek minute baad dobara try karo.' });
+  try {
+    const r = await h({ uid: req.user && req.user.uid, name: req.user && req.user.name, admin: isAdminReq(req), body: req.body || {} });
+    if (r.body && r.body.ok && h === REFR.adminPaid) console.log('[ref] payout ' + (r.body.net / 100) + ' rupees by ' + (req.user && req.user.email));
+    res.status(r.status).json(r.body);
+  } catch (e) { console.error('[ref] ' + (e && e.message)); res.status(500).json({ error: 'Kuch gadbad hui. Dobara try karo.' }); }
+};
+app.post('/api/ref/me', refRoute(REFR.me));
+app.post('/api/ref/upi', refRoute(REFR.upi));
+app.post('/api/ref/apply', refRoute(REFR.apply));
+app.post('/api/ref/claim', refRoute(REFR.claim));
+app.post('/api/ref/admin/lookup', refRoute(REFR.adminLookup));
+app.post('/api/ref/admin/paid', refRoute(REFR.adminPaid));
 async function payWebhook(req, res) {
   try {
     const r = await PAY.webhook({ raw: req.body, signature: String(req.headers['x-razorpay-signature'] || '') });
