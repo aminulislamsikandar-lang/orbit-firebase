@@ -65,14 +65,15 @@ function cloudFor(db, uid) {
   };
 }
 
-async function boot(db, uid, { role } = {}) {
+async function boot(db, uid, { role, dev = true, hash = '' } = {}) {
   const dom = new JSDOM(html, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/' + hash, pretendToBeVisual: true,
     beforeParse(w) {
       w.eval(read('public/catalog.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
       w.scrollTo = () => {}; w.confirm = () => true;
       w.fetch = async url => /questions\.json$/.test(url) ? { ok: true, json: async () => QDATA } : { ok: false, json: async () => ({}) };
+      if (dev) w.localStorage.setItem('orbit_dev_v1', '1');
       if (role) w.localStorage.setItem('orbit_kidrole_v1_' + uid, role);
       w.CLOUD = cloudFor(db, uid);
       for (const f of ['bolo-core.js', 'bolorec-core.js', 'bolorec.js', 'saath-core.js', 'saath.js', 'swarsaath-core.js', 'swarsaath.js', 'abcsaath-core.js', 'abcsaath.js', 'byanjanpic-core.js', 'byanjanpic.js', 'byanjan-video.js', 'bolo.js', 'kidlink.js', 'kiddev.js', 'abcgames.js', 'abclevels.js', 'numcore.js', 'numgames.js', 'numlevels.js', 'numcount.js', 'sunogame.js', 'swarborno.js']) w.eval(read('public/' + f));   // the same order as index.html
@@ -204,5 +205,17 @@ async function boot(db, uid, { role } = {}) {
   t('the only storage key is orbit_kiddev_v1 (the last topic)', (src.match(/localStorage\.(get|set|remove)Item\(/g) || []).length === 2 && /KEY = 'orbit_kiddev_v1'/.test(src) && !/orbit_kidrole/.test(src));
   t('the dev page only calls Bolo through its public API (BOLO.viewHTML / leave) and Bolo\'s own topic chips: no other module is called', !/KIDLINK|SAATH\.|SWAR\.|ABC\.|NUMG\.|SUNO\.|BOLOREC/.test(src.replace(/^[\s\S]*?\*\/\n/, '')) && /BOLO\.viewHTML/.test(src) && /BOLO\.leave/.test(src));
   t('index.html: the dev page counts as the Bolo view so Bolo and the games work in it', /if\(needCourse&&KID_STEP===.dev.&&window\.KIDDEV\)VIEW=.bolo./.test(idx));
+  // ---- the #dev switch: the button is hidden unless this phone opened /#dev once ----
+  {
+    const plain = await boot(newDb(), 'kd9', { dev: false });
+    plain.click('[data-act=kidmode]'); await tick(60);
+    t('without the dev switch the role screen has only the 3 normal buttons', !plain.d.querySelector('[data-act=kiddev]') && plain.d.querySelectorAll('[data-act=kidrole]').length === 3);
+    const on = await boot(newDb(), 'kd10', { dev: false, hash: '#dev' });
+    on.click('[data-act=kidmode]'); await tick(60);
+    t('opening /#dev shows the button and remembers it on this phone', !!on.d.querySelector('[data-act=kiddev]') && on.w.localStorage.getItem('orbit_dev_v1') === '1');
+    const off = await boot(newDb(), 'kd11', { dev: true, hash: '#devoff' });
+    off.click('[data-act=kidmode]'); await tick(60);
+    t('/#devoff hides it again and clears the switch', !off.d.querySelector('[data-act=kiddev]') && off.w.localStorage.getItem('orbit_dev_v1') === null);
+  }
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();

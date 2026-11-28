@@ -440,7 +440,7 @@ async function releaseCourse(){
 function kidRoleHTML(){
  const locked=!!(COURSE&&COURSE.kid);
  return `<h1 style="font-size:26px;margin-top:16px">Kid mode</h1><p class="mut">Kid mode mein sirf Bolo page khulta hai. Is phone par kaun hai?</p>
-  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidrole" data-v="kid" ${CSBUSY?'disabled':''}>Main bachcha hoon</button><button class="btn" data-act="kidrole" data-v="parent" ${CSBUSY?'disabled':''}>I am parent</button><button class="btn" data-act="kidrole" data-v="mentor" ${CSBUSY?'disabled':''}>I am mentor</button><button class="btn" data-act="kiddev" style="background:transparent;color:var(--tx);border:2px dashed var(--ln)">Kid for developer</button></div>`
+  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidrole" data-v="kid" ${CSBUSY?'disabled':''}>Main bachcha hoon</button><button class="btn" data-act="kidrole" data-v="parent" ${CSBUSY?'disabled':''}>I am parent</button><button class="btn" data-act="kidrole" data-v="mentor" ${CSBUSY?'disabled':''}>I am mentor</button>${devOn()?'<button class="btn" data-act="kiddev" style="background:transparent;color:var(--tx);border:2px dashed var(--ln)">Kid for developer</button>':''}</div>`
   +(CSERR?`<p class="err">${esc(CSERR)}</p>`:'')
   +`<p class="mut" style="margin-top:24px">${locked?'Kid mode nahi chahiye? <button class="chip" data-act="csback">Kid mode band karo</button>':'<button class="chip" data-act="kidback">← Wapas</button>'}</p></div>`;
 }
@@ -872,6 +872,9 @@ let USER=null,LOGINERR='',LOGINBUSY=false,SYNCT=null,AUTH_READY=false,CLOUDFAIL=
 // ---- Free contents (no login): only the ready-made notes from /free-notes.json. No AI, videos, favourites or other features. ----
 let FREE=false,FREE_ID=null,FREE_NOTES=null,FREE_ERR=false,FREE_BUSY=false,FREE_LANG=null;   // FREE_LANG: null = default per note, or 'en' / 'as'
 {const m=/^#free(?:\/([\w-]+))?$/.exec(location.hash);if(m){FREE=true;FREE_ID=m[1]||null}}
+// Developer switch: open /#dev once on this phone to show the "Kid for developer" button on the Kid role screen; /#devoff hides it again. Stored on this phone only (orbit_dev_v1).
+{try{if(location.hash==='#dev')localStorage.setItem('orbit_dev_v1','1');else if(location.hash==='#devoff')localStorage.removeItem('orbit_dev_v1')}catch(e){}}
+function devOn(){try{return localStorage.getItem('orbit_dev_v1')==='1'}catch(e){return false}}
 function freeLoad(){
  if(FREE_NOTES||FREE_BUSY||FREE_ERR)return;FREE_BUSY=true;
  fetch('/free-notes.json').then(r=>{if(!r.ok)throw new Error('n');return r.json()}).then(d=>{FREE_NOTES=Array.isArray(d)?d:[]}).catch(()=>{FREE_ERR=true}).finally(()=>{FREE_BUSY=false;if(FREE)draw()});
