@@ -439,7 +439,7 @@ async function releaseCourse(){
 function kidRoleHTML(){
  const locked=!!(COURSE&&COURSE.kid);
  return `<h1 style="font-size:26px;margin-top:16px">Kid mode</h1><p class="mut">Kid mode mein sirf Bolo page khulta hai. Is phone par kaun hai?</p>
-  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidrole" data-v="kid" ${CSBUSY?'disabled':''}>Main bachcha hoon</button><button class="btn" data-act="kidrole" data-v="parent" ${CSBUSY?'disabled':''}>I am parent</button><button class="btn" data-act="kidrole" data-v="mentor" ${CSBUSY?'disabled':''}>I am mentor</button></div>`
+  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidrole" data-v="kid" ${CSBUSY?'disabled':''}>Main bachcha hoon</button><button class="btn" data-act="kidrole" data-v="parent" ${CSBUSY?'disabled':''}>I am parent</button><button class="btn" data-act="kidrole" data-v="mentor" ${CSBUSY?'disabled':''}>I am mentor</button><button class="btn" data-act="kiddev" style="background:transparent;color:var(--tx);border:2px dashed var(--ln)">Kid for developer</button></div>`
   +(CSERR?`<p class="err">${esc(CSERR)}</p>`:'')
   +`<p class="mut" style="margin-top:24px">${locked?'Kid mode nahi chahiye? <button class="chip" data-act="csback">Kid mode band karo</button>':'<button class="chip" data-act="kidback">← Wapas</button>'}</p></div>`;
 }
@@ -467,6 +467,7 @@ function courseGateHTML(){
  const head=`<div style="max-width:420px;margin:0 auto;padding:18px 16px"><div class="logo" style="font-size:26px">${LOGO}Orbit Tutorial</div>`;
  if(COURSE_STATE==='wait'||(COURSE_STATE==='none'&&!RAWD))return head+`<div style="margin-top:24px">${window.WARP?WARP.block('Tumhara course load ho raha hai…',36):'<p class="mut">Tumhara course load ho raha hai…</p>'}</div></div>`;
  if(COURSE_STATE==='err')return head+`<p class="err" style="margin-top:24px">Course load nahi hua. Internet check karke dobara try karo.</p><button class="btn" data-act="csretry">Dobara try karo</button></div>`;
+ if(KID_STEP==='dev'&&window.KIDDEV)return window.KIDDEV.html();   // "Kid for developer": a separate experiment page (public/kiddev.js), not remembered as a role
  if(KID_STEP==='parentof'||KID_STEP==='mentorof')return head+kidOfHTML(KID_STEP);
  if(KID_STEP==='mentorcode')return head+kidMentorCodeHTML();
  if(KID_STEP==='code')return head+kidCodeHTML();
@@ -1476,6 +1477,8 @@ document.addEventListener('click',e=>{
  else if(act==='csown'){CS={own:true};CSTEP='';CSERR='';draw()}
  else if(act==='cstep'){CSTEP=b.dataset.v||'';CS={org:'',cls:0,med:''};CSERR='';draw();window.scrollTo(0,0)}
  else if(act==='kidmode'){KID_STEP='role';CSERR='';draw()}
+ else if(act==='kiddev'){KID_STEP='dev';CSERR='';draw()}
+ else if(act==='kiddevback'){KID_STEP='role';CSERR='';draw()}
  else if(act==='kidrole'){const v=b.dataset.v;if(v==='parent'){KID_STEP='parentof';CSERR='';draw()}else if(v==='mentor'){KID_STEP='mentorof';CSERR='';draw()}else saveKid('kid')}
  else if(act==='kidof'){const kid=b.dataset.v==='kid',men=KID_STEP==='mentorof';CSERR='';
   if(!men&&kid){KID_STEP='code';draw()}                    // Parent of Kid: paste the child's code (as before)
@@ -1617,6 +1620,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/kidlink.js"></script>
 <script src="/sandesh-core.js"></script>
 <script src="/sandesh.js"></script>
+<script src="/kiddev.js"></script>
 <script src="/voice-tutor.js"></script>
 <script src="/vlab.js"></script>
 <script src="/models3d.js"></script>
