@@ -201,7 +201,7 @@
     var buy = h("button", { type: "button", text: "Plus lo", className: "btn", style: "width:100%;padding:13px 16px;margin-top:12px" });
     var note = h("p", { text: pay.enabled ? "UPI, card, netbanking (Razorpay)" : "Payment abhi shuru nahi hua hai.", style: "color:var(--mut,#666);font-size:12px;text-align:center;margin:8px 0 0" });
     if (!pay.enabled || !g.OrbitPay) buy.disabled = true;
-    buy.onclick = function () { closeSheet(); if (g.OrbitPay) g.OrbitPay.start(); };
+    buy.onclick = function () { closeSheet(); if (g.OrbitPay) (g.OrbitPay.checkout || g.OrbitPay.start)({ plan: "classes" }); };
     var free = card("Free", "Rs 0", L.free, S.plus ? null : h("p", { text: "Aapka current plan", style: "color:var(--mut,#666);margin:8px 0 0" }));
     var plus = card("Plus", pay.enabled ? "Rs " + pay.rupees + " / " + pay.days + " din" : "", L.plus, h("div", null, [buy, note]), true);
     var close = h("button", { type: "button", text: "Band karo", style: "border:0;background:none;color:var(--mut,#666);font-size:15px;padding:12px;width:100%;cursor:pointer" });
@@ -257,7 +257,7 @@
     if (!b || b.disabled) return;
     var a = b.getAttribute("data-plan");
     if (a === "plans") showPlans();
-    else if (a === "buy" && g.OrbitPay) g.OrbitPay.start();
+    else if (a === "buy" && g.OrbitPay) (g.OrbitPay.checkout || g.OrbitPay.start)({ plan: "classes" });
   });
 
   g.PLAN = { refresh: refresh, showPlans: showPlans, viewHTML: viewHTML, state: S, _t: T };

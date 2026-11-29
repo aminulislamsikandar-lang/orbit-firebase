@@ -1,7 +1,7 @@
 // pay-core.js - Razorpay payment helpers for Orbit (pure functions, no Express, no Firebase), so tests/pay.test.js can run them directly.
 // One payment unlocks every non-free video for PAY_DAYS days: the server writes subscriptions/<uid>.until, which server.js hasAccess() already reads.
 'use strict';
-const crypto = require('crypto');
+const crypto = require('crypto'), CP = require('./coupon-core');
 
 const ORDER_RE = /^order_[A-Za-z0-9]{6,40}$/;
 const PAYMENT_RE = /^pay_[A-Za-z0-9]{6,40}$/;
@@ -11,6 +11,8 @@ const REFUND_RE = /^rfnd_[A-Za-z0-9]{6,40}$/;
 const num = (v, min, max, dflt) => { const n = Number(v); return Number.isFinite(n) && n >= min && n <= max ? n : dflt; };
 
 // Render env: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, PAY_AMOUNT_RUPEES (default 99), PAY_DAYS (default 365), RAZORPAY_WEBHOOK_SECRET (the webhook's own secret, not the Key Secret).
+// Two plans: Classes (PAY_AMOUNT_RUPEES; writes subscriptions/<uid>.until) and Kid (PAY_KID_AMOUNT_RUPEES, default = the Classes price; writes subscriptions/<uid>.kidUntil). One does not open the other.
+// Secret coupon (see coupon-core.js): COUPON_CODE (min 6 letters/digits; empty = no coupon), COUPON_RUPEES (default 119), COUPON_MAX (people, default 50), COUPON_GRACE_DAYS (default 7).
 // Referral (see referral-core.js): REF_AMOUNT_RUPEES (fixed reward for the referrer, default 50, 0 = referral off), REF_MODE (every = on every payment of the friend, first = only the first), REF_HOLD_DAYS (days before a reward can be paid out, default 0).
 function readConfig(env) {
   const e = env || {};
@@ -22,7 +24,12 @@ function readConfig(env) {
     webhookSecret: String(e.RAZORPAY_WEBHOOK_SECRET || '').trim(),
     test: /^rzp_test_/.test(keyId),
     amountPaise: Math.round(rupees * 100),
+    kidAmountPaise: Math.round(num(e.PAY_KID_AMOUNT_RUPEES, 1, 50000, rupees) * 100),
     days: Math.floor(num(e.PAY_DAYS, 1, 3650, 365)),
+    couponCode: (c => c.length >= CP.MIN_LEN ? c : '')(CP.normCode(e.COUPON_CODE)),
+    couponPaise: Math.round(num(e.COUPON_RUPEES, 1, 50000, 119) * 100),
+    couponMax: Math.floor(num(e.COUPON_MAX, 1, 100000, 50)),
+    couponGraceDays: Math.floor(num(e.COUPON_GRACE_DAYS, 0, 60, 7)),
     refPaise: Math.round(num(e.REF_AMOUNT_RUPEES, 0, 5000, 50) * 100),
     refMode: /^first$/i.test(String(e.REF_MODE || '').trim()) ? 'first' : 'every',
     refHoldDays: Math.floor(num(e.REF_HOLD_DAYS, 0, 30, 0))

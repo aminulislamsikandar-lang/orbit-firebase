@@ -37,6 +37,33 @@ Refund from the Razorpay Dashboard (Transactions > the payment > Refund). When t
 - A partial refund is only written on the payment document (`refunded`). Change `subscriptions/<uid>.until` by hand if you want to take days back.
 - The same refund event arriving twice takes nothing more.
 
+## Plans, coupon and the Kid free tier
+**Two plans, each Rs 499 per month, one does not open the other.** *Classes* (all classes and courses) and *Kid* (Kid mode). A student pays for the plan of the account he uses: the Classes plan fills `subscriptions/<uid>.until`, the Kid plan fills `subscriptions/<uid>.kidUntil`. Payments made before the plans existed count as Classes. A full refund takes back days from the field of that payment's plan.
+
+**Render variables**
+| Variable | Meaning | Value for Rs 499 / month |
+| --- | --- | --- |
+| `PAY_AMOUNT_RUPEES` | Classes price (list price) | `499` |
+| `PAY_KID_AMOUNT_RUPEES` | Kid price (default = Classes price) | `499` |
+| `PAY_DAYS` | days one payment gives | `30` |
+| `COUPON_CODE` | the secret coupon (6+ letters/digits, any case, dashes ignored); empty = no coupon | e.g. `EARLY-50-K7QX` |
+| `COUPON_RUPEES` | price with the coupon | `119` |
+| `COUPON_MAX` | how many people can use it | `50` |
+| `COUPON_GRACE_DAYS` | days after the end of a month in which renewing still keeps the coupon price | `7` |
+| `KID_FREE_PLAN` | `on` switches the Kid free tier on (default OFF: nothing changes until you do) | `on` |
+| `KID_FREE_SECONDS` | free play per day without the Kid plan | `600` (10 minutes) |
+| `KID_FREE_MODES` | topics open without the Kid plan (ids of the Bolo topic chips) | `alpha,abclv,numg` |
+
+**Secret coupon.** Choose a long random code (at least 10 characters; it is the only thing between a stranger and the discount, and every wrong guess costs him one of ~10 requests a minute). The student opens the price box (menu *Videos unlock karo* / *Orbit Plus* / the Parent card of Kid mode), types the code and presses *Lagao*: the price shows Rs 119. The server decides every amount; the browser never sends one. The first `COUPON_MAX` people get it: a slot is **held for one hour** while the person pays, counted when the payment is confirmed. A person who used the coupon **keeps Rs 119 on every renewal** as long as he renews without a gap longer than `COUPON_GRACE_DAYS`; after a longer gap the price is the list price again and the code does not work for him any more. The coupon works on both plans (the same person on both plans uses one slot). The code itself is never stored: Firestore only holds a hash (`coupons/<hash>`, `couponUsers/<uid>`). A refund does not give the slot back (so refund-and-buy-again can not be used to collect slots). To stop the coupon, empty `COUPON_CODE`; people who already used it keep their price.
+
+**Referral and coupon together:** the referrer's reward is the fixed `REF_AMOUNT_RUPEES` (Rs 50) on every payment, with or without the coupon (never more than 60% of the payment). At the coupon price you keep Rs 119 - 50 = Rs 69 before Razorpay's fee.
+
+**Kid free tier** (public/kidplan.js, kidplan-core.js, `/api/kidplan`). When `KID_FREE_PLAN=on`, a Kid account without the Kid plan gets `KID_FREE_SECONDS` of play per IST day (counted on the server from the child's device, `dailyUsage/k_<uid>_<day>`) and only the topics in `KID_FREE_MODES`; the other topic chips show a lock and open a friendly card. When the day's time is used, every topic shows "Aaj ka free time poora hua". The child sees no price and no pay button: the parent buys the Kid plan inside **Parent ke liye** (the button is off until the parent PIN is entered, if one is set). The Kid plan opens every topic and removes the daily free limit. Admins are never limited. The games run in the browser, so this is a soft paywall: it stops an ordinary child, it is not a vault; if the server can not be reached the games keep working (they work offline today).
+
+**The Kid plan is bought for the account that is logged in on the device.** Buy it inside *Parent ke liye* on the child's device (the same Google account). Buying it from a parent's own phone through a linked code is not built yet.
+
+**Going live in this order:** 1) set the variables above in Render, 2) deploy and make one test payment with Razorpay test keys on each plan and with the coupon, 3) when you are ready to charge for Kid mode set `KID_FREE_PLAN=on`. Existing Kid users are not locked before that.
+
 ## Referral
 A student shares a referral code; when the friend pays, the referrer earns a **fixed** reward (not a percentage). The owner pays it by UPI, by hand.
 

@@ -428,7 +428,9 @@
 
   const MODES = [['alpha', 'A se Z', '#e91e63'], ['table', 'Table', '#2196f3'], ['poem', 'Poem', '#2eaa64'], ['byanjan', 'ব্যঞ্জন', '#8e44ad'], ['saath', 'সাথে বলো', '#e0613a'], ['asvyanjan', 'ক – কল', '#00969f'], ['abc', 'ABC Games', '#f59e0b'], ['abclv', 'ABC Levels', '#16a34a'], ['numg', '123 Games', '#f59e0b'], ['numlv', '123 Levels', '#16a34a'], ['numct', '123 Ginti', '#f59e0b'], ['suno', 'Suno Game', '#f59e0b'], ['swar', 'স্বৰ-বৰ্ণ', '#8e44ad'], ['swarsaath', 'স্বৰ সাথে বলো', '#8e44ad'], ['abcsaath', 'A–Z সাথে বলো', '#e91e63'], ['byanjanpic', 'ছবিৰে সাথে বলো', '#e0613a'], ['jahaz', 'Jahaz', '#2196f3']];
   const chipRow = (label, arr) => `<div class="chips bl-chips" role="group" aria-label="${label}">${arr.map(m => `<button class="chip" style="--c:${m[3]}" data-bl="${m[0]}" data-v="${m[1]}" aria-pressed="${m[4]}">${m[2]}</button>`).join('')}</div>`;
-  const modeChips = () => chipRow('Kya bolna hai', MODES.map(m => ['mode', m[0], m[1], m[2], st.mode === m[0]]));
+  const CHIPS = MODES.map(m => m[0]);
+  const lockedMode = id => !!(g.KIDPLAN && g.KIDPLAN.modeLocked(id, CHIPS));   // the free tier of Kid mode (public/kidplan.js): a topic outside the free list shows a lock
+  const modeChips = () => chipRow('Kya bolna hai', MODES.map(m => ['mode', m[0], m[1] + (lockedMode(m[0]) ? ' \uD83D\uDD12' : ''), m[2], st.mode === m[0]]));
   function subPick() {   // the second row of chips (table number, or which poem) - still only chips at the top
     if (st.mode === 'table') return chipRow('Kiska table?', C.TABLES.map(t => ['table', t, t, '#2196f3', t === st.table]));
     if (st.mode === 'poem') return chipRow('Kaun si poem?', C.POEMS.map(p => ['poem', p.id, esc(p.title), '#2eaa64', p.id === st.poem]));
@@ -510,6 +512,8 @@
   function card() {
     const s = load(), items = list(), it = items[st.i], m = marks(), done = items.filter((_, i) => m[i] === 'd').length, last = st.i >= items.length - 1;
     if (over()) return `<div class="card"><h2 class="sec" style="margin:0 0 6px">Aaj ka time poora hua</h2><p class="mut" style="margin:0">Kal dobara bolenge. Aaj ${today().ok} baar sahi bola.</p><p class="mut" style="margin:10px 0 0">Parent ne roz ki limit ${limTxt(s.set.limit)} rakhi hai.</p></div>`;
+    if (g.KIDPLAN && g.KIDPLAN.timeOver()) return g.KIDPLAN.overHTML();   // free tier: the day's free minutes are used
+    if (lockedMode(st.mode)) { const lm = MODES.find(x => x[0] === st.mode); return g.KIDPLAN.lockHTML(lm ? lm[1] : ''); }   // free tier: this topic is part of the Kid plan
     if (st.mode === 'abc') return g.ABC ? g.ABC.viewHTML() : '';   // ABC Games (moved here from the menu) and ABC Levels draw their own page; index.html mounts them after the page is drawn
     if (st.mode === 'abclv') return g.ABCLV ? g.ABCLV.viewHTML() : '';
     if (st.mode === 'numg') return g.NUMG ? g.NUMG.viewHTML() : '';   // 123 Games and 123 Levels: the same way as the ABC topics
@@ -558,6 +562,7 @@
       <div class="bl-row"><label for="blVol">Saath me bolo: awaaz kitni tez chahiye</label><b id="blVolV">${VOLN[volOf(s.set.vol) - 1]}</b></div>
       <input id="blVol" type="range" min="1" max="5" step="1" value="${volOf(s.set.vol)}" style="width:100%" ${edit ? '' : 'disabled'}>
       <table class="bl-tbl"><tr><td>Aaj boli gayi cheezein</td><td>${d.ok + d.redo}</td></tr><tr><td>Sahi</td><td>${d.ok}</td></tr><tr><td>Dobara karni hain</td><td>${d.redo}</td></tr><tr><td>Ab tak sahi (sab mode)</td><td>${totalDone()}</td></tr></table>
+      ${g.KIDPLAN ? g.KIDPLAN.parentHTML(edit) : ''}
       ${g.KIDLINK ? g.KIDLINK.kidPanelHTML(edit) : ''}
       ${lock}${pinBox}${st.pinMsg ? `<p class="mut" role="status" style="margin:8px 0 0">${esc(st.pinMsg)}</p>` : ''}
     </div></details>`;
@@ -584,6 +589,7 @@
     else if (a === 'bpautostop') { if (g.BYANJANPIC) g.BYANJANPIC.stop(); }
     else if (a === 'jahazopen') jahazOpen();
     else if (a === 'pin') pinAction(v);
+    else if (a === 'kidplan') { if (g.KIDPLAN) g.KIDPLAN.buy(); }   // the parent buys the Kid plan (Razorpay)
   });
   g.document.addEventListener('change', e => {
     const t = e.target, id = t && t.id;

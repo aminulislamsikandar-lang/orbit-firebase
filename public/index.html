@@ -955,7 +955,7 @@ function qvHTML(q){
 }
 const qvMenuVideos=id=>{const vs=lowData()?[]:qVids(id);return vs.map((v,i)=>`<button class="qmi" role="menuitem" data-act="qvopen" data-id="${esc(v.id)}">${I.vid}<span>${esc(String(v.title||'').trim().slice(0,60)||('Video'+(vs.length>1?` (${i+1})`:'')))}</span></button>`).join('')};
 const qvMenuItem=id=>window.QVideo&&window.QVideo.active()?`<button class="qmi" role="menuitem" data-act="qvadd" data-id="${id}">${I.vid}<span>Add video</span></button><button class="qmi" role="menuitem" data-act="ytadd" data-id="${id}">${I.vid}<span>${window.YTP&&window.YTP.has(id)?'Edit YouTube link':'YouTube link'}</span></button>`:'';
-window.orbitUser=()=>USER;
+window.orbitUser=()=>USER;window.orbitKid=()=>({on:kidOn(),role:KIDROLE});   // public/kidplan.js: is this a Kid-mode account, and which role is on this device
 window.orbitGo=v=>go(v);window.orbitView=()=>VIEW;   // the free-plan pages (plan.js) open and check an app view
 window.orbitCourses=()=>DATA?DATA.courses.filter(c=>!c.custom).map(c=>({id:c.id,title:cTitle(c),class:c.class,subject:c.subject,chapters:(c.chapters||[]).map(ch=>({no:ch.no,title:ch.title}))})):[];   // the student's own courses (Mock test / Daily challenge)
 window.orbitLang=()=>ST.tlang;
@@ -1543,7 +1543,7 @@ document.addEventListener('click',e=>{
  else if(act==='say')say(id);
  else if(act==='cp')copy(id);
  else if(act==='vid')openVideo(id);
- else if(act==='payunlock'){if(window.OrbitPay)window.OrbitPay.start()}
+ else if(act==='payunlock'){if(window.OrbitPay)(window.OrbitPay.checkout||window.OrbitPay.start)({plan:'classes'})}
  else if(act==='qvopen'){const v=VIDEOS.find(x=>x.id===id);if(v&&v.qid)ui(v.qid).qm=false;openVideo(id)}
  else if(act==='qvadd'){ui(id).qm=false;draw();if(window.QVideo)window.QVideo.open(id)}
  else if(act==='qvdel'){if(window.QVideo)window.QVideo.remove(id)}
@@ -1672,6 +1672,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/promptbox.js"></script>
 <script src="/pay.js"></script>
 <script src="/referral.js"></script>
+<script src="/kidplan.js"></script>
 <script src="/plan.js"></script>
 <script type="module">import('/cloud.js').catch(e=>window.onCloudFail&&window.onCloudFail(e))</script>
 </body>
