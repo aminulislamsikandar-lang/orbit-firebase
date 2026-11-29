@@ -1,11 +1,14 @@
 // pay-routes.js - the payment routes: create order, verify payment (the student's browser), and the Razorpay webhook (Razorpay itself: unlocks a payment the browser never confirmed, takes days back after a full refund). Dependencies are passed in, so tests/pay.test.js runs them with fakes.
 // Each handler returns { status, body }. server.js turns that into the HTTP answer. The login check already ran (req.user).
 'use strict';
-const P = require('./pay-core'), RC = require('./referral-core');
+const P = require('./pay-core'), RC = require('./referral-core'), CP = require('./coupon-core');
 
 const RZP = 'https://api.razorpay.com/v1/orders';
 const toMs = v => (v && typeof v.toMillis === 'function') ? v.toMillis() : (v instanceof Date ? v.getTime() : (Number(v) || 0));
 const reply = (status, body) => ({ status, body });
+// Two plans. The name written on the Razorpay order ("videos" = Classes, as before) and the field of subscriptions/<uid> that each one fills.
+const NOTE = { classes: 'videos', kid: 'kid' }, FIELD = { videos: 'until', kid: 'kidUntil' };
+const planOf = b => (b && b.plan === 'kid') ? 'kid' : 'classes';
 
 // deps: db (Firestore Admin or null), Timestamp (admin.firestore.Timestamp), env, fetchFn, now
 function make({ db, Timestamp, env, fetchFn, now }) {
@@ -16,18 +19,62 @@ function make({ db, Timestamp, env, fetchFn, now }) {
     const o = await r.json().catch(() => ({}));
     return { ok: r.ok && !!o.id, status: r.status, o };
   };
+  // The price for this student and plan: the list price, or the coupon price. Decided on the server only (the browser never sends an amount).
+  // - A student who used the coupon before keeps the coupon price while he renews without a gap (kind "lock").
+  // - A typed code that matches the secret gives the coupon price (kind "code"); a person who is not yet one of the coupon people needs a free slot, held for him for an hour when `reserve` is true.
+  async function priceFor(cfg, uid, plan, codeIn, reserve) {
+    const list = plan === 'kid' ? cfg.kidAmountPaise : cfg.amountPaise, note = NOTE[plan], t = clock(), typed = CP.normCode(codeIn);
+    return db.runTransaction(async tx => {
+      const cu = await tx.get(db.collection('couponUsers').doc(uid)), sub = await tx.get(db.collection('subscriptions').doc(uid));
+      const cud = cu.exists ? (cu.data() || {}) : null, until = sub.exists ? toMs((sub.data() || {})[FIELD[note]]) : 0;
+      const has = !!(cud && cud.plans && cud.plans[note]), runs = CP.continues(until, t, cfg.couponGraceDays);
+      if (!typed) {
+        if (has && runs && Number(cud.price) > 0 && CP.CID_RE.test(String(cud.cid))) return { list, amount: Math.min(list, Math.floor(Number(cud.price))), cid: cud.cid, kind: 'lock' };
+        return { list, amount: list, cid: '', kind: 'list' };
+      }
+      const bad = reply(400, { code: 'bad_coupon', error: 'Ye coupon code sahi nahi hai.' });
+      if (!cfg.couponCode || !CP.codeOk(typed, cfg.couponCode)) return { err: bad };
+      const cid = CP.idOf(cfg.couponCode), amount = Math.min(list, cfg.couponPaise);
+      if (cud && cud.cid === cid) {   // already one of the coupon people
+        if (has && !runs) return { err: reply(409, { code: 'coupon_used', error: 'Ye coupon aap pehle use kar chuke ho. Lagataar renew na karne se price wapas normal ho gaya.' }) };
+        return { list, amount, cid, kind: 'code' };
+      }
+      const cpRef = db.collection('coupons').doc(cid), cp = await tx.get(cpRef), d = cp.exists ? (cp.data() || {}) : {};
+      const holds = CP.cleanHolds(d.holds, t, uid), used = Number(d.used) || 0;
+      if (used + holds.length >= cfg.couponMax) return { err: reply(409, { code: 'coupon_full', error: 'Ye coupon ab khatam ho gaya (sirf pehle ' + cfg.couponMax + ' logon ke liye tha).' }) };
+      if (reserve) tx.set(cpRef, { used, holds: holds.concat([{ u: uid, e: t + CP.HOLD_MS }]) }, { merge: true });
+      return { list, amount, cid, kind: 'code', held: !!reserve };
+    });
+  }
+  // The order could not be made: give the held slot back at once.
+  const releaseHold = (cid, uid) => db.runTransaction(async tx => {
+    const ref = db.collection('coupons').doc(cid), c = await tx.get(ref); if (!c.exists) return;
+    tx.set(ref, { holds: CP.cleanHolds((c.data() || {}).holds, clock(), uid) }, { merge: true });
+  }).catch(() => {});
+
   // One payment can unlock only once: payments/<payment id> is created together with the subscription, in one transaction.
   // The browser (verify) and Razorpay (webhook) can both report the same payment; whoever comes second changes nothing.
-  // Referral: if this student applied a referral code (referredBy/<uid>), the same transaction writes commissions/<payment id> for the referrer (a fixed amount, once per payment).
-  async function unlock(cfg, uid, oid, pid, amount, days) {
+  // Classes writes subscriptions/<uid>.until, Kid writes .kidUntil. Referral: if this student applied a referral code (referredBy/<uid>), the same transaction writes commissions/<payment id> for the referrer (a fixed amount, once per payment).
+  // Coupon: a payment made at the coupon price makes the student one of the coupon people (couponUsers/<uid>, coupons/<id>.used + 1) and frees his held slot.
+  async function unlock(cfg, uid, oid, pid, amount, days, note, cid) {
+    note = note === 'kid' ? 'kid' : 'videos'; const field = FIELD[note];
     const payRef = db.collection('payments').doc(pid), subRef = db.collection('subscriptions').doc(uid), rbRef = db.collection('referredBy').doc(uid);
+    const cuRef = cid ? db.collection('couponUsers').doc(uid) : null, cpRef = cid ? db.collection('coupons').doc(cid) : null;
     return db.runTransaction(async tx => {
-      const p = await tx.get(payRef), s = await tx.get(subRef), cur = s.exists ? toMs((s.data() || {}).until) : 0;
+      const p = await tx.get(payRef), s = await tx.get(subRef), cur = s.exists ? toMs((s.data() || {})[field]) : 0;
       const rb = cfg.refPaise > 0 ? await tx.get(rbRef) : null;   // every read happens before the first write
+      const cu = cuRef ? await tx.get(cuRef) : null, cp = cpRef ? await tx.get(cpRef) : null;
       if (p.exists) return { until: cur, fresh: false };
       const t = clock(), until = P.nextUntil(cur, t, days);
-      tx.set(payRef, { uid, orderId: oid, amount, days, at: Timestamp.fromMillis(t) });
-      tx.set(subRef, { until: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
+      tx.set(payRef, { uid, orderId: oid, amount, days, plan: note, at: Timestamp.fromMillis(t) });
+      tx.set(subRef, { [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
+      if (cuRef) {
+        const cud = cu && cu.exists ? (cu.data() || {}) : null, d = cp && cp.exists ? (cp.data() || {}) : {}, same = !!(cud && cud.cid === cid);
+        const holds = CP.cleanHolds(d.holds, t, uid);
+        if (same) tx.set(cuRef, { plans: Object.assign({}, cud.plans, { [note]: true }) }, { merge: true });
+        else { tx.set(cuRef, { cid, price: amount, at: t, plans: { [note]: true } }); tx.set(cpRef, { used: (Number(d.used) || 0) + 1, holds }, { merge: true }); }
+        if (same && Array.isArray(d.holds) && d.holds.length !== holds.length) tx.set(cpRef, { holds }, { merge: true });
+      }
       const d = rb && rb.exists ? (rb.data() || {}) : null, ref = d && typeof d.referrerUid === 'string' ? d.referrerUid : '';
       const amt = RC.commissionOf(cfg.refPaise, amount);
       if (ref && ref !== uid && amt > 0 && !(cfg.refMode === 'first' && d.locked)) {
@@ -38,21 +85,35 @@ function make({ db, Timestamp, env, fetchFn, now }) {
     });
   }
 
-  async function order({ uid }) {
-    const cfg = P.readConfig(getEnv());
+  // What the student would pay, without starting a payment (the price box in the app). body: { plan: 'classes' | 'kid', coupon?: 'CODE' }
+  async function quote({ uid, body }) {
+    const cfg = P.readConfig(getEnv()), plan = planOf(body);
     if (!uid) return reply(401, { error: 'Pehle Google se log in karo.' });
     if (!cfg.enabled || !db) return reply(503, { code: 'pay_off', error: 'Payment abhi set nahi hai. Thodi der baad try karo.' });
+    const pr = await priceFor(cfg, uid, plan, (body || {}).coupon, false);
+    if (pr.err) return pr.err;
+    return reply(200, { plan, list: pr.list, amount: pr.amount, days: cfg.days, coupon: pr.kind });
+  }
+
+  async function order({ uid, body }) {
+    const cfg = P.readConfig(getEnv()), plan = planOf(body);
+    if (!uid) return reply(401, { error: 'Pehle Google se log in karo.' });
+    if (!cfg.enabled || !db) return reply(503, { code: 'pay_off', error: 'Payment abhi set nahi hai. Thodi der baad try karo.' });
+    const pr = await priceFor(cfg, uid, plan, (body || {}).coupon, true);
+    if (pr.err) return pr.err;
+    const notes = { uid, plan: NOTE[plan], days: String(cfg.days) }; if (pr.cid) notes.coupon = pr.cid;
     const r = await doFetch(RZP, {
       method: 'POST',
       headers: { Authorization: P.basicAuth(cfg.keyId, cfg.keySecret), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount: cfg.amountPaise, currency: 'INR', receipt: P.receiptOf(uid, clock()), notes: { uid, plan: 'videos', days: String(cfg.days) } })
+      body: JSON.stringify({ amount: pr.amount, currency: 'INR', receipt: P.receiptOf(uid, clock()), notes })
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.id) {
       console.error('[pay] order failed ' + r.status + ' ' + String((j.error && j.error.description) || '').slice(0, 200));
+      if (pr.held) await releaseHold(pr.cid, uid);
       return reply(502, { error: 'Payment shuru nahi ho paya. Thodi der baad dobara try karo.' });
     }
-    return reply(200, { orderId: j.id, amount: j.amount, currency: j.currency, keyId: cfg.keyId, days: cfg.days });
+    return reply(200, { orderId: j.id, amount: j.amount, currency: j.currency, keyId: cfg.keyId, days: cfg.days, plan, coupon: pr.kind });
   }
 
   async function verify({ uid, body }) {
@@ -67,12 +128,12 @@ function make({ db, Timestamp, env, fetchFn, now }) {
     const L = await lookup(cfg, oid), o = L.o;
     if (!L.ok) { console.error('[pay] order lookup failed ' + L.status); return reply(502, { error: 'Payment abhi confirm nahi ho paya. Dobara try karo.' }); }
     const n = o.notes || {};
-    if (n.uid !== uid || n.plan !== 'videos') return reply(403, { code: 'not_yours', error: 'Ye payment is account ka nahi hai.' });
+    if (n.uid !== uid || (n.plan !== 'videos' && n.plan !== 'kid')) return reply(403, { code: 'not_yours', error: 'Ye payment is account ka nahi hai.' });
     if (o.status !== 'paid') return reply(409, { error: 'Payment abhi confirm nahi hua. Thodi der baad dobara try karo.' });
     const days = parseInt(n.days, 10);
     if (!Number.isFinite(days) || days < 1 || days > 3650) return reply(400, { code: 'bad_request', error: 'Payment ki details galat hain.' });
 
-    const untilMs = (await unlock(cfg, uid, oid, pid, o.amount, days)).until;
+    const untilMs = (await unlock(cfg, uid, oid, pid, o.amount, days, n.plan, CP.CID_RE.test(String(n.coupon || '')) ? n.coupon : '')).until;
     return reply(200, { ok: true, until: untilMs });
   }
 
@@ -93,11 +154,11 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       const L = await lookup(cfg, oid), o = L.o;   // the order is read from Razorpay itself: the notes tell whose payment this is
       if (!L.ok) { console.error('[pay] webhook order lookup failed ' + L.status); return reply(502, { error: 'Order abhi nahi mila.' }); }
       const n = o.notes || {};
-      if (n.plan !== 'videos' || typeof n.uid !== 'string' || !n.uid) return reply(200, { ignored: 'not_ours' });
+      if ((n.plan !== 'videos' && n.plan !== 'kid') || typeof n.uid !== 'string' || !n.uid) return reply(200, { ignored: 'not_ours' });
       if (o.status !== 'paid') return reply(409, { error: 'Order abhi paid nahi dikh raha.' });
       const days = parseInt(n.days, 10);
       if (!Number.isFinite(days) || days < 1 || days > 3650) return reply(200, { ignored: 'bad_days' });
-      const r = await unlock(cfg, n.uid, oid, pid, o.amount, days);
+      const r = await unlock(cfg, n.uid, oid, pid, o.amount, days, n.plan, CP.CID_RE.test(String(n.coupon || '')) ? n.coupon : '');
       return reply(200, r.fresh ? { ok: true, did: 'unlocked ' + pid } : { ok: true, already: true });
     }
 
@@ -130,14 +191,15 @@ function make({ db, Timestamp, env, fetchFn, now }) {
         if (cd && (cd.status === 'ready' || cd.status === 'claimed')) tx.set(commRef, { status: 'void', voidedAt: t }, { merge: true });
         else if (rrRef && rr && rr.exists) { tx.set(commRef, { status: 'void', voidedAt: t, wasPaid: true }, { merge: true }); tx.set(rrRef, { debt: (Number((rr.data() || {}).debt) || 0) + (Math.floor(Number(cd.amount)) || 0) }, { merge: true }); }
         upd.revoked = true;
-        tx.set(subRef, { until: Timestamp.fromMillis(P.afterRefund(s.exists ? toMs((s.data() || {}).until) : 0, t, Number(d.days) || 0)), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
+        const fld = FIELD[d.plan === 'kid' ? 'kid' : 'videos'];   // a payment made before the Kid plan existed has no plan: it was Classes
+        tx.set(subRef, { [fld]: Timestamp.fromMillis(P.afterRefund(s.exists ? toMs((s.data() || {})[fld]) : 0, t, Number(d.days) || 0)), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
       }
       tx.set(payRef, upd, { merge: true });
       return { revoked: full };
     });
   }
 
-  return { order, verify, webhook };
+  return { order, quote, verify, webhook };
 }
 
 module.exports = { make };
