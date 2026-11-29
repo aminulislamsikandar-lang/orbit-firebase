@@ -1,4 +1,5 @@
-// pay.js - Razorpay Checkout for Orbit. window.OrbitPay.start() opens the payment window; on success the server unlocks the paid videos
+// pay.js - Razorpay Checkout for Orbit. window.OrbitPay.checkout({ plan }) shows the price box (list price, a place for the secret coupon code) and then opens the payment window;
+// OrbitPay.start({ plan, coupon }) opens the payment window at once. plan is 'classes' (default) or 'kid' (two separate plans). On success the server unlocks the plan
 // and this file fires the "orbit-paid" event (index.html clears the old "subscription chahiye" messages).
 // The Key Secret is never here: the server makes the order (/api/pay/order) and checks the payment (/api/pay/verify).
 (function (g) {
@@ -46,7 +47,7 @@
   // The payment is saved here until the server confirms it, so a closed tab or a dropped network never loses a paid unlock.
   function tryVerify(p, n) {
     return api('/api/pay/verify', p).then(function (j) {
-      store(PEND, null); say('Payment ho gaya. Videos unlock ho gaye.');
+      store(PEND, null); say('Payment ho gaya. Plan chalu ho gaya.');
       g.dispatchEvent(new CustomEvent('orbit-paid', { detail: j }));
       return true;
     }).catch(function (e) {
@@ -69,7 +70,7 @@
       var u = (g.orbitUser && g.orbitUser()) || {};
       var rz = new g.Razorpay({
         key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId,
-        name: 'Orbit', description: 'Video lessons (' + o.days + ' din)',
+        name: 'Orbit', description: (o.plan === 'kid' ? 'Kid plan (' : 'Classes plan (') + o.days + ' din)',
         prefill: { name: u.displayName || u.name || '', email: u.email || '' },
         theme: { color: '#111111' },
         handler: function (resp) {
@@ -84,18 +85,74 @@
     });
   }
 
-  function start() {
+  // plan: 'classes' | 'kid'. coupon: the secret code the student typed (optional). The amount is never sent: the server decides it.
+  function start(o) {
+    o = o || {};
     if (busy) return Promise.resolve(false);
     busy = true; say('Payment shuru ho raha hai...');
     try { fetch((g.ORBIT_API || '') + '/api/ping').catch(function () {}); } catch (e) { /* wakes the free server */ }
     return (g.REFER && g.REFER.applyStored ? g.REFER.applyStored().catch(function () {}) : Promise.resolve()).then(function () { return pending(); }).then(function (paid) {   // a friend's ?ref= code is applied before the payment, so the referrer is paid for it
       if (paid) return true;
-      return api('/api/pay/order', {}).then(function (o) { return loadCheckout().then(function () { return open(o); }); });
+      var body = { plan: o.plan === 'kid' ? 'kid' : 'classes' }; if (o.coupon) body.coupon = String(o.coupon);
+      return api('/api/pay/order', body).then(function (r) { return loadCheckout().then(function () { return open(r); }); });
     }).catch(function (e) { say((e && e.message) || 'Kuch gadbad hui. Dobara try karo.'); return false; })
       .then(function (r) { busy = false; return r; });
   }
 
-  g.OrbitPay = { start: start };
+  // ---- the price box: shows what the student pays and takes the secret coupon code; built with text only (nothing from the server is run as HTML) ----
+  var rs = function (paise) { var r = (Number(paise) || 0) / 100; return '\u20B9' + (r % 1 ? r.toFixed(2) : String(r)); };
+  function el(tag, txt, css, attrs) {
+    var n = document.createElement(tag); if (txt != null) n.textContent = String(txt); if (css) n.style.cssText = css;
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  var boxOpen = false;
+  function checkout(o) {
+    o = o || {};
+    var plan = o.plan === 'kid' ? 'kid' : 'classes';
+    if (boxOpen || busy) return Promise.resolve(false);
+    boxOpen = true;
+    return new Promise(function (resolve) {
+      var applied = '', last = null;
+      var back = el('div', null, 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px', { id: 'orbitPayBox' });
+      var card = el('div', null, 'background:#fff;color:#111;border-radius:18px;max-width:380px;width:100%;padding:18px 18px 16px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Plan lo' });
+      var title = el('div', plan === 'kid' ? 'Kid plan' : 'Classes plan', 'font-size:19px;font-weight:700;margin-bottom:6px');
+      var price = el('div', 'Price dekh rahe hain...', 'font-size:26px;font-weight:700;margin:6px 0');
+      var sub = el('div', '', 'color:#555;font-size:13px;min-height:18px');
+      var row = el('div', null, 'display:flex;gap:8px;margin:12px 0 4px');
+      var inp = el('input', null, 'flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #999;font-size:16px;text-transform:uppercase', { type: 'text', placeholder: 'Coupon code (agar hai)', autocomplete: 'off', autocapitalize: 'characters', 'aria-label': 'Coupon code', maxlength: '40' });
+      var apply = el('button', 'Lagao', 'padding:10px 14px;border-radius:10px;border:1px solid #111;background:#fff;font-size:15px;cursor:pointer', { type: 'button' });
+      var msg = el('div', '', 'min-height:20px;font-size:13px;margin:4px 0 10px', { role: 'status' });
+      var pay = el('button', 'Pay karo', 'width:100%;padding:12px;border-radius:12px;border:0;background:#111;color:#fff;font-size:16px;font-weight:600;cursor:pointer', { type: 'button' });
+      var close = el('button', 'Band karo', 'width:100%;margin-top:8px;padding:10px;border-radius:12px;border:0;background:transparent;color:#555;font-size:14px;cursor:pointer', { type: 'button' });
+      row.appendChild(inp); row.appendChild(apply);
+      [title, price, sub, row, msg, pay, close].forEach(function (x) { card.appendChild(x); }); back.appendChild(card); document.body.appendChild(back);
+      function done(v) { try { document.removeEventListener('keydown', onKey); } catch (e) { /* ignore */ } if (back.parentNode) back.parentNode.removeChild(back); boxOpen = false; resolve(v); }
+      function onKey(e) { if (e.key === 'Escape') done(false); }
+      document.addEventListener('keydown', onKey);
+      function show(q, code) {
+        last = q; applied = code || '';
+        var cut = q.amount < q.list;
+        price.textContent = rs(q.amount) + ' / ' + q.days + ' din';
+        sub.textContent = cut ? 'Normal price ' + rs(q.list) + ' / ' + q.days + ' din' : (plan === 'kid' ? 'Kid mode ke liye. Classes alag plan hai.' : 'Sab classes ke liye. Kid mode alag plan hai.');
+        if (cut) { msg.style.color = '#157f3b'; msg.textContent = q.coupon === 'lock' ? 'Aapka coupon price chalu hai.' : 'Coupon lag gaya.'; }
+      }
+      function ask(code) {
+        var b = { plan: plan }; if (code) b.coupon = code;
+        return api('/api/pay/quote', b).then(function (q) { show(q, code); return true; }).catch(function (e) { msg.style.color = '#b42318'; msg.textContent = (e && e.message) || 'Kuch gadbad hui.'; return false; });
+      }
+      apply.addEventListener('click', function () {
+        var c = inp.value.trim(); if (!c) { msg.style.color = '#b42318'; msg.textContent = 'Pehle coupon code likho.'; return; }
+        apply.disabled = true; msg.style.color = '#555'; msg.textContent = 'Check ho raha hai...';
+        ask(c).then(function (ok) { apply.disabled = false; if (!ok && last) { applied = ''; } });
+      });
+      pay.addEventListener('click', function () { var c = applied; done(true); start({ plan: plan, coupon: c }).then(function () {}); });
+      close.addEventListener('click', function () { done(false); });
+      ask('').then(function (ok) { if (!ok) pay.disabled = true; });
+    });
+  }
+
+  g.OrbitPay = { start: start, checkout: checkout };
   // A payment that was made but not yet confirmed (tab closed, network lost) is confirmed again a few seconds after the app opens.
   if (load(PEND)) setTimeout(function () { if (!busy) pending().catch(function () {}); }, 8000);
 })(window);

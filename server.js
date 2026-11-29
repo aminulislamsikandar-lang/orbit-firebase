@@ -2161,6 +2161,7 @@ const payRoute = h => async (req, res) => {
   try { const r = await h({ uid: req.user && req.user.uid, body: req.body || {} }); res.status(r.status).json(r.body); }
   catch (e) { console.error('[pay] ' + (e && e.message)); res.status(500).json({ error: 'Kuch gadbad hui. Dobara try karo.' }); }
 };
+app.post('/api/pay/quote', payRoute(PAY.quote));   // the price box in the app: list price or coupon price, no payment is started
 app.post('/api/pay/order', payRoute(PAY.order));
 app.post('/api/pay/verify', payRoute(PAY.verify));
 
@@ -2197,9 +2198,35 @@ async function planStatus(req, seconds) {
   if (!plus) used = seconds > 0 ? await PLAN_USAGE.add(req.user.uid, seconds) : await PLAN_USAGE.get(req.user.uid);
   const pay = require('./pay-core').readConfig(process.env);
   return { on: true, plus, seconds: PLAN_CFG.seconds, used: Math.min(used, PLAN_CFG.seconds), left: plus ? null : Math.max(0, PLAN_CFG.seconds - used), chapters: PLAN_CFG.chapters, day: PLAN.istDay(Date.now()),
-    pay: { enabled: !!(pay.enabled && FSDB), rupees: Math.round((pay.amountPaise || 0) / 100), days: pay.days } };
+    pay: { enabled: !!(pay.enabled && FSDB), rupees: Math.round((pay.amountPaise || 0) / 100), kidRupees: Math.round((pay.kidAmountPaise || 0) / 100), days: pay.days } };
 }
 const PLANLIM = createLimiter(60, 60000);
+// ---- Kid plan free tier (kidplan-core.js, public/kidplan.js). Render env: KID_FREE_PLAN=on (default OFF), KID_FREE_SECONDS (default 600), KID_FREE_MODES (default alpha,abclv,numg).
+// The Kid plan is subscriptions/<uid>.kidUntil (Razorpay payment, plan "kid"); it does not open Classes and Classes does not open it. With KID_FREE_PLAN off the answer is { on:false } and nothing changes.
+const KIDPLAN = require('./kidplan-core.js'), KID_CFG = KIDPLAN.readConfig(process.env), KIDPLUS_CACHE = new Map();
+async function kidPlusOf(uid) {
+  const hit = KIDPLUS_CACHE.get(uid);
+  if (hit && Date.now() - hit.t < 15000) return hit.v;
+  let v = { plus: false, until: 0 };
+  try {
+    if (FSDB) { const d = await FSDB.collection('subscriptions').doc(uid).get(), u = d.exists ? (d.data() || {}).kidUntil : null, ms = u && typeof u.toMillis === 'function' ? u.toMillis() : 0; v = { plus: ms > Date.now(), until: ms }; }
+  } catch (e) { console.error('[kidplan] read failed: ' + e.message); }
+  if (KIDPLUS_CACHE.size > 5000) KIDPLUS_CACHE.clear();
+  KIDPLUS_CACHE.set(uid, { t: Date.now(), v });
+  return v;
+}
+app.post('/api/kidplan', async (req, res) => {
+  if (!KID_CFG.on) return res.json({ on: false });
+  if (PLANLIM.hit(rateKey(req))) return res.status(429).json({ error: 'Bahut zyada koshish. Thodi der baad dobara try karo.' });
+  try {
+    const uid = req.user.uid, secs = Math.max(0, Math.min(20, Math.floor(Number((req.body || {}).secs) || 0))), kp = await kidPlusOf(uid), admin = isAdminReq(req);
+    let used = 0;
+    if (!kp.plus && !admin) used = secs > 0 ? await PLAN_USAGE.add('k_' + uid, secs) : await PLAN_USAGE.get('k_' + uid);
+    const d = KIDPLAN.decide({ cfg: KID_CFG, plus: kp.plus, admin, used }), pay = require('./pay-core').readConfig(process.env);
+    res.json({ on: true, plus: !d.limited, until: kp.until, seconds: KID_CFG.seconds, left: d.left, modes: KID_CFG.modes,
+      pay: { enabled: !!(pay.enabled && FSDB), kidRupees: Math.round((pay.kidAmountPaise || 0) / 100), days: pay.days } });
+  } catch (e) { console.error('[kidplan] ' + e.message); res.status(503).json({ code: 'kidplan_unavailable', error: 'Server abhi thoda busy hai. Thodi der baad dobara try karo.' }); }
+});
 const planRoute = tick => async (req, res) => {
   if (PLANLIM.hit(rateKey(req))) return res.status(429).json({ error: 'Thoda ruko, bahut zyada requests.' });
   try { res.json(await planStatus(req, tick ? Number((req.body || {}).seconds) || 0 : 0)); }
