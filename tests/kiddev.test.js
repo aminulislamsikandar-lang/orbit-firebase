@@ -149,10 +149,12 @@ async function boot(db, uid, { role } = {}) {
   t('asm: "Apple \u2014 sentence" translates the sentence and keeps the word', KD.asm('Apple \u2014 ye kis letter se shuru hota hai?', A).startsWith('Apple \u2014 ') && !/shuru/.test(KD.asm('Apple \u2014 ye kis letter se shuru hota hai?', A)));
   t('asm: unknown text, single letters and numbers give null (left alone)', KD.asm('Hello there friend', A) === null && KD.asm('B', A) === null && KD.asm('12', A) === null && KD.asm('', A) === null);
   t('asm: no Assamese text still contains the old Roman words of its key (every value has Assamese letters)', Object.entries(A.TEXT).every(([k, v]) => /[\u0980-\u09ff]/.test(v)));
+  t('asm: the Bengali "সাথে বলো" chips get the Assamese "লগত কোৱা" form (incl. the picture one)', KD.asm('\u099b\u09ac\u09bf\u09f0\u09c7 \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb', A) === '\u099b\u09ac\u09bf\u09f0 \u09b2\u0997\u09a4 \u0995\u09cb\u09f1\u09be' && KD.asm('\u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb', A) === '\u09b2\u0997\u09a4 \u0995\u09cb\u09f1\u09be');
+  t('asm: no Assamese text in the word list still uses the Bengali words সাথে / বলো', !Object.values(A.TEXT).some(v => /\u09b8\u09be\u09a5\u09c7|\u09ac\u09b2\u09cb/.test(v)));
   t('asm: no key or value is empty, no value equals its key', Object.entries(A.TEXT).every(([k, v]) => k && v && k !== v));
   {
     const ad = dev.d, names = [...ad.querySelectorAll('#kdIn [data-bl=mode]')].map(b => b.textContent.trim());
-    t('the tile (chip) names are Assamese now', names.length >= 10 && !names.some(n => /Table|Poem|Games|Levels|Ginti|Jahaz|A se Z/.test(n)) && names.every(n => /[\u0980-\u09ff]/.test(n)), names.join('|'));
+    t('the tile (chip) names are Assamese now', names.length >= 10 && !names.some(n => /Table|Poem|Games|Levels|Ginti|Jahaz|A se Z|\u09b8\u09be\u09a5\u09c7|\u09ac\u09b2\u09cb/.test(n)) && names.every(n => /[\u0980-\u09ff]/.test(n)), names.join('|'));
     t('the chips keep their real ids (data-v) so Bolo still works', chips(ad) === real.chips);
     t('the instructions on the screen are Assamese (no old Roman sentence is left in the Bolo area)', !/Mic dabao|Kya bolna|Parent ke liye/.test(ad.querySelector('#kdIn').textContent));
     t('aria-labels are Assamese too', !ad.querySelector('#kdIn [aria-label="Kya bolna hai"]'));

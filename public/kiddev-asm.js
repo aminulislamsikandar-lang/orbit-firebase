@@ -7,11 +7,13 @@
 (function (g) {
   'use strict';
   var TEXT = {
+    // ---- the chips (tile names) whose OLD names are already in Bengali script ("সাথে বলো" is Bengali; the Assamese is "লগত কোৱা")
+    'সাথে বলো': 'লগত কোৱা', 'স্বৰ সাথে বলো': 'স্বৰৰ লগত কোৱা', 'A–Z সাথে বলো': 'A–Z ৰ লগত কোৱা', 'ছবিৰে সাথে বলো': 'ছবিৰ লগত কোৱা',
     // ---- the chips (tile names)
     'A se Z': 'A ৰ পৰা Z', 'Table': 'নামতা', 'Poem': 'কবিতা', 'ABC Games': 'ABC খেল', 'ABC Levels': 'ABC স্তৰ', '123 Games': '123 খেল', '123 Levels': '123 স্তৰ',
     '123 Ginti': '123 গণনা', 'Suno Game': 'শুনা খেল', 'Jahaz': 'জাহাজ', 'Orbit Jahaz': 'অৰবিট জাহাজ', 'Bolo': 'কোৱা',
     'Kya bolna hai': 'কি ক\'ব লাগে', 'Kiska table?': 'কাৰ নামতা?', 'Kaun si poem?': 'কোনটো কবিতা?', 'Kaun si poem': 'কোনটো কবিতা',
-    'A se Z saath me bolo · English letters': 'A ৰ পৰা Z সাথে বলো · ইংৰাজী আখৰ', 'ক – কল (kal · banana)': 'ক – কল (কল · কলগছৰ ফল)',
+    'A se Z saath me bolo · English letters': 'A ৰ পৰা Z ৰ লগত কোৱা · ইংৰাজী আখৰ', 'ক – কল (kal · banana)': 'ক – কল (কল · কলগছৰ ফল)',
     // ---- speaking screens
     'Mic dabao aur bolo': 'মাইক টিপি কোৱা', 'Mic dabao aur bolo (AI check karega)': 'মাইক টিপি কোৱা (AI-এ পৰীক্ষা কৰিব)', 'Mic dabao aur letter bolo': 'মাইক টিপি আখৰটো কোৱা',
     'Mic dabao aur bolo: letter aur shabd, jaise "ক, কল"': 'মাইক টিপি কোৱা: আখৰ আৰু শব্দ, যেনে "ক, কল"',
@@ -28,7 +30,7 @@
     'Awaaz load nahi hui. Internet check karke dobara Sunao dabao.': 'মাত লোড নহ\'ল। ইণ্টাৰনেট চাই আকৌ শুনাওক টিপা।',
     'Is browser mein sunne ka feature nahi hai. Chrome ya Edge use karo, ya neeche khud check karo.': 'এই ব্ৰাউজাৰত শুনাৰ সুবিধা নাই। Chrome বা Edge ব্যৱহাৰ কৰা, নহলে তলত নিজে পৰীক্ষা কৰা।',
     'Parent ne mic band kiya hai. Parent section se allow karo.': 'অভিভাৱকে মাইক বন্ধ কৰিছে। অভিভাৱকৰ অংশৰ পৰা অনুমতি দিয়া।',
-    'Recording parent ki ijazat se chalti hai. Neeche "Parent ke liye" kholo aur "Saath me bolo" ka tick lagao.': 'ৰেকৰ্ডিং অভিভাৱকৰ অনুমতিৰে চলে। তলত "অভিভাৱকৰ বাবে" খোলা আৰু "সাথে বলো"ৰ টিক দিয়া।',
+    'Recording parent ki ijazat se chalti hai. Neeche "Parent ke liye" kholo aur "Saath me bolo" ka tick lagao.': 'ৰেকৰ্ডিং অভিভাৱকৰ অনুমতিৰে চলে। তলত "অভিভাৱকৰ বাবে" খোলা আৰু "লগত কোৱা"ৰ টিক দিয়া।',
     'Browser Assamese awaaz nahi pakad paa raha. Neeche "Maine bol diya" dabao.': 'ব্ৰাউজাৰে অসমীয়া মাত ধৰিব পৰা নাই। তলত "মই কৈ দিলোঁ" টিপা।',
     'Browser ne mic ki ijazat nahi di. Address bar mein mic allow karo.': 'ব্ৰাউজাৰে মাইকৰ অনুমতি দিয়া নাই। Address bar-ত মাইক allow কৰা।',
     'Mic nahi mila. Phone ka mic check karo.': 'মাইক পোৱা নগ\'ল। ফোনৰ মাইক পৰীক্ষা কৰা।', 'Mic shuru nahi ho paya. Dobara try karo.': 'মাইক আৰম্ভ নহ\'ল। আকৌ চেষ্টা কৰা।',
@@ -45,7 +47,7 @@
     'Orbit awaaz record ya save nahi karta, na bheje hua text. Sirf "sahi / dobara" ke nishaan, time aur ye settings is phone par rehti hain. Chrome mein sunne ka kaam browser ki voice service karti hai, isliye internet chahiye.':
       'Orbit-এ মাত ৰেকৰ্ড বা save নকৰে, আৰু কোৱা কথাৰ লিখাও নৰখে। কেৱল "শুদ্ধ / আকৌ"ৰ চিন, সময় আৰু এই setting-বোৰ এই ফোনতে থাকে। Chrome-ত শুনাৰ কাম ব্ৰাউজাৰৰ voice service-এ কৰে, সেয়েহে ইণ্টাৰনেট লাগে।',
     'Aaj Bolo chala': 'আজি Bolo চলিছে', 'Roz ki limit': 'দৈনিক সীমা', 'Mic allow hai (parent ki ijazat)': 'মাইক অনুমতি আছে (অভিভাৱকৰ অনুমতি)',
-    'Saath me bolo: awaaz kitni tez chahiye': 'সাথে বলো: মাত কিমান জোৰ লাগে', 'Aaj boli gayi cheezein': 'আজি কোৱা বস্তুবোৰ', 'Sahi': 'শুদ্ধ', 'Dobara karni hain': 'আকৌ কৰিব লাগে',
+    'Saath me bolo: awaaz kitni tez chahiye': 'লগত কোৱা: মাত কিমান জোৰ লাগে', 'Aaj boli gayi cheezein': 'আজি কোৱা বস্তুবোৰ', 'Sahi': 'শুদ্ধ', 'Dobara karni hain': 'আকৌ কৰিব লাগে',
     'Ab tak sahi (sab mode)': 'এতিয়ালৈকে শুদ্ধ (সকলো)', 'Parent PIN (optional): bachha limit na badal sake': 'অভিভাৱকৰ PIN (ইচ্ছাধীন): শিশুৱে সীমা সলনি কৰিব নোৱাৰিবলৈ',
     'PIN lagao': 'PIN লগাওক', '4 number': '৪ টা সংখ্যা', 'PIN 4 numbers ka hona chahiye.': 'PIN ৪ টা সংখ্যাৰ হ\'ব লাগিব।', 'PIN galat hai.': 'PIN ভুল।', 'PIN lag gaya.': 'PIN লাগিল।',
     'PIN hata diya.': 'PIN আঁতৰোৱা হ\'ল।', 'Is browser mein PIN support nahi hai.': 'এই ব্ৰাউজাৰত PIN চলে নহয়।',

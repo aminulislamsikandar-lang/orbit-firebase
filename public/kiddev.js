@@ -49,7 +49,7 @@
     return null;
   }
   var ATTRS = ['aria-label', 'title', 'placeholder'];
-  var LATIN = /[A-Za-z]{2,}/;
+  var LATIN = /[A-Za-z]{2,}/, BENGALI = /[\u0980-\u09FF]/;
   function swapAll(root) {
     if (!root || !doc) return [];
     var FX = g.KIDDEV_FX, rest = {}, n, w = doc.createTreeWalker(root, 4), nodes = [], els = root.querySelectorAll('[aria-label],[title],[placeholder]'), i, j;
@@ -61,11 +61,11 @@
       var raw = n.nodeValue, sq = squeeze(raw), rec = origOf.get(n), o;
       if (rec && rec.t === sq) o = rec.o;   // this node still shows the Assamese text we put there: the old Roman text is what counts for the sound / reward cues
       else {
-        if (!sq || !LATIN.test(sq)) continue;
+        if (!sq || !(LATIN.test(sq) || BENGALI.test(sq))) continue;   // a few old names are already in Bengali script and need the Assamese form
         o = sq;
         var a = asm(sq);
         if (a != null && a !== sq) { n.nodeValue = raw.replace(/^(\s*)[\s\S]*?(\s*)$/, function (_, l, r) { return l + a + r; }); origOf.set(n, { o: sq, t: squeeze(a) }); }
-        else rest[sq] = 1;
+        else if (LATIN.test(sq)) rest[sq] = 1;
       }
       if (FX) FX.seen(o);
     }
