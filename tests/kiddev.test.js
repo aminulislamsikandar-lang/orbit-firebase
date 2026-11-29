@@ -151,6 +151,7 @@ async function boot(db, uid, { role } = {}) {
   t('asm: no Assamese text still contains the old Roman words of its key (every value has Assamese letters)', Object.entries(A.TEXT).every(([k, v]) => /[\u0980-\u09ff]/.test(v)));
   t('asm: the Bengali "সাথে বলো" chips get the Assamese "লগত কোৱা" form (incl. the picture one)', KD.asm('\u099b\u09ac\u09bf\u09f0\u09c7 \u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb', A) === '\u099b\u09ac\u09bf\u09f0 \u09b2\u0997\u09a4 \u0995\u09cb\u09f1\u09be' && KD.asm('\u09b8\u09be\u09a5\u09c7 \u09ac\u09b2\u09cb', A) === '\u09b2\u0997\u09a4 \u0995\u09cb\u09f1\u09be');
   t('asm: no Assamese text in the word list still uses the Bengali words সাথে / বলো', !Object.values(A.TEXT).some(v => /\u09b8\u09be\u09a5\u09c7|\u09ac\u09b2\u09cb/.test(v)));
+  t('asm: Jod / Bejod are Assamese (যুগ্ম / অযুগ্ম) and the Score line keeps its numbers', KD.asm('Jod', A) === '\u09af\u09c1\u0997\u09cd\u09ae' && KD.asm('Bejod', A) === '\u0985\u09af\u09c1\u0997\u09cd\u09ae' && /0 \/ 8$/.test(KD.asm('Score 0 / 8', A)) && !/Jod|bejod/i.test(KD.asm('Jod (even) hai ya bejod (odd)?', A)));
   t('asm: no key or value is empty, no value equals its key', Object.entries(A.TEXT).every(([k, v]) => k && v && k !== v));
   {
     const ad = dev.d, names = [...ad.querySelectorAll('#kdIn [data-bl=mode]')].map(b => b.textContent.trim());
@@ -189,13 +190,14 @@ async function boot(db, uid, { role } = {}) {
     t('the top bar has a star counter and a music button (SVG icons, no emoji)', !!d2.querySelector('#kdStars svg') && !!d2.querySelector('#kdMusic svg') && !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(d2.querySelector('.kd-top').textContent));
     const s0 = star0(), inn2 = d2.querySelector('#kdIn');
     const say = txt0 => { const p = doc2.createElement('p'); p.className = 'fx-test'; p.textContent = txt0; inn2.appendChild(p); dev.w.KIDDEV.measure(); return p; };
-    const cards = () => d2.querySelectorAll('#kdFx .kdfx-card').length;
+    const cards = () => d2.querySelectorAll('#kdSlot .kdfx-card').length;
     const old = say('Sahi bola: Z'); await tick(60);
     t('a message that appears gives one star at once', star0() === s0 + 1 && fx.stars() === s0 + 1, star0() + ' vs ' + s0);
     dev.w.KIDDEV.measure(); dev.w.KIDDEV.measure(); await tick(60);
     t('the same message staying on screen gives no second star', star0() === s0 + 1);
     await tick(450);
-    t('one pop-up card is shown, and it takes no taps', cards() === 1 && dev.w.getComputedStyle(d2.querySelector('#kdFx')).pointerEvents === 'none');
+    t('the card sits in its own slot between the top bar and the content (not over it)', (() => { const k = d2.querySelector('#kd'), kids = [...k.children].map(c => c.id || c.className); return kids.indexOf('kd-top') < kids.indexOf('kdSlot') && kids.indexOf('kdSlot') < kids.indexOf('kdMid') && !d2.querySelector('#kdSlot').closest('#kdMid'); })());
+    t('one pop-up card is shown, and it takes no taps', cards() === 1 && dev.w.getComputedStyle(d2.querySelector('#kdSlot')).pointerEvents === 'none');
     old.remove();
     // two more cues while the first card is up: they wait, never overlap
     let maxCards = 0; const sample = setInterval(() => { maxCards = Math.max(maxCards, cards()); }, 40);
@@ -203,13 +205,16 @@ async function boot(db, uid, { role } = {}) {
     clearInterval(sample);
     t('cards never overlap: never more than one on screen', maxCards === 1, 'max=' + maxCards);
     t('a level cue gives 3 stars', star0() === s0 + 4, star0() + ' vs ' + (s0 + 4));
-    // quiet rule: while the mic is on, nothing is shown
+    // quiet rule: while the mic is on the card still shows at once, but no sound is played (and none is delayed)
     const mic = doc2.createElement('button'); mic.className = 'bl-mic on'; inn2.appendChild(mic);
     await tick(3200);
-    say('Sahi bola: Y'); await tick(700);
-    t('quiet rule: with the mic on no pop-up is shown (the star still counts)', cards() === 0 && star0() === s0 + 5 && fx.quiet() === false);
-    mic.remove(); await tick(500);
-    t('...and the waiting pop-up comes when the mic is off', cards() === 1);
+    const sk0 = fx.stats.skipped, pl0 = fx.stats.played;
+    say('Sahi bola: Y'); await tick(120);
+    t('with the mic on the pop-up still shows at once, the star counts', cards() === 1 && star0() === s0 + 5 && fx.quiet() === false, 'cards=' + cards() + ' stars=' + star0() + ' s0=' + s0 + ' quiet=' + fx.quiet() + ' queued=' + fx.queued() + ' active=' + fx.active() + ' slot=' + (d2.querySelector('#kdSlot') || {}).outerHTML);
+    t('...but its sound is skipped, not played and not delayed', fx.stats.skipped === sk0 + 1 && fx.stats.played === pl0);
+    mic.remove(); await tick(1800);
+    say('Sahi bola: X'); await tick(120);
+    t('with the mic off the sound is played with the card', fx.stats.played === pl0 + 1 && cards() === 1);
     // music button
     const m0 = d2.querySelector('#kdMusic').getAttribute('aria-pressed'); dev.click('#kdMusic'); await tick(40);
     t('the music button switches music on/off and is not a tap', d2.querySelector('#kdMusic').getAttribute('aria-pressed') !== m0);
@@ -218,6 +223,29 @@ async function boot(db, uid, { role } = {}) {
   }
   t('fx: stored only under its own key', !!dev.w.localStorage.getItem('orbit_kiddev_fx_v1') && dev.w.localStorage.getItem('orbit_kidrole_v1_kd2') === null);
   t('index.html loads kiddev-fx.js before kiddev.js and the service worker caches it', read('public/index.html').indexOf('kiddev-fx.js') < read('public/index.html').indexOf('src="/kiddev.js"') && /'\/kiddev-fx\.js'/.test(read('public/sw.js')));
+
+  // ---- every Hinglish text of the games has an Assamese form ----
+  {
+    const files = 'abcgames.js abclevels.js numcore.js numgames.js numlevels.js numcount.js sunogame.js swarborno.js'.split(' '), missing = [];
+    for (const f of files) {
+      const src = read('public/' + f);
+      for (const m of src.matchAll(/N\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'/g)) {
+        const hi = m[1].replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\'/g, "'");
+        if (/[A-Za-z]{2,}/.test(hi) && KD.asm(hi, A) === null) missing.push(f + ': ' + hi);
+      }
+    }
+    t('every Hinglish text the games draw has an Assamese form (none missing)', missing.length === 0, missing.slice(0, 6).join(' | '));
+    t('Even / Odd: Jod and Bejod read যুগ্ম and অযুগ্ম', KD.asm('Jod', A) === 'যুগ্ম' && KD.asm('Bejod', A) === 'অযুগ্ম' && /যুগ্ম/.test(KD.asm('Jod (even) hai ya bejod (odd)?', A)) && /যুগ্ম/.test(KD.asm('Jod ya Bejod', A)));
+    t('score, moves, time and lives lines keep their numbers', KD.asm('Score 3 / 8', A).endsWith('3 / 8') && KD.asm('Chaal 4', A).endsWith('4') && KD.asm('★ 2 · Time 17', A).endsWith('17') && KD.asm('Jaan 3', A).endsWith('3'));
+    t('a text of two sentences: both are translated', !/Saath mein|Jeebh/.test(KD.asm(': Jeebh ki nok mudkar upar taalu ko chhoti hai. Saath mein hawa naak se bhi jati hai', A)));
+  }
+  {
+    const qa = FX.makeQueue(); qa.push({ kind: 'good' }, 0); const first = qa.pull(10, true); qa.push({ kind: 'level' }, 2000);
+    t('queue: a level card replaces a lesser card at once (still one at a time)', first.kind === 'good' && qa.pull(1100, true).kind === 'level');
+    const qb = FX.makeQueue(); qb.push({ kind: 'level' }, 0); qb.pull(10, true); qb.push({ kind: 'good' }, 2000);
+    t('queue: a lesser card never replaces a more important one', qb.pull(1100, true) === null);
+    qb.done(); t('queue: when the card is over the next one comes with no gap', qb.pull(1200, true).kind === 'good');
+  }
 
   // ---- developer panel ----
   dev.click('#kdTool'); await tick(30);

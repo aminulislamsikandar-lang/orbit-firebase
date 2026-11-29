@@ -6,10 +6,11 @@
  *
  * Nothing may interrupt or overlap anything else:
  *   - ONE pop-up at a time (a queue, at most 3 waiting; the least important is dropped first; the same kind never repeats within 1.5 s).
- *   - The pop-up is a banner over the TOP BAR only (never over the tiles, the mic or any button) and never takes a tap (pointer-events:none).
+ *   - The pop-up card sits in its own slot in the MIDDLE-TOP of the frame (between the top bar and the content); the content is made a little smaller to give it
+ *     room, so the card never covers anything. It never takes a tap and it is shown at once.
  *   - ONE sound at a time, made with the Web Audio API (no files, no network). Music and effects are never played together: the music is faded out for an effect.
- *   - QUIET rule: no sound and no pop-up while the child's mic is listening or a recording runs, while any voice / audio / video plays, while the Jahaz game is open
- *     or the page is hidden. They wait (a waiting effect is dropped after 8 s), so the recogniser never hears Orbit's own sounds.
+ *   - QUIET rule: no SOUND (the card still shows at once, a skipped sound is not delayed) while the child's mic is listening or a recording runs, while any voice / audio / video plays, while the Jahaz game is open
+ *   or the page is hidden, so the recogniser never hears Orbit's own sounds.
  *   - Stars are counted at once; only the pop-up waits.
  * Stored (this phone only): orbit_kiddev_fx_v1 = { stars, music }.
  */
@@ -51,15 +52,17 @@
         return true;
       },
       // the cue to show now, or null: never while one is on screen, never when it is not quiet
+      // the cue to show now, or null. Never while one is on screen, EXCEPT that a more important cue (a level, a badge) takes the place of a lesser one at once
+      // (still one at a time); never when `quiet` is false.
       pull: function (now, quiet) {
         q = q.filter(function (c) { return now - c.at < STALE; });
-        if (cur && now < cur.until) return null;
-        cur = null;
         if (!quiet || !q.length) return null;
         var b = 0; for (var i = 1; i < q.length; i++) if (PRIO[q[i].kind] > PRIO[q[b].kind]) b = i;
-        var c = q.splice(b, 1)[0]; cur = { cue: c, until: now + (MS[c.kind] || 1500) + GAP };
+        if (cur && now < cur.until && PRIO[q[b].kind] <= PRIO[cur.cue.kind]) return null;
+        var c = q.splice(b, 1)[0]; cur = { cue: c, until: now + (MS[c.kind] || 1500) };
         return c;
       },
+      done: function () { cur = null; },
       busy: function (now) { return !!(cur && now < cur.until); },
       size: function () { return q.length; }
     };
@@ -142,29 +145,46 @@
     note: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.2l8-1.7v7.8A3.5 3.5 0 1 0 21 16.5V2z"/></svg>',
     again: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg>'
   };
-  // The pop-up is a banner that covers ONLY the top bar for a moment (never the child's tiles, mic or buttons); it takes no taps, so the bar's buttons still work under it.
-  var CSS = '#kdFx{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:53px;pointer-events:none;z-index:2500;overflow:hidden}' +
-    '.kdfx-card{pointer-events:none;box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px;background:var(--bg,#fff);color:var(--tx,#222);border-bottom:3px solid var(--fc,#2eaa64);animation:kdfxin .28s ease-out both}' +
-    '.kdfx-card.out{animation:kdfxout .25s ease-in both}' +
-    '.kdfx-ic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fc,#2eaa64);color:#fff}' +
+  // The pop-up is a card in its own slot (#kdSlot, made by kiddev.js) between the top bar and the content. While a card is on, the slot gets height and the frame
+  // shrinks the content a little to make room, so the card never covers anything. It takes no taps. The slot is re-made by kiddev.js on every draw, so the card
+  // is described here as a string (slotHTML) as well and put back at once after a redraw.
+  var CSS = '.kd-slot{flex:0 0 auto;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;pointer-events:none}.kd-slot[data-on="1"]{height:64px}' +
+    '.kdfx-card{pointer-events:none;box-sizing:border-box;max-width:94%;display:flex;align-items:center;gap:12px;padding:6px 18px 6px 8px;border-radius:99px;background:var(--card,#fff);color:var(--tx,#222);border:3px solid var(--fc,#2eaa64);box-shadow:0 6px 16px rgba(0,0,0,.16);animation:kdfxin .2s ease-out both}' +
+    '.kdfx-card.still{animation:none}' +
+    '.kdfx-ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fc,#2eaa64);color:#fff}' +
     '.kdfx-ic svg{width:22px;height:22px}' +
-    '.kdfx-card b{font-size:18px;line-height:1.1;white-space:nowrap}.kdfx-card span.s{font-size:15px;font-weight:800;color:var(--fc,#2eaa64);white-space:nowrap;border:2px solid var(--fc,#2eaa64);border-radius:99px;padding:2px 10px}' +
-    '.kdfx-card.level b,.kdfx-card.badge b{font-size:19px}' +
-    '@keyframes kdfxin{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}@keyframes kdfxout{to{opacity:0;transform:translateY(-100%)}}' +
-    '@media (prefers-reduced-motion:reduce){.kdfx-card,.kdfx-card.out{animation:none}}';
-  function layer() {
-    if (!doc) return null;
-    var el = doc.getElementById('kdFx');
-    if (!el) {
-      var s = doc.createElement('style'); s.id = 'kdFxSty'; s.textContent = CSS; doc.head.appendChild(s);
-      el = doc.createElement('div'); el.id = 'kdFx'; el.setAttribute('aria-live', 'polite'); doc.body.appendChild(el);
-    }
-    return el;
+    '.kdfx-card b{font-size:18px;line-height:1.1;white-space:nowrap}.kdfx-card span.s{font-size:15px;font-weight:800;color:var(--fc,#2eaa64);white-space:nowrap}' +
+    '@keyframes kdfxin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}' +
+    '@media (prefers-reduced-motion:reduce){.kdfx-card{animation:none}}';
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function injectCss() {
+    if (!doc || doc.getElementById('kdFxSty')) return;
+    var s = doc.createElement('style'); s.id = 'kdFxSty'; s.textContent = CSS; doc.head.appendChild(s);
+  }
+  var active = null;   // { cue, until }: the card that is on screen now
+  function cardHTML(cue, still) {
+    var ico = cue.kind === 'try' ? SVGS.again : cue.kind === 'badge' ? SVGS.medal : SVGS.star;
+    return '<div class="kdfx-card ' + esc(cue.kind) + (still ? ' still' : '') + '" style="--fc:' + esc(cue.color) + '"><span class="kdfx-ic">' + ico + '</span><b>' + esc(cue.title) + '</b><span class="s">' + esc(cue.line) + '</span></div>';
+  }
+  // kiddev.js puts this between the top bar and the content on every draw
+  function slotHTML() {
+    injectCss();
+    return '<div class="kd-slot" id="kdSlot" aria-live="polite" data-on="' + (active ? '1' : '0') + '">' + (active ? cardHTML(active.cue, true) : '') + '</div>';
+  }
+  function paintSlot(animate) {
+    var sl = doc && doc.getElementById('kdSlot'); if (!sl) return;
+    var on = active ? '1' : '0', has = !!sl.firstChild;
+    if (sl.getAttribute('data-on') === on && has === !!active) return;
+    sl.setAttribute('data-on', on);
+    // the card is built from its parts (no innerHTML); the slot is the only thing that moves the layout
+    while (sl.firstChild) sl.removeChild(sl.firstChild);
+    if (active) sl.appendChild(buildCard(active.cue, !animate));
+    if (g.KIDDEV && g.KIDDEV.measure) g.KIDDEV.measure();   // the content takes the room the slot gives or takes
   }
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // the icon as a real SVG element, built from the SVGS strings above without innerHTML (only path / circle shapes are used)
   function svgEl(str) {
-    var NS = 'http://www.w3.org/2000/svg', root = doc.createElementNS(NS, 'svg'), re = /<(path|circle)\s([^>]*?)\/>/g, m, ar, a2;
+    var NS = 'http://www.w3.org/2000/svg', root = doc.createElementNS(NS, 'svg'), re = /<(path|circle)\s([^>]*?)\/>/g, m, ar;
     root.setAttribute('viewBox', '0 0 24 24'); root.setAttribute('width', '24'); root.setAttribute('height', '24'); root.setAttribute('aria-hidden', 'true');
     while ((m = re.exec(str))) {
       var e = doc.createElementNS(NS, m[1]), at = /([\w-]+)="([^"]*)"/g;
@@ -173,19 +193,20 @@
     }
     return root;
   }
-  function show(cue) {
-    var L = layer(); if (!L) return;
-    while (L.firstChild) L.removeChild(L.firstChild);   // never two cards: the queue only pulls when the last one is over
-    var card = el('div', 'kdfx-card ' + cue.kind), ic = el('span', 'kdfx-ic'), box = el('div');
-    var svg = cue.kind === 'try' ? SVGS.again : cue.kind === 'badge' ? SVGS.medal : SVGS.star;
-    ic.appendChild(svgEl(svg));
-    box.appendChild(el('b', '', cue.title));
-    card.style.setProperty('--fc', cue.color); card.appendChild(ic); card.appendChild(box); card.appendChild(el('span', 's', cue.line)); L.appendChild(card);
-    if (popTimer) g.clearTimeout(popTimer);
-    popTimer = g.setTimeout(function () { card.className += ' out'; popTimer = g.setTimeout(function () { if (card.parentNode) card.parentNode.removeChild(card); popTimer = 0; }, 260); }, (MS[cue.kind] || 1500) - 250);
-    sfx(cue.kind);
+  function buildCard(cue, still) {
+    var card = el('div', 'kdfx-card ' + cue.kind + (still ? ' still' : '')), ic = el('span', 'kdfx-ic');
+    ic.appendChild(svgEl(cue.kind === 'try' ? SVGS.again : cue.kind === 'badge' ? SVGS.medal : SVGS.star));
+    card.style.setProperty('--fc', cue.color); card.appendChild(ic); card.appendChild(el('b', '', cue.title)); card.appendChild(el('span', 's', cue.line));
+    return card;
   }
-  function hideAll() { var L = doc && doc.getElementById('kdFx'); if (L) while (L.firstChild) L.removeChild(L.firstChild); if (popTimer) { g.clearTimeout(popTimer); popTimer = 0; } }
+  var stats = { played: 0, skipped: 0 };
+  // The card is shown at once. Only the SOUND obeys the quiet rule (and is skipped, never delayed, when it is not quiet).
+  function show(cue) {
+    active = { cue: cue, until: now() + (MS[cue.kind] || 1500) };
+    paintSlot(true);
+    if (quiet()) { stats.played++; sfx(cue.kind); } else stats.skipped++;
+  }
+  function hideAll() { active = null; Q.done(); paintSlot(false); }
 
   // ---------- the loop ----------
   function mkCue(kind, extra) {
@@ -204,6 +225,7 @@
     var b = add ? badgeFor(from, st.stars) : null;
     if (b) Q.push(mkCue('badge', b), now() + 1600);   // later than the cue above, so the dedupe never swallows it
     paint();
+    g.setTimeout(tick, 0);   // the card does not wait for the next 250 ms beat
   }
   function paint() {
     if (!doc) return;
@@ -212,11 +234,13 @@
   }
   function tick() {
     if (!doc) return;
-    if (!doc.getElementById('kd')) { hideAll(); musicStop(); return; }
+    if (!doc.getElementById('kd')) { active = null; musicStop(); return; }
     var q = quiet(), t = now();
-    if (q) { var c = Q.pull(t, true); if (c) show(c); }
-    // music only when it is calm: nothing queued, no effect playing, the child is not speaking
-    if (st.music && q && !Q.busy(t) && Q.size() === 0 && t > sfxUntil) musicStart(); else musicStop();
+    if (active && t >= active.until) hideAll();
+    var c = Q.pull(t, true); if (c) show(c);   // a lesser card on screen is replaced at once by a level / badge card
+    if (active) paintSlot(false);   // a redraw of the page made a new empty slot: put the card back
+    // music only when it is calm: nothing queued, no card or effect now, the child is not speaking
+    if (st.music && q && !active && Q.size() === 0 && t > sfxUntil) musicStart(); else musicStop();
     paint();
   }
   function start() { load(); if (!timer && doc) timer = g.setInterval(tick, 250); }
@@ -236,7 +260,7 @@
   function starsHTML() { load(); return '<span class="kd-pill" id="kdStars" style="display:inline-flex;align-items:center;gap:4px;color:#f59e0b">' + SVGS.star.replace('width="22" height="22"', 'width="18" height="18"') + '<b id="kdStarN" style="color:var(--tx);flex:none;font-size:14px">' + st.stars + '</b></span>'; }
   function musicHTML() { load(); return '<button class="kd-ic" id="kdMusic" data-act="kdmusic" data-dev="1" aria-label="সংগীত" aria-pressed="' + (st.music ? 'true' : 'false') + '" style="opacity:' + (st.music ? 1 : .45) + '">' + SVGS.note.replace('width="22" height="22"', 'width="20" height="20"') + '</button>'; }
 
-  var api = { classify: classify, badgeFor: badgeFor, makeQueue: makeQueue, BADGES: BADGES, open: open, seen: seen, sweepDone: sweepDone, unlock: unlock, toggleMusic: toggleMusic, starsHTML: starsHTML, musicHTML: musicHTML,
+  var api = { classify: classify, badgeFor: badgeFor, makeQueue: makeQueue, BADGES: BADGES, open: open, seen: seen, sweepDone: sweepDone, unlock: unlock, toggleMusic: toggleMusic, starsHTML: starsHTML, slotHTML: slotHTML, stats: stats, queued: function () { return Q.size(); }, active: function () { return !!active; }, musicHTML: musicHTML,
     stars: function () { load(); return st.stars; }, quiet: quiet, tick: tick, _reward: reward };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (g && g.document) g.KIDDEV_FX = api;

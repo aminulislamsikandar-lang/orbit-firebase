@@ -41,6 +41,14 @@
     if (!d || !s) return null;
     if (Object.prototype.hasOwnProperty.call(d.TEXT, s)) return d.TEXT[s];
     var look = function (x) { var r = asm(x, d); return r == null ? x : r; };
+    // the same sentence with / without its full stop, and a text made of several sentences (each is translated, the rest stays)
+    var alt = /[.!?]$/.test(s) ? s.slice(0, -1) : s + '.';
+    if (alt !== s && Object.prototype.hasOwnProperty.call(d.TEXT, alt)) return d.TEXT[alt];
+    var sent = (s.match(/[^.!?]+[.!?]*/g) || []).map(squeeze).filter(Boolean);   // (no look-behind: older iPhones cannot read it)
+    if (sent.length > 1) {
+      var got = 0, outp = sent.map(function (x) { var r = asm(x, d); if (r != null) got++; return r == null ? x : r; });
+      if (got) return outp.join(' ');
+    }
     for (var i = 0; i < d.PARTS.length; i++) {
       var m = d.PARTS[i][0].exec(s); if (!m) continue;
       var to = d.PARTS[i][1], out = typeof to === 'function' ? to(m, look) : s.replace(d.PARTS[i][0], to);
@@ -195,7 +203,7 @@
       '<div class="kd-top"><button class="kd-ic" data-act="kiddevback" aria-label="Wapas">&larr;</button><b>Kid for developer</b>' +
       (g.KIDDEV_FX ? g.KIDDEV_FX.starsHTML() + g.KIDDEV_FX.musicHTML() : '') + '<span class="kd-pill" id="kdTaps">' + taps + (taps === 1 ? ' tap' : ' taps') + '</span>' +
       '<button class="kd-ic" id="kdTool" data-act="kdpanel" data-dev="1" aria-label="Developer panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div>' +
-      '<div class="kd-mid" id="kdMid"><div id="kdBox"><div id="kdIn">' + kidContent() + '</div></div>' + (panel ? panelHTML() : '') + '</div></div>';
+      (g.KIDDEV_FX ? g.KIDDEV_FX.slotHTML() : '') + '<div class="kd-mid" id="kdMid"><div id="kdBox"><div id="kdIn">' + kidContent() + '</div></div>' + (panel ? panelHTML() : '') + '</div></div>';
   }
 
   var api = { html: html, asm: asm, fitScale: fitScale, MIN: MIN, taps: function () { return taps; }, scale: function () { return scale; }, measure: measure };

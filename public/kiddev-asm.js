@@ -80,10 +80,27 @@
     'Tap in Order': 'ক্ৰমত টিপা', '1 se 9 tak jaldi se order mein dabao.': '1 ৰ পৰা 9 লৈকে লৰালৰিকৈ ক্ৰমত টিপা।', 'Fast Math': 'দ্ৰুত অংক', '30 second mein jitne sahi jawab de sako.': '30 ছেকেণ্ডত যিমান পাৰা শুদ্ধ উত্তৰ দিয়া।',
     'Gino aur chuno': 'গণা আৰু বাছা', 'Picture gino, number chuno': 'ছবি গণা, সংখ্যা বাছা', 'Number ka naam 1–10': 'সংখ্যাৰ নাম 1–10', 'Number ka naam 11–20': 'সংখ্যাৰ নাম 11–20',
     'Chhota ya bada': 'সৰু বা ডাঙৰ', 'Number order': 'সংখ্যাৰ ক্ৰম', 'Jodo': 'যোগ', 'Ghatao': 'বিয়োগ', 'Das aur ikai': 'দহ আৰু একক', 'Kitne hain? Ginke dabao': 'কিমানটা আছে? গণি টিপা',
-    'Is number wale gubbare phodo': 'এই সংখ্যাৰ বেলুন ফুটোৱা', '1 se 9 tak order mein dabao': '1 ৰ পৰা 9 লৈকে ক্ৰমত টিপা', 'Jodi milao': 'যোৰ মিলোৱা', 'Girte letters': 'পৰি থকা আখৰ', 'Kram lagao': 'ক্ৰম লগোৱা',
+    'Is number wale gubbare phodo': 'এই সংখ্যাৰ বেলুন ফুটোৱা', '1 se 9 tak order mein dabao': '1 ৰ পৰা 9 লৈকে ক্ৰমত টিপা', 'Jodi milao': 'যোৰ মিলোৱা', 'Jod': 'যুগ্ম', 'Bejod': 'অযুগ্ম', 'Jod (even) hai ya bejod (odd)?': 'যুগ্ম নে অযুগ্ম?', '← Khelon par wapas': '← খেললৈ উভতি যোৱা', '← Back': '← উভতি যোৱা', 'Girte letters': 'পৰি থকা আখৰ', 'Kram lagao': 'ক্ৰম লগোৱা',
     'Speaker dabao, phir wahi letter chuno': 'Speaker টিপা, তাৰ পিছত সেই আখৰটোকে বাছা', 'Do phal, ek ginna': 'দুটা ফল, এটা গণা', 'Sirf ye phal gino': 'কেৱল এই ফলটো গণা', 'Total kitne?': 'মুঠ কিমান?',
     'Halke phal hata do. Kitne bache?': 'ফেকাবোৰ ফল আঁতৰোৱা। কিমান ৰ\'ল?', 'Sahi jawab chuno': 'শুদ্ধ উত্তৰ বাছা', 'Phir se ginke dekho': 'আকৌ গণি চোৱা', 'Shabaash! Naya level': 'বাহ! নতুন স্তৰ',
     'Shabaash! Sab level poore!': 'বাহ! সকলো স্তৰ শেষ!', 'Bade number +': 'ডাঙৰ সংখ্যা +', 'Bade number −': 'ডাঙৰ সংখ্যা −',
+    // ---- 123 game questions
+    'Kitne hain? Gino aur number chuno': 'কিমানটা আছে? গণি সংখ্যা বাছা', 'Is number ka naam chuno': 'এই সংখ্যাৰ নাম বাছা', 'Kaun sa number bada hai?': 'কোনটো সংখ্যা ডাঙৰ?',
+    'Kaun sa number gayab hai?': 'কোনটো সংখ্যা নাই?', 'Chhote se bade ke order mein dabao': 'সৰুৰ পৰা ডাঙৰলৈ ক্ৰমত টিপা', 'Kitne das aur kitne ikai?': 'কিমান দহ আৰু কিমান একক?',
+    'Sahi chinh chuno': 'শুদ্ধ চিন বাছা', 'Kaun sa number pehle aata hai?': 'কোনটো সংখ্যা আগত আহে?', 'Kaun sa number baad mein aata hai?': 'কোনটো সংখ্যা পিছত আহে?',
+    'Digit dekho, naam chuno': 'অংক চোৱা, নাম বাছা', 'Chhote se bade tak lagao': 'সৰুৰ পৰা ডাঙৰলৈ লগোৱা', 'Score': 'স্ক\'ৰ',
+    // ---- small labels and level names found inside the games
+    'Seekho': 'শিকা', 'Quiz': 'কুইজ', 'Suno': 'শুনা', 'Pichhla': 'আগৰ', 'Agla': 'পৰৱৰ্তী', 'Shabaash': 'বাহ', 'Shabaash!': 'বাহ!', 'Pass': 'পাছ', 'Levels': 'স্তৰ', 'Level': 'স্তৰ', 'Sawaal': 'প্ৰশ্ন',
+    'Saare 26 letters': 'সকলো 26 টা আখৰ', 'A ke saath a jodo': 'A ৰ লগত a যোৰ কৰা', 'Gayab letter dhundo': 'নথকা আখৰ বিচাৰি উলিওৱা', 'Teen letters bharo': 'তিনিটা আখৰ পূৰ কৰা',
+    'Letters ko order mein lagao': 'আখৰবোৰ ক্ৰমত লগোৱা', 'Shabaash! 123 ke saare level poore.': 'বাহ! 123 ৰ সকলো স্তৰ শেষ।', 'Time': 'সময়', 'Jodo! Kitne hue?': 'যোগ কৰা! কিমান হ\'ল?',
+    'Ghatao! Kitne bache?': 'বিয়োগ কৰা! কিমান ৰ\'ল?', 'Table poora karo': 'নামতা সম্পূৰ্ণ কৰা', 'das': 'দহ', 'ikai': 'একক', 'Bada number dhundo': 'ডাঙৰ সংখ্যা বিচাৰা',
+    'Gayab number dhundo': 'নথকা সংখ্যা বিচাৰা', 'Teen numbers bharo': 'তিনিটা সংখ্যা পূৰ কৰা', 'Pictures ke saath addition': 'ছবিৰ সৈতে যোগ', 'Subtraction seekho': 'বিয়োগ শিকা',
+    'Place value samjho': 'স্থানীয় মান বুজা', 'Chaal': 'চাল', 'Ginti 1–3': 'গণনা 1–3', 'Ginti 1–5': 'গণনা 1–5', 'Ginti 1–10': 'গণনা 1–10', 'Ginti 1–20': 'গণনা 1–20', 'Jodna +': 'যোগ +',
+    'Jodna 1–20': 'যোগ 1–20', 'Ghatana': 'বিয়োগ', 'Sahi!': 'শুদ্ধ!', 'Jaan': 'জীৱন', 'Jeete': 'জিকিলা', 'How many are there?': 'কিমানটা আছে?',
+    'Saath mein hawa naak se bhi jati hai.': 'লগতে বতাহো নাকেৰে ওলায়।',
+    'Jeebh ka beech wala hissa upar ke kadak taalu ko chhoota hai.': 'জিভাৰ মাজৰ অংশ ওপৰৰ কঠিন তালুক চুই থাকে।',
+    'Jeebh ka peeche wala hissa upar naram taalu ko chhoota hai.': 'জিভাৰ পিছফালৰ অংশ ওপৰৰ কোমল তালুক চুই থাকে।',
+    'Jeebh ki nok mudkar upar taalu ko chhoti hai.': 'জিভাৰ আগ বেঁকা হৈ ওপৰৰ তালুক চুই থাকে।',
     // ---- Suno game
     'Jis kram mein suna, usi mein dabao': 'যি ক্ৰমত শুনিলা, সেই ক্ৰমতে টিপা', 'Pehle speaker dabao.': 'আগতে speaker টিপা।', 'Phir se suno aur dekho.': 'আকৌ শুনা আৰু চোৱা।',
     'Shabaash! Saari jodi mil gayi.': 'বাহ! সকলো যোৰ মিলিল।', 'Sunna shuru karo': 'শুনা আৰম্ভ কৰা', 'Phir se sunao': 'আকৌ শুনাওক', 'Teacher bolega. Wahi letter dabao.': 'শিক্ষকে ক\'ব। সেই আখৰটোকে টিপা।',
@@ -97,6 +114,9 @@
     'Swar-borno': 'স্বৰ-বৰ্ণ'
   };
   var PARTS = [
+    [/^Jaan (\d+)$/, 'জীৱন $1'], [/^Chaal (\d+)$/, 'চাল $1'], [/^Jeete: (\d+)$/, 'জিকিলা: $1'], [/^Sabse achha (.+)$/, 'আটাইতকৈ ভাল $1'], [/^Shabaash! (\d+)$/, 'বাহ! $1'],
+    [/^(.+) · Time (\d+)$/, '$1 · সময় $2'], [/^Empty place (\d+)$/, 'খালী ঠাই $1'],
+    [/^Score (.+)$/, 'স্ক\'ৰ $1'],
     [/^Level (\d+) · (\d+) \/ (\d+)$/, 'স্তৰ $1 · $2 / $3'],
     [/^Level (\d+) · Ginti (\S+)$/, 'স্তৰ $1 · গণনা $2'],
     [/^Level (\d+) (.+)$/, function (m, tr) { return 'স্তৰ ' + m[1] + ' ' + tr(m[2]); }],
