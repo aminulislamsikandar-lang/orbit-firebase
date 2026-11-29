@@ -758,7 +758,8 @@ const LT={};   // key -> {loading,text,err}
 const lget=k=>LT[k]||(LC[k]?{text:LC[k]}:null);
 const lkey=(c,ch,p)=>['L',c.id,ch.no,p,LS.to,LS.sty].join('|');
 const rkey=(c,ch,si)=>['R',c.id,ch.no,si,LS.to].join('|');
-const langChips=c=>`<div class="chips" role="group" aria-label="Language">${trKeys(c).map(k=>`<button class="chip" data-act="lslang" data-v="${k}" aria-pressed="${LS.to===k}">${TRL[k].n}</button>`).join('')}</div>`;
+const RH=new Set();   // Rules cards whose answer is hidden (key = rkey, which includes the language): tap the open language again to hide, tap again to show
+const langChips=(c,act,extra)=>`<div class="chips" role="group" aria-label="Language">${trKeys(c).map(k=>`<button class="chip" data-act="${act||'lslang'}" ${extra||''} data-v="${k}" aria-pressed="${LS.to===k}">${TRL[k].n}</button>`).join('')}</div>`;
 function curCh(){const c=courseOf(NAV.cls,NAV.sub,NAV.med);const ch=c&&c.chapters.find(x=>x.no===NAV.ch);return c&&ch?{c,ch}:null}
 function lessonHTML(c,ch){
  const L=ch.lesson||[];if(!L.length)return'';lsFix(c);
@@ -772,7 +773,7 @@ function lessonHTML(c,ch){
 }
 function rulesHTML(c,ch,si){
  lsFix(c);const r=lget(rkey(c,ch,si));
- return `<div class="card rul"><div class="qn">Rules (AI)</div>${langChips(c)}${r&&r.text?`<div class="ans">${fmt(r.text)}</div>`:`<button class="btn" data-act="rul" data-si="${si}" ${r&&r.loading?'disabled':''}>${r&&r.loading?SPN+'Soch raha hoon…':'Rules samjhao'}</button>`}${r&&r.err?`<div class="err" role="alert">${esc(r.err)}</div>`:''}</div>`;
+ return `<div class="card rul"><div class="qn">Rules (AI)</div>${langChips(c,'rlang',`data-si="${si}"`)}${r&&r.text?(RH.has(rkey(c,ch,si))?'':`<div class="ans">${fmt(r.text)}</div>`):`<button class="btn" data-act="rul" data-si="${si}" ${r&&r.loading?'disabled':''}>${r&&r.loading?SPN+'Soch raha hoon…':'Rules samjhao'}</button>`}${r&&r.err?`<div class="err" role="alert">${esc(r.err)}</div>`:''}</div>`;
 }
 async function lessonTr(c,ch,i){
  const k=lkey(c,ch,i),o=lget(k);
@@ -1474,6 +1475,7 @@ document.addEventListener('click',e=>{
  else if(act==='close')openSide(false);
  else if(act==='lsopen'){LS.open=!LS.open;draw()}
  else if(act==='lslang'){LS.to=b.dataset.v;draw()}
+ else if(act==='rlang'){const x=curCh();if(x){lsFix(x.c);const k0=rkey(x.c,x.ch,+b.dataset.si);if(b.dataset.v===LS.to&&lget(k0)&&lget(k0).text){RH.has(k0)?RH.delete(k0):RH.add(k0)}else LS.to=b.dataset.v;draw()}}
  else if(act==='lssty'){LS.sty=b.dataset.v;draw()}
  else if(act==='lstr'){const x=curCh();if(x)lessonTr(x.c,x.ch,+b.dataset.p)}
  else if(act==='lsall'){const x=curCh();if(x)lessonAll(x.c,x.ch)}
