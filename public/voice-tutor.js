@@ -86,7 +86,7 @@
     if (my !== tok) return { ok: true };
     const useAi = hasKey() && (mode === 'ai' || (mode === 'auto' && !voice));
     if (!useAi) {
-      if (!voice && mode !== 'browser' && !hasKey() && lang !== 'en' && lang !== 'hi') return { ok: false, error: 'Is phone mein ' + LANGS[lang] + ' awaaz nahi hai. Parent ki Gemini key lagao (Advanced AI Features), tab AI awaaz mein sunai degi.' };
+      if (!voice && mode !== 'browser' && !hasKey() && lang !== 'en' && lang !== 'hi') return { ok: false, error: 'Is phone mein ' + LANGS[lang] + ' awaaz nahi hai. Parent ki Gemini key lagao (BYOAK), tab AI awaaz mein sunai degi.' };
       if (!canBrowser()) return { ok: false, error: 'Is browser mein sunne ki suvidha nahi hai.' };
       return playBrowser(t, lang, voice, my);
     }
@@ -171,7 +171,7 @@
       <select id="vtLang" class="rsel" ${busy ? 'disabled' : ''}>${Object.keys(LANGS).map(k => `<option value="${k}" ${k === S.lang ? 'selected' : ''}>${LANGS[k]}</option>`).join('')}</select>`;
   }
   const gate = () => !hasKey()
-    ? `<div class="card"><p>Ye feature parent ki Gemini key ke saath chalta hai, kyunki AI bachhe ki awaaz sunta hai.</p><button class="btn" data-vt="adv">Advanced AI Features kholein</button></div>`
+    ? `<div class="card"><p>Ye feature parent ki Gemini key ke saath chalta hai, kyunki AI bachhe ki awaaz sunta hai.</p><button class="btn" data-vt="adv">BYOAK kholein</button></div>`
     : '';
   const consent = () => (CAN && !voiceOk()) ? `<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:13.5px"><input type="checkbox" id="vtOk" style="margin-top:3px"><span>Parent ki ijazat: bachhe ki awaaz AI (Gemini) ko bheji jayegi. Orbit ise save nahi karta.</span></label>` : '';
   const recBar = (label, busy, S) => `<div class="ccrow"><button class="btn" data-vt="${rec.on ? 'stop' : 'rec'}" ${busy || (!rec.on && (!voiceOk() || !CAN)) ? 'disabled' : ''} aria-pressed="${rec.on}">${rec.on ? 'Stop' : '🎙 ' + label}</button>${rec.on ? '<span id="vtTimer" class="mut" role="timer">' + rec.sec + ' s</span>' : ''}</div>${rec.err ? `<p class="err" role="alert">${esc(rec.err)}</p>` : ''}`;

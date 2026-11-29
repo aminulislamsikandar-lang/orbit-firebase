@@ -17,10 +17,10 @@ const fetchStub = async (url, init) => {
   state.fbCalls++; return respond(500, {});          // a backup provider (groq / openrouter) must never be reached for a key holder
 };
 const code = src.slice(src.indexOf('const USER_KEY_RE'), src.indexOf('// Free daily limit')) + '\n' + cut('async function fallbackChat', '// Common checks for every AI route');
-const mod = new Function('console', 'fetch', 'AbortSignal', 'KEYS', 'MODELS', 'FALLBACK',
-  'let keyStart = 0;\n' + code + '\nreturn {gemini, geminiFor, failMsg, failMsgFor, userKeyOf};')(
+const mod = new Function('console', 'fetch', 'AbortSignal', 'KEYS', 'MODELS', 'FALLBACK', 'PLAN',
+  'let keyStart = 0;\n' + code + '\nreturn {gemini, geminiFor, failMsg, failMsgFor, userKeyOf, userKeysOf};')(
   { log: (...a) => state.logs.push(a.join(' ')), error: (...a) => state.logs.push(a.join(' ')) }, fetchStub, { timeout: () => undefined },
-  [SERVER_A, SERVER_B], ['m1', 'm2'], { groq: { name: 'Groq', key: () => 'GROQKEY', models: () => ['g1'], url: 'https://groq.test', headers: {}, maxTok: 4096 } });
+  [SERVER_A, SERVER_B], ['m1', 'm2'], { groq: { name: 'Groq', key: () => 'GROQKEY', models: () => ['g1'], url: 'https://groq.test', headers: {}, maxTok: 4096 } }, require('../plan-core.js'));
 const req = key => ({ headers: key ? { 'x-user-key': key } : {} });
 const reset = (...script) => { state.calls = []; state.script = script; state.logs = []; state.fbCalls = 0; };
 const allLogs = () => state.logs.join('\n');
@@ -60,7 +60,7 @@ const allLogs = () => state.logs.join('\n');
 
   // ---- messages ----
   t('failMsgFor: no key -> the old messages', [429, 503, 504, 0].every(s => mod.failMsgFor(req(), s) === mod.failMsg(s)));
-  t('failMsgFor: own key wrong -> tells where to fix it', /Advanced AI Features/.test(mod.failMsgFor(req(OWN), 401)) && /kaam nahi kar rahi/.test(mod.failMsgFor(req(OWN), 403)));
+  t('failMsgFor: own key wrong -> tells where to fix it', /BYOAK/.test(mod.failMsgFor(req(OWN), 401)) && /kaam nahi kar rahi/.test(mod.failMsgFor(req(OWN), 403)));
   t('failMsgFor: own key out of quota -> says it is THEIR key', /Aapki Gemini key/.test(mod.failMsgFor(req(OWN), 429)) && /Kal/.test(mod.failMsgFor(req(OWN), 429)));
   t('failMsgFor: Google busy -> same friendly message as before', mod.failMsgFor(req(OWN), 503) === mod.failMsg(503));
 
@@ -86,6 +86,23 @@ const allLogs = () => state.logs.join('\n');
   t('Get Video page tells a key holder that the limit does not apply', /Aapki apni Gemini key use ho rahi hai, isliye roz ki video limit nahi lagegi/.test(fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8')));
   t('shared free-limit helpers are untouched (now stored in Firestore through limits-core.js)', /const FREE_DAILY = 1/.test(src) && /const takeFree = uid => RECALL_QUOTA\.take\(uid\)/.test(src) && /createStoredQuota\(\{ db: FSDB, kind: 'recall'/.test(src));
 
+
+  // ---- several own keys (BYOAK: Pro 3, Pro Max more): tried in turn ----
+  const OWN2 = 'AIzaSyD' + 'p'.repeat(32), OWN3 = 'AIzaSyD' + 'q'.repeat(32);
+  const reqN = (...keys) => ({ headers: { 'x-user-key': keys[0], 'x-user-keys': keys.slice(1).join(',') } });
+  t('userKeysOf: first key, then the extra ones, no duplicates, bad ones dropped', JSON.stringify(mod.userKeysOf(reqN(OWN, OWN2, OWN, 'bad', OWN3))) === JSON.stringify([OWN, OWN2, OWN3]));
+  t('userKeysOf: no X-User-Key means no own keys, even when X-User-Keys is sent', mod.userKeysOf({ headers: { 'x-user-keys': OWN2 } }).length === 0);
+  t('userKeysOf: never more than PLAN.MAX_KEYS keys', mod.userKeysOf(reqN(...Array.from({ length: 40 }, (_, i) => 'AIzaSyD' + String(i).padStart(2, '0').repeat(16)))).length === require('../plan-core.js').MAX_KEYS);
+  reset(respond(429, {}), okText('second key answered')); r = await mod.geminiFor(reqN(OWN, OWN2, OWN3), 'sys', 'hi');
+  t('first own key out of quota (429): the second own key answers the SAME model, no shared key, no backup provider', r.text === 'second key answered' && state.calls.length === 2 && state.calls[0].key === OWN && state.calls[1].key === OWN2 && state.calls[0].url === state.calls[1].url && state.fbCalls === 0);
+  reset(respond(403, {}), okText('third')); r = await mod.geminiFor(reqN(OWN, OWN2), 'sys', 'hi');
+  t('first own key dead (403): the next own key is tried instead of failing', r.text === 'third' && state.calls.length === 2 && state.calls[1].key === OWN2);
+  reset(respond(403, {}), respond(401, {})); r = await mod.geminiFor(reqN(OWN, OWN2), 'sys', 'hi');
+  t('ALL own keys dead: status 401, only own keys were ever sent, no backup provider', r.status === 401 && !r.text && state.calls.length === 2 && state.calls.every(c => [OWN, OWN2].includes(c.key)) && state.fbCalls === 0);
+  reset(respond(429, {}), respond(429, {}), respond(429, {}), respond(429, {}), respond(429, {}), respond(429, {})); r = await mod.geminiFor(reqN(OWN, OWN2), 'sys', 'hi');
+  t('every own key out of quota: fails with 429 and never touches the shared keys', !r.text && r.status === 429 && state.calls.every(c => [OWN, OWN2].includes(c.key)) && state.fbCalls === 0);
+  reset(); await mod.geminiFor(reqN(OWN, OWN2), 'sys', 'hi');
+  t('logs name the key by position and never contain a key', /own-key#1/.test(allLogs()) && !allLogs().includes(OWN) && !allLogs().includes(OWN2));
   console.log(pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();

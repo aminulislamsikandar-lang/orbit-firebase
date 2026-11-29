@@ -70,7 +70,7 @@ app.use('/api', (req, res, next) => {
   if (o && ORIGINS.includes(o)) {
     res.setHeader('Access-Control-Allow-Origin', o);
     res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-User-Key');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-User-Key, X-User-Keys');
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -137,20 +137,26 @@ app.use('/api', async (req, res, next) => {
 const PLAN = require('./plan-core.js');
 const PLAN_CFG = PLAN.readConfig(process.env);
 const PLAN_USAGE = PLAN.createUsage({ db: FSDB, now: Date.now });
-const PLUS_CACHE = new Map();   // uid -> { t, v }: Plus is re-read every 15 seconds at most
-async function isPlusReq(req) {
+const PLUS_CACHE = new Map();   // uid -> { t, v, tier }: Plus and the tier are re-read every 15 seconds at most
+async function planOfReq(req) {
   const hit = PLUS_CACHE.get(req.user.uid);
-  if (hit && Date.now() - hit.t < 15000) return hit.v;
-  let v = false;
+  if (hit && Date.now() - hit.t < 15000) return hit;
+  let v = false, tier = 'pro';
   try {
     const r = await fetch(`https://firestore.googleapis.com/v1/projects/${process.env.FIREBASE_PROJECT_ID}/databases/(default)/documents/subscriptions/${req.user.uid}`,
       { headers: { Authorization: req.headers.authorization } });
-    if (r.ok) { const until = ((await r.json()).fields || {}).until; v = !!(until && until.timestampValue && new Date(until.timestampValue) > new Date()); }
+    if (r.ok) {
+      const f = (await r.json()).fields || {}, until = f.until;
+      v = !!(until && until.timestampValue && new Date(until.timestampValue) > new Date());
+      tier = PLAN.normTier(f.tier && f.tier.stringValue);
+    }
   } catch (e) { v = false; }
   if (PLUS_CACHE.size > 5000) PLUS_CACHE.clear();
-  PLUS_CACHE.set(req.user.uid, { t: Date.now(), v });
-  return v;
+  const rec = { t: Date.now(), v, tier };
+  PLUS_CACHE.set(req.user.uid, rec);
+  return rec;
 }
+const isPlusReq = async req => (await planOfReq(req)).v;
 const PLAN_GATED = new Set(['/answer', '/answer/ready', '/answer/check', '/translate', '/qtranslate', '/more', '/visual', '/image']);
 const PLAN_GATE = PLAN.makeGate({ cfg: PLAN_CFG, usage: PLAN_USAGE, isPlus: isPlusReq, isAdmin: req => isAdminReq(req), byId: id => BY_ID.get(id) });
 app.use('/api', async (req, res, next) => {
@@ -174,6 +180,12 @@ const KEYS = [...new Set([...(process.env.GEMINI_API_KEYS || '').split(','), pro
 const KEY = KEYS[0];
 const USER_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{19,299}$/;
 const userKeyOf = req => { const k = String(req.headers['x-user-key'] || '').trim(); return USER_KEY_RE.test(k) ? k : ''; };
+// Every key the parent added (X-User-Key first, then the comma-separated X-User-Keys), no duplicates, at most PLAN.MAX_KEYS. They are tried in turn when one runs out of quota.
+const userKeysOf = req => {
+  const first = userKeyOf(req); if (!first) return [];
+  const more = String(req.headers['x-user-keys'] || '').split(',').map(k => k.trim()).filter(k => USER_KEY_RE.test(k));
+  return [...new Set([first, ...more])].slice(0, PLAN.MAX_KEYS);
+};
 // Free daily limit for people without their own key. Kept in Firestore (limits-core.js), so a Render restart does not reset it.
 const FREE_DAILY = 1;
 const RECALL_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'recall', max: FREE_DAILY });
@@ -653,7 +665,8 @@ async function fallbackChat(system, prompt, opts, deadline, lastStatus) {
 
 async function gemini(system, prompt, opts = {}) {
   const t0 = Date.now();
-  const keyLabel = k => (opts.userKey && k === opts.userKey ? 'own-key' : 'key#' + (KEYS.indexOf(k) + 1));   // logs never contain a key, not even a student's own
+  const own = opts.userKeys && opts.userKeys.length ? opts.userKeys : (opts.userKey ? [opts.userKey] : []);   // the parent's own keys, in order
+  const keyLabel = k => (own.includes(k) ? 'own-key#' + (own.indexOf(k) + 1) : 'key#' + (KEYS.indexOf(k) + 1));   // logs never contain a key, not even a student's own
   const BUDGET = opts.budgetMs || 55000;
   const fbIds = (opts.userKey || opts.audio) ? [] : (opts.fallback || ['groq', 'openrouter']).filter(id => FALLBACK[id] && FALLBACK[id].key());
   const reserve = fbIds.length ? Math.min(opts.fbMs || 15000, Math.floor(BUDGET / 2)) : 0;   // time kept back for the backup providers
@@ -661,7 +674,7 @@ async function gemini(system, prompt, opts = {}) {
   let lastStatus = 0;
   let useJson = !!opts.json;
   const start = keyStart++ % Math.max(KEYS.length, 1);
-  const order = opts.userKey ? [opts.userKey] : KEYS.map((_, i) => KEYS[(start + i) % KEYS.length]);
+  const order = own.length ? own : KEYS.map((_, i) => KEYS[(start + i) % KEYS.length]);
   // Overload (503), timeout and wrong-model errors belong to the MODEL, so the other keys would hit the same wall: jump straight to the next model.
   // Only 429 (this key's own quota) moves on to the next key of the same model.
   modelLoop:
@@ -695,7 +708,8 @@ async function gemini(system, prompt, opts = {}) {
           lastStatus = r.status;
           console.error('Gemini error', r.status, model, keyLabel(apiKey), JSON.stringify(j).slice(0, 300));
           // The student's own key is wrong or switched off: stop at once (the other models would say the same). 401 = "your key does not work".
-          if (opts.userKey && (r.status === 401 || r.status === 403 || (r.status === 400 && /API_KEY_INVALID|API key not valid/i.test(JSON.stringify(j))))) return { status: 401 };
+          // With several own keys a dead key only moves on to the next one; the call fails only when the LAST key is dead too.
+          if (own.length && (r.status === 401 || r.status === 403 || (r.status === 400 && /API_KEY_INVALID|API key not valid/i.test(JSON.stringify(j))))) { if (ki < order.length - 1) break; return { status: 401 }; }
           if (r.status === 400 && useJson && attempt === 1) { useJson = false; continue; } // model refused JSON mode: retry as plain text
           if (r.status === 429) break; // this key is out of quota: try the next key right away
           if ((r.status === 503 || r.status === 500) && attempt === 1) {
@@ -728,11 +742,11 @@ function failMsg(status) {
 
 // A student whose parent connected a Gemini key (X-User-Key header) pays with that key: it is used for EVERY AI call of the request and is never
 // mixed with the shared keys or the backup providers (gemini() skips them when userKey is set). Everybody else uses the shared keys as before.
-const geminiFor = (req, system, prompt, opts = {}) => gemini(system, prompt, userKeyOf(req) ? { ...opts, userKey: userKeyOf(req) } : opts);
+const geminiFor = (req, system, prompt, opts = {}) => gemini(system, prompt, userKeyOf(req) ? { ...opts, userKey: userKeyOf(req), userKeys: userKeysOf(req) } : opts);
 function failMsgFor(req, status) {
   if (!userKeyOf(req)) return failMsg(status);
-  if (status === 401 || status === 403) return 'Aapki Gemini key kaam nahi kar rahi (galat ya band ho gayi). Menu > Advanced AI Features mein key dobara lagayein, ya wahan se key hata dein.';
-  if (status === 429) return 'Aapki Gemini key ki aaj ki free limit khatam ho gayi. Kal dobara chalega, ya Advanced AI Features se key hata dein.';
+  if (status === 401 || status === 403) return 'Aapki Gemini key kaam nahi kar rahi (galat ya band ho gayi). Menu > BYOAK mein key dobara lagayein, ya wahan se key hata dein.';
+  if (status === 429) return 'Aapki Gemini key ki aaj ki free limit khatam ho gayi. Kal dobara chalega, ya BYOAK se key hata dein.';
   return failMsg(status);
 }
 
@@ -754,7 +768,7 @@ async function guardAI(req, res) {
   if (limited(rateKey(req))) { res.status(429).json({ error: 'Thoda ruko, bahut zyada requests. 1 minute baad try karo.' }); return false; }
   if (req.customHit && !userKeyOf(req)) {   // own questions: daily limit; a failed AI call gives the use back
     const uid = req.user.uid;
-    if (!(await CUSTOM_AI_QUOTA.take(uid))) { res.status(429).json({ code: 'limit_reached', kind: 'ai', error: 'Aaj ki custom course AI limit (' + CUSTOM_DAILY_AI + ') poori ho gayi. Kal dobara try karo, ya Advanced AI Features me parent ki Gemini key lagwao.' }); return false; }
+    if (!(await CUSTOM_AI_QUOTA.take(uid))) { res.status(429).json({ code: 'limit_reached', kind: 'ai', error: 'Aaj ki custom course AI limit (' + CUSTOM_DAILY_AI + ') poori ho gayi. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' }); return false; }
     res.on('finish', () => { if (res.statusCode >= 400) Promise.resolve(CUSTOM_AI_QUOTA.refund(uid)).catch(() => {}); });
   }
   return true;
@@ -812,7 +826,7 @@ app.post('/api/recall/evaluate', async (req, res) => {
   if (!uk && !(await takeFree(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'recall', left: 0, error: 'Aaj ka free AI check ho chuka hai. Parent se Gemini key lagwayein ya kal aayein.' });
   if (photo && !uk && !(await CUSTOM_PHOTO_QUOTA.take(uid))) {   // a photo answer also counts in the daily photo limit
     await refundFree(uid);
-    return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya Advanced AI Features me parent ki Gemini key lagwao.' });
+    return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' });
   }
   const back = async () => { if (!uk) { await refundFree(uid); if (photo) await CUSTOM_PHOTO_QUOTA.refund(uid); } };   // a failed check must not use up the free one
   const r = await geminiFor(req, RECALL.SYSTEM, RECALL.buildPrompt(hit.course, hit.ch, text, { lang, audio: !!audio, photo: !!photo, topics: tdoc && tdoc.topics, focus, max: b.custom != null ? 12500 : undefined }), { json: true, temperature: 0.2, maxTokens: 1800, reqMs: photo ? 40000 : audio ? 30000 : undefined, audio: audio ? { mime: audio.mime, data: audio.data } : undefined, images: photo ? [photo] : undefined, fallback: photo ? [] : undefined });
@@ -828,7 +842,7 @@ app.post('/api/recall/evaluate', async (req, res) => {
 // ---- Phase 5: voice tutor. Reading check (Task 27), spoken Q&A (Task 30), AI voice (Task 29). Only for accounts with the parent's Gemini key (the parent pays the AI). ----
 function needParentKey(req, res) {
   if (userKeyOf(req)) return true;
-  res.status(403).json({ code: 'need_parent_key', error: 'Voice tutor ke liye Advanced AI Features mein parent ki Gemini key lagani hogi.' });
+  res.status(403).json({ code: 'need_parent_key', error: 'Voice tutor ke liye BYOAK mein parent ki Gemini key lagani hogi.' });
   return false;
 }
 // The chapter a voice screen works on: a built-in chapter (course id + number) or a student's own chapter (notes sent with the request).
@@ -950,7 +964,7 @@ app.post('/api/custom/extract', async (req, res) => {
   if (!ctx || !img) return res.status(400).json({ error: 'Photo ya course ki detail sahi nahi hai. Saaf photo (jpg ya png) lo.' });
   if (!(await guardAI(req, res))) return;
   const uid = req.user.uid, uk = userKeyOf(req);
-  if (!uk && !(await CUSTOM_PHOTO_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya Advanced AI Features me parent ki Gemini key lagwao.' });
+  if (!uk && !(await CUSTOM_PHOTO_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' });
   const back = () => { if (!uk) Promise.resolve(CUSTOM_PHOTO_QUOTA.refund(uid)).catch(() => {}); };
   if (b.mode === 'notes') {   // the whole reading text of the page (chapter notes). Same photo rule: read once, never stored; counts in the same daily photo limit.
     const rn = await geminiFor(req, CUSTOM.NOTES_SYSTEM, CUSTOM.buildNotesPrompt(ctx), { json: true, temperature: 0.1, maxTokens: 8000, images: [img], fallback: [], reqMs: 45000, budgetMs: 58000 });
@@ -975,7 +989,7 @@ app.post('/api/answer/check', async (req, res) => {
   const hit = guard(req, res); if (!hit) return;
   if (!(await guardAI(req, res))) return;
   const { q, course, ch } = hit, math = CHECK.isMath(course), uid = req.user.uid, uk = userKeyOf(req);
-  if (!uk && !(await CUSTOM_PHOTO_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya Advanced AI Features me parent ki Gemini key lagwao.' });
+  if (!uk && !(await CUSTOM_PHOTO_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' });
   const back = () => { if (!uk) Promise.resolve(CUSTOM_PHOTO_QUOTA.refund(uid)).catch(() => {}); };
   const r = await geminiFor(req, math ? CHECK.SYSTEM_MATH : CHECK.SYSTEM_THEORY, CHECK.buildPrompt(q, course, ch), { json: true, temperature: 0.2, maxTokens: math ? 3500 : 2200, images: [img], fallback: [], reqMs: 40000, budgetMs: 58000 });
   if (!r.text) { back(); return res.status(502).json({ error: failMsgFor(req, r.status) }); }
@@ -2191,14 +2205,36 @@ async function payWebhook(req, res) {
 }
 
 // ---- Free plan status and the study-time heartbeat (public/plan.js). Both answer { on:false } while FREE_PLAN is off. ----
+const PROMAX_WHATSAPP = String(process.env.PROMAX_WHATSAPP || '919350633795').replace(/[^0-9]/g, '');   // Pro Max is paid through the owner on WhatsApp (same number the app uses for "Request a video"); Render env PROMAX_WHATSAPP changes it
+const PROMAX_PRICE = { rupees: Math.max(0, Math.round(Number(process.env.PROMAX_RUPEES) || 0)), days: Math.max(1, Math.floor(Number(process.env.PROMAX_DAYS) || 0)) || 365 };   // Render env PROMAX_RUPEES (0 = price not shown, "talk to admin"), PROMAX_DAYS
 async function planStatus(req, seconds) {
-  if (!PLAN_CFG.on) return { on: false };
-  const plus = isAdminReq(req) || await isPlusReq(req);
+  const admin = !!isAdminReq(req);
+  if (!PLAN_CFG.on) return { on: false, tier: 'promax', keyLimit: PLAN.MAX_KEYS, admin, whatsapp: PROMAX_WHATSAPP, promax: PROMAX_PRICE };
+  const rec = admin ? { v: true, tier: 'promax' } : await planOfReq(req);
+  const plus = admin || rec.v, tier = PLAN.tierOf({ plus: rec.v, admin, tier: rec.tier });
   let used = 0;
   if (!plus) used = seconds > 0 ? await PLAN_USAGE.add(req.user.uid, seconds) : await PLAN_USAGE.get(req.user.uid);
   const pay = require('./pay-core').readConfig(process.env);
-  return { on: true, plus, seconds: PLAN_CFG.seconds, used: Math.min(used, PLAN_CFG.seconds), left: plus ? null : Math.max(0, PLAN_CFG.seconds - used), chapters: PLAN_CFG.chapters, day: PLAN.istDay(Date.now()),
+  return { on: true, plus, tier, keyLimit: PLAN.keyLimitOf(tier), admin, whatsapp: PROMAX_WHATSAPP, promax: PROMAX_PRICE, seconds: PLAN_CFG.seconds, used: Math.min(used, PLAN_CFG.seconds), left: plus ? null : Math.max(0, PLAN_CFG.seconds - used), chapters: PLAN_CFG.chapters, day: PLAN.istDay(Date.now()),
     pay: { enabled: !!(pay.enabled && FSDB), rupees: Math.round((pay.amountPaise || 0) / 100), kidRupees: Math.round((pay.kidAmountPaise || 0) / 100), days: pay.days } };
+}
+// Admin only: put a student on Pro or Pro Max for N days (after the WhatsApp payment). Writes the same subscriptions/<uid> document the Razorpay payment writes.
+async function planAdminSet(req) {
+  if (!isAdminReq(req)) return { status: 403, body: { error: 'Sirf admin.' } };
+  if (!FSDB) return { status: 503, body: { error: 'Firestore set nahi hai.' } };
+  const b = req.body || {}, email = String(b.email || '').trim().toLowerCase(), days = Math.floor(Number(b.days));
+  const tier = PLAN.normTier(b.tier);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { status: 400, body: { error: 'Sahi email likho.' } };
+  if (!Number.isFinite(days) || days < 1 || days > 3650) return { status: 400, body: { error: 'Din 1 se 3650 ke beech likho.' } };
+  let u;
+  try { u = await admin.auth().getUserByEmail(email); } catch (e) { return { status: 404, body: { error: 'Is email ka koi student nahi mila.' } }; }
+  const ref = FSDB.collection('subscriptions').doc(u.uid), snap = await ref.get();
+  const cur = snap.exists && snap.data().until && snap.data().until.toMillis ? snap.data().until.toMillis() : 0;
+  const until = Math.max(cur, Date.now()) + days * 86400000;
+  await ref.set({ until: admin.firestore.Timestamp.fromMillis(until), tier, updatedAt: admin.firestore.Timestamp.fromMillis(Date.now()) }, { merge: true });
+  PLUS_CACHE.delete(u.uid);
+  console.log('[plan] admin ' + (req.user && req.user.email) + ' set ' + email + ' to ' + tier + ' for ' + days + ' days');
+  return { status: 200, body: { ok: true, tier, until, email } };
 }
 const PLANLIM = createLimiter(60, 60000);
 // ---- Kid plan free tier (kidplan-core.js, public/kidplan.js). Render env: KID_FREE_PLAN=on (default OFF), KID_FREE_SECONDS (default 600), KID_FREE_MODES (default alpha,abclv,numg).
@@ -2234,6 +2270,11 @@ const planRoute = tick => async (req, res) => {
 };
 app.post('/api/plan', planRoute(false));
 app.post('/api/plan/tick', planRoute(true));
+app.post('/api/plan/admin/set', async (req, res) => {
+  if (PLANLIM.hit(rateKey(req))) return res.status(429).json({ error: 'Thoda ruko, bahut zyada requests.' });
+  try { const r = await planAdminSet(req); res.status(r.status).json(r.body); }
+  catch (e) { console.error('[plan] admin set ' + (e && e.message)); res.status(500).json({ error: 'Kuch gadbad hui. Dobara try karo.' }); }
+});
 
 // ---- Prompt box at the bottom of the app: /api/ask (study question, optional photo/PDF) and /api/anime (short explainer video) ----
 // ask-core.js, ask-routes.js, public/promptbox.js. Course-locked (GATED). Free daily limits (Render env ASK_FREE_DAILY default 15, ANIME_FREE_DAILY default 3); a parent's Gemini key = no limit.

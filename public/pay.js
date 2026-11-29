@@ -70,7 +70,7 @@
       var u = (g.orbitUser && g.orbitUser()) || {};
       var rz = new g.Razorpay({
         key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId,
-        name: 'Orbit', description: (o.plan === 'kid' ? 'Kid plan (' : 'Classes plan (') + o.days + ' din)',
+        name: 'Orbit', description: (o.plan === 'kid' ? 'Kid plan (' : 'Orbit Pro (') + o.days + ' din)',
         prefill: { name: u.displayName || u.name || '', email: u.email || '' },
         theme: { color: '#111111' },
         handler: function (resp) {
@@ -116,7 +116,7 @@
       var applied = '', last = null;
       var back = el('div', null, 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px', { id: 'orbitPayBox' });
       var card = el('div', null, 'background:#fff;color:#111;border-radius:18px;max-width:380px;width:100%;padding:18px 18px 16px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Plan lo' });
-      var title = el('div', plan === 'kid' ? 'Kid plan' : 'Classes plan', 'font-size:19px;font-weight:700;margin-bottom:6px');
+      var title = el('div', plan === 'kid' ? 'Kid plan' : 'Orbit Pro', 'font-size:19px;font-weight:700;margin-bottom:6px');
       var price = el('div', 'Price dekh rahe hain...', 'font-size:26px;font-weight:700;margin:6px 0');
       var sub = el('div', '', 'color:#555;font-size:13px;min-height:18px');
       var row = el('div', null, 'display:flex;gap:8px;margin:12px 0 4px');

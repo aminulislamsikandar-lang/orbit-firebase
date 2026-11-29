@@ -85,7 +85,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
 
   // ---------- the page ----------
   m = make({}); PK = m.PK; let v = PK.viewHTML();
-  t('guest page (parent with the WhatsApp link, not logged in): steps + login button, no key box, no WhatsApp button', /data-act="login"/.test(v) && /aistudio\.google\.com\/apikey/.test(v) && !/id="pkKey"/.test(v) && !/wa\.me/.test(v) && /Advanced AI Features/.test(v));
+  t('guest page (parent with the WhatsApp link, not logged in): steps + login button, no key box, no WhatsApp button', /data-act="login"/.test(v) && /aistudio\.google\.com\/apikey/.test(v) && !/id="pkKey"/.test(v) && !/wa\.me/.test(v) && /BYOAK/.test(v) && /href="https:\/\/aistudio\.google\.com\/apikey"/.test(v));
   PK.setUser('u1'); v = PK.viewHTML();
   t('logged in, no key: password box, consent text, Test + Connect, WhatsApp share with the parent-setup link', /id="pkKey"[^>]*type="password"|type="password"[^>]*id="pkKey"/.test(v) && v.includes(PK.CONSENT_TEXT.slice(0, 40)) && /data-pk="test"/.test(v) && /data-pk="go"[^>]*disabled/.test(v) && /wa\.me\/\?text=[^"]*parent-setup%3D1/.test(v));
   PK.st.consent = true; t('Connect button is enabled only after the parent tick', !/data-pk="go"[^>]*disabled/.test(PK.viewHTML()));
@@ -93,7 +93,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
   PK.st.key = '"><img src=x onerror=alert(1)>'; v = PK.viewHTML(); t('typed key is HTML-escaped in the page', !/<img src=x/.test(v) && /&quot;&gt;&lt;img/.test(v)); PK.st.key = '';
   PK.save(KEY, true); v = PK.viewHTML();
   t('connected page: "Gemini connected ✓", last 4 only, full key never in the HTML, no key box', /Gemini connected ✓/.test(v) && v.includes('••••' + KEY.slice(-4)) && !v.includes(KEY) && !v.includes(KEY.slice(0, 20)) && !/id="pkKey"/.test(v));
-  t('connected page: Test key / Key badlein / Key hatayein', /data-pk="test"/.test(v) && /data-pk="edit"/.test(v) && /data-pk="off"/.test(v));
+  t('connected page: per-key Test / Hatayein, add another key, remove all', /data-pk="test" data-i="0"/.test(v) && /data-pk="rm" data-i="0"/.test(v) && /data-pk="add"/.test(v) && /data-pk="off"/.test(v) && /1 \/ 3 keys/.test(v));
   PK.act('edit'); t('"Key badlein" opens the form again and asks for the parent tick again', /id="pkKey"/.test(PK.viewHTML()) && PK.st.consent === false);
   PK.act('cancel'); t('cancel returns to the connected page with the old key', /Gemini connected ✓/.test(PK.viewHTML()) && PK.has());
   PK.act('off'); t('"Key hatayein" removes it and says so', !PK.has() && /hata di gayi/.test(PK.st.msg) && m.store['orbit.pk.u1'] === undefined);
@@ -104,8 +104,51 @@ const tick = () => new Promise(r => setTimeout(r, 0));
   m.w.ORBIT_AI_VIDEOS = {}; t('video: nothing configured -> placeholder', /jaldi aa raha hai/.test(PK.viewHTML()));
   PK.act('lang', { dataset: { v: 'as' } }); t('language chips mark the selected language', /data-v="as" aria-pressed="true"/.test(PK.viewHTML()) && /data-v="hi" aria-pressed="false"/.test(PK.viewHTML()));
 
+
+  // ---------- several keys (BYOAK): Lite 1, Pro 3, Pro Max many ----------
+  const K = n => 'AIzaSyD' + String(n).repeat(32).slice(0, 32);
+  const withPlan = (tier, limit, over) => { const k = make(over); k.w.PLAN = { state: { ready: true, tier, keyLimit: limit } }; k.PK.setUser('u1'); return k; };
+  m = withPlan('pro', 3); PK = m.PK;
+  PK.add(K(1), true); PK.add(K(2), true); PK.add(K(3), true);
+  t('Pro: three keys can be added, first key stays in the old slot, the others in the list slot', PK.count() === 3 && m.store['orbit.pk.u1'] === K(1) && JSON.parse(m.store['orbit.pkx.u1']).join() === [K(2), K(3)].join());
+  t('Pro: a 4th key is refused with the Pro Max message, nothing saved', (() => { try { PK.add(K(4), true); return false; } catch (e) { return /Pro plan mein 3 keys/.test(e.message) && /Pro Max/.test(e.message) && PK.count() === 3; } })() && !PK.canAdd());
+  t('the same key twice is refused', (() => { try { PK.add(K(2), true); return false; } catch (e) { return e.message === PK.ERR.dup; } })());
+  t('headers: first key in X-User-Key, the others comma separated in X-User-Keys', PK.headers()['X-User-Key'] === K(1) && PK.headers()['X-User-Keys'] === K(2) + ',' + K(3));
+  t('one key only: no X-User-Keys header at all', (() => { const x = withPlan('pro', 3); x.PK.add(K(1), true); return x.PK.headers()['X-User-Key'] === K(1) && !('X-User-Keys' in x.PK.headers()); })());
+  PK.remove(0); t('removing key 1: the next key becomes the first one and the old slot is rewritten', PK.count() === 2 && PK.current() === K(2) && m.store['orbit.pk.u1'] === K(2) && JSON.parse(m.store['orbit.pkx.u1']).join() === K(3));
+  PK.remove(0); PK.remove(0); t('removing the last key empties both slots', !PK.has() && !('orbit.pk.u1' in m.store) && !('orbit.pkx.u1' in m.store) && Object.keys(PK.headers()).length === 0);
+  m = withPlan('lite', 1); t('Lite: only one key; the second is refused and the message points to Upgrade', (() => { m.PK.add(K(1), true); try { m.PK.add(K(2), true); return false; } catch (e) { return /Lite plan mein sirf 1 key/.test(e.message) && /Upgrade/.test(e.message); } })());
+  m = withPlan('promax', 20); t('Pro Max: many keys (up to the 20 cap)', (() => { for (let i = 1; i <= 20; i++) m.PK.add(K(i % 10) + (i > 9 ? 'x'.repeat(0) : '') + String.fromCharCode(96 + i), true); return m.PK.count() === 20 && !m.PK.canAdd(); })());
+  m = make(); m.PK.setUser('u1'); t('plan not read yet: the limit is a safe 3, no crash', m.PK.limit() === 3 && m.PK.tier() === '');
+  m = withPlan('pro', 3); m.PK.add(K(1), false); m.PK.add(K(2), true); m.PK.add(K(3), false);
+  t('memory-only keys are never written to the device, saved ones are; all three are in use', m.PK.count() === 3 && !JSON.stringify(m.store).includes(K(1)) && !JSON.stringify(m.store).includes(K(3)) && m.store['orbit.pk.u1'] === K(2));
+  m.PK.setUser('u2'); m.PK.setUser('u1'); t('switching accounts drops the memory-only keys but keeps the saved one', m.PK.count() === 1 && m.PK.current() === K(2));
+  m = withPlan('pro', 3); m.PK.add(K(1), true); m.store['orbit.pkx.u1'] = '{broken'; t('a broken saved list is ignored, the first key still works', m.PK.count() === 1 && m.PK.current() === K(1));
+  m = withPlan('pro', 3, { blocked: true }); m.PK.add(K(1), true); m.PK.add(K(2), true); t('storage blocked: both keys still work for this tab', m.PK.count() === 2 && m.PK.headers()['X-User-Keys'] === K(2));
+  m = withPlan('pro', 3); m.PK.add(K(1), true); m.PK.add(K(2), true);
+  v = m.PK.viewHTML();
+  t('page with two keys: both listed by last 4 characters only, "2 / 3 keys", + button, no full key in the HTML', /Key 1/.test(v) && /Key 2/.test(v) && /2 \/ 3 keys/.test(v) && /data-pk="add"/.test(v) && !v.includes(K(1)) && !v.includes(K(2)) && v.includes('••••' + K(1).slice(-4)));
+  m.PK.add(K(3), true); v = m.PK.viewHTML();
+  t('page at the limit: no + button, the Pro Max message and an Upgrade button instead', !/data-pk="add"/.test(v) && /Pro Max/.test(v) && /data-pk="upgrade"/.test(v) && /3 \/ 3 keys/.test(v));
+  m = withPlan('promax', 20); m.PK.add(K(1), true); t('Pro Max page never shows the Upgrade button', !/data-pk="upgrade"/.test(m.PK.viewHTML()));
+  m = withPlan('pro', 3); m.PK.add(K(1), true); m.PK.act('add');
+  t('"+ Aur key jodein" opens the form (password box, consent) and offers a way back', /id="pkKey"/.test(m.PK.viewHTML()) && /Aur key jodein/.test(m.PK.viewHTML()) && /data-pk="cancel"/.test(m.PK.viewHTML()) && m.PK.st.consent === false);
+  let shown = 0; m.w.PLAN.showPlans = () => { shown++; }; m.PK.act('upgrade'); t('the Upgrade button opens the Upgrade page', shown === 1);
+  const addWith = async (over, mut, key) => { const k = withPlan('pro', 3, over); k.PK.add(K(1), true); k.PK.act('add'); Object.assign(k.PK.st, { key: key || K(2), consent: true, remember: true }, mut || {}); k.PK.act('go'); for (let i = 0; i < 6; i++) await tick(); return k; };
+  c = await addWith();
+  t('connect while a key exists ADDS the second key (the first stays), consent recorded first', c.PK.count() === 2 && c.PK.keys()[0] === K(1) && c.PK.keys()[1] === K(2) && c.log.indexOf('consent 2') >= 0 && c.PK.st.adding === false && /connect ho gaya/.test(c.PK.st.msg));
+  c = await addWith({}, {}, K(1)); t('connect with a key that is already added: refused before any network call', c.PK.count() === 1 && c.w.lastFetch === undefined && c.PK.st.msg === c.PK.ERR.dup);
+  c = await addWith({ fetchRes: { ok: false, json: { code: 'invalid' } } }); t('a second key Google rejects is not added and the first key is untouched', c.PK.count() === 1 && c.PK.current() === K(1) && c.PK.st.msg === c.PK.ERR.invalid);
+  c = withPlan('lite', 1); c.PK.add(K(1), true); Object.assign(c.PK.st, { key: K(2), consent: true }); c.PK.act('go'); for (let i = 0; i < 4; i++) await tick();
+  t('Lite at its limit: connect is stopped with the Upgrade message before any network call', c.PK.count() === 1 && c.w.lastFetch === undefined && /Lite plan mein sirf 1 key/.test(c.PK.st.msg));
+  m = withPlan('pro', 3); m.PK.add(K(1), true); m.PK.add(K(2), true);
+  m.PK.act('rm', { dataset: { i: '0' } }); t('per-key Hatayein removes just that key', m.PK.count() === 1 && m.PK.current() === K(2) && /hata di gayi/.test(m.PK.st.msg));
+  m.PK.add(K(3), true); m.PK.act('off'); t('"Saari keys hatayein" removes every key', !m.PK.has() && /Saari keys/.test(m.PK.st.msg));
+  m = withPlan('pro', 3); m.PK.add(K(1), true); m.PK.add(K(2), true); m.w.lastFetch = null; m.PK.act('test', { dataset: { i: '1' } }); for (let i = 0; i < 4; i++) await tick();
+  t('per-key Test checks THAT key (the second one)', m.w.lastFetch && m.w.lastFetch.init.headers['X-User-Key'] === K(2));
+
   // ---------- wiring in index.html / service worker / config ----------
-  t('sidebar has "Advanced AI Features" opening view ai', /data-v="ai">Advanced AI Features/.test(html) && /VIEW==='ai'\)body=window\.PARENT_KEY\?PARENT_KEY\.viewHTML\(\)/.test(html));
+  t('sidebar has BYOAK (view ai) and Upgrade (view plan); the Settings page links to BYOAK', /item\('ai','key','BYOAK'\)/.test(html) && /item\('plan','up','Upgrade'/.test(html) && /data-act="nav" data-v="ai">BYOAK/.test(html) && /VIEW==='ai'\)body=window\.PARENT_KEY\?PARENT_KEY\.viewHTML\(\)/.test(html));
   t('login / logout tells the module who is logged in, before anything else in onCloudUser', /window\.onCloudUser=u=>\{USER=u;AUTH_READY=true;if\(window\.PARENT_KEY\)window\.PARENT_KEY\.setUser\(u\?u\.uid:''\)/.test(html));
   t('WhatsApp link (?parent-setup=1) opens the page, and shows the guide even before login', /const PARENT_LINK=/.test(html) && /if\(PARENT_LINK\)VIEW='ai'/.test(html) && /!USER\)\{openSide\(false,true\);\$\('#app'\)\.innerHTML=PARENT_LINK&&window\.PARENT_KEY\?/.test(html));
   t('AI calls still send the key header from the module', /\.\.\.\(window\.PARENT_KEY\?PARENT_KEY\.headers\(\):\{\}\)/.test(html));

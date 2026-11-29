@@ -72,6 +72,21 @@ const body = (s) => ({ razorpay_order_id: OID, razorpay_payment_id: PID, razorpa
   await x.h.verify({ uid: 'u1', body: body() });
   t('verify: days are added on top of time the student still has, other fields stay', db.store.get('subscriptions/u1').until.toMillis() === 1700000000000 + 40 * 86400000 && db.store.get('subscriptions/u1').note === 'kept');
 
+  // Pro Max (tier = 'promax', set by the admin) must not come back through a normal Pro payment after it has ended
+  const PM_NOW = 1700000000000, pmOrder = (plan) => ({ [OID]: { id: OID, amount: 4900, status: 'paid', notes: { uid: 'u1', plan, days: '30' } } });
+  db = fakeDb({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW - 86400000), tier: 'promax' } }); x = mk(db, pmOrder('videos'));
+  await x.h.verify({ uid: 'u1', body: body() });
+  t('Pro Max already ended + a normal Pro payment: the student is Pro again, not Pro Max', db.store.get('subscriptions/u1').tier === 'pro' && db.store.get('subscriptions/u1').until.toMillis() === PM_NOW + 30 * 86400000);
+  db = fakeDb({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 10 * 86400000), tier: 'promax' } }); x = mk(db, pmOrder('videos'));
+  await x.h.verify({ uid: 'u1', body: body() });
+  t('Pro Max still running + a payment: the days are added and the tier stays Pro Max', db.store.get('subscriptions/u1').tier === 'promax' && db.store.get('subscriptions/u1').until.toMillis() === PM_NOW + 40 * 86400000);
+  db = fakeDb({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW - 86400000), tier: 'promax' } }); x = mk(db, pmOrder('kid'));
+  await x.h.verify({ uid: 'u1', body: body() });
+  t('a Kid plan payment never touches the Classes tier', db.store.get('subscriptions/u1').tier === 'promax' && db.store.get('subscriptions/u1').kidUntil.toMillis() === PM_NOW + 30 * 86400000);
+  db = fakeDb({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW - 86400000) } }); x = mk(db, pmOrder('videos'));
+  await x.h.verify({ uid: 'u1', body: body() });
+  t('an old Pro subscription (no tier field at all) gets no tier written', !('tier' in db.store.get('subscriptions/u1')));
+
   db = fakeDb(); x = mk(db, { [OID]: { id: OID, amount: 4900, status: 'paid', notes: { uid: 'u1', plan: 'videos', days: '30' } } });
   r = await x.h.verify({ uid: 'u1', body: body('a'.repeat(64)) });
   t('verify: forged signature is refused and nothing is written', r.status === 400 && r.body.code === 'bad_signature' && db.store.size === 0);

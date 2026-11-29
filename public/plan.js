@@ -1,7 +1,7 @@
 /* plan.js - the optional FREE PLAN on the student's screen (server side: plan-core.js, switched on with Render env FREE_PLAN=on).
  *
  * While the plan is on and the student has no Plus: a small "Free 09:42" countdown in the top-right corner, a lock on chapters after the free ones,
- * a "free time over" page, and a Free vs Plus page ("Orbit Plus") whose button starts the existing Razorpay payment (OrbitPay.start()).
+ * a "free time over" page, and the Upgrade page (sidebar item): see the block below. Pro = the Razorpay payment (OrbitPay.checkout({ plan: "classes" }), the price box with the coupon field).
  * The two pages are normal app views (VIEW 'planover' / 'plan', like the Exam pages): the app header and the prompt box stay on screen.
  * If the app can not open a view (Kid mode) the old bottom sheets are used, so the wall never disappears.
  * With FREE_PLAN off the server answers { on:false } and this file does nothing at all.
@@ -17,40 +17,75 @@
   function fmt(s) { s = Math.max(0, Math.floor(s)); var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  // What the Free and Plus cards say. One place, used by the page and by the fallback sheet.
+  // The three plans, in the words of the Upgrade page. One place, used by the page and by the fallback sheet.
   function lines(st) {
-    var mins = Math.round((st.seconds || 600) / 60), ch = st.chapters || 1;
+    var mins = Math.round((st.seconds || 1200) / 60), ch = st.chapters || 1;
     return {
       mins: mins,
-      free: ["Roz " + mins + " minute", ch === 1 ? "Sirf Chapter 1" : "Pehle " + ch + " chapters", "AI Answer, translation, diagram, Get Video"],
-      plus: ["Unlimited study time", "Saare chapters", "Saare video lessons", "Study-time alert (father ke phone par)"]
+      lite: [ch === 1 ? "First chapter of every course" : "First " + ch + " chapters of every course", mins + " minutes of study per day", "Bolo: letters, tables and poems, fully free", "Free videos", "Add 1 AI key of your own (BYOAK)"],
+      pro: ["Everything in Lite", "All chapters", "No daily time limit", "All videos", "Full AI answers, translate and diagrams", "Mentor", "Add up to 3 AI keys of your own (BYOAK)"],
+      max: ["Everything in Pro", "Add unlimited AI keys (BYOAK)", "10 video lectures per request, per day", "A video for every Maths and Grammar chapter", "More powerful virtual lab and 3D models", "Almost every Science topic"]
     };
   }
+  var PRO_SUB = "Complete learning, no limits", LITE_SUB = "Build a daily study habit", MAX_SUB = "The most complete way to learn";
+  var MAX_NOTE = "Pro Max features are added to your account after you subscribe.";
 
   var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+  var WA_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 21l1.65-4.9A8.5 8.5 0 1 1 8 19.35L3 21z"></path><path d="M9 10c0 3 2.5 5 5 5l1.2-1.4-1.9-1-.9.7c-.9-.4-1.6-1.1-2-2l.7-.9-1-1.9L9 10z"></path></svg>';
 
-  // "Aaj ka free time khatam" page.
+  // \"Aaj ka free time khatam\" page: two ways on, Upgrade or the parent's own AI key.
   function overHTML() {
     return '<div class="soon" style="margin-top:90px">' + CLOCK +
       '<h2 style="font-size:28px;margin:18px 0 0;color:var(--tx)">Aaj ka free time khatam</h2>' +
-      '<p style="font-size:18px">Kal phir aao, ya Plus lo.</p>' +
-      '<button type="button" class="btn" data-plan="plans" style="padding:16px 50px;font-size:20px;margin-top:22px;border-radius:14px">Plus lo</button>' +
+      '<p style="font-size:18px">Kal phir aao, ya Upgrade karo.</p>' +
+      '<button type="button" class="btn" data-plan="plans" style="padding:16px 50px;font-size:20px;margin-top:22px;border-radius:14px">Upgrade karo</button>' +
+      '<div><button type="button" class="chip" data-plan="byoak" style="margin-top:14px">Ya apni AI key lagao</button></div>' +
       '<p style="font-size:15px;margin-top:20px">Jo answers device mein saved hai, wo offline dekh sakte ho.</p></div>';
   }
 
-  // "Orbit Plus" page: Free card, Plus card, Plus lo button. st = { seconds, chapters, plus, pay: { enabled, rupees, days }, canPay }.
+  function waUrl(st) {
+    var n = String(st.whatsapp || "").replace(/[^0-9]/g, ""), who = st.email ? " My email: " + st.email + "." : "";
+    return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent("Hi, I want Orbit Pro Max." + who) : "";
+  }
+
+  // Upgrade page: three plan cards (Lite, Pro, Pro Max), the Pro Max WhatsApp panel (hidden until its button is pressed) and the BYOAK line.
+  // st = { seconds, chapters, plus, tier, pay: { enabled, rupees, days }, promax: { rupees, days }, whatsapp, email, admin, canPay }.
   function plansHTML(st) {
-    var L = lines(st), pay = st.pay || {}, can = !!pay.enabled && st.canPay !== false;
-    var li = function (a) { return a.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join(""); };
-    var ul = 'style="margin:12px 0 0;padding-left:20px;line-height:1.9"', row = 'style="display:flex;justify-content:space-between;align-items:baseline"';
-    var price = pay.enabled ? '<span><b style="font-size:24px">Rs ' + esc(pay.rupees) + '</b> <span class="mut" style="font-size:15px">/ ' + esc(pay.days) + ' din</span></span>' : "";
-    return '<h1 style="font-size:30px;margin-top:10px">Orbit Plus</h1>' +
-      '<p class="mut" style="font-size:16px;margin:10px 0 0">Free mein roz ' + L.mins + ' minute. Plus mein koi limit nahi.</p>' +
-      '<div class="card" style="margin-top:18px"><div ' + row + '><b style="font-size:20px">Free</b><span class="mut" style="font-size:16px">Rs 0</span></div><ul ' + ul + '>' + li(L.free) + '</ul>' +
-      (st.plus ? "" : '<p class="mut" style="margin:10px 0 0">Aapka current plan</p>') + '</div>' +
-      '<div class="card" style="box-shadow:0 0 0 2px var(--on)"><div ' + row + '><b style="font-size:20px">Plus</b>' + price + '</div><ul ' + ul + '>' + li(L.plus) + '</ul>' +
-      '<button type="button" class="btn" data-plan="buy" style="width:100%;padding:14px 16px;margin-top:14px;font-size:18px"' + (can ? "" : " disabled") + '>Plus lo</button>' +
-      '<p class="mut" style="font-size:13px;text-align:center;margin:10px 0 0">' + esc(pay.enabled ? "UPI, card, netbanking (Razorpay)" : "Payment abhi shuru nahi hua hai.") + '</p></div>';
+    var L = lines(st), pay = st.pay || {}, can = !!pay.enabled && st.canPay !== false, tier = st.tier || (st.plus ? "pro" : "lite"), mx = st.promax || {};
+    var li = function (a) { return a.map(function (t) { return '<li style="display:flex;gap:8px;align-items:flex-start">' + CHECK + '<span>' + esc(t) + '</span></li>'; }).join(""); };
+    var ul = 'style="list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45"';
+    var btn = function (act, label, extra, dis) { return '<button type="button" class="btn" data-plan="' + act + '" style="width:100%;padding:12px 14px;margin-top:16px;font-size:16px;' + (extra || "") + '"' + (dis ? " disabled" : "") + '>' + esc(label) + '</button>'; };
+    var cur = function (label) { return '<button type="button" class="btn" disabled style="width:100%;padding:12px 14px;margin-top:16px;font-size:16px;background:transparent;color:var(--mut)">' + esc(label) + '</button>'; };
+    var proPrice = pay.enabled ? 'Rs ' + esc(pay.rupees) : "Rs --", proPer = pay.enabled ? "per " + esc(pay.days) + " days" : "payment not started yet";
+    var maxPrice = mx.rupees > 0 ? 'Rs ' + esc(mx.rupees) : "Talk to admin", maxPer = mx.rupees > 0 ? "per " + esc(mx.days || 365) + " days" : "price on WhatsApp";
+    var head = function (icon, name, badge) { return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:19px">' + esc(name) + '</b>' + (badge ? '<span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--onbg);color:var(--on)">' + esc(badge) + '</span>' : '') + '</div>'; };
+    var cardCss = 'class="plx-card" style="background:var(--card);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column"';
+    var lite = '<div ' + cardCss + '>' + head("", "Orbit Lite") + '<p class="mut" style="margin:6px 0 16px;font-size:14px;min-height:38px">' + LITE_SUB + '</p>' +
+      '<div style="font-size:30px;font-weight:600;line-height:1.1">Rs 0</div><div class="mut" style="font-size:13px;margin:2px 0 0">free forever</div>' +
+      cur(tier === "lite" ? "Your plan" : "Included") + '<ul ' + ul + '>' + li(L.lite) + '</ul></div>';
+    var pro = '<div class="plx-card plx-pro" style="background:var(--on);color:var(--onbg);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column">' + head("", "Orbit Pro", "Most popular") + '<p style="margin:6px 0 16px;font-size:14px;opacity:.75;min-height:38px">' + PRO_SUB + '</p>' +
+      '<div style="font-size:30px;font-weight:600;line-height:1.1">' + proPrice + '</div><div style="font-size:13px;opacity:.75;margin:2px 0 0">' + proPer + '</div>' +
+      (tier === "lite" ? btn("buy", "Upgrade", "background:var(--onbg);color:var(--on)", !can) : '<button type="button" class="btn" disabled style="width:100%;padding:12px 14px;margin-top:16px;font-size:16px;background:transparent;color:var(--onbg);opacity:.75">' + (tier === "pro" ? "Your plan" : "Included") + '</button>') +
+      '<ul ' + ul + '>' + li(L.pro) + '</ul></div>';
+    var max = '<div ' + cardCss + '>' + head("", "Orbit Pro Max") + '<p class="mut" style="margin:6px 0 16px;font-size:14px;min-height:38px">' + MAX_SUB + '</p>' +
+      '<div style="font-size:' + (mx.rupees > 0 ? 30 : 24) + 'px;font-weight:600;line-height:1.3">' + maxPrice + '</div><div class="mut" style="font-size:13px;margin:2px 0 0">' + maxPer + '</div>' +
+      (tier === "promax" ? cur("Your plan") : btn("max", "Get Pro Max", "")) + '<ul ' + ul + '>' + li(L.max) + '</ul></div>';
+    var wa = waUrl(st);
+    var panel = '<div id="plan-wa" hidden style="background:var(--card);border-radius:18px;padding:22px 20px;margin-top:12px;text-align:center"><b style="font-size:19px">Talk to the admin to get Pro Max</b>' +
+      '<p class="mut" style="margin:6px 0 0;font-size:14px">Message us on WhatsApp and we will set up your plan.</p>' +
+      (wa ? '<a class="btn" href="' + esc(wa) + '" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:14px">' + WA_ICON + 'Chat on WhatsApp</a>' : '<p class="mut" style="margin:12px 0 0">The admin WhatsApp number is not set yet.</p>') + '</div>';
+    var key = '<div style="background:var(--card);border-radius:14px;padding:14px 18px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px"><span class="mut">Do not want to pay? Add your own AI key for more AI use.</span>' +
+      '<button type="button" class="chip" data-plan="byoak">Your AI key</button></div>';
+    var adm = st.admin ? '<div style="background:var(--card);border-radius:14px;padding:16px 18px;margin-top:12px"><b style="font-size:16px">Admin: set a student\'s plan</b>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="plan-adm-email" type="email" placeholder="student@email.com" aria-label="Student email" style="flex:2;min-width:180px;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit">' +
+      '<select id="plan-adm-tier" aria-label="Plan" style="padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit"><option value="pro">Pro</option><option value="promax">Pro Max</option></select>' +
+      '<input id="plan-adm-days" type="number" min="1" max="3650" value="365" aria-label="Days" style="width:84px;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit"></div>' +
+      '<button type="button" class="btn" data-plan="admset" style="margin-top:10px">Set plan</button><p id="plan-adm-msg" class="mut" role="status" style="margin:8px 0 0;font-size:13px"></p></div>' : "";
+    return '<style>.plx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:stretch}</style>' +
+      '<div style="text-align:center;margin:10px 0 18px"><h1 style="font-size:28px;margin:0">Choose the right plan for your child</h1><p class="mut" style="font-size:15px;margin:6px 0 0">Switch anytime. No hidden costs.</p></div>' +
+      '<div class="plx-grid">' + lite + pro + max + '</div><p class="mut" style="font-size:12.5px;margin:12px 0 0;text-align:center">' + MAX_NOTE + '</p>' + panel + key +
+      '<p class="mut" style="font-size:12.5px;text-align:center;margin:12px 0 0">' + esc(pay.enabled ? "Pro payment: UPI, card, netbanking (Razorpay)" : "Pro payment has not started yet.") + '</p>' + adm;
   }
 
   var T = { fmt: fmt, esc: esc, lines: lines, overHTML: overHTML, plansHTML: plansHTML };
@@ -65,7 +100,7 @@
     svg.appendChild(el("path", { d: "M8 11V7a4 4 0 0 1 8 0v4" }));
     return svg;
   }
-  var S = { on: false, plus: false, left: 0, seconds: 600, chapters: 1, pay: {}, unsent: 0, active: Date.now(), busy: false, shown: false, ready: false };
+  var S = { on: false, plus: false, tier: "lite", keyLimit: 3, whatsapp: "", promax: {}, admin: false, left: 0, seconds: 1200, chapters: 1, pay: {}, unsent: 0, active: Date.now(), busy: false, shown: false, ready: false };
   var timerEl = null, sheet = null, origFetch = g.fetch ? g.fetch.bind(g) : null;
 
   function user() { return g.orbitUser ? g.orbitUser() : null; }
@@ -88,9 +123,11 @@
   }
 
   function apply(j) {
-    if (!j || !j.on) { S.on = false; draw(); return; }
+    if (!j) return;
+    S.tier = j.tier || (j.plus ? "pro" : "lite"); S.keyLimit = j.keyLimit > 0 ? j.keyLimit : 3; S.whatsapp = j.whatsapp || ""; S.promax = j.promax || {}; S.admin = !!j.admin;   // also when the plan is off: BYOAK reads the key limit from here
+    if (!j.on) { S.on = false; S.ready = true; draw(); return; }
     var was = S.plus;
-    S.on = true; S.plus = !!j.plus; S.seconds = j.seconds || 600; S.chapters = j.chapters || 1; S.pay = j.pay || {};
+    S.on = true; S.plus = !!j.plus; S.seconds = j.seconds || 1200; S.chapters = j.chapters || 1; S.pay = j.pay || {};
     S.left = S.plus ? 0 : (j.left == null ? S.left : j.left);
     if (S.left > 0) S.shown = false;
     S.ready = true; draw();
@@ -169,24 +206,28 @@
     return !!g.orbitView && g.orbitView() === v;
   }
   function viewHTML(view) {
-    if (!S.on) return "";
-    return view === "planover" ? overHTML() : plansHTML({ seconds: S.seconds, chapters: S.chapters, plus: S.plus, pay: S.pay, canPay: !!g.OrbitPay });
+    if (!S.on && view === "planover") return "";
+    return view === "planover" ? overHTML() : plansHTML({ seconds: S.seconds, chapters: S.chapters, plus: S.plus, tier: S.tier, pay: S.pay, promax: S.promax, whatsapp: S.whatsapp, email: (user() || {}).email || "", admin: S.admin, canPay: !!g.OrbitPay });
   }
 
   function sayWall(kind) {
     var time = kind === "time";
     if (time && openView("planover")) return;
-    var plus = h("button", { type: "button", text: "Plus lo", className: "btn", style: "padding:12px 26px" });
-    plus.onclick = showPlans;
+    var up = h("button", { type: "button", text: "Upgrade karo", className: "btn", style: "padding:12px 26px" });
+    up.onclick = showPlans;
     var ok = h("button", { type: "button", text: "Theek hai", style: "border:0;background:none;color:var(--mut,#666);font-size:15px;padding:12px 16px;cursor:pointer" });
     ok.onclick = closeSheet;
+    var key = h("button", { type: "button", text: "Ya apni AI key lagao", className: "chip", style: "margin-top:12px" });
+    key.onclick = function () { closeSheet(); openByoak(); };
     openSheet(h("div", { style: BOX + ";text-align:center" }, [
-      h("h2", { text: time ? "Aaj ka free time khatam" : "Ye chapter Plus mein hai", style: "margin:4px 0 0;font-size:21px" }),
-      muted(time ? "Kal phir aao, ya Plus lo." : "Free plan mein sirf " + (S.chapters === 1 ? "pehla chapter" : "pehle " + S.chapters + " chapters") + " khula hai."),
+      h("h2", { text: time ? "Aaj ka free time khatam" : "Ye chapter Pro mein khulta hai", style: "margin:4px 0 0;font-size:21px" }),
+      muted(time ? "Kal phir aao, ya Upgrade karo." : "Lite plan mein sirf " + (S.chapters === 1 ? "pehla chapter" : "pehle " + S.chapters + " chapters") + " khula hai."),
       time ? muted("Jo answers device mein saved hai, wo offline dekh sakte ho.", "font-size:13px") : null,
-      h("div", { style: "display:flex;gap:6px;justify-content:center;align-items:center;margin-top:16px" }, [plus, ok])
+      h("div", { style: "display:flex;gap:6px;justify-content:center;align-items:center;margin-top:16px" }, [up, ok]),
+      key
     ]));
   }
+  function openByoak() { if (typeof g.orbitGo === "function") { try { g.orbitGo("ai"); } catch (e) { /* the sheet stays closed */ } } }
 
   function card(title, price, lines, extra, strong) {
     return h("div", { className: "card", style: strong ? "box-shadow:0 0 0 2px var(--tx,#111)" : "" }, [
@@ -195,18 +236,21 @@
       extra
     ]);
   }
+  // Kid mode and other places where the app can not open the page: the same three plans in a bottom sheet.
   function showPlans() {
     if (openView("plan")) return;
-    var L = lines(S), mins = L.mins, pay = S.pay || {};
-    var buy = h("button", { type: "button", text: "Plus lo", className: "btn", style: "width:100%;padding:13px 16px;margin-top:12px" });
-    var note = h("p", { text: pay.enabled ? "UPI, card, netbanking (Razorpay)" : "Payment abhi shuru nahi hua hai.", style: "color:var(--mut,#666);font-size:12px;text-align:center;margin:8px 0 0" });
-    if (!pay.enabled || !g.OrbitPay) buy.disabled = true;
+    var L = lines(S), pay = S.pay || {}, mx = S.promax || {};
+    var buy = h("button", { type: "button", text: "Upgrade", className: "btn", style: "width:100%;padding:13px 16px;margin-top:12px" });
+    if (!pay.enabled || !g.OrbitPay || S.tier !== "lite") buy.disabled = true;
     buy.onclick = function () { closeSheet(); if (g.OrbitPay) (g.OrbitPay.checkout || g.OrbitPay.start)({ plan: "classes" }); };
-    var free = card("Free", "Rs 0", L.free, S.plus ? null : h("p", { text: "Aapka current plan", style: "color:var(--mut,#666);margin:8px 0 0" }));
-    var plus = card("Plus", pay.enabled ? "Rs " + pay.rupees + " / " + pay.days + " din" : "", L.plus, h("div", null, [buy, note]), true);
-    var close = h("button", { type: "button", text: "Band karo", style: "border:0;background:none;color:var(--mut,#666);font-size:15px;padding:12px;width:100%;cursor:pointer" });
+    var wa = waUrl({ whatsapp: S.whatsapp, email: (user() || {}).email || "" });
+    var max = wa ? h("a", { href: wa, target: "_blank", rel: "noopener", text: "Get Pro Max on WhatsApp", className: "btn", style: "display:block;text-align:center;text-decoration:none;margin-top:12px" }) : null;
+    var lite = card("Orbit Lite", "Rs 0", L.lite, S.tier === "lite" ? h("p", { text: "Your plan", style: "color:var(--mut,#666);margin:8px 0 0" }) : null);
+    var pro = card("Orbit Pro", pay.enabled ? "Rs " + pay.rupees + " / " + pay.days + " days" : "", L.pro, buy, true);
+    var mxc = card("Orbit Pro Max", mx.rupees > 0 ? "Rs " + mx.rupees + " / " + (mx.days || 365) + " days" : "Talk to admin", L.max, max);
+    var close = h("button", { type: "button", text: "Close", style: "border:0;background:none;color:var(--mut,#666);font-size:15px;padding:12px;width:100%;cursor:pointer" });
     close.onclick = closeSheet;
-    openSheet(h("div", { style: BOX }, [h("h2", { text: "Orbit Plus", style: "margin:4px 0 0;font-size:24px" }), muted("Free mein roz " + mins + " minute. Plus mein koi limit nahi."), free, plus, close]));
+    openSheet(h("div", { style: BOX }, [h("h2", { text: "Choose your plan", style: "margin:4px 0 0;font-size:24px" }), lite, pro, mxc, close]));
   }
 
   // ---- the server's 402 answers (plan_time_over / plan_locked) from any existing request show the sheet ----
@@ -252,12 +296,25 @@
   });
 
   // buttons of the two pages
+  function admSet(btn) {
+    var $ = function (id) { return document.getElementById(id); }, msg = $("plan-adm-msg");
+    if (!msg) return;
+    var email = ($("plan-adm-email") || {}).value, tier = ($("plan-adm-tier") || {}).value, days = Number(($("plan-adm-days") || {}).value);
+    msg.textContent = "Saving…"; btn.disabled = true;
+    call("/api/plan/admin/set", { email: email, tier: tier, days: days })
+      .then(function (j) { msg.textContent = "Done: " + j.email + " is now " + (j.tier === "promax" ? "Pro Max" : "Pro") + " until " + new Date(j.until).toISOString().slice(0, 10) + "."; })
+      .catch(function (e) { msg.textContent = (e && e.message) || "Could not save. Try again."; })
+      .then(function () { btn.disabled = false; });
+  }
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("[data-plan]") : null;
     if (!b || b.disabled) return;
     var a = b.getAttribute("data-plan");
     if (a === "plans") showPlans();
     else if (a === "buy" && g.OrbitPay) (g.OrbitPay.checkout || g.OrbitPay.start)({ plan: "classes" });
+    else if (a === "byoak") { closeSheet(); openByoak(); }
+    else if (a === "max") { var p = document.getElementById("plan-wa"); if (p) { p.hidden = false; if (p.scrollIntoView) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+    else if (a === "admset") admSet(b);
   });
 
   g.PLAN = { refresh: refresh, showPlans: showPlans, viewHTML: viewHTML, state: S, _t: T };

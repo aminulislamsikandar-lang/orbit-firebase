@@ -67,7 +67,9 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       if (p.exists) return { until: cur, fresh: false };
       const t = clock(), until = P.nextUntil(cur, t, days);
       tx.set(payRef, { uid, orderId: oid, amount, days, plan: note, at: Timestamp.fromMillis(t) });
-      tx.set(subRef, { [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
+      // Pro Max is set by the admin (subscriptions/<uid>.tier = 'promax'). A normal Pro payment made after Pro Max has ended must not bring it back: the tier goes back to Pro.
+      const lapsedMax = field === 'until' && s.exists && (s.data() || {}).tier === 'promax' && cur <= t;
+      tx.set(subRef, Object.assign({ [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, lapsedMax ? { tier: 'pro' } : {}), { merge: true });
       if (cuRef) {
         const cud = cu && cu.exists ? (cu.data() || {}) : null, d = cp && cp.exists ? (cp.data() || {}) : {}, same = !!(cud && cud.cid === cid);
         const holds = CP.cleanHolds(d.holds, t, uid);

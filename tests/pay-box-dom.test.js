@@ -43,7 +43,7 @@ const box = b => b.d.getElementById('orbitPayBox'), txt = b => (box(b) ? box(b).
   // Classes, no coupon: the order carries no coupon; a wrong coupon that was refused is NOT sent
   b = boot({ '/api/pay/quote': body => body.coupon ? { status: 400, body: { error: 'Ye coupon code sahi nahi hai.' } } : Q(49900, 49900, 'list'), '/api/pay/order': () => ({ status: 200, body: { orderId: 'order_BOX0002', amount: 49900, currency: 'INR', keyId: 'rzp_test_k', days: 30, plan: 'classes' } }), '/api/pay/verify': () => ({ status: 200, body: { ok: true } }) });
   b.w.OrbitPay.checkout({ plan: 'classes' }); await tick(40);
-  t('Classes box text', /Classes plan/.test(txt(b)) && /Kid mode alag plan hai/.test(txt(b)));
+  t('Pro box text', /Orbit Pro/.test(txt(b)) && /Kid mode alag plan hai/.test(txt(b)));
   const i2 = b.d.querySelector('#orbitPayBox input'); i2.value = 'nope'; btn(b, /Lagao/).click(); await tick(40); btn(b, /Pay karo/).click(); await tick(80);
   const o2 = b.calls.find(c => c.p === '/api/pay/order');
   t('a coupon the server refused is not sent with the order', !!o2 && o2.body.plan === 'classes' && !('coupon' in o2.body));

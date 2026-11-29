@@ -209,7 +209,7 @@
     return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="sec" style="margin:0">Aaj ka AI check</h2><span class="chip">${k ? 'Parent key connected' : st.left === 0 ? 'Daily limit reached' : 'Free access'}</span></div>
       <p style="font-size:34px;font-weight:700;margin:10px 0 2px">${k ? 'Extended' : (st.left == null ? '1' : st.left) + ' / 1'}</p>
       <p class="mut" style="margin:0">${k ? 'Parent ki key se roz ki limit nahi lagti.' : st.left === 0 ? 'Aaj ka free check ho gaya. Parent se key lagwayein ya kal aayein.' : 'Roz ek free evaluation milta hai.'}</p>
-      ${!k && st.left === 0 ? '<button class="btn" data-rc="adv">Advanced AI Features kholein</button>' : ''}</div>`;
+      ${!k && st.left === 0 ? '<button class="btn" data-rc="adv">BYOAK kholein</button>' : ''}</div>`;
   }
 
   // ---- Task 20: chapter-wise haal. Strength of a chapter = average of its last 5 Recall scores (real answers of this student). ----
@@ -302,7 +302,7 @@
       </div>
       ${rc.photo ? `<p style="margin:8px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img alt="Aapke answer ki photo" src="data:${rc.photo.mime};base64,${rc.photo.image}" style="height:72px;border-radius:8px"><span>Photo ready hai. Evaluate dabane par AI ise padhega. Photo save nahi hoti.</span> <button class="chip" data-rc="photodel" style="cursor:pointer">Hatao</button></p>` : ''}
       ${rc.clip && !rc.on ? `<p style="margin:8px 0 0">Recording ready (${fmt(rc.clip.sec)}). Evaluate dabane par AI ise sunega. <button class="chip" data-rc="clipdel" style="cursor:pointer">Hatao</button></p>` : ''}
-      ${!hasKey() ? `<p class="mut" style="margin:8px 0 0;font-size:12.5px">${NEED_KEY} <button class="chip" data-rc="adv" style="cursor:pointer">Advanced AI Features kholein</button></p>` : rc.err ? `<p class="err" role="status" style="margin:8px 0 0">${esc(rc.err)}</p>` : !canRec() ? '<p class="mut" style="margin:8px 0 0;font-size:12.5px">Voice ke liye Chrome ya Edge chahiye. Abhi type kar sakte ho.</p>' : ''}
+      ${!hasKey() ? `<p class="mut" style="margin:8px 0 0;font-size:12.5px">${NEED_KEY} <button class="chip" data-rc="adv" style="cursor:pointer">BYOAK kholein</button></p>` : rc.err ? `<p class="err" role="status" style="margin:8px 0 0">${esc(rc.err)}</p>` : !canRec() ? '<p class="mut" style="margin:8px 0 0;font-size:12.5px">Voice ke liye Chrome ya Edge chahiye. Abhi type kar sakte ho.</p>' : ''}
       <p class="mut" style="margin:8px 0 0;font-size:12.5px">${mode() === 'text' ? 'Voice: bole hue ko text mein badla jata hai, aap use theek kar sakte ho.' : 'Voice: recording AI ko jati hai.'} <button class="chip" data-rc="settings" style="cursor:pointer">Settings mein badlo</button></p>
       <textarea id="rcText" rows="6" maxlength="1500" placeholder="Ya yahan likho: explain everything you remember..." style="${field}">${esc(st.text)}</textarea>
       <button class="btn" data-rc="go" ${st.busy || blocked || !st.key ? 'disabled' : ''}>${st.busy ? 'Evaluate ho raha hai...' : 'Evaluate My Knowledge'}</button>

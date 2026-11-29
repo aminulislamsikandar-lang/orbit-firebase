@@ -1,12 +1,14 @@
-// public/parent-key.js  -  Parent-assisted BYOK for Orbit: the key + consent logic and the "Advanced AI Features" page.
+// public/parent-key.js  -  Parent-assisted BYOK (BYOAK) for Orbit: the key + consent logic and the "BYOAK" page (sidebar item).
+// Several keys can be added (Lite 1, Pro 3, Pro Max up to 20; the limit comes from PLAN.state.keyLimit). Orbit tries them in turn when one runs out of quota.
 // Loaded in index.html (after cloud.js). index.html calls PARENT_KEY.setUser(uid) on login / logout and PARENT_KEY.viewHTML() for the page.
 //
-// The Gemini key lives ONLY on this device, saved PER LOGGED-IN ACCOUNT (a second student on the same phone never sees or uses it).
-// It is sent to the Orbit server in the X-User-Key header on AI calls and is never stored or logged there.
+// The Gemini keys live ONLY on this device, saved PER LOGGED-IN ACCOUNT (a second student on the same phone never sees or uses it).
+// They are sent to the Orbit server in the X-User-Key (first key) and X-User-Keys (the others, comma separated) headers on AI calls and are never stored or logged there.
 (function () {
   'use strict';
   const g = window;
-  const PREFIX = 'orbit.pk.';                                // one slot per account: orbit.pk.<uid>
+  const PREFIX = 'orbit.pk.';                                // first key, one slot per account: orbit.pk.<uid>
+  const PREFIX_X = 'orbit.pkx.';                             // the other remembered keys (JSON array): orbit.pkx.<uid>
   const LEGACY = ['orbit.userKey', 'orbit.userKey.on'];      // the first version used ONE slot for everybody: removed, never reused
   const KEY_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{19,299}$/;
   const GOOGLE_LINK = 'https://aistudio.google.com/apikey';
@@ -23,52 +25,88 @@
     busy: 'Google abhi busy hai. 1-2 minute baad "Test key" dobara dabayein.',
     net: 'Internet nahi hai. Net chalu karke dobara try karein.',
     login: 'Pehle bacche ke account se log in karein.',
-    consent: 'Parent ki haan save nahi ho paayi. Internet check karke dobara try karein. Key save nahi hui.'
+    consent: 'Parent ki haan save nahi ho paayi. Internet check karke dobara try karein. Key save nahi hui.',
+    dup: 'Ye key pehle se juri hui hai.'
   };
   const STEPS = [
     'Neeche ka button dabakar Google ka page kholein. Apne (parent ke) Gmail se login karein.',
     '"Create API key" dabayein. Naya project banane ko kahe to bana lein.',
     'Jo lamba code aaye, "Copy" dabayein.',
-    'Bacche ke phone par Orbit kholein: Menu > Advanced AI Features. Wahan key paste karein.'
+    'Bacche ke phone par Orbit kholein: Menu > BYOAK. Wahan key paste karein.'
   ];
   const WARN = [
     'Billing (paise wala option) on mat karein. Free key hi kaafi hai. Free key ki roz ki limit hoti hai; poori ho jaye to kal tak ruk jayein.',
     'Ye key kisi ke saath share mat karein (WhatsApp group mein bhi nahi).',
-    'Key sirf is phone par rehti hai, Orbit ke database mein nahi. "Key hatayein" se kabhi bhi hata sakte hain. Chahein to Google AI Studio se key delete bhi kar dein.'
+    'Keys sirf is phone par rehti hain, Orbit ke database mein nahi. "Hatayein" se kabhi bhi hata sakte hain. Chahein to Google AI Studio se key delete bhi kar dein.'
   ];
   const ytId = s => { s = String(s || '').trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ''); };
 
+  const ICON = { plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 5v14M5 12h14"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-left:6px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>' };
+
   const PK = {
     uid: '',
-    _session: '',                                           // key of a student who did not tick "remember": memory only, gone when the tab closes
-    st: { lang: 'hi', consent: false, remember: true, key: '', show: false, busy: false, msg: '', err: false, edit: false },
+    _mem: [],                                               // keys of a student who did not tick "remember": memory only, gone when the tab closes
+    st: { lang: 'hi', consent: false, remember: true, key: '', show: false, busy: false, msg: '', err: false, adding: false },
     CONSENT_TEXT: 'Main (parent) samajhta/samajhti hoon: bacche ka jawab (likha hua text, ya bolne par uski chhoti awaaz recording) Google ko bheja jayega taaki AI use check kare. Orbit awaaz save nahi karta, sirf text aur score save karta hai. Google ki free key par bheja gaya text ya awaaz Google apne product behtar banane ke liye use kar sakta hai. Isliye bacche ka naam, school ya phone number kabhi nahi bheja jata.',
     CONSENT_VERSION,
-    STEPS, WARN, ERR,
+    STEPS, WARN, ERR, GOOGLE_LINK,
 
     // index.html calls this whenever Firebase tells it who is logged in (uid, or '' when logged out).
     setUser(uid) {
       uid = uid || '';
       LEGACY.forEach(k => set(k, ''));
       if (uid === PK.uid) return;
-      PK.uid = uid; PK._session = '';
-      Object.assign(PK.st, { key: '', consent: false, show: false, busy: false, msg: '', err: false, edit: false });
+      PK.uid = uid; PK._mem = [];
+      Object.assign(PK.st, { key: '', consent: false, show: false, busy: false, msg: '', err: false, adding: false });
     },
     _name: () => (PK.uid ? PREFIX + PK.uid : ''),
+    // Keys saved on this device (first slot + the JSON list), then the memory-only ones. All valid-looking, no duplicates.
+    rem() {
+      const n = PK._name(); if (!n) return [];
+      const a = [], first = get(n); if (first) a.push(first);
+      try { const x = JSON.parse(get(PREFIX_X + PK.uid) || '[]'); if (Array.isArray(x)) x.forEach(k => { if (typeof k === 'string' && KEY_RE.test(k) && !a.includes(k)) a.push(k); }); } catch (e) { /* a broken list is ignored */ }
+      return a;
+    },
+    _write(list) { set(PK._name(), list[0] || ''); set(PREFIX_X + PK.uid, list.length > 1 ? JSON.stringify(list.slice(1)) : ''); },
+    keys() { if (!PK.uid) return []; const a = PK.rem(); PK._mem.forEach(k => { if (!a.includes(k)) a.push(k); }); return a; },
     key() { const n = PK._name(); return n ? get(n) : ''; },
-    current() { return PK.uid ? (PK._session || PK.key()) : ''; },
-    has() { return !!PK.current(); },
-    mask() { const k = PK.current(); return k ? '••••' + k.slice(-4) : ''; },
-    save(key, remember) {
+    current() { return PK.keys()[0] || ''; },
+    count() { return PK.keys().length; },
+    has() { return PK.count() > 0; },
+    mask(i) { const k = PK.keys()[i || 0]; return k ? '••••' + k.slice(-4) : ''; },
+    // How many keys this plan may hold: from the server's plan answer (Lite 1, Pro 3, Pro Max 20). Plan not read yet: 3.
+    limit() { const P = g.PLAN, S = P && P.state; return S && S.ready && S.keyLimit > 0 ? S.keyLimit : 3; },
+    tier() { const P = g.PLAN, S = P && P.state; return S && S.ready && S.tier ? S.tier : ''; },
+    canAdd() { return PK.count() < PK.limit(); },
+    limitMsg() {
+      const t = PK.tier(), n = PK.limit();
+      return t === 'lite' ? 'Lite plan mein sirf 1 key jud sakti hai. Zyada keys ke liye Upgrade karein.'
+        : t === 'pro' ? 'Pro plan mein ' + n + ' keys tak jud sakti hain. Zyada keys Pro Max mein milti hain.'
+        : 'Itni keys ek saath nahi jud sakti. Ek key hatakar dusri jodein.';
+    },
+    // Adds one key (never replaces). Throws a friendly message when the format is wrong, it is already added, or the plan's key limit is reached.
+    add(key, remember) {
       key = String(key || '').replace(/\s+/g, '');
       if (!PK.uid) throw new Error(ERR.login);
       if (!KEY_RE.test(key)) throw new Error(ERR.bad_format);
-      set(PK._name(), remember ? key : '');                 // not ticked: never written to the device
-      PK._session = remember && get(PK._name()) === key ? '' : key;   // storage blocked (private mode)? keep it in memory for this tab instead of losing it silently
+      const all = PK.keys();
+      if (all.includes(key)) throw new Error(ERR.dup);
+      if (all.length >= PK.limit()) throw new Error(PK.limitMsg());
+      if (remember) { PK._write(PK.rem().concat(key)); if (PK.rem().indexOf(key) < 0) PK._mem.push(key); }   // storage blocked (private mode)? keep it in memory for this tab instead of losing it silently
+      else PK._mem.push(key);                              // not ticked: never written to the device
     },
-    disconnect() { const n = PK._name(); if (n) set(n, ''); PK._session = ''; },
+    // Replaces everything with this one key (the old single-key behaviour).
+    save(key, remember) { if (!PK.uid) throw new Error(ERR.login); PK.disconnect(); PK.add(key, remember); },
+    remove(i) {
+      const k = PK.keys()[i]; if (!k) return;
+      PK._mem = PK._mem.filter(x => x !== k);
+      PK._write(PK.rem().filter(x => x !== k));
+    },
+    disconnect() { PK._mem = []; if (PK.uid) PK._write([]); },
     // Add to every AI request: fetch(url, { headers: { ...PK.headers(), ... } })
-    headers() { const k = PK.current(); return k ? { 'X-User-Key': k } : {}; },
+    // First key in X-User-Key, the others (comma separated) in X-User-Keys: the server tries them in turn when one runs out of quota.
+    headers() { const k = PK.keys(); if (!k.length) return {}; const h = { 'X-User-Key': k[0] }; if (k.length > 1) h['X-User-Keys'] = k.slice(1).join(','); return h; },
 
     // "Test key": the server pings Google once with the key; it is not stored or logged. Needs the Firebase login (window.CLOUD.token()).
     async test(key) {
@@ -108,41 +146,50 @@
     },
 
     viewHTML() {
-      const s = PK.st, guest = !PK.uid, has = PK.has(), connected = !guest && has && !s.edit, off = s.busy ? 'disabled' : '';
+      const s = PK.st, guest = !PK.uid, has = PK.has(), connected = !guest && has && !s.adding, off = s.busy ? 'disabled' : '';
       const note = s.msg ? `<p class="${s.err ? 'err' : 'mut'}" role="status" style="margin:12px 0 0">${esc(s.msg)}</p>` : '';
       const ghost = 'background:var(--card);color:var(--tx);border:1px solid var(--ln)';
+      const link = `<a class="btn" href="${GOOGLE_LINK}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Gemini API key page kholein${ICON.ext}</a>`;
       let top = '';
       if (guest) {
         top = `<div class="card"><h2 class="sec" style="margin-top:0">Bacche ke phone par key lagani hai</h2>
-          <p class="mut">Key bacche ke phone par Orbit mein paste hoti hai (Menu &gt; Advanced AI Features). Neeche key banane ke steps hain. Ye page kholne ke liye login ki zaroorat nahi.</p>
+          <p class="mut">Key bacche ke phone par Orbit mein paste hoti hai (Menu &gt; BYOAK). Neeche key banane ke steps hain. Ye page kholne ke liye login ki zaroorat nahi.</p>
           <button class="btn" data-act="login">Is phone par bacche ke account se log in karein</button></div>`;
       } else if (connected) {
+        const keys = PK.keys(), n = keys.length, lim = PK.limit();
+        const rows = keys.map((k, i) => `<div style="display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap"><span style="flex:1;min-width:120px"><b>Key ${i + 1}</b> <span class="mut">${esc('••••' + k.slice(-4))}${PK.rem().includes(k) ? '' : ' (sirf is tab mein)'}</span></span>
+          <button class="chip" data-pk="test" data-i="${i}" ${off}>Test</button><button class="chip" data-pk="rm" data-i="${i}" ${off}>Hatayein</button></div>`).join('');
+        const more = PK.canAdd()
+          ? `<button class="btn" data-pk="add" style="${ghost}" ${off}>${ICON.plus}Aur key jodein</button>`
+          : `<p class="mut" style="margin:10px 0 0">${esc(PK.limitMsg())}</p>${PK.tier() === 'promax' ? '' : '<button class="btn" data-pk="upgrade" style="margin-top:8px">Upgrade dekhein</button>'}`;
         top = `<div class="card"><h2 class="sec" style="margin-top:0">Gemini connected ✓</h2>
-          <p class="mut">Key: ${esc(PK.mask())} · ${PK.key() ? 'sirf is phone par save hai' : 'sirf is tab mein hai (tab band hote hi hat jayegi)'}</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-pk="test" ${off}>${s.busy ? 'Check ho raha hai…' : 'Test key'}</button>
-          <button class="btn" data-pk="edit" style="${ghost}" ${off}>Key badlein</button><button class="btn" data-pk="off" style="${ghost}" ${off}>Key hatayein</button></div>${note}</div>`;
+          <p class="mut">${n} / ${lim} keys · ${PK.key() ? 'sirf is phone par save hain' : 'sirf is tab mein hain (tab band hote hi hat jayengi)'}</p>
+          ${rows}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${more}</div>
+          <button class="lnk" data-pk="off" style="margin-top:12px" ${off}>Saari keys hatayein</button>${note}</div>`;
       } else {
-        top = `<div class="card"><h2 class="sec" style="margin-top:0">Key connect karein</h2>
+        const adding = has;
+        top = `<div class="card"><h2 class="sec" style="margin-top:0">${adding ? 'Aur key jodein' : 'Key connect karein'}</h2>
           <p class="mut">Ye kaam bacche ke parent/guardian ka hai. Key banane ke steps neeche hain.</p>
           <ul class="mut" style="padding-left:20px;margin:10px 0 0">${WARN.map(w => `<li style="margin:4px 0">${esc(w)}</li>`).join('')}</ul>
           <div style="display:flex;gap:8px;margin-top:14px"><input id="pkKey" data-clarity-mask="true" type="${s.show ? 'text' : 'password'}" value="${esc(s.key)}" placeholder="AIza..." aria-label="Gemini API key" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:0;padding:12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx);font:inherit"><button class="chip" data-pk="show" aria-pressed="${s.show}">Dikhao</button></div>
           <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px"><input type="checkbox" data-pk="cons" ${s.consent ? 'checked' : ''} style="margin-top:4px;width:18px;height:18px;flex:none"><span>${esc(PK.CONSENT_TEXT)}</span></label>
-          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" data-pk="rem" ${s.remember ? 'checked' : ''} style="margin-top:4px;width:18px;height:18px;flex:none"><span class="mut">Is device par yaad rakho (key sirf is phone par rahegi, Orbit ke database mein nahi). Shared phone par tick hata dein.</span></label>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" data-pk="rem" ${s.remember ? 'checked' : ''} style="margin-top:4px;width:18px;height:18px;flex:none"><span class="mut">Is device par yaad rakho (keys sirf is phone par rahengi, Orbit ke database mein nahi). Shared phone par tick hata dein.</span></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-pk="test" style="${ghost}" ${off}>Test key</button><button class="btn" data-pk="go" ${off || (s.consent ? '' : 'disabled')}>${s.busy ? 'Check ho raha hai…' : 'Connect karein'}</button></div>
           ${s.consent ? '' : '<p class="mut" style="margin:8px 0 0">Connect karne se pehle parent wala box tick karein.</p>'}${note}
-          ${PK.has() ? '<button class="lnk" data-pk="cancel" style="margin-top:8px">Pehle wali key rehne dein</button>' : ''}
+          ${adding ? '<button class="lnk" data-pk="cancel" style="margin-top:8px">Rehne dein, nayi key nahi jodni</button>' : ''}
           <p class="mut" style="margin:12px 0 0;font-size:13px">Key na ho to bhi bachha roz ek baar free AI check kar sakta hai.</p></div>`;
       }
       const steps = `<div class="card"><h2 class="sec" style="margin-top:0">Key kaise banayein</h2>
         <ol style="padding-left:20px;margin:0">${STEPS.map(t => `<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ol>
         <p class="mut" style="margin:8px 0">Google ki screen kabhi kabhi badal jaati hai. Video se alag dikhe to button wala page dekhein.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${GOOGLE_LINK}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Google key page kholein</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${link}
         ${guest ? '' : `<a class="btn" href="${esc(PK.whatsappUrl())}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;${ghost}">Parent ko WhatsApp par bhejo</a>`}</div></div>`;
       const video = `<div class="card"><h2 class="sec" style="margin-top:0">Video: key kaise banti hai</h2>
         <div class="chips" role="group" aria-label="Video ki language">${[['hi', 'हिन्दी'], ['as', 'অসমীয়া'], ['bn', 'বাংলা']].map(([k, n]) => `<button class="chip" data-pk="lang" data-v="${k}" aria-pressed="${s.lang === k}">${n}</button>`).join('')}</div>
         ${PK.videoHTML(s.lang)}</div>`;
-      return `<h1 style="font-size:26px;margin:14px 0 6px">Advanced AI Features</h1>
-        <p class="mut" style="margin:0 0 4px">Aapka bachha Orbit mein AI se apna jawab check karega. Iske liye ek free Google key chahiye. 5 minute lagenge.</p>${top}${steps}${video}`;
+      return `<h1 style="font-size:26px;margin:14px 0 6px">BYOAK</h1>
+        <p class="mut" style="margin:0 0 12px">Bring your own AI key. Apni free Gemini key lagao, aur Orbit ke AI answers aapki key se chalenge. Pehle key banane ke liye ye link kholein:</p>
+        <div style="margin:0 0 6px">${link}</div>${top}${steps}${video}`;
     },
 
     // One click handler for every [data-pk] button of the page.
@@ -154,10 +201,12 @@
         case 'show': s.show = !s.show; break;
         case 'rem': s.remember = !s.remember; return;       // the box has already changed itself; no redraw (keeps the typed key)
         case 'go': connect(); return;
-        case 'test': testNow(); return;
-        case 'edit': Object.assign(s, { edit: true, key: '', msg: '', err: false, consent: false }); break;
-        case 'cancel': Object.assign(s, { edit: false, key: '', msg: '', err: false }); break;
-        case 'off': PK.disconnect(); Object.assign(s, { edit: false, key: '', consent: false, err: false, msg: 'Key is phone se hata di gayi. Chahein to Google AI Studio se key delete bhi kar dein.' }); break;
+        case 'test': testNow(el && el.dataset && el.dataset.i != null ? +el.dataset.i : -1); return;
+        case 'add': case 'edit': Object.assign(s, { adding: true, key: '', msg: '', err: false, consent: false }); break;
+        case 'cancel': Object.assign(s, { adding: false, key: '', msg: '', err: false }); break;
+        case 'rm': PK.remove(+(el && el.dataset && el.dataset.i)); Object.assign(s, { adding: false, key: '', consent: false, err: false, msg: 'Key is phone se hata di gayi. Chahein to Google AI Studio se key delete bhi kar dein.' }); break;
+        case 'off': PK.disconnect(); Object.assign(s, { adding: false, key: '', consent: false, err: false, msg: 'Saari keys is phone se hata di gayi. Chahein to Google AI Studio se keys delete bhi kar dein.' }); break;
+        case 'upgrade': if (g.PLAN && g.PLAN.showPlans) g.PLAN.showPlans(); return;
         default: return;
       }
       redraw();
@@ -166,8 +215,8 @@
 
   const typedKey = () => String(PK.st.key || '').replace(/\s+/g, '');
   function say(msg, err, busy) { Object.assign(PK.st, { msg, err: !!err, busy: !!busy }); redraw(); }
-  async function testNow() {
-    const k = typedKey() || PK.current();
+  async function testNow(i) {
+    const k = (i >= 0 ? PK.keys()[i] : '') || typedKey() || PK.current();
     if (!k) return say('Pehle key paste karein.', true);
     say('Check ho raha hai…', false, true);
     const r = await PK.test(k);
@@ -177,12 +226,14 @@
     const s = PK.st, k = typedKey();
     if (!s.consent) return say('Pehle parent wala box tick karein.', true);
     if (!KEY_RE.test(k)) return say(ERR.bad_format, true);
+    if (PK.keys().includes(k)) return say(ERR.dup, true);
+    if (!PK.canAdd()) return say(PK.limitMsg(), true);
     say('Check ho raha hai…', false, true);
     const t = await PK.test(k);
     if (!t.ok) return say(t.msg, true);
     try { await PK.saveConsent(); } catch (e) { return say(ERR.consent, true); }   // consent first: no record, no key
-    try { PK.save(k, s.remember); } catch (e) { return say(e.message, true); }
-    Object.assign(s, { key: '', edit: false, consent: false, show: false });
+    try { PK.add(k, s.remember); } catch (e) { return say(e.message, true); }
+    Object.assign(s, { key: '', adding: false, consent: false, show: false });
     say('Gemini connect ho gaya ✓', false);
   }
 

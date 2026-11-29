@@ -13,7 +13,7 @@ const DAY_MS = 86400000;
 function readConfig(env) {
   env = env || {};
   const num = (v, d, lo, hi) => { const x = parseInt(v, 10); return Number.isFinite(x) && x >= lo && x <= hi ? x : d; };
-  return { on: String(env.FREE_PLAN || '').trim().toLowerCase() === 'on', seconds: num(env.FREE_SECONDS, 600, 60, 86400), chapters: num(env.FREE_CHAPTERS, 1, 1, 99) };
+  return { on: String(env.FREE_PLAN || '').trim().toLowerCase() === 'on', seconds: num(env.FREE_SECONDS, 1200, 60, 86400), chapters: num(env.FREE_CHAPTERS, 1, 1, 99) };
 }
 
 const istDay = ms => new Date(ms + 19800000).toISOString().slice(0, 10);
@@ -25,9 +25,17 @@ function chapterNo(course, ch) {
 }
 
 const MSG = {
-  time: 'Aaj ka free time khatam. Kal phir aao, ya Plus lo.',
-  chapter: 'Ye chapter Plus plan mein hai.'
+  time: 'Aaj ka free time khatam. Kal phir aao, ya Upgrade karo.',
+  chapter: 'Ye chapter Pro plan mein khulta hai. Upgrade karo.'
 };
+
+// Plans: lite (free) < pro (the old "Plus", subscriptions/<uid>.until) < promax (same document, tier = 'promax', set by the admin after a WhatsApp payment).
+// Own Gemini keys a parent may add: lite 1, pro 3, promax MAX_KEYS (a hard cap, so one request never carries an endless header).
+const MAX_KEYS = 20;
+const KEY_LIMITS = { lite: 1, pro: 3, promax: MAX_KEYS };
+const normTier = v => (String(v || '').trim().toLowerCase().replace(/[\s_-]/g, '') === 'promax' ? 'promax' : 'pro');
+function tierOf({ plus, admin, tier }) { return admin ? 'promax' : (!plus ? 'lite' : normTier(tier)); }
+const keyLimitOf = tier => KEY_LIMITS[tier] || KEY_LIMITS.lite;
 
 // { ok: true } or { ok: false, status: 402, code, kind, error }
 function decide({ cfg, plus, admin, used, chNo }) {
@@ -92,4 +100,4 @@ function makeGate({ cfg, usage, isPlus, isAdmin, byId }) {
   };
 }
 
-module.exports = { MAX_TICK, MSG, readConfig, istDay, chapterNo, decide, createUsage, makeGate };
+module.exports = { MAX_TICK, MSG, MAX_KEYS, KEY_LIMITS, normTier, tierOf, keyLimitOf, readConfig, istDay, chapterNo, decide, createUsage, makeGate };

@@ -42,7 +42,7 @@ async function boot() {
   t('the old group headers are gone', !side().querySelector('.sgrp'));
   t('ABC Games moved out of the menu (it is a topic on the Bolo page now)', !items().includes('abc'));
   t('menu has no duplicate items', new Set(items()).size === items().length);
-  t('menu is short', items().length <= 12, 'items=' + items().length);
+  t('menu is short (12 sections + Upgrade + BYOAK)', items().length <= 14 && items().includes('plan') && items().includes('ai'), 'items=' + items().length);
   t('Home stays at the top, outside any group', !!side().querySelector('.sitem[data-v=home]') && side().querySelector('.sitem[data-v=home]').parentElement === side());
 
   // 2. Nothing was removed: every page of a section is still one tap away, as a tab on that section's page.
