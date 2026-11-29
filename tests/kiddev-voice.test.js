@@ -75,6 +75,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   W = world(); ended = 0; W.ss.speak(utt('A', { onend() { ended++; } })); W.ss.cancel(); await sleep(60);
   t('cancel stops a phrase: no onend, no phone voice', ended === 0 && W.log.phone.length === 0);
 
+  // poora A-Z button: the whole recording in one go
+  t('the full A-Z recording file exists, is saved offline and the button wiring is in kiddev.js',
+    fs.existsSync(path.join(dir, 'a_to_z.mp3')) && fs.statSync(path.join(dir, 'a_to_z.mp3')).size > 100000 && /en-alphabet\/a_to_z\.mp3/.test(sw) && /data-act=\"kdaz\"/.test(read('public/kiddev.js')) && V.FULL === 'a_to_z.mp3');
+  W = world(); const states = [], VV = W.w.KIDDEV_VOICE;
+  const on1 = VV.toggleFull(function (x) { states.push(x); }), during = VV.isFull(); await sleep(60);
+  t('poora A-Z plays the full clip once, reports playing, then done when it ends', on1 === true && during === true && W.log.played.length === 1 && /a_to_z\.mp3/.test(W.log.played[0]) && VV.isFull() === false && eq(states, [true, false]), JSON.stringify([W.log.played, states]));
+  W = world(); const V2 = W.w.KIDDEV_VOICE; V2.toggleFull(); const st1 = V2.isFull(); V2.toggleFull();
+  t('tapping again stops it', st1 === true && V2.isFull() === false);
+
   console.log(pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();

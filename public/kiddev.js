@@ -104,6 +104,7 @@
     if (!doc || !$('kd')) return;
     var mid = $('kdMid'), box = $('kdBox'), inn = $('kdIn');
     if (inn) { watch(inn); left = swapAll(inn); }
+    azSync();
     if (mid && box && inn) {
       var cs = g.getComputedStyle ? g.getComputedStyle(mid) : null;
       var padV = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 0;
@@ -141,6 +142,18 @@
     say('kdAsm', left.length ? left.length + ' text abhi Assamese me nahi' : 'Sab text Assamese me', left.length === 0);
     var ul = $('kdAsmList'); if (ul) { var lt = left.slice(0, 40).join('\n'); if (ul.textContent !== lt) ul.textContent = lt; }
   }
+  // "poora A-Z sunao": shown only while the A se Z chip is the open topic; plays the whole recorded "A, B, C ... Zed" (kiddev-voice.js).
+  var AZ_PLAY = '\u09B8\u09AE\u09CD\u09AA\u09C2\u09F0\u09CD\u09A3 A\u2013Z \u09B6\u09C1\u09A8\u0995', AZ_STOP = '\u09AC\u09A8\u09CD\u09A7 \u0995\u09F0\u0995';
+  function azSync() {
+    var row = $('kdAzRow'), b = $('kdAz'); if (!row || !b) return;
+    var on = !!(doc.querySelector('#kdIn [data-bl="alpha"][aria-pressed="true"]'));
+    if (row.hidden === on) row.hidden = !on;
+    var V = g.KIDDEV_VOICE, playing = !!(V && V.isFull && V.isFull());
+    if (!on && playing) V.stopFull();
+    var t = playing && on ? AZ_STOP : AZ_PLAY;
+    if (b.textContent !== t) b.textContent = t;
+    b.setAttribute('data-on', playing && on ? '1' : '0');
+  }
   function redraw() { if (typeof g.draw === 'function') g.draw(); }
   function boloLeave() { try { if (g.BOLO && g.BOLO.leave) g.BOLO.leave(); } catch (e) { /* ignore */ } }
 
@@ -154,6 +167,7 @@
       if (!(b && b.getAttribute('data-dev'))) taps++;   // the developer panel's own buttons (data-dev) are not child taps
       if (act === 'kdreset') taps = 0;
       else if (act === 'kdpanel') panel = !panel;
+      else if (act === 'kdaz') { e.stopPropagation(); var V = g.KIDDEV_VOICE; if (V && V.toggleFull) V.toggleFull(function () { azSync(); g.setTimeout(measure, 0); }); azSync(); return; }
       else if (act === 'kdmusic') { if (g.KIDDEV_FX) g.KIDDEV_FX.toggleMusic(); return; }
       else { if (act === 'kiddevback') { boloLeave(); panel = false; } g.setTimeout(measure, 0); return; }   // index.html goes back to the role screen / Bolo handles its own buttons
       redraw();
@@ -170,6 +184,7 @@
     '.kd-ic{min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--ln);background:transparent;color:var(--tx);font-size:20px;line-height:1;cursor:pointer;padding:0;flex:0 0 auto}' +
     '.kd-ic[data-ok="1"]{border-color:#2eaa64}.kd-ic[data-ok="0"]{border-color:#d93025}' +
     '.kd-mid{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;padding:6px 10px}.kd-mid[data-fit="0"]{overflow:auto}' +
+    '.kd-az{padding:4px 10px 0}.kd-az[hidden]{display:none}.kd-azb{width:100%;min-height:40px;border-radius:12px;border:2px solid #e91e63;background:transparent;color:var(--tx);font-size:15px;font-weight:700;cursor:pointer}.kd-azb[data-on="1"]{background:#e91e63;color:#fff}' +
     '#kdIn{transform-origin:top left;width:100%;display:flow-root}' +
     '.kd-pn{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg);padding:10px 14px;overflow:auto;z-index:2}' +
     '.kd-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ln);font-size:15px}.kd-row span:last-child{text-align:right;font-weight:700}' +
@@ -203,7 +218,7 @@
       '<div class="kd-top"><button class="kd-ic" data-act="kiddevback" aria-label="Wapas">&larr;</button><b>Kid for developer</b>' +
       (g.KIDDEV_FX ? g.KIDDEV_FX.starsHTML() + g.KIDDEV_FX.musicHTML() : '') + '<span class="kd-pill" id="kdTaps">' + taps + (taps === 1 ? ' tap' : ' taps') + '</span>' +
       '<button class="kd-ic" id="kdTool" data-act="kdpanel" data-dev="1" aria-label="Developer panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div>' +
-      (g.KIDDEV_FX ? g.KIDDEV_FX.slotHTML() : '') + '<div class="kd-mid" id="kdMid"><div id="kdBox"><div id="kdIn">' + kidContent() + '</div></div>' + (panel ? panelHTML() : '') + '</div></div>';
+      '<div class="kd-az" id="kdAzRow" hidden><button class="kd-azb" id="kdAz" data-act="kdaz" data-on="0">' + AZ_PLAY + '</button></div>' + (g.KIDDEV_FX ? g.KIDDEV_FX.slotHTML() : '') + '<div class="kd-mid" id="kdMid"><div id="kdBox"><div id="kdIn">' + kidContent() + '</div></div>' + (panel ? panelHTML() : '') + '</div></div>';
   }
 
   var api = { html: html, asm: asm, fitScale: fitScale, MIN: MIN, taps: function () { return taps; }, scale: function () { return scale; }, measure: measure };

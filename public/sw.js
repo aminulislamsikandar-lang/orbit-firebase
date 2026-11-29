@@ -1,7 +1,7 @@
 // Orbit service worker: keeps the app page, its scripts and the question lists so chapters open offline.
 // API calls (/api/*) are never cached here; answers are stored by the page itself.
 // robots.txt, sitemap.xml and the Google verification file are NOT touched: they always go to the server.
-const SHELL = 'orbit-shell-v113';
+const SHELL = 'orbit-shell-v114';
 const FONTS = 'orbit-fonts-v1';
 const ASSETS = 'orbit-assets-v1';
 
@@ -20,7 +20,7 @@ const CORE_SET = new Set(CORE);
 // Two big teacher recordings (about 1.3 MB) are NOT downloaded at install any more: a student who never opens Kid mode never pays for them.
 // The first time one is played it streams from the server and a full copy is saved in the background, so it works offline from then on.
 // The recorded English alphabet voice of "Kid for developer" (public/kiddev-voice.js): 26 letter clips + 26 "letter for word" clips, saved on first play like the recordings above.
-const ABC_VOICE = [...'abcdefghijklmnopqrstuvwxyz'].map(l => '/audio/en-alphabet/' + l + '.mp3').concat([...'abcdefghijklmnopqrstuvwxyz'].map(l => '/audio/en-alphabet/' + l + '_word.mp3'));
+const ABC_VOICE = [...'abcdefghijklmnopqrstuvwxyz'].map(l => '/audio/en-alphabet/' + l + '.mp3').concat([...'abcdefghijklmnopqrstuvwxyz'].map(l => '/audio/en-alphabet/' + l + '_word.mp3'), ['/audio/en-alphabet/a_to_z.mp3']);
 const AUDIO_LAZY = new Set(['/bolo-audio/assamese-vyanjan.mp3', '/bolo-audio/saath-byanjan.mp3', '/bolo-audio/saath-abc.mp3', ...ABC_VOICE]);
 async function lazyAudio(e, path) {
   const cache = await caches.open(ASSETS);

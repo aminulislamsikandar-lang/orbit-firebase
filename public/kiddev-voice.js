@@ -89,6 +89,21 @@
     return next();
   }
 
+  // The whole recording "A, B, C ... Zed" (about 29 s) in one go, for the "poora A-Z" button of the A se Z screen. Tap again to stop. cb(true/false) tells whether it is playing.
+  var FULL = 'a_to_z.mp3', fullOn = false, fullCb = null;
+  function fullState(on) { fullOn = on; if (fullCb) { try { fullCb(on); } catch (e) { /* ignore */ } } }
+  function stopFull() { if (!fullOn) return; stopClip(); fullState(false); }
+  function toggleFull(cb) {
+    if (cb) fullCb = cb;
+    if (!doc) return false;
+    if (fullOn) { stopFull(); return false; }
+    try { if (g.speechSynthesis) g.speechSynthesis.cancel(); } catch (e) { /* ignore */ }   // the phone voice stops; this also stops any clip
+    var id = ++seq; fullState(true);
+    playOne(FULL, id).then(function () { if (id === seq) fullState(false); }, function () { if (id === seq) fullState(false); });
+    return true;
+  }
+  function isFull() { return fullOn; }
+
   function fire(u, name) { try { if (typeof u[name] === 'function') u[name]({ type: name.slice(2), utterance: u }); } catch (e) { /* ignore */ } }
 
   function install() {
@@ -104,13 +119,13 @@
       fire(u, 'onstart');
       playAll(files, id).then(function () { if (id === seq) fire(u, 'onend'); }, function () { if (id === seq) speak0(u); });
     };
-    ss.cancel = function () { stopClip(); return cancel0(); };
+    ss.cancel = function () { stopClip(); if (fullOn) fullState(false); return cancel0(); };
     ss.__kdVoice = 1;
     doc.addEventListener('click', unlock, true);
     doc.addEventListener('touchstart', unlock, { capture: true, passive: true });
   }
 
-  var api = { plan: plan, WORD_CLIPS: WORD_CLIPS, DIR: DIR, install: install };
+  var api = { plan: plan, WORD_CLIPS: WORD_CLIPS, DIR: DIR, install: install, toggleFull: toggleFull, stopFull: stopFull, isFull: isFull, FULL: FULL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (g && g.document) { g.KIDDEV_VOICE = api; try { install(); } catch (e) { /* no speech on this device: nothing to wrap */ } }
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
