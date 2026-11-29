@@ -28,7 +28,7 @@
 
   const AL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   // letter, word, picture
-  const D = [['A', 'Apple', '\uD83C\uDF4E'], ['B', 'Ball', '\u26BD'], ['C', 'Cat', '\uD83D\uDC31'], ['D', 'Dog', '\uD83D\uDC36'], ['E', 'Elephant', '\uD83D\uDC18'], ['F', 'Fish', '\uD83D\uDC1F'], ['G', 'Grapes', '\uD83C\uDF47'], ['H', 'Hat', '\uD83C\uDFA9'], ['I', 'Ice cream', '\uD83C\uDF66'], ['J', 'Juice', '\uD83E\uDDC3'], ['K', 'Kite', '\uD83E\uDE81'], ['L', 'Lion', '\uD83E\uDD81'], ['M', 'Moon', '\uD83C\uDF19'], ['N', 'Nest', '\uD83E\uDEBA'], ['O', 'Orange', '\uD83C\uDF4A'], ['P', 'Parrot', '\uD83E\uDD9C'], ['Q', 'Queen', '\uD83D\uDC78'], ['R', 'Rainbow', '\uD83C\uDF08'], ['S', 'Sun', '\u2600\uFE0F'], ['T', 'Tiger', '\uD83D\uDC2F'], ['U', 'Umbrella', '\u2602\uFE0F'], ['V', 'Van', '\uD83D\uDE90'], ['W', 'Watch', '\u231A'], ['X', 'Xylophone', '\uD83C\uDFB9'], ['Y', 'Yo-yo', '\uD83E\uDE80'], ['Z', 'Zebra', '\uD83E\uDD93']];
+  const D = [['A', 'Apple', '\uD83C\uDF4E'], ['B', 'Ball', '\u26BD'], ['C', 'Cat', '\uD83D\uDC31'], ['D', 'Dog', '\uD83D\uDC36'], ['E', 'Elephant', '\uD83D\uDC18'], ['F', 'Fish', '\uD83D\uDC1F'], ['G', 'Goat', '\uD83D\uDC10'], ['H', 'Hat', '\uD83C\uDFA9'], ['I', 'Ice cream', '\uD83C\uDF66'], ['J', 'Jug', '\uD83E\uDED9'], ['K', 'Kite', '\uD83E\uDE81'], ['L', 'Lion', '\uD83E\uDD81'], ['M', 'Mango', '\uD83E\uDD6D'], ['N', 'Nest', '\uD83E\uDEBA'], ['O', 'Orange', '\uD83C\uDF4A'], ['P', 'Parrot', '\uD83E\uDD9C'], ['Q', 'Queen', '\uD83D\uDC78'], ['R', 'Rabbit', '\uD83D\uDC30'], ['S', 'Sun', '\u2600\uFE0F'], ['T', 'Tiger', '\uD83D\uDC2F'], ['U', 'Umbrella', '\u2602\uFE0F'], ['V', 'Van', '\uD83D\uDE90'], ['W', 'Watch', '\u231A'], ['X', 'X-ray', '\uD83E\uDE7B'], ['Y', 'Yak', '\uD83E\uDDAC'], ['Z', 'Zebra', '\uD83E\uDD93']];
   const WORDS = [['CAT', '\uD83D\uDC31'], ['DOG', '\uD83D\uDC36'], ['SUN', '\u2600\uFE0F'], ['PIG', '\uD83D\uDC37'], ['HEN', '\uD83D\uDC14'], ['BEE', '\uD83D\uDC1D'], ['COW', '\uD83D\uDC2E'], ['BUS', '\uD83D\uDE8C'], ['CAR', '\uD83D\uDE97'], ['EGG', '\uD83E\uDD5A'], ['KEY', '\uD83D\uDD11'], ['BED', '\uD83D\uDECF\uFE0F'], ['BAT', '\uD83E\uDD87'], ['OWL', '\uD83E\uDD89'], ['FOX', '\uD83E\uDD8A']];
   const CHEER = ['Awesome!', 'Super!', 'Great job!', 'Hooray!', 'Wow!', 'Fantastic!', 'Brilliant!'];
   const BEST = 'orbit_abc_best_';
@@ -87,7 +87,7 @@
   // The picture of a letter (public/abc/a.webp ... z.webp, transparent). If it can not load (first visit offline), the old emoji is shown instead.
   const picBtn = (cls, d, fn) => {
     const b = btn(cls, null, fn, { 'aria-label': d[1] });
-    const im = h('img', 'abc-img', null, { src: '/abc/' + d[0].toLowerCase() + '.webp?v=1', alt: '', width: '128', height: '128', draggable: 'false' });
+    const im = h('img', 'abc-img', null, { src: '/abc/' + d[0].toLowerCase() + '.webp?v=2', alt: '', width: '128', height: '128', draggable: 'false' });
     im.addEventListener('error', () => { b.textContent = d[2]; });
     b.appendChild(im); return b;
   };
