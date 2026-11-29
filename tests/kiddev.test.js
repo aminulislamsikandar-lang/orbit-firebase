@@ -75,7 +75,7 @@ async function boot(db, uid, { role } = {}) {
       w.fetch = async url => /questions\.json$/.test(url) ? { ok: true, json: async () => QDATA } : { ok: false, json: async () => ({}) };
       if (role) w.localStorage.setItem('orbit_kidrole_v1_' + uid, role);
       w.CLOUD = cloudFor(db, uid);
-      for (const f of ['bolo-core.js', 'bolorec-core.js', 'bolorec.js', 'saath-core.js', 'saath.js', 'swarsaath-core.js', 'swarsaath.js', 'abcsaath-core.js', 'abcsaath.js', 'byanjanpic-core.js', 'byanjanpic.js', 'byanjan-video.js', 'bolo.js', 'kidlink.js', 'kiddev-asm.js', 'kiddev.js', 'abcgames.js', 'abclevels.js', 'numcore.js', 'numgames.js', 'numlevels.js', 'numcount.js', 'sunogame.js', 'swarborno.js']) w.eval(read('public/' + f));   // the same order as index.html
+      for (const f of ['bolo-core.js', 'bolorec-core.js', 'bolorec.js', 'saath-core.js', 'saath.js', 'swarsaath-core.js', 'swarsaath.js', 'abcsaath-core.js', 'abcsaath.js', 'byanjanpic-core.js', 'byanjanpic.js', 'byanjan-video.js', 'bolo.js', 'kidlink.js', 'kiddev-asm.js', 'kiddev-fx.js', 'kiddev.js', 'abcgames.js', 'abclevels.js', 'numcore.js', 'numgames.js', 'numlevels.js', 'numcount.js', 'sunogame.js', 'swarborno.js']) w.eval(read('public/' + f));   // the same order as index.html
     }
   });
   const w = dom.window;
@@ -161,6 +161,61 @@ async function boot(db, uid, { role } = {}) {
     dev.click('[data-act=kdpanel]'); await tick(30);
   }
   t('index.html loads kiddev-asm.js before kiddev.js and the service worker caches it', read('public/index.html').indexOf('kiddev-asm.js') < read('public/index.html').indexOf('src="/kiddev.js"') && /'\/kiddev-asm\.js'/.test(read('public/sw.js')));
+
+
+  // ---- sound, pop-ups and rewards (kiddev-fx.js) ----
+  const FX = require('../public/kiddev-fx.js');
+  t('fx: what a message means (right, level done, try again, nothing)', FX.classify('Sahi bola: A') === 'good' && FX.classify('Shabaash! Sahi kram.') === 'good' && FX.classify('Shabaash! Agla level khul gaya.') === 'level' && FX.classify('Galat. Phir se sunao.') === 'try' && FX.classify('Mic dabao aur bolo') === null && FX.classify('') === null);
+  t('fx: a badge only when a limit is crossed, the highest one', FX.badgeFor(9, 10) && FX.badgeFor(9, 10)[0] === 10 && FX.badgeFor(10, 11) === null && FX.badgeFor(0, 60)[0] === 50 && FX.badgeFor(99, 100)[0] === 100);
+  {
+    const q = FX.makeQueue();
+    t('queue: the same kind is not queued twice within 1.5 s', q.push({ kind: 'good' }, 1000) === true && q.push({ kind: 'good' }, 1800) === false && q.push({ kind: 'good' }, 2600) === true);
+    const q2 = FX.makeQueue(); q2.push({ kind: 'try' }, 0); q2.push({ kind: 'good' }, 0); q2.push({ kind: 'level' }, 0);
+    t('queue: the most important cue comes first', q2.pull(10, true).kind === 'level');
+    t('queue: nothing else is shown while one is on screen (no overlap)', q2.pull(500, true) === null && q2.busy(500) === true);
+    t('queue: the next one only after the first is over', q2.pull(10 + 2600 + 300 + 1, true).kind === 'good');
+    const q3 = FX.makeQueue(); q3.push({ kind: 'try' }, 0); q3.push({ kind: 'good' }, 0); q3.push({ kind: 'level' }, 0); q3.push({ kind: 'badge' }, 0);
+    t('queue: at most 3 wait; the least important (try again) is dropped first', q3.size() === 3 && ['level', 'good', 'badge'].includes(q3.pull(0, true).kind));
+    const q4 = FX.makeQueue(); q4.push({ kind: 'good' }, 0);
+    t('queue: not quiet means nothing is shown', q4.pull(10, false) === null && q4.size() === 1);
+    t('queue: a cue that waited more than 8 s is dropped', q4.pull(9000, true) === null && q4.size() === 0);
+  }
+  {
+    const fx = dev.w.KIDDEV_FX, d2 = dev.d, doc2 = dev.w.document;
+    // the page was opened a while ago: the first pass only remembers
+    const star0 = () => +txt(d2, '#kdStarN');
+    t('the top bar has a star counter and a music button (SVG icons, no emoji)', !!d2.querySelector('#kdStars svg') && !!d2.querySelector('#kdMusic svg') && !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(d2.querySelector('.kd-top').textContent));
+    const s0 = star0(), inn2 = d2.querySelector('#kdIn');
+    const say = txt0 => { const p = doc2.createElement('p'); p.className = 'fx-test'; p.textContent = txt0; inn2.appendChild(p); dev.w.KIDDEV.measure(); return p; };
+    const cards = () => d2.querySelectorAll('#kdFx .kdfx-card').length;
+    const old = say('Sahi bola: Z'); await tick(60);
+    t('a message that appears gives one star at once', star0() === s0 + 1 && fx.stars() === s0 + 1, star0() + ' vs ' + s0);
+    dev.w.KIDDEV.measure(); dev.w.KIDDEV.measure(); await tick(60);
+    t('the same message staying on screen gives no second star', star0() === s0 + 1);
+    await tick(450);
+    t('one pop-up card is shown, and it takes no taps', cards() === 1 && dev.w.getComputedStyle(d2.querySelector('#kdFx')).pointerEvents === 'none');
+    old.remove();
+    // two more cues while the first card is up: they wait, never overlap
+    let maxCards = 0; const sample = setInterval(() => { maxCards = Math.max(maxCards, cards()); }, 40);
+    say('Shabaash! Agla level khul gaya.'); await tick(80); say('Galat. Phir se sunao.'); await tick(2600);
+    clearInterval(sample);
+    t('cards never overlap: never more than one on screen', maxCards === 1, 'max=' + maxCards);
+    t('a level cue gives 3 stars', star0() === s0 + 4, star0() + ' vs ' + (s0 + 4));
+    // quiet rule: while the mic is on, nothing is shown
+    const mic = doc2.createElement('button'); mic.className = 'bl-mic on'; inn2.appendChild(mic);
+    await tick(3200);
+    say('Sahi bola: Y'); await tick(700);
+    t('quiet rule: with the mic on no pop-up is shown (the star still counts)', cards() === 0 && star0() === s0 + 5 && fx.quiet() === false);
+    mic.remove(); await tick(500);
+    t('...and the waiting pop-up comes when the mic is off', cards() === 1);
+    // music button
+    const m0 = d2.querySelector('#kdMusic').getAttribute('aria-pressed'); dev.click('#kdMusic'); await tick(40);
+    t('the music button switches music on/off and is not a tap', d2.querySelector('#kdMusic').getAttribute('aria-pressed') !== m0);
+    dev.click('#kdMusic'); await tick(40);
+    d2.querySelectorAll('.fx-test').forEach(e => e.remove());
+  }
+  t('fx: stored only under its own key', !!dev.w.localStorage.getItem('orbit_kiddev_fx_v1') && dev.w.localStorage.getItem('orbit_kidrole_v1_kd2') === null);
+  t('index.html loads kiddev-fx.js before kiddev.js and the service worker caches it', read('public/index.html').indexOf('kiddev-fx.js') < read('public/index.html').indexOf('src="/kiddev.js"') && /'\/kiddev-fx\.js'/.test(read('public/sw.js')));
 
   // ---- developer panel ----
   dev.click('#kdTool'); await tick(30);

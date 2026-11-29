@@ -8,6 +8,8 @@
  * Assamese: every sentence the child sees inside the frame is swapped for its Assamese text from public/kiddev-asm.js (Bolo and the games stay as they are).
  *   Texts without an Assamese version stay as they are and are counted and listed in the developer panel.
  *
+ * Sound, pop-ups and star rewards come from public/kiddev-fx.js (it only watches the texts; nothing is changed in Bolo or the games).
+ *
  * It is opened by the 4th button on the Kid mode role screen, under "I am mentor". It is NOT a role: a reload shows the role screen again.
  * Top bar: back arrow, title, tap counter (every tap on this page, the developer panel's own buttons excepted) and a tool button that opens the developer
  * panel (screen size, the scale used, does it fit, back to the role screen). The tool button is green when the content fits at the smallest allowed scale.
@@ -50,17 +52,22 @@
   var LATIN = /[A-Za-z]{2,}/;
   function swapAll(root) {
     if (!root || !doc) return [];
-    var rest = {}, n, w = doc.createTreeWalker(root, 4), nodes = [], els = root.querySelectorAll('[aria-label],[title],[placeholder]'), i, j;
+    var FX = g.KIDDEV_FX, rest = {}, n, w = doc.createTreeWalker(root, 4), nodes = [], els = root.querySelectorAll('[aria-label],[title],[placeholder]'), i, j;
     while ((n = w.nextNode())) nodes.push(n);
     for (i = 0; i < nodes.length; i++) {
       n = nodes[i];
       var tag = n.parentNode && n.parentNode.nodeName;
       if (tag === 'STYLE' || tag === 'SCRIPT') continue;
-      var raw = n.nodeValue, sq = squeeze(raw);
-      if (!sq || !LATIN.test(sq)) continue;
-      var a = asm(sq);
-      if (a != null && a !== sq) { n.nodeValue = raw.replace(/^(\s*)[\s\S]*?(\s*)$/, function (_, l, r) { return l + a + r; }); }
-      else rest[sq] = 1;
+      var raw = n.nodeValue, sq = squeeze(raw), rec = origOf.get(n), o;
+      if (rec && rec.t === sq) o = rec.o;   // this node still shows the Assamese text we put there: the old Roman text is what counts for the sound / reward cues
+      else {
+        if (!sq || !LATIN.test(sq)) continue;
+        o = sq;
+        var a = asm(sq);
+        if (a != null && a !== sq) { n.nodeValue = raw.replace(/^(\s*)[\s\S]*?(\s*)$/, function (_, l, r) { return l + a + r; }); origOf.set(n, { o: sq, t: squeeze(a) }); }
+        else rest[sq] = 1;
+      }
+      if (FX) FX.seen(o);
     }
     for (i = 0; i < els.length; i++) {
       for (j = 0; j < ATTRS.length; j++) {
@@ -69,8 +76,10 @@
         if (b != null && b !== squeeze(v)) els[i].setAttribute(ATTRS[j], b); else rest['@' + squeeze(v)] = 1;
       }
     }
+    if (FX) FX.sweepDone();
     return Object.keys(rest);
   }
+  var origOf = typeof WeakMap === 'function' ? new WeakMap() : { get: function () { return null; }, set: function () {} };
   function watch(inn) {
     if (!inn || inn === watched || !g.MutationObserver) return;
     watched = inn;
@@ -133,9 +142,11 @@
     doc.addEventListener('click', function (e) {
       if (!$('kd')) return;
       var b = e.target && e.target.closest ? e.target.closest('[data-act]') : null, act = b ? b.getAttribute('data-act') : '';
+      if (g.KIDDEV_FX) g.KIDDEV_FX.unlock();   // sound can only start after a tap
       if (!(b && b.getAttribute('data-dev'))) taps++;   // the developer panel's own buttons (data-dev) are not child taps
       if (act === 'kdreset') taps = 0;
       else if (act === 'kdpanel') panel = !panel;
+      else if (act === 'kdmusic') { if (g.KIDDEV_FX) g.KIDDEV_FX.toggleMusic(); return; }
       else { if (act === 'kiddevback') { boloLeave(); panel = false; } g.setTimeout(measure, 0); return; }   // index.html goes back to the role screen / Bolo handles its own buttons
       redraw();
     }, true);
@@ -178,11 +189,12 @@
 
   // The page. index.html puts this string into #app while the Kid mode step is "dev".
   function html() {
+    if (!$('kd') && g.KIDDEV_FX) g.KIDDEV_FX.open();   // a fresh open: old messages never give a reward
     wire(); g.setTimeout(measure, 0);
     return '<style id="kdSty">' + CSS + '</style><div class="kd" id="kd">' +
       '<div class="kd-top"><button class="kd-ic" data-act="kiddevback" aria-label="Wapas">&larr;</button><b>Kid for developer</b>' +
-      '<span class="kd-pill" id="kdTaps">' + taps + (taps === 1 ? ' tap' : ' taps') + '</span>' +
-      '<button class="kd-ic" id="kdTool" data-act="kdpanel" data-dev="1" aria-label="Developer panel">&#128736;</button></div>' +
+      (g.KIDDEV_FX ? g.KIDDEV_FX.starsHTML() + g.KIDDEV_FX.musicHTML() : '') + '<span class="kd-pill" id="kdTaps">' + taps + (taps === 1 ? ' tap' : ' taps') + '</span>' +
+      '<button class="kd-ic" id="kdTool" data-act="kdpanel" data-dev="1" aria-label="Developer panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button></div>' +
       '<div class="kd-mid" id="kdMid"><div id="kdBox"><div id="kdIn">' + kidContent() + '</div></div>' + (panel ? panelHTML() : '') + '</div></div>';
   }
 
