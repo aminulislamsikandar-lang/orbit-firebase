@@ -62,8 +62,8 @@ async function boot() {
   // 3. Advanced AI, Topper, Faculty and Developer moved into Settings.
   s.click('.sitem[data-v=settings]'); await tick();
   t('Settings opens', s.view() === 'settings');
-  for (const v of ['ai', 'topper', 'faculty', 'dev']) t('Settings links to ' + v, !!s.app().querySelector('[data-act=nav][data-v=' + v + ']'));
-  for (const v of ['ai', 'topper', 'dev']) {
+  for (const v of ['ai', 'about', 'topper', 'faculty', 'dev']) t('Settings links to ' + v, !!s.app().querySelector('[data-act=nav][data-v=' + v + ']'));
+  for (const v of ['ai', 'about', 'topper', 'dev']) {
     s.click('.sitem[data-v=settings]'); await tick();
     s.click('#app [data-act=nav][data-v=' + v + ']'); await tick();
     t('Settings link opens ' + v, s.view() === v, 'view=' + s.view());

@@ -629,7 +629,7 @@ function applyTheme(){if(ST.theme==='light'||ST.theme==='dark')document.document
 applyTheme();
 const DTYPES=[['auto','Auto'],['flow','Flow diagram'],['labelled','Labelled diagram'],['compare','Comparison'],['mindmap','Mind map'],['chart','Chart / graph'],['table','Table']];
 const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
-const SOON={pyq:['PYQ','pyq'],pass:['Pass mark','pass'],topper:['Topper','topper'],faculty:['Faculty','fac'],dev:['Developer','dev']};
+const SOON={pyq:['PYQ','pyq'],pass:['Pass mark','pass'],topper:['Topper','topper'],faculty:['Faculty','fac'],dev:['Developer','dev'],about:['Orbit kya hai','dev']};
 const TITLES={home:'Home',fav:'Favourite',pins:'Pinned',settings:'Settings'};
 // Menu items that hold several pages: the sidebar shows one item, each page shows these tabs at the top (every page is still reachable).
 const SGROUPS={saved:[['fav','Favourite'],['pins','Pinned']],videos:[['getvideo','Get Video'],['pubvideo','Public Videos']],lab:[['vlab','Virtual Lab'],['models3d','3D Models']],voice:[['bolo','Bolo'],['read','Padhne ki jaanch'],['talk','Baat-cheet']],exam:[['pyq','PYQ'],['pass','Pass mark'],['mock','Mock test'],['daily','Daily challenge']],prog:[['class','My Class'],['report','Weekly Report'],['study','Padhai ka time']]};
@@ -859,7 +859,7 @@ function settingsHTML(){
  <p class="mut" style="margin-top:8px">AI awaaz sirf tab chalti hai jab parent ki Gemini key lagi ho (BYOAK), uska kharcha parent ki key se hota hai. Assamese ke liye aksar phone mein awaaz nahi hoti, isliye wahan AI awaaz kaam aati hai.</p>
  <h2 class="sec">Parent</h2><div class="chips"><button class="chip" data-act="nav" data-v="ai">BYOAK</button></div>
  <p class="mut" style="margin-top:8px">Parent ki Gemini key aur AI ke advanced features.</p>
- <h2 class="sec">Orbit ke baare me</h2><div class="chips"><button class="chip" data-act="nav" data-v="topper">Topper</button><button class="chip" data-act="nav" data-v="faculty">Faculty</button><button class="chip" data-act="nav" data-v="dev">Developer</button></div>`;
+ <h2 class="sec">Orbit ke baare me</h2><div class="chips"><button class="chip" data-act="nav" data-v="about">Orbit kya hai</button><button class="chip" data-act="nav" data-v="topper">Topper</button><button class="chip" data-act="nav" data-v="faculty">Faculty</button><button class="chip" data-act="nav" data-v="dev">Developer</button></div>`;
 }
 // ---- Account page (sidebar "Account"): who is logged in + Log out ----
 function loginHTML(){
@@ -1065,6 +1065,7 @@ function openPV(id){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
 function soonHTML(){
+ if(VIEW==='about'&&window.aboutHTML)return aboutHTML();   // Orbit kya hai: the About article (public/about.js)
  if((VIEW==='faculty'||VIEW==='dev')&&window.teamHTML)return teamHTML(VIEW);
  const [t,i]=SOON[VIEW];
  return `<h1 style="font-size:26px;margin-top:14px">${t}</h1><div class="soon">${I[i]}<p>Coming soon</p></div>`;
@@ -1150,7 +1151,7 @@ function drawSide(){
  $('#side').innerHTML=`<div class="shead"><div class="logo" style="font-size:22px">${LOGO}Orbit</div><button class="ic" data-act="close" aria-label="Menu band karo">${I.close}</button></div>
  ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('recall','recall','Recall AI')}${item('bolo','mic','Bolo aur voice',null,['read','talk'])}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('class','class','Meri progress',null,['report','study'])}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
  <div class="sgap"></div><div class="sline"></div>
- ${item('settings','set','Settings',null,['topper','faculty','dev'])}${item('login','login',USER?'Account':'Log in')}`;
+ ${item('settings','set','Settings',null,['topper','faculty','dev','about'])}${item('login','login',USER?'Account':'Log in')}`;
 }
 function openSide(on,noFocus){
  const sd=$('#side'),sc=$('#scrim');
@@ -1608,6 +1609,7 @@ fetch('/questions.json').then(r=>r.ok?r:fetch((window.ORBIT_API||'')+'/api/quest
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
 </script>
 <script src="/team.js"></script>
+<script src="/about.js"></script>
 <script src="/mathvideo-admin.js"></script>
 <script src="/narration-sync.js"></script>
 <script src="/narration-sprites.js"></script>
