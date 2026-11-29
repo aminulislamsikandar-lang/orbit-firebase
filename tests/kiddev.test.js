@@ -75,7 +75,7 @@ async function boot(db, uid, { role } = {}) {
       w.fetch = async url => /questions\.json$/.test(url) ? { ok: true, json: async () => QDATA } : { ok: false, json: async () => ({}) };
       if (role) w.localStorage.setItem('orbit_kidrole_v1_' + uid, role);
       w.CLOUD = cloudFor(db, uid);
-      for (const f of ['bolo-core.js', 'bolorec-core.js', 'bolorec.js', 'saath-core.js', 'saath.js', 'swarsaath-core.js', 'swarsaath.js', 'abcsaath-core.js', 'abcsaath.js', 'byanjanpic-core.js', 'byanjanpic.js', 'byanjan-video.js', 'bolo.js', 'kidlink.js', 'kiddev.js', 'abcgames.js', 'abclevels.js', 'numcore.js', 'numgames.js', 'numlevels.js', 'numcount.js', 'sunogame.js', 'swarborno.js']) w.eval(read('public/' + f));   // the same order as index.html
+      for (const f of ['bolo-core.js', 'bolorec-core.js', 'bolorec.js', 'saath-core.js', 'saath.js', 'swarsaath-core.js', 'swarsaath.js', 'abcsaath-core.js', 'abcsaath.js', 'byanjanpic-core.js', 'byanjanpic.js', 'byanjan-video.js', 'bolo.js', 'kidlink.js', 'kiddev-asm.js', 'kiddev.js', 'abcgames.js', 'abclevels.js', 'numcore.js', 'numgames.js', 'numlevels.js', 'numcount.js', 'sunogame.js', 'swarborno.js']) w.eval(read('public/' + f));   // the same order as index.html
     }
   });
   const w = dom.window;
@@ -142,6 +142,26 @@ async function boot(db, uid, { role } = {}) {
   t('a Bolo chip inside the frame works (Table opens) and counts as a tap', /^Table/.test(dev.w.BOLO.activity()) && txt(d, '#kdTaps') !== c0, dev.w.BOLO.activity());
   t('the content stays inside the frame after the redraw', !!d.querySelector('#kdIn [data-bl=mode]') && chips(d).split(',').length === real.chips.split(',').length);
 
+  // ---- Assamese ----
+  const A = require('../public/kiddev-asm.js');
+  t('asm: a known sentence gives its Assamese text', KD.asm('Kiska table?', A) === '\u0995\u09be\u09f0 \u09a8\u09be\u09ae\u09a4\u09be?' && KD.asm('  Mic dabao   aur bolo ', A) === A.TEXT['Mic dabao aur bolo']);
+  t('asm: a pattern with a number keeps the number', KD.asm('Level 3 \u00b7 4 / 10', A) === '\u09b8\u09cd\u09a4\u09f0 3 \u00b7 4 / 10' && /^2 /.test(KD.asm('2 ka table', A)) && /^10 /.test(KD.asm('10 min', A)));
+  t('asm: "Apple \u2014 sentence" translates the sentence and keeps the word', KD.asm('Apple \u2014 ye kis letter se shuru hota hai?', A).startsWith('Apple \u2014 ') && !/shuru/.test(KD.asm('Apple \u2014 ye kis letter se shuru hota hai?', A)));
+  t('asm: unknown text, single letters and numbers give null (left alone)', KD.asm('Hello there friend', A) === null && KD.asm('B', A) === null && KD.asm('12', A) === null && KD.asm('', A) === null);
+  t('asm: no Assamese text still contains the old Roman words of its key (every value has Assamese letters)', Object.entries(A.TEXT).every(([k, v]) => /[\u0980-\u09ff]/.test(v)));
+  t('asm: no key or value is empty, no value equals its key', Object.entries(A.TEXT).every(([k, v]) => k && v && k !== v));
+  {
+    const ad = dev.d, names = [...ad.querySelectorAll('#kdIn [data-bl=mode]')].map(b => b.textContent.trim());
+    t('the tile (chip) names are Assamese now', names.length >= 10 && !names.some(n => /Table|Poem|Games|Levels|Ginti|Jahaz|A se Z/.test(n)) && names.every(n => /[\u0980-\u09ff]/.test(n)), names.join('|'));
+    t('the chips keep their real ids (data-v) so Bolo still works', chips(ad) === real.chips);
+    t('the instructions on the screen are Assamese (no old Roman sentence is left in the Bolo area)', !/Mic dabao|Kya bolna|Parent ke liye/.test(ad.querySelector('#kdIn').textContent));
+    t('aria-labels are Assamese too', !ad.querySelector('#kdIn [aria-label="Kya bolna hai"]'));
+    dev.click('#kdTool'); await tick(40); dev.w.KIDDEV.measure();
+    t('the developer panel says how many texts are still not Assamese', /Assamese/.test(txt(ad, '#kdAsm')) || !!ad.querySelector('#kdAsm'), txt(ad, '#kdAsm'));
+    dev.click('[data-act=kdpanel]'); await tick(30);
+  }
+  t('index.html loads kiddev-asm.js before kiddev.js and the service worker caches it', read('public/index.html').indexOf('kiddev-asm.js') < read('public/index.html').indexOf('src="/kiddev.js"') && /'\/kiddev-asm\.js'/.test(read('public/sw.js')));
+
   // ---- developer panel ----
   dev.click('#kdTool'); await tick(30);
   t('tool button opens the panel with size, scale and fit', !!d.querySelector('#kdPn') && !!d.querySelector('#kdScale') && !!d.querySelector('#kdFit') && /px/.test(txt(d, '#kdSize')));
@@ -149,6 +169,7 @@ async function boot(db, uid, { role } = {}) {
   t('the panel\'s own buttons are not counted; reset sets 0', before !== undefined && txt(d, '#kdTaps') === '0 taps');
   dev.click('[data-act=kiddevback]'); await tick(60);
   t('"Role screen par jao" goes back to the role screen', /I am mentor/.test(dev.app()) && !d.querySelector('#kd'));
+
 
   // reload: role screen again, never remembered
   const again = await boot(db, 'kd3');

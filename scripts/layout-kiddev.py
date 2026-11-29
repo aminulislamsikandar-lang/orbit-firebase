@@ -5,7 +5,7 @@ Run from the repo folder:   pip install playwright   then   python -m playwright
 import re
 idx=open('public/index.html',encoding='utf-8').read()
 css="\n".join(re.findall(r'<style[^>]*>(.*?)</style>',idx,flags=re.S))
-scripts=['bolo-core.js','bolorec-core.js','bolorec.js','saath-core.js','saath.js','swarsaath-core.js','swarsaath.js','abcsaath-core.js','abcsaath.js','byanjanpic-core.js','byanjanpic.js','byanjan-video.js','bolo.js','kidlink.js','kiddev.js','abcgames.js','abclevels.js','numcore.js','numgames.js','numlevels.js','numcount.js','sunogame.js','swarborno.js','jahaz-game.js']
+scripts=['bolo-core.js','bolorec-core.js','bolorec.js','saath-core.js','saath.js','swarsaath-core.js','swarsaath.js','abcsaath-core.js','abcsaath.js','byanjanpic-core.js','byanjanpic.js','byanjan-video.js','bolo.js','kidlink.js','kiddev-asm.js','kiddev.js','abcgames.js','abclevels.js','numcore.js','numgames.js','numlevels.js','numcount.js','sunogame.js','swarborno.js','jahaz-game.js']
 from playwright.sync_api import sync_playwright
 out=[]
 with sync_playwright() as p:

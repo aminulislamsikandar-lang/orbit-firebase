@@ -5,6 +5,9 @@
  * scrolls: the frame measures the content and shrinks it (CSS scale) until all of it, every button, fits in the screen. The child never has to scroll to
  * reach a button. Bolo and the games are not changed; this file only wraps their output. Real progress is saved by Bolo and the games as usual (use a test account).
  *
+ * Assamese: every sentence the child sees inside the frame is swapped for its Assamese text from public/kiddev-asm.js (Bolo and the games stay as they are).
+ *   Texts without an Assamese version stay as they are and are counted and listed in the developer panel.
+ *
  * It is opened by the 4th button on the Kid mode role screen, under "I am mentor". It is NOT a role: a reload shows the role screen again.
  * Top bar: back arrow, title, tap counter (every tap on this page, the developer panel's own buttons excepted) and a tool button that opens the developer
  * panel (screen size, the scale used, does it fit, back to the role screen). The tool button is green when the content fits at the smallest allowed scale.
@@ -13,7 +16,7 @@
 (function (g) {
   'use strict';
   var MIN = 0.45;   // the smallest scale: below this the buttons would be too small for a child's finger, so the middle area scrolls instead (and the panel says so)
-  var taps = 0, panel = false, wired = false, scale = 1, over = 0;
+  var taps = 0, panel = false, wired = false, scale = 1, over = 0, watched = null, left = [];
   var doc = g.document;
 
   function $(id) { return doc && doc.getElementById(id); }
@@ -27,6 +30,53 @@
     return { scale: lo, fits: false, over: Math.round(natural * lo - room) };
   }
 
+
+  // ---- Assamese: swap the child's texts inside the frame (pure lookup first, then the DOM walk) ----
+  function squeeze(t) { return String(t).replace(/\s+/g, ' ').trim(); }
+  // Pure (tested in Node): the Assamese text for one text, or null when there is none. dict = { TEXT, PARTS }.
+  function asm(text, dict) {
+    var d = dict || g.KIDDEV_ASM, s = squeeze(text);
+    if (!d || !s) return null;
+    if (Object.prototype.hasOwnProperty.call(d.TEXT, s)) return d.TEXT[s];
+    var look = function (x) { var r = asm(x, d); return r == null ? x : r; };
+    for (var i = 0; i < d.PARTS.length; i++) {
+      var m = d.PARTS[i][0].exec(s); if (!m) continue;
+      var to = d.PARTS[i][1], out = typeof to === 'function' ? to(m, look) : s.replace(d.PARTS[i][0], to);
+      if (out !== s) return out;
+    }
+    return null;
+  }
+  var ATTRS = ['aria-label', 'title', 'placeholder'];
+  var LATIN = /[A-Za-z]{2,}/;
+  function swapAll(root) {
+    if (!root || !doc) return [];
+    var rest = {}, n, w = doc.createTreeWalker(root, 4), nodes = [], els = root.querySelectorAll('[aria-label],[title],[placeholder]'), i, j;
+    while ((n = w.nextNode())) nodes.push(n);
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      var tag = n.parentNode && n.parentNode.nodeName;
+      if (tag === 'STYLE' || tag === 'SCRIPT') continue;
+      var raw = n.nodeValue, sq = squeeze(raw);
+      if (!sq || !LATIN.test(sq)) continue;
+      var a = asm(sq);
+      if (a != null && a !== sq) { n.nodeValue = raw.replace(/^(\s*)[\s\S]*?(\s*)$/, function (_, l, r) { return l + a + r; }); }
+      else rest[sq] = 1;
+    }
+    for (i = 0; i < els.length; i++) {
+      for (j = 0; j < ATTRS.length; j++) {
+        var v = els[i].getAttribute(ATTRS[j]); if (!v || !LATIN.test(v)) continue;
+        var b = asm(v);
+        if (b != null && b !== squeeze(v)) els[i].setAttribute(ATTRS[j], b); else rest['@' + squeeze(v)] = 1;
+      }
+    }
+    return Object.keys(rest);
+  }
+  function watch(inn) {
+    if (!inn || inn === watched || !g.MutationObserver) return;
+    watched = inn;
+    try { new g.MutationObserver(function () { left = swapAll(inn); }).observe(inn, { childList: true, characterData: true, subtree: true }); } catch (e) { /* ignore */ }
+  }
+
   function say(id, text, ok) {
     var el = $(id); if (!el) return;
     if (el.textContent !== text) el.textContent = text;
@@ -36,6 +86,7 @@
   function measure() {
     if (!doc || !$('kd')) return;
     var mid = $('kdMid'), box = $('kdBox'), inn = $('kdIn');
+    if (inn) { watch(inn); left = swapAll(inn); }
     if (mid && box && inn) {
       var cs = g.getComputedStyle ? g.getComputedStyle(mid) : null;
       var padV = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 0;
@@ -70,6 +121,8 @@
     var fits = over === 0;
     say('kdFit', fits ? 'Sab kuch ek screen me, scroll nahi' : over + ' px scroll chahiye (content bahut lamba)', fits);
     var tool = $('kdTool'); if (tool) tool.setAttribute('data-ok', fits ? '1' : '0');
+    say('kdAsm', left.length ? left.length + ' text abhi Assamese me nahi' : 'Sab text Assamese me', left.length === 0);
+    var ul = $('kdAsmList'); if (ul) { var lt = left.slice(0, 40).join('\n'); if (ul.textContent !== lt) ul.textContent = lt; }
   }
   function redraw() { if (typeof g.draw === 'function') g.draw(); }
   function boloLeave() { try { if (g.BOLO && g.BOLO.leave) g.BOLO.leave(); } catch (e) { /* ignore */ } }
@@ -109,6 +162,7 @@
       '<div class="kd-row"><span>Screen</span><span id="kdSize">-</span></div>' +
       '<div class="kd-row"><span>Content ka size</span><span id="kdScale">-</span></div>' +
       '<div class="kd-row"><span>Ek screen me aata hai?</span><span id="kdFit">-</span></div>' +
+      '<div class="kd-row"><span>Assamese</span><span id="kdAsm">-</span></div><pre id="kdAsmList" style="white-space:pre-wrap;font-size:12px;margin:6px 0 0;max-height:30vh;overflow:auto"></pre>' +
       '<p class="mut" style="font-size:13px;margin:8px 0 0">Yahan wahi content hai jo "Main bachcha hoon" me bachhe ko dikhta hai. Frame use itna chhota karta hai ki scroll na karna pade. Is panel ke buttons tap me nahi gine jaate.</p>' +
       '<button class="btn kd-sec" data-act="kdreset" data-dev="1">Tap 0 karo</button>' +
       '<button class="btn kd-sec" data-act="kiddevback" data-dev="1">Role screen par jao</button>' +
@@ -132,7 +186,7 @@
       '<div class="kd-mid" id="kdMid"><div id="kdBox"><div id="kdIn">' + kidContent() + '</div></div>' + (panel ? panelHTML() : '') + '</div></div>';
   }
 
-  var api = { html: html, fitScale: fitScale, MIN: MIN, taps: function () { return taps; }, scale: function () { return scale; }, measure: measure };
+  var api = { html: html, asm: asm, fitScale: fitScale, MIN: MIN, taps: function () { return taps; }, scale: function () { return scale; }, measure: measure };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (g && g.document) g.KIDDEV = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
