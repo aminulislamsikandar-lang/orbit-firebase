@@ -115,7 +115,7 @@ body.pbx-on #app{padding-bottom:120px}
   function allowed() {
     try {
       return !!(typeof USER !== 'undefined' && USER && typeof COURSE_STATE !== 'undefined' && COURSE_STATE === 'set' && COURSE && !COURSE.kid &&
-        typeof VIEW !== 'undefined' && VIEW === 'home' && !(typeof PEEK !== 'undefined' && PEEK) && typeof DATA !== 'undefined' && DATA);
+        typeof VIEW !== 'undefined' && VIEW === 'home' && !(typeof NAV !== 'undefined' && NAV && NAV.page === 'video') && !(typeof PEEK !== 'undefined' && PEEK) && typeof DATA !== 'undefined' && DATA);
     } catch (e) { return false; }
   }
   // The course page the student is on, when it is a textbook course: the AI then knows the class, subject and chapter.
