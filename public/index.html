@@ -1020,7 +1020,7 @@ const payBtnHTML=()=>'<button class="btn" data-act="payunlock">Videos unlock kar
 window.addEventListener('orbit-paid',()=>{Object.keys(VID).forEach(k=>{VID[k].err='';VID[k].sub=false});if(DATA)draw()});
 function mergeV(){   // videos.js (deployed with the site) + videos added from the admin panel (Firestore); same id: the admin panel one wins
  const m=new Map();STATIC_V.forEach(v=>m.set(v.id,v));
- CLOUD_V.forEach(v=>{if(v&&v.id&&v.title&&Number.isInteger(v.chapter))m.set(v.id,{id:v.id,course:v.course||'c10-science',chapter:v.chapter,title:v.title,free:!!v.free,qid:typeof v.qid==='string'?v.qid:'',kind:(v.kind==='plan'||v.kind==='html')?v.kind:'mp4'})});
+ CLOUD_V.forEach(v=>{if(v&&v.id&&v.title&&Number.isInteger(v.chapter))m.set(v.id,{id:v.id,course:v.course||'c10-science',chapter:v.chapter,title:v.title,free:!!v.free,qid:typeof v.qid==='string'?v.qid:'',kind:(v.kind==='plan'||v.kind==='html')?v.kind:'mp4',big:!!(v.key&&(v.kind==='plan'||v.kind==='html'))})});
  const lid=lockedIds(),PC=window.PUBLIC_CHAPTERS;VIDEOS=[...m.values()].filter(v=>!lid||lid.includes(v.course||'c10-science')||(PC&&PC.isPublicVideo(v)));/* public chapter videos stay visible even if the course lock lacks the course the admin filed them under */if(DATA)draw()}
 window.onCloudVideos=list=>{CLOUD_V=Array.isArray(list)?list:[];mergeV()};
 // ---- ready-made lesson videos of a chapter (public/lessonvideos.js): HTML videos, saved on the phone after the first watch ----
@@ -1163,6 +1163,13 @@ async function openCodeVideo(rec){
  const page=onVideoPage(rec.id);
  s.loading=true;s.err='';draw();
  try{
+  if(!s.code&&rec.big){   // big HTML / JSON file: it sits in Backblaze; same access check and signed link as an mp4, then we read the text
+   const j=await api('/api/video',{id:rec.id});
+   const r=await fetch(j.url);
+   if(!r.ok)throw new Error('Video nahi mili.');
+   const txt=await r.text();
+   s.code=rec.kind==='plan'?{kind:'plan',plan:JSON.parse(txt)}:{kind:'html',html:txt};
+  }
   if(!s.code){
    if(!window.CLOUD||!window.CLOUD.videos||!window.CLOUD.videos.getCode)throw new Error('Cloud load nahi hua. Page refresh karo.');
    s.code=await window.CLOUD.videos.getCode(rec.id);

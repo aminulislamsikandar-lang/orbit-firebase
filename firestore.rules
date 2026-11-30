@@ -63,7 +63,9 @@ service cloud.firestore {
         && request.resource.data.title is string && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 120
         && ((request.resource.data.get('kind', 'mp4') == 'mp4'
               && request.resource.data.key is string && request.resource.data.key.size() >= 1 && request.resource.data.key.size() <= 200)
-            || (request.resource.data.get('kind', 'mp4') in ['plan', 'html'] && !request.resource.data.keys().hasAny(['key'])))
+            || (request.resource.data.get('kind', 'mp4') in ['plan', 'html']
+              && (!request.resource.data.keys().hasAny(['key'])      // small file: the content is in videoCode/{id}
+                  || (request.resource.data.key is string && request.resource.data.key.size() >= 1 && request.resource.data.key.size() <= 200))))   // big file: the content is a Backblaze object
         && request.resource.data.free is bool;
       allow delete: if isAdmin();
     }

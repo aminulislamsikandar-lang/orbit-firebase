@@ -7,6 +7,8 @@
  *    .json  a video plan (type "equation" or "science"). It is checked with the same validator as the Math Video admin panel, can be
  *           previewed, and is saved in Firestore: record {..., kind:'plan'} in `videos`, content in `videoCode/{id}`.
  *    .html  one self-contained HTML animation (like Public Videos). Saved the same way (kind:'html'); students see it in a sandboxed iframe.
+ *    BIG .html / .json (over MAX_TEXT, e.g. an animation with the voiceover inside): no size problem any more. The file goes to Backblaze like an .mp4
+ *           and the record {..., kind:'html'|'plan', key} is saved in `videos` (no videoCode). index.html reads it back through POST /api/video.
  * 3) Every student then sees a "Video" button under that question (index.html: qvHTML). Playback uses the same short-lived link as
  *    the chapter videos (POST /api/video).
  *
@@ -78,7 +80,8 @@
     var base = String(qid).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "q";
     return "qv-" + base + "-" + Math.random().toString(16).slice(2, 6);
   }
-  function signUpload(file) {
+  var CTYPE = { mp4: "video/mp4", plan: "application/json", html: "text/html" };   // must match what POST /api/video/upload-url expects
+  function signUpload(file, ct) {
     var tokenP = g.CLOUD && g.CLOUD.token ? g.CLOUD.token() : Promise.resolve(null);
     return tokenP.then(function (tok) {
       if (!tok) throw new Error("Pehle admin Google account se log in karo.");
@@ -86,7 +89,7 @@
       return fetch((g.ORBIT_API || "") + "/api/video/upload-url", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
-        body: JSON.stringify({ filename: file.name, size: file.size, contentType: "video/mp4" }),
+        body: JSON.stringify({ filename: file.name, size: file.size, contentType: ct }),
         signal: AbortSignal.timeout(90000)
       });
     }).then(function (r) {
@@ -97,12 +100,12 @@
       });
     });
   }
-  function putFile(url, file, onProgress) {
+  function putFile(url, file, onProgress, ct) {
     return new Promise(function (res, rej) {
       var x = new XMLHttpRequest();
       xhr = x;
       x.open("PUT", url, true);
-      x.setRequestHeader("Content-Type", "video/mp4");
+      x.setRequestHeader("Content-Type", ct);
       x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(Math.round(e.loaded * 100 / e.total)); };
       x.onload = function () { xhr = null; (x.status >= 200 && x.status < 300) ? res() : rej(new Error("Upload fail (" + x.status + "). Backblaze bucket ka CORS rule aur key check karo.")); };
       x.onerror = function () { xhr = null; rej(new Error("Upload nahi ho paya. Internet check karo; Backblaze bucket me CORS rule bhi hona chahiye.")); };
@@ -119,7 +122,7 @@
   function onKey(e) { if (e.key === "Escape") close(); }
 
   /* ---------- JSON / HTML videos (content lives in Firestore, not in Backblaze) ---------- */
-  var MAX_TEXT = 300000;   // bytes; firestore.rules allow html up to 300000 characters (Firestore: 1 MB per document)
+  var MAX_TEXT = 250000;   // bytes kept in Firestore (firestore.rules allow html up to 300000 characters, 1 MB per document). Anything bigger goes to Backblaze.
   function kindOf(f) {
     var n = String((f && f.name) || "").toLowerCase();
     if (/\.mp4$/.test(n)) return "mp4";
@@ -183,8 +186,9 @@
       if (k === "mp4") return f.size > maxMb * 1048576
         ? say("Video bahut badi hai (" + mb(f.size) + " MB). Limit " + maxMb + " MB hai (Backblaze free tier chhota hai). Video compress karo.", true)
         : say("Video (" + mb(f.size) + " MB, limit " + maxMb + " MB) Backblaze me upload hogi. Render me VIDEO_UPLOAD=true aur bucket ka CORS rule chahiye.");
-      freeLab.style.display = "none"; go.textContent = "Save";
-      if (f.size > MAX_TEXT) return say("File badi hai (" + Math.round(f.size / 1024) + " KB). " + Math.round(MAX_TEXT / 1024) + " KB tak chalti hai.", true);
+      var big = f.size > MAX_TEXT;
+      freeLab.style.display = "none"; go.textContent = big ? "Upload" : "Save";
+      if (big && f.size > maxMb * 1048576) return say("File bahut badi hai (" + mb(f.size) + " MB). Limit " + maxMb + " MB hai.", true);
       say("File padh raha hoon...");
       readText(f).then(function (text) {
         var c = checkCode(k, text);
@@ -193,7 +197,8 @@
         prev.style.display = "";
         say(k === "plan"
           ? "JSON plan theek hai (" + c.plan.steps.length + " steps)." + (c.warnings.length ? " Dhyan: " + c.warnings.slice(0, 2).join("; ") : "") + " Preview dekh lo, phir Save."
-          : "HTML file theek lagti hai. Preview dekh lo, phir Save. (Student ke phone me ye sandbox me chalegi.)");
+          : "HTML file theek lagti hai. Preview dekh lo, phir " + (big ? "Upload" : "Save") + ". (Student ke phone me ye sandbox me chalegi.)");
+        if (big) say(msg.textContent + " File badi hai (" + (f.size >= 1048576 ? mb(f.size) + " MB" : Math.round(f.size / 1024) + " KB") + "), isliye Backblaze me jayegi.");
       }, function (e) { say((e && e.message) || "File padh nahi paaye.", true); });
     };
     prev.onclick = function () {
@@ -202,15 +207,20 @@
       else if (g.orbitOpenHtml) g.orbitOpenHtml(title.value.trim() || "Preview", parsed.html);
     };
 
-    function saveMp4(f, t) {
+    // k = "mp4" (the video) or "plan" / "html" (a big file: Backblaze holds the content, the record only has its key)
+    function saveMp4(f, t, k) {
+      k = k || "mp4";
+      if (k !== "mp4" && (!parsed || parsed.kind !== k)) throw new Error("File abhi check nahi hui. Dobara file chuno.");
+      var ct = CTYPE[k];
       bar.style.display = "block"; fill.style.width = "0";
       say("Server se upload link le raha hoon...");
-      return signUpload(f).then(function (s) {
+      return signUpload(f, ct).then(function (s) {
         say("Upload ho raha hai... 0%");
-        return putFile(s.url, f, function (p) { fill.style.width = p + "%"; say("Upload ho raha hai... " + p + "%"); }).then(function () { return s.key; });
+        return putFile(s.url, f, function (p) { fill.style.width = p + "%"; say("Upload ho raha hai... " + p + "%"); }, ct).then(function () { return s.key; });
       }).then(function (key) {
         say("Save ho raha hai...");
-        var rec = { id: newId(info.id), course: info.courseId, chapter: info.chapter, title: t, key: key, free: !!free.checked, qid: info.id };
+        var rec = { id: newId(info.id), course: info.courseId, chapter: info.chapter, title: t, key: key, free: k === "mp4" ? !!free.checked : true, qid: info.id };
+        if (k !== "mp4") rec.kind = k;
         if (!g.CLOUD || !g.CLOUD.videos) throw new Error("Cloud load nahi hua. Page refresh karke dobara try karo.");
         return g.CLOUD.videos.set(rec).then(function () { return rec; });
       });
@@ -235,12 +245,12 @@
       var k = kindOf(f);
       if (!k) return say("Sirf .mp4, .json ya .html file chalti hai.", true);
       if (!f.size) return say("File khaali hai.", true);
-      if (k === "mp4" && f.size > maxMb * 1048576) return say("Video bahut badi hai (" + mb(f.size) + " MB). Limit " + maxMb + " MB hai.", true);
+      if (f.size > maxMb * 1048576) return say((k === "mp4" ? "Video" : "File") + " bahut badi hai (" + mb(f.size) + " MB). Limit " + maxMb + " MB hai.", true);
       if (!t) return say("Video ka title likho.", true);
       if (!Number.isInteger(info.chapter) || info.chapter < 1 || info.chapter > 99) return say("Is chapter ka number video ke liye sahi nahi hai.", true);
       lock(true);
       var job;
-      try { job = k === "mp4" ? saveMp4(f, t) : saveCode(k, t); } catch (e) { job = Promise.reject(e); }
+      try { job = k === "mp4" ? saveMp4(f, t) : (f.size > MAX_TEXT ? saveMp4(f, t, k) : saveCode(k, t)); } catch (e) { job = Promise.reject(e); }
       job.then(function (rec) {
         if (g.qvAdded) g.qvAdded(rec);
         close();

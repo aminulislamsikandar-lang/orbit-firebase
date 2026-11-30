@@ -10,8 +10,33 @@
       "s3_head",
       "b2_download_file_by_name"
     ],
-    "allowedHeaders": ["range", "content-type"],
-    "exposeHeaders": ["content-length", "content-range", "accept-ranges", "etag"],
+    "allowedHeaders": [
+      "range",
+      "content-type"
+    ],
+    "exposeHeaders": [
+      "content-length",
+      "content-range",
+      "accept-ranges",
+      "etag"
+    ],
+    "maxAgeSeconds": 3600
+  },
+  {
+    "corsRuleName": "orbit-admin-upload",
+    "allowedOrigins": [
+      "https://orbittutorial.web.app",
+      "https://orbitai-9feb8.web.app"
+    ],
+    "allowedOperations": [
+      "s3_put"
+    ],
+    "allowedHeaders": [
+      "*"
+    ],
+    "exposeHeaders": [
+      "etag"
+    ],
     "maxAgeSeconds": 3600
   }
 ]

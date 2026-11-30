@@ -1558,13 +1558,17 @@ app.post('/api/video/upload-url', async (req, res) => {
   if (process.env.VIDEO_UPLOAD !== 'true') return res.status(403).json({ error: 'Browser upload abhi off hai (Render mein VIDEO_UPLOAD=true karo).' });
   if (!B2) return res.status(500).json({ error: 'Video storage abhi set nahi hai.' });
   const { filename, size, contentType } = req.body || {};
-  if (!/\.mp4$/i.test(String(filename || ''))) return res.status(400).json({ error: 'Sirf .mp4 (H.264) file upload karo.' });
-  if (contentType !== 'video/mp4') return res.status(400).json({ error: 'File type video/mp4 honi chahiye.' });
+  // .mp4 = the video itself. .html / .json = a big HTML animation or JSON video plan (too large for a Firestore document); the app reads it back through /api/video.
+  const CT = { mp4: 'video/mp4', html: 'text/html', json: 'application/json' };
+  const ext0 = (String(filename || '').toLowerCase().match(/\.(mp4|html?|json)$/) || [])[1];
+  const ext = ext0 === 'htm' ? 'html' : ext0;
+  if (!ext) return res.status(400).json({ error: 'Sirf .mp4 (H.264), .html ya .json file upload karo.' });
+  if (contentType !== CT[ext]) return res.status(400).json({ error: 'File type ' + CT[ext] + ' honi chahiye.' });
   if (!(size > 0) || size > VIDEO_MAX_MB * 1024 * 1024) return res.status(400).json({ error: 'File ' + VIDEO_MAX_MB + ' MB se chhoti honi chahiye.' });
-  const base = String(filename).replace(/\.mp4$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'video';
-  const key = base + '-' + crypto.randomBytes(3).toString('hex') + '.mp4';      // random tail: an upload can never overwrite an older video
+  const base = String(filename).replace(/\.(mp4|html?|json)$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'video';
+  const key = base + '-' + crypto.randomBytes(3).toString('hex') + '.' + ext;      // random tail: an upload can never overwrite an older video
   try {
-    const url = await getSignedUrl(B2, new PutObjectCommand({ Bucket: process.env.B2_BUCKET, Key: key, ContentType: 'video/mp4' }), { expiresIn: 3600 });
+    const url = await getSignedUrl(B2, new PutObjectCommand({ Bucket: process.env.B2_BUCKET, Key: key, ContentType: CT[ext] }), { expiresIn: 3600 });
     res.json({ url, key });
   } catch (e) {
     console.error('B2 upload sign failed', e.message);
