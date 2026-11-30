@@ -1537,7 +1537,7 @@ document.addEventListener('click',e=>{
  if(openQ.length&&!(e.target.closest&&e.target.closest('.qmenu,[data-act="qm"]'))){openQ.forEach(k=>{UI[k].qm=false});draw()}
  const b=e.target.closest('[data-act]');
  if(!b){const c=e.target.closest('.q[data-qid]');
-  if(c&&!e.target.closest('.ans,.tb,.chips,.vis,.btn,a,button')&&!String(window.getSelection()))toggleOpen(c.dataset.qid);
+  if(c&&!e.target.closest('.ans,.tb,.chips,.vis,.btn,.fxbox,textarea,input,a,button')&&!String(window.getSelection()))toggleOpen(c.dataset.qid);
   return}
  if(b.disabled)return;
  const id=b.dataset.id,act=b.dataset.act;
