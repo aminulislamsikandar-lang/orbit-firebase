@@ -304,6 +304,13 @@ const isAs=c=>!!(c&&c.sourceLang==='Assamese');   // Class 2 Assamese: poem and 
 const courseOfId=id=>{const e=IDX[rid(id)];return e&&e.course};
 const trKeys=c=>isHi(c)?['en','as','bn']:isAs(c)?['en','hing','bn']:['hing','as','bn'];
 const origName=c=>isHi(c)?'Hindi':isAs(c)?'অসমীয়া':'English';
+// Language of an extra (3-dot menu result). The server says which one it used; an answer that came without it (admin-shared or approved) is recognised by its script.
+const bnScript=t=>{const s=String(t||''),b=(s.match(/[\u0980-\u09FF]/g)||[]).length,l=(s.match(/[A-Za-z\u0900-\u097F\u0980-\u09FF]/g)||[]).length;return l>20&&b/l>0.4};
+const detLang=(t,c)=>bnScript(t)?((/[ৰৱ]/.test(t)||(c&&c.medium==='Assamese'))?'as':'bn'):'';
+const xLangOf=(j,c)=>typeof j.lang==='string'?j.lang:detLang(j.text,c);
+const xLang=id=>((MR[id]||{}).lang)||'';
+const xOrig=id=>{const l=xLang(id);return l&&TRL[l]?TRL[l].n:origName(courseOfId(id))};
+const xKeys=id=>{const l=xLang(id);return l?['en','hing','as','bn'].filter(x=>x!==l):trKeys(courseOfId(id))};
 const TSTY=[['para','Paragraph'],['sent','Sentence by sentence'],['words','Kuch words ka meaning'],['brackets','Meaning in brackets']];
 const TRL={en:{n:'English',v:'en-IN'},hing:{n:'Hinglish',v:'hi-IN'},as:{n:'অসমীয়া',v:'as-IN'},bn:{n:'বাংলা',v:'bn-IN'}};
 
@@ -575,10 +582,11 @@ const MKEY='orbit_more_v1';
 let MRC={};
 try{MRC=JSON.parse(localStorage.getItem(MKEY)||'{}')||{}}catch(e){MRC={}}
 function mrPersist(){try{localStorage.setItem(MKEY,JSON.stringify(MRC))}catch(e){}}
-const MR={};   // id|kind -> {loading,text,err}
+const MR={};   // id|kind -> {loading,text,err,lang}   lang: the language the extra is written in ('as' | 'hing' | ... | '' = the subject's own)
+const XDEF=new Set(['mnemonic','analogy','kid','points','mistakes']);   // extras that follow the student's default language (Assamese medium: Assamese, English medium: Hinglish); see lang-core.js
 for(const id in MRC){
  const base=(CACHE[id]||{}).at;
- for(const k in MRC[id]){const t=MRC[id][k];if(t&&t.text&&t.base===base)MR[id+'|'+k]={text:t.text};else delete MRC[id][k]}
+ for(const k in MRC[id]){const t=MRC[id][k];if(t&&t.text&&t.base===base&&(!XDEF.has(k)||'lang' in t))MR[id+'|'+k]={text:t.text,lang:t.lang||''};else delete MRC[id][k]}
  if(!Object.keys(MRC[id]).length)delete MRC[id];
 }
 const MORE=[['mnemonic','Mnemonic'],['analogy','Analogy'],['kid','Explain like a kid'],['story','Kahani (story)'],['example','Example'],['full','Full marks answer'],['points','Key points'],['mistakes','Common mistakes'],['mcq','Practice MCQ']];
@@ -669,7 +677,7 @@ function xBlock(q,k){
   <button class="ic" data-act="say" data-id="${xk}" title="${x.say?'Rok do':'Sunao'}" aria-label="${x.say?'Rok do':'Sunao'}" aria-pressed="${!!x.say}">${x.say?I.stop:I.say}</button>
   <button class="ic ${(MR[xk]||{}).loading?'spin':''}" data-act="xre" data-id="${id}" data-k="${k}" title="Dobara banao" aria-label="Dobara banao">${I.re}</button>
  </div>
- ${x.menu?`<div class="chips" role="group" aria-label="Translate language"><button class="chip" data-act="trset" data-id="${xk}" data-to="" aria-pressed="${!x.tr}">${origName(courseOfId(id))}</button>${trKeys(courseOfId(id)).map(l=>`<button class="chip" data-act="trset" data-id="${xk}" data-to="${l}" aria-pressed="${x.tr===l}">${TRL[l].n}</button>`).join('')}</div>`:''}
+ ${x.menu?`<div class="chips" role="group" aria-label="Translate language"><button class="chip" data-act="trset" data-id="${xk}" data-to="" aria-pressed="${!x.tr}">${xOrig(xk)}</button>${xKeys(xk).map(l=>`<button class="chip" data-act="trset" data-id="${xk}" data-to="${l}" aria-pressed="${x.tr===l}">${TRL[l].n}</button>`).join('')}</div>`:''}
  ${t&&t.loading?WARP.block('Anuvaad ho raha hai…',32):''}
  ${t&&t.err?`<div class="err" role="alert">${esc(t.err)}</div>`:''}
  ${t&&t.text&&x.tr&&sy==='words'?`<div class="ans"><b>Kathin words</b><br>${fmt(t.text)}</div>`:''}
@@ -1308,7 +1316,7 @@ async function setTr(id,to){
  const sy=effSty(u),k=trKey(id,to,sy),ck=sy==='para'?to:to+'|'+sy;
  if(to&&!(TR[k]&&TR[k].text)){
   TR[k]={loading:true};draw();
-  try{const j=await api('/api/translate',{id:rid(id),to,style:sy,text:isX(id)?clip(srcText(id)):(ANS[id]||{}).text});TR[k]={text:j.text};if(!isX(id)){(TRC[id]=TRC[id]||{})[ck]={text:j.text,base:(CACHE[id]||{}).at};trPersist()}}
+  try{const j=await api('/api/translate',{id:rid(id),to,style:sy,text:isX(id)?clip(srcText(id)):(ANS[id]||{}).text,...(isX(id)&&xLang(id)==='as'?{src:'as'}:{})});TR[k]={text:j.text};if(!isX(id)){(TRC[id]=TRC[id]||{})[ck]={text:j.text,base:(CACHE[id]||{}).at};trPersist()}}
   catch(e){TR[k]={err:errMsg(e)};u.tr=null}
  }
  draw();
@@ -1324,8 +1332,8 @@ async function reMore(id,k){
  try{
   const gen=()=>api('/api/more',{id,kind:k,fresh:true,text:(ANS[id]||{}).text}),g2=gatedK(id,k);
   const j=g2?await AIREVIEW.load(id,k,gen,true):await gen();
-  MR[xk]={text:j.text};
-  if(!g2){(MRC[id]=MRC[id]||{})[k]={text:j.text,base:(CACHE[id]||{}).at};mrPersist()}
+  MR[xk]={text:j.text,lang:xLangOf(j,courseOfId(id))};
+  if(!g2){(MRC[id]=MRC[id]||{})[k]={text:j.text,base:(CACHE[id]||{}).at,lang:MR[xk].lang};mrPersist()}
  }catch(e){MR[xk]={err:errMsg(e),text:prev}}
  draw();
 }
@@ -1338,8 +1346,8 @@ async function setMore(id,k){
   try{
    const gen=()=>api('/api/more',{id,kind:k,text:(ANS[id]||{}).text}),g2=gatedK(id,k);
    const j=g2?await AIREVIEW.load(id,k,gen):await gen();
-   MR[key]={text:j.text};
-   if(!g2){(MRC[id]=MRC[id]||{})[k]={text:j.text,base:(CACHE[id]||{}).at};mrPersist()}
+   MR[key]={text:j.text,lang:xLangOf(j,courseOfId(id))};
+   if(!g2){(MRC[id]=MRC[id]||{})[k]={text:j.text,base:(CACHE[id]||{}).at,lang:MR[key].lang};mrPersist()}
   }catch(e){MR[key]={err:errMsg(e)}}
  }
  draw();
@@ -1364,7 +1372,7 @@ function say(id){
  if(window.VOICE){   // Phase 5: the phone's own voice, or the AI voice (parent key) when the phone has none for this language
   if(u.say){VOICE.stop();u.say=false;draw();return}
   const t=plain(shown(id));if(!t)return;
-  const lc=(u.tr?TRL[u.tr].v:(isHi(courseOfId(id))?'hi-IN':isAs(courseOfId(id))?'as-IN':'en-IN')).slice(0,2);
+  const own=isX(id)&&TRL[xLang(id)]?TRL[xLang(id)].v:(isHi(courseOfId(id))?'hi-IN':isAs(courseOfId(id))?'as-IN':'en-IN'),lc=(u.tr?TRL[u.tr].v:own).slice(0,2);
   u.say=true;draw();
   VOICE.speak(t,lc).then(r=>{u.say=false;if(r&&r.error)u.msg=r.error;draw()});
   return}
@@ -1372,7 +1380,7 @@ function say(id){
  if(u.say||speechSynthesis.speaking){speechSynthesis.cancel();u.say=false;draw();return}
  const t=plain(shown(id));if(!t)return;
  const ut=new SpeechSynthesisUtterance(t);
- ut.lang=u.tr?TRL[u.tr].v:(isHi(courseOfId(id))?'hi-IN':isAs(courseOfId(id))?'as-IN':'en-IN');
+ ut.lang=u.tr?TRL[u.tr].v:(isX(id)&&TRL[xLang(id)]?TRL[xLang(id)].v:(isHi(courseOfId(id))?'hi-IN':isAs(courseOfId(id))?'as-IN':'en-IN'));
  ut.onboundary=()=>{if(window.AVATAR)AVATAR.pulse()};   // each spoken word moves the face's mouth
  ut.onend=ut.onerror=()=>{u.say=false;draw()};
  u.say=true;speechSynthesis.speak(ut);draw();

@@ -1081,7 +1081,7 @@ app.post('/api/translate', async (req, res) => {
   const { q, course, ch } = hit, P = profileFor(course);
   const { id, to } = req.body;
   if (!LANGS[to]) return res.status(400).json({ error: 'Language supported nahi hai.' });
-  const ST = stylesFor(course);
+  const ST = req.body.src === 'as' ? AS_STYLES : stylesFor(course);   // src 'as': the text to translate is Assamese (an extra written in the default language)
   const style = Object.prototype.hasOwnProperty.call(ST, req.body.style) ? req.body.style : 'para';
   // Translate exactly the answer the student sees (the browser sends it); fall back to the server's copy.
   const base = clientText(req.body.text) || CACHE.get(id + '|en');
@@ -1189,6 +1189,9 @@ Rules for your reply:
 });
 
 // ---- extra help (3-dot menu) ---------------------------------------------
+// The extras are written in the student's default language: Assamese medium -> Assamese, English medium -> Hinglish (lang-core.js). The answer says which one it used ({ text, lang }),
+// so the app can label it. The language is part of the cache key. Admin-shared extras (below) are shown as the admin wrote them.
+const LANGCORE = require('./lang-core');
 app.post('/api/more', async (req, res) => {
   const hit = guard(req, res); if (!hit) return;
   const { q, course, ch } = hit, P = profileFor(course);
@@ -1206,15 +1209,16 @@ app.post('/api/more', async (req, res) => {
   const base = clientText(req.body.text) || CACHE.get(id + '|en');
   if (!base) return res.status(400).json({ error: 'Pehle AI Answer banao, phir ye option use karo.' });
   // a story or example is kept per student, never shared through the server cache with other students
-  const key = id + '|more|' + kind + '|' + hash(base) + (extra ? '|' + req.user.uid : '');
+  const LP = LANGCORE.moreParts({ course, kind, asked: req.body.lang, systemMore: P.more }), lang = LP.lang, langRule = LP.rule;
+  const key = id + '|more|' + kind + '|' + hash(base) + LP.keyPart + (extra ? '|' + req.user.uid : '');
   if (req.body.fresh) CACHE.delete(key);
-  if (CACHE.has(key)) return res.json({ text: CACHE.get(key), cached: true });
+  if (CACHE.has(key)) return res.json({ text: CACHE.get(key), cached: true, lang });
   if (!(await guardAI(req, res))) return;
-  const prompt = `${buildPrompt(q, course, ch)}\n\nHere is the answer:\n${base}\n\nExtra help kind: ${kind}.\n${extra || P.kinds[kind]}` + (req.body.fresh ? '\nThe student wants a different version than before. Use new wording and a different example.' : '');
-  const r = await geminiFor(req, P.more, prompt, { temperature: 0.5 });
+  const prompt = `${buildPrompt(q, course, ch)}\n\nHere is the answer:\n${base}\n\nExtra help kind: ${kind}.\n${extra || P.kinds[kind]}` + (langRule ? '\n' + langRule : '') + (req.body.fresh ? '\nThe student wants a different version than before. Use new wording and a different example.' : '');
+  const r = await geminiFor(req, LP.system, prompt, { temperature: 0.5 });
   if (!r.text) return res.status(502).json({ error: failMsgFor(req, r.status) });
   CACHE.set(key, r.text);
-  res.json({ text: r.text });
+  res.json({ text: r.text, lang });
 });
 
 // ---- diagram (SVG) --------------------------------------------------------
