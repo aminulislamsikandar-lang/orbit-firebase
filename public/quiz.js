@@ -202,6 +202,18 @@
       load(c, ch);
       return studentCard() + (isAdmin() ? adminCard(c, ch) : '');
     },
+    // For the chapter menu (public/chmenu.js), read only: do the approved quizzes of this chapter exist, and their playable questions with the level of each.
+    status(c, ch) {
+      if (!c || !ch || c.custom || !uid()) return { s: 'none', n: 0 };
+      const k = c.id + '|' + ch.no;
+      if (S.key !== k || A.for !== k) return S.err && S.key === k ? { s: 'none', n: 0 } : { s: 'loading', n: 0 };
+      const n = ORDER.reduce((t, l) => t + (S.quizzes[l] ? items(l).length : 0), 0);
+      return { s: avail().length ? 'ready' : 'none', n, levels: avail() };
+    },
+    pool(c, ch) {
+      if (!c || !ch || S.key !== c.id + '|' + ch.no) return [];
+      return ORDER.filter(l => S.quizzes[l]).flatMap(l => items(l).map(it => Object.assign({ l }, it)));
+    },
     suggest, cleanItem,
     _state: S, _reset() { Object.assign(S, { key: '', loaded: '', busy: false, quizzes: {}, level: '', play: null, err: '' }); Object.assign(A, { for: '', docs: [], lvl: 'medium', n: 5, busy: false, msg: '', ok: false, draft: null }); }
   };
