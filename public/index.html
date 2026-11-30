@@ -142,15 +142,6 @@ h2.sec{margin:26px 0 8px;font-size:20px}
 .pvb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvo iframe{flex:1;width:100%;border:0;background:var(--bg)}
 .rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.vrow{min-height:96px;padding:12px 14px;line-height:1.35}.vrow .pvi{color:var(--mut)}.row .pvi svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.vstage{position:relative;width:100%;margin-top:14px;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);padding-top:calc(56.25% + 64px)}
-.vstage.any{padding-top:min(125%,70vh)}
-.vstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vstage.vwait{display:flex;align-items:center;justify-content:center;gap:8px;padding:0;aspect-ratio:16/9;color:var(--mut)}
-.vstage.big,.vstage:fullscreen{position:fixed;inset:0;z-index:3000;margin:0;padding:0;border:0;border-radius:0}
-.vstage .vexit{display:none;position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:1}.vstage.big .vexit{display:inline-flex}
-.vfull{width:100%;justify-content:center;min-height:44px;margin-top:10px;border-radius:12px;font-weight:600}.vfull svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.btn.vwide{display:block;width:100%}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;color:var(--tx)}
 .rbadge{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ln);display:flex;align-items:center;justify-content:center;font-weight:700}
 .rmain{flex:1;min-width:0}
@@ -252,7 +243,6 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <script src="/config.js"></script>
 <script src="/catalog.js"></script>
 <script src="/publicchapters.js"></script>
-<script src="/lessonvideos.js"></script>
 <script src="/limit-msg.js"></script>
 <script src="/revision-core.js"></script>
 <script src="/custom-course.js"></script>
@@ -536,17 +526,15 @@ function setData(d){
 function fixNav(){
  if(COURSE){   // a locked student never leaves their own school/class/medium (or, with own courses, their own custom courses)
   if(COURSE.own){if(NAV.page!=='home'&&!isCustomOrg(NAV.org))NAV={page:'home'}}
-  else if(NAV.page==='pick'||(['index','chapter','video'].includes(NAV.page)&&(NAV.org!==COURSE.org||NAV.med!==COURSE.med||NAV.cls!==COURSE.cls)))NAV={page:'home'}
+  else if(NAV.page==='pick'||(['index','chapter'].includes(NAV.page)&&(NAV.org!==COURSE.org||NAV.med!==COURSE.med||NAV.cls!==COURSE.cls)))NAV={page:'home'}
  }
  if(NAV.page==='home')return;
- if(!['pick','index','chapter','video'].includes(NAV.page)||!orgOf(NAV.org)){NAV={page:'home'};return}
+ if(!['pick','index','chapter'].includes(NAV.page)||!orgOf(NAV.org)){NAV={page:'home'};return}
  if(NAV.page==='pick')return;
  const c=courseOf(NAV.cls,NAV.sub,NAV.med);
  if(!c){NAV={page:'pick',org:NAV.org};return}
- if(NAV.page==='chapter'||NAV.page==='video'){const ch=c.chapters.find(x=>x.no===NAV.ch);if(!ch||isLocked(ch))NAV={page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub}
-  else if(NAV.page==='video'&&typeof NAV.v!=='string')NAV=chapterNav()}
+ if(NAV.page==='chapter'){const ch=c.chapters.find(x=>x.no===NAV.ch);if(!ch||isLocked(ch))NAV={page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub}}
 }
-const chapterNav=()=>({page:'chapter',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub,ch:NAV.ch});   // from the video page back to its chapter
 const ANS={};   // id -> {loading,text,err}
 const TR={};    // id|lang -> {loading,text,err}
 const VIS={};   // id -> {loading,svg,err}
@@ -887,7 +875,7 @@ function exNavHTML(c,ch){
 // the book button (public/chmenu.js) left of EX: this chapter's Videos, Practice and Test. Chapter videos = the same ones the "Video lessons" block shows; qn = videos of single questions.
 function chMenuHTML(c,ch){
  if(!window.CHMENU||c.custom)return{btn:'',panel:''};
- const vids=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no)).map(v=>({id:v.id,title:v.title})).concat(lvList(c,ch).map(v=>({id:v.id,title:v.title})));
+ const vids=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no)).map(v=>({id:v.id,title:v.title}));
  const qn=VIDEOS.filter(v=>v.qid&&IDX[v.qid]&&IDX[v.qid].course.id===c.id&&IDX[v.qid].ch.no===ch.no).length;
  return CHMENU.render(c,ch,{vids,qn,low:lowData()});
 }
@@ -921,7 +909,6 @@ function navHTML(){
   }).join('')}</div>`;
  }
  const ch=c.chapters.find(x=>x.no===NAV.ch);
- if(NAV.page==='video')return videoPageHTML(c,ch);
  const EXH=exNavHTML(c,ch),CMH=chMenuHTML(c,ch);
  return `<div class="exrow">${backHTML('Chapters')}<span class="exbtns">${CMH.btn}${EXH.btn}</span></div>${EXH.panel}${CMH.panel}`+head1(ch.no===0?ch.title:`Chapter ${ch.no}: ${ch.title}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>`+lessonHTML(c,ch)+videosHTML(c,ch)+(window.QUIZ?QUIZ.chapterHTML(c,ch):'')+listHTML(()=>true,'',[{c,ch}],false)+`<p class="mut" style="margin-top:28px">AI se kabhi galti ho sakti hai. Exam se pehle apni kitab se check kar lo.</p>`;
 }
@@ -1023,85 +1010,11 @@ function mergeV(){   // videos.js (deployed with the site) + videos added from t
  CLOUD_V.forEach(v=>{if(v&&v.id&&v.title&&Number.isInteger(v.chapter))m.set(v.id,{id:v.id,course:v.course||'c10-science',chapter:v.chapter,title:v.title,free:!!v.free,qid:typeof v.qid==='string'?v.qid:'',kind:(v.kind==='plan'||v.kind==='html')?v.kind:'mp4'})});
  const lid=lockedIds(),PC=window.PUBLIC_CHAPTERS;VIDEOS=[...m.values()].filter(v=>!lid||lid.includes(v.course||'c10-science')||(PC&&PC.isPublicVideo(v)));/* public chapter videos stay visible even if the course lock lacks the course the admin filed them under */if(DATA)draw()}
 window.onCloudVideos=list=>{CLOUD_V=Array.isArray(list)?list:[];mergeV()};
-// ---- ready-made lesson videos of a chapter (public/lessonvideos.js): HTML videos, saved on the phone after the first watch ----
-const lvList=(c,ch)=>window.LESSON_VIDEOS?LESSON_VIDEOS.forChapter(c.id,ch.no):[];
-const chAdminVids=(c,ch)=>VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no));
-const chVideos=(c,ch)=>lvList(c,ch).concat(chAdminVids(c,ch));
-// one video = one full-width row, all rows the same height. Tapping it opens the video's own page (NAV.page 'video').
-function videoRowsHTML(list){
- const lv=list.filter(v=>window.LESSON_VIDEOS&&LESSON_VIDEOS.byId(v.id));
- if(lv.length)LESSON_VIDEOS.check(lv,()=>{if(DATA)draw()});
- return `<div class="rows">${list.map(v=>`<button class="row vrow" data-act="vpage" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span class="rmain"><div class="rtitle">${esc(v.title)}</div><div class="rsub">${window.LESSON_VIDEOS&&LESSON_VIDEOS.isSaved(v.id)?'Phone me save hai':'Dekhne ke liye dabao'}</div></span><span class="rgo" aria-hidden="true">${I.next}</span></button>`).join('')}</div>`;
-}
 function videosHTML(c,ch){
- const list=chVideos(c,ch);if(!list.length)return'';
+ const vs=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no));if(!vs.length)return'';
  if(lowData())return`<div class="vid"><p class="mut">${esc(L4(M_LOWDATA))}</p></div>`;
- return `<div class="vid"><h2 class="sec">Video lessons</h2>${videoRowsHTML(list)}</div>`;
-}
-// ---- the video page ----
-const VPERR={};
-let VPH=null,VPAUTO='',VPUSH=false,VPY=0;   // VPH = the HTML video of the open page; VPAUTO = admin video already started once
-const onVideoPage=id=>VIEW==='home'&&NAV.page==='video'&&NAV.v===id;
-const isLesson=id=>!!(window.LESSON_VIDEOS&&LESSON_VIDEOS.byId(id));
-function vpReset(id){const s=VID[id];if(s){delete s.url;s.err='';s.sub=false}delete VPERR[id];VPH=null;VPAUTO=''}
-function openVideoPage(id){
- if(NAV.page!=='chapter'&&NAV.page!=='video')return;
- const n={...chapterNav(),page:'video',v:id};
- vpReset(id);
- if(NAV.page==='video'){navTo(n,false);try{history.replaceState({nav:n},'')}catch(e){}}   // another video of the same chapter: Back still goes to the chapter
- else{VPY=window.scrollY;VPUSH=true;try{history.scrollRestoration='manual'}catch(e){}navTo(n)}   // manual: popstate below puts the chapter back at the video list
-}
-const FULLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
-function videoPageHTML(c,ch){
- const list=chVideos(c,ch),v=list.find(x=>x.id===NAV.v),back=backHTML(ch.no===0?'Revision':`Chapter ${ch.no}`);
- if(lowData())return back+(v?head1(v.title):'')+`<p class="mut">${esc(L4(M_LOWDATA))}</p>`;
- const others=list.filter(x=>x.id!==NAV.v),more=others.length?`<h2 class="sec">Is chapter ke aur videos</h2>${videoRowsHTML(others)}`:'';
- if(!v)return back+'<p class="mut" style="margin-top:20px">Ye video abhi nahi mili.</p>'+more;
- const s=VID[v.id]||{},lesson=isLesson(v.id),err=lesson?VPERR[v.id]:s.err;
- const wait='<div class="vstage vwait" role="status">'+SPN+'<span>Video load ho raha hai…</span></div>';
- const again=label=>`<button class="btn vwide" data-act="vpretry" data-id="${esc(v.id)}">${label}</button>`;
- let stage;
- if(err)stage=`<p class="err" role="alert">${esc(err)}</p>${again('Dobara chalao')}${s.sub?payBtnHTML():''}`;
- else if(VPH&&VPH.id===v.id)stage=`<div class="vstage${lesson?'':' any'}" id="vstage"><button class="chip vexit" data-act="vpfull">Chhoti screen</button></div><button class="chip vfull" data-act="vpfull">${FULLI}<span>Poori screen</span></button>`;
- else if(!lesson&&s.url)stage=`<div class="vid"><video controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata" data-vo="${esc(v.id)}" src="${esc(s.url)}" onerror="vidFail('${esc(v.id)}')"></video></div>`;
- else if(!lesson&&VPAUTO===v.id&&!s.loading)stage=again('Video chalao');   // a plan video that was closed, or a player that is gone
- else stage=wait;
- return back+head1(v.title)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>${stage}${lesson&&!err&&LESSON_VIDEOS.isSaved(v.id)?'<p class="mut">Phone me save hai: bina internet ke bhi chalega.</p>':''}${more}`;
-}
-// the app's colours for the control bar inside a lesson video (the saved file itself is not changed)
-function themedVideo(html){
- const cs=getComputedStyle(document.documentElement),col=(n,d)=>{const x=cs.getPropertyValue(n).trim();return /^[#a-z0-9(),.% ]+$/i.test(x)?x:d};
- const css=`<style>:root{--bar:${col('--card','#1c1c1c')}}.ct{color:${col('--mut','#9a9a9a')}}.ct button{color:${col('--tx','#f2f2f2')}}#bar{accent-color:${col('--tx','#f2f2f2')}}.ct button:focus-visible{outline-color:${col('--tx','#f2f2f2')}}</style>`;
- return html.replace('</head>',()=>css+'</head>');
-}
-function videoPageReady(){   // runs after the page is drawn: put the waiting HTML video in its frame, or start loading this video
- const id=NAV.v,box=$('#vstage');
- if(box&&VPH&&VPH.id===id){box.appendChild(htmlFrame(VPH.title,isLesson(id)?themedVideo(VPH.html):VPH.html));box.dataset.vframe=id;return}
- if(!lowData())setTimeout(()=>vpStart(id),0);
-}
-async function vpStart(id){
- if(!onVideoPage(id))return;
- const L=window.LESSON_VIDEOS,v=L&&L.byId(id);
- if(v){
-  if((VPH&&VPH.id===id)||L.busy.has(id)||VPERR[id])return;
-  L.busy.add(id);
-  let html=null;
-  try{html=await L.load(id)}catch(e){VPERR[id]='Video load nahi hua. Pehli baar dekhne ke liye internet chahiye.'}
-  L.busy.delete(id);
-  if(onVideoPage(id)){if(html!==null)VPH={id,title:v.title,html};draw()}   // left the page meanwhile: saved, but not played
-  return;
- }
- const rec=VIDEOS.find(x=>x.id===id),s=VID[id]||{};
- if(!rec||VPAUTO===id||s.loading||s.url||s.err)return;
- VPAUTO=id;openVideo(id);
-}
-function videoFull(){
- const box=$('#vstage');if(!box)return;
- if(document.fullscreenElement){document.exitFullscreen();return}
- if(box.classList.contains('big')){box.classList.remove('big');return}
- const css=()=>box.classList.add('big');   // iPhone has no full screen for a page part: fill the window instead
- if(!box.requestFullscreen){css();return}
- box.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},css);
+ return `<div class="vid"><h2 class="sec">Video lessons</h2>${vs.map(v=>{const s=VID[v.id]||{};
+  return `<div><button class="btn" data-act="vid" data-id="${esc(v.id)}" ${s.loading?'disabled':''}>▶ ${esc(v.title)}${s.loading?SPN+'…':''}</button>${s.url?`<video controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata" data-vo="${esc(v.id)}" src="${esc(s.url)}" onerror="vidFail('${esc(v.id)}')"></video>`:''}${s.err?`<p class="err">${esc(s.err)}</p>`:''}${s.sub?payBtnHTML():''}</div>`}).join('')}</div>`;
 }
 // ---- videos tied to ONE question: the admin adds them with 3-dot menu > Add video (public/qvideo.js, Admin mode) ----
 const qVids=qid=>VIDEOS.filter(v=>v.qid===qid);
@@ -1149,18 +1062,14 @@ function openHtmlVideo(title,html){   // self-contained HTML animation, run in a
  closePV();stopSay();
  const o=document.createElement('div');o.className='pvo';o.id='pvo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
  o.innerHTML=`<div class="pvb"><button class="btn" data-act="pvclose">Close</button><b>${esc(title)}</b></div>`;
- o.appendChild(htmlFrame(title,html));document.body.appendChild(o);
-}
-function htmlFrame(title,html){
  const f=document.createElement('iframe');f.title=title;f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','autoplay; fullscreen');f.srcdoc=html;
- return f;
+ o.appendChild(f);document.body.appendChild(o);
 }
 window.orbitOpenHtml=openHtmlVideo;
 window.orbitVideoRec=id=>VIDEOS.find(v=>v.id===id)||null;
 async function openCodeVideo(rec){
  const s=VID[rec.id]=VID[rec.id]||{};
  if(s.loading)return;
- const page=onVideoPage(rec.id);
  s.loading=true;s.err='';draw();
  try{
   if(!s.code){
@@ -1169,13 +1078,12 @@ async function openCodeVideo(rec){
   }
   if(!s.code)throw new Error('Video nahi mili.');
   s.loading=false;draw();
-  if(page&&!onVideoPage(rec.id))return;
   if(rec.kind==='plan'){
    if(!s.code.plan||!window.MathVideoPlayer)throw new Error('Video player load nahi hua. Page refresh karo.');
    stopSay();if(window.NarrationLoader)window.NarrationLoader.open(s.code.plan,rec.id);else window.MathVideoPlayer.open(s.code.plan);
   }else{
    if(typeof s.code.html!=='string')throw new Error('Video nahi mili.');
-   if(page){VPH={id:rec.id,title:rec.title,html:s.code.html};draw()}else openHtmlVideo(rec.title,s.code.html);
+   openHtmlVideo(rec.title,s.code.html);
   }
  }catch(e){delete s.code;s.loading=false;s.err=errMsg(e);draw()}
 }
@@ -1259,7 +1167,6 @@ function draw(){
  const KIDM=kidOn();if(KIDM)VIEW=KIDROLE==='parent'?'kidparent':KIDROLE==='mentor'?'kidmentor':'bolo';   // Kid mode: the child sees only Bolo, the parent only the parent screen
  const needCourse=!!USER&&(COURSE_STATE!=='set'||(COURSE&&COURSE.kid===true&&!KIDROLE))&&!(PEEK&&VIEW==='study');   // logged in but no course yet (or still loading it): only the course screen is shown
  if(needCourse&&KID_STEP==='dev'&&window.KIDDEV)VIEW='bolo';   // "Kid for developer" shows the real Bolo topics / games: Bolo's own screen checks and the games' mount() below need VIEW==='bolo'
- if(!needCourse&&!KIDM&&VIEW==='home'&&NAV.page==='video'){const f=$('#app [data-vframe]');if(f&&f.dataset.vframe===NAV.v){drawSide();return}}   // re-building the page would restart the video
  let body;
  if(needCourse){openSide(false,true);body=courseGateHTML()}
  else if(KIDM){openSide(false,true);body=KIDROLE==='parent'?(window.KIDLINK?KIDLINK.parentHTML():''):KIDROLE==='mentor'?(window.KIDLINK?KIDLINK.mentorHTML():''):(window.BOLO?(BOLO.kidStart&&BOLO.kidStart(),(window.KIDLINK&&KIDLINK.kidBannerHTML?KIDLINK.kidBannerHTML():'')+BOLO.viewHTML()):'')}
@@ -1295,7 +1202,6 @@ else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML():'';
  if(gtabs){const bm=body.match(/^<button class="back"[^>]*>.*?<\/button>/);body=bm?bm[0]+gtabs+body.slice(bm[0].length):gtabs+body}
  $('#app').innerHTML=`<div class="top"${needCourse?' style="display:none"':''}>${KIDM?'':`<button class="ic" data-act="menu" aria-label="Menu kholo" aria-expanded="false">${I.menu}</button>`}<div class="logo">${LOGO}Orbit Tutorial</div></div>${body}`;
  drawSide();
- if(!needCourse&&!KIDM&&VIEW==='home'&&NAV.page==='video')videoPageReady();
  if(VIEW==='vlab'&&window.VLAB)VLAB.mount($('#app'));
  if(VIEW==='models3d'&&window.M3D)M3D.mount($('#app'));
  if(VIEW==='abc'&&window.ABC)ABC.mount($('#app'));
@@ -1341,8 +1247,7 @@ function navTo(n,push=true){
  if(push){try{history.pushState({nav:n},'')}catch(e){}}
 }
 function goBack(){
- if(NAV.page==='video'){if(VPUSH&&history.state&&history.state.nav&&history.state.nav.page==='video'){VPUSH=false;history.back()}else navTo(chapterNav())}
- else if(NAV.page==='chapter')navTo({page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub});
+ if(NAV.page==='chapter')navTo({page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub});
  else if(NAV.page==='index')navTo({page:'pick',org:NAV.org,med:NAV.med,cls:NAV.cls});
  else if(NAV.page==='pick')navTo({page:'home'});
 }
@@ -1357,10 +1262,9 @@ function go(v){
 window.addEventListener('popstate',e=>{
  if(kidOn())return;
  if(!(e.state&&e.state.nav)||!DATA)return;
- const v=e.state.view||'home',fromVideo=NAV.page==='video';
+ const v=e.state.view||'home';
  stopSay();
  if(window.BOLO&&v!=='bolo')BOLO.leave();if(window.VLAB&&v!=='vlab')VLAB.leave();if(window.STUDY&&v!=='study')STUDY.leave();if(window.M3D&&v!=='models3d')M3D.leave();if(window.ABC&&v!=='abc')ABC.leave();if(window.VOICE&&v!=='read'&&v!=='talk')VOICE.leave();NAV=e.state.nav;LOCKED=null;VIEW=v;fixNav();navSave();if(v==='class'&&window.CLASSROOM)CLASSROOM.refresh();draw();openSide(false,true);window.scrollTo(0,0);
- if(fromVideo&&NAV.page==='chapter')window.scrollTo(0,VPY);   // back from a video: the student is at the video list again
 });
 try{history.replaceState({nav:NAV},'')}catch(e){}
 function pin(id){if(PINS[id])delete PINS[id];else PINS[id]=Date.now();pinPersist();draw()}
@@ -1633,7 +1537,7 @@ document.addEventListener('click',e=>{
  if(openQ.length&&!(e.target.closest&&e.target.closest('.qmenu,[data-act="qm"]'))){openQ.forEach(k=>{UI[k].qm=false});draw()}
  const b=e.target.closest('[data-act]');
  if(!b){const c=e.target.closest('.q[data-qid]');
-  if(c&&!e.target.closest('.ans,.tb,.chips,.vis,.btn,.fxbox,textarea,input,a,button')&&!String(window.getSelection()))toggleOpen(c.dataset.qid);
+  if(c&&!e.target.closest('.ans,.tb,.chips,.vis,.btn,a,button')&&!String(window.getSelection()))toggleOpen(c.dataset.qid);
   return}
  if(b.disabled)return;
  const id=b.dataset.id,act=b.dataset.act;
@@ -1650,9 +1554,6 @@ document.addEventListener('click',e=>{
  else if(act==='nav')go(b.dataset.v);
  else if(act==='sgrp')toggleGroup(b.dataset.g);
  else if(act==='pvopen')openPV(id);
- else if(act==='vpage')openVideoPage(id);
- else if(act==='vpretry'){vpReset(id);draw()}
- else if(act==='vpfull')videoFull();
  else if(act==='pvclose')closePV();
  else if(act==='gvgo')gvRun();
  else if(act==='gvsub')gvSwitch(b.dataset.v);

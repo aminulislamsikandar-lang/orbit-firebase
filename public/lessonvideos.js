@@ -12,7 +12,7 @@
   const CACHE = 'orbit-lvideos-v1';   // public/sw.js must keep this cache when it clears old ones
   const g = (course, chapter, file, title) => ({ id: 'lv-' + file, course, chapter, file: file + '.html', v: 1, title });
   const LIST = [
-    g('c7-grammar-as', 1, 'g7ac1-pronoun', 'Pronoun'),
+    Object.assign(g('c7-grammar-as', 1, 'g7ac1-pronoun', 'Pronoun'), { v: 2 }),   // v2: re-synced voice and subtitles
     g('c7-grammar-as', 1, 'g7ac1-tenses', 'Tenses'),
     g('c7-grammar-as', 1, 'g7ac1-tense-rules-verbs', 'Tense Rules and Verb Forms'),
     g('c7-grammar-as', 1, 'g7ac1-letter-writing', 'Letter Writing'),
