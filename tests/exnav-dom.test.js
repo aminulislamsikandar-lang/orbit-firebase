@@ -40,7 +40,7 @@ async function boot() {
   await tick();
   const btn = () => d.querySelector('[data-act=exnav]');
   const click = el => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  t('chapter page has the EX button at the top, next to Back', !!btn() && btn().textContent === 'EX' && btn().parentElement.className === 'exrow' && !!btn().parentElement.querySelector('.back'));
+  t('chapter page has the EX button at the top, next to Back', !!btn() && btn().textContent === 'EX' && btn().parentElement.className === 'exbtns' && btn().parentElement.parentElement.className === 'exrow' && !!btn().parentElement.parentElement.querySelector('.back') && btn().parentElement.lastElementChild === btn());   // EX stays the right-most button; the book button (chapter menu) sits to its left in the same group
   t('the exercise list is hidden until EX is tapped', !d.querySelector('.exp'));
   click(btn()); await tick();
   const secs = () => [...d.querySelectorAll('[data-act=exsec]')].map(b => b.textContent);
