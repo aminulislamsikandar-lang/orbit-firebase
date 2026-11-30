@@ -14,7 +14,7 @@ for (const v of L.LIST) {
 }
 const sw = read('public/sw.js'), idx = read('public/index.html');
 t('service worker keeps the saved videos on update and keeps the list offline', sw.includes("'" + L.CACHE + "'") && /keep = \[[^\]]*LVIDEOS/.test(sw) && sw.includes("'/lessonvideos.js'"));
-t('app loads the list and plays in the script-only sandbox', idx.includes('<script src="/lessonvideos.js">') && idx.includes("act==='lvopen'") && idx.includes('openHtmlVideo(v.title,html)'));
+t('app loads the list and plays in the script-only sandbox', idx.includes('<script src="/lessonvideos.js">') && idx.includes("act==='vpage'") && idx.includes('htmlFrame(VPH.title') && /function htmlFrame[\s\S]{0,200}'sandbox','allow-scripts'/.test(idx));
 (async () => {
   const mem = new Map(); let net = 0, online = true, body = '<html><audio></audio></html>';
   global.Response = class { constructor(b) { this.b = b; } async text() { return this.b; } };

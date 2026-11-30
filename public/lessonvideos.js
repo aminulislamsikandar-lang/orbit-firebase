@@ -1,4 +1,4 @@
-// public/lessonvideos.js - ready-made lesson videos shown on a chapter page (Video lessons, and the chapter menu's Videos).
+// public/lessonvideos.js - ready-made lesson videos listed on a chapter page (Video lessons, and the chapter menu's Videos). Each opens on its own page.
 // Each video is ONE self-contained HTML file in public/lesson-videos/ (animation + voice + subtitles); no server, no AI.
 // The first time a student opens a video, the whole file is saved on that phone (Cache Storage). After that it opens from the phone: no data, works offline.
 // To add one: put the .html file in public/lesson-videos/ and add a line below, then deploy hosting.
