@@ -85,6 +85,9 @@ h2.sec{margin:26px 0 8px;font-size:20px}
 .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .ic[aria-pressed=true]{background:var(--hov);color:var(--tx)}
 .ic.liked svg{fill:currentColor}
+.fxbox{margin:8px 0 4px;padding:12px;border-radius:12px;background:var(--hov)}
+.fxbox textarea{width:100%;min-height:72px;resize:vertical;border:0;border-radius:10px;padding:10px;background:var(--bg);color:var(--tx);font:inherit}
+.fxbox .chips{margin-top:8px}
 .ic:disabled{opacity:.4;cursor:not-allowed}
 .ic:disabled:hover{background:transparent;color:var(--mut)}
 .spin svg{animation:sp 1s linear infinite}
@@ -254,6 +257,7 @@ const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 const I={
  plus:ic('<path d="M12 5v14"/><path d="M5 12h14"/>'),
+ fix:ic('<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/>'),
  up:ic('<circle cx="12" cy="12" r="9"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/>'),
  key:ic('<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/>'),
  gift:ic('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'),
@@ -676,7 +680,9 @@ function xBlock(q,k){
   ${ytIcon(q)}
   <button class="ic" data-act="say" data-id="${xk}" title="${x.say?'Rok do':'Sunao'}" aria-label="${x.say?'Rok do':'Sunao'}" aria-pressed="${!!x.say}">${x.say?I.stop:I.say}</button>
   <button class="ic ${(MR[xk]||{}).loading?'spin':''}" data-act="xre" data-id="${id}" data-k="${k}" title="Dobara banao" aria-label="Dobara banao">${I.re}</button>
+  ${fxBtn(xk)}
  </div>
+ ${fxHTML(xk)}
  ${x.menu?`<div class="chips" role="group" aria-label="Translate language"><button class="chip" data-act="trset" data-id="${xk}" data-to="" aria-pressed="${!x.tr}">${xOrig(xk)}</button>${xKeys(xk).map(l=>`<button class="chip" data-act="trset" data-id="${xk}" data-to="${l}" aria-pressed="${x.tr===l}">${TRL[l].n}</button>`).join('')}</div>`:''}
  ${t&&t.loading?WARP.block('Anuvaad ho raha hai…',32):''}
  ${t&&t.err?`<div class="err" role="alert">${esc(t.err)}</div>`:''}
@@ -702,6 +708,53 @@ function extraRow(q,u){
  return `<div class="chips"><button class="chip sbtn" data-act="stoggle" data-id="${id}" aria-expanded="${!!u.sty}">Translation style: ${esc(cur)}<span class="chev ${u.sty?'open':''}" aria-hidden="true">${I.chev}</span></button><a class="chip cha" href="${esc(vidReqLink(q))}" target="_blank" rel="noopener noreferrer" aria-label="Request a video, WhatsApp par khulega">${I.wa}Request a video</a></div>`
  +(u.sty?`<div role="group" aria-label="Translation style">${TSTY.map(([k,n])=>`<div class="sty"><button class="chip" data-act="tsty" data-id="${id}" data-s="${k}" aria-pressed="${effSty(u)===k}">${n}</button>${defSty()===k?'<span class="dtag">Default</span>':`<button class="lnk" data-act="tdef" data-id="${id}" data-s="${k}">Default banao</button>`}</div>`).join('')}</div>`:'');
 }
+// ---- Correction (pencil icon under an answer, an extra such as Mnemonic, and a translation): the student says what is wrong in the text on screen, the AI returns the corrected text
+// (server /api/fix, same limits as other AI calls). The fix stays on this device. The admin can also save it for every student: answer + extras with the Ready share button below the box;
+// Kahani / Example with the Approve button that is already under their text (aireview.js).
+const fxAdmin=()=>!!(window.QVideo&&QVideo.active&&QVideo.active());
+function fxTarget(key){   // what the pencil corrects: the open translation (unless the student picked the original), else the text itself
+ const u=ui(key),fx=u.fx||{},sy=effSty(u),tk=u.tr&&sy!=='words'?trKey(key,u.tr,sy):'',t=tk?TR[tk]:null,hasTr=!!(t&&t.text),tr=hasTr&&fx.tgt!=='src';
+ return {tr,hasTr,tk,ck:sy==='para'?u.tr:u.tr+'|'+sy,text:tr?t.text:srcText(key)};
+}
+function fxSet(key,tgt,text){   // writes the text where it lives and keeps it on this device (the answer version stays the same, so translations and extras stay valid)
+ const id=rid(key);
+ if(tgt.tr){TR[tgt.tk]={text};if(!isX(key)){(TRC[id]=TRC[id]||{})[tgt.ck]={text,base:(CACHE[id]||{}).at};trPersist()}return}
+ if(isX(key)){const k=key.slice(id.length+1),m=MR[key]||{};MR[key]={text,lang:m.lang};if(MRC[id]&&MRC[id][k]){MRC[id][k].text=text;mrPersist()}return}
+ ANS[id]={text};if(CACHE[id]){CACHE[id].text=text;cachePersist()}if(SAVED[id]){SAVED[id].text=text;persist()}
+}
+function fxOpen(key){
+ const u=ui(key);u.fx=u.fx||{};u.fx.open=!u.fx.open;u.fx.err='';u.fx.msg='';draw();
+ if(u.fx.open)setTimeout(()=>{const t=[...document.querySelectorAll('[data-fxin]')].find(e=>e.dataset.fxin===key);if(t)t.focus()},0);
+}
+async function fxGo(key){
+ const u=ui(key),fx=u.fx;if(!fx||fx.busy)return;
+ const note=(fx.note||'').trim(),tgt=fxTarget(key);
+ if(note.length<3){fx.err='Pehle batao ki kya galat hai.';draw();return}
+ if(!tgt.text){fx.err='Sudharne ke liye text nahi mila.';draw();return}
+ fx.busy=true;fx.err='';fx.msg='';draw();
+ try{
+  const j=await api('/api/fix',{id:rid(key),note,text:tgt.text});
+  if(!j.changed)fx.msg='Is note se kuch badalne layak nahi mila. Saaf likho: kaunsa shabd galat hai aur kya hona chahiye.';
+  else{fx.prev={tgt:{tr:tgt.tr,tk:tgt.tk,ck:tgt.ck},text:tgt.text};fx.old=false;fxSet(key,tgt,j.text);fx.note='';fx.msg='Sudhar gaya.'+(fxAdmin()&&!tgt.tr?' Bachhon ke liye save karna ho to neeche ka button dabao.':'')}
+ }catch(e){fx.err=errMsg(e)}
+ fx.busy=false;draw();
+}
+function fxSwap(key){   // "Purana dekho" / "Naya dekho"
+ const u=ui(key),fx=u.fx;if(!fx||!fx.prev)return;
+ const p=fx.prev,cur=p.tgt.tr?(TR[p.tgt.tk]||{}).text:srcText(key);
+ fxSet(key,p.tgt,p.text);fx.prev={tgt:p.tgt,text:cur};fx.old=!fx.old;draw();
+}
+function fxHTML(key){
+ const u=ui(key),fx=u.fx;if(!fx||!fx.open)return '';
+ const t=fxTarget(key),id=rid(key),k=isX(key)?key.slice(id.length+1):'';
+ const canShare=fxAdmin()&&!t.tr&&!((IDX[id]||{}).course||{}).custom&&!(k&&gatedK(id,k))&&!!(fx.prev&&!fx.old);
+ return `<div class="fxbox" role="group" aria-label="Galti sudharo">
+  ${t.hasTr?`<div class="chips" role="group" aria-label="Kya sudharna hai"><button class="chip" data-act="fxt" data-id="${esc(key)}" data-v="src" aria-pressed="${!t.tr}">Original</button><button class="chip" data-act="fxt" data-id="${esc(key)}" data-v="tr" aria-pressed="${t.tr}">Translation</button></div>`:''}
+  <textarea data-fxin="${esc(key)}" maxlength="400" rows="3" aria-label="Kya galat hai" placeholder="Kya galat hai? Jaise: monot rakhiba hona chahiye, mone rakhiba aa gaya">${esc(fx.note||'')}</textarea>
+  <div class="chips"><button class="btn" data-act="fxgo" data-id="${esc(key)}" ${fx.busy?'disabled':''}>${fx.busy?'Sudhar raha hai…':'Sudhaar karo'}</button>${fx.prev?`<button class="chip" data-act="fxold" data-id="${esc(key)}">${fx.old?'Naya dekho':'Purana dekho'}</button>`:''}${canShare?`<button class="chip" data-act="fxshare" data-id="${esc(key)}">Sabhi bachhon ke liye save karo</button>`:''}</div>
+  ${fx.err?`<div class="err" role="alert">${esc(fx.err)}</div>`:''}${fx.msg?`<div class="mut" role="status">${esc(fx.msg)}</div>`:''}</div>`;
+}
+const fxBtn=key=>{const u=ui(key),fx=u.fx||{};return `<button class="ic ${fx.busy?'spin':''}" data-act="fx" data-id="${esc(key)}" title="Galti sudharo" aria-label="Galti sudharo" aria-pressed="${!!fx.open}">${I.fix}</button>`};
 function toolbar(q){
  const id=q.id,u=ui(id),a=ANS[id]||{},tr=u.tr?TR[trKey(id,u.tr,effSty(u))]:null,v=VIS[id]||{},sv=isSaved(id),mr=u.mk?MR[id+'|'+u.mk]:null;
  return `<div class="tb" role="toolbar" aria-label="Answer tools">
@@ -712,8 +765,10 @@ function toolbar(q){
   ${ytIcon(q)}
   <button class="ic" data-act="say" data-id="${id}" title="${u.say?'Rok do':'Sunao'}" aria-label="${u.say?'Rok do':'Answer sunao'}" aria-pressed="${!!u.say}">${u.say?I.stop:I.say}</button>
   <button class="ic ${a.loading?'spin':''}" data-act="re" data-id="${id}" ${sv?'disabled':''} title="${sv?'Naya answer banane ke liye pehle heart hata do':'Dobara banao (naya answer)'}" aria-label="${sv?'Dobara banao, saved answer ki wajah se band':'Dobara banao'}">${I.re}</button>
+   ${fxBtn(id)}
   <button class="ic" data-act="more" data-id="${id}" title="Aur options" aria-label="Aur options" aria-pressed="${!!u.more}">${I.more}</button>
  </div>
+ ${fxHTML(id)}
  ${u.menu?`<div class="chips" role="group" aria-label="Translate language">
    <button class="chip" data-act="trset" data-id="${id}" data-to="" aria-pressed="${!u.tr}">${origName(courseOfId(id))}</button>
    ${trKeys(courseOfId(id)).map(k=>`<button class="chip" data-act="trset" data-id="${id}" data-to="${k}" aria-pressed="${u.tr===k}">${TRL[k].n}</button>`).join('')}</div>`:''}
@@ -1268,7 +1323,7 @@ const errMsg=e=>!navigator.onLine?L4(M_NEEDNET):(e.name==='TimeoutError'||e.name
 async function ask(id,fresh,ready){
  const prev=ANS[id]&&ANS[id].text;
  ANS[id]={loading:true,text:fresh?prev:undefined};
- if(fresh){const u=ui(id);u.tr=null;u.ts=null;u.menu=false;u.vis=false;u.msg='';u.more=false;u.sty=false;u.mk=null;delete VIS[id];for(const t in TR)if(t.startsWith(id+'|'))delete TR[t];for(const t in MR)if(t.startsWith(id+'|'))delete MR[t];for(const t in UI)if(t.startsWith(id+'|'))delete UI[t];for(const t in VIS)if(t.startsWith(id+'|'))delete VIS[t]}
+ if(fresh){const u=ui(id);u.tr=null;u.ts=null;u.menu=false;u.vis=false;u.msg='';u.more=false;u.sty=false;u.mk=null;u.fx=null;delete VIS[id];for(const t in TR)if(t.startsWith(id+'|'))delete TR[t];for(const t in MR)if(t.startsWith(id+'|'))delete MR[t];for(const t in UI)if(t.startsWith(id+'|'))delete UI[t];for(const t in VIS)if(t.startsWith(id+'|'))delete VIS[t]}
  draw();
  try{const j=await api(ready?'/api/answer/ready':'/api/answer',ready?{id}:{id,fresh:!!fresh});ANS[id]={text:j.answer};CACHE[id]={text:j.answer,at:Date.now()};cachePersist();delete TRC[id];trPersist();delete MRC[id];mrPersist();OPEN[id]=true}
  catch(e){if(ready&&e.code==='no_ready')READY.ids[id]=false;ANS[id]={err:errMsg(e),text:prev}}
@@ -1327,7 +1382,7 @@ function setDef(id,s){ST.tstyle=s;stSave();setSty(id,s);const u=ui(id);u.msg='Ab
 const gatedK=(id,k)=>!!(window.AIREVIEW&&AIREVIEW.gated(k))&&!(((IDX[rid(id)]||{}).course||{}).custom);
 async function reMore(id,k){
  const xk=id+'|'+k,u=ui(xk),prev=(MR[xk]||{}).text;
- u.tr=null;u.vis=false;u.menu=false;u.msg='';delete VIS[xk];for(const t in TR)if(t.startsWith(xk+'|'))delete TR[t];
+ u.tr=null;u.vis=false;u.menu=false;u.msg='';u.fx=null;delete VIS[xk];for(const t in TR)if(t.startsWith(xk+'|'))delete TR[t];
  MR[xk]={loading:true,text:prev};draw();
  try{
   const gen=()=>api('/api/more',{id,kind:k,fresh:true,text:(ANS[id]||{}).text}),g2=gatedK(id,k);
@@ -1472,6 +1527,7 @@ async function gvRun(){
  }catch(e){GV.err=true;GV.msg=errMsg(e);GV.busy=false;draw()}
 }
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='gvText')GV.text=e.target.value});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.fxin!=null){const u=ui(t.dataset.fxin);(u.fx=u.fx||{}).note=t.value}});   // the correction note survives a redraw
 function gvSwitch(sub){if(GV.busy||!GV_SUB[sub]||sub===GV.sub)return;const ta=document.getElementById('gvText');if(ta)GV.text=ta.value;GV.tx[GV.sub]=GV.text;GV.sub=sub;GV.text=GV.tx[sub]||'';GV.msg='';GV.err=false;GV.plan=null;draw()}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='gvEng'){GV.eng=+e.target.value;try{localStorage.setItem('gvEng',String(GV.eng))}catch(x){}
  const l=document.getElementById('gvEngLab'),h=document.getElementById('gvEngHint');if(l)l.textContent=GV_ENG[GV.eng][0];if(h)h.textContent=GV_ENG[GV.eng][1]}});
@@ -1515,6 +1571,11 @@ document.addEventListener('click',e=>{
  else if(act==='more'){const u=ui(id);u.more=!u.more;draw()}
  else if(act==='mk')setMore(id,b.dataset.k);
  else if(act==='xre')reMore(id,b.dataset.k);
+ else if(act==='fx')fxOpen(id);
+ else if(act==='fxgo')fxGo(id);
+ else if(act==='fxold')fxSwap(id);
+ else if(act==='fxshare')shareReady(rid(id));
+ else if(act==='fxt'){const f=(ui(id).fx=ui(id).fx||{});f.tgt=b.dataset.v;draw()}
  else if(act==='stoggle'){const u=ui(id);u.sty=!u.sty;draw()}
  else if(act==='tsty')setSty(id,b.dataset.s);
  else if(act==='tdef')setDef(id,b.dataset.s);
