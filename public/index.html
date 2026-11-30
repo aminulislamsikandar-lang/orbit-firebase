@@ -243,6 +243,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <script src="/config.js"></script>
 <script src="/catalog.js"></script>
 <script src="/publicchapters.js"></script>
+<script src="/lessonvideos.js"></script>
 <script src="/limit-msg.js"></script>
 <script src="/revision-core.js"></script>
 <script src="/custom-course.js"></script>
@@ -875,7 +876,7 @@ function exNavHTML(c,ch){
 // the book button (public/chmenu.js) left of EX: this chapter's Videos, Practice and Test. Chapter videos = the same ones the "Video lessons" block shows; qn = videos of single questions.
 function chMenuHTML(c,ch){
  if(!window.CHMENU||c.custom)return{btn:'',panel:''};
- const vids=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no)).map(v=>({id:v.id,title:v.title}));
+ const vids=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no)).map(v=>({id:v.id,title:v.title})).concat(lvList(c,ch).map(v=>({id:v.id,title:v.title})));
  const qn=VIDEOS.filter(v=>v.qid&&IDX[v.qid]&&IDX[v.qid].course.id===c.id&&IDX[v.qid].ch.no===ch.no).length;
  return CHMENU.render(c,ch,{vids,qn,low:lowData()});
 }
@@ -1010,10 +1011,27 @@ function mergeV(){   // videos.js (deployed with the site) + videos added from t
  CLOUD_V.forEach(v=>{if(v&&v.id&&v.title&&Number.isInteger(v.chapter))m.set(v.id,{id:v.id,course:v.course||'c10-science',chapter:v.chapter,title:v.title,free:!!v.free,qid:typeof v.qid==='string'?v.qid:'',kind:(v.kind==='plan'||v.kind==='html')?v.kind:'mp4'})});
  const lid=lockedIds(),PC=window.PUBLIC_CHAPTERS;VIDEOS=[...m.values()].filter(v=>!lid||lid.includes(v.course||'c10-science')||(PC&&PC.isPublicVideo(v)));/* public chapter videos stay visible even if the course lock lacks the course the admin filed them under */if(DATA)draw()}
 window.onCloudVideos=list=>{CLOUD_V=Array.isArray(list)?list:[];mergeV()};
+// ---- ready-made lesson videos of a chapter (public/lessonvideos.js): HTML videos, saved on the phone after the first watch ----
+const lvList=(c,ch)=>window.LESSON_VIDEOS?LESSON_VIDEOS.forChapter(c.id,ch.no):[];
+const LVERR={};
+function lvHTML(lv){
+ if(!lv.length)return'';
+ LESSON_VIDEOS.check(lv,()=>{if(DATA)draw()});
+ return lv.map(v=>{const busy=LESSON_VIDEOS.busy.has(v.id);
+  return `<div><button class="btn" data-act="lvopen" data-id="${esc(v.id)}" ${busy?'disabled':''}>▶ ${esc(v.title)}${busy?SPN+'…':''}</button>${LESSON_VIDEOS.isSaved(v.id)?'<span class="mut" style="font-size:13px;margin-left:8px">Phone me save hai</span>':''}${LVERR[v.id]?`<p class="err" role="alert">${esc(LVERR[v.id])}</p>`:''}</div>`}).join('');
+}
+async function lvOpen(id){
+ const L=window.LESSON_VIDEOS,v=L&&L.byId(id);if(!v||lowData()||L.busy.has(id))return;
+ const at=JSON.stringify(NAV)+VIEW;
+ L.busy.add(id);delete LVERR[id];draw();
+ try{const html=await L.load(id);if(at===JSON.stringify(NAV)+VIEW)openHtmlVideo(v.title,html)}   // the student moved to another page meanwhile: saved, but not popped up
+ catch(e){LVERR[id]='Video load nahi hua. Pehli baar dekhne ke liye internet chahiye. Dobara dabao.'}
+ L.busy.delete(id);draw();
+}
 function videosHTML(c,ch){
- const vs=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no));if(!vs.length)return'';
+ const vs=VIDEOS.filter(v=>!v.qid&&(window.PUBLIC_CHAPTERS?PUBLIC_CHAPTERS.belongs(v,c.id,ch.no):(v.course||'c10-science')===c.id&&v.chapter===ch.no)),lv=lvList(c,ch);if(!vs.length&&!lv.length)return'';
  if(lowData())return`<div class="vid"><p class="mut">${esc(L4(M_LOWDATA))}</p></div>`;
- return `<div class="vid"><h2 class="sec">Video lessons</h2>${vs.map(v=>{const s=VID[v.id]||{};
+ return `<div class="vid"><h2 class="sec">Video lessons</h2>${lvHTML(lv)}${vs.map(v=>{const s=VID[v.id]||{};
   return `<div><button class="btn" data-act="vid" data-id="${esc(v.id)}" ${s.loading?'disabled':''}>▶ ${esc(v.title)}${s.loading?SPN+'…':''}</button>${s.url?`<video controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata" data-vo="${esc(v.id)}" src="${esc(s.url)}" onerror="vidFail('${esc(v.id)}')"></video>`:''}${s.err?`<p class="err">${esc(s.err)}</p>`:''}${s.sub?payBtnHTML():''}</div>`}).join('')}</div>`;
 }
 // ---- videos tied to ONE question: the admin adds them with 3-dot menu > Add video (public/qvideo.js, Admin mode) ----
@@ -1554,6 +1572,7 @@ document.addEventListener('click',e=>{
  else if(act==='nav')go(b.dataset.v);
  else if(act==='sgrp')toggleGroup(b.dataset.g);
  else if(act==='pvopen')openPV(id);
+ else if(act==='lvopen')lvOpen(id);
  else if(act==='pvclose')closePV();
  else if(act==='gvgo')gvRun();
  else if(act==='gvsub')gvSwitch(b.dataset.v);
