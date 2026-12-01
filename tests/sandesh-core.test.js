@@ -49,13 +49,13 @@ const R = read('firestore.rules'), blk = R.slice(R.indexOf('match /msgs/{mid}'),
 t('rules: only an approved mentor creates, with its own uid and fixed keys', /allow create: if mentorOk\(code\)/.test(blk) && /hasOnly\(\['from', 'fromName', 'ins', 'q', 'aud', 'secs', 'at'\]\)/.test(blk) && /data\.from == request\.auth\.uid/.test(blk));
 t('rules: the time can only be one of the six choices', /secs in \[60, 120, 300, 600, 900, 1800\]/.test(blk));
 t('rules: sizes match the client (600 / 1200 / 380000)', /ins\.size\(\) <= 600/.test(blk) && /q\.size\(\) <= 1200/.test(blk) && /aud\.size\(\) <= 380000/.test(blk) && C.MAX_INS === 600 && C.MAX_Q === 1200 && C.MAX_DATA === 380000);
-t('rules: the voice must be an audio data URL', /aud\.startsWith\('data:audio\/'\)/.test(blk));
+t('rules: the voice must be an audio data URL', /aud\[0:11\] == 'data:audio\/'/.test(blk));
 t('rules: a message has some content (text, question or voice)', /'ins' in request\.resource\.data \|\| 'q' in request\.resource\.data \|\| 'aud' in request\.resource\.data/.test(blk));
 t('rules: the message time must be near the server time', /at <= request\.time\.toMillis\(\) \+ 60000/.test(blk) && /at >= request\.time\.toMillis\(\) - 600000/.test(blk));
 t('rules: the child sets only shownAt / doneAt, once', /affectedKeys\(\)\.hasOnly\(\['shownAt', 'doneAt'\]\)/.test(blk) && /!\('shownAt' in resource\.data\)/.test(blk) && /!\('doneAt' in resource\.data\)/.test(blk));
 t('rules: a mentor reads / deletes only his own messages; the child reads and deletes all', /allow get, list: if kidOwner\(code\) \|\| \(mentorOk\(code\) && resource\.data\.from == request\.auth\.uid\)/.test(blk) && /allow delete: if kidOwner\(code\) \|\| \(mentorOk\(code\) && resource\.data\.from == request\.auth\.uid\)/.test(blk));
 t('rules: replies are written only by the child, read by the sending mentor', /match \/reps\/\{rid\}/.test(blk) && /allow create: if kidOwner\(code\)\s*&& exists\(/.test(blk) && /\.data\.from == request\.auth\.uid/.test(blk.slice(blk.indexOf('match /reps'))));
-t('rules: reply kinds are photo (jpeg) or voice (audio)', /kind in \['photo', 'voice'\]/.test(blk) && /startsWith\('data:image\/jpeg;base64,'\)/.test(blk) && /startsWith\('data:audio\/'\)/.test(blk));
+t('rules: reply kinds are photo (jpeg) or voice (audio)', /kind in \['photo', 'voice'\]/.test(blk) && /data\[0:23\] == 'data:image\/jpeg;base64,'/.test(blk) && /data\[0:11\] == 'data:audio\/'/.test(blk));
 t('rules: nobody can write a message as the child, the child cannot create messages', !/allow create: if kidOwner\(code\)\s*\n\s*&& mid/.test(blk));
 t('rules: a Not Kid link carries only nk = true', /hasOnly\(\['code', 'kidUid', 'name', 'createdAt', 'nk'\]\)/.test(R) && /nk == true/.test(R));
 

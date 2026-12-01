@@ -413,7 +413,7 @@ service cloud.firestore {
           && request.resource.data.fromName is string && request.resource.data.fromName.size() >= 1 && request.resource.data.fromName.size() <= 40
           && (!('ins' in request.resource.data) || (request.resource.data.ins is string && request.resource.data.ins.size() >= 1 && request.resource.data.ins.size() <= 600))
           && (!('q' in request.resource.data) || (request.resource.data.q is string && request.resource.data.q.size() >= 1 && request.resource.data.q.size() <= 1200))
-          && (!('aud' in request.resource.data) || (request.resource.data.aud is string && request.resource.data.aud.size() <= 380000 && request.resource.data.aud.startsWith('data:audio/')))
+          && (!('aud' in request.resource.data) || (request.resource.data.aud is string && request.resource.data.aud.size() <= 380000 && request.resource.data.aud[0:11] == 'data:audio/'))
           && ('ins' in request.resource.data || 'q' in request.resource.data || 'aud' in request.resource.data)
           && request.resource.data.secs in [60, 120, 300, 600, 900, 1800]
           && request.resource.data.at is number
@@ -435,8 +435,8 @@ service cloud.firestore {
             && request.resource.data.keys().hasOnly(['kind', 'data', 'at'])
             && request.resource.data.kind in ['photo', 'voice']
             && request.resource.data.data is string && request.resource.data.data.size() <= 380000
-            && ((request.resource.data.kind == 'photo' && request.resource.data.data.startsWith('data:image/jpeg;base64,'))
-              || (request.resource.data.kind == 'voice' && request.resource.data.data.startsWith('data:audio/')))
+            && ((request.resource.data.kind == 'photo' && request.resource.data.data[0:23] == 'data:image/jpeg;base64,')
+              || (request.resource.data.kind == 'voice' && request.resource.data.data[0:11] == 'data:audio/'))
             && request.resource.data.at is number;
           allow delete: if kidOwner(code) || (mentorOk(code) && get(/databases/$(database)/documents/kidLinks/$(code)/msgs/$(mid)).data.from == request.auth.uid);
         }
