@@ -233,14 +233,11 @@
     up.onclick = showPlans;
     var ok = h("button", { type: "button", text: "Theek hai", style: "border:0;background:none;color:var(--mut,#666);font-size:15px;padding:12px 16px;cursor:pointer" });
     ok.onclick = closeSheet;
-    var key = h("button", { type: "button", text: "Ya apni AI key lagao", className: "chip", style: "margin-top:12px" });
-    key.onclick = function () { closeSheet(); openByoak(); };
     openSheet(h("div", { style: BOX + ";text-align:center" }, [
       h("h2", { text: time ? "Aaj ka free time khatam" : "Ye chapter Pro mein khulta hai", style: "margin:4px 0 0;font-size:21px" }),
       muted(time ? "Kal phir aao, ya Upgrade karo." : "Lite plan mein sirf " + (S.chapters === 1 ? "pehla chapter" : "pehle " + S.chapters + " chapters") + " khula hai."),
       time ? muted("Jo answers device mein saved hai, wo offline dekh sakte ho.", "font-size:13px") : null,
-      h("div", { style: "display:flex;gap:6px;justify-content:center;align-items:center;margin-top:16px" }, [up, ok]),
-      key
+      h("div", { style: "display:flex;gap:6px;justify-content:center;align-items:center;margin-top:16px" }, [up, ok])
     ]));
   }
   function openByoak() { if (typeof g.orbitGo === "function") { try { g.orbitGo("ai"); } catch (e) { /* the sheet stays closed */ } } }
@@ -347,6 +344,6 @@
     else if (a === "admset") admSet(b);
   });
 
-  g.PLAN = { refresh: refresh, showPlans: showPlans, viewHTML: viewHTML, state: S, _t: T };
+  g.PLAN = { refresh: refresh, showPlans: showPlans, wall: function () { if (!limited()) return false; sayWall("chapter"); return true; }, viewHTML: viewHTML, state: S, _t: T };
   if (typeof module !== "undefined" && module.exports) module.exports = g.PLAN;
 })(typeof window !== "undefined" ? window : globalThis);

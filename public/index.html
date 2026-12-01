@@ -914,10 +914,10 @@ function navHTML(){
  const c=courseOf(NAV.cls,NAV.sub,NAV.med);
  if(NAV.page==='index'){
   return backHTML('Subjects')+head1(cTitle(c))+`<div class="mut">${clsLabel(c.class)} · Chapters</div>${window.CUSTOM?CUSTOM.courseBar(c):''}<div class="rows">${c.chapters.map(ch=>{
-   const sub=[ch.kind,ch.author].filter(Boolean).join(' · ');
+   const sub=[ch.kind==='Coming soon'?'':ch.kind,ch.author].filter(Boolean).join(' · ');
    const lock=isLocked(ch);
    return rowHTML(lock?'lock':'pg',lock?`data-ch="${ch.no}"`:`data-p="chapter" data-ch="${ch.no}"`,(ch.no===0?'R':ch.no),ch.title,sub,lock?I.lock:I.next)
-    +(LOCKED===ch.no?`<div class="rnote" role="status">Coming soon: ye chapter jaldi aa raha hai.</div>`:'');
+    +(LOCKED===ch.no?`<div class="rnote" role="status">Is chapter ka content abhi add ho raha hai, 2 ghante mein aa jayega. <a href="https://wa.me/919678295156?text=${encodeURIComponent('Orbit Tutorial: Content request - '+clsLabel(c.class)+' '+cTitle(c)+', Chapter '+ch.no+': '+ch.title)}" target="_blank" rel="noopener noreferrer">Content request karo (WhatsApp)</a></div>`:'');
   }).join('')}</div>`;
  }
  const ch=c.chapters.find(x=>x.no===NAV.ch);
@@ -1714,7 +1714,7 @@ document.addEventListener('click',e=>{
  else if(act==='chmenu'){EXN.open=false;EXN.si=-1;if(window.CHMENU)CHMENU.toggle();draw()}   // the book button: EX and this menu close each other
  else if(act==='exsec'){EXN.si=EXN.si===+id?-1:+id;draw()}
  else if(act==='exq'){EXN.open=false;EXN.si=-1;draw();const el=document.querySelector('[data-qid="'+String(id).replace(/["\\]/g,'')+'"]');if(el){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('exhit');setTimeout(()=>el.classList.remove('exhit'),1800)}}
- else if(act==='lock'){LOCKED=+b.dataset.ch;draw()}
+ else if(act==='lock'){if(window.PLAN&&PLAN.wall&&PLAN.wall())return;LOCKED=+b.dataset.ch;draw()}   // Lite plan: same Upgrade popup as every other locked chapter; paid plan: the content-request note
  else if(act==='setd'){ST.dtype=b.dataset.v;stSave();draw()}
  else if(act==='sett'){ST.theme=b.dataset.v;applyTheme();stSave();draw()}
  else if(act==='settts'){ST.tts=b.dataset.v==='ai'||b.dataset.v==='browser'?b.dataset.v:'auto';stSave();draw()}
@@ -1865,6 +1865,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/referral.js"></script>
 <script src="/kidplan.js"></script>
 <script src="/plan.js"></script>
+<script src="/keynudge.js"></script>
 <script type="module">import('/cloud.js').catch(e=>window.onCloudFail&&window.onCloudFail(e))</script>
 </body>
 </html>
