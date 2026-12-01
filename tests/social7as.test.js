@@ -21,6 +21,10 @@ t('ids unique and do not clash with other courses', new Set(qs.map(q => q.id)).s
 t('every question and item is in Assamese script', qs.every(q => asm(q.text) && (q.parts || []).every(asm)));
 t('chapter 2 has English word pairs for the book list', c.chapters[1].words.length >= 40 && c.chapters[1].words.every(w => w.length === 2 && asm(w[0]) && /[a-z]/.test(w[1])));
 t('hidden notes exist and carry the key dates', c.chapters[1].context.includes('1526') && c.chapters[1].context.includes('1192') && c.chapters[1].context.includes('Gomal') && c.chapters[0].context.includes('1397'));
+const c1 = c.chapters[0];
+t('chapter 1 notes come from the lesson pages and carry the key facts', ['1253', 'Pangsau', 'Maolung', 'বডৌচা', 'থাকুম্‌থা', '1364 to 1369', 'Bakata', 'Turbak', 'Borpatrogohain'].every(k => c1.context.includes(k)) && !c1.context.includes('NOT available'));
+t('chapter 1 notes fit inside the 6000 characters that answer checking reads', c1.context.length <= 6000, c1.context.length);
+t('chapter 1 has English word pairs from the lesson', c1.words.length >= 40 && c1.words.every(w => w.length === 2 && asm(w[0]) && /[a-z]/i.test(w[1])) && new Set(c1.words.map(w => w[0])).size === c1.words.length);
 t('catalog lists it for Class 7 in all three places', (fs.readFileSync(path.join(ROOT, 'public', 'catalog.js'), 'utf8').match(/\['c7-social-as', 'Social Science'\]/g) || []).length === 3);
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
