@@ -29,12 +29,15 @@ const MSG = {
   chapter: 'Ye chapter Pro plan mein khulta hai. Upgrade karo.'
 };
 
-// Plans: lite (free) < pro (the old "Plus", subscriptions/<uid>.until) < promax (same document, tier = 'promax', set by the admin after a WhatsApp payment).
-// Own Gemini keys a parent may add: lite 1, pro 3, promax MAX_KEYS (a hard cap, so one request never carries an endless header).
+// Plans: lite (free) < pro < promax < ultra. Pro, Pro Max and Ultra Pro Max are all subscriptions/<uid>.until (Razorpay payment) with subscriptions/<uid>.tier = 'pro' | 'promax' | 'ultra'
+// (an older record without a tier counts as Pro). Pro = everything of Pro Max except Mentor; Ultra Pro Max = the old "Pro Max" feature set.
+// Own Gemini keys a parent may add: lite 1, pro 3, promax 3, ultra MAX_KEYS (a hard cap, so one request never carries an endless header).
 const MAX_KEYS = 20;
-const KEY_LIMITS = { lite: 1, pro: 3, promax: MAX_KEYS };
-const normTier = v => (String(v || '').trim().toLowerCase().replace(/[\s_-]/g, '') === 'promax' ? 'promax' : 'pro');
-function tierOf({ plus, admin, tier }) { return admin ? 'promax' : (!plus ? 'lite' : normTier(tier)); }
+const TIERS = ['lite', 'pro', 'promax', 'ultra'];
+const KEY_LIMITS = { lite: 1, pro: 3, promax: 3, ultra: MAX_KEYS };
+const rankOf = tier => Math.max(0, TIERS.indexOf(tier));
+const normTier = v => { const k = String(v || '').trim().toLowerCase().replace(/[\s_-]/g, ''); return k === 'ultra' || k === 'ultrapromax' ? 'ultra' : (k === 'promax' ? 'promax' : 'pro'); };
+function tierOf({ plus, admin, tier }) { return admin ? 'ultra' : (!plus ? 'lite' : normTier(tier)); }
 const keyLimitOf = tier => KEY_LIMITS[tier] || KEY_LIMITS.lite;
 
 // { ok: true } or { ok: false, status: 402, code, kind, error }
@@ -100,4 +103,4 @@ function makeGate({ cfg, usage, isPlus, isAdmin, byId }) {
   };
 }
 
-module.exports = { MAX_TICK, MSG, MAX_KEYS, KEY_LIMITS, normTier, tierOf, keyLimitOf, readConfig, istDay, chapterNo, decide, createUsage, makeGate };
+module.exports = { MAX_TICK, MSG, MAX_KEYS, KEY_LIMITS, TIERS, rankOf, normTier, tierOf, keyLimitOf, readConfig, istDay, chapterNo, decide, createUsage, makeGate };

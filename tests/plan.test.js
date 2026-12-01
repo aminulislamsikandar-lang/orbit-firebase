@@ -89,33 +89,47 @@ const P = require('../plan-core.js');
   const over = txt(C._t.overHTML());
   ok(over.includes('Aaj ka free time khatam') && over.includes('Kal phir aao, ya Upgrade karo.') && over.includes('Upgrade karo') && over.includes('Ya apni AI key lagao') && over.includes('Jo answers device mein saved hai, wo offline dekh sakte ho.'), 'free time over page: title, line, Upgrade button, BYOAK way, offline note');
   ok(/<svg[^>]*>[\s\S]*<circle[\s\S]*<\/svg>/.test(C._t.overHTML()) && /data-plan="plans"/.test(C._t.overHTML()) && /data-plan="byoak"/.test(C._t.overHTML()), 'free time over page: clock icon (line svg, no emoji), Upgrade opens the plans, BYOAK button');
-  const st = { seconds: 1200, chapters: 1, plus: false, tier: 'lite', pay: { enabled: true, rupees: 99, days: 365 }, promax: { rupees: 0, days: 365 }, whatsapp: '919350633795', email: 'a@b.com', canPay: true };
+  const PRICES = { pro: { monthly: 199, yearly: 1990 }, promax: { monthly: 499, yearly: 4990 }, ultra: { monthly: 999, yearly: 9990 } };
+  const st = { seconds: 1200, chapters: 1, plus: false, tier: 'lite', pay: { enabled: true, rupees: 99, days: 365, prices: PRICES }, email: 'a@b.com', canPay: true };
   const pl = txt(C._t.plansHTML(st));
-  ['Choose the right plan for your child', 'Orbit Lite', 'Orbit Pro', 'Orbit Pro Max', 'Most popular', 'Rs 0', 'free forever', 'Rs 99', 'per 365 days', 'Talk to admin',
+  ['Choose the right plan for your child', 'Orbit Lite', 'Orbit Pro', 'Orbit Pro Max', 'Orbit Ultra Pro Max', 'Most popular', 'Rs 0', 'free forever', 'Monthly', 'Yearly', 'Save 17%',
+    'Rs 199', 'Rs 499', 'Rs 999', 'per month', 'Rs 166', 'Rs 416', 'Rs 833', 'billed annually: Rs 1,990', 'billed annually: Rs 4,990', 'billed annually: Rs 9,990',
     'First chapter of every course', '20 minutes of study per day', 'Bolo: letters, tables and poems, fully free', 'Add 1 AI key of your own (BYOAK)',
-    'Everything in Lite', 'All chapters', 'No daily time limit', 'Add up to 3 AI keys of your own (BYOAK)',
-    'Everything in Pro', 'Add unlimited AI keys (BYOAK)', '10 video lectures per request, per day', 'A video for every Maths and Grammar chapter', 'More powerful virtual lab and 3D models', 'Almost every Science topic',
-    'Pro Max features are added to your account after you subscribe.', 'Talk to the admin to get Pro Max', 'Chat on WhatsApp', 'Get Pro Max', 'Your AI key', 'Pro payment: UPI, card, netbanking (Razorpay)']
+    'Everything in Lite', 'All chapters', 'No daily time limit', 'Add up to 3 AI keys of your own (BYOAK)', 'Mentor',
+    'Everything in Pro Max', 'Add unlimited AI keys (BYOAK)', '10 video lectures per request, per day', 'A video for every Maths and Grammar chapter', 'More powerful virtual lab and 3D models', 'Almost every Science topic',
+    'Get Pro', 'Get Pro Max', 'Get Ultra Pro Max', 'Your AI key', 'Payment: UPI, card, netbanking (Razorpay)']
     .forEach(w => ok(pl.includes(w), 'plans page says: ' + w));
-  const html1 = C._t.plansHTML(st);
+  const html1 = C._t.plansHTML(st), L4 = C._t.lines(st);
+  ok(L4.pro.length === L4.promax.length - 1 && !L4.pro.includes('Mentor') && L4.promax.includes('Mentor') && L4.pro.filter(x => x !== 'Mentor').join() === L4.promax.filter(x => x !== 'Mentor').join(), 'Pro has everything Pro Max has, only Mentor is missing');
+  ok(L4.promax.join() === ['Everything in Lite', 'All chapters', 'No daily time limit', 'All videos', 'Full AI answers, translate and diagrams', 'Mentor', 'Add up to 3 AI keys of your own (BYOAK)'].join() && L4.ultra[0] === 'Everything in Pro Max' && L4.ultra.length === 6, 'Pro Max = the former Pro list, Ultra Pro Max = the former Pro Max list');
+  const card = (html, id) => (html.split('<div class="plx-card plx-').slice(1).find(x => x.startsWith(id + '"')) || '');
+  ok(!/Mentor/.test(txt(card(html1, 'pro'))) && /Mentor/.test(txt(card(html1, 'promax'))) && !/Mentor/.test(txt(card(html1, 'ultra'))) && !/Mentor/.test(txt(card(html1, 'lite'))), 'Mentor is listed on the Pro Max card only (Ultra lists "Everything in Pro Max")');
+  ok(/Most popular/.test(card(html1, 'promax')) && !/Most popular/.test(card(html1, 'pro')) && !/Most popular/.test(card(html1, 'ultra')), 'the Most popular badge is on Pro Max');
   ok(!/Premium/i.test(html1 + C._t.overHTML()), 'no "Premium" anywhere on the plan pages');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html1), 'no emoji on the plans page (thin line icons only)');
-  ok(/data-plan="buy"[^>]*>Upgrade/.test(html1) && !/data-plan="buy"[^>]* disabled/.test(html1), 'Lite student: Pro card has an Upgrade button that starts the payment');
-  ok(/data-plan="max"[^>]*>Get Pro Max/.test(html1) && /id="plan-wa" hidden/.test(html1) && /href="https:\/\/wa\.me\/919350633795\?text=[^"]*a%40b\.com/.test(html1), 'Pro Max button opens the hidden WhatsApp panel; the link carries the admin number and the student email');
-  ok(!/wa\.me/.test(C._t.plansHTML({ ...st, whatsapp: '' })) && txt(C._t.plansHTML({ ...st, whatsapp: '' })).includes('The admin WhatsApp number is not set yet.'), 'no WhatsApp number -> no broken link, clear note');
-  ok(/data-plan="buy"[^>]* disabled/.test(C._t.plansHTML({ ...st, pay: { enabled: false } })) && txt(C._t.plansHTML({ ...st, pay: { enabled: false } })).includes('Pro payment has not started yet.'), 'payment not started -> Upgrade off, clear note');
-  const proSt = txt(C._t.plansHTML({ ...st, plus: true, tier: 'pro' })), proHtml = C._t.plansHTML({ ...st, plus: true, tier: 'pro' });
-  ok(proSt.includes('Your plan') && !/data-plan="buy"/.test(proHtml) && /data-plan="max"/.test(proHtml), 'Pro student: Pro card says "Your plan", no Upgrade button, Pro Max button stays');
-  const maxHtml = C._t.plansHTML({ ...st, plus: true, tier: 'promax' });
-  ok(!/data-plan="max"/.test(maxHtml) && !/data-plan="buy"/.test(maxHtml) && txt(maxHtml).includes('Included'), 'Pro Max student: nothing left to buy, lower cards say Included');
-  ok(txt(C._t.plansHTML({ ...st, promax: { rupees: 299, days: 365 } })).includes('Rs 299'), 'Pro Max price is shown once the owner sets PROMAX_RUPEES');
+  ok(!/wa\.me|WhatsApp/.test(html1), 'no WhatsApp panel any more: every paid plan is bought with Razorpay');
+  ok(/data-plan="buy" data-tier="pro"/.test(html1) && /data-plan="buy" data-tier="promax"/.test(html1) && /data-plan="buy" data-tier="ultra"/.test(html1) && !/data-plan="buy"[^>]* disabled/.test(html1), 'Lite student: Pro, Pro Max and Ultra each have a buy button that starts the payment');
+  ok(/id="plx" data-period="monthly"/.test(html1) && /data-period="monthly"/.test(html1) && /data-period="yearly"/.test(html1) && /aria-pressed="true" data-period="monthly"/.test(html1) && /aria-pressed="false" data-period="yearly"/.test(html1), 'the page opens on Monthly, with a Monthly / Yearly switch');
+  ok(/id="plx" data-period="yearly"/.test(C._t.plansHTML({ ...st, period: 'yearly' })) && /aria-pressed="true" data-period="yearly"/.test(C._t.plansHTML({ ...st, period: 'yearly' })), 'the page can open on Yearly');
+  ok(C._t.savePct({ prices: PRICES }) === 17 && C._t.savePct({}) === 0 && !/Save/.test(txt(C._t.plansHTML({ ...st, pay: { enabled: true, days: 30 } }))), 'Save 17% is worked out from the prices; no prices, no badge');
+  ok(C._t.money(1990) === '1,990' && C._t.money(9990) === '9,990' && C._t.money(199) === '199', 'amounts get thousands separators');
+  ok(/data-plan="buy"[^>]* disabled/.test(C._t.plansHTML({ ...st, pay: { enabled: false } })) && txt(C._t.plansHTML({ ...st, pay: { enabled: false } })).includes('Payment has not started yet.') && txt(C._t.plansHTML({ ...st, pay: { enabled: false } })).includes('Rs --'), 'payment not started -> buy buttons off, clear note');
+  ok(/data-plan="buy"[^>]* disabled/.test(C._t.plansHTML({ ...st, pay: { enabled: true, days: 30 } })), 'an old server without the price list -> no price shown, buy buttons off (nothing is guessed)');
+  const proHtml = C._t.plansHTML({ ...st, plus: true, tier: 'pro' });
+  ok(/Your plan/.test(txt(card(proHtml, 'pro'))) && !/data-tier="pro"/.test(proHtml) && /data-tier="promax"/.test(proHtml) && /data-tier="ultra"/.test(proHtml) && /Upgrade to Pro Max/.test(proHtml) && /Upgrade to Ultra Pro Max/.test(proHtml), 'Pro student: Pro says "Your plan", Pro Max and Ultra can be bought');
+  const pmHtml = C._t.plansHTML({ ...st, plus: true, tier: 'promax' });
+  ok(/Your plan/.test(txt(card(pmHtml, 'promax'))) && /Included/.test(txt(card(pmHtml, 'pro'))) && !/data-tier="pro"/.test(pmHtml) && !/data-tier="promax"/.test(pmHtml) && /data-tier="ultra"/.test(pmHtml), 'Pro Max student: Pro is Included, Ultra can be bought');
+  const ulHtml = C._t.plansHTML({ ...st, plus: true, tier: 'ultra' });
+  ok(!/data-plan="buy"/.test(ulHtml) && /Your plan/.test(txt(card(ulHtml, 'ultra'))) && /Included/.test(txt(card(ulHtml, 'promax'))), 'Ultra student: nothing left to buy, lower cards say Included');
   ok(txt(C._t.plansHTML({ ...st, seconds: 900, chapters: 2 })).includes('15 minutes of study per day') && txt(C._t.plansHTML({ ...st, seconds: 900, chapters: 2 })).includes('First 2 chapters of every course'), 'plans page follows FREE_SECONDS / FREE_CHAPTERS');
   ok(!/id="plan-adm-email"/.test(html1) && /id="plan-adm-email"/.test(C._t.plansHTML({ ...st, admin: true })), 'the admin form shows for the admin only');
-  ok(!txt(C._t.plansHTML({ ...st, pay: { enabled: true, rupees: '<b>9', days: 1 } })).includes('<b>9') && C._t.plansHTML({ ...st, pay: { enabled: true, rupees: '<b>9', days: 1 } }).includes('&lt;b&gt;9'), 'plans page: every value is escaped');
+  ok(/<option value="pro">Pro<\/option><option value="promax">Pro Max<\/option><option value="ultra">Ultra Pro Max<\/option>/.test(C._t.plansHTML({ ...st, admin: true })), 'the admin form can set Pro, Pro Max or Ultra Pro Max');
+  ok(!txt(C._t.plansHTML({ ...st, pay: { enabled: true, rupees: 9, days: 1, prices: { ...PRICES, pro: { monthly: '<b>9', yearly: 90 } } } })).includes('<b>9'), 'plans page: a strange price value is never run as HTML');
   // tiers and key limits (plan-core)
-  ok(P.tierOf({ plus: false, admin: false }) === 'lite' && P.tierOf({ plus: true, admin: false, tier: undefined }) === 'pro' && P.tierOf({ plus: true, admin: false, tier: 'promax' }) === 'promax' && P.tierOf({ plus: true, admin: false, tier: 'Pro Max' }) === 'promax' && P.tierOf({ plus: false, admin: true }) === 'promax', 'tierOf: lite / pro (also for old subscriptions without a tier) / promax / admin');
-  ok(P.tierOf({ plus: false, admin: false, tier: 'promax' }) === 'lite', 'tierOf: an expired subscription is Lite even if the tier field still says promax');
-  ok(P.keyLimitOf('lite') === 1 && P.keyLimitOf('pro') === 3 && P.keyLimitOf('promax') === P.MAX_KEYS && P.MAX_KEYS >= 10 && P.keyLimitOf('nonsense') === 1, 'key limits: Lite 1, Pro 3, Pro Max up to MAX_KEYS');
+  ok(P.tierOf({ plus: false, admin: false }) === 'lite' && P.tierOf({ plus: true, admin: false, tier: undefined }) === 'pro' && P.tierOf({ plus: true, admin: false, tier: 'promax' }) === 'promax' && P.tierOf({ plus: true, admin: false, tier: 'Pro Max' }) === 'promax' && P.tierOf({ plus: true, admin: false, tier: 'ultra' }) === 'ultra' && P.tierOf({ plus: true, admin: false, tier: 'Ultra Pro Max' }) === 'ultra' && P.tierOf({ plus: false, admin: true }) === 'ultra', 'tierOf: lite / pro (also for old subscriptions without a tier) / promax / ultra / admin');
+  ok(P.tierOf({ plus: false, admin: false, tier: 'ultra' }) === 'lite', 'tierOf: an expired subscription is Lite even if the tier field still says ultra');
+  ok(P.keyLimitOf('lite') === 1 && P.keyLimitOf('pro') === 3 && P.keyLimitOf('promax') === 3 && P.keyLimitOf('ultra') === P.MAX_KEYS && P.MAX_KEYS >= 10 && P.keyLimitOf('nonsense') === 1, 'key limits: Lite 1, Pro 3, Pro Max 3, Ultra Pro Max up to MAX_KEYS');
+  ok(P.TIERS.join() === 'lite,pro,promax,ultra' && P.rankOf('ultra') > P.rankOf('promax') && P.rankOf('promax') > P.rankOf('pro') && P.rankOf('pro') > P.rankOf('lite') && P.rankOf('zzz') === 0, 'plans are ranked Lite < Pro < Pro Max < Ultra Pro Max');
   // the app opens the pages as views, and the client code never assigns innerHTML
   const plansrc = read('public/plan.js');
   ok(/else if\(VIEW==='plan'\|\|VIEW==='planover'\)body=window\.PLAN\?PLAN\.viewHTML\(VIEW\):''/.test(html) && html.includes('window.orbitGo=v=>go(v)') && html.includes('window.orbitView=()=>VIEW'), 'index.html draws the two plan views and exports orbitGo / orbitView');

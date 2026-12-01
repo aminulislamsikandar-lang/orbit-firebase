@@ -7,7 +7,7 @@ const P = require(path.join(ROOT, 'pay-core.js')), R = require(path.join(ROOT, '
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + name + (extra ? '  ' + extra : '')); } };
 
-const ENV = { RAZORPAY_KEY_ID: 'rzp_test_abc123', RAZORPAY_KEY_SECRET: 'secret_xyz', PAY_AMOUNT_RUPEES: '49', PAY_DAYS: '30' };
+const ENV = { RAZORPAY_KEY_ID: 'rzp_test_abc123', RAZORPAY_KEY_SECRET: 'secret_xyz', PAY_AMOUNT_RUPEES: '49', PAY_PRO_MONTHLY_RUPEES: '49', PAY_DAYS: '30' };
 const OID = 'order_ABCdef123456', PID = 'pay_ABCdef123456';
 
 // ---------- core ----------
@@ -85,7 +85,43 @@ const body = (s) => ({ razorpay_order_id: OID, razorpay_payment_id: PID, razorpa
   t('a Kid plan payment never touches the Classes tier', db.store.get('subscriptions/u1').tier === 'promax' && db.store.get('subscriptions/u1').kidUntil.toMillis() === PM_NOW + 30 * 86400000);
   db = fakeDb({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW - 86400000) } }); x = mk(db, pmOrder('videos'));
   await x.h.verify({ uid: 'u1', body: body() });
-  t('an old Pro subscription (no tier field at all) gets no tier written', !('tier' in db.store.get('subscriptions/u1')));
+  t('a Classes payment without a tier in the order notes (old order) is Pro', db.store.get('subscriptions/u1').tier === 'pro');
+
+  // ---- four plans: Pro / Pro Max / Ultra Pro Max, monthly or yearly. The server decides price and days from tier + period. ----
+  const ENV4 = Object.assign({}, ENV, { PAY_PRO_MONTHLY_RUPEES: '199' }), cfg4 = P.readConfig({});
+  t('prices (default): Pro 199/1990, Pro Max 499/4990, Ultra 999/9990 rupees; yearly = 10 months (about 17% off)', [['pro', 199, 1990], ['promax', 499, 4990], ['ultra', 999, 9990]].every(([k, m, y]) => cfg4.prices[k].monthly === m * 100 && cfg4.prices[k].yearly === y * 100 && Math.round((1 - y / (m * 12)) * 100) === 17));
+  t('classPlan: monthly = 30 days, yearly = 365 days, unknown tier or period = null', P.classPlan(cfg4, 'promax', 'monthly').days === 30 && P.classPlan(cfg4, 'ultra', 'yearly').days === 365 && P.classPlan(cfg4, 'zzz', 'yearly') === null && P.classPlan(cfg4, 'pro', 'weekly') === null);
+  t('prices can be changed with Render env, silly values fall back', P.readConfig({ PAY_ULTRA_YEARLY_RUPEES: '8000', PAY_PRO_MONTHLY_RUPEES: '-1' }).prices.ultra.yearly === 800000 && P.readConfig({ PAY_PRO_MONTHLY_RUPEES: '-1' }).prices.pro.monthly === 19900);
+  const call4 = async (tier, period, seed) => { const d = fakeDb(seed), y = mk(d, {}, ENV4), q = await y.h.order({ uid: 'u1', body: { plan: 'classes', tier, period } }); return { d, y, q, sent: y.f.calls.length ? JSON.parse(y.f.calls[0].opt.body) : null }; };
+  let c4 = await call4('ultra', 'yearly');
+  t('order: Ultra yearly = Rs 9990, 365 days, tier and period in the notes', c4.q.status === 200 && c4.sent.amount === 999000 && c4.sent.notes.days === '365' && c4.sent.notes.tier === 'ultra' && c4.sent.notes.period === 'yearly' && c4.q.body.tier === 'ultra' && c4.q.body.days === 365);
+  c4 = await call4('promax', 'monthly');
+  t('order: Pro Max monthly = Rs 499, 30 days', c4.sent.amount === 49900 && c4.sent.notes.days === '30' && c4.sent.notes.tier === 'promax');
+  c4 = await call4('pro', 'yearly');
+  t('order: Pro yearly = Rs 1990', c4.sent.amount === 199000 && c4.sent.notes.days === '365');
+  c4 = await call4('hacker', 'weekly');
+  t('order: an unknown tier or period is Pro monthly, the browser can not invent a plan', c4.sent.amount === 19900 && c4.sent.notes.tier === 'pro' && c4.sent.notes.period === 'monthly');
+  const q4 = await mk(fakeDb(), {}, ENV4).h.quote({ uid: 'u1', body: { plan: 'classes', tier: 'promax', period: 'yearly' } });
+  t('quote: tier, period, amount and days are answered', q4.status === 200 && q4.body.tier === 'promax' && q4.body.period === 'yearly' && q4.body.amount === 499000 && q4.body.days === 365);
+  const pay4 = async (seed, tier, days, amount) => { const d = fakeDb(seed), y = mk(d, { [OID]: { id: OID, amount: amount || 4900, status: 'paid', notes: { uid: 'u1', plan: 'videos', days: String(days || 30), tier } } }, ENV4); await y.h.verify({ uid: 'u1', body: body() }); return d.store.get('subscriptions/u1'); };
+  let sub4 = await pay4({}, 'ultra', 365);
+  t('verify: an Ultra payment writes tier ultra and 365 days', sub4.tier === 'ultra' && sub4.until.toMillis() === PM_NOW + 365 * 86400000);
+  sub4 = await pay4({}, 'promax', 30);
+  t('verify: a Pro Max payment writes tier promax', sub4.tier === 'promax');
+  sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 100 * 86400000), tier: 'pro' } }, 'ultra', 30);
+  t('upgrade: Pro running + Ultra payment = Ultra starting today, the Pro days are not carried over', sub4.tier === 'ultra' && sub4.until.toMillis() === PM_NOW + 30 * 86400000);
+  sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 10 * 86400000), tier: 'ultra' } }, 'pro', 30);
+  t('a late Pro payment (webhook) never takes a running Ultra away: days added, tier stays ultra', sub4.tier === 'ultra' && sub4.until.toMillis() === PM_NOW + 40 * 86400000);
+  sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 10 * 86400000), tier: 'promax' } }, 'promax', 30);
+  t('renewal of the same tier: days are added on top', sub4.tier === 'promax' && sub4.until.toMillis() === PM_NOW + 40 * 86400000);
+  sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW - 86400000), tier: 'ultra' } }, 'pro', 30);
+  t('Ultra already ended + a Pro payment = Pro', sub4.tier === 'pro' && sub4.until.toMillis() === PM_NOW + 30 * 86400000);
+  c4 = await call4('pro', 'monthly', { 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 5 * 86400000), tier: 'ultra' } });
+  t('order: buying a lower plan while a higher one is running is refused (409), no Razorpay order is made', c4.q.status === 409 && c4.q.body.code === 'higher_plan' && c4.y.f.calls.length === 0);
+  c4 = await call4('promax', 'monthly', { 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 5 * 86400000), tier: 'pro' } });
+  t('order: an upgrade (Pro running, Pro Max wanted) is allowed', c4.q.status === 200 && c4.sent.amount === 49900);
+  c4 = await call4('pro', 'monthly', { 'subscriptions/u1': { until: TS.fromMillis(PM_NOW - 5 * 86400000), tier: 'ultra' } });
+  t('order: an ended higher plan does not block a lower one', c4.q.status === 200);
 
   db = fakeDb(); x = mk(db, { [OID]: { id: OID, amount: 4900, status: 'paid', notes: { uid: 'u1', plan: 'videos', days: '30' } } });
   r = await x.h.verify({ uid: 'u1', body: body('a'.repeat(64)) });

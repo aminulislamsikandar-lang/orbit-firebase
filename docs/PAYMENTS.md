@@ -97,3 +97,23 @@ Turn Test Mode off in Razorpay, make Live keys, replace the two Render variables
 - The webhook checks the signature of the raw request body (HMAC SHA256 with the webhook secret) before it reads anything else. The student is taken from the order Razorpay itself returns, never from the event body.
 - The browser and the webhook can both report the same payment: whichever comes second changes nothing.
 - A confirmed-but-not-yet-unlocked payment (tab closed, bad network) is saved in the browser and confirmed again at the next app start.
+
+
+## Orbit plans: Lite, Pro, Pro Max, Ultra Pro Max (monthly or yearly)
+
+All three paid plans are bought with Razorpay. The browser only names a `tier` (`pro`, `promax`, `ultra`) and a `period` (`monthly`, `yearly`); the server decides the price and the days
+(monthly = 30 days, yearly = 365 days). No tier given = Pro monthly. The tier is written to `subscriptions/<uid>.tier` together with `until`.
+
+| Render variable | Default (rupees) |
+|---|---|
+| `PAY_PRO_MONTHLY_RUPEES` / `PAY_PRO_YEARLY_RUPEES` | 199 / 1990 |
+| `PAY_PROMAX_MONTHLY_RUPEES` / `PAY_PROMAX_YEARLY_RUPEES` | 499 / 4990 |
+| `PAY_ULTRA_MONTHLY_RUPEES` / `PAY_ULTRA_YEARLY_RUPEES` | 999 / 9990 |
+
+Yearly is 10 months' price (about 17% off). `PAY_AMOUNT_RUPEES` no longer sets the Classes price (the Kid plan still uses `PAY_KID_AMOUNT_RUPEES` and `PAY_DAYS`).
+
+- Pro = everything of Pro Max except Mentor; Pro Max = the former Pro; Ultra Pro Max = the former Pro Max (unlimited own AI keys and the extras).
+- A lower plan can not be bought while a higher one is running (409 `higher_plan`). An upgrade starts today: the days left of the lower plan are not carried over.
+- A late payment for a lower plan (webhook) never takes a running higher plan away: its days are added and the tier stays.
+- The secret coupon (`COUPON_CODE`, `COUPON_RUPEES`) works for the Kid plan and Orbit Pro monthly only. Set `COUPON_RUPEES` to the price you want Pro monthly to cost with the code.
+- Admin "Set plan" can set Pro, Pro Max or Ultra Pro Max. A subscription with no tier counts as Pro.

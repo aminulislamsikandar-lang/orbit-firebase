@@ -1,7 +1,7 @@
 // pay-routes.js - the payment routes: create order, verify payment (the student's browser), and the Razorpay webhook (Razorpay itself: unlocks a payment the browser never confirmed, takes days back after a full refund). Dependencies are passed in, so tests/pay.test.js runs them with fakes.
 // Each handler returns { status, body }. server.js turns that into the HTTP answer. The login check already ran (req.user).
 'use strict';
-const P = require('./pay-core'), RC = require('./referral-core'), CP = require('./coupon-core');
+const P = require('./pay-core'), RC = require('./referral-core'), CP = require('./coupon-core'), PLAN = require('./plan-core');
 
 const RZP = 'https://api.razorpay.com/v1/orders';
 const toMs = v => (v && typeof v.toMillis === 'function') ? v.toMillis() : (v instanceof Date ? v.getTime() : (Number(v) || 0));
@@ -9,6 +9,8 @@ const reply = (status, body) => ({ status, body });
 // Two plans. The name written on the Razorpay order ("videos" = Classes, as before) and the field of subscriptions/<uid> that each one fills.
 const NOTE = { classes: 'videos', kid: 'kid' }, FIELD = { videos: 'until', kid: 'kidUntil' };
 const planOf = b => (b && b.plan === 'kid') ? 'kid' : 'classes';
+// Classes comes in three tiers (Pro, Pro Max, Ultra Pro Max), each monthly or yearly. The browser only names them; the price and the days are decided in priceFor.
+const tierIn = b => (b && P.CLASS_TIERS.includes(b.tier)) ? b.tier : 'pro', periodIn = b => (b && b.period === 'yearly') ? 'yearly' : 'monthly', tierNote = v => P.CLASS_TIERS.includes(v) ? v : 'pro';
 
 // deps: db (Firestore Admin or null), Timestamp (admin.firestore.Timestamp), env, fetchFn, now
 function make({ db, Timestamp, env, fetchFn, now }) {
@@ -22,28 +24,35 @@ function make({ db, Timestamp, env, fetchFn, now }) {
   // The price for this student and plan: the list price, or the coupon price. Decided on the server only (the browser never sends an amount).
   // - A student who used the coupon before keeps the coupon price while he renews without a gap (kind "lock").
   // - A typed code that matches the secret gives the coupon price (kind "code"); a person who is not yet one of the coupon people needs a free slot, held for him for an hour when `reserve` is true.
-  async function priceFor(cfg, uid, plan, codeIn, reserve) {
-    const list = plan === 'kid' ? cfg.kidAmountPaise : cfg.amountPaise, note = NOTE[plan], t = clock(), typed = CP.normCode(codeIn);
+  // The coupon belongs to Kid and to Orbit Pro (monthly): it never lowers the price of the yearly plans, Pro Max or Ultra Pro Max.
+  async function priceFor(cfg, uid, plan, codeIn, reserve, tier, period) {
+    const pl = plan === 'kid' ? { amountPaise: cfg.kidAmountPaise, days: cfg.days } : P.classPlan(cfg, tier, period), list = pl.amountPaise, days = pl.days;
+    const couponOk = plan === 'kid' || (tier === 'pro' && period === 'monthly'), note = NOTE[plan], t = clock(), typed = CP.normCode(codeIn);
     return db.runTransaction(async tx => {
       const cu = await tx.get(db.collection('couponUsers').doc(uid)), sub = await tx.get(db.collection('subscriptions').doc(uid));
       const cud = cu.exists ? (cu.data() || {}) : null, until = sub.exists ? toMs((sub.data() || {})[FIELD[note]]) : 0;
       const has = !!(cud && cud.plans && cud.plans[note]), runs = CP.continues(until, t, cfg.couponGraceDays);
+      if (plan !== 'kid' && sub.exists) {   // a lower plan can not be bought on top of a higher one that is still running
+        const sd = sub.data() || {};
+        if (toMs(sd.until) > t && PLAN.rankOf(PLAN.normTier(sd.tier)) > PLAN.rankOf(tier)) return { err: reply(409, { code: 'higher_plan', error: 'Aapka plan pehle se isse upar hai. Neeche wala plan lene ki zaroorat nahi.' }) };
+      }
       if (!typed) {
-        if (has && runs && Number(cud.price) > 0 && CP.CID_RE.test(String(cud.cid))) return { list, amount: Math.min(list, Math.floor(Number(cud.price))), cid: cud.cid, kind: 'lock' };
-        return { list, amount: list, cid: '', kind: 'list' };
+        if (has && runs && couponOk && Number(cud.price) > 0 && CP.CID_RE.test(String(cud.cid))) return { days, list, amount: Math.min(list, Math.floor(Number(cud.price))), cid: cud.cid, kind: 'lock' };
+        return { days, list, amount: list, cid: '', kind: 'list' };
       }
       const bad = reply(400, { code: 'bad_coupon', error: 'Ye coupon code sahi nahi hai.' });
+      if (!couponOk) return { err: reply(400, { code: 'coupon_not_here', error: 'Ye coupon sirf Orbit Pro (monthly) par chalta hai.' }) };
       if (!cfg.couponCode || !CP.codeOk(typed, cfg.couponCode)) return { err: bad };
       const cid = CP.idOf(cfg.couponCode), amount = Math.min(list, cfg.couponPaise);
       if (cud && cud.cid === cid) {   // already one of the coupon people
         if (has && !runs) return { err: reply(409, { code: 'coupon_used', error: 'Ye coupon aap pehle use kar chuke ho. Lagataar renew na karne se price wapas normal ho gaya.' }) };
-        return { list, amount, cid, kind: 'code' };
+        return { days, list, amount, cid, kind: 'code' };
       }
       const cpRef = db.collection('coupons').doc(cid), cp = await tx.get(cpRef), d = cp.exists ? (cp.data() || {}) : {};
       const holds = CP.cleanHolds(d.holds, t, uid), used = Number(d.used) || 0;
       if (used + holds.length >= cfg.couponMax) return { err: reply(409, { code: 'coupon_full', error: 'Ye coupon ab khatam ho gaya (sirf pehle ' + cfg.couponMax + ' logon ke liye tha).' }) };
       if (reserve) tx.set(cpRef, { used, holds: holds.concat([{ u: uid, e: t + CP.HOLD_MS }]) }, { merge: true });
-      return { list, amount, cid, kind: 'code', held: !!reserve };
+      return { days, list, amount, cid, kind: 'code', held: !!reserve };
     });
   }
   // The order could not be made: give the held slot back at once.
@@ -56,7 +65,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
   // The browser (verify) and Razorpay (webhook) can both report the same payment; whoever comes second changes nothing.
   // Classes writes subscriptions/<uid>.until, Kid writes .kidUntil. Referral: if this student applied a referral code (referredBy/<uid>), the same transaction writes commissions/<payment id> for the referrer (a fixed amount, once per payment).
   // Coupon: a payment made at the coupon price makes the student one of the coupon people (couponUsers/<uid>, coupons/<id>.used + 1) and frees his held slot.
-  async function unlock(cfg, uid, oid, pid, amount, days, note, cid) {
+  async function unlock(cfg, uid, oid, pid, amount, days, note, cid, tier) {
     note = note === 'kid' ? 'kid' : 'videos'; const field = FIELD[note];
     const payRef = db.collection('payments').doc(pid), subRef = db.collection('subscriptions').doc(uid), rbRef = db.collection('referredBy').doc(uid);
     const cuRef = cid ? db.collection('couponUsers').doc(uid) : null, cpRef = cid ? db.collection('coupons').doc(cid) : null;
@@ -65,11 +74,17 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       const rb = cfg.refPaise > 0 ? await tx.get(rbRef) : null;   // every read happens before the first write
       const cu = cuRef ? await tx.get(cuRef) : null, cp = cpRef ? await tx.get(cpRef) : null;
       if (p.exists) return { until: cur, fresh: false };
-      const t = clock(), until = P.nextUntil(cur, t, days);
+      const t = clock();
+      // Classes: the tier is written with the days. A lower plan never takes a higher running plan away (its days are added to it); an upgrade starts today (the days left of the lower plan are not carried over).
+      let newTier = null, base = cur;
+      if (field === 'until') {
+        const sd = s.exists ? (s.data() || {}) : {}, curTier = PLAN.normTier(sd.tier), want = tierNote(tier), active = cur > t;
+        if (active && PLAN.rankOf(curTier) > PLAN.rankOf(want)) newTier = curTier;
+        else { newTier = want; if (active && PLAN.rankOf(curTier) < PLAN.rankOf(want)) base = 0; }
+      }
+      const until = P.nextUntil(base, t, days);
       tx.set(payRef, { uid, orderId: oid, amount, days, plan: note, at: Timestamp.fromMillis(t) });
-      // Pro Max is set by the admin (subscriptions/<uid>.tier = 'promax'). A normal Pro payment made after Pro Max has ended must not bring it back: the tier goes back to Pro.
-      const lapsedMax = field === 'until' && s.exists && (s.data() || {}).tier === 'promax' && cur <= t;
-      tx.set(subRef, Object.assign({ [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, lapsedMax ? { tier: 'pro' } : {}), { merge: true });
+      tx.set(subRef, Object.assign({ [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, newTier ? { tier: newTier } : {}), { merge: true });
       if (cuRef) {
         const cud = cu && cu.exists ? (cu.data() || {}) : null, d = cp && cp.exists ? (cp.data() || {}) : {}, same = !!(cud && cud.cid === cid);
         const holds = CP.cleanHolds(d.holds, t, uid);
@@ -89,21 +104,21 @@ function make({ db, Timestamp, env, fetchFn, now }) {
 
   // What the student would pay, without starting a payment (the price box in the app). body: { plan: 'classes' | 'kid', coupon?: 'CODE' }
   async function quote({ uid, body }) {
-    const cfg = P.readConfig(getEnv()), plan = planOf(body);
+    const cfg = P.readConfig(getEnv()), plan = planOf(body), tier = tierIn(body), period = periodIn(body);
     if (!uid) return reply(401, { error: 'Pehle Google se log in karo.' });
     if (!cfg.enabled || !db) return reply(503, { code: 'pay_off', error: 'Payment abhi set nahi hai. Thodi der baad try karo.' });
-    const pr = await priceFor(cfg, uid, plan, (body || {}).coupon, false);
+    const pr = await priceFor(cfg, uid, plan, (body || {}).coupon, false, tier, period);
     if (pr.err) return pr.err;
-    return reply(200, { plan, list: pr.list, amount: pr.amount, days: cfg.days, coupon: pr.kind });
+    return reply(200, { plan, tier, period, list: pr.list, amount: pr.amount, days: pr.days, coupon: pr.kind });
   }
 
   async function order({ uid, body }) {
-    const cfg = P.readConfig(getEnv()), plan = planOf(body);
+    const cfg = P.readConfig(getEnv()), plan = planOf(body), tier = tierIn(body), period = periodIn(body);
     if (!uid) return reply(401, { error: 'Pehle Google se log in karo.' });
     if (!cfg.enabled || !db) return reply(503, { code: 'pay_off', error: 'Payment abhi set nahi hai. Thodi der baad try karo.' });
-    const pr = await priceFor(cfg, uid, plan, (body || {}).coupon, true);
+    const pr = await priceFor(cfg, uid, plan, (body || {}).coupon, true, tier, period);
     if (pr.err) return pr.err;
-    const notes = { uid, plan: NOTE[plan], days: String(cfg.days) }; if (pr.cid) notes.coupon = pr.cid;
+    const notes = { uid, plan: NOTE[plan], days: String(pr.days) }; if (plan === 'classes') { notes.tier = tier; notes.period = period; } if (pr.cid) notes.coupon = pr.cid;
     const r = await doFetch(RZP, {
       method: 'POST',
       headers: { Authorization: P.basicAuth(cfg.keyId, cfg.keySecret), 'Content-Type': 'application/json' },
@@ -115,7 +130,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       if (pr.held) await releaseHold(pr.cid, uid);
       return reply(502, { error: 'Payment shuru nahi ho paya. Thodi der baad dobara try karo.' });
     }
-    return reply(200, { orderId: j.id, amount: j.amount, currency: j.currency, keyId: cfg.keyId, days: cfg.days, plan, coupon: pr.kind });
+    return reply(200, { orderId: j.id, amount: j.amount, currency: j.currency, keyId: cfg.keyId, days: pr.days, plan, tier, period, coupon: pr.kind });
   }
 
   async function verify({ uid, body }) {
@@ -135,7 +150,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
     const days = parseInt(n.days, 10);
     if (!Number.isFinite(days) || days < 1 || days > 3650) return reply(400, { code: 'bad_request', error: 'Payment ki details galat hain.' });
 
-    const untilMs = (await unlock(cfg, uid, oid, pid, o.amount, days, n.plan, CP.CID_RE.test(String(n.coupon || '')) ? n.coupon : '')).until;
+    const untilMs = (await unlock(cfg, uid, oid, pid, o.amount, days, n.plan, CP.CID_RE.test(String(n.coupon || '')) ? n.coupon : '', tierNote(n.tier))).until;
     return reply(200, { ok: true, until: untilMs });
   }
 
@@ -160,7 +175,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       if (o.status !== 'paid') return reply(409, { error: 'Order abhi paid nahi dikh raha.' });
       const days = parseInt(n.days, 10);
       if (!Number.isFinite(days) || days < 1 || days > 3650) return reply(200, { ignored: 'bad_days' });
-      const r = await unlock(cfg, n.uid, oid, pid, o.amount, days, n.plan, CP.CID_RE.test(String(n.coupon || '')) ? n.coupon : '');
+      const r = await unlock(cfg, n.uid, oid, pid, o.amount, days, n.plan, CP.CID_RE.test(String(n.coupon || '')) ? n.coupon : '', tierNote(n.tier));
       return reply(200, r.fresh ? { ok: true, did: 'unlocked ' + pid } : { ok: true, already: true });
     }
 

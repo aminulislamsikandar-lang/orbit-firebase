@@ -15,7 +15,7 @@ function boot(opts) {
   const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
   const w = dom.window, app = () => w.document.getElementById('app');
   w.AbortSignal = { timeout() { return undefined; } };   // the call timeout is not what is tested here
-  const state = Object.assign({ on: true, plus: false, tier: 'lite', keyLimit: 1, whatsapp: '919350633795', promax: {}, left: 300, seconds: 1200, chapters: 1, pay: { enabled: true, rupees: 99, days: 365 } }, opts.state || {});
+  const state = Object.assign({ on: true, plus: false, tier: 'lite', keyLimit: 1, left: 300, seconds: 1200, chapters: 1, pay: { enabled: true, rupees: 99, days: 365, prices: { pro: { monthly: 199, yearly: 1990 }, promax: { monthly: 499, yearly: 4990 }, ultra: { monthly: 999, yearly: 9990 } } } }, opts.state || {});
   w.fetch = (url, init) => { const hit = opts.route && opts.route(String(url), init); return Promise.resolve(hit || { ok: true, status: 200, json: () => Promise.resolve(state), clone() { return this; } }); };
   w.CLOUD = { token: () => Promise.resolve('tok') };
   w.orbitUser = () => ({ uid: 'u1', email: 'kid@x.com' });
@@ -80,23 +80,27 @@ const locks = A => [...A.w.document.querySelectorAll('button.row')].map(r => r.g
   t('time over: the corner shows Free 00:00', A.w.document.getElementById('plan-timer').textContent === 'Free 00:00', A.w.document.getElementById('plan-timer').textContent);
   t('time over page shows once (not again every second)', A.went.filter(v => v === 'planover').length === 1, A.went.join());
   A.w.document.querySelector('[data-plan="plans"]').click();
-  t('Upgrade on the time over page opens the Upgrade page with the three plans', A.went[A.went.length - 1] === 'plan' && /Orbit Lite/.test(A.app().textContent) && /Orbit Pro Max/.test(A.app().textContent) && /Add up to 3 AI keys/.test(A.app().textContent));
-  let started = 0; A.w.OrbitPay = { start() { started++; } };
+  t('Upgrade on the time over page opens the Upgrade page with the four plans', A.went[A.went.length - 1] === 'plan' && /Orbit Lite/.test(A.app().textContent) && /Orbit Pro Max/.test(A.app().textContent) && /Orbit Ultra Pro Max/.test(A.app().textContent) && /Add up to 3 AI keys/.test(A.app().textContent));
+  const paid = []; A.w.OrbitPay = { start(o) { paid.push(o); } };
   A.app().innerHTML = A.w.PLAN.viewHTML('plan');
-  A.w.document.querySelector('[data-plan="buy"]').click();
-  t('Upgrade on the Pro card starts the existing Razorpay payment', started === 1);
+  A.w.document.querySelector('[data-plan="buy"][data-tier="pro"]').click();
+  t('Get Pro starts the Razorpay payment for tier pro, monthly (the page opens on Monthly)', paid.length === 1 && paid[0].plan === 'classes' && paid[0].tier === 'pro' && paid[0].period === 'monthly', JSON.stringify(paid));
+  const wrap = () => A.w.document.getElementById('plx');
+  A.w.document.querySelector('.plx-tb[data-period="yearly"]').click();
+  t('the Yearly switch flips the page to yearly and marks the button pressed', wrap().getAttribute('data-period') === 'yearly' && A.w.document.querySelector('.plx-tb[data-period="yearly"]').getAttribute('aria-pressed') === 'true' && A.w.document.querySelector('.plx-tb[data-period="monthly"]').getAttribute('aria-pressed') === 'false');
+  A.w.document.querySelector('[data-plan="buy"][data-tier="ultra"]').click();
+  t('Get Ultra Pro Max on Yearly starts the payment for tier ultra, yearly', paid.length === 2 && paid[1].tier === 'ultra' && paid[1].period === 'yearly', JSON.stringify(paid));
+  A.w.document.querySelector('.plx-tb[data-period="monthly"]').click();
+  A.w.document.querySelector('[data-plan="buy"][data-tier="promax"]').click();
+  t('back on Monthly: Get Pro Max pays tier promax, monthly', paid.length === 3 && paid[2].tier === 'promax' && paid[2].period === 'monthly', JSON.stringify(paid));
   A.w.document.querySelector('[data-plan="byoak"]').click();
   t('\"Your AI key\" on the Upgrade page opens the BYOAK page (view ai)', A.went[A.went.length - 1] === 'ai', A.went.join());
-  A.app().innerHTML = A.w.PLAN.viewHTML('plan');
-  t('Pro Max WhatsApp panel is hidden at first', A.w.document.getElementById('plan-wa').hidden === true);
-  A.w.document.querySelector('[data-plan="max"]').click();
-  t('Get Pro Max shows the WhatsApp panel with the admin link and the student email', A.w.document.getElementById('plan-wa').hidden === false && /^https:\/\/wa\.me\/919350633795\?text=/.test(A.w.document.querySelector('#plan-wa a').href) && A.w.document.querySelector('#plan-wa a').href.includes('kid%40x.com'));
 
   // ---- the timer in the corner opens the plans page ----
   A = boot({});
   await sleep(250);
   A.w.document.getElementById('plan-timer').click();
-  t('tapping the countdown opens the Upgrade page', A.went[0] === 'plan' && /Rs 99/.test(A.app().textContent) && /365 days/.test(A.app().textContent));
+  t('tapping the countdown opens the Upgrade page', A.went[0] === 'plan' && /Rs 199/.test(A.app().textContent) && /per month/.test(A.app().textContent) && /Rs 9,990/.test(A.app().textContent));
 
   // ---- Kid mode (the app does not open the view): the old sheet is still shown ----
   A = boot({ state: { left: 0 }, blockGo: true });
@@ -107,22 +111,22 @@ const locks = A => [...A.w.document.querySelectorAll('button.row')].map(r => r.g
   t('app without orbitGo: the sheet appears too', /Aaj ka free time khatam/.test(A.w.document.body.textContent) && !!A.w.document.querySelector('[role="dialog"]'));
 
   // ---- tier + key limit are read from the server answer, also when the plan is off (BYOAK needs them) ----
-  A = boot({ state: { on: false, tier: 'promax', keyLimit: 20 } });
+  A = boot({ state: { on: false, tier: 'ultra', keyLimit: 20 } });
   await sleep(400);
-  t('plan off: key limit and tier still reach PLAN.state, and nothing is locked or drawn', A.w.PLAN.state.keyLimit === 20 && A.w.PLAN.state.tier === 'promax' && A.w.PLAN.state.ready === true && !A.w.document.getElementById('plan-timer') || (A.w.document.getElementById('plan-timer') && A.w.document.getElementById('plan-timer').style.display === 'none'));
+  t('plan off: key limit and tier still reach PLAN.state, and nothing is locked or drawn', A.w.PLAN.state.keyLimit === 20 && A.w.PLAN.state.tier === 'ultra' && A.w.PLAN.state.ready === true && !A.w.document.getElementById('plan-timer') || (A.w.document.getElementById('plan-timer') && A.w.document.getElementById('plan-timer').style.display === 'none'));
   A = boot({ state: { plus: true, tier: 'pro', keyLimit: 3, left: null } });
   await sleep(400);
   t('Pro student: PLAN.state.tier is pro and the key limit is 3', A.w.PLAN.state.tier === 'pro' && A.w.PLAN.state.keyLimit === 3);
 
   // ---- admin form: posts to the admin route ----
   const posts = [];
-  A = boot({ state: { plus: true, tier: 'promax', keyLimit: 20, admin: true, left: null }, route: (url, init) => /admin\/set/.test(url) ? (posts.push({ url, body: JSON.parse(init.body) }), { ok: true, status: 200, json: () => Promise.resolve({ ok: true, tier: 'promax', until: Date.parse('2027-01-01T00:00:00Z'), email: 'kid@x.com' }), clone() { return this; } }) : null });
+  A = boot({ state: { plus: true, tier: 'ultra', keyLimit: 20, admin: true, left: null }, route: (url, init) => /admin\/set/.test(url) ? (posts.push({ url, body: JSON.parse(init.body) }), { ok: true, status: 200, json: () => Promise.resolve({ ok: true, tier: 'ultra', until: Date.parse('2027-01-01T00:00:00Z'), email: 'kid@x.com' }), clone() { return this; } }) : null });
   await sleep(400);
   A.app().innerHTML = A.w.PLAN.viewHTML('plan');
-  A.w.document.getElementById('plan-adm-email').value = 'kid@x.com'; A.w.document.getElementById('plan-adm-tier').value = 'promax'; A.w.document.getElementById('plan-adm-days').value = '30';
+  A.w.document.getElementById('plan-adm-email').value = 'kid@x.com'; A.w.document.getElementById('plan-adm-tier').value = 'ultra'; A.w.document.getElementById('plan-adm-days').value = '30';
   A.w.document.querySelector('[data-plan="admset"]').click();
   await sleep(300);
-  t('admin form posts email, tier and days, and shows the result', posts.length === 1 && posts[0].body.email === 'kid@x.com' && posts[0].body.tier === 'promax' && posts[0].body.days === 30 && /Done: kid@x\.com is now Pro Max until 2027-01-01/.test(A.w.document.getElementById('plan-adm-msg').textContent), JSON.stringify(posts) + A.w.document.getElementById('plan-adm-msg').textContent);
+  t('admin form posts email, tier and days, and shows the result', posts.length === 1 && posts[0].body.email === 'kid@x.com' && posts[0].body.tier === 'ultra' && posts[0].body.days === 30 && /Done: kid@x\.com is now Ultra Pro Max until 2027-01-01/.test(A.w.document.getElementById('plan-adm-msg').textContent), JSON.stringify(posts) + A.w.document.getElementById('plan-adm-msg').textContent);
 
   // ---- Plus bought: the page is closed and the chapter list is drawn again ----
   A = boot({ state: { left: 0 } });

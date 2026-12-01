@@ -65,6 +65,23 @@ const box = b => b.d.getElementById('orbitPayBox'), txt = b => (box(b) ? box(b).
   b = boot({ '/api/pay/quote': () => Q(49900, 49900, 'list') });
   t('start() still opens Razorpay directly (old callers)', typeof b.w.OrbitPay.start === 'function' && typeof b.w.OrbitPay.checkout === 'function');
 
+  // four plans: tier and period travel with the quote and the order; the title names the plan
+  const QT = body => ({ status: 200, body: { plan: 'classes', tier: body.tier, period: body.period, list: 999000, amount: 999000, days: 365, coupon: 'list' } });
+  b = boot({ '/api/pay/quote': QT, '/api/pay/order': body => ({ status: 200, body: { orderId: 'order_BOX0003', amount: 999000, currency: 'INR', keyId: 'rzp_test_k', days: 365, plan: 'classes', tier: body.tier, period: body.period } }), '/api/pay/verify': () => ({ status: 200, body: { ok: true } }) });
+  b.w.OrbitPay.checkout({ plan: 'classes', tier: 'ultra', period: 'yearly' }); await tick(40);
+  t('the box names the plan and the period, and shows the server price', /Orbit Ultra Pro Max \(yearly\)/.test(txt(b)) && /\u20B99990 \/ 365 din/.test(txt(b)));
+  t('the quote is asked for tier ultra, yearly', b.calls[0].p === '/api/pay/quote' && b.calls[0].body.tier === 'ultra' && b.calls[0].body.period === 'yearly' && b.calls[0].body.plan === 'classes');
+  t('no coupon field for Ultra (the coupon is for Kid and Pro monthly only)', b.d.querySelector('#orbitPayBox input').parentNode.style.display === 'none');
+  btn(b, /Pay karo/).click(); await tick(80);
+  const ord4 = b.calls.find(c => c.p === '/api/pay/order');
+  t('the order is asked for tier ultra, yearly, without an amount; Razorpay says Orbit Ultra Pro Max', !!ord4 && ord4.body.tier === 'ultra' && ord4.body.period === 'yearly' && !('amount' in ord4.body) && !!b.w.__rz && /Orbit Ultra Pro Max \(365 din\)/.test(b.w.__rz.description));
+  b = boot({ '/api/pay/quote': body => ({ status: 200, body: { plan: 'classes', list: 19900, amount: 19900, days: 30, coupon: 'list' } }) });
+  b.w.OrbitPay.checkout({ plan: 'classes' }); await tick(40);
+  t('no tier given = Orbit Pro monthly, and the coupon field is there', /Orbit Pro \(monthly\)/.test(txt(b)) && b.calls[0].body.tier === 'pro' && b.calls[0].body.period === 'monthly' && b.d.querySelector('#orbitPayBox input').parentNode.style.display !== 'none');
+  b = boot({ '/api/pay/quote': () => ({ status: 200, body: { plan: 'classes', list: 49900, amount: 49900, days: 30, coupon: 'list' } }) });
+  b.w.OrbitPay.checkout({ plan: 'classes', tier: 'hacker', period: 'weekly' }); await tick(40);
+  t('an unknown tier or period is sent as Pro monthly', b.calls[0].body.tier === 'pro' && b.calls[0].body.period === 'monthly');
+
   // wiring: callers use the box
   const plan = fs.readFileSync(path.join(__dirname, '..', 'public', 'plan.js'), 'utf8'), idx = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   t('the Plus page and the unlock button open the price box (fall back to start)', (plan.match(/OrbitPay\.checkout \|\| g\.OrbitPay\.start/g) || []).length === 2 && /OrbitPay\.checkout\|\|window\.OrbitPay\.start\)\(\{plan:'classes'\}\)/.test(idx));

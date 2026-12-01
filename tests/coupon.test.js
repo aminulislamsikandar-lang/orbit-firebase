@@ -12,9 +12,9 @@ t('coupon: a wrong or empty code, or a too short secret, never matches', !CP.cod
 t('coupon id is a hash, not the code', /^c_[0-9a-f]{16}$/.test(CP.idOf('EARLY50XYZ')) && !CP.idOf('EARLY50XYZ').includes('EARLY') && CP.idOf('early-50xyz') === CP.idOf('EARLY50XYZ'));
 t('holds: expired and own holds are dropped', CP.cleanHolds([{ u: 'a', e: 100 }, { u: 'b', e: 50 }, { u: 'me', e: 100 }, null], 60, 'me').length === 1);
 t('continues: running, inside the grace, outside the grace, never had', CP.continues(1000, 500, 7) && CP.continues(1000, 1000 + 6 * 86400000, 7) && !CP.continues(1000, 1000 + 8 * 86400000, 7) && !CP.continues(0, 5, 7));
-let c = P.readConfig({ PAY_AMOUNT_RUPEES: '499', PAY_DAYS: '30' });
+let c = P.readConfig({ PAY_AMOUNT_RUPEES: '499', PAY_PRO_MONTHLY_RUPEES: '499', PAY_DAYS: '30' });
 t('config: Kid price follows the Classes price unless set; coupon off, defaults 119 / 50 people / 7 days', c.amountPaise === 49900 && c.kidAmountPaise === 49900 && c.days === 30 && c.couponCode === '' && c.couponPaise === 11900 && c.couponMax === 50 && c.couponGraceDays === 7);
-c = P.readConfig({ PAY_AMOUNT_RUPEES: '499', PAY_KID_AMOUNT_RUPEES: '299', COUPON_CODE: 'early-50-xyz', COUPON_RUPEES: '149', COUPON_MAX: '10', COUPON_GRACE_DAYS: '3' });
+c = P.readConfig({ PAY_AMOUNT_RUPEES: '499', PAY_PRO_MONTHLY_RUPEES: '499', PAY_KID_AMOUNT_RUPEES: '299', COUPON_CODE: 'early-50-xyz', COUPON_RUPEES: '149', COUPON_MAX: '10', COUPON_GRACE_DAYS: '3' });
 t('config: own Kid price, coupon on and cleaned', c.kidAmountPaise === 29900 && c.couponCode === 'EARLY50XYZ' && c.couponPaise === 14900 && c.couponMax === 10 && c.couponGraceDays === 3);
 t('config: a coupon secret shorter than 6 is ignored', P.readConfig({ COUPON_CODE: 'abc12' }).couponCode === '');
 
@@ -34,7 +34,7 @@ function fakeDb() {
 }
 const TS = { fromMillis: ms => ({ toMillis: () => ms }) };
 const T0 = 1700000000000, WH = 'whsec_test', DAY = 86400000;
-const ENVB = { RAZORPAY_KEY_ID: 'rzp_test_abc123', RAZORPAY_KEY_SECRET: 'secret_xyz', RAZORPAY_WEBHOOK_SECRET: WH, PAY_AMOUNT_RUPEES: '499', PAY_DAYS: '30', COUPON_CODE: 'EARLY50XYZ' };
+const ENVB = { RAZORPAY_KEY_ID: 'rzp_test_abc123', RAZORPAY_KEY_SECRET: 'secret_xyz', RAZORPAY_WEBHOOK_SECRET: WH, PAY_AMOUNT_RUPEES: '499', PAY_PRO_MONTHLY_RUPEES: '499', PAY_DAYS: '30', COUPON_CODE: 'EARLY50XYZ' };
 function world(env) {
   const db = fakeDb(); let NOW = T0, n = 0, failOrders = false; const orders = {};
   const fakeFetch = async (url, o) => {
@@ -87,6 +87,12 @@ const ms = x => x && x.toMillis ? x.toMillis() : 0;
   w = world();
   r = await w.pay.quote({ uid: 'c1', body: { plan: 'classes', coupon: 'early-50 xyz' } });
   t('quote with the right code (any case, dashes): Rs 119', r.status === 200 && r.body.amount === 11900 && r.body.list === 49900 && r.body.coupon === 'code');
+  // the coupon belongs to Kid and to Orbit Pro (monthly); it never makes Pro yearly, Pro Max or Ultra Pro Max cheaper
+  for (const [tier, period] of [['pro', 'yearly'], ['promax', 'monthly'], ['promax', 'yearly'], ['ultra', 'monthly'], ['ultra', 'yearly']]) {
+    const rr = await w.pay.quote({ uid: 'u1', body: { plan: 'classes', tier, period, coupon: 'EARLY50XYZ' } });
+    t('quote: the coupon code is refused for ' + tier + ' ' + period + ' (400 coupon_not_here)', rr.status === 400 && rr.body.code === 'coupon_not_here');
+  }
+  t('quote: Pro Max monthly is its own list price (no code)', (await w.pay.quote({ uid: 'u1', body: { plan: 'classes', tier: 'promax', period: 'monthly' } })).body.amount === 49900);
   t('quote reserves nothing', !w.db.store.has('coupons/' + CP.idOf('EARLY50XYZ')));
   t('a wrong code is refused (400 bad_coupon)', (await w.pay.quote({ uid: 'c1', body: { coupon: 'WRONG1234' } })).body.code === 'bad_coupon' && (await w.pay.order({ uid: 'c1', body: { coupon: 'WRONG1234' } })).status === 400);
   t('no coupon set on the server: any code is refused', (await world({ COUPON_CODE: '' }).pay.quote({ uid: 'c1', body: { coupon: 'EARLY50XYZ' } })).body.code === 'bad_coupon');

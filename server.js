@@ -2242,16 +2242,17 @@ const PROMAX_WHATSAPP = String(process.env.PROMAX_WHATSAPP || '919350633795').re
 const PROMAX_PRICE = { rupees: Math.max(0, Math.round(Number(process.env.PROMAX_RUPEES) || 0)), days: Math.max(1, Math.floor(Number(process.env.PROMAX_DAYS) || 0)) || 365 };   // Render env PROMAX_RUPEES (0 = price not shown, "talk to admin"), PROMAX_DAYS
 async function planStatus(req, seconds) {
   const admin = !!isAdminReq(req);
-  if (!PLAN_CFG.on) return { on: false, tier: 'promax', keyLimit: PLAN.MAX_KEYS, admin, whatsapp: PROMAX_WHATSAPP, promax: PROMAX_PRICE };
-  const rec = admin ? { v: true, tier: 'promax' } : await planOfReq(req);
+  if (!PLAN_CFG.on) return { on: false, tier: 'ultra', keyLimit: PLAN.MAX_KEYS, admin, whatsapp: PROMAX_WHATSAPP, promax: PROMAX_PRICE };
+  const rec = admin ? { v: true, tier: 'ultra' } : await planOfReq(req);
   const plus = admin || rec.v, tier = PLAN.tierOf({ plus: rec.v, admin, tier: rec.tier });
   let used = 0;
   if (!plus) used = seconds > 0 ? await PLAN_USAGE.add(req.user.uid, seconds) : await PLAN_USAGE.get(req.user.uid);
   const pay = require('./pay-core').readConfig(process.env);
   return { on: true, plus, tier, keyLimit: PLAN.keyLimitOf(tier), admin, whatsapp: PROMAX_WHATSAPP, promax: PROMAX_PRICE, seconds: PLAN_CFG.seconds, used: Math.min(used, PLAN_CFG.seconds), left: plus ? null : Math.max(0, PLAN_CFG.seconds - used), chapters: PLAN_CFG.chapters, day: PLAN.istDay(Date.now()),
-    pay: { enabled: !!(pay.enabled && FSDB), rupees: Math.round((pay.amountPaise || 0) / 100), kidRupees: Math.round((pay.kidAmountPaise || 0) / 100), days: pay.days } };
+    pay: { enabled: !!(pay.enabled && FSDB), rupees: Math.round((pay.amountPaise || 0) / 100), kidRupees: Math.round((pay.kidAmountPaise || 0) / 100), days: pay.days,
+      prices: Object.fromEntries(Object.keys(pay.prices).map(k => [k, { monthly: Math.round(pay.prices[k].monthly / 100), yearly: Math.round(pay.prices[k].yearly / 100) }])) } };
 }
-// Admin only: put a student on Pro or Pro Max for N days (after the WhatsApp payment). Writes the same subscriptions/<uid> document the Razorpay payment writes.
+// Admin only: put a student on Pro, Pro Max or Ultra Pro Max for N days (for example after a payment outside the app). Writes the same subscriptions/<uid> document the Razorpay payment writes.
 async function planAdminSet(req) {
   if (!isAdminReq(req)) return { status: 403, body: { error: 'Sirf admin.' } };
   if (!FSDB) return { status: 503, body: { error: 'Firestore set nahi hai.' } };

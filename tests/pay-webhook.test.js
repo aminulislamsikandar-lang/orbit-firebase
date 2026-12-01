@@ -5,7 +5,7 @@ const ROOT = path.join(__dirname, '..');
 const PC = require(path.join(ROOT, 'pay-core.js')), PR = require(path.join(ROOT, 'pay-routes.js'));
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) { pass++; console.log('PASS  ' + name); } else { fail++; console.log('FAIL  ' + name + (extra ? '  -> ' + extra : '')); } };
-const SECRET = 'whsec_test_123', ENV = { RAZORPAY_KEY_ID: 'rzp_test_abc', RAZORPAY_KEY_SECRET: 'keysecret', RAZORPAY_WEBHOOK_SECRET: SECRET, PAY_AMOUNT_RUPEES: '99', PAY_DAYS: '30' };
+const SECRET = 'whsec_test_123', ENV = { RAZORPAY_KEY_ID: 'rzp_test_abc', RAZORPAY_KEY_SECRET: 'keysecret', RAZORPAY_WEBHOOK_SECRET: SECRET, PAY_AMOUNT_RUPEES: '99', PAY_PRO_MONTHLY_RUPEES: '99', PAY_DAYS: '30' };
 const sign = (buf, secret = SECRET) => crypto.createHmac('sha256', secret).update(buf).digest('hex');
 const body = (o) => Buffer.from(JSON.stringify(o));
 const Timestamp = { fromMillis: ms => ({ toMillis: () => ms }) };

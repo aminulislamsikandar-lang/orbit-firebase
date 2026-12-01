@@ -1,5 +1,5 @@
 // public/parent-key.js  -  Parent-assisted BYOK (BYOAK) for Orbit: the key + consent logic and the "BYOAK" page (sidebar item).
-// Several keys can be added (Lite 1, Pro 3, Pro Max up to 20; the limit comes from PLAN.state.keyLimit). Orbit tries them in turn when one runs out of quota.
+// Several keys can be added (Lite 1, Pro 3, Pro Max 3, Ultra Pro Max up to 20; the limit comes from PLAN.state.keyLimit). Orbit tries them in turn when one runs out of quota.
 // Loaded in index.html (after cloud.js). index.html calls PARENT_KEY.setUser(uid) on login / logout and PARENT_KEY.viewHTML() for the page.
 //
 // The Gemini keys live ONLY on this device, saved PER LOGGED-IN ACCOUNT (a second student on the same phone never sees or uses it).
@@ -75,14 +75,14 @@
     count() { return PK.keys().length; },
     has() { return PK.count() > 0; },
     mask(i) { const k = PK.keys()[i || 0]; return k ? '••••' + k.slice(-4) : ''; },
-    // How many keys this plan may hold: from the server's plan answer (Lite 1, Pro 3, Pro Max 20). Plan not read yet: 3.
+    // How many keys this plan may hold: from the server's plan answer (Lite 1, Pro 3, Pro Max 3, Ultra Pro Max 20). Plan not read yet: 3.
     limit() { const P = g.PLAN, S = P && P.state; return S && S.ready && S.keyLimit > 0 ? S.keyLimit : 3; },
     tier() { const P = g.PLAN, S = P && P.state; return S && S.ready && S.tier ? S.tier : ''; },
     canAdd() { return PK.count() < PK.limit(); },
     limitMsg() {
       const t = PK.tier(), n = PK.limit();
       return t === 'lite' ? 'Lite plan mein sirf 1 key jud sakti hai. Zyada keys ke liye Upgrade karein.'
-        : t === 'pro' ? 'Pro plan mein ' + n + ' keys tak jud sakti hain. Zyada keys Pro Max mein milti hain.'
+        : t === 'pro' || t === 'promax' ? (t === 'pro' ? 'Pro' : 'Pro Max') + ' plan mein ' + n + ' keys tak jud sakti hain. Zyada keys Ultra Pro Max mein milti hain.'
         : 'Itni keys ek saath nahi jud sakti. Ek key hatakar dusri jodein.';
     },
     // Adds one key (never replaces). Throws a friendly message when the format is wrong, it is already added, or the plan's key limit is reached.
@@ -161,7 +161,7 @@
           <button class="chip" data-pk="test" data-i="${i}" ${off}>Test</button><button class="chip" data-pk="rm" data-i="${i}" ${off}>Hatayein</button></div>`).join('');
         const more = PK.canAdd()
           ? `<button class="btn" data-pk="add" style="${ghost}" ${off}>${ICON.plus}Aur key jodein</button>`
-          : `<p class="mut" style="margin:10px 0 0">${esc(PK.limitMsg())}</p>${PK.tier() === 'promax' ? '' : '<button class="btn" data-pk="upgrade" style="margin-top:8px">Upgrade dekhein</button>'}`;
+          : `<p class="mut" style="margin:10px 0 0">${esc(PK.limitMsg())}</p>${PK.tier() === 'ultra' ? '' : '<button class="btn" data-pk="upgrade" style="margin-top:8px">Upgrade dekhein</button>'}`;
         top = `<div class="card"><h2 class="sec" style="margin-top:0">Gemini connected ✓</h2>
           <p class="mut">${n} / ${lim} keys · ${PK.key() ? 'sirf is phone par save hain' : 'sirf is tab mein hain (tab band hote hi hat jayengi)'}</p>
           ${rows}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${more}</div>
