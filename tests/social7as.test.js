@@ -12,7 +12,8 @@ const qs = c ? c.chapters.flatMap(ch => ch.sections.flatMap(s => s.questions)) :
 const by = n => qs.filter(q => q.id.startsWith('ss7c' + n + '-'));
 
 t('course exists: Class 7, Social Science, Assamese medium and source language', !!c && c.class === 7 && c.subject === 'Social Science' && c.medium === 'Assamese' && c.sourceLang === 'Assamese');
-t('two chapters, both open and ready for Recall', c.chapters.length === 2 && c.chapters.every(x => !x.locked && RECALL.isReady(x)));
+t('all 18 chapters of the book are listed; chapters 1-2 are open and ready, 3-18 are locked placeholders', same(c.chapters.map(x => x.no), Array.from({ length: 18 }, (_, i) => i + 1)) && c.chapters.slice(0, 2).every(x => !x.locked && RECALL.isReady(x)) && c.chapters.slice(2).every(x => x.locked && x.sections.length === 0));
+t('chapter titles 3-18 match the contents page', c.chapters[2].title.startsWith('ভাৰতবৰ্ষত মোগল') && c.chapters[8].title.startsWith('সংবিধান') && c.chapters[13].title === 'পৃথিৱীৰ বিভিন্ন স্তৰ' && c.chapters[17].title === 'উত্তৰ-পূৰ্ব ভাৰতৰ ভূগোল' && c.chapters.slice(0, 8).every(x => x.kind.startsWith('ইতিহাস')) && c.chapters.slice(8, 13).every(x => x.kind.startsWith('পৌৰ')) && c.chapters.slice(13).every(x => x.kind.startsWith('ভূগোল')));
 t('chapter titles', c.chapters[0].title === 'ত্ৰয়োদশ শতিকাৰ পৰা ষোড়শ শতিকালৈ অসমত আহোমৰ শাসন' && c.chapters[1].title === 'ভাৰতত তুৰ্কী-আফগানৰ শাসন');
 t('chapter 1: 8 questions, the first has 10 parts', same(by(1).map(q => q.no), [1, 2, 3, 4, 5, 6, 7, 8]) && by(1)[0].parts.length === 10 && by(1)[5].parts.length === 2);
 t('chapter 2: 9 questions; Q1 has 15 parts, Q2 has 6, Q3 has 4', same(by(2).map(q => q.no), [1, 2, 3, 4, 5, 6, 7, 8, 9]) && same(by(2).map(q => (q.parts || []).length).slice(0, 3), [15, 6, 4]));

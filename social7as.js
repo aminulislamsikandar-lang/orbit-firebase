@@ -1,5 +1,5 @@
-// Class 7 Social Science (সমাজ বিজ্ঞান), Assamese medium. History chapters 1 and 2 so far, exercises ("অনুশীলনী") copied from the textbook photos.
-// Question ids start with ss7c<chapter>- so they never clash with other courses. `context` is hidden from students and only sent to the AI; it holds notes in our own words.
+// Class 7 Social Science (সমাজ বিজ্ঞান), Assamese medium. All 18 chapters of the book are listed (contents page: History 1-8, Civics and Economics 9-13, Geography 14-18); chapters 1 and 2 have content so far, exercises ("অনুশীলনী") copied from the textbook photos.
+// Chapters 3-18 are locked placeholders (no questions yet). Question ids start with ss7c<chapter>- so they never clash with other courses. `context` is hidden from students and only sent to the AI; it holds notes in our own words.
 // Chapter 1: the lesson pages were not supplied yet, so its notes are general history only (the AI is told to be careful). Send the lesson photos to improve it.
 const RULE = 'Write every answer in simple Assamese (Assamese script), exam-friendly: 1 mark = one full sentence, 3 to 5 marks = a short paragraph or 4 to 6 points, long answers = intro, main points, short ending. Use only the facts listed here and facts you are sure of. If you are not sure of a name, number or year, say so and ask the student to check the textbook.';
 
@@ -82,5 +82,21 @@ Answer keys for the exercise (Q1, one sentence each): ক Ghazni (in present Afg
         ] }
       ]
     }
+    ,{ no: 3, title: 'ভাৰতবৰ্ষত মোগল সাম্ৰাজ্যৰ প্ৰতিষ্ঠা—বাবৰৰ পৰা হুমায়ুনলৈকে', kind: 'ইতিহাস (History)', locked: true, sections: [] }
+    ,{ no: 4, title: 'মোগলৰ অধীনত ভাৰত—আকবৰৰ পৰা ঔৰংজেবলৈকে', kind: 'ইতিহাস (History)', locked: true, sections: [] }
+    ,{ no: 5, title: 'ভাৰতলৈ ইউৰোপীয়ৰ আগমন', kind: 'ইতিহাস (History)', locked: true, sections: [] }
+    ,{ no: 6, title: 'ভাৰতত ইংৰাজৰ শাসন', kind: 'ইতিহাস (History)', locked: true, sections: [] }
+    ,{ no: 7, title: 'ভাৰতত ইংৰাজ সাম্ৰাজ্য বিস্তাৰ আৰু সুদৃঢ়কৰণ', kind: 'ইতিহাস (History)', locked: true, sections: [] }
+    ,{ no: 8, title: 'ভাৰতীয় ধৰ্ম সংস্কাৰ আন্দোলন বা ভক্তিবাদ', kind: 'ইতিহাস (History)', locked: true, sections: [] }
+    ,{ no: 9, title: 'সংবিধান—আমাৰ অধিকাৰ, আমাৰ কৰ্তব্য', kind: 'পৌৰবিজ্ঞান আৰু অৰ্থবিজ্ঞান (Civics and Economics)', locked: true, sections: [] }
+    ,{ no: 10, title: 'আমাৰ দেশৰ শাসন ব্যৱস্থা', kind: 'পৌৰবিজ্ঞান আৰু অৰ্থবিজ্ঞান (Civics and Economics)', locked: true, sections: [] }
+    ,{ no: 11, title: 'উত্তৰ-পূৰ্বাঞ্চলৰ জনসংখ্যা', kind: 'পৌৰবিজ্ঞান আৰু অৰ্থবিজ্ঞান (Civics and Economics)', locked: true, sections: [] }
+    ,{ no: 12, title: 'মানৱ সম্পদ আৰু ইয়াৰ উন্নয়ন', kind: 'পৌৰবিজ্ঞান আৰু অৰ্থবিজ্ঞান (Civics and Economics)', locked: true, sections: [] }
+    ,{ no: 13, title: 'বিশ্ব-শান্তি আৰু আন্তৰ্জাতিক সহযোগিতা', kind: 'পৌৰবিজ্ঞান আৰু অৰ্থবিজ্ঞান (Civics and Economics)', locked: true, sections: [] }
+    ,{ no: 14, title: 'পৃথিৱীৰ বিভিন্ন স্তৰ', kind: 'ভূগোল (Geography)', locked: true, sections: [] }
+    ,{ no: 15, title: 'ভূ-অৱয়ৱ', kind: 'ভূগোল (Geography)', locked: true, sections: [] }
+    ,{ no: 16, title: 'শিল আৰু মাটি', kind: 'ভূগোল (Geography)', locked: true, sections: [] }
+    ,{ no: 17, title: 'বতৰ আৰু জলবায়ু', kind: 'ভূগোল (Geography)', locked: true, sections: [] }
+    ,{ no: 18, title: 'উত্তৰ-পূৰ্ব ভাৰতৰ ভূগোল', kind: 'ভূগোল (Geography)', locked: true, sections: [] }
   ]
 };
