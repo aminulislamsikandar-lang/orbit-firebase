@@ -1,5 +1,6 @@
 // public/chmenu.js - the chapter menu: a book button left of "EX" on a chapter page. It opens a small card BELOW the button with what this chapter has: Videos, Practice and Test.
 //   Videos   jumps to this chapter's video lessons (the videos the admin added to the chapter).
+//            In Admin mode (public/qvideo.js) the card also shows "Chapter video add karo" (a one-shot video for the whole chapter) and a Hatao button per chapter video.
 //   Practice jumps to the Chapter quiz card (public/quiz.js: Easy / Medium / Hard, one question at a time, instant right or wrong with a reason).
 //   Test     a timed test of up to 10 questions mixed from every level of the chapter's approved quizzes (no hints until the end, then score, pass mark and a review of the wrong ones).
 // Practice and Test use only the quizzes the admin approved: no AI call is made here and the questions never change from the approved ones. Results stay on this phone (localStorage orbit.chtest.<uid>), like the Chapter quiz history.
@@ -62,8 +63,9 @@
     const ready = st.s === 'ready', loading = st.s === 'loading', testOk = ready && st.n >= K.MIN_Q;
     const psub = ready ? 'Easy, Medium, Hard: turant sahi ya galat, wajah ke saath.' : loading ? 'Quiz load ho raha hai…' : 'Is chapter ka quiz abhi nahi bana.';
     const tsub = testOk ? Math.min(K.MAX_Q, st.n) + ' sawaal, ' + Math.min(K.MAX_Q, st.n) + ' minute' + (last ? ' · pichhli baar ' + last.p + '%' : '') : loading ? 'Quiz load ho raha hai…' : ready ? 'Test ke liye kam se kam ' + K.MIN_Q + ' sawaal chahiye.' : 'Is chapter ka quiz abhi nahi bana.';
+    const admBox = x.adm ? `<div style="margin:8px 0;padding:10px 12px;border:1px dashed var(--ln)"><button class="btn" data-cm="addvid" style="margin:0;display:block;width:100%">＋ Chapter video add karo</button><p class="mut" style="margin:6px 0 0;font-size:13px">Admin: poore chapter ka one-shot video (.mp4, .html ya .json).</p>${x.adm.map(v => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span style="font-size:14px">${esc(v.title)}</span><button class="chip" data-cm="delvid" data-id="${esc(v.id)}" style="margin:0" aria-label="Ye video hatao">Hatao</button></div>`).join('')}</div>` : '';
     return `<div class="card exp" role="menu" aria-label="Is chapter ke liye"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="sec" style="margin:0">Is chapter ke liye</h2><button class="chip" data-cm="close" aria-label="Menu band karo">✕</button></div>
-      ${row('videos', 'Videos', vsub, (vids > 0 || qn > 0) && !x.low)}${row('practice', 'Practice', psub, ready)}${row('test', 'Test', tsub, testOk)}</div>`;
+      ${row('videos', 'Videos', vsub, (vids > 0 || qn > 0) && !x.low)}${admBox}${row('practice', 'Practice', psub, ready)}${row('test', 'Test', tsub, testOk)}</div>`;
   }
   const lab = i => String.fromCharCode(65 + i);
   function runHTML() {
@@ -85,7 +87,7 @@
     if (!c || !ch || c.custom || !uid() || !K) return { btn: '', panel: '' };
     const key = c.id + '|' + ch.no;
     if (M.key !== key) reset(key);
-    M.ctx = { c, ch, vids: (o && o.vids) || [], qn: (o && o.qn) || 0, low: !!(o && o.low) };
+    M.ctx = { c, ch, vids: (o && o.vids) || [], qn: (o && o.qn) || 0, low: !!(o && o.low), adm: (o && o.adm) || null };
     if (M.t && M.t.stage === 'run' && left() <= 0) finish(true);
     const busy = !!M.t || M.open;
     const btn = `<button class="chip exbtn" data-act="chmenu" aria-expanded="${busy}" aria-label="Is chapter ke videos, practice aur test" title="Videos, Practice, Test">${BOOK}</button>`;
@@ -99,6 +101,8 @@
     const a = b.dataset.cm, t = M.t;
     if (a === 'close') { if (t && t.stage === 'run') return; M.open = false; M.t = null; redraw(); }
     else if (a === 'videos') toVideos();
+    else if (a === 'addvid') { const x = M.ctx; if (x && g.QVideo) g.QVideo.openChapter(x.c.id, x.ch.no); }
+    else if (a === 'delvid') { if (g.QVideo) g.QVideo.remove(b.dataset.id); }
     else if (a === 'practice') toPractice();
     else if (a === 'test') { start(); M.open = false; redraw(); }
     else if (a === 'pick' && t && t.stage === 'run') { t.ans[t.i] = parseInt(b.dataset.i, 10); redraw(); }

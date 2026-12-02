@@ -1,0 +1,40 @@
+/* Tests: admin "Chapter video add karo" in the chapter menu card (chmenu.js) -> QVideo.openChapter (qvideo.js).
+ * Run: node tests/chapter-video-admin.test.js
+ */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const cm = rd('public/chmenu.js'), qv = rd('public/qvideo.js'), idx = rd('public/index.html'), rules = rd('firestore.rules');
+let pass = 0, fail = 0;
+function t(name, ok, extra) { if (ok) { pass++; console.log('PASS  ' + name); } else { fail++; console.log('FAIL  ' + name + (extra ? '  -> ' + extra : '')); } }
+
+t('card shows the add button and a Hatao per video only when admin info is passed', /x\.adm \? `/.test(cm) && /data-cm="addvid"/.test(cm) && /data-cm="delvid"/.test(cm));
+t('index.html passes adm only in Admin mode', /QVideo\.active\(\)\?chAdminVids\(c,ch\)/.test(idx) && /CHMENU\.render\(c,ch,\{vids,qn,low:lowData\(\),adm\}\)/.test(idx));
+t('click on addvid opens the chapter dialog for this course and chapter', /a === 'addvid'[^\n]*openChapter\(x\.c\.id, x\.ch\.no\)/.test(cm));
+t('delvid uses QVideo.remove (admin check + confirm inside)', /a === 'delvid'[^\n]*QVideo\.remove\(b\.dataset\.id\)/.test(cm));
+t('qvideo.js exports openChapter and open takes the chapter info', /openChapter: openChapter/.test(qv) && /function open\(qid, chapInfo\)/.test(qv));
+t('chapter records have no qid (both the Backblaze and the Firestore path)', (qv.match(/if \(chap\) delete rec\.qid;/g) || []).length === 2);
+t('window.orbitCh gives course, chapter, label and count', /window\.orbitCh=\(courseId,no\)=>/.test(idx) && /chap:true/.test(idx));
+t('chapter number 0..99 checked (0 = Revision) and firestore.rules allow a record without qid', /info\.chapter < 0 \|\| info\.chapter > 99/.test(qv) && /get\('qid', ''\) is string/.test(rules));
+t('no innerHTML used in qvideo.js code (comments aside)', !/innerHTML/.test(qv.replace(/\/\*[\s\S]*?\*\//g, '')));
+
+// run the card with a fake DOM-free CHMENU: render() must show the box only for admins
+global.window = global; global.document = { addEventListener() {}, getElementById() { return null; }, querySelector() { return null; } };
+global.localStorage = { getItem() { return null; }, setItem() {} };
+global.CHMENU_CORE = require(path.join(ROOT, 'public/chmenu-core.js'));
+global.orbitUser = () => ({ uid: 'u1' });
+global.QUIZ = { status: () => ({ s: 'none', n: 0 }), pool: () => [] };
+delete require.cache[path.join(ROOT, 'public/chmenu.js')];
+require(path.join(ROOT, 'public/chmenu.js'));
+const c = { id: 'c7-maths', class: 7 }, ch = { no: 2, title: 'Fractions' };
+CHMENU.render(c, ch, { vids: [], qn: 0, low: false, adm: null });   // first render sets the chapter key
+CHMENU.toggle();   // then the book button opens the card
+let html = CHMENU.render(c, ch, { vids: [], qn: 7, low: false, adm: null }).panel;
+t('student: no add button', html.includes('Is chapter ke liye') && !html.includes('Chapter video add karo'));
+html = CHMENU.render(c, ch, { vids: [{ id: 'v1', title: 'One shot' }], qn: 7, low: false, adm: [{ id: 'v1', title: 'One shot' }] }).panel;
+t('admin: add button and the video with Hatao', html.includes('Chapter video add karo') && html.includes('data-cm="delvid"') && html.includes('data-id="v1"') && html.includes('One shot'));
+html = CHMENU.render(c, ch, { vids: [], qn: 0, low: false, adm: [] }).panel;
+t('admin with no videos yet: add button only', html.includes('Chapter video add karo') && !html.includes('data-cm="delvid"'));
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

@@ -11,6 +11,8 @@
  *           and the record {..., kind:'html'|'plan', key} is saved in `videos` (no videoCode). index.html reads it back through POST /api/video.
  * 3) Every student then sees a "Video" button under that question (index.html: qvHTML). Playback uses the same short-lived link as
  *    the chapter videos (POST /api/video).
+ * 4) The same dialog also adds a ONE-SHOT video for the WHOLE CHAPTER: QVideo.openChapter(courseId, chapterNo), called from the chapter menu card
+ *    (chmenu.js, book button > "Is chapter ke liye" > admin-only "Chapter video add karo"). The record has no qid, so it shows in "Video lessons" and the card's Videos.
  *
  * The real locks are firestore.rules (only the admin account can write `videos`) and server.js (isAdminReq).
  * The email list below only decides who sees the buttons. All text is rendered with textContent, never innerHTML.
@@ -154,16 +156,17 @@
     return { html: String(text) };
   }
 
-  function open(qid) {
+  function open(qid, chapInfo) {   // chapInfo ({chap:true,id,courseId,chapter,label,text,count}) = a video for the whole chapter, no question
     if (!active()) return;
-    var info = g.orbitQ ? g.orbitQ(qid) : null;
+    var chap = !!(chapInfo && chapInfo.chap);
+    var info = chap ? chapInfo : (g.orbitQ ? g.orbitQ(qid) : null);
     if (!info) return;
     close();
     fetch((g.ORBIT_API || "") + "/api/ping").then(function (r) { return r.json(); }).then(function (j) { if (j && j.maxMb > 0) maxMb = j.maxMb; }, function () {});
 
     var parsed = null;   // result of checkCode for the chosen .json/.html
     var file = h("input", { type: "file", id: "qv-file", accept: "video/mp4,.mp4,application/json,.json,text/html,.html,.htm" });
-    var title = h("input", { type: "text", id: "qv-title", maxLength: 120, value: info.label + " video" });
+    var title = h("input", { type: "text", id: "qv-title", maxLength: 120, value: info.label + " video" });   // chapter: "Chapter 2 video"
     var free = h("input", { type: "checkbox", id: "qv-free", checked: true });
     var freeLab = h("label", { className: "qv-chk", htmlFor: "qv-free" }, [free, h("span", { text: "Sabke liye free" })]);
     var fill = h("i");
@@ -220,6 +223,7 @@
       }).then(function (key) {
         say("Save ho raha hai...");
         var rec = { id: newId(info.id), course: info.courseId, chapter: info.chapter, title: t, key: key, free: k === "mp4" ? !!free.checked : true, qid: info.id };
+        if (chap) delete rec.qid;
         if (k !== "mp4") rec.kind = k;
         if (!g.CLOUD || !g.CLOUD.videos) throw new Error("Cloud load nahi hua. Page refresh karke dobara try karo.");
         return g.CLOUD.videos.set(rec).then(function () { return rec; });
@@ -232,6 +236,7 @@
       var V = g.CLOUD.videos, id = newId(info.id);
       var body = k === "plan" ? { kind: "plan", plan: parsed.plan } : { kind: "html", html: parsed.html };
       var rec = { id: id, course: info.courseId, chapter: info.chapter, title: t, free: true, qid: info.id, kind: k };
+      if (chap) delete rec.qid;
       // content first, then the record: a record can never point to missing content
       return V.setCode(id, body).then(function () {
         return V.set(rec).then(function () { return rec; }, function (e) { V.delCode(id).catch(function () {}); throw e; });
@@ -247,7 +252,7 @@
       if (!f.size) return say("File khaali hai.", true);
       if (f.size > maxMb * 1048576) return say((k === "mp4" ? "Video" : "File") + " bahut badi hai (" + mb(f.size) + " MB). Limit " + maxMb + " MB hai.", true);
       if (!t) return say("Video ka title likho.", true);
-      if (!Number.isInteger(info.chapter) || info.chapter < 1 || info.chapter > 99) return say("Is chapter ka number video ke liye sahi nahi hai.", true);
+      if (!Number.isInteger(info.chapter) || info.chapter < 0 || info.chapter > 99) return say("Is chapter ka number video ke liye sahi nahi hai.", true);
       lock(true);
       var job;
       try { job = k === "mp4" ? saveMp4(f, t) : (f.size > MAX_TEXT ? saveMp4(f, t, k) : saveCode(k, t)); } catch (e) { job = Promise.reject(e); }
@@ -264,8 +269,8 @@
 
     var ov = h("div", { id: "qv-ov", className: "qv-ov", role: "dialog" }, [
       h("div", { className: "qv-box" }, [
-        h("h3", { text: "Add video" }),
-        h("p", { className: "qv-q", text: info.label + (info.text ? " " + info.text : "") + (info.count ? "  (is question par " + info.count + " video pehle se hai)" : "") }),
+        h("h3", { text: chap ? "Add chapter video" : "Add video" }),
+        h("p", { className: "qv-q", text: info.label + (info.text ? " " + info.text : "") + (info.count ? (chap ? "  (is chapter me " : "  (is question par ") + info.count + " video pehle se hai)" : "") }),
         h("label", { text: "File: .mp4 video, .json video plan ya .html animation", htmlFor: "qv-file" }), file,
         h("label", { text: "Title (students ko button par dikhega)", htmlFor: "qv-title" }), title,
         freeLab,
@@ -281,7 +286,7 @@
   /* ---------- delete (record only; the file stays in Backblaze) ---------- */
   function remove(id) {
     if (!active() || !id) return;
-    if (!g.confirm("Ye video question se hata dein?\n(mp4 ho to Backblaze me file bachi rahegi, sirf app se hategi.)")) return;
+    if (!g.confirm("Ye video hata dein?\n(mp4 ho to Backblaze me file bachi rahegi, sirf app se hategi.)")) return;
     if (!g.CLOUD || !g.CLOUD.videos) { g.alert("Cloud load nahi hua. Page refresh karo."); return; }
     var rec = g.orbitVideoRec ? g.orbitVideoRec(id) : null;
     var code = rec && rec.kind && rec.kind !== "mp4";
@@ -292,6 +297,12 @@
       .catch(function (e) { g.alert("Video nahi hati: " + ((e && e.message) || "error")); });
   }
 
-  g.QVideo = { active: active, isAdmin: isAdmin, setMode: setMode, badge: badge, open: open, remove: remove };
+  // a one-shot video for a whole chapter (course id + chapter number); the details come from index.html (window.orbitCh)
+  function openChapter(courseId, chapter) {
+    var c = g.orbitCh ? g.orbitCh(courseId, chapter) : null;
+    if (c) open("", c);
+  }
+
+  g.QVideo = { active: active, isAdmin: isAdmin, setMode: setMode, badge: badge, open: open, openChapter: openChapter, remove: remove };
   document.addEventListener("DOMContentLoaded", badge);
 })(window);
