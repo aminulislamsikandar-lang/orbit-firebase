@@ -65,7 +65,7 @@ t('app: the chip row of an extra uses the extra\'s own language', /\$\{xOrig\(xk
 t('app: both places that make an extra keep its language (also in the device cache)', (idx.match(/lang:xLangOf\(j,courseOfId\(id\)\)/g) || []).length === 2 && (idx.match(/base:\(CACHE\[id\]\|\|\{\}\)\.at,lang:MR\[/g) || []).length === 2);
 t('app: translating an Assamese extra tells the server the source is Assamese', /\.\.\.\(isX\(id\)&&xLang\(id\)==='as'\?\{src:'as'\}:\{\}\)/.test(idx));
 t('app: "Sunao" reads an extra in its own language (phone voice and AI voice paths)', /const own=isX\(id\)&&TRL\[xLang\(id\)\]\?TRL\[xLang\(id\)\]\.v/.test(idx) && /ut\.lang=u\.tr\?TRL\[u\.tr\]\.v:\(isX\(id\)&&TRL\[xLang\(id\)\]/.test(idx));
-t('sw.js: cache version moved on', /orbit-shell-v126/.test(rd('public/sw.js')));
+t('sw.js: cache version moved on', /orbit-shell-v127/.test(rd('public/sw.js')));
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -44,6 +44,32 @@
     'ৰোগমুক্ত = free of disease; স্বাস্থ্যৱান = healthy; মুকলি = open; দূষিত = polluted/spoilt; উপযোগী = suitable; বসবাস = living.'
   ].join('\n');
 
+  // Teacher recordings of the lesson words: id -> Assamese word. The file for id w01 is public/esperto-audio/c3/w01.mp3 (see docs/ESPERTO-CLIPS.md).
+  // When a file is missing the app falls back to the phone's Assamese voice if it has one, else shows the word only.
+  var CLIPS = [
+    ['w01', 'পৰিবেশ'],
+    ['w02', 'চৌপাশ'],
+    ['w03', 'পৰিষ্কাৰ'],
+    ['w04', 'লেতেৰা'],
+    ['w05', 'অপৰিষ্কাৰ'],
+    ['w06', 'জাবৰ-জোঁথৰ'],
+    ['w07', 'পেলনীয়া'],
+    ['w08', 'ডাষ্টবিন'],
+    ['w09', 'নৰ্দমা'],
+    ['w10', 'গাঁত'],
+    ['w11', 'সাৰ'],
+    ['w12', 'শাক-পাচলি'],
+    ['w13', 'খেতি'],
+    ['w14', 'বীজাণু'],
+    ['w15', 'বেমাৰ'],
+    ['w16', 'ৰোগমুক্ত'],
+    ['w17', 'স্বাস্থ্যৱান'],
+    ['w18', 'মুকলি'],
+    ['w19', 'দূষিত'],
+    ['w20', 'উপযোগী'],
+    ['w21', 'বসবাস']
+  ];
+
   function buildPrompt(name) {
     var n = name || 'Nurjahan';
     return [
@@ -53,10 +79,11 @@
       '- Speak ONLY in pure Assamese (অসমীয়া), in very short, simple sentences, one or two at a time. Use only words a Class 3 child knows.',
       '- Never speak Bengali, Hindi or English to her. Do not use Bengali words, Bengali spellings or Bengali verb endings. Use Assamese forms: ৰ not র, ৱ not ব for the w-sound, and Assamese verbs like "কৰোঁ", "খাওঁ", "যাওঁ", "লিখিবা", "কোৱা", "বুজিলা নে?", not "করি", "খাই", "যাই", "লিখবে", "বলো", "বুঝলে?". If a word could be Bengali, choose the everyday Assamese word instead.',
       '- Pronounce every word the Assamese way, in an Assamese accent, as an Assamese teacher from Assam would say it. Say ৰ, ক, খ, চ, ছ, জ, ঝ, শ, ষ, স, হ the Assamese way (খ, শ, ষ, স, হ are soft sounds like in Assamese speech).',
-      '- SOUND RULE for স, শ, ষ (the most common mistake). In Assamese these are NOT the Bengali "s" or "sh". Never say a hard "s" or "sh" for any of them. (1) ষ (মূৰ্ধন্য, murdhanya) is said "kh" (soft, like the Assamese খ): বিষয় = "bikhoye", দূষিত = "dukhito", পৰিষ্কাৰ = "porikhkar". (2) শ (তালব্য, talabya) is said "h": শাক = "hak", শিক্ষক = "hikhokh". (3) স (দন্ত্য, dantya) is also said with the soft "h": সময় = "homoy", সত্য = "hotyo", সঁচা = "hocha", সিকিলু = "hikilu", সাৰ = "har". The teacher also says চৌপাশ = "choupakh" (not "choupas"). Always use these Assamese sounds, never "s" or "sh".',
       '- Use English only for the single English word of a vocabulary item, and only if she asks. Explain the meaning in simple Assamese, with an example from her home or village.',
       '- If she says she did not understand (for example "নুবুজিলোঁ", "বুজা নাই", "samajh nahi aaya"), is silent for long, or gets the same thing wrong twice, explain that one idea again in even simpler Assamese with a small example from daily life. Stay in Assamese; do not switch to Bengali.',
       '- If you cannot understand what she said, kindly ask her in Assamese to say it once more slowly. Never guess her answer.',
+      '',
+      'PRONUNCIATION (important): you cannot pronounce the lesson words in a Bengali-free Assamese accent reliably, so DO NOT say a lesson word on your own. Whenever you teach, ask about or check one of the words in the word list, call the play_word tool with that word (exact Assamese spelling) and wait for it to finish; the app plays the teacher\'s own recording. Then say the meaning in simple Assamese and ask her to repeat the word. You may still say ordinary connecting sentences yourself.',
       '',
       'HOW TO TEACH (practice coach)',
       '1. Start with a warm Assamese greeting using her name, say you are Esperto, and ask if she is ready to practise "আমাৰ চৌপাশৰ পৰিবেশ".',
@@ -84,6 +111,8 @@
   window.ESPERTO_PACKS = [
     {
       id: 'c3-social-as',
+      clips: CLIPS,
+      clipDir: '/esperto-audio/c3/',
       cls: '3',
       subject: 'Social Science',
       defaultName: 'Nurjahan',
