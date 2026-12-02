@@ -24,12 +24,13 @@ t('questions 2 to 5 are all there', ['Question 2.', 'Question 3.', 'Question 4.'
 t('question 2 has the four statements with the right truth values',
   /ক\).*-> সত্য/.test(P) && /খ\).*-> অসত্য/.test(P) && /গ\).*-> সত্য/.test(P) && /ঘ\).*-> সত্য/.test(P));
 t('question 5 model answer carries the pit and fertilizer steps', /গাঁত খান্দি/.test(P) && /সাৰ \(fertilizer\)/.test(P) && /শাক-পাচলিৰ খেতি/.test(P));
-t('word list has Assamese, Bengali and English', /ডাষ্টবিন = .+ = dustbin/.test(P) && /বীজাণু = জীবাণু = germs/.test(P) && /নৰ্দমা = .+ = drain/.test(P));
+t('word list has Assamese and English only', /ডাষ্টবিন = dustbin/.test(P) && /বীজাণু = germs/.test(P) && /নৰ্দমা = drain/.test(P));
 
 // behaviour rules the teacher asked for
-t('Assamese is the main language', /simple, slow Assamese/.test(P));
-t('Bengali is used when she does not understand', /did not understand/.test(P) && /very simple Bengali/.test(P));
+t('pure Assamese only: Bengali, Hindi, English are not to be spoken, with Assamese pronunciation rules', /ONLY in pure Assamese/.test(P) && /Never speak Bengali, Hindi or English/.test(P) && /Assamese accent/.test(P));
+t('when she does not understand it stays in simpler Assamese', /did not understand/.test(P) && /even simpler Assamese/.test(P) && /do not switch to Bengali/.test(P));
 t('it catches and corrects mistakes gently and asks her to repeat', /mistake/.test(P) && /never say "wrong" harshly/i.test(P) && /say it back|repeat/.test(P));
+t('the Bengali word list column is gone', !/ = [\u0980-\u09FF]+ = /.test(P.split('WORD LIST')[1] || ''));
 t('it explains word meanings', /word list/.test(P) && /meaning/.test(P));
 t('it asks one question at a time and waits for a voice answer', /ONE small question/.test(P));
 t('it does not ask for personal details', /Do not ask for her address, phone number or school name/.test(P));
