@@ -30,7 +30,7 @@ t('word list has Assamese and English only', /ডাষ্টবিন = dustbin
 t('pure Assamese only: Bengali, Hindi, English are not to be spoken, with Assamese pronunciation rules', /ONLY in pure Assamese/.test(P) && /Never speak Bengali, Hindi or English/.test(P) && /Assamese accent/.test(P));
 t('when she does not understand it stays in simpler Assamese', /did not understand/.test(P) && /even simpler Assamese/.test(P) && /do not switch to Bengali/.test(P));
 t('it catches and corrects mistakes gently and asks her to repeat', /mistake/.test(P) && /never say "wrong" harshly/i.test(P) && /say it back|repeat/.test(P));
-t('sound rule: স শ ষ are soft h/kh, with the teacher\'s examples', /SOUND RULE/.test(P) && ['homoy', 'dukhito', 'choupakh', 'hikilu', 'bikhoye', 'hotyo', 'hocha'].every(w => P.includes(w)));
+t('sound rule: স শ ষ are soft h/kh, with the teacher\'s examples', /SOUND RULE/.test(P) && ['homoy', 'dukhito', 'choupakh', 'hikilu', 'bikhoye', 'hotyo', 'hocha', 'murdhanya', 'talabya'].every(w => P.includes(w)));
 t('the Bengali word list column is gone', !/ = [\u0980-\u09FF]+ = /.test(P.split('WORD LIST')[1] || ''));
 t('it explains word meanings', /word list/.test(P) && /meaning/.test(P));
 t('it asks one question at a time and waits for a voice answer', /ONE small question/.test(P));
