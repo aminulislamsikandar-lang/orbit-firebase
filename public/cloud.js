@@ -299,6 +299,23 @@ window.CLOUD.course = {
   }
 };
 
+// Student name + phone (collection studentProfiles, doc id = uid; see firestore.rules). The student writes only their own; only the admin reads all.
+window.CLOUD.profile = {
+  async get() {
+    const u = auth.currentUser; if (!u) return null;
+    const s = await getDoc(doc(db, 'studentProfiles', u.uid)); return s.exists() ? s.data() : null;
+  },
+  async set(name, phone) {
+    const u = auth.currentUser; if (!u) throw new Error('login');
+    await setDoc(doc(db, 'studentProfiles', u.uid), { name: String(name).trim().slice(0, 60), phone: String(phone), at: Date.now() });
+  },
+  async list() {   // admin only (rules answer permission-denied for everybody else)
+    const s = await getDocs(collection(db, 'studentProfiles')); const a = [];
+    s.forEach(d => a.push({ uid: d.id, ...d.data() })); a.sort((x, y) => (y.at || 0) - (x.at || 0)); return a;
+  },
+  async remove(uid) { await deleteDoc(doc(db, 'studentProfiles', uid)); }   // admin only
+};
+
 // Admin: attach / remove a YouTube video on one question (firestore.rules: only the admin account can write ytLinks).
 window.CLOUD.ytLinks = {
   set(qid, yt) { return setDoc(doc(db, 'ytLinks', qid), { yt, at: serverTimestamp() }); },

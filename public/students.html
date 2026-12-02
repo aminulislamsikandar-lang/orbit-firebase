@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Students - Orbit Tutorial</title>
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:16px;max-width:760px;margin-inline:auto}
+h1{font-size:22px;margin:8px 0 4px}.mut{color:var(--mut);font-size:14px}
+input{width:100%;min-height:44px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--card);color:var(--tx);margin:12px 0}
+.row{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row b{display:block}.row a{color:var(--tx)}
+button{min-height:40px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx);padding:0 12px;font-size:14px}
+.go{background:#16a34a;color:#fff;border:0;font-weight:700;min-height:46px;padding:0 18px;font-size:16px;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>Students</h1>
+<div class="mut" id="st">Loading...</div>
+<div id="box"></div>
+<script type="module">
+const ADMINS = ['aminulislamsikandar@gmail.com', 'arjinabegum1750@gmail.com', 'hafizulalom19112001@gmail.com'];   // same as firestore.rules isAdmin()
+const $ = id => document.getElementById(id);
+let ALL = [];
+const mk = (tag, props, text) => { const e = document.createElement(tag); Object.assign(e, props || {}); if (text != null) e.textContent = text; return e; };
+function draw(q) {
+  q = (q || '').toLowerCase().trim();
+  const a = ALL.filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.phone || '').includes(q));
+  $('st').textContent = a.length + ' of ' + ALL.length + ' students';
+  const box = $('box'); box.textContent = '';
+  const i = mk('input', { type: 'search', placeholder: 'Search by name or phone', value: q });
+  i.oninput = () => draw(i.value); box.appendChild(i);
+  a.forEach(x => {
+    const row = mk('div', { className: 'row' }), who = mk('div'), act = mk('div');
+    who.appendChild(mk('b', {}, x.name || ''));
+    who.appendChild(mk('a', { href: 'tel:+91' + encodeURIComponent(x.phone || '') }, x.phone || ''));
+    const del = mk('button', {}, 'Remove');
+    del.onclick = async () => {
+      if (!confirm('Remove this student record?')) return;
+      try { await window.CLOUD.profile.remove(x.uid); ALL = ALL.filter(y => y.uid !== x.uid); draw(i.value); } catch (e) { alert('Could not remove.'); }
+    };
+    act.appendChild(del); row.appendChild(who); row.appendChild(act); box.appendChild(row);
+  });
+  i.focus(); i.setSelectionRange(i.value.length, i.value.length);
+}
+async function show(u) {
+  if (!u) { $('st').textContent = 'Login needed.'; const l = mk('a', { href: '/' }, 'Open Orbit and sign in with the admin Google account'); const pp = mk('p'); pp.appendChild(l); pp.appendChild(document.createTextNode(', then come back here.')); $('box').textContent = ''; $('box').appendChild(pp); return; }
+  if (!ADMINS.includes(String(u.email || '').toLowerCase())) { $('st').textContent = 'This page is only for the admin account.'; return; }
+  try { ALL = await window.CLOUD.profile.list(); draw(''); } catch (e) { $('st').textContent = 'Could not load. Check the Firestore rules are deployed.'; }
+}
+window.onCloudUser = show;
+window.onCloudFail = () => { $('st').textContent = 'Could not connect. Check your internet.'; };
+import('/cloud.js').catch(window.onCloudFail);
+</script>
+</body>
+</html>

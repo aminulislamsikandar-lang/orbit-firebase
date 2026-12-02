@@ -496,6 +496,17 @@ service cloud.firestore {
         allow delete: if kidOwner(code);
       }
     }
+    // Student name + phone shown once after login (public/profile.js). The student writes only their own document (name 2-60 characters, 10-digit Indian mobile);
+    // the student and the admin can read it; only the admin can delete it. The admin reads all of them on /students.html.
+    match /studentProfiles/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
+        && request.resource.data.at is number;
+      allow delete: if isAdmin();
+    }
     match /subscriptions/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
