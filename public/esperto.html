@@ -43,7 +43,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 .b{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .b.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:6px}
 .b.bot{align-self:flex-start;background:var(--bot);border-bottom-left-radius:6px}
-.empty{margin:auto;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;padding:0 24px}
+.empty{margin:auto;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;padding:0 24px;white-space:pre-line}
 
 .bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px 16px}
 #mic{width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--accentText);display:grid;place-items:center;transition:transform .15s}
@@ -138,6 +138,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
     <div class="hint">If it does not connect, change to the current Live model name from AI Studio.</div>
   </div>
   <div class="f">
+    <label for="sname">Student name</label>
+    <input id="sname" type="text" maxlength="30" autocomplete="off" placeholder="Example: Nurjahan">
+    <div class="hint">Esperto greets and calls the student by this first name. Leave empty to use the name saved for the chosen class.</div>
+  </div>
+  <div class="f">
     <label for="extra">Extra rules (optional)</label>
     <textarea id="extra" placeholder="Example: Chapter 3, Light. Keep answers short."></textarea>
   </div>
@@ -148,6 +153,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 </div>
 
 <script src="/three.min.js"></script>
+<script src="/esperto-data.js"></script>
 <script>
 (function(){
 "use strict";
@@ -164,7 +170,7 @@ function orbitKey(){try{const p=window.parent;if(p&&p!==window&&p.PARENT_KEY&&ty
 function getKey(){return orbitKey()||store.get('key','')}
 
 /* ---------- form setup ---------- */
-const CLASSES=[5,6,7,8,9,10,11,12];
+const CLASSES=[3,5,6,7,8,9,10,11,12];
 const SUBJECTS=['Math','Science','Physics','Chemistry','Biology','Social Science','Assamese','English','Hindi'];
 const LANGS=[['auto','Auto language'],['English','English'],['Hindi','Hindi'],['Assamese','Assamese'],['Bengali','Bengali']];
 const VOICES=['Kore','Puck','Aoede','Charon','Fenrir','Leda','Zephyr'];
@@ -184,7 +190,7 @@ $('key').value=store.get('key','');
 if(inOrbit()){const kf=$('key').closest('.f');if(kf)kf.style.display='none'}
 $('mins').value=store.get('mins','10');
 $('model').value=store.get('model','gemini-3.1-flash-live-preview');
-$('extra').value=store.get('extra','');$('dcap').value=store.get('dcap','30');
+$('extra').value=store.get('extra','');$('sname').value=store.get('name','');$('dcap').value=store.get('dcap','30');
 
 const sheet=$('sheet'),sheetBg=$('sheetBg');
 function openSheet(o){sheet.style.display=o?'block':'none';sheetBg.style.display=o?'block':'none'}
@@ -194,13 +200,35 @@ $('save').onclick=()=>{
   store.set('key',$('key').value.trim());store.set('voice',$('voice').value);
   store.set('mins',String(Math.max(1,Math.min(60,+$('mins').value||10))));
   store.set('model',$('model').value.trim()||'gemini-3.1-flash-live-preview');
-  store.set('extra',$('extra').value.trim());store.set('dcap',String(Math.max(1,Math.min(240,+$('dcap').value||30))));openSheet(false);setStatus('Settings saved');
+  store.set('extra',$('extra').value.trim());store.set('name',$('sname').value.trim().slice(0,30));store.set('dcap',String(Math.max(1,Math.min(240,+$('dcap').value||30))));openSheet(false);showWelcome();setStatus('Settings saved');
 };
 $('rmKey').onclick=()=>{store.del('key');$('key').value='';setStatus('Key removed')};
 
+/* ---------- study packs (public/esperto-data.js) ---------- */
+function findPack(){const c=$('selClass').value,sb=$('selSubject').value;return (window.ESPERTO_PACKS||[]).find(p=>p.cls===c&&p.subject===sb)||null}
+function studentName(p){return store.get('name','')||(p&&p.defaultName)||''}
+const EMPTY_DEFAULT='Ask a doubt from any chapter.\nEsperto explains step by step and gives hints before answers.';
+function showWelcome(){
+  const e=$('empty');if(!e||connected||connecting)return;
+  const p=findPack();
+  e.textContent=p&&p.welcome?p.welcome.replace('{n}',p.asName?p.asName(studentName(p)):studentName(p)):EMPTY_DEFAULT;
+}
+['selClass','selSubject'].forEach(id=>$(id).addEventListener('change',showWelcome));
+
 /* ---------- tutor prompt (English) ---------- */
 function buildPrompt(){
-  const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra','');
+  const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra',''),pack=findPack();
+  if(pack){
+    return [
+      'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a young school student.',
+      lang!=='auto'&&lang!=='Assamese'?('Parent setting: speak mostly in '+lang+' and keep the Assamese key words of the lesson.'):'',
+      pack.prompt(studentName(pack)),
+      'Use the show_on_board tool to show key words and answer points while you talk.',
+      'If the student shares a photo, read the question in it and guide her step by step.',
+      'Politely refuse unsafe, adult or off-topic requests and bring the student back to the lesson.',
+      extra?('Extra instructions from the app owner: '+extra):''
+    ].filter(Boolean).join('\n');
+  }
   const langRule=lang==='auto'
     ?'Reply in the language the student speaks (Assamese, Hindi, Bengali or English). If unclear, use simple Hindi or English.'
     :'Speak in '+lang+'. Keep other languages only for technical words.';
@@ -228,7 +256,7 @@ function addBubble(kind){
   const d=document.createElement('div');d.className='b '+kind;chat.appendChild(d);return d;
 }
 function scrollDown(){chat.scrollTop=chat.scrollHeight}
-$('clear').onclick=()=>{{const e=document.createElement('div');e.className='empty';e.id='empty';e.textContent='Chat cleared.';chat.replaceChildren(e)}curUser=curBot=null};
+$('clear').onclick=()=>{{const e=document.createElement('div');e.className='empty';e.id='empty';chat.replaceChildren(e);showWelcome()}curUser=curBot=null};
 
 /* ---------- status ---------- */
 function setStatus(t){$('status').textContent=t}
@@ -290,7 +318,7 @@ async function startSession(){
       connected=true;connecting=false;sessionStart=Date.now();updateMicUI();
       endAt=Date.now()+Math.min((+store.get('mins','10'))*60000,remainingMs());startTimer();
       waveUntil=performance.now()+2600;setStatus('Listening');
-      ws.send(JSON.stringify({realtimeInput:{text:'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}));
+      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}))}
       return;
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
@@ -366,6 +394,7 @@ function updateMicUI(){
   setIcon(micIcon,(connected||connecting)?ICON_STOP:ICON_MIC);
 }
 micBtn.onclick=()=>{ if(connected||connecting)endSession(); else startSession() };
+showWelcome();
 
 /* ---------- usage cap, mute, board, photo ---------- */
 let muted=false,sessionStart=0;
