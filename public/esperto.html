@@ -215,22 +215,6 @@ function showWelcome(){
 }
 ['selClass','selSubject'].forEach(id=>$(id).addEventListener('change',showWelcome));
 
-/* ---------- teacher recordings of lesson words (the pack's clips) ---------- */
-let clipAudio=null;
-function playWord(word){
-  return new Promise(res=>{
-    const p=findPack(),w=String(word||'').trim();
-    const row=p&&p.clips?p.clips.find(c=>c[1]===w):null;
-    const speak=()=>{try{const ss=window.speechSynthesis;if(!ss||!w){res('shown only');return}
-      const v=(ss.getVoices()||[]).find(x=>/^as/i.test(x.lang));if(!v){res('shown only');return}
-      const u=new SpeechSynthesisUtterance(w);u.voice=v;u.lang=v.lang;u.rate=.8;u.onend=()=>res('played');u.onerror=()=>res('shown only');ss.speak(u)}catch(e){res('shown only')}};
-    if(!row){speak();return}
-    try{if(clipAudio)clipAudio.pause();clipAudio=new Audio(p.clipDir+row[0]+'.mp3');
-      clipAudio.onended=()=>res('played');clipAudio.onerror=speak;
-      const pr=clipAudio.play();if(pr&&pr.catch)pr.catch(speak)}catch(e){speak()}
-  });
-}
-
 /* ---------- tutor prompt (English) ---------- */
 function buildPrompt(){
   const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra',''),pack=findPack();
@@ -324,7 +308,7 @@ async function startSession(){
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice','Kore')}}}},
       systemInstruction:{parts:[{text:buildPrompt()}]},
       inputAudioTranscription:{},outputAudioTranscription:{},
-      tools:[{functionDeclarations:[{name:'play_word',description:'Play the teacher\'s recording of one lesson word. Pass the word exactly as in the word list. Wait for the result before you continue.',parameters:{type:'OBJECT',properties:{word:{type:'STRING'}},required:['word']}},{name:'show_on_board',description:'Show a short title and 1 to 8 short lines (steps, formula, sum or key words) on the student screen while you explain by voice.',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},lines:{type:'ARRAY',items:{type:'STRING'}}},required:['lines']}}]}]
+      tools:[{functionDeclarations:[{name:'show_on_board',description:'Show a short title and 1 to 8 short lines (steps, formula, sum or key words) on the student screen while you explain by voice.',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},lines:{type:'ARRAY',items:{type:'STRING'}}},required:['lines']}}]}]
     }}));
   };
   ws.onmessage=async ev=>{
@@ -337,10 +321,8 @@ async function startSession(){
       return;
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
-      const reply=r=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:{result:r}}]}}))};
-      if(fc.name==='show_on_board'){showBoard(fc.args||{});reply('ok')}
-      else if(fc.name==='play_word')playWord((fc.args||{}).word).then(reply,()=>reply('not available'));
-      else reply('ok');
+      if(fc.name==='show_on_board')showBoard(fc.args||{});
+      ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:{result:'ok'}}]}}));
     });return}
     const sc=msg.serverContent;if(!sc)return;
     if(sc.interrupted){stopPlayback();curBot=null}

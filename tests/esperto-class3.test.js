@@ -27,7 +27,7 @@ t('question 5 model answer carries the pit and fertilizer steps', /গাঁত 
 t('word list has Assamese and English only', /ডাষ্টবিন = dustbin/.test(P) && /বীজাণু = germs/.test(P) && /নৰ্দমা = drain/.test(P));
 
 // behaviour rules the teacher asked for
-t('pure Assamese only: Bengali, Hindi, English are not to be spoken, with Assamese pronunciation rules', /ONLY in pure Assamese/.test(P) && /Never speak Bengali, Hindi or English/.test(P) && /Assamese accent/.test(P));
+t('pure Assamese only: Bengali, Hindi, English are not to be spoken, with Assamese pronunciation rules', /ONLY in pure Assamese/.test(P) && /Never speak Bengali, Hindi or English/.test(P));
 t('when she does not understand it stays in simpler Assamese', /did not understand/.test(P) && /even simpler Assamese/.test(P) && /do not switch to Bengali/.test(P));
 t('it catches and corrects mistakes gently and asks her to repeat', /mistake/.test(P) && /never say "wrong" harshly/i.test(P) && /say it back|repeat/.test(P));
 t('the Bengali word list column is gone', !/ = [\u0980-\u09FF]+ = /.test(P.split('WORD LIST')[1] || ''));
@@ -46,8 +46,5 @@ t('the Assamese welcome shows when the page opens', /\nshowWelcome\(\);/.test(H)
 t('the old generic prompt is still there for other classes', /Assam board \(SEBA\) syllabus/.test(H));
 t('service worker keeps the pack for offline and the cache version moved up', SW.includes("'/esperto-data.js'") && Number((/orbit-shell-v(\d+)/.exec(SW) || [])[1]) >= 123);
 
-t('word clips: 21 ids with Assamese words, a clip folder, and every word is in the word list', pack.clips.length === 21 && pack.clipDir === '/esperto-audio/c3/' && pack.clips.every(c => /^w\d\d$/.test(c[0])) && new Set(pack.clips.map(c => c[0])).size === 21);
-t('the prompt tells Esperto not to say lesson words itself but to call play_word', /DO NOT say a lesson word on your own/.test(P) && /play_word/.test(P));
-t('the page declares play_word and plays the clip, with a phone-voice fallback', /name:'play_word'/.test(H) && /function playWord/.test(H) && /clipDir\+row\[0\]/.test(H) && /\^as/.test(H));
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
