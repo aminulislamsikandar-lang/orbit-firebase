@@ -914,10 +914,10 @@ function navHTML(){
  const c=courseOf(NAV.cls,NAV.sub,NAV.med);
  if(NAV.page==='index'){
   return backHTML('Subjects')+head1(cTitle(c))+`<div class="mut">${clsLabel(c.class)} · Chapters</div>${window.CUSTOM?CUSTOM.courseBar(c):''}<div class="rows">${c.chapters.map(ch=>{
-   const sub=[ch.kind==='Coming soon'?'':ch.kind,ch.author].filter(Boolean).join(' · ');
+   const sub=[ch.kind,ch.author].filter(Boolean).join(' · ');
    const lock=isLocked(ch);
    return rowHTML(lock?'lock':'pg',lock?`data-ch="${ch.no}"`:`data-p="chapter" data-ch="${ch.no}"`,(ch.no===0?'R':ch.no),ch.title,sub,lock?I.lock:I.next)
-    +(LOCKED===ch.no?`<div class="rnote" role="status">Is chapter ka content abhi add ho raha hai, 2 ghante mein aa jayega. <a href="https://wa.me/919678295156?text=${encodeURIComponent('Orbit Tutorial: Content request - '+clsLabel(c.class)+' '+cTitle(c)+', Chapter '+ch.no+': '+ch.title)}" target="_blank" rel="noopener noreferrer">Content request karo (WhatsApp)</a></div>`:'');
+    +(LOCKED===ch.no?`<div class="rnote" role="status">Coming soon: ye chapter jaldi aa raha hai.</div>`:'');
   }).join('')}</div>`;
  }
  const ch=c.chapters.find(x=>x.no===NAV.ch);
@@ -1290,6 +1290,7 @@ function draw(){
 else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML():'';
  else if(VIEW==='mock'||VIEW==='daily')body=window.EXAM?EXAM.viewHTML(VIEW):'';
  else if(VIEW==='plan'||VIEW==='planover')body=window.PLAN?PLAN.viewHTML(VIEW):'';
+ else if(VIEW==='esperto')body='<iframe src="/esperto.html" title="Esperto live tutor" allow="microphone" style="width:100%;height:calc(100dvh - 150px);min-height:520px;border:0;border-radius:16px"></iframe>';
  else if(VIEW==='bolo')body=window.BOLO?BOLO.viewHTML():'';
  else if(VIEW==='read'||VIEW==='talk')body=window.VOICE?VOICE.viewHTML(VIEW):'';
  else if(VIEW==='custom')body=window.CUSTOM?CUSTOM.viewHTML():'';
@@ -1321,7 +1322,7 @@ function drawSide(){
  // One item per section. Pages that share a section (Favourite + Pinned, the two Videos pages, ...) show tabs at the top of the page; see SGROUPS.
  const item=(v,ico,label,badge,alts)=>`<button class="sitem" data-act="nav" data-v="${v}" ${VIEW===v||(alts&&alts.includes(VIEW))?'aria-current="page"':''}>${I[ico]}<span>${label}</span>${badge!=null?`<span class="sbadge">${badge}</span>`:''}</button>`;
  $('#side').innerHTML=`<div class="shead"><div class="logo" style="font-size:22px">${LOGO}Orbit</div><button class="ic" data-act="close" aria-label="Menu band karo">${I.close}</button></div>
- ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('recall','recall','Recall AI')}${item('bolo','mic','Bolo aur voice',null,['read','talk'])}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('class','class','Meri progress',null,['report','study'])}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
+ ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('recall','recall','Recall AI')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('class','class','Meri progress',null,['report','study'])}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
  <div class="sgap"></div><div class="sline"></div>
  ${item('settings','set','Settings',null,['topper','faculty','dev','about'])}${item('login','login',USER?'Account':'Log in')}`;
 }
@@ -1714,7 +1715,7 @@ document.addEventListener('click',e=>{
  else if(act==='chmenu'){EXN.open=false;EXN.si=-1;if(window.CHMENU)CHMENU.toggle();draw()}   // the book button: EX and this menu close each other
  else if(act==='exsec'){EXN.si=EXN.si===+id?-1:+id;draw()}
  else if(act==='exq'){EXN.open=false;EXN.si=-1;draw();const el=document.querySelector('[data-qid="'+String(id).replace(/["\\]/g,'')+'"]');if(el){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('exhit');setTimeout(()=>el.classList.remove('exhit'),1800)}}
- else if(act==='lock'){if(window.PLAN&&PLAN.wall&&PLAN.wall())return;LOCKED=+b.dataset.ch;draw()}   // Lite plan: same Upgrade popup as every other locked chapter; paid plan: the content-request note
+ else if(act==='lock'){LOCKED=+b.dataset.ch;draw()}
  else if(act==='setd'){ST.dtype=b.dataset.v;stSave();draw()}
  else if(act==='sett'){ST.theme=b.dataset.v;applyTheme();stSave();draw()}
  else if(act==='settts'){ST.tts=b.dataset.v==='ai'||b.dataset.v==='browser'?b.dataset.v:'auto';stSave();draw()}
@@ -1865,7 +1866,6 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/referral.js"></script>
 <script src="/kidplan.js"></script>
 <script src="/plan.js"></script>
-<script src="/keynudge.js"></script>
 <script type="module">import('/cloud.js').catch(e=>window.onCloudFail&&window.onCloudFail(e))</script>
 </body>
 </html>
