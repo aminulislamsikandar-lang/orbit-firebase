@@ -105,6 +105,47 @@
     },
     disconnect() { PK._mem = []; if (PK.uid) PK._write([]); },
     // Add to every AI request: fetch(url, { headers: { ...PK.headers(), ... } })
+    // Relay: while an AI request is open, this phone answers the server's "please call Google for me" jobs (the server's own IP can be refused by Google).
+    // Wrap every AI request: PARENT_KEY.withRelay(() => fetch(...)). No key on this phone: the function just runs.
+    _relayN: 0, _relayBusy: false, _relayKeys: null,
+    // keys (optional): use exactly these keys for the relay jobs (the "Test key" button tests a key that is not saved yet).
+    async withRelay(fn, keys) {
+      if (!(keys && keys.length) && !PK.has()) return fn();
+      if (!g.CLOUD || !g.CLOUD.token) return fn();
+      PK._relayN++; if (keys && keys.length) PK._relayKeys = keys; PK._relayPoll();
+      try { return await fn(); } finally { PK._relayN--; if (keys && keys.length) PK._relayKeys = null; }
+    },
+    async _relayPoll() {
+      if (PK._relayBusy) return;
+      PK._relayBusy = true;
+      try {
+        while (PK._relayN > 0) {
+          let job = null; const t0 = Date.now();
+          try {
+            const tok = await g.CLOUD.token();
+            const r = await g.fetch((g.ORBIT_API || '') + '/api/relay/next', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: '{}', signal: AbortSignal.timeout(30000) });
+            job = r.ok ? ((await r.json().catch(() => ({}))).job || null) : null;
+            if (!r.ok) await new Promise(ok => setTimeout(ok, 1500));
+          } catch (e) { await new Promise(ok => setTimeout(ok, 1500)); }
+          if (job) await PK._relayDo(job);
+          else if (Date.now() - t0 < 500) await new Promise(ok => setTimeout(ok, 1000));   // answered at once with no job: do not spin
+        }
+      } finally { PK._relayBusy = false; }
+    },
+    async _relayDo(job) {
+      const keys = PK._relayKeys || PK.keys(), key = keys[job.keyIdx] || keys[0];
+      let status = 0, text = '';
+      try {
+        if (key && /^[A-Za-z0-9._-]{1,80}$/.test(String(job.model || ''))) {
+          const r = await g.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + job.model + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(job.body), signal: AbortSignal.timeout(job.reqMs || 30000) });
+          status = r.status; text = await r.text();
+        }
+      } catch (e) { status = 0; text = ''; }   // no internet / blocked: status 0 makes the server call Google itself
+      try {
+        const tok = await g.CLOUD.token();
+        await g.fetch((g.ORBIT_API || '') + '/api/relay/result', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ id: job.id, status, text }), signal: AbortSignal.timeout(30000) });
+      } catch (e) { /* the server times out and calls Google itself */ }
+    },
     // First key in X-User-Key, the others (comma separated) in X-User-Keys: the server tries them in turn when one runs out of quota.
     headers() { const k = PK.keys(); if (!k.length) return {}; const h = { 'X-User-Key': k[0] }; if (k.length > 1) h['X-User-Keys'] = k.slice(1).join(','); return h; },
 
@@ -114,8 +155,8 @@
       if (!KEY_RE.test(key)) return { ok: false, msg: ERR.bad_format };
       try {
         const tok = await g.CLOUD.token();
-        const r = await g.fetch((g.ORBIT_API || '') + '/api/byok/test', { method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, 'X-User-Key': key }, body: '{}' });
+        const r = await PK.withRelay(() => g.fetch((g.ORBIT_API || '') + '/api/byok/test', { method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, 'X-User-Key': key }, body: '{}' }), [key]);
         const j = await r.json().catch(() => ({}));
         return r.ok ? { ok: true, msg: 'Key sahi hai. Ab Orbit mein AI check chalega.' } : { ok: false, msg: ERR[j.code] || ERR.busy };
       } catch (e) { return { ok: false, msg: ERR.net }; }

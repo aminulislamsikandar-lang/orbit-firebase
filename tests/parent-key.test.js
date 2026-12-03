@@ -15,7 +15,7 @@ function make(over) {
     location: { origin: 'https://orbit.test' }, ORBIT_API: 'https://api.test', draws: 0, draw() { w.draws++; },
     document: { addEventListener: (type, fn) => { (listeners[type] = listeners[type] || []).push(fn); } },
     CLOUD: { token: async () => { if (o.tokenErr) throw new Error('t'); return 'TOK'; }, consentSet: async d => { log.push('consent ' + d.version); if (o.consent !== 'ok') throw new Error('c'); w.lastConsent = d; } },
-    fetch: async (url, init) => { w.lastFetch = { url, init }; if (o.fetchErr) throw new Error('net'); return { ok: o.fetchRes.ok, json: async () => o.fetchRes.json }; }
+    fetch: async (url, init) => { if (!/\/api\/relay\//.test(url)) w.lastFetch = { url, init }; if (o.fetchErr) throw new Error('net'); return { ok: o.fetchRes.ok, json: async () => o.fetchRes.json }; }
   };
   if (o.noConsentFn) delete w.CLOUD.consentSet;
   new Function('window', src)(w);

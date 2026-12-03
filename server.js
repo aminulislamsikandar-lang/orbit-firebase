@@ -1,6 +1,8 @@
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
+const RELAY = require('./relay-core.js').createRelay();
+setInterval(() => RELAY.prune(), 600000).unref();
 const QUIZ = require('./questions');
 const RECALL = require('./recall-core');
 const CHECK = require('./check-core');   // Apna answer check karo: prompts + parser
@@ -24,6 +26,7 @@ const jsonSmall = express.json({ limit: '10kb' });
 const jsonNarration = express.json({ limit: '128kb' });      // Assamese/Hindi text is 3 bytes per character, so narration text needs more room
 const jsonRec = express.json({ limit: '4.5mb' });               // Bolo "Saath me bolo": the whole recording for the parent (base64, at most 3.2 MB, checked again in bolorec-core.js)
 const jsonAudio = express.json({ limit: '1.5mb' });             // Recall AI voice answer: a short audio clip as base64 (checked again in recall-core.js)
+const jsonRelay = express.json({ limit: '8mb' });               // /api/relay/result: what Google answered, sent back by the student's phone (a spoken answer can be big)
 const jsonPlan = express.json({ limit: '128kb' });             // a video plan with Hindi text is bigger than 10 kb
 const jsonNotes = express.json({ limit: '64kb' });              // a custom question travels with its chapter notes (up to 14000 characters, Assamese is 3 bytes each)
 const NOTES_PATHS = new Set(['/api/read/passage', '/api/answer', '/api/translate', '/api/qtranslate', '/api/more', '/api/fix', '/api/visual', '/api/image']);
@@ -91,7 +94,7 @@ app.use('/api', async (req, res, next) => {
 // Until here nobody has been read: a request without a valid login is answered 401 before any body is parsed (a 4 MB body or broken JSON from
 // a stranger costs the server nothing). Every limit below is unchanged. /csp-report has its own small parser above and needs no login.
 app.use('/api/ask', jsonImage);   // prompt box: a question can carry up to 2 photos / PDFs. The body is read here first; the generic parser below then skips it (body already parsed).
-app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
+app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/relay/result' ? jsonRelay : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
 
 
 // ---- Course lock: a student may use only the one course they chose (Firestore studentCourse/<uid>, see course-lock-core.js) ----
@@ -686,20 +689,23 @@ async function gemini(system, prompt, opts = {}) {
         const left = DEADLINE - Date.now();
         if (left < 4000) break modelLoop;
         try {
-          const r = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-              signal: AbortSignal.timeout(Math.min(opts.reqMs || 15000, left)),   // per-request limit; long outputs (maths videos) pass a bigger reqMs
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: system }] },
-                contents: [{ role: 'user', parts: [...(opts.audio ? [{ inlineData: { mimeType: opts.audio.mime, data: opts.audio.data } }] : []), ...(opts.images || []).map(im => ({ inlineData: { mimeType: im.mime, data: im.data } })), { text: prompt }] }],
-                generationConfig: { temperature: opts.temperature ?? 0.3, maxOutputTokens: opts.maxTokens || 4096, ...(useJson ? { responseMimeType: 'application/json' } : {}) }
-              })
-            }
-          );
-          const j = await r.json().catch(() => ({}));
+          const reqMs = Math.min(opts.reqMs || 15000, left);   // per-request limit; long outputs (maths videos) pass a bigger reqMs
+          const payload = {
+            systemInstruction: { parts: [{ text: system }] },
+            contents: [{ role: 'user', parts: [...(opts.audio ? [{ inlineData: { mimeType: opts.audio.mime, data: opts.audio.data } }] : []), ...(opts.images || []).map(im => ({ inlineData: { mimeType: im.mime, data: im.data } })), { text: prompt }] }],
+            generationConfig: { temperature: opts.temperature ?? 0.3, maxOutputTokens: opts.maxTokens || 4096, ...(useJson ? { responseMimeType: 'application/json' } : {}) }
+          };
+          // A student with a parent key: the PHONE calls Google (the server's IP can be refused by Google). No phone listening: the server calls Google itself.
+          let r, j;
+          const rel = own.length && opts.relayUid ? await RELAY.call(opts.relayUid, { model, keyIdx: own.indexOf(apiKey), body: payload, reqMs }, reqMs + 2000) : null;
+          if (rel) { r = { ok: rel.status >= 200 && rel.status < 300, status: rel.status }; j = rel.j; }
+          else {
+            r = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+              { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(reqMs), body: JSON.stringify(payload) }
+            );
+            j = await r.json().catch(() => ({}));
+          }
           if (r.ok) {
             const text = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
             if (text) { console.log('Gemini ok', model, keyLabel(apiKey), (Date.now() - t0) + 'ms'); return { text }; }
@@ -743,7 +749,7 @@ function failMsg(status) {
 
 // A student whose parent connected a Gemini key (X-User-Key header) pays with that key: it is used for EVERY AI call of the request and is never
 // mixed with the shared keys or the backup providers (gemini() skips them when userKey is set). Everybody else uses the shared keys as before.
-const geminiFor = (req, system, prompt, opts = {}) => gemini(system, prompt, userKeyOf(req) ? { ...opts, userKey: userKeyOf(req), userKeys: userKeysOf(req) } : opts);
+const geminiFor = (req, system, prompt, opts = {}) => gemini(system, prompt, userKeyOf(req) ? { ...opts, userKey: userKeyOf(req), userKeys: userKeysOf(req), relayUid: req.user && req.user.uid } : opts);
 function failMsgFor(req, status) {
   if (!userKeyOf(req)) return failMsg(status);
   if (status === 401 || status === 403) return 'Aapki Gemini key kaam nahi kar rahi (galat ya band ho gayi). Menu > BYOAK mein key dobara lagayein, ya wahan se key hata dein.';
@@ -778,12 +784,24 @@ async function guardAI(req, res) {
 app.get('/api/ping', (req, res) => res.json({ ok: true, upload: process.env.VIDEO_UPLOAD === 'true' && !!B2, maxMb: Math.max(1, parseInt(process.env.VIDEO_MAX_MB || '300', 10) || 300) })); // wakes the sleeping Render server
 app.get('/api/questions', (req, res) => res.json(PUBLIC));
 
+// ---- relay: the student's phone makes the Gemini call (see relay-core.js). Both routes need the normal login (checked above). ----
+app.post('/api/relay/next', async (req, res) => {
+  let closed = false, cancel = null;
+  req.on('close', () => { closed = true; if (cancel) cancel(); });
+  const job = await RELAY.next(req.user.uid, c => { cancel = c; });
+  if (closed) { if (job) RELAY.result(req.user.uid, job.id, 0, ''); return; }   // the phone left: give the job back so the server calls Google itself
+  res.json({ job: job || null });
+});
+app.post('/api/relay/result', (req, res) => {
+  const b = req.body || {};
+  res.json({ ok: RELAY.result(req.user.uid, String(b.id || ''), b.status, b.text) });
+});
 // ---- parent-assisted BYOK: check a key the parent pasted. The key is used once and never stored or logged. ----
 app.post('/api/byok/test', async (req, res) => {
   const k = userKeyOf(req);
   if (!k) return res.status(400).json({ code: 'bad_format' });
   if (limited(rateKey(req))) return res.status(429).json({ code: 'busy' });
-  const r = await gemini('Reply with the single word OK.', 'ping', { userKey: k, maxTokens: 8, budgetMs: 25000, models: MODELS.slice(0, 3) });
+  const r = await gemini('Reply with the single word OK.', 'ping', { userKey: k, relayUid: req.user && req.user.uid, maxTokens: 8, budgetMs: 25000, models: MODELS.slice(0, 3) });
   if (r.text) return res.json({ ok: true });
   const s = r.status;
   res.status(s === 429 ? 429 : 400).json({ code: (s === 400 || s === 401 || s === 403) ? 'invalid' : s === 429 ? 'quota' : 'busy' });
@@ -940,11 +958,16 @@ app.post('/api/tts', async (req, res) => {
   if (!text || !lang) return res.status(400).json({ error: 'Sunane ke liye text ya bhasha sahi nahi hai.' });
   if (aiLimiter.hit(rateKey(req))) return res.status(429).json({ error: 'Thoda ruko, bahut zyada requests. 1 minute baad try karo.' });   // same per-student limit as guardAI
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': userKeyOf(req) }, signal: AbortSignal.timeout(30000),
-      body: JSON.stringify({ contents: [{ parts: [{ text: VOICE.TTS_PROMPT[lang] + ' ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } } } })
-    });
-    const j = await r.json().catch(() => ({}));
+    const ttsBody = { contents: [{ parts: [{ text: VOICE.TTS_PROMPT[lang] + ' ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } } } };
+    const rel = await RELAY.call(req.user.uid, { model: TTS_MODEL, keyIdx: 0, body: ttsBody, reqMs: 30000 }, 32000);   // the phone calls Google when it can (see relay-core.js)
+    let r, j;
+    if (rel) { r = { ok: rel.status >= 200 && rel.status < 300, status: rel.status }; j = rel.j; }
+    else {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': userKeyOf(req) }, signal: AbortSignal.timeout(30000), body: JSON.stringify(ttsBody)
+      });
+      j = await r.json().catch(() => ({}));
+    }
     if (!r.ok) { console.error('Gemini TTS error', r.status, TTS_MODEL, JSON.stringify(j).slice(0, 200)); return res.status(r.status === 401 || r.status === 403 ? 401 : 502).json({ error: r.status === 429 ? 'Parent ki key ki limit poori ho gayi. Thodi der baad try karo.' : r.status === 401 || r.status === 403 ? 'Parent ki Gemini key kaam nahi kar rahi.' : 'AI awaaz abhi nahi ban payi. Baad mein try karo.' }); }
     const data = ((j.candidates || [])[0]?.content?.parts || []).find(p => p.inlineData && p.inlineData.data);
     if (!data) return res.status(502).json({ error: 'AI awaaz abhi nahi ban payi. Baad mein try karo.' });

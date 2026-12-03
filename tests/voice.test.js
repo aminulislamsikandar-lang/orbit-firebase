@@ -62,10 +62,10 @@ const QUIZ = { courses: [{ id: 'c5-sci', class: 5, subject: 'Science', chapters:
 let boloLeft = 2, boloDaily = 40, boloRefunds = 0; const boloQuota = { take: async () => boloLeft-- > 0, refund: async () => { boloRefunds++; } };
 let gCalls = [], gReply = { text: '{}' }, guardOk = true, fetchCalls = [], fetchReply = null, limitedNow = false;
 const mkRes = () => { const r = { code: 200, statusCode: 200, body: null, fin: [], status(c) { r.code = r.statusCode = c; return r; }, json(b) { r.body = b; r.fin.forEach(f => f()); return r; }, on(e, f) { if (e === 'finish') r.fin.push(f); } }; return r; };
-const makeRoutes = () => new Function('app', 'VOICE', 'RECALL', 'QUIZ', 'CUSTOM', 'userKeyOf', 'guardAI', 'geminiFor', 'failMsgFor', 'aiLimiter', 'rateKey', 'BOLO_QUOTA', 'BOLO_FREE_DAILY', 'fetch', 'AbortSignal', 'process', 'console', 'Buffer', block)(
+const makeRoutes = () => new Function('app', 'VOICE', 'RECALL', 'QUIZ', 'CUSTOM', 'userKeyOf', 'guardAI', 'geminiFor', 'failMsgFor', 'aiLimiter', 'rateKey', 'BOLO_QUOTA', 'BOLO_FREE_DAILY', 'fetch', 'AbortSignal', 'process', 'console', 'Buffer', 'RELAY', block)(
   app, V, RECALL, QUIZ, CUSTOM, req => String(req.headers['x-user-key'] || ''), (req, res) => { if (!guardOk) { res.status(429).json({ error: 'slow' }); return false; } return true; },
   async (req, system, prompt, opts) => { gCalls.push({ system, prompt, opts }); return gReply; }, (req, s) => 'AI error ' + s, { hit: () => limitedNow }, () => 'k', boloQuota, boloDaily,
-  async (url, o) => { fetchCalls.push({ url, o }); return fetchReply; }, { timeout: () => undefined }, { env: {} }, { error() {} }, Buffer);
+  async (url, o) => { fetchCalls.push({ url, o }); return fetchReply; }, { timeout: () => undefined }, { env: {} }, { error() {} }, Buffer, { call: async () => null });   // RELAY: no phone listening, so the route calls Google itself
 makeRoutes();
 const KEY = 'AIza' + 'k'.repeat(30);
 const call = async (p, body, key = KEY) => { const rs = mkRes(); await routes[p]({ body, headers: key ? { 'x-user-key': key } : {}, user: { uid: 'stu1' } }, rs); return rs; };

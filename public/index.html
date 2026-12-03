@@ -1442,7 +1442,8 @@ if(!navigator.onLine)throw new Error(L4(M_NEEDNET));
  const tok=window.CLOUD?await window.CLOUD.token():null;
  if(!tok)throw new Error('Pehle Google se log in karo (menu → Log in).');
  await wake();
- const r=await fetch((window.ORBIT_API||'')+path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok,...(window.PARENT_KEY?PARENT_KEY.headers():{})},body:JSON.stringify(body),signal:AbortSignal.timeout(90000)});
+ const go=()=>fetch((window.ORBIT_API||'')+path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok,...(window.PARENT_KEY?PARENT_KEY.headers():{})},body:JSON.stringify(body),signal:AbortSignal.timeout(90000)});
+ const r=await(window.PARENT_KEY&&PARENT_KEY.withRelay?PARENT_KEY.withRelay(go):go());   // with a parent key the phone makes the Gemini call (relay), not the server
  const j=await r.json().catch(()=>({}));
  if(!r.ok){
   // A used-up daily limit comes as code 'limit_reached': show the friendly message in the student's language (Settings > default translation language).
