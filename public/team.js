@@ -9,7 +9,7 @@
   ];
   var PEOPLE = null;
   try { PEOPLE = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
-  var mvMode = false, vidMode = false, repMode = false, fails = 0, lockedUntil = 0, editing = null, formMsg = '', pendingPhoto = null;
+  var mvMode = false, vidMode = false, repMode = false, stuMode = false, fails = 0, lockedUntil = 0, editing = null, formMsg = '', pendingPhoto = null;
 
   var css = document.createElement('style');
   css.textContent =
@@ -123,8 +123,43 @@
       img.src = url;
     });
   }
-  function closeAdmin() { mvMode = false; vidMode = false; repMode = false; var o = document.getElementById('tm-ov'); if (o) o.remove(); editing = null; formMsg = ''; pendingPhoto = null; }
-  function openAdmin() { mvMode = false; vidMode = false; repMode = false; editing = null; formMsg = ''; pendingPhoto = null; paint(); }
+  function closeAdmin() { mvMode = false; vidMode = false; repMode = false; stuMode = false; var o = document.getElementById('tm-ov'); if (o) o.remove(); editing = null; formMsg = ''; pendingPhoto = null; }
+  function openAdmin() { mvMode = false; vidMode = false; repMode = false; stuMode = false; editing = null; formMsg = ''; pendingPhoto = null; paint(); }
+  // Students: name + phone each student typed after login (collection studentProfiles, admin reads all). DOM calls only (no innerHTML).
+  function mountStudents(box) {
+    var P = window.CLOUD && window.CLOUD.profile;
+    if (!P || !P.list) { box.textContent = 'Cloud load nahi hua. Page refresh karo.'; return; }
+    var all = [], q = '';
+    var info = document.createElement('div'); info.style.cssText = 'color:var(--mut);font-size:14px;margin:0 0 8px'; info.textContent = 'Load ho raha hai...';
+    var inp = document.createElement('input'); inp.type = 'search'; inp.placeholder = 'Naam ya number se dhundo'; inp.setAttribute('aria-label', 'Student dhundo');
+    inp.style.cssText = 'width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--card);color:var(--tx);margin:0 0 10px';
+    var list = document.createElement('div');
+    box.textContent = ''; box.appendChild(info); box.appendChild(inp); box.appendChild(list);
+    function draw() {
+      var t = q.toLowerCase().trim();
+      var a = all.filter(function (x) { return !t || String(x.name || '').toLowerCase().indexOf(t) >= 0 || String(x.phone || '').indexOf(t) >= 0; });
+      info.textContent = a.length + ' student' + (t ? ' (' + all.length + ' me se)' : '');
+      list.textContent = '';
+      a.forEach(function (x) {
+        var row = document.createElement('div'); row.className = 'tm-row';
+        var tx = document.createElement('div'); tx.className = 'tm-t';
+        var nm = document.createElement('b'); nm.textContent = x.name || '(naam nahi)';
+        var sp = document.createElement('span');
+        var ph = document.createElement('a'); ph.textContent = x.phone || ''; ph.href = 'tel:+91' + encodeURIComponent(x.phone || ''); ph.style.color = 'var(--tx)';
+        sp.appendChild(ph); if (x.at) sp.appendChild(document.createTextNode(' \u00b7 ' + new Date(x.at).toLocaleDateString()));
+        tx.appendChild(nm); tx.appendChild(sp);
+        var del = document.createElement('button'); del.className = 'tm-b2'; del.textContent = 'Hatao';
+        del.addEventListener('click', function () {
+          if (!window.confirm((x.name || 'Is student') + ' ka naam aur number hata dein?')) return;
+          del.disabled = true;
+          P.remove(x.uid).then(function () { all = all.filter(function (y) { return y.uid !== x.uid; }); draw(); }).catch(function () { del.disabled = false; info.textContent = 'Hata nahi paya. Dobara try karo.'; });
+        });
+        row.appendChild(tx); row.appendChild(del); list.appendChild(row);
+      });
+    }
+    inp.addEventListener('input', function () { q = inp.value; draw(); });
+    P.list().then(function (a) { all = a; draw(); }).catch(function () { info.textContent = 'Students load nahi hue. Admin Google account se login karke dobara try karo.'; });
+  }
   function paint() {
     var o = document.getElementById('tm-ov');
     if (!o) { o = document.createElement('div'); o.id = 'tm-ov'; o.className = 'tm-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.appendChild(o); }
@@ -139,6 +174,18 @@
       rin.appendChild(rtop); rin.appendChild(rbox); o.appendChild(rin);
       if (window.REPORT && window.CLOUD && window.CLOUD.reports) window.REPORT.mountAdmin(rbox, window.CLOUD.reports);
       else rbox.textContent = 'Cloud load nahi hua. Page refresh karo.';
+      return;
+    }
+    if (stuMode) {
+      o.textContent = '';
+      var sin = document.createElement('div'); sin.className = 'tm-in';
+      var stop = document.createElement('div'); stop.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+      var sh = document.createElement('h2'); sh.textContent = 'Students';
+      var sb = document.createElement('button'); sb.className = 'tm-b2'; sb.setAttribute('data-tact', 'stuback'); sb.textContent = 'Back';
+      stop.appendChild(sh); stop.appendChild(sb);
+      var sbox = document.createElement('div'); sbox.id = 'tm-stu';
+      sin.appendChild(stop); sin.appendChild(sbox); o.appendChild(sin);
+      mountStudents(sbox);
       return;
     }
     if (vidMode) {
@@ -171,7 +218,7 @@
       var qvOn = !!(window.QVideo && window.QVideo.active());
       h += '<div style="margin:0 0 14px"><button class="btn" data-tact="qvmode" style="margin:0">' + (qvOn ? 'Admin mode OFF karo' : 'Admin mode ON karo') + '</button>' +
         '<div style="font-size:13px;color:var(--mut);margin-top:6px">' + (qvOn ? 'Abhi ON hai: question ke 3 dots me Add video dikhta hai.' : 'ON karke app normal user jaise use karo; question ke 3 dots me Add video milega.') + '</div></div>';
-      h += '<button class="btn" data-tact="add" style="margin:0 0 8px">+ Add person</button> <button class="tm-b2" data-tact="mv">Math Video</button> <button class="tm-b2" data-tact="vid">Videos</button> <button class="tm-b2" data-tact="rep">Reports</button>';
+      h += '<button class="btn" data-tact="add" style="margin:0 0 8px">+ Add person</button> <button class="tm-b2" data-tact="mv">Math Video</button> <button class="tm-b2" data-tact="vid">Videos</button> <button class="tm-b2" data-tact="rep">Reports</button> <button class="tm-b2" data-tact="stu">Students</button>';
       all().sort(function (a, b) { return String(a.group).localeCompare(String(b.group)) || (a.order || 0) - (b.order || 0); }).forEach(function (p) {
         h += '<div class="tm-row">' + av(p) + '<div class="tm-t"><b>' + esc(p.name) + '</b><span>' + (p.group === 'faculty' ? 'Faculty' : 'Developer') + ' · ' + esc(p.role) + '</span></div>' +
           '<button class="tm-b2" data-tact="edit" data-id="' + esc(p.id) + '">Edit</button> <button class="tm-b2" data-tact="del" data-id="' + esc(p.id) + '">Delete</button></div>';
@@ -203,6 +250,8 @@
     else if (a === 'vidback') { vidMode = false; paint(); }
     else if (a === 'rep') { repMode = true; paint(); }
     else if (a === 'repback') { repMode = false; paint(); }
+    else if (a === 'stu') { stuMode = true; paint(); }
+    else if (a === 'stuback') { stuMode = false; paint(); }
     else if (a === 'qvmode') {
       var Q = window.QVideo;
       if (!Q) { formMsg = 'Admin mode load nahi hua. Page refresh karo.'; paint(); }
