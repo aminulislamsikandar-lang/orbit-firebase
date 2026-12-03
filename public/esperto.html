@@ -288,7 +288,8 @@ function setStatus(t){$('status').textContent=t}
 // What the child sees (Assamese). Colours: connecting orange, thinking yellow, listening GREEN (child's turn), speaking blue, muted grey.
 const TXT={idle:'মাইক টিপা আৰু Esperto ৰ লগত কথা পাতা',connecting:'অলপ ৰ\'বা…',listening:'এতিয়া ক\'বা!',thinking:'মই ভাবি আছোঁ…',speaking:'শুনা…',muted:'মাইক বন্ধ আছে',
   nudge:'ক\'বা, মই শুনি আছোঁ',slow:'ইণ্টাৰনেট লেহেমীয়া। অলপ ৰ\'বা বা আকৌ টিপা।'};
-const WAIT_MS=2500,NUDGE_MS=10000;   // green stays through short pauses; yellow only if the child finished and Esperto is slow; nudge after 10 s of silence
+const WAIT_MS=2500,NUDGE_MS=10000,BARGE_RMS=0.12;   // BARGE_RMS: mic level needed to interrupt Esperto while it talks (raise it if Esperto still cuts itself off, lower it if the child cannot interrupt)
+   // green stays through short pauses; yellow only if the child finished and Esperto is slow; nudge after 10 s of silence
 
 /* ---------- Live session ---------- */
 let ws=null,micStream=null,inCtx=null,outCtx=null,workletNode=null,analyser=null,analyserBuf=null;
@@ -317,13 +318,16 @@ async function startSession(){
   if(!window.isSecureContext||!navigator.mediaDevices){setStatus('Mic needs https or localhost');return}
   connecting=true;connectAt=performance.now();awaitGreeting=false;listenSince=0;nudgeUntil=0;tingDone=false;nudged=false;heardSinceReply=false;
   updateMicUI();setStatus(TXT.connecting);
+  // Make and resume both audio contexts NOW, inside the tap. After the mic-permission await the tap no longer counts on phones,
+  // and a context made later can stay suspended: Esperto then talks but nothing is heard.
+  const AC=window.AudioContext||window.webkitAudioContext;
+  try{inCtx=new AC();outCtx=new AC({sampleRate:24000});inCtx.resume();outCtx.resume()}catch(e){connecting=false;updateMicUI();setStatus('Audio is not available in this browser');return}
   try{
     micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  }catch(e){connecting=false;updateMicUI();setStatus('Mic permission blocked');return}
-
-  const AC=window.AudioContext||window.webkitAudioContext;
-  inCtx=new AC();outCtx=new AC({sampleRate:24000});
-  await inCtx.resume();await outCtx.resume();
+  }catch(e){connecting=false;try{inCtx&&inCtx.close()}catch(_){}try{outCtx&&outCtx.close()}catch(_){}inCtx=outCtx=null;updateMicUI();setStatus('Mic permission blocked');return}
+  if(!inCtx||!outCtx){return}   // the student pressed stop while the permission box was open
+  try{await inCtx.resume();await outCtx.resume()}catch(e){}
+  console.log('[esperto] audio contexts',inCtx.state,outCtx.state);
   analyser=outCtx.createAnalyser();analyser.fftSize=512;analyserBuf=new Uint8Array(analyser.fftSize);
   analyser.connect(outCtx.destination);
 
@@ -335,7 +339,11 @@ async function startSession(){
       const{pcm,rms}=e.data;
       micLevel=Math.min(1,rms*8);
       if(rms>0.02){lastVoice=performance.now();heardSinceReply=true}
-      if(connected&&!muted&&ws&&ws.readyState===1){
+      // Half-duplex: while Esperto talks (and 0.4 s after), only a clearly loud voice goes through. Before this, Esperto's own voice
+      // coming back through the speaker reached Google as 'the child is speaking' and cut Esperto off (the greeting often vanished).
+      const talking=!!outCtx&&outCtx.currentTime<nextStart+0.4;
+      const gate=(awaitGreeting&&performance.now()-greetAt<9000)?1:(talking?BARGE_RMS:0);   // greeting: nothing goes to Google, but never longer than 9 s
+      if(connected&&!muted&&ws&&ws.readyState===1&&rms>=gate){
         ws.send(JSON.stringify({realtimeInput:{audio:{data:bytesToB64(new Uint8Array(pcm)),mimeType:'audio/pcm;rate=16000'}}}));
       }
     };
@@ -347,6 +355,7 @@ async function startSession(){
     ws.send(JSON.stringify({setup:{
       model:'models/'+store.get('model','gemini-3.1-flash-live-preview'),
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice','Kore')}}}},
+      realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW'}},
       systemInstruction:{parts:[{text:buildPrompt()}]},
       inputAudioTranscription:{},outputAudioTranscription:{},
       tools:[{functionDeclarations:[{name:'show_on_board',description:'Show a short title and 1 to 8 short lines (steps, formula, sum or key words) on the student screen while you explain by voice.',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},lines:{type:'ARRAY',items:{type:'STRING'}}},required:['lines']}}]}]
@@ -366,7 +375,7 @@ async function startSession(){
       ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:{result:'ok'}}]}}));
     });return}
     const sc=msg.serverContent;if(!sc)return;
-    if(sc.interrupted){stopPlayback();curBot=null}
+    if(sc.interrupted){console.log('[esperto] interrupted by server; mic level',micLevel.toFixed(2),'since greeting',Math.round(performance.now()-greetAt)+'ms');stopPlayback();curBot=null}
     if(sc.modelTurn&&sc.modelTurn.parts){
       sc.modelTurn.parts.forEach(p=>{if(p.inlineData&&p.inlineData.data)playChunk(p.inlineData.data)});
     }
@@ -390,6 +399,7 @@ function fail(m){endSession(m)}
 
 function playChunk(b64){
   if(!outCtx)return;
+  if(outCtx.state==='suspended')outCtx.resume().catch(()=>{});
   const u8=b64ToBytes(b64),n=u8.length>>1,f=new Float32Array(n),dv=new DataView(u8.buffer);
   for(let i=0;i<n;i++)f[i]=dv.getInt16(i*2,true)/32768;
   const buf=outCtx.createBuffer(1,n,24000);buf.copyToChannel(f,0);
