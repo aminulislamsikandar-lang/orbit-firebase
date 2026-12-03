@@ -708,12 +708,12 @@ async function gemini(system, prompt, opts = {}) {
           }
           if (r.ok) {
             const text = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-            if (text) { console.log('Gemini ok', model, keyLabel(apiKey), (Date.now() - t0) + 'ms'); return { text }; }
+            if (text) { console.log('Gemini ok', model, keyLabel(apiKey), rel ? 'via-phone' : 'via-server', (Date.now() - t0) + 'ms'); return { text }; }
             console.error('Gemini empty answer', model);
             break;
           }
           lastStatus = r.status;
-          console.error('Gemini error', r.status, model, keyLabel(apiKey), JSON.stringify(j).slice(0, 300));
+          console.error('Gemini error', r.status, model, keyLabel(apiKey), rel ? 'via-phone' : 'via-server', JSON.stringify(j).slice(0, 300));
           // The student's own key is wrong or switched off: stop at once (the other models would say the same). 401 = "your key does not work".
           // With several own keys a dead key only moves on to the next one; the call fails only when the LAST key is dead too.
           if (own.length && (r.status === 401 || r.status === 403 || (r.status === 400 && /API_KEY_INVALID|API key not valid/i.test(JSON.stringify(j))))) { if (ki < order.length - 1) break; return { status: 401 }; }
