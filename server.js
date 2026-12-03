@@ -888,7 +888,7 @@ app.post('/api/practice', async (req, res) => {
   if (!hit) return res.status(400).json({ error: 'Chapter sahi nahi hai.' });
   if (!RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye chapter abhi available nahi hai (coming soon). Koi aur chapter chuno.' });
   if (!(await guardAI(req, res))) return;
-  const out = await PRACTICE.generate({ course: hit.course, ch: hit.ch, level: b.level, seen: b.seen, ask: (sys, prompt) => geminiFor(req, sys, prompt, { json: true, temperature: 0.6, maxTokens: 1800, reqMs: 30000, budgetMs: 45000 }) });
+  const out = await PRACTICE.generate({ course: hit.course, ch: hit.ch, level: b.level, seen: b.seen, ask: (sys, prompt) => geminiFor(req, sys, prompt, { json: true, temperature: 0.6, maxTokens: 4000, reqMs: 40000, budgetMs: 58000 }) });   // same room as the admin quiz (4000): 3 questions + the model's own thinking did not fit in 1800 and came back empty
   if (out.ok) return res.json({ item: out.item });
   const msg = { notes_short: 'Is chapter ke notes abhi bahut kam hain, isliye AI sawaal nahi ban sakta.', repeat: 'AI ne purana sawaal hi diya. Dobara dabao.', too_few: 'AI ka sawaal jaanch mein pass nahi hua. Dobara dabao.', bad_json: 'AI ka jawab samajh nahi aaya. Dobara dabao.' }[out.code];
   res.status(out.code === 'notes_short' ? 400 : 502).json({ error: msg || failMsgFor(req, out.status) });
