@@ -38,7 +38,7 @@
     [/questions\.json$|\/api\/questions\b/, 'qs'], [/\/api\/image\b/, 'img'], [/free-notes\.json$/, 'notes']];
   const labelFor = p => { for (const x of LABELS) if (x[0].test(p)) return x[1]; return 'load'; };
   // background calls the student never waits for
-  const QUIET = /\/api\/ping$|analytics|beacon|\/api\/(track|event|log)\b/;
+  const QUIET = /\/api\/ping$|\/api\/relay\/|analytics|beacon|\/api\/(track|event|log)\b/;
 
   const E = new Map();   // id -> { key, text, t0, kill }
   let seq = 0, tick = 0, bar = null, pill = null, txt = null, shown = false, lastText = '';
