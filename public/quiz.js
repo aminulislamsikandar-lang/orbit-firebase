@@ -202,6 +202,12 @@
       load(c, ch);
       return studentCard() + (isAdmin() ? adminCard(c, ch) : '');
     },
+    // The chapter page no longer draws the quiz card (it moved to the Practice page), but the book menu still needs the approved quizzes: load them quietly.
+    prefetch(c, ch) {
+      if (!c || !ch || c.custom || !uid()) return;
+      g.__quizCtx = { c, ch };
+      load(c, ch);
+    },
     // For the chapter menu (public/chmenu.js), read only: do the approved quizzes of this chapter exist, and their playable questions with the level of each.
     status(c, ch) {
       if (!c || !ch || c.custom || !uid()) return { s: 'none', n: 0 };

@@ -122,9 +122,9 @@ body.pbx-on #app{padding-bottom:120px}
   function context() {
     const o = {};
     try {
-      if ((NAV.page === 'chapter' || NAV.page === 'index') && typeof courseOf === 'function') {
+      if ((NAV.page === 'chapter' || NAV.page === 'index' || /^ch(videos|practice|test)$/.test(NAV.page)) && typeof courseOf === 'function') {
         const c = courseOf(NAV.cls, NAV.sub, NAV.med);
-        if (c && !c.custom) { o.course = c.id; if (NAV.page === 'chapter' && NAV.ch != null) o.ch = NAV.ch; }
+        if (c && !c.custom) { o.course = c.id; if (NAV.page !== 'index' && NAV.ch != null) o.ch = NAV.ch; }
       }
     } catch (e) { /* no context: the server uses the class the student chose */ }
     return o;

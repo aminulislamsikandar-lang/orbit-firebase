@@ -167,6 +167,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 </div>
 
 <script src="/three.min.js"></script>
+<script src="/esperto-syllabus.js"></script>
 <script src="/esperto-data.js"></script>
 <script>
 (function(){
@@ -242,19 +243,20 @@ function showWelcome(){
 /* ---------- tutor prompt (English) ---------- */
 function buildPrompt(){
   const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra',''),pack=findPack();
+  const langRule=lang==='auto'
+    ?'Reply in the language the student speaks (Assamese, Hindi, Bengali or English). If unclear, use simple Hindi or English.'
+    :'Speak in '+lang+'. Keep other languages only for technical words.';
   if(pack){
     return [
-      'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a young school student.',
+      'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a '+(pack.generic?'school':'young school')+' student.',
       pack.prompt(studentName(pack)),
+      pack.generic?langRule:'',
       'Use the show_on_board tool to show key words and answer points while you talk.',
       'If the student shares a photo, read the question in it and guide her step by step.',
       'Politely refuse unsafe, adult or off-topic requests and bring the student back to the lesson.',
       extra?('Extra instructions from the app owner: '+extra):''
     ].filter(Boolean).join('\n');
   }
-  const langRule=lang==='auto'
-    ?'Reply in the language the student speaks (Assamese, Hindi, Bengali or English). If unclear, use simple Hindi or English.'
-    :'Speak in '+lang+'. Keep other languages only for technical words.';
   return [
     'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a school student.',
     'Student: Class '+cls+', subject '+sub+', Assam board (SEBA) syllabus.',

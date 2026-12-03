@@ -9,6 +9,7 @@ const LEVELS = require('./levels-core');   // class bands + Kahani / Example pro
 const QZ = require('./quiz-core');         // AI quiz from chapter notes (admin only)
 const CUSTOM = require('./custom-core');
 const VOICE = require('./voice-core.js');
+const PRACTICE = require('./practice-core.js');   // the Practice page's "AI se sawaal banao": one MCQ at a time, BYOAK only
 const { securityHeaders, rateKey, createLimiter, cspReport } = require('./security');
 
 const app = express();
@@ -877,6 +878,20 @@ app.post('/api/read/evaluate', async (req, res) => {
   const out = r.text ? VOICE.parseRead(r.text, p.text) : null;
   if (!out) return res.status(502).json({ error: r.text ? 'AI ka jawab samajh nahi aaya. Dobara padh kar try karo.' : failMsgFor(req, r.status) });
   res.json({ ...out, passage: p.text });
+});
+
+// ---- Practice page: ONE AI multiple-choice question from the chapter's notes. Only for accounts with the parent's Gemini key (the parent pays the AI); nothing is stored here. ----
+app.post('/api/practice', async (req, res) => {
+  const b = req.body || {};
+  if (!userKeyOf(req)) return res.status(403).json({ code: 'need_parent_key', error: 'AI se practice sawaal ke liye BYOAK mein parent ki Gemini key lagani hogi.' });
+  const hit = RECALL.findChapter(QUIZ, String(b.course || ''), b.ch);
+  if (!hit) return res.status(400).json({ error: 'Chapter sahi nahi hai.' });
+  if (!RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye chapter abhi available nahi hai (coming soon). Koi aur chapter chuno.' });
+  if (!(await guardAI(req, res))) return;
+  const out = await PRACTICE.generate({ course: hit.course, ch: hit.ch, level: b.level, seen: b.seen, ask: (sys, prompt) => geminiFor(req, sys, prompt, { json: true, temperature: 0.6, maxTokens: 1800, reqMs: 30000, budgetMs: 45000 }) });
+  if (out.ok) return res.json({ item: out.item });
+  const msg = { notes_short: 'Is chapter ke notes abhi bahut kam hain, isliye AI sawaal nahi ban sakta.', repeat: 'AI ne purana sawaal hi diya. Dobara dabao.', too_few: 'AI ka sawaal jaanch mein pass nahi hua. Dobara dabao.', bad_json: 'AI ka jawab samajh nahi aaya. Dobara dabao.' }[out.code];
+  res.status(out.code === 'notes_short' ? 400 : 502).json({ error: msg || failMsgFor(req, out.status) });
 });
 
 app.post('/api/talk/turn', async (req, res) => {

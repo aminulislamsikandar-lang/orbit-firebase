@@ -95,4 +95,41 @@
       }
     }
   ];
+
+  // Generic packs: one per class + subject found in window.ESPERTO_SYLLABUS (public/esperto-syllabus.js, written by build-questions.js from the
+  // course files). They teach the syllabus: chapter list, kind (poem, story, lesson...) and the exercise questions of every chapter.
+  // They do NOT contain the hidden chapter notes / answer keys, so Esperto teaches from its own knowledge and says so when it is unsure.
+  function syllabusPrompt(cls, subject, books, name) {
+    var lines = [
+      'Student: Class ' + cls + ', subject ' + subject + ', Assam board (SEBA) syllabus.' + (name ? ' The student is called ' + name + '; use the name now and then.' : ''),
+      'Below is the list of chapters of the Class ' + cls + ' ' + subject + ' textbook(s) with the exercise questions of each chapter. Treat this list as the truth about which chapter is which.',
+      '- When the student asks about a chapter by number, by name or as "first chapter", "last chapter" and so on, answer from this list. Chapter numbers follow this list.',
+      '- Use the chapter title, its kind and its exercise questions to understand what the chapter is about, then teach it from your own knowledge of that topic in simple words for a Class ' + cls + ' student.',
+      '- Never invent lines of a poem or story, dates, names or numbers. If you are not sure what the book says, say so and ask the student to read the page or ask the teacher.',
+      '- For an exercise question, give a hint first. Give the full answer only when the student is stuck or asks again. Check understanding with one small question.',
+      '- Keep answers short (3 to 5 spoken sentences). Everyday examples. Say maths in spoken words.'
+    ];
+    books.forEach(function (b) {
+      lines.push('');
+      lines.push('TEXTBOOK (' + b.medium + ' medium):');
+      b.chapters.forEach(function (c) {
+        var head = c.no + '. ' + c.title + (c.kind || c.author ? ' (' + [c.kind, c.author].filter(Boolean).join(', ') + ')' : '');
+        lines.push(head);
+        if (c.questions && c.questions.length) lines.push('   Exercise: ' + c.questions.slice(0, 5).join(' | '));
+      });
+    });
+    return lines.join('\n');
+  }
+  var SYL = window.ESPERTO_SYLLABUS || {};
+  Object.keys(SYL).forEach(function (cls) {
+    Object.keys(SYL[cls]).forEach(function (subject) {
+      var books = SYL[cls][subject];
+      if ((window.ESPERTO_PACKS || []).some(function (p) { return p.cls === cls && p.subject === subject; })) return;   // a hand-made pack wins
+      window.ESPERTO_PACKS.push({
+        id: 'c' + cls + '-' + subject.toLowerCase().replace(/\s+/g, '-') + '-syllabus',
+        cls: cls, subject: subject, generic: true,   // generic: the page adds its language rule
+        prompt: function (name) { return syllabusPrompt(cls, subject, books, name); }
+      });
+    });
+  });
 })();

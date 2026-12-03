@@ -357,6 +357,7 @@ const clsLabel=n=>CATALOG.classLabel?CATALOG.classLabel(n):'Class '+n;   // Clas
 const orgOf=id=>CATALOG.groups.flatMap(g=>g.items).find(o=>o.id===id);
 function pickList(org,cls,med){return((CATALOG.content[org]||{})[cls]||[]).map(([id,name])=>{const c=DATA&&DATA.courses.find(x=>x.id===id);return c&&(!med||(c.medium||'English')===med)?{c,name:name||c.subject}:null}).filter(Boolean)}
 const cTitle=c=>{for(const o in CATALOG.content)for(const k in CATALOG.content[o])for(const [id,n] of CATALOG.content[o][k])if(id===c.id&&n)return n;return c.subject};
+const CHSUB=['chvideos','chpractice','chtest'];   // the pages the chapter's book menu opens: Videos, Practice, Test (public/chmenu.js, chpractice.js)
 let NAV={page:'home'},LOCKED=null;
 try{
  const n=JSON.parse(localStorage.getItem(NKEY)||'null');
@@ -537,14 +538,14 @@ function setData(d){
 function fixNav(){
  if(COURSE){   // a locked student never leaves their own school/class/medium (or, with own courses, their own custom courses)
   if(COURSE.own){if(NAV.page!=='home'&&!isCustomOrg(NAV.org))NAV={page:'home'}}
-  else if(NAV.page==='pick'||(['index','chapter','video'].includes(NAV.page)&&(NAV.org!==COURSE.org||NAV.med!==COURSE.med||NAV.cls!==COURSE.cls)))NAV={page:'home'}
+  else if(NAV.page==='pick'||(['index','chapter','video',...CHSUB].includes(NAV.page)&&(NAV.org!==COURSE.org||NAV.med!==COURSE.med||NAV.cls!==COURSE.cls)))NAV={page:'home'}
  }
  if(NAV.page==='home')return;
- if(!['pick','index','chapter','video'].includes(NAV.page)||!orgOf(NAV.org)){NAV={page:'home'};return}
+ if(!['pick','index','chapter','video',...CHSUB].includes(NAV.page)||!orgOf(NAV.org)){NAV={page:'home'};return}
  if(NAV.page==='pick')return;
  const c=courseOf(NAV.cls,NAV.sub,NAV.med);
  if(!c){NAV={page:'pick',org:NAV.org};return}
- if(NAV.page==='chapter'||NAV.page==='video'){const ch=c.chapters.find(x=>x.no===NAV.ch);if(!ch||isLocked(ch))NAV={page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub}
+ if(NAV.page==='chapter'||NAV.page==='video'||CHSUB.includes(NAV.page)){const ch=c.chapters.find(x=>x.no===NAV.ch);if(!ch||isLocked(ch))NAV={page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub}
   else if(NAV.page==='video'&&typeof NAV.v!=='string')NAV=chapterNav()}
 }
 const chapterNav=()=>({page:'chapter',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub,ch:NAV.ch});   // from the video page back to its chapter
@@ -893,6 +894,28 @@ function chMenuHTML(c,ch){
  const adm=window.QVideo&&window.QVideo.active()?chAdminVids(c,ch).map(v=>({id:v.id,title:v.title})):null;   // admin mode: the chapter videos this admin can add to / remove
  return CHMENU.render(c,ch,{vids,qn,low:lowData(),adm});
 }
+// ---- the three pages the book menu opens (NAV.page chvideos / chpractice / chtest). Back goes to the chapter. ----
+function chSubTop(c,ch,what){
+ const lab=ch.no===0?esc(ch.title):`Chapter ${ch.no}`;
+ return `<div class="exrow">${backHTML(ch.no===0?'Revision':`Chapter ${ch.no}`)}</div>`+head1(`${ch.no===0?ch.title:'Chapter '+ch.no}: ${what}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}${ch.no===0?'':' · '+esc(ch.title)}</div>`;
+}
+function chVideosPageHTML(c,ch){
+ const list=chVideos(c,ch),qn=VIDEOS.filter(v=>v.qid&&IDX[v.qid]&&IDX[v.qid].course.id===c.id&&IDX[v.qid].ch.no===ch.no).length;
+ const adm=window.QVideo&&window.QVideo.active()?chAdminVids(c,ch).map(v=>({id:v.id,title:v.title})):null;   // admin mode: add a chapter video here, remove the ones this admin may remove
+ let body;
+ if(lowData())body=`<div class="vid"><p class="mut">${esc(L4(M_LOWDATA))}</p></div>`;
+ else if(list.length)body=`<div class="vid"><h2 class="sec">Video lessons</h2>${videoRowsHTML(list)}</div>`;
+ else body='<p class="mut" style="margin-top:18px">Abhi is chapter ke video nahi hain.</p>';
+ return chSubTop(c,ch,'Videos')+(window.CHMENU?CHMENU.videosAdminHTML(adm):'')+body+(qn?`<p class="mut" style="margin-top:14px">${qn} sawaal ke video sawaal ke neeche hain (chapter page par).</p>`:'');
+}
+function chPracticePageHTML(c,ch){
+ return chSubTop(c,ch,'Practice')+(window.CHPRACTICE?CHPRACTICE.pageHTML(c,ch):'')+(window.QUIZ?QUIZ.chapterHTML(c,ch):'');
+}
+function chTestPageHTML(c,ch){
+ return chSubTop(c,ch,'Test')+(window.CHMENU?CHMENU.testPageHTML(c,ch):'');
+}
+window.orbitChPage=()=>NAV.page;
+window.orbitChGo=p=>{if(!CHSUB.includes(p)||!(NAV.page==='chapter'||CHSUB.includes(NAV.page)))return;if(window.CHMENU)CHMENU.close();navTo({...chapterNav(),page:p})};
 const head1=t=>`<h1 style="font-size:26px;margin-top:10px">${esc(t)}</h1>`;
 function navHTML(){
  const d=DATA;
@@ -924,8 +947,11 @@ function navHTML(){
  }
  const ch=c.chapters.find(x=>x.no===NAV.ch);
  if(NAV.page==='video')return videoPageHTML(c,ch);
+ if(NAV.page==='chvideos')return chVideosPageHTML(c,ch);
+ if(NAV.page==='chpractice')return chPracticePageHTML(c,ch);
+ if(NAV.page==='chtest')return chTestPageHTML(c,ch);
  const EXH=exNavHTML(c,ch),CMH=chMenuHTML(c,ch);
- return `<div class="exrow">${backHTML('Chapters')}<span class="exbtns">${CMH.btn}${EXH.btn}</span></div>${EXH.panel}${CMH.panel}`+head1(ch.no===0?ch.title:`Chapter ${ch.no}: ${ch.title}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>`+lessonHTML(c,ch)+videosHTML(c,ch)+(window.QUIZ?QUIZ.chapterHTML(c,ch):'')+listHTML(()=>true,'',[{c,ch}],false)+`<p class="mut" style="margin-top:28px">AI se kabhi galti ho sakti hai. Exam se pehle apni kitab se check kar lo.</p>`;
+ return `<div class="exrow">${backHTML('Chapters')}<span class="exbtns">${CMH.btn}${EXH.btn}</span></div>${EXH.panel}${CMH.panel}`+head1(ch.no===0?ch.title:`Chapter ${ch.no}: ${ch.title}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>`+lessonHTML(c,ch)+(CMH.btn?(window.QUIZ&&QUIZ.prefetch?(QUIZ.prefetch(c,ch),''):''):videosHTML(c,ch)+(window.QUIZ?QUIZ.chapterHTML(c,ch):''))+listHTML(()=>true,'',[{c,ch}],false)+`<p class="mut" style="margin-top:28px">AI se kabhi galti ho sakti hai. Exam se pehle apni kitab se check kar lo.</p>`;
 }
 function settingsHTML(){
  const chips=(list,cur,act)=>`<div class="chips" role="group">${list.map(([k,n])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${n}</button>`).join('')}</div>`;
@@ -1047,15 +1073,15 @@ const onVideoPage=id=>VIEW==='home'&&NAV.page==='video'&&NAV.v===id;
 const isLesson=id=>!!(window.LESSON_VIDEOS&&LESSON_VIDEOS.byId(id));
 function vpReset(id){const s=VID[id];if(s){delete s.url;s.err='';s.sub=false}delete VPERR[id];VPH=null;VPAUTO=''}
 function openVideoPage(id){
- if(NAV.page!=='chapter'&&NAV.page!=='video')return;
- const n={...chapterNav(),page:'video',v:id};
+ if(NAV.page!=='chapter'&&NAV.page!=='video'&&NAV.page!=='chvideos')return;
+ const n={...chapterNav(),page:'video',v:id},from=NAV.page==='chvideos'?'chvideos':NAV.page==='video'?NAV.from:'';if(from)n.from=from;   // opened from the Videos page: Back returns there
  vpReset(id);
  if(NAV.page==='video'){navTo(n,false);try{history.replaceState({nav:n},'')}catch(e){}}   // another video of the same chapter: Back still goes to the chapter
  else{VPY=window.scrollY;VPUSH=true;try{history.scrollRestoration='manual'}catch(e){}navTo(n)}   // manual: popstate below puts the chapter back at the video list
 }
 const FULLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
 function videoPageHTML(c,ch){
- const list=chVideos(c,ch),v=list.find(x=>x.id===NAV.v),back=backHTML(ch.no===0?'Revision':`Chapter ${ch.no}`);
+ const list=chVideos(c,ch),v=list.find(x=>x.id===NAV.v),back=backHTML(NAV.from==='chvideos'?'Videos':ch.no===0?'Revision':`Chapter ${ch.no}`);
  if(lowData())return back+(v?head1(v.title):'')+`<p class="mut">${esc(L4(M_LOWDATA))}</p>`;
  const others=list.filter(x=>x.id!==NAV.v),more=others.length?`<h2 class="sec">Is chapter ke aur videos</h2>${videoRowsHTML(others)}`:'';
  if(!v)return back+'<p class="mut" style="margin-top:20px">Ye video abhi nahi mili.</p>'+more;
@@ -1352,7 +1378,8 @@ function navTo(n,push=true){
  if(push){try{history.pushState({nav:n},'')}catch(e){}}
 }
 function goBack(){
- if(NAV.page==='video'){if(VPUSH&&history.state&&history.state.nav&&history.state.nav.page==='video'){VPUSH=false;history.back()}else navTo(chapterNav())}
+ if(NAV.page==='video'){if(VPUSH&&history.state&&history.state.nav&&history.state.nav.page==='video'){VPUSH=false;history.back()}else navTo(NAV.from==='chvideos'?{...chapterNav(),page:'chvideos'}:chapterNav())}
+ else if(CHSUB.includes(NAV.page))navTo(chapterNav())
  else if(NAV.page==='chapter')navTo({page:'index',org:NAV.org,med:NAV.med,cls:NAV.cls,sub:NAV.sub});
  else if(NAV.page==='index')navTo({page:'pick',org:NAV.org,med:NAV.med,cls:NAV.cls});
  else if(NAV.page==='pick')navTo({page:'home'});
@@ -1821,6 +1848,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/quiz.js"></script>
 <script src="/chmenu-core.js"></script>
 <script src="/chmenu.js"></script>
+<script src="/chpractice.js"></script>
 <script src="/exam.js"></script>
 <script src="/aireview.js"></script>
 <script src="/classroom.js"></script>

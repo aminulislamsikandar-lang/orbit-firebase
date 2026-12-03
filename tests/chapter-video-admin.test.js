@@ -1,4 +1,4 @@
-/* Tests: admin "Chapter video add karo" in the chapter menu card (chmenu.js) -> QVideo.openChapter (qvideo.js).
+/* Tests: admin "Chapter video add karo" at the top of the chapter's Videos page (chmenu.js videosAdminHTML, drawn by index.html) -> QVideo.openChapter (qvideo.js).
  * Run: node tests/chapter-video-admin.test.js
  */
 const fs = require('fs'), path = require('path');
@@ -8,8 +8,8 @@ const cm = rd('public/chmenu.js'), qv = rd('public/qvideo.js'), idx = rd('public
 let pass = 0, fail = 0;
 function t(name, ok, extra) { if (ok) { pass++; console.log('PASS  ' + name); } else { fail++; console.log('FAIL  ' + name + (extra ? '  -> ' + extra : '')); } }
 
-t('card shows the add button and a Hatao per video only when admin info is passed', /x\.adm \? `/.test(cm) && /data-cm="addvid"/.test(cm) && /data-cm="delvid"/.test(cm));
-t('index.html passes adm only in Admin mode', /QVideo\.active\(\)\?chAdminVids\(c,ch\)/.test(idx) && /CHMENU\.render\(c,ch,\{vids,qn,low:lowData\(\),adm\}\)/.test(idx));
+t('the Videos page shows the add button and a Hatao per video only when admin info is passed (and the menu card has no admin box any more)', /function videosAdminHTML\(adm\)/.test(cm) && /if \(!adm\) return ''/.test(cm) && /data-cm="addvid"/.test(cm) && /data-cm="delvid"/.test(cm) && !/admBox/.test(cm));
+t('index.html passes adm only in Admin mode and draws the box at the top of the Videos page', /QVideo\.active\(\)\?chAdminVids\(c,ch\)/.test(idx) && /CHMENU\.render\(c,ch,\{vids,qn,low:lowData\(\),adm\}\)/.test(idx) && /function chVideosPageHTML/.test(idx) && /CHMENU\.videosAdminHTML\(adm\)/.test(idx));
 t('click on addvid opens the chapter dialog for this course and chapter', /a === 'addvid'[^\n]*openChapter\(x\.c\.id, x\.ch\.no\)/.test(cm));
 t('delvid uses QVideo.remove (admin check + confirm inside)', /a === 'delvid'[^\n]*QVideo\.remove\(b\.dataset\.id\)/.test(cm));
 t('qvideo.js exports openChapter and open takes the chapter info', /openChapter: openChapter/.test(qv) && /function open\(qid, chapInfo\)/.test(qv));
@@ -30,11 +30,15 @@ const c = { id: 'c7-maths', class: 7 }, ch = { no: 2, title: 'Fractions' };
 CHMENU.render(c, ch, { vids: [], qn: 0, low: false, adm: null });   // first render sets the chapter key
 CHMENU.toggle();   // then the book button opens the card
 let html = CHMENU.render(c, ch, { vids: [], qn: 7, low: false, adm: null }).panel;
-t('student: no add button', html.includes('Is chapter ke liye') && !html.includes('Chapter video add karo'));
+t('student: the menu card has no add button, and the Videos page box is empty', html.includes('Is chapter ke liye') && !html.includes('Chapter video add karo') && CHMENU.videosAdminHTML(null) === '');
 html = CHMENU.render(c, ch, { vids: [{ id: 'v1', title: 'One shot' }], qn: 7, low: false, adm: [{ id: 'v1', title: 'One shot' }] }).panel;
-t('admin: add button and the video with Hatao', html.includes('Chapter video add karo') && html.includes('data-cm="delvid"') && html.includes('data-id="v1"') && html.includes('One shot'));
-html = CHMENU.render(c, ch, { vids: [], qn: 0, low: false, adm: [] }).panel;
+t('admin: the menu card still has no add box (it moved to the Videos page)', html.includes('Is chapter ke liye') && !html.includes('Chapter video add karo'));
+html = CHMENU.videosAdminHTML([{ id: 'v1', title: 'One shot' }]);
+t('admin: Videos page box has the add button and the video with Hatao', html.includes('Chapter video add karo') && html.includes('data-cm="delvid"') && html.includes('data-id="v1"') && html.includes('One shot'));
+html = CHMENU.videosAdminHTML([]);
 t('admin with no videos yet: add button only', html.includes('Chapter video add karo') && !html.includes('data-cm="delvid"'));
+html = CHMENU.render(c, ch, { vids: [], qn: 0, low: false, adm: [] }).panel;
+t('admin with no videos: the Videos row of the menu stays open so the admin can reach the page', !/data-cm="videos"[^>]*disabled/.test(html));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

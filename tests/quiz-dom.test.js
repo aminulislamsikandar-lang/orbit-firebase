@@ -140,7 +140,7 @@ function boot(o) {
 
   // ---- wiring ----
   const H = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
-  t('index.html loads quiz.js and puts the card between the videos and the question list', /<script src="\/quiz\.js"><\/script>/.test(H) && /videosHTML\(c,ch\)\+\(window\.QUIZ\?QUIZ\.chapterHTML\(c,ch\):''\)\+listHTML/.test(H));
+  t('index.html loads quiz.js; the card is drawn on the chapter\'s Practice page (and stays on the chapter page itself when there is no book menu); the chapter page only preloads the quizzes', /<script src="\/quiz\.js"><\/script>/.test(H) && /function chPracticePageHTML[\s\S]*?QUIZ\.chapterHTML\(c,ch\)/.test(H) && /videosHTML\(c,ch\)\+\(window\.QUIZ\?QUIZ\.chapterHTML\(c,ch\):''\)\)\+listHTML/.test(H) && /QUIZ\.prefetch\(c,ch\)/.test(H));
   t('quiz.js never assigns innerHTML', !/\.innerHTML\s*=/.test(src) && !/insertAdjacentHTML|eval\(|document\.write/.test(src));
 
   console.log(pass + ' passed, ' + fail + ' failed');
