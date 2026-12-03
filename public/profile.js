@@ -89,5 +89,8 @@
 
   doc.addEventListener('click', onTap, true);
   doc.addEventListener('touchend', onTap, true);
+  // public/esperto.html (iframe) asks for the class saved in the student's account; 0 = none yet, then Esperto's own class picker stays open.
+  // COURSE is a top-level let of index.html, so it is visible here (classic scripts share the global lexical scope).
+  g.orbitClass = function () { try { return COURSE && +COURSE.cls > 0 ? +COURSE.cls : 0; } catch (e) { return 0; } };
   g.PROFILE = { open: function () { var u = user(); if (u) open(u); }, validPhone: validPhone, cleanPhone: cleanPhone, validName: validName };
 })(window);

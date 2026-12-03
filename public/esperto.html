@@ -34,7 +34,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 
 .stage{position:relative;flex:0 0 42dvh;min-height:240px;max-height:420px}
 #c{width:100%;height:100%;display:block;touch-action:none}
-#status{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;color:var(--muted)}
+#status{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;width:max-content;max-width:92%;text-align:center;font-size:16px;font-weight:600;color:var(--muted);background:var(--surface);padding:4px 14px;border-radius:999px;line-height:1.35}
+#status[data-s=connecting]{color:#c2570c}#status[data-s=thinking]{color:#a16207}#status[data-s=listening]{color:#15803d}#status[data-s=speaking]{color:#1d4ed8}
+@media (prefers-color-scheme:dark){#status[data-s=connecting]{color:#fb923c}#status[data-s=thinking]{color:#fbbf24}#status[data-s=listening]{color:#4ade80}#status[data-s=speaking]{color:#60a5fa}}
 
 .pickers{display:flex;gap:8px;padding:0 16px 10px}
 .pickers select{flex:1;min-width:0;background:var(--soft);border-radius:12px;padding:10px 10px;font-size:14px;appearance:none;-webkit-appearance:none;text-align:center}
@@ -46,12 +48,24 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 .empty{margin:auto;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;padding:0 24px;white-space:pre-line}
 
 .bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px 16px}
-#mic{width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--accentText);display:grid;place-items:center;transition:transform .15s}
+#mic{position:relative;width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--accentText);display:grid;place-items:center;transition:transform .15s}
 #mic:active{transform:scale(.94)}
 #mic svg{width:28px;height:28px}
 #mic.on{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,92,147,.45)}50%{box-shadow:0 0 0 14px rgba(255,92,147,0)}}
 @media (prefers-reduced-motion:reduce){#mic.on{animation:none}#chat{scroll-behavior:auto}}
+/* child-friendly states: yellow/orange = wait, green = your turn (talk), blue = listen, grey = mic muted */
+#mic[data-s]{animation:none}
+#mic[data-s=connecting]{background:#fb923c;color:#1c1f26}
+#mic[data-s=thinking]{background:#fbbf24;color:#1c1f26}
+#mic[data-s=listening]{background:#22c55e;color:#fff;box-shadow:0 0 0 calc(var(--lvl,0)*18px) rgba(34,197,94,.35)}
+#mic[data-s=speaking]{background:#3b82f6;color:#fff}
+#mic[data-s=muted]{background:#9aa0aa;color:#fff}
+#mic[data-s=listening]::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #22c55e;pointer-events:none;animation:breathe 1.8s ease-in-out infinite}
+#mic.nudge[data-s=listening]::after{animation-duration:.7s;border-width:4px}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.2);opacity:.25}}
+@media (prefers-reduced-motion:reduce){#mic[data-s=listening]::after{animation:none;transform:scale(1.1)}}
+#selClass.locked{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text);pointer-events:none}
 
 /* settings sheet */
 #sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:5}
@@ -90,7 +104,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 
   <div class="stage">
     <canvas id="c"></canvas>
-    <div id="status">Tap the mic to talk to Esperto</div>
+    <div id="status">মাইক টিপা আৰু Esperto ৰ লগত কথা পাতা</div>
   </div>
 
   <div id="demo" style="display:none;gap:8px;padding:0 16px 10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-s="wave">Hello</button><button class="btn" data-s="listening">Listening</button><button class="btn" data-s="thinking">Thinking</button><button class="btn" data-s="speaking">Speaking</button><button class="btn" data-s="idle">Idle</button></div>
@@ -186,6 +200,16 @@ fill($('selSubject'),SUBJECTS,store.get('subject','Science'));
 fill($('selLang'),LANGS,store.get('lang','auto'));
 fill($('voice'),VOICES,store.get('voice','Kore'));
 ['selClass','selSubject','selLang'].forEach(id=>$(id).addEventListener('change',()=>store.set(id.slice(3).toLowerCase(),$(id).value)));
+/* Class lock: when the Orbit account already has the student's class (Course lock), Esperto uses it and the picker cannot be opened.
+   No class known yet (guest, slow net, own-course account): the picker stays open as before. */
+function accountClass(){try{const f=window.parent!==window&&window.parent.orbitClass;const c=f?+f():0;return c>=1&&c<=12?c:0}catch(e){return 0}}
+function applyClassLock(){
+  const c=accountClass(),sel=$('selClass');
+  if(!c){if(sel.disabled){sel.disabled=false;sel.classList.remove('locked');fill(sel,CLASSES,store.get('class','10'))}return}
+  if(sel.disabled&&sel.value===String(c))return;
+  fill(sel,[c],String(c));sel.disabled=true;sel.classList.add('locked');
+}
+applyClassLock();
 $('key').value=store.get('key','');
 if(inOrbit()){const kf=$('key').closest('.f');if(kf)kf.style.display='none'}
 $('mins').value=store.get('mins','10');
@@ -259,11 +283,24 @@ $('clear').onclick=()=>{{const e=document.createElement('div');e.className='empt
 
 /* ---------- status ---------- */
 function setStatus(t){$('status').textContent=t}
+// What the child sees (Assamese). Colours: connecting orange, thinking yellow, listening GREEN (child's turn), speaking blue, muted grey.
+const TXT={idle:'মাইক টিপা আৰু Esperto ৰ লগত কথা পাতা',connecting:'অলপ ৰ\'বা…',listening:'এতিয়া ক\'বা!',thinking:'মই ভাবি আছোঁ…',speaking:'শুনা…',muted:'মাইক বন্ধ আছে',
+  nudge:'ক\'বা, মই শুনি আছোঁ',slow:'ইণ্টাৰনেট লেহেমীয়া। অলপ ৰ\'বা বা আকৌ টিপা।'};
+const WAIT_MS=2500,NUDGE_MS=10000;   // green stays through short pauses; yellow only if the child finished and Esperto is slow; nudge after 10 s of silence
 
 /* ---------- Live session ---------- */
 let ws=null,micStream=null,inCtx=null,outCtx=null,workletNode=null,analyser=null,analyserBuf=null;
 let nextStart=0,sources=[],connected=false,connecting=false,endAt=0,timerInt=null;
 let micLevel=0,speakLevel=0,lastVoice=0,heardSinceReply=false,waveUntil=0;
+let awaitGreeting=false,greetAt=0,connectAt=0,listenSince=0,nudgeUntil=0,tingDone=false,nudged=false;
+// short soft 'ting' (not through the analyser, so it never moves the mouth) + a tiny vibration
+function ting(){
+  try{if(outCtx){const o=outCtx.createOscillator(),g=outCtx.createGain(),t0=outCtx.currentTime;
+    o.type='sine';o.frequency.setValueAtTime(880,t0);o.frequency.exponentialRampToValueAtTime(1320,t0+0.12);
+    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.1,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.28);
+    o.connect(g);g.connect(outCtx.destination);o.start(t0);o.stop(t0+0.3)}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+}
 
 function b64ToBytes(b){const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 function bytesToB64(u8){let s='';const c=0x8000;for(let i=0;i<u8.length;i+=c)s+=String.fromCharCode.apply(null,u8.subarray(i,i+c));return btoa(s)}
@@ -271,11 +308,13 @@ function bytesToB64(u8){let s='';const c=0x8000;for(let i=0;i<u8.length;i+=c)s+=
 
 
 async function startSession(){
+  applyClassLock();
   const key=getKey();
   if(!key){if(inOrbit()){setStatus('Menu > BYOAK mein Gemini key lagao')}else{openSheet(true);setStatus('Add your Gemini API key first')}return}
   if(remainingMs()<=0){setStatus('Today\'s talking time is over. Come back tomorrow!');return}
   if(!window.isSecureContext||!navigator.mediaDevices){setStatus('Mic needs https or localhost');return}
-  connecting=true;updateMicUI();setStatus('Connecting...');
+  connecting=true;connectAt=performance.now();awaitGreeting=false;listenSince=0;nudgeUntil=0;tingDone=false;nudged=false;heardSinceReply=false;
+  updateMicUI();setStatus(TXT.connecting);
   try{
     micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   }catch(e){connecting=false;updateMicUI();setStatus('Mic permission blocked');return}
@@ -316,7 +355,7 @@ async function startSession(){
     if(msg.setupComplete){
       connected=true;connecting=false;sessionStart=Date.now();updateMicUI();
       endAt=Date.now()+Math.min((+store.get('mins','10'))*60000,remainingMs());startTimer();
-      waveUntil=performance.now()+2600;setStatus('Listening');
+      waveUntil=performance.now()+2600;awaitGreeting=true;greetAt=performance.now();
       {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}))}
       return;
     }
@@ -381,7 +420,7 @@ function endSession(msg){
   stopPlayback();
   try{inCtx&&inCtx.close()}catch(e){}try{outCtx&&outCtx.close()}catch(e){}
   inCtx=outCtx=analyser=null;micLevel=speakLevel=0;curUser=curBot=null;muted=false;setMuteUI();
-  $('timer').textContent='00:00';updateMicUI();setStatus(msg||'Tap the mic to talk to Esperto');
+  $('timer').textContent='00:00';updateMicUI();setStatus(msg||TXT.idle);awaitGreeting=false;
 }
 
 const micBtn=$('mic'),micIcon=$('micIcon');
@@ -412,7 +451,6 @@ $('mute').onclick=()=>{
   if(!connected)return;
   muted=!muted;setMuteUI();
   if(muted&&ws&&ws.readyState===1)ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}));
-  setStatus(muted?'Mic muted':'Listening');
 };
 setMuteUI();
 
@@ -522,10 +560,10 @@ window.addEventListener('resize',resize);resize();
 let px=0,py=0;
 window.addEventListener('pointermove',e=>{px=(e.clientX/innerWidth)*2-1;py=(e.clientY/innerHeight)*2-1});
 
-const COLORS={idle:0x9fd8ff,listening:0x7df0ff,thinking:0xffd27a,speaking:0x9fffd0};
+const COLORS={idle:0x9fd8ff,connecting:0xfb923c,listening:0x22c55e,thinking:0xfbbf24,speaking:0x3b82f6,muted:0x9aa0aa};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clock=new THREE.Clock();
-let demo=null;
+let demo=null;   // only set by the ?demo preview buttons; it used to stay on 'idle' and hid every real state
 let nextBlink=2,blinkT=-1,curState='idle',lastTextState='';
 
 function frame(){
@@ -544,19 +582,34 @@ function frame(){
   // state
   const speaking=!!outCtx&&outCtx.currentTime<nextStart-0.03;
   let state='idle';
-  if(connecting)state='thinking';
+  if(connecting)state='connecting';
   else if(connected){
-    if(speaking)state='speaking';
-    else if(heardSinceReply&&now-lastVoice>900&&now-lastVoice<9000)state='thinking';
+    if(speaking){state='speaking';awaitGreeting=false}
+    else if(muted)state='muted';
+    else if(awaitGreeting&&now-greetAt<9000)state='thinking';
+    else if(heardSinceReply&&now-lastVoice>WAIT_MS&&now-lastVoice<12000)state='thinking';
     else state='listening';
   }
   if(demo){state=demo==='wave'?'idle':demo;if(state==='speaking')speakLevel=0.32+0.28*Math.sin(t*13)*Math.sin(t*5.3);if(state==='listening')micLevel=0.4+0.4*Math.sin(t*4)}
   curState=state;
-  if(connected&&state!==lastTextState){
-    lastTextState=state;
-    setStatus(state==='speaking'?'Esperto is speaking':state==='thinking'?'Thinking...':'Listening');
+  // green (child's turn): 'ting' once after the greeting and again after a long silence, plus a stronger pulse and a short nudge text
+  if(connected&&!demo){
+    if(state==='listening'){
+      if(!listenSince){listenSince=now;nudged=false;if(!tingDone){tingDone=true;ting()}}
+      if(!nudged&&now-Math.max(listenSince,lastVoice)>NUDGE_MS){nudged=true;nudgeUntil=now+4000;ting()}
+    }else listenSince=0;
   }
-  if(!connected)lastTextState='';
+  let variant='';
+  if(state==='listening'&&now<nudgeUntil)variant='nudge';
+  else if(state==='connecting'&&now-connectAt>8000)variant='slow';
+  const tkey=state+variant;
+  if((connected||connecting)&&tkey!==lastTextState){
+    lastTextState=tkey;
+    setStatus(variant?TXT[variant]:TXT[state]);
+    $('status').dataset.s=state;micBtn.dataset.s=state;micBtn.classList.toggle('nudge',variant==='nudge');
+  }
+  if(!connected&&!connecting&&lastTextState){lastTextState='';delete $('status').dataset.s;delete micBtn.dataset.s;micBtn.classList.remove('nudge');micBtn.style.removeProperty('--lvl')}
+  if(micBtn.dataset.s==='listening')micBtn.style.setProperty('--lvl',reduce?'0':micLevel.toFixed(2));
 
   // float
   const amp=reduce?0:1;
@@ -576,15 +629,16 @@ function frame(){
   mouth.scale.set(1+(state==='speaking'?speakLevel*0.4:0),Math.min(my,3.4),1);
 
   // head
-  const lookX=state==='thinking'?-0.35:px*0.35;
-  const lookY=state==='thinking'?-0.12:py*0.18;
+  const waitLook=state==='thinking'||state==='connecting';
+  const lookX=waitLook?-0.35:px*0.35;
+  const lookY=waitLook?-0.12:py*0.18;
   head.rotation.y+=(lookX-head.rotation.y)*0.08;
   head.rotation.x+=((lookY+speakLevel*0.12)-head.rotation.x)*0.1;
   head.rotation.z=Math.sin(t*0.9)*0.02*amp;
 
   // thinking light on cap tassel
-  M.tassel.color.setHex(state==='thinking'&&Math.sin(t*10)>0?0xffffff:0xff5c93);
-  tip.scale.setScalar(state==='thinking'?1.25:1);
+  M.tassel.color.setHex(waitLook&&Math.sin(t*10)>0?0xffffff:0xff5c93);
+  tip.scale.setScalar(waitLook?1.25:1);
 
   // arms
   const waving=now<waveUntil;
@@ -597,7 +651,8 @@ function frame(){
 }
 document.querySelectorAll('#demo button').forEach(b=>b.onclick=()=>{const v=b.dataset.s;demo=v;if(v==='wave')waveUntil=performance.now()+2600;
   setStatus({wave:'Hello! I am Esperto',listening:'Listening',thinking:'Thinking...',speaking:'Esperto is speaking',idle:'Idle'}[v])});
-demo='idle';waveUntil=performance.now()+2600;setStatus('Preview: tap a state button');
+waveUntil=performance.now()+2600;
+if(/[?&]demo/.test(location.search)){demo='idle';setStatus('Preview: tap a state button')}
 frame();
 
 })();

@@ -1,0 +1,20 @@
+// Esperto: child-friendly states (orange wait, GREEN = your turn, blue = listen), class lock and the old demo-mode bug.
+const fs = require('fs'), path = require('path');
+const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').replace(/^﻿/, '');
+let pass = 0, fail = 0;
+const t = (m, c) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); } };
+const H = rd('public/esperto.html'), I = rd('public/index.html'), SW = rd('public/sw.js');
+t('demo mode is off by default (it used to stay on "idle" and hide every real state)', /let demo=null;/.test(H) && !/\ndemo='idle';/.test(H) && /if\(\/\[\?&\]demo\/\.test\(location\.search\)\)\{demo='idle'/.test(H));
+t('no "Preview" text for children', !/setStatus\('Preview: tap a state button'\);\s*\n\s*frame\(\)/.test(H) || /\{demo='idle';setStatus\('Preview/.test(H));
+t('listening is green and speaking is blue (not green)', /listening:0x22c55e/.test(H) && /speaking:0x3b82f6/.test(H) && /connecting:0xfb923c/.test(H) && /muted:0x9aa0aa/.test(H));
+t('green stays through short pauses (yellow only after 2.5 s of waiting)', /WAIT_MS=2500/.test(H) && /now-lastVoice>WAIT_MS/.test(H));
+t('ting only once after the greeting and after a long silence', /tingDone=true;ting\(\)/.test(H) && /nudged=true;nudgeUntil=now\+4000;ting\(\)/.test(H) && (H.match(/ting\(\)/g) || []).length === 3);
+t('child texts are Assamese', /এতিয়া ক\\'বা!/.test(H) && /অলপ ৰ\\'বা…/.test(H) && /মই ভাবি আছোঁ…/.test(H) && /শুনা…/.test(H));
+t('mic button changes colour with the state', /#mic\[data-s=listening\]\{background:#22c55e/.test(H) && /#mic\[data-s=speaking\]\{background:#3b82f6/.test(H));
+t('reduced motion keeps colour and words but stops the pulse', /prefers-reduced-motion:reduce\)\{#mic\[data-s=listening\]::after\{animation:none/.test(H));
+t('class lock: reads the class from the Orbit account and leaves the picker open when none', /window\.parent\.orbitClass/.test(H) && /sel\.disabled=true/.test(H) && /if\(!c\)\{if\(sel\.disabled\)/.test(H));
+t('profile.js (loaded by index.html) exposes orbitClass from COURSE', /g\.orbitClass = function \(\) \{ try \{ return COURSE && \+COURSE\.cls > 0 \? \+COURSE\.cls : 0;/.test(rd('public/profile.js')) && /<script src="\/profile\.js"><\/script>/.test(I));
+t('old class picker list and welcome call are still there', /const CLASSES=\[3,/.test(H) && /\nshowWelcome\(\);/.test(H));
+t('service worker cache moved up', Number((/orbit-shell-v(\d+)/.exec(SW) || [])[1]) >= 133);
+console.log(pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);
