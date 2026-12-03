@@ -787,7 +787,7 @@ app.get('/api/questions', (req, res) => res.json(PUBLIC));
 // ---- relay: the student's phone makes the Gemini call (see relay-core.js). Both routes need the normal login (checked above). ----
 app.post('/api/relay/next', async (req, res) => {
   let closed = false, cancel = null;
-  req.on('close', () => { closed = true; if (cancel) cancel(); });
+  res.on('close', () => { if (!res.writableEnded) { closed = true; if (cancel) cancel(); } });   // res, not req: on Node 16+ req 'close' fires as soon as the POST body is read, which cancelled every poll at once
   const job = await RELAY.next(req.user.uid, c => { cancel = c; });
   if (closed) { if (job) RELAY.result(req.user.uid, job.id, 0, ''); return; }   // the phone left: give the job back so the server calls Google itself
   res.json({ job: job || null });
