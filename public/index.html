@@ -953,12 +953,19 @@ function navHTML(){
  const EXH=exNavHTML(c,ch),CMH=chMenuHTML(c,ch);
  return `<div class="exrow">${backHTML('Chapters')}<span class="exbtns">${CMH.btn}${EXH.btn}</span></div>${EXH.panel}${CMH.panel}`+head1(ch.no===0?ch.title:`Chapter ${ch.no}: ${ch.title}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>`+lessonHTML(c,ch)+(CMH.btn?(window.QUIZ&&QUIZ.prefetch?(QUIZ.prefetch(c,ch),''):''):videosHTML(c,ch)+(window.QUIZ?QUIZ.chapterHTML(c,ch):''))+listHTML(()=>true,'',[{c,ch}],false)+`<p class="mut" style="margin-top:28px">AI se kabhi galti ho sakti hai. Exam se pehle apni kitab se check kar lo.</p>`;
 }
+function installSettingsHTML(){
+ if(isStandalone())return '<div class="chips"><button class="chip" disabled aria-pressed="true">Install ho chuka hai</button></div><p class="mut" style="margin-top:8px">Orbit is phone ya computer par app ki tarah chal raha hai.</p>';
+ if(DEFER)return '<button class="btn" data-act="instgo">Install Orbit</button><p class="mut" style="margin-top:8px">Orbit ko app ki tarah install karo. Home screen se seedha khulega, aur offline me bhi chalega.</p>';
+ if(isIOS())return '<p class="mut">iPhone ya iPad par: Safari me <b>Share</b> dabao, phir <b>Add to Home Screen</b>.</p>';
+ return '<p class="mut">Is browser me install window abhi available nahi hai. Chrome ya Edge ke menu me <b>Install app</b> (ya <b>Add to Home screen</b>) chuno. Agar Orbit pehle se installed hai, to wahi se kholo.</p>';
+}
 function settingsHTML(){
  const chips=(list,cur,act)=>`<div class="chips" role="group">${list.map(([k,n])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${n}</button>`).join('')}</div>`;
  return `<h1 style="font-size:26px;margin-top:14px">Settings</h1>
  <h2 class="sec">Diagram type</h2>${chips(DTYPES,ST.dtype,'setd')}
  <p class="mut" style="margin-top:8px">Naya diagram is type mein banega. Diagram ke neeche wale icon se naya banao.</p>
  <h2 class="sec">Theme</h2>${chips(THEMES,ST.theme,'sett')}
+ <h2 class="sec">Orbit app</h2>${installSettingsHTML()}
  <h2 class="sec">Default translation language</h2>${chips(Object.keys(TRL).filter(k=>k!=='en').map(k=>[k,TRL[k].n]),TRL[ST.tlang]&&ST.tlang!=='en'?ST.tlang:'as','setl')}
  <p class="mut" style="margin-top:8px">Translate icon aur "Translate question" pehle isi language mein translate karenge. Baad mein chip se badal sakte ho.</p>
  <h2 class="sec">Answer ke neeche image</h2>${chips([['on','On'],['off','Off']],ST.img==='off'?'off':'on','seti')}
@@ -1799,10 +1806,10 @@ async function instGo(){
  if(!DEFER)return;
  const d=DEFER;DEFER=null;
  try{d.prompt();const c=await d.userChoice;if(c&&c.outcome==='dismissed')instSnooze()}catch(e){}
- instDraw();
+ instDraw();if(VIEW==='settings')draw();
 }
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;instDraw()});
-window.addEventListener('appinstalled',()=>{DEFER=null;instDraw()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;instDraw();if(VIEW==='settings')draw()});
+window.addEventListener('appinstalled',()=>{DEFER=null;instDraw();if(VIEW==='settings')draw()});
 instDraw();
 
 $('#scrim').addEventListener('click',()=>openSide(false));
