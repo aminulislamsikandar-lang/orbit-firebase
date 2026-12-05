@@ -62,7 +62,9 @@ else (async () => {
   };
 
   {  // save -> saved -> url -> remove
-    const { w } = page(server(VS.PART * 2 + 1000));
+    // each Range piece answers after 25 ms, so the download cannot finish before the 'busy' check even on a very fast machine
+    const slowServer = size => { const f = server(size); return async (url, o) => { await tick(25); return f(url, o); }; };
+    const { w } = page(slowServer(VS.PART * 2 + 1000));
     const v = video(w, 'vid-1'), b = w.document.createElement('button');
     t('bind gives a button', w.VSave.bind(v, b) === true);
     await tick(20);
@@ -71,7 +73,7 @@ else (async () => {
     b.click();
     await tick(10);
     t('while downloading the button shows busy', b.getAttribute('data-vs') === 'busy');
-    await tick(150);
+    for (let k = 0; k < 100 && b.getAttribute('data-vs') !== 'saved'; k++) await tick(50);   // wait until done (up to 5 s), not a fixed time
     t('after the download the button shows Saved', b.getAttribute('data-vs') === 'saved' && /Saved/.test(b.textContent));
     const u1 = await w.VSave.url('vid-1'), u2 = await w.VSave.url('vid-1');
     t('a saved copy gives one stable blob: address', /^blob:/.test(u1) && u1 === u2);
