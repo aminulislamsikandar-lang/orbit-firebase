@@ -88,6 +88,30 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 .b.board div{padding:2px 0}
 .iconbtn[aria-pressed="true"]{background:var(--soft);color:var(--accent)}
 .hide{display:none}
+
+/* picture animations (optional setting; the panel stays hidden unless a student turns it on and Esperto opens one) */
+#anim{padding:0 16px 10px}
+#anim.hide{display:none}
+.app.animon .stage{flex-basis:30dvh;min-height:150px}
+#ascene{position:relative;width:min(100%,calc(26dvh*16/9));aspect-ratio:16/9;margin:0 auto;overflow:hidden;border-radius:14px;background:var(--soft)}
+#ascene>img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#ascene>img#abg{inset:0;width:100%;height:100%;transition:opacity .5s}
+#ascene>img.sp{transform:translate(-50%,-100%);transition:left .7s ease,top .7s ease,width .7s ease,opacity .5s ease}
+#ascene>img.sp.fly{animation:afloat 2.6s ease-in-out infinite}
+@keyframes afloat{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 5px))}}
+#ascene>img.sp.fl{scale:-1 1}
+.acap{max-width:min(100%,calc(26dvh*16/9));margin:8px auto 0;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.4;text-align:center;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.actl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+#adots{display:flex;gap:6px;align-items:center}
+#adots i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.35;display:block}
+#adots i.on{opacity:1;background:var(--accent)}
+.sw{position:relative;flex:0 0 auto;width:46px;height:28px;border-radius:14px;background:var(--soft);transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.sw[aria-checked="true"]{background:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(18px);background:var(--accentText)}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.swrow label{margin:0}
+@media (prefers-reduced-motion:reduce){#ascene>img.sp,#ascene>img#abg{transition:none}#ascene>img.sp.fly{animation:none}.sw,.sw::after{transition:none}}
 </style>
 </head>
 <body>
@@ -112,6 +136,17 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
     <select id="selClass" aria-label="Class"></select>
     <select id="selSubject" aria-label="Subject"></select>
     <select id="selLang" aria-label="Language"></select>
+  </div>
+
+  <div id="anim" class="hide" role="region" aria-label="Animation">
+    <div id="ascene"><img id="abg" alt=""></div>
+    <div class="acap" id="acap" aria-live="polite"></div>
+    <div class="actl">
+      <button class="iconbtn" id="aprev" aria-label="Previous step"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="adots"></span>
+      <button class="iconbtn" id="anext" aria-label="Next step"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="iconbtn" id="aclose" aria-label="Close animation"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
   </div>
 
   <div id="chat"><div class="empty" id="empty">Ask a doubt from any chapter.<br>Esperto explains step by step and gives hints before answers.</div></div>
@@ -157,6 +192,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
     <div class="hint">Esperto greets and calls the student by this first name. Leave empty to use the name saved for the chosen class.</div>
   </div>
   <div class="f">
+    <div class="swrow"><label for="animOn">Animation explanation</label><button class="sw" id="animOn" role="switch" aria-checked="false" aria-label="Animation explanation"></button></div>
+    <div class="hint">Off by default. When on, Esperto can also show short picture animations for the chapters that have them, in every class. It starts from the next talk.</div>
+  </div>
+  <div class="f">
     <label for="extra">Extra rules (optional)</label>
     <textarea id="extra" placeholder="Example: Chapter 3, Light. Keep answers short."></textarea>
   </div>
@@ -169,6 +208,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 <script src="/three.min.js"></script>
 <script src="/esperto-syllabus.js"></script>
 <script src="/esperto-data.js"></script>
+<script src="/esperto-anim.js"></script>
 <script>
 (function(){
 "use strict";
@@ -229,6 +269,83 @@ $('save').onclick=()=>{
 };
 $('rmKey').onclick=()=>{store.del('key');$('key').value='';setStatus('Key removed')};
 
+
+/* ---------- picture animations (optional: Settings > Animation explanation; off by default) ---------- */
+const BOARD_TOOL={name:'show_on_board',description:'Show a short title and 1 to 8 short lines (steps, formula, sum or key words) on the student screen while you explain by voice.',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},lines:{type:'ARRAY',items:{type:'STRING'}}},required:['lines']}};
+function animOn(){return store.get('anim','0')==='1'}
+function animsHere(){
+  if(!animOn())return [];
+  const c=$('selClass').value,sb=$('selSubject').value;
+  return (window.ESPERTO_ANIMS||[]).filter(a=>a.cls===c&&a.subject===sb);
+}
+function buildTools(){
+  const t=[BOARD_TOOL];
+  if(animsHere().length){
+    t.push({name:'show_animation',description:'Open a short picture animation on the student screen and start at step 1. Use it only when the picture helps the topic being discussed.',
+      parameters:{type:'OBJECT',properties:{id:{type:'STRING',description:'The animation id from the list in your instructions.'}},required:['id']}});
+    t.push({name:'next_step',description:'Move the open animation to its next step. Call it after you finished explaining the current step.',parameters:{type:'OBJECT',properties:{}}});
+  }
+  return t;
+}
+function animGuide(){
+  const list=animsHere();if(!list.length)return '';
+  return ['PICTURE ANIMATIONS (the student turned this option on). You can show a short picture animation with the show_animation tool, when it helps the topic you are teaching. Available animations:']
+    .concat(list.map(a=>'- id "'+a.id+'": '+a.title.en+'. '+a.about+' ('+a.steps.length+' steps)'))
+    .concat(['How to use: call show_animation once, then explain step 1 in your own spoken words (do not read the on-screen caption word by word), check with one small question or a short pause, then call next_step for the next picture. The tool answers with the current step number and caption, so you always know where you are. Do not open an animation while the student is answering a quiz question. If the student closes it, carry on talking without it. Without an animation keep teaching exactly as before.']).join('\n');
+}
+const anim={cur:null,step:0,els:new Map()};
+const reduceAnim=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function animCap(a,st){return (($('selLang').value==='English'||!a.lang)?st.cap.en:st.cap[a.lang])||st.cap.en}
+function renderAnim(){
+  const a=anim.cur;if(!a)return;
+  const st=a.steps[anim.step];
+  $('abg').src=window.ESPERTO_ANIM_BG(st.bg||'yard');
+  const sc=$('ascene'),keep=new Set();
+  st.items.forEach(it=>{
+    const k=it[0],o=it[5]||{};keep.add(k);
+    let el=anim.els.get(k);
+    const isNew=!el;
+    if(isNew){el=document.createElement('img');el.className='sp';el.alt='';el.decoding='async';anim.els.set(k,el);sc.appendChild(el);el.style.opacity='0'}
+    if(el.dataset.s!==it[1]){el.dataset.s=it[1];el.src='/esperto-anim/'+it[1]+'.webp'}
+    el.classList.toggle('fly',!!o.fly);el.classList.toggle('fl',!!o.fl);
+    el.style.left=it[2]+'%';el.style.top=it[3]+'%';el.style.width=it[4]+'%';el.style.zIndex=String(o.z!=null?o.z:Math.round(it[3]*10));
+    if(isNew)requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity='1'}));else el.style.opacity='1';
+  });
+  anim.els.forEach((el,k)=>{if(!keep.has(k)){anim.els.delete(k);el.style.opacity='0';setTimeout(()=>el.remove(),reduceAnim?0:560)}});
+  $('acap').textContent=animCap(a,st);
+  const d=$('adots');d.replaceChildren();
+  a.steps.forEach((_,i)=>{const e=document.createElement('i');if(i===anim.step)e.className='on';d.appendChild(e)});
+  $('aprev').disabled=anim.step===0;$('anext').disabled=anim.step===a.steps.length-1;
+}
+function animSetOpen(o){
+  $('anim').classList.toggle('hide',!o);document.querySelector('.app').classList.toggle('animon',o);
+  window.dispatchEvent(new Event('resize'));
+}
+function animOpen(id){
+  const a=animsHere().find(x=>x.id===id);if(!a)return null;
+  if(anim.cur)anim.els.forEach(el=>el.remove());anim.els.clear();
+  anim.cur=a;anim.step=0;animSetOpen(true);renderAnim();return a;
+}
+function animClose(){anim.cur=null;anim.els.forEach(el=>el.remove());anim.els.clear();animSetOpen(false)}
+function animInfo(){const a=anim.cur,st=a.steps[anim.step];return {step:anim.step+1,of:a.steps.length,caption:st.cap.en,last:anim.step===a.steps.length-1}}
+function animTool(kind,args){
+  if(!animOn())return {error:'animations are turned off'};
+  if(kind==='show'){
+    const a=animOpen(String(args.id||''));
+    return a?Object.assign({result:'ok',title:a.title.en},animInfo()):{error:'unknown animation id',available:animsHere().map(x=>x.id)};
+  }
+  if(!anim.cur)return {error:'no animation is open'};
+  if(anim.step>=anim.cur.steps.length-1)return Object.assign({result:'this was the last step'},animInfo());
+  anim.step++;renderAnim();return Object.assign({result:'ok'},animInfo());
+}
+$('anext').onclick=()=>{if(anim.cur&&anim.step<anim.cur.steps.length-1){anim.step++;renderAnim()}};
+$('aprev').onclick=()=>{if(anim.cur&&anim.step>0){anim.step--;renderAnim()}};
+$('aclose').onclick=animClose;
+['selClass','selSubject'].forEach(id=>$(id).addEventListener('change',animClose));
+function setAnimSwitch(){$('animOn').setAttribute('aria-checked',animOn()?'true':'false')}
+$('animOn').onclick=()=>{store.set('anim',animOn()?'0':'1');setAnimSwitch();if(!animOn())animClose()};
+setAnimSwitch();
+
 /* ---------- study packs (public/esperto-data.js) ---------- */
 function findPack(){const c=$('selClass').value,sb=$('selSubject').value;return (window.ESPERTO_PACKS||[]).find(p=>p.cls===c&&p.subject===sb)||null}
 function studentName(p){return store.get('name','')||(p&&p.defaultName)||''}
@@ -254,6 +371,7 @@ function buildPrompt(){
       'Use the show_on_board tool to show key words and answer points while you talk.',
       'If the student shares a photo, read the question in it and guide her step by step.',
       'Politely refuse unsafe, adult or off-topic requests and bring the student back to the lesson.',
+      animGuide(),
       extra?('Extra instructions from the app owner: '+extra):''
     ].filter(Boolean).join('\n');
   }
@@ -269,6 +387,7 @@ function buildPrompt(){
     'If you are not sure about a fact, say so instead of guessing.',
     'Use the show_on_board tool for formulas, sums, steps and key terms so the student can see them, while you keep explaining the idea in simple spoken words.',
     'If the student shares a photo, read the question in it and guide them step by step.',
+    animGuide(),
     extra?('Extra instructions from the app owner: '+extra):''
   ].filter(Boolean).join('\n');
 }
@@ -358,7 +477,7 @@ async function startSession(){
       realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW'}},
       systemInstruction:{parts:[{text:buildPrompt()}]},
       inputAudioTranscription:{},outputAudioTranscription:{},
-      tools:[{functionDeclarations:[{name:'show_on_board',description:'Show a short title and 1 to 8 short lines (steps, formula, sum or key words) on the student screen while you explain by voice.',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},lines:{type:'ARRAY',items:{type:'STRING'}}},required:['lines']}}]}]
+      tools:[{functionDeclarations:buildTools()}]
     }}));
   };
   ws.onmessage=async ev=>{
@@ -371,8 +490,11 @@ async function startSession(){
       return;
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
+      let res={result:'ok'};
       if(fc.name==='show_on_board')showBoard(fc.args||{});
-      ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:{result:'ok'}}]}}));
+      else if(fc.name==='show_animation')res=animTool('show',fc.args||{});
+      else if(fc.name==='next_step')res=animTool('next',fc.args||{});
+      ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:res}]}}));
     });return}
     const sc=msg.serverContent;if(!sc)return;
     if(sc.interrupted){console.log('[esperto] interrupted by server; mic level',micLevel.toFixed(2),'since greeting',Math.round(performance.now()-greetAt)+'ms');stopPlayback();curBot=null}
