@@ -40,7 +40,9 @@ ok(CAT.validLock({ org: 'ajb', cls: 1, med: 'Assamese' }) && CAT.validLock({ org
 ok(!CAT.validLock({ org: 'ajb', cls: 9, med: 'Assamese' }) && !CAT.validLock({ org: 'ajb', cls: 0, med: 'Assamese' }), 'AJB: class 9 and 0 are not offered');
 eq(CAT.idsFor({ org: 'ajb', cls: 8, med: 'Assamese' }, courses), ['c8-social-ajb'], 'AJB class 8 Assamese: Social Science (ready answers)');
 eq(CAT.idsFor({ org: 'ajb', cls: 8, med: 'English' }, courses), [], 'AJB class 8 English medium has nothing');
-eq(CAT.idsFor({ org: 'ajb', cls: 7, med: 'Assamese' }, courses), [], 'AJB class 7 has nothing yet');
+eq(CAT.idsFor({ org: 'ajb', cls: 7, med: 'Assamese' }, courses), CAT.idsFor({ org: 'halimon', cls: 7, med: 'Assamese' }, courses), 'AJB class 7 Assamese = same courses as Halimon Nessa class 7 Assamese');
+eq(CAT.idsFor({ org: 'ajb', cls: 7, med: 'Assamese' }, courses).length, 7, 'AJB class 7 Assamese has 7 subjects');
+eq(CAT.idsFor({ org: 'ajb', cls: 7, med: 'English' }, courses), [], 'AJB class 7 English medium has nothing');
 eq(CAT.labelOf({ org: 'ajb', cls: 7, med: 'Assamese' }), 'AJB · Class 7 · Assamese medium', 'AJB lock label');
 
 // 4. Server decisions
