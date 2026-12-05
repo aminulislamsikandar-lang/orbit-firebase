@@ -254,6 +254,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <script src="/catalog.js"></script>
 <script src="/publicchapters.js"></script>
 <script src="/lessonvideos.js"></script>
+<script src="/bvideos.js"></script>
 <script src="/limit-msg.js"></script>
 <script src="/revision-core.js"></script>
 <script src="/custom-course.js"></script>
@@ -1055,7 +1056,7 @@ const payBtnHTML=()=>'<button class="btn" data-act="payunlock">Videos unlock kar
 window.addEventListener('orbit-paid',()=>{Object.keys(VID).forEach(k=>{VID[k].err='';VID[k].sub=false});if(DATA)draw()});
 function mergeV(){   // videos.js (deployed with the site) + videos added from the admin panel (Firestore); same id: the admin panel one wins
  const m=new Map();STATIC_V.forEach(v=>m.set(v.id,v));
- CLOUD_V.forEach(v=>{if(v&&v.id&&v.title&&Number.isInteger(v.chapter))m.set(v.id,{id:v.id,course:v.course||'c10-science',chapter:v.chapter,title:v.title,free:!!v.free,qid:typeof v.qid==='string'?v.qid:'',kind:(v.kind==='plan'||v.kind==='html')?v.kind:'mp4',big:!!(v.key&&(v.kind==='plan'||v.kind==='html'))})});
+ CLOUD_V.forEach(v=>{if(v&&v.id&&v.title&&Number.isInteger(v.chapter))m.set(v.id,{id:v.id,course:v.course||'c10-science',chapter:v.chapter,title:v.title,free:!!v.free,qid:typeof v.qid==='string'?v.qid:'',kind:(v.kind==='plan'||v.kind==='html')?v.kind:'mp4',big:!!(v.key&&(v.kind==='plan'||v.kind==='html')),key:typeof v.key==='string'?v.key:''})});
  const lid=lockedIds(),PC=window.PUBLIC_CHAPTERS;VIDEOS=[...m.values()].filter(v=>!lid||lid.includes(v.course||'c10-science')||(PC&&PC.isPublicVideo(v)));/* public chapter videos stay visible even if the course lock lacks the course the admin filed them under */if(DATA)draw()}
 window.onCloudVideos=list=>{CLOUD_V=Array.isArray(list)?list:[];mergeV()};
 // ---- ready-made lesson videos of a chapter (public/lessonvideos.js): HTML videos, saved on the phone after the first watch ----
@@ -1066,7 +1067,9 @@ const chVideos=(c,ch)=>lvList(c,ch).concat(chAdminVids(c,ch));
 function videoRowsHTML(list){
  const lv=list.filter(v=>window.LESSON_VIDEOS&&LESSON_VIDEOS.byId(v.id));
  if(lv.length)LESSON_VIDEOS.check(lv,()=>{if(DATA)draw()});
- return `<div class="rows">${list.map(v=>`<button class="row vrow" data-act="vpage" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span class="rmain"><div class="rtitle">${esc(v.title)}</div><div class="rsub">${window.LESSON_VIDEOS&&LESSON_VIDEOS.isSaved(v.id)?'Phone me save hai':'Dekhne ke liye dabao'}</div></span><span class="rgo" aria-hidden="true">${I.next}</span></button>`).join('')}</div>`;
+ const hv=list.filter(v=>v.kind==='html');
+ if(hv.length&&window.SAVED_HTML_VIDEOS)SAVED_HTML_VIDEOS.check(hv,()=>{if(DATA)draw()});
+ return `<div class="rows">${list.map(v=>`<button class="row vrow" data-act="vpage" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span class="rmain"><div class="rtitle">${esc(v.title)}</div><div class="rsub">${vSaved(v.id)?'Phone me save hai':'Dekhne ke liye dabao'}</div></span><span class="rgo" aria-hidden="true">${I.next}</span></button>`).join('')}</div>`;
 }
 function videosHTML(c,ch){
  const list=chVideos(c,ch);if(!list.length)return'';
@@ -1078,6 +1081,9 @@ const VPERR={};
 let VPH=null,VPAUTO='',VPUSH=false,VPY=0;   // VPH = the HTML video of the open page; VPAUTO = admin video already started once
 const onVideoPage=id=>VIEW==='home'&&NAV.page==='video'&&NAV.v===id;
 const isLesson=id=>!!(window.LESSON_VIDEOS&&LESSON_VIDEOS.byId(id));
+const vSaved=id=>!!((window.LESSON_VIDEOS&&LESSON_VIDEOS.isSaved(id))||(window.SAVED_HTML_VIDEOS&&SAVED_HTML_VIDEOS.isSaved(id)));   // lesson video or admin HTML video already on this phone
+// an HTML video made in Orbit's style (16:9 picture + 64px control bar .ct): gets the lesson-video frame size and the app's colours
+const orbitStyleVideo=html=>typeof html==='string'&&/class="ct"/.test(html)&&/aspect-ratio:\s*16\s*\/\s*9/.test(html);
 function vpReset(id){const s=VID[id];if(s){delete s.url;s.err='';s.sub=false}delete VPERR[id];VPH=null;VPAUTO=''}
 function openVideoPage(id){
  if(NAV.page!=='chapter'&&NAV.page!=='video'&&NAV.page!=='chvideos')return;
@@ -1097,21 +1103,21 @@ function videoPageHTML(c,ch){
  const again=label=>`<button class="btn vwide" data-act="vpretry" data-id="${esc(v.id)}">${label}</button>`;
  let stage;
  if(err)stage=`<p class="err" role="alert">${esc(err)}</p>${again('Dobara chalao')}${s.sub?payBtnHTML():''}`;
- else if(VPH&&VPH.id===v.id)stage=`<div class="vstage${lesson?'':' any'}" id="vstage"><button class="chip vexit" data-act="vpfull">Chhoti screen</button></div><button class="chip vfull" data-act="vpfull">${FULLI}<span>Poori screen</span></button>`;
+ else if(VPH&&VPH.id===v.id)stage=`<div class="vstage${lesson||orbitStyleVideo(VPH.html)?'':' any'}" id="vstage"><button class="chip vexit" data-act="vpfull">Chhoti screen</button></div><button class="chip vfull" data-act="vpfull">${FULLI}<span>Poori screen</span></button>`;
  else if(!lesson&&s.url)stage=`<div class="vid"><video controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata" data-vo="${esc(v.id)}" src="${esc(s.url)}" onerror="vidFail('${esc(v.id)}')"></video></div>`;
  else if(!lesson&&VPAUTO===v.id&&!s.loading)stage=again('Video chalao');   // a plan video that was closed, or a player that is gone
  else stage=wait;
- return back+head1(v.title)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>${stage}${lesson&&!err&&LESSON_VIDEOS.isSaved(v.id)?'<p class="mut">Phone me save hai: bina internet ke bhi chalega.</p>':''}${more}`;
+ return back+head1(v.title)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>${stage}${!err&&vSaved(v.id)?'<p class="mut">Phone me save hai: bina internet ke bhi chalega.</p>':''}${more}`;
 }
 // the app's colours for the control bar inside a lesson video (the saved file itself is not changed)
 function themedVideo(html){
  const cs=getComputedStyle(document.documentElement),col=(n,d)=>{const x=cs.getPropertyValue(n).trim();return /^[#a-z0-9(),.% ]+$/i.test(x)?x:d};
- const css=`<style>:root{--bar:${col('--card','#1c1c1c')}}.ct{color:${col('--mut','#9a9a9a')}}.ct button{color:${col('--tx','#f2f2f2')}}#bar{accent-color:${col('--tx','#f2f2f2')}}.ct button:focus-visible{outline-color:${col('--tx','#f2f2f2')}}</style>`;
+ const css=`<style>:root{--bar:${col('--card','#1c1c1c')}}.ct{color:${col('--mut','#9a9a9a')}}.ct button{color:${col('--tx','#f2f2f2')}}#bar{accent-color:${col('--tx','#f2f2f2')}}.ct button:focus-visible{outline-color:${col('--tx','#f2f2f2')}}.ct button svg{stroke:currentColor${/\.ct (button )?svg\{[^}]*fill:\s*(?!\s|none)/.test(html)?';fill:currentColor':''}}</style>`;
  return html.replace('</head>',()=>css+'</head>');
 }
 function videoPageReady(){   // runs after the page is drawn: put the waiting HTML video in its frame, or start loading this video
  const id=NAV.v,box=$('#vstage');
- if(box&&VPH&&VPH.id===id){box.appendChild(htmlFrame(VPH.title,isLesson(id)?themedVideo(VPH.html):VPH.html));box.dataset.vframe=id;return}
+ if(box&&VPH&&VPH.id===id){box.appendChild(htmlFrame(VPH.title,isLesson(id)||orbitStyleVideo(VPH.html)?themedVideo(VPH.html):VPH.html));box.dataset.vframe=id;return}
  if(!lowData())setTimeout(()=>vpStart(id),0);
 }
 async function vpStart(id){
@@ -1158,7 +1164,7 @@ window.orbitLow=()=>lowData();
 window.orbitRedraw=()=>{if(DATA)draw()};
 window.orbitQ=id=>{const x=IDX[id];if(!x)return null;const q=x.q;return{id,courseId:x.course.id,chapter:x.ch.no,label:q.label||('Q'+q.no+'.'),text:[q.text].concat(q.parts||[]).filter(Boolean).join(' ').slice(0,160),count:qVids(id).length}};
 window.qvAdded=rec=>{CLOUD_V=CLOUD_V.filter(v=>v.id!==rec.id).concat([rec]);mergeV()};
-window.qvRemoved=id=>{CLOUD_V=CLOUD_V.filter(v=>v.id!==id);delete VID[id];mergeV()};
+window.qvRemoved=id=>{CLOUD_V=CLOUD_V.filter(v=>v.id!==id);delete VID[id];if(window.SAVED_HTML_VIDEOS)SAVED_HTML_VIDEOS.remove(id);mergeV()};
 function vidGiveUp(id){const s=VID[id];if(!s)return;delete s.url;s.renewed=false;s.err='Video chal nahi paayi. Dobara dabao. Phir bhi na chale to video ka format (mp4, H.264) check karo.';draw()}
 // The signed video link can run out while a student watches (it lives VIDEO_URL_TTL seconds). First failure: ask the server for a NEW link once and put it on the SAME video element
 // (same position, resumes only if it was playing, no redraw). Only if that also fails the old "Video chal nahi paayi" message is shown.
@@ -1184,7 +1190,7 @@ function openHtmlVideo(title,html){   // self-contained HTML animation, run in a
  closePV();stopSay();
  const o=document.createElement('div');o.className='pvo';o.id='pvo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
  o.innerHTML=`<div class="pvb"><button class="btn" data-act="pvclose">Close</button><b>${esc(title)}</b></div>`;
- o.appendChild(htmlFrame(title,html));document.body.appendChild(o);
+ o.appendChild(htmlFrame(title,orbitStyleVideo(html)?themedVideo(html):html));document.body.appendChild(o);
 }
 function htmlFrame(title,html){
  const f=document.createElement('iframe');f.title=title;f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','autoplay; fullscreen');f.srcdoc=html;
@@ -1199,18 +1205,22 @@ async function openCodeVideo(rec){
  const page=onVideoPage(rec.id);
  s.loading=true;s.err='';draw();
  try{
+  const SV=window.SAVED_HTML_VIDEOS,canSave=!!SV&&rec.kind==='html';
+  if(!s.code&&canSave&&rec.free){const sv=await SV.get(rec.id,rec.key);if(sv!==null)s.code={kind:'html',html:sv}}   // watched before: from the phone, no data and no Backblaze call
+  let fresh=false;
   if(!s.code&&rec.big){   // big HTML / JSON file: it sits in Backblaze; same access check and signed link as an mp4, then we read the text
    const j=await api('/api/video',{id:rec.id});
    const r=await fetch(j.url);
    if(!r.ok)throw new Error('Video nahi mili.');
    const txt=await r.text();
-   s.code=rec.kind==='plan'?{kind:'plan',plan:JSON.parse(txt)}:{kind:'html',html:txt};
+   s.code=rec.kind==='plan'?{kind:'plan',plan:JSON.parse(txt)}:{kind:'html',html:txt};fresh=true;
   }
   if(!s.code){
    if(!window.CLOUD||!window.CLOUD.videos||!window.CLOUD.videos.getCode)throw new Error('Cloud load nahi hua. Page refresh karo.');
-   s.code=await window.CLOUD.videos.getCode(rec.id);
+   s.code=await window.CLOUD.videos.getCode(rec.id);fresh=true;
   }
   if(!s.code)throw new Error('Video nahi mili.');
+  if(fresh&&canSave&&rec.free&&typeof s.code.html==='string')SV.put(rec.id,rec.key,s.code.html).then(ok=>{if(ok&&DATA)draw()});   // first watch: keep a copy on the phone
   s.loading=false;draw();
   if(page&&!onVideoPage(rec.id))return;
   if(rec.kind==='plan'){

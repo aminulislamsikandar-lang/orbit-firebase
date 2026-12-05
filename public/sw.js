@@ -1,14 +1,14 @@
 // Orbit service worker: keeps the app page, its scripts and the question lists so chapters open offline.
 // API calls (/api/*) are never cached here; answers are stored by the page itself.
 // robots.txt, sitemap.xml and the Google verification file are NOT touched: they always go to the server.
-const SHELL = 'orbit-shell-v138';
+const SHELL = 'orbit-shell-v139';
 const FONTS = 'orbit-fonts-v1';
 const ASSETS = 'orbit-assets-v1';
-const LVIDEOS = 'orbit-lvideos-v1';   // lesson videos a student has watched (filled by public/lessonvideos.js, never cleared on an app update)
+const LVIDEOS = 'orbit-lvideos-v1';   // lesson videos + admin HTML videos a student has watched (filled by public/lessonvideos.js and public/bvideos.js, never cleared on an app update)
 
 // Same-origin files the app needs to run offline (JSON lists + scripts + icons).
 const CORE = [
-  '/config.js', '/esperto.html', '/esperto-syllabus.js', '/esperto-data.js', '/esperto-worklet.js', '/three.min.js', '/catalog.js', '/publicchapters.js', '/lessonvideos.js', '/custom-course.js', '/warp-loader.js', '/busy.js', '/team.js', '/about.js', '/mathvideo-admin.js',
+  '/config.js', '/esperto.html', '/esperto-syllabus.js', '/esperto-data.js', '/esperto-worklet.js', '/three.min.js', '/catalog.js', '/publicchapters.js', '/lessonvideos.js', '/bvideos.js', '/custom-course.js', '/warp-loader.js', '/busy.js', '/team.js', '/about.js', '/mathvideo-admin.js',
   '/narration-sync.js', '/narration-sprites.js', '/mathvideo-player.js', '/narration-loader.js',
   '/voiceover.js', '/vkeep.js', '/vboost.js', '/vsave.js', '/vplayer.js', '/voiceover-admin.js', '/narration-admin.js', '/video-admin.js', '/qvideo.js', '/ytplayer.js', '/plan.js', '/keynudge.js', '/profile.js',
   '/analytics.js', '/parent-key.js', '/recall.js', '/voicematch-core.js', '/assamese-fuse.js', '/bolo-core.js', '/bolorec-core.js', '/bolorec.js', '/saath-core.js', '/saath.js', '/swarsaath-core.js', '/swarsaath.js', '/abcsaath-core.js', '/abcsaath.js', '/byanjanpic-core.js', '/byanjanpic.js', '/jahaz-game.js', '/kiddev-asm.js', '/kiddev-fx.js', '/kiddev.js', '/kiddev-voice.js', '/byanjan-video.js', '/referral.js', '/kidplan.js', '/bolo.js', '/swarborno.js', '/swar/swar.mp3', '/swar/swar-01.webp', '/swar/swar-02.webp', '/swar/swar-03.webp', '/swar/swar-04.webp', '/swar/swar-05.webp', '/swar/swar-06.webp', '/swar/swar-07.webp', '/swar/swar-08.webp', '/swar/swar-09.webp', '/swar/swar-10.webp', '/swar/swar-11.webp', '/kidlink.js', '/sandesh-core.js', '/sandesh.js', '/vlab.js', '/models3d.js', '/promptbox.js', '/abcgames.js', '/abclevels.js', '/numcore.js', '/numgames.js', '/numlevels.js', '/sunogame.js', '/numcount.js', '/report.js', '/avatar.js', '/studytime.js', '/kidbank.js', '/cloud.js',
