@@ -142,6 +142,7 @@ button.row[data-act="lock"]{opacity:.55}   /* every locked chapter looks the sam
 .pvb{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px solid var(--ln)}
 .pvb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvo iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.pvb .pvf{margin:0;min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:inherit;border:0;border-radius:12px;font-weight:600}.pvb .pvf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .vrow{min-height:96px;padding:12px 14px;line-height:1.35}.vrow .pvi{color:var(--mut)}.row .pvi svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .vstage{position:relative;width:100%;margin-top:14px;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);padding-top:calc(56.25% + 64px)}
@@ -1183,7 +1184,7 @@ function vidFail(id){
 function openHtmlVideo(title,html){   // self-contained HTML animation, run in a sandbox: it cannot reach the app, the login or storage
  closePV();stopSay();
  const o=document.createElement('div');o.className='pvo';o.id='pvo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=`<div class="pvb"><button class="btn" data-act="pvclose">Close</button><b>${esc(title)}</b></div>`;
+ o.innerHTML=`<div class="pvb"><button class="btn" data-act="pvclose">Close</button><b>${esc(title)}</b><button class="btn pvf" data-act="pvfull" aria-label="Poori screen">${FULLI}<span>Poori screen</span></button></div>`;
  o.appendChild(htmlFrame(title,html));document.body.appendChild(o);
 }
 function htmlFrame(title,html){
@@ -1261,12 +1262,19 @@ function pvHTML(){
  return head1('Public Videos')+`<div class="mut">Sabke liye free videos. Play dabao, video poori screen par khulega.</div>`+
   (cl.length?cl.map(c=>`<h2 class="sec" style="margin-top:22px">Class ${c}</h2><div class="rows">${by[c].map(v=>`<button class="row" data-act="pvopen" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span><span class="pvt">${esc(v.title)}</span><br><span class="pvd">${esc(v.desc||'')}</span></span></button>`).join('')}</div>`).join(''):'<p class="mut" style="margin-top:20px">Abhi koi video nahi hai.</p>');
 }
+function pvFull(){   // overlay (Q1 / public video) ko poori screen: Android/desktop me real fullscreen, iPhone me overlay pehle se poori window hai
+ const o=document.getElementById('pvo');if(!o)return;
+ const fe=document.fullscreenElement||document.webkitFullscreenElement;
+ if(fe){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}
+ const f=o.requestFullscreen||o.webkitRequestFullscreen;if(!f)return;
+ try{const r=f.call(o);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},()=>{})}catch(e){}
+}
 function closePV(){const o=document.getElementById('pvo');if(o)o.remove();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 function openPV(id){
  const v=PVS.find(x=>x.id===id);if(!v||lowData())return;
  closePV();stopSay();
  const o=document.createElement('div');o.className='pvo';o.id='pvo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=`<div class="pvb"><button class="btn" data-act="pvclose">Close</button><b>${esc(v.title)}</b></div><iframe src="/public-videos/${encodeURIComponent(v.file)}" title="${esc(v.title)}" sandbox="allow-scripts" allow="autoplay; fullscreen"></iframe>`;
+ o.innerHTML=`<div class="pvb"><button class="btn" data-act="pvclose">Close</button><b>${esc(v.title)}</b><button class="btn pvf" data-act="pvfull" aria-label="Poori screen">${FULLI}<span>Poori screen</span></button></div><iframe src="/public-videos/${encodeURIComponent(v.file)}" title="${esc(v.title)}" sandbox="allow-scripts" allow="autoplay; fullscreen"></iframe>`;
  document.body.appendChild(o);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
@@ -1700,6 +1708,7 @@ document.addEventListener('click',e=>{
  else if(act==='vpretry'){vpReset(id);draw()}
  else if(act==='vpfull')videoFull();
  else if(act==='pvclose')closePV();
+ else if(act==='pvfull')pvFull();
  else if(act==='gvgo')gvRun();
  else if(act==='gvsub')gvSwitch(b.dataset.v);
  else if(act==='gvplay'){if(GV.plan&&window.MathVideoPlayer)window.MathVideoPlayer.open(GV.plan)}
