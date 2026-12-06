@@ -14,7 +14,7 @@ t('name: 2 to 60 characters', P.validName('Ab') && !P.validName('A') && !P.valid
 t('rules: studentProfiles owner write, admin read and delete', /match \/studentProfiles\/\{uid\}/.test(rules) && /phone\.matches\('\^\[6-9\]\[0-9\]\{9\}\$'\)/.test(rules) && /allow delete: if isAdmin\(\)/.test(rules.split('match /studentProfiles')[1].split('match /subscriptions')[0]));
 t('cloud.js: CLOUD.profile get / set / list / remove', /window\.CLOUD\.profile = \{/.test(cloud) && /studentProfiles/.test(cloud));
 t('index.html loads profile.js', /<script src="\/profile\.js"><\/script>/.test(idx));
-t('sw.js: profile.js is cached and the cache version moved on', /'\/profile\.js'/.test(sw) && /orbit-shell-v13\d/.test(sw));
+t('sw.js: profile.js is cached and the cache version moved on', /'\/profile\.js'/.test(sw) && /orbit-shell-v1[3-9]\d/.test(sw));
 t('students.html: noindex and admin list uses CLOUD.profile.list', /noindex/.test(rd('public/students.html')) && /CLOUD\.profile\.list/.test(rd('public/students.html')));
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
