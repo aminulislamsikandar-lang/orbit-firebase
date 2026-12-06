@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual Lab: Na₂SO₄ + BaCl₂</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1b1f2a;--card:#fff;--bd:#e1e4ee;--mut:#667085;--acc:#4f46e5;--ok:#16a34a;--warn:#b45309;--stage:#e9edf6;--bench:#b8a07e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--fg:#eef0f8;--card:#181c2e;--bd:#2a3050;--mut:#9aa3c0;--acc:#818cf8;--ok:#4ade80;--warn:#fbbf24;--stage:#1d2236;--bench:#6b5a43;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--fg:#eef0f8;--card:#181c2e;--bd:#2a3050;--mut:#9aa3c0;--acc:#818cf8;--ok:#4ade80;--warn:#fbbf24;--stage:#1d2236;--bench:#6b5a43;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 10px}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{flex:1;text-align:center;font-size:12px;padding:6px 2px;border-radius:8px;background:var(--card);border:1px solid var(--bd);color:var(--mut)}
+.steps span.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+#stage{border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--stage)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-size:13px;font-family:system-ui,sans-serif}
+#msg{margin:12px 0 8px;font-size:15px;min-height:46px}
+#act{width:100%;border:0;background:var(--acc);color:#fff;border-radius:12px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}
+#act:disabled{opacity:.5;cursor:default}
+.safe{margin-top:10px;font-size:13px;color:var(--warn);border:1px dashed var(--warn);border-radius:10px;padding:7px 10px}
+#res{display:none;margin-top:12px;background:var(--card);border:2px solid var(--ok);border-radius:14px;padding:12px;font-size:15px}
+#res b{font-size:20px;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Virtual Lab: Na₂SO₄ + BaCl₂</h1>
+<p class="sub">Class 10 Science, Chapter 1: double displacement reaction</p>
+<div class="steps" id="steps"><span>1 Na₂SO₄</span><span>2 BaCl₂</span><span>3 Observe</span></div>
+<div id="stage">
+<svg viewBox="0 0 400 270">
+<defs><clipPath id="c"><path d="M172 60V200a28 28 0 0 0 56 0V60Z"/></clipPath></defs>
+<rect x="0" y="246" width="400" height="24" fill="var(--bench)"/>
+<g clip-path="url(#c)">
+<rect id="liq" x="160" y="100" width="80" height="170" fill="#cfe6ff" fill-opacity=".65" style="transform:translateY(170px);transition:transform 1.3s"/>
+<rect id="milk" x="160" y="100" width="80" height="130" fill="#fff" style="opacity:0;transition:opacity 2s"/>
+<g id="pt" fill="#fff"></g>
+<rect id="lay" x="160" y="206" width="80" height="24" fill="#fff" style="transform:translateY(24px);transition:transform 2.5s"/>
+</g>
+<path d="M172 60V200a28 28 0 0 0 56 0V60" fill="none" stroke="#8d9bb0" stroke-width="3"/>
+<text x="200" y="262" text-anchor="middle" style="fill:#fff;font-weight:700">Test tube</text>
+<g id="dr" style="transform:translateY(-70px);transition:transform .8s;opacity:0"><path d="M194 6H206V24C206 30 194 30 194 24Z" fill="#b45309"/><path d="M198 28H202V58L200 66L198 58Z" fill="#9aa3b2"/><text x="214" y="40">BaCl₂ solution</text></g>
+<text id="lbl" x="200" y="248" style="opacity:0">Na₂SO₄ (rangheen)</text>
+<g id="drops"></g>
+</svg>
+</div>
+<p id="msg"></p>
+<button id="act"></button>
+<div class="safe">Safety: BaCl₂ zehreela hai. Muh ya haath se mat lagao, chashma pehno aur kaam ke baad haath dho lo.</div>
+<div id="res"><b>Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl</b>Double displacement reaction: dono compounds ke ions aapas me jagah badalte hain. BaSO₄ paani me nahi ghulta, isliye wo safed precipitate (↓) ban kar neeche baith jaata hai.</div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},step=0,NS="http://www.w3.org/2000/svg",pts=[];
+var MSG=["Test tube me Na₂SO₄ ka rangheen solution daalo.","Ab dropper se BaCl₂ solution ki boondein daalo.","Dekho solution dudhiya ho gaya, safed solid ban raha hai. Thodi der rukho.","Safed precipitate (BaSO₄) tube ke tale baith gaya, upar ka solution saaf hai."];
+var ACT=["Tube me Na₂SO₄ daalo","BaCl₂ ki boondein daalo","Thodi der rukho","Dobara karo"];
+function ui(){var s=$("steps").children;for(var i=0;i<3;i++)s[i].className=i<step?"done":i===step?"on":"";$("msg").textContent=MSG[step];$("act").textContent=ACT[step]}
+function fill(){$("act").disabled=true;$("liq").style.transform="translateY(0)";setTimeout(function(){$("act").disabled=false;step=1;ui()},1400)}
+function drop(){$("act").disabled=true;$("dr").style.opacity=1;$("dr").style.transform="translateY(0)";var n=0;
+setTimeout(function(){var iv=setInterval(function(){
+var c=document.createElementNS(NS,"circle");c.setAttribute("cx",200);c.setAttribute("cy",70);c.setAttribute("r",3.5);c.setAttribute("fill","#e8d8c0");c.style.transition="cy .35s ease-in,opacity .3s";$("drops").appendChild(c);
+requestAnimationFrame(function(){c.setAttribute("cy",106)});setTimeout(function(){c.style.opacity=0;setTimeout(function(){c.remove()},300)},350);
+for(var k=0;k<7;k++){var p=document.createElementNS(NS,"circle");p.setAttribute("cx",180+Math.random()*40);p.setAttribute("cy",108+Math.random()*100);p.setAttribute("r",1.8+Math.random()*2);p.style.opacity=0;p.style.transition="opacity .5s,cy 2.5s ease-in";$("pt").appendChild(p);pts.push(p);
+(function(q){requestAnimationFrame(function(){q.style.opacity=.95})})(p)}
+$("milk").style.opacity=Math.min(.6,(n+1)*.07);n++;
+if(n>=9){clearInterval(iv);$("dr").style.transform="translateY(-70px)";setTimeout(function(){$("dr").style.opacity=0;$("act").disabled=false;step=2;ui()},900)}},330)},900)}
+function settle(){$("act").disabled=true;pts.forEach(function(p){p.setAttribute("cy",216+Math.random()*8)});$("milk").style.opacity=.06;$("lay").style.transform="translateY(0)";
+setTimeout(function(){step=3;ui();$("act").disabled=false;$("res").style.display="block"},2700)}
+function reset(){step=0;pts=[];$("pt").innerHTML="";$("drops").innerHTML="";$("res").style.display="none";$("liq").style.transform="translateY(170px)";$("milk").style.opacity=0;$("lay").style.transform="translateY(24px)";ui()}
+$("act").addEventListener("click",function(){[fill,drop,settle,reset][step]()});
+ui();
+</script>
+</body>
+</html>

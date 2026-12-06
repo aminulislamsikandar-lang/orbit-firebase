@@ -114,7 +114,7 @@
     else if (a === 'addvid') { const x = M.ctx; if (x && g.QVideo) g.QVideo.openChapter(x.c.id, x.ch.no); }
     else if (a === 'delvid') { if (g.QVideo) g.QVideo.remove(b.dataset.id); }
     else if (a === 'practice') go('chpractice');
-    else if (a === 'lab') go('chlab');
+    else if (a === 'lab') { if (g.LAB3D) g.LAB3D.reset(); go('chlab'); }
     else if (a === 'test') { if (M.t && M.t.stage === 'run') go('chtest'); else if (g.orbitChPage && g.orbitChPage() === 'chtest') { start(); redraw(); } else go('chtest'); }
     else if (a === 'pick' && t && t.stage === 'run') { t.ans[t.i] = parseInt(b.dataset.i, 10); redraw(); }
     else if (a === 'next' && t && t.stage === 'run') { if (t.i + 1 >= t.qs.length) finish(false); else t.i++; redraw(); }
