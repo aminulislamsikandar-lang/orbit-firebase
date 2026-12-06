@@ -48,12 +48,12 @@ async function boot({ stored, cache, getFails, hash = '', uid = 'u1' }) {
   t('after choosing SEBA, only its classes are offered', /Class 10/.test(s.app()) && !/Class 6\b/.test(s.app()));
   s.click('[data-act=cscls][data-v="10"]');
   s.click('[data-act=csmed][data-v=Assamese]');
-  t('"Pakka karo" appears with the subject count', /Pakka karo/.test(s.app()) && /3 subjects/.test(s.app()));
+  t('"Pakka karo" appears with the subject count', /Pakka karo/.test(s.app()) && /4 subjects/.test(s.app()));
   s.click('[data-act=cssave]'); await tick(80);
   t('the course is saved once, to the account', s.box.setCalls === 1 && JSON.stringify(s.box.stored) === '{"org":"seba","cls":10,"med":"Assamese"}');
   t('the app now shows the course title', /SEBA · Class 10 · Assamese medium/.test(s.app()));
-  t('only that class and medium subjects are shown', /Mathematics/.test(s.app()) && /Social Science/.test(s.app()) && /General Science/.test(s.app()) && !/Nashib/.test(s.app()) && !/English Grammar/.test(s.app()));
-  t('every screen reads a DATA that has only the locked courses', JSON.stringify(s.ids().sort()) === JSON.stringify(['c10-maths', 'c10-science-as', 'c10-social']));
+  t('only that class and medium subjects are shown', /Mathematics/.test(s.app()) && /Social Science/.test(s.app()) && /General Science/.test(s.app()) && !/Nashib/.test(s.app()) && /First Flight/.test(s.app()) && !/English Grammar/.test(s.app()));
+  t('every screen reads a DATA that has only the locked courses', JSON.stringify(s.ids().sort()) === JSON.stringify(['c10-english-as', 'c10-maths', 'c10-science-as', 'c10-social']));
   t('no school / class / medium chips on the home screen', !/data-act="org"/.test(s.w.document.querySelector('#app').innerHTML) && !/data-act="pcls"/.test(s.w.document.querySelector('#app').innerHTML));
   t('"My Courses" (custom) is gone from the menu', !/My Courses/.test(s.w.document.querySelector('#side').textContent));
   t('the saved course is remembered on this device', /"seba"/.test(s.w.localStorage.getItem('orbit_course_v1_u1') || ''));
