@@ -24,8 +24,18 @@
   const KEY = 'orbit.lab3d.';
   const readSeen = () => { try { const o = JSON.parse(g.localStorage.getItem(KEY + uid()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
   const writeSeen = o => { try { g.localStorage.setItem(KEY + uid(), JSON.stringify(o)); } catch (e) { /* storage blocked */ } };
-  const S = { flt: 'all', open: null };
+  const S = { flt: 'all', open: null, txt: {}, ld: {} };   // txt: fetched lab HTML by path, ld: paths being fetched
   const okUrl = u => /^\/lab\/[A-Za-z0-9._-]+\.html$/.test(u || '');
+  // The lab page is shown with srcdoc plus a tiny script that tells this page its height (postMessage), so the frame grows to its content and has NO scrollbar of its own: only the Orbit page scrolls.
+  const FIT = '<style>html,body{overflow:hidden!important}</style><script>(function(){function s(){var h=Math.ceil(document.body.getBoundingClientRect().height);parent.postMessage({orbitLabH:h},"*")}addEventListener("load",s);addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setInterval(s,500);s()})()<\/script>';
+  const withFit = t => /<\/body>/i.test(t) ? t.replace(/<\/body>/i, FIT + '</body>') : t + FIT;
+  function need(u) {
+    if (S.txt[u] != null || S.ld[u]) return;
+    S.ld[u] = 1;
+    g.fetch(u, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(t => { S.txt[u] = withFit(t); }).catch(() => { S.txt[u] = ''; })
+      .then(() => { delete S.ld[u]; if (S.open === u && typeof g.draw === 'function') g.draw(); });
+  }
   const get = (c, ch) => (c && ch && ITEMS[c.id + '|' + ch.no]) || [];
 
   // the page body (index.html chLabPageHTML adds the Back row and the heading)
@@ -33,7 +43,7 @@
     const all = get(c, ch);
     const cur = S.open && all.find(x => x.u === S.open);
     if (cur && okUrl(cur.u)) return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0"><button class="chip" data-lb="close" style="margin:0">← Wapas</button><b style="font-size:14px">${esc(cur.ic)} ${esc(cur.n)}</b></div>
-      <iframe src="${esc(cur.u)}" title="${esc(cur.n)}" sandbox="allow-scripts" loading="lazy" style="width:100%;height:calc(100vh - 190px);min-height:440px;border:1px solid var(--ln);border-radius:12px;background:#fff"></iframe>`;
+${S.txt[cur.u] == null ? (need(cur.u), '<p class="mut">Lab load ho raha hai…</p>') : S.txt[cur.u] === '' ? '<p class="mut">Ye lab abhi khul nahi paya. Internet check karke dobara try karo.</p>' : `<iframe id="lab3d-frame" srcdoc="${esc(S.txt[cur.u])}" title="${esc(cur.n)}" sandbox="allow-scripts" scrolling="no" style="display:block;width:100%;height:640px;border:0;border-radius:12px;overflow:hidden;background:transparent"></iframe>`}`;
     if (!all.length) return '<p class="mut" style="margin-top:18px">Abhi is chapter ke 3D aur lab nahi hain.</p>';
     const seen = readSeen(), n = all.filter(x => seen[x.u]).length;
     const list = all.filter(x => S.flt === 'all' || x.t === S.flt);
@@ -44,6 +54,12 @@
         <h2 class="sec" style="margin:4px 0 2px">${esc(x.n)}</h2><p class="mut" style="margin:0 0 4px;font-size:14px">${esc(x.d)}</p><p style="margin:0 0 8px;font-size:13px;font-weight:600">${esc(x.e)}</p>
         <div style="display:flex;gap:8px;align-items:center">${okUrl(x.u) ? `<button class="btn" data-lb="open" data-u="${esc(x.u)}" style="margin:0;flex:1;text-align:center">Kholo</button>` : '<button class="btn" disabled aria-disabled="true" style="margin:0;flex:1;opacity:.6">Jaldi aa raha hai</button>'}<button class="chip" data-lb="seen" data-u="${esc(x.u)}" aria-pressed="${!!seen[x.u]}" style="margin:0">${seen[x.u] ? '✓ Dekha' : 'Dekha?'}</button></div></div>`).join('')}`;
   }
+
+  g.addEventListener('message', e => {
+    const f = g.document.getElementById('lab3d-frame'), h = e.data && e.data.orbitLabH;
+    if (!f || e.source !== f.contentWindow || typeof h !== 'number' || !isFinite(h)) return;
+    f.style.height = Math.max(200, Math.min(4000, Math.ceil(h))) + 'px';
+  });
 
   g.document.addEventListener('click', e => {
     const b = e.target && e.target.closest ? e.target.closest('[data-lb]') : null;
