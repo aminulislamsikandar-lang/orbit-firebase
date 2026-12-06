@@ -1,10 +1,11 @@
-// Class 10 English (First Flight). Question ids start with e10c<chapter>- so they never clash with other courses.
+// Class 10 English (First Flight), English medium. Question ids start with e10c<chapter>- so they never clash with other courses.
+// The Assamese-medium course c10-english-as (english10as.js) is built from this file, so both mediums always have the same content.
 // `context` on a chapter is hidden from students and only sent to the AI (summary in our own words, word meanings, teaching notes).
 // A chapter with `locked: true` (and no sections) shows a lock in the index until its questions are added. All 8 chapters are built now.
 // Only the syllabus chapters are listed: prose 1, 2, 5 (Coorg and Tea from Assam only), 7; poems 3, 6, 8, 9.
 module.exports = {
   id: 'c10-english',
-  subject: 'English',
+  subject: 'First Flight',
   class: 10,
   chapters: [
     {
