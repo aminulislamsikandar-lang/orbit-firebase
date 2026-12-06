@@ -46,5 +46,24 @@ t('page loads the syllabus before the packs', html.indexOf('/esperto-syllabus.js
 t('generic packs get the language rule, hand-made packs do not', /pack\.generic\?langRule:''/.test(html));
 t('service worker caches the syllabus file', sw.includes("'/esperto-syllabus.js'"));
 t('build-questions writes the syllabus file', bq.includes('esperto-syllabus.js') && bq.includes('buildSyllabus'));
+
+// Class 10 (added with Science chapters 13-16): Esperto learns the Class 10 chapter list and exercise questions too, still without hidden notes
+const syl10 = buildSyllabus(PUB.courses, ['7', '10']);
+t('build-questions feeds Esperto Class 7 and Class 10', bq.includes("['7', '10']"));
+t('Class 10 has Math, Science and Social Science', ['Math', 'Science', 'Social Science'].every(s => !!syl10['10'] && !!syl10['10'][s]));
+const sci10 = (syl10['10'].Science || []).find(b => b.course === 'c10-science-as');
+t('Class 10 Science (Assamese) lists chapters 13, 14, 15, 16 with exercise questions', !!sci10 && [13, 14, 15, 16].every(n => { const c = sci10.chapters.find(x => x.no === n); return c && c.questions.length > 10; }));
+const win10 = {};
+vm.runInNewContext('window.ESPERTO_SYLLABUS=' + JSON.stringify(syl10) + ';' + read('public/esperto-data.js'), { window: win10 });
+const p10 = win10.ESPERTO_PACKS.find(x => x.cls === '10' && x.subject === 'Science');
+t('Class 10 Science has a generic pack that names chapter 13 and chapter 16', !!p10 && p10.generic === true && /\n13\. /.test(p10.prompt('')) && /\n16\. /.test(p10.prompt('')));
+const all10 = win10.ESPERTO_PACKS.filter(x => x.cls === '10').map(x => x.prompt('')).join('\n');
+let leaked10 = 0, checked10 = 0;
+for (const c of QUIZ.courses.filter(c => String(c.class) === '10')) for (const ch of c.chapters) {
+  const ctxs = [ch.context].concat((ch.sections || []).map(s => s.questions.map(q => q.context))).flat(2).filter(x => x && x.length > 60);
+  for (const x of ctxs) { checked10++; if (all10.includes(x.slice(0, 60))) leaked10++; }
+}
+t('hidden Class 10 chapter notes and answer keys are not in any Esperto prompt (' + checked10 + ' checked)', checked10 > 0 && leaked10 === 0);
+t('a Class 10 prompt stays a sensible size', all10.length / 3 < 40000, String(all10.length));
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

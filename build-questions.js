@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const w = (f, d) => fs.writeFileSync(path.join(__dirname, 'public', f), JSON.stringify(d));
 w('questions.json', require('./questions-public'));
-// Esperto (live voice tutor) learns the chapter list and exercise questions of every Class 7 course from the same public data.
-fs.writeFileSync(path.join(__dirname, 'public', 'esperto-syllabus.js'), 'window.ESPERTO_SYLLABUS=' + JSON.stringify(require('./esperto-syllabus-core').buildSyllabus(require('./questions-public').courses, ['7'])) + ';\n');
+// Esperto (live voice tutor) learns the chapter list and exercise questions of every Class 7 and Class 10 course from the same public data.
+fs.writeFileSync(path.join(__dirname, 'public', 'esperto-syllabus.js'), 'window.ESPERTO_SYLLABUS=' + JSON.stringify(require('./esperto-syllabus-core').buildSyllabus(require('./questions-public').courses, ['7', '10'])) + ';\n');
 w('videos.json', require('./videos').map(({ id, course, chapter, title, free }) => ({ id, course: course || 'c10-science', chapter, title, free: !!free })));
 w('publicvideos.json', require('./publicvideos').map(({ id, cls, title, desc, file }) => ({ id, cls, title, desc, file })));
 
