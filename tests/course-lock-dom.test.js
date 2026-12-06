@@ -66,7 +66,7 @@ async function boot({ stored, cache, getFails, hash = '', uid = 'u1' }) {
 
   // 3. Offline: the copy remembered on this device works when Firestore can not be read.
   s = await boot({ cache: { org: 'seba', cls: 10, med: 'English' }, getFails: true });
-  t('offline: the remembered course still opens', /SEBA · Class 10 · English medium/.test(s.app()) && JSON.stringify(s.ids()) === '["c10-science"]');
+  t('offline: the remembered course still opens', /SEBA · Class 10 · English medium/.test(s.app()) && JSON.stringify(s.ids().sort()) === '["c10-english","c10-science"]');
   s.w.close();
   // The cloud copy wins: if Firestore has no course (for example the admin reset it), the picker returns.
   s = await boot({ cache: { org: 'seba', cls: 10, med: 'English' } });
