@@ -32,8 +32,8 @@ t('Assamese text really is Assamese script in the new questions (not an English 
 // ---- chapters: locked ones are really "coming soon"; chapter 0 (Revision) works everywhere ----
 const m = course('c10-maths');
 t('Maths: chapters 0..14 are listed (0 = Revision, 1 = Real Numbers ... 14 = Probability)', m.chapters.map(c => c.no).join() === [...Array(15).keys()].join());
-t('Maths: chapters 0 and 1 have questions; chapters 2-14 are locked with no sections', m.chapters.filter(c => c.no <= 1).every(c => (c.sections || []).length > 0) && m.chapters.filter(c => c.no >= 2).every(c => c.locked && !(c.sections || []).length));
-t('Science (Assamese): chapter 1 is a locked title only (no exercise questions until the textbook is checked)', course('c10-science-as').chapters.length === 1 && course('c10-science-as').chapters[0].locked === true && allQ(course('c10-science-as')).length === 0);
+t('Maths: chapters 0 to 4 have questions; the others are locked with no sections', m.chapters.every(c => [0, 1, 2, 3, 4].includes(c.no) ? !c.locked && (c.sections || []).length > 0 : c.locked && !(c.sections || []).length));
+t('Science (Assamese): chapters 1 to 5 are open with their textbook questions', course('c10-science-as').chapters.length === 5 && course('c10-science-as').chapters.every(c => !c.locked) && allQ(course('c10-science-as')).length === 143);
 const lockRule = ch => !(ch.locked || !(ch.sections && ch.sections.length));
 t('Recall can be asked only when the app shows a chapter open: the lock rule and RECALL.isReady agree on every chapter of every course', QUIZ.courses.every(c => c.chapters.every(ch => RECALL.isReady(ch) === lockRule(ch))));
 const h0 = RECALL.findChapter(QUIZ, 'c10-maths', 0), h0s = RECALL.findChapter(QUIZ, 'c10-maths', '0');
