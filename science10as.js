@@ -1,5 +1,11 @@
-// Class 10 General Science, SEBA, Assamese medium. Question ids start with sc10c<chapter>-.
-// Chapters 1 to 5 questions were checked against the textbook exercise pages. `context` is hidden from students and only sent to the AI.
+// Class 10 General Science, SEBA, Assamese medium. Question ids start with sc10c<chapter>- so they never clash with other courses.
+// Chapters 1 to 5 questions were checked against the textbook exercise pages. Chapters 13-16 are built from the textbook pages (in-text questions "প্ৰশ্নাৱলী" + chapter-end "অনুশীলনী").
+// `context` on a chapter is hidden from students and only sent to the AI (chapter notes and the textbook answer key).
+// VERIFY against the textbook photos (textbook wording wins):
+//  - Ch14 p.253 Q3 prints "তাপীয় শক্তি কি?"; typed here as "ভূ-তাপীয় শক্তি কি?" (NCERT: What is geothermal energy?).
+//  - Ch14 Ex 3: book key says (c) only; geothermal energy is also not solar-based (see chapter context).
+//  - Ch15 Ex 1: book key gives (a), (c) and (d) as correct.
+//  - Ch15 p.259 prints about 10% of sunlight captured by producers (NCERT says about 1%); the context tells the AI not to quote a number.
 module.exports = {
   "id": "c10-science-as",
   "subject": "Science",
@@ -1832,6 +1838,819 @@ module.exports = {
               "no": 10,
               "label": "10.",
               "text": "মেণ্ডেলিভৰ পৰ্যাবৃত্ত তালিকা আৰু আধুনিক পৰ্যাবৃত্ত তালিকাৰ মৌলৰ শ্ৰেণীবিভাজন (arrangement) ৰ তুলনা কৰা।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "title": "বিদ্যুত-প্ৰবাহৰ চুম্বকীয় ক্ৰিয়া (Magnetic Effects of Electric Current)",
+      "context": "Chapter notes (SEBA Class 10 Science, Chapter 13: Magnetic Effects of Electric Current; in-text questions on pages 224-238, exercise on pages 240-241). Write every answer in simple Assamese (Assamese script), exam-friendly, textbook style: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = short structured points. Use only the facts listed here; for diagram questions describe the diagram clearly in words (labels and directions).\nKey facts: Oersted (1820) found that a current-carrying wire deflects a compass needle: electricity and magnetism are linked. A compass needle is a small bar magnet; its end pointing north is the north-seeking (north) pole. Like poles repel, unlike poles attract. Magnetic field = region around a magnet where its force is felt; shown by field lines (iron filings pattern). Properties of field lines: they emerge from the north pole and merge at the south pole outside the magnet, and run from south to north inside, so they are closed curves; the direction of the field at a point is the direction a free north pole would move (direction of the compass north pole); closer lines = stronger field; two field lines never cross each other (otherwise the compass needle would show two directions at that point, which is impossible).\nField due to a straight current-carrying wire: concentric circles around the wire in a plane perpendicular to it; field strength increases with current and decreases with distance (circles get larger/farther apart). Right-hand thumb rule: hold the wire in the right hand with the thumb along the current; the curled fingers show the direction of the field lines. (Maxwell's corkscrew rule is the same.) Reversing the current reverses the field. Example 13.1 (book): current flows east to west in a horizontal wire; by the right-hand thumb rule the field lines (in a plane perpendicular to the wire, at any point above or below it) go clockwise when seen from the east and anticlockwise when seen from the west. Circular loop: field lines near the wire are circles that get larger away from it; at the centre of the loop they are straight lines perpendicular to the plane of the loop; every part of the loop gives field in the same direction inside; for n turns the field is n times larger; field at the centre of a circular loop is perpendicular to the plane of the loop. For a clockwise current seen from above (loop on a table), the field inside the loop is downward (into the table) and outside it is upward.\nSolenoid: a coil of many circular turns of insulated copper wire wound like a cylinder. Its field pattern is like a bar magnet: one end behaves as north pole, the other as south pole. Inside the solenoid the field lines are parallel straight lines, so the field is uniform (same at all points). A soft iron core inside makes a strong electromagnet. An electromagnet is made by winding insulated copper wire on a soft iron core. Identifying poles of a solenoid with a bar magnet: bring the north pole of the bar magnet near one end; the end that repels it is the north pole of the solenoid, the end that attracts it is the south pole (repulsion is the sure test).\nForce on a current-carrying conductor in a magnetic field (Ampere's idea; Activity 13.7: aluminium rod AB hung in a horseshoe magnet's field is displaced). The force is largest when the current is perpendicular to the field. Reversing the current or the field reverses the force. Force increases with larger current, stronger magnet, and longer rod (length in the field). Fleming's left-hand rule: stretch the thumb, forefinger and middle finger of the left hand mutually perpendicular; forefinger = direction of the magnetic field, middle finger = direction of the current, thumb = direction of the force (motion). Used in electric motor, loudspeaker, microphone, measuring instruments. Moving charged particle in a field: a proton moving freely in a magnetic field keeps the same mass and speed; its velocity (direction) and momentum change because the force is perpendicular to the motion. Magnetism in medicine: heart and brain produce weak magnetic fields; MRI (magnetic resonance imaging).\nElectric motor: converts electrical energy into mechanical energy. Parts: rectangular coil ABCD, strong permanent magnet (two poles), split-ring commutator (two half rings P and Q), two carbon brushes X and Y, axle, battery. Principle: a current-carrying coil in a magnetic field experiences a force (torque) and rotates. Working: current from the battery goes through brush X into the coil along ABCD; by Fleming's left-hand rule arm AB is pushed down and arm CD is pushed up, so the coil rotates (anticlockwise as in the figure). After half a turn the half ring Q touches brush X and P touches Y, so the current in the coil is reversed (DCBA); the forces on the arms again act in the direction that keeps rotating the coil the same way. Role of the split ring (commutator): it reverses the direction of current in the coil after every half rotation, so the coil keeps rotating in the same direction. Brushes: they connect the rotating split rings to the battery (they carry current to the commutator while the coil rotates). Commercial motors: electromagnet instead of permanent magnet, many turns of coil, soft iron core; coil + core = armature; this increases the power. Motors are used in electric fans, refrigerators, mixers, washing machines, computers, MP3 players, water pumps.\nElectromagnetic induction (Faraday, 1831): a changing magnetic field around a coil induces a current in it. Activities: moving a bar magnet into or out of a coil connected to a galvanometer gives a momentary deflection (opposite directions for in and out, no deflection when the magnet is at rest); a primary coil and a secondary coil: current changing in the primary (switch on/off) induces current in the secondary. Induced current is largest when the direction of motion is perpendicular to the field. Ways to induce current in a coil: (1) move a magnet towards or away from the coil; (2) move the coil near a fixed magnet; (3) change the current in a nearby coil (primary-secondary); (4) rotate the coil in a magnetic field. Fleming's right-hand rule gives the direction of induced current: thumb = direction of motion of the conductor, forefinger = direction of the field, middle finger = direction of induced current (all mutually perpendicular). Galvanometer: detects the presence of current in a circuit; zero in the centre of the scale, deflects left or right according to the direction of current.\nElectric generator: converts mechanical energy into electrical energy; works on electromagnetic induction. Construction: rectangular coil ABCD rotated between the poles of a permanent magnet; ends of the coil joined to two slip rings R1 and R2 that rotate with the axle; two fixed carbon brushes B1 and B2 press on the rings and connect to a galvanometer / external circuit. AC generator: after every half rotation the direction of the induced current reverses (alternating current); in India AC reverses direction every 1/100 s, i.e. frequency 50 Hz. DC generator: uses a split-ring commutator instead of slip rings, so the current in the external circuit is always in one direction. Advantage of AC: can be transmitted over long distances without much energy loss. Sources of direct current: cell, battery, DC generator. Sources of alternating current: AC generators (power stations, dynamo, hydro, thermal, wind and nuclear power plants).\nDomestic electric circuits: India supplies 220 V AC at 50 Hz. Live wire (positive) has red insulation, neutral wire (negative) has black insulation, earth wire has green insulation; potential difference between live and neutral is 220 V. The main supply goes through the pole/underground cable to the house: fuse, electricity meter, main switch, then distribution box to separate circuits: a 5 A circuit for bulbs, fans etc. and a 15 A circuit for heavy appliances like geyser, air cooler, AC. Appliances are connected in parallel so each gets the same 220 V. Earth wire: connected to a metal plate deep in the earth near the house; the metal body of appliances (electric iron, toaster, table fan, refrigerator) is connected to it; it gives a low-resistance path for leakage current so the user does not get an electric shock. Safety devices: fuse, earthing, MCB. Fuse: a wire of a material with low melting point (tin-lead alloy) connected in series; when current exceeds the rated value the wire heats and melts, breaking the circuit and protecting the appliance. Short circuit: when the live and neutral wires touch each other directly (damaged insulation or a fault in the appliance), the resistance becomes very small and the current in the circuit suddenly becomes very large. Overloading: too much current drawn, e.g. many appliances on one socket, or a sudden rise in supply voltage. Precautions against overloading: do not connect too many appliances to one socket; do not connect high-power appliances (geyser, heater) to a 5 A line; use fuse of correct rating; do not use damaged wires; switch off appliances not in use.\nTextbook answer key (Exercise): Q1 (d); Q2 (c); Q3 (a); Q4 (d); Q5 (c); Q6 (a) false, (b) true, (c) true, (d) false; Q10 vertically downward; Q13 (i) the galvanometer shows a momentary deflection in one direction, (ii) it shows a momentary deflection in the opposite direction, (iii) no deflection; Q15 (i) right-hand thumb rule, (ii) Fleming's left-hand rule, (iii) Fleming's right-hand rule. In-text Q (p.231) Q1: velocity and momentum, i.e. options (c) and (d); Q3: upward, option (d). In-text Q (p.229) Q3: option (d). In-text Q (p.237) Q4: the induced current in a coil rotated in a magnetic field changes direction after every half rotation, so the answer is (c). Oven question (p.238 Q2): current drawn I = P/V = 2000 W / 220 V = about 9.1 A, which is more than the 5 A rating, so the circuit is overloaded: the fuse wire will melt and cut off the supply (or wires overheat).",
+      "sections": [
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 224)",
+          "questions": [
+            {
+              "video": "magnetic field of bar magnet compass needle class 10",
+              "id": "sc10c13-p224-1",
+              "no": 1,
+              "text": "দণ্ডচুম্বকৰ কাষলৈ আনিলে দিগদৰ্শন যন্ত্ৰৰ কাঁটাডাল কিয় বিক্ষেপিত হয়?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 228)",
+          "questions": [
+            {
+              "video": "magnetic field lines properties right hand thumb rule class 10",
+              "id": "sc10c13-p228-1",
+              "no": 1,
+              "text": "এডাল দণ্ডচুম্বকৰ কেউকাষৰ চৌম্বক বলৰেখাবোৰ অংকন কৰা।"
+            },
+            {
+              "video": "magnetic field lines properties right hand thumb rule class 10",
+              "id": "sc10c13-p228-2",
+              "no": 2,
+              "text": "চৌম্বক বলৰেখাৰ ধৰ্মসমূহ তালিকাভুক্ত কৰা।"
+            },
+            {
+              "video": "magnetic field lines properties right hand thumb rule class 10",
+              "id": "sc10c13-p228-3",
+              "no": 3,
+              "text": "দুডাল চৌম্বক বলৰেখাই কিয় পৰস্পৰ কটাকটি কৰিব নোৱাৰে?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 229-230)",
+          "questions": [
+            {
+              "video": "solenoid magnetic field right hand thumb rule class 10",
+              "id": "sc10c13-p229-1",
+              "no": 1,
+              "text": "এখন টেবুলৰ সমতলত তাঁৰৰ বৃত্তাকাৰ কুণ্ডলী এটা বিবেচনা কৰা। ধৰা হওক, ঘড়ীৰ কাঁটাৰ দিশত ইয়াৰ মাজেদি প্ৰবাহ চালিত হৈছে। কুণ্ডলীটোৰ ভিতৰত আৰু বাহিৰত চৌম্বক ক্ষেত্ৰৰ দিশ উলিয়াবলৈ সোঁহাতৰ নীতি প্ৰয়োগ কৰা।"
+            },
+            {
+              "video": "solenoid magnetic field right hand thumb rule class 10",
+              "id": "sc10c13-p229-2",
+              "no": 2,
+              "text": "এটা প্ৰদত্ত অঞ্চলত চৌম্বক ক্ষেত্ৰৰ প্ৰকৃতি সুষম। ইয়াক প্ৰদৰ্শন কৰি চিত্ৰ অংকন কৰা।"
+            },
+            {
+              "video": "solenoid magnetic field right hand thumb rule class 10",
+              "id": "sc10c13-p229-3",
+              "no": 3,
+              "text": "শুদ্ধ উত্তৰ বাছি উলিওৱা। প্ৰবাহযুক্ত দীঘল চ'লেনইড এটাৰ ভিতৰত চৌম্বক ক্ষেত্ৰ",
+              "parts": [
+                "(a) শূন্য",
+                "(b) ইয়াৰ প্ৰান্তৰ ফালে ক্ৰমে কমি যায়।",
+                "(c) ইয়াৰ প্ৰান্তৰ ফালে ক্ৰমে বাঢ়ি যায়।",
+                "(d) সকলো বিন্দুতে একে থাকে।"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 231-232)",
+          "questions": [
+            {
+              "video": "fleming's left hand rule force on current carrying conductor class 10",
+              "id": "sc10c13-p231-1",
+              "no": 1,
+              "text": "চৌম্বক ক্ষেত্ৰত মুক্তভাৱে গতি কৰা অৱস্থাত প্ৰ'টন এটাৰ নিম্নোক্ত কোনটো ধৰ্ম সলনি হ'ব পাৰে? (ইয়াত এটাতকৈ বেছি শুদ্ধ উত্তৰ থাকিব পাৰে)",
+              "parts": [
+                "(a) ভৰ",
+                "(b) দ্ৰুতি",
+                "(c) বেগ",
+                "(d) ভৰবেগ"
+              ]
+            },
+            {
+              "video": "fleming's left hand rule force on current carrying conductor class 10",
+              "id": "sc10c13-p231-2",
+              "no": 2,
+              "text": "কাৰ্যকলাপ 13.7 ত AB দণ্ডৰ সৰণ কেনেদৰে প্ৰভাৱিত হ'ব যদি (i) AB দণ্ডত প্ৰবাহ বৃদ্ধি কৰা হয়, (ii) পূৰ্বতকৈ অধিক শক্তিশালী অশ্ব-খুৰা চুম্বক ব্যৱহাৰ কৰা হয়, আৰু (iii) AB দণ্ডৰ দৈৰ্ঘ্য বৃদ্ধি কৰা হয়?",
+              "context": "Activity 13.7 in the textbook: an aluminium rod AB (about 5 cm) is suspended by two connecting wires in the field of a strong horseshoe magnet (north pole above, south pole below, field vertical) and current is passed through it from B to A; the rod is displaced (forced out of the magnet); reversing the current reverses the displacement."
+            },
+            {
+              "video": "fleming's left hand rule force on current carrying conductor class 10",
+              "id": "sc10c13-p231-3",
+              "no": 3,
+              "text": "পশ্চিম দিশলৈ উৎক্ষেপিত ধনাত্মক আধানেৰে আহিত কণা এটা (আলফা-কণা) চৌম্বক ক্ষেত্ৰ এখনত উত্তৰ দিশলৈ বিচ্যুত হ'ল। চৌম্বক ক্ষেত্ৰৰ দিশ হ'ব—",
+              "parts": [
+                "(a) দক্ষিণমুৱা",
+                "(b) পূবমুৱা",
+                "(c) নিম্নমুখী",
+                "(d) ঊৰ্ধ্বমুখী"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 233)",
+          "questions": [
+            {
+              "video": "electric motor working split ring commutator class 10",
+              "id": "sc10c13-p233-1",
+              "no": 1,
+              "text": "ফ্লেমিঙৰ বাওঁহাতীয়া নিয়মটো লিখা।"
+            },
+            {
+              "video": "electric motor working split ring commutator class 10",
+              "id": "sc10c13-p233-2",
+              "no": 2,
+              "text": "বৈদ্যুতিক মটৰৰ মূলনীতিটো কি?"
+            },
+            {
+              "video": "electric motor working split ring commutator class 10",
+              "id": "sc10c13-p233-3",
+              "no": 3,
+              "text": "বৈদ্যুতিক মটৰত ফলা আঙঠিৰ ভূমিকা কি?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 236)",
+          "questions": [
+            {
+              "video": "electromagnetic induction faraday galvanometer class 10",
+              "id": "sc10c13-p236-1",
+              "no": 1,
+              "text": "কুণ্ডলীত প্ৰবাহ আৱিষ্ট কৰা বিভিন্ন উপায়বোৰ ব্যাখ্যা কৰা।"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 237)",
+          "questions": [
+            {
+              "video": "electric generator AC DC class 10",
+              "id": "sc10c13-p237-1",
+              "no": 1,
+              "text": "এটা বৈদ্যুতিক জেনেৰেটৰৰ মূলনীতি লিখা।"
+            },
+            {
+              "video": "electric generator AC DC class 10",
+              "id": "sc10c13-p237-2",
+              "no": 2,
+              "text": "প্ৰত্যক্ষ প্ৰবাহৰ উৎস কেইটামানৰ নাম লিখা।"
+            },
+            {
+              "video": "electric generator AC DC class 10",
+              "id": "sc10c13-p237-3",
+              "no": 3,
+              "text": "পৰিবৰ্তী প্ৰবাহ কোনবিলাক উৎসই উৎপন্ন কৰে?"
+            },
+            {
+              "video": "electric generator AC DC class 10",
+              "id": "sc10c13-p237-4",
+              "no": 4,
+              "text": "শুদ্ধটো বাছি উলিওৱা। তামৰ তাঁৰৰ আয়তাকাৰ কুণ্ডলী এটা চৌম্বক ক্ষেত্ৰ এখনত ঘূৰোৱা হৈছে। আৱিষ্ট প্ৰবাহৰ দিশ প্ৰতি —",
+              "parts": [
+                "(a) দুপাকত সলনি হ'ব।",
+                "(b) এপাকত সলনি হ'ব।",
+                "(c) আধা পাকত সলনি হ'ব।",
+                "(d) এপাকৰ চাৰিভাগৰ এভাগত সলনি হ'ব।"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 238)",
+          "questions": [
+            {
+              "video": "domestic electric circuit fuse earthing short circuit overloading class 10",
+              "id": "sc10c13-p238-1",
+              "no": 1,
+              "text": "বৈদ্যুতিক বৰ্তনী আৰু সঁজুলিত সাধাৰণতে ব্যৱহাৰ হোৱা দুটা নিৰাপত্তা ব্যৱস্থাৰ নাম লিখা।"
+            },
+            {
+              "video": "domestic electric circuit fuse earthing short circuit overloading class 10",
+              "id": "sc10c13-p238-2",
+              "no": 2,
+              "text": "এটা বৈদ্যুতিক ওভেনৰ ক্ষমতা 2 kW আৰু ইয়াক 5 A প্ৰবাহ ক্ষমতাৰ ঘৰুৱা বৰ্তনী এটাৰ (220 V ৰ) লগত সংযোগ কৰা হৈছে। কি ফলাফল তুমি আশা কৰিবা? আলোচনা কৰা।"
+            },
+            {
+              "video": "domestic electric circuit fuse earthing short circuit overloading class 10",
+              "id": "sc10c13-p238-3",
+              "no": 3,
+              "text": "ঘৰুৱা বৈদ্যুতিক বৰ্তনীবোৰক অত্যধিক বোজাৰ পৰা ৰক্ষা কৰিবলৈ কি সাৱধানতা ল'বা?"
+            }
+          ]
+        },
+        {
+          "title": "অনুশীলনী (Exercises, pages 240-241)",
+          "questions": [
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-1",
+              "no": 1,
+              "text": "তলৰ কোনটোৱে এডাল পোন, দীঘল পৰিবাহীৰ ওচৰৰ চৌম্বক ক্ষেত্ৰ শুদ্ধভাৱে বৰ্ণনা কৰে?",
+              "parts": [
+                "(a) ক্ষেত্ৰখন তাঁৰডালৰ লম্ব সৰল ৰেখাৰে গঠিত।",
+                "(b) ক্ষেত্ৰখন তাঁৰডালৰ সমান্তৰাল সৰল ৰেখাৰে গঠিত।",
+                "(c) ক্ষেত্ৰখন তাঁৰডালৰ পৰা ওলোৱা কিছুমান পৰিধিমুখী (radial) ৰেখাৰে গঠিত।",
+                "(d) ক্ষেত্ৰখন তাঁৰডালত কেন্দ্ৰ থকা এককেন্দ্ৰিক বৃত্তৰে গঠিত।"
+              ]
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-2",
+              "no": 2,
+              "text": "বিদ্যুৎ আৱেশৰ পৰিঘটনা হৈছে",
+              "parts": [
+                "(a) বস্তু আহিতকৰণৰ প্ৰক্ৰিয়া",
+                "(b) কুণ্ডলীত চালিত প্ৰবাহে চৌম্বক ক্ষেত্ৰ সৃষ্টি কৰা প্ৰক্ৰিয়া",
+                "(c) চুম্বক আৰু কুণ্ডলীৰ মাজৰ আপেক্ষিক গতিৰ বাবে এটা কুণ্ডলীত আৱিষ্ট প্ৰবাহ সৃষ্টি হোৱাৰ প্ৰক্ৰিয়া",
+                "(d) বৈদ্যুতিক মটৰৰ কুণ্ডলীৰ ঘূৰ্ণনৰ প্ৰক্ৰিয়া"
+              ]
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-3",
+              "no": 3,
+              "text": "বৈদ্যুতিক প্ৰবাহ উৎপন্ন কৰা সঁজুলিক",
+              "parts": [
+                "(a) জেনেৰেটৰ বোলা হয়।",
+                "(b) গেলভেনমিটাৰ বোলা হয়।",
+                "(c) এমিটাৰ বোলা হয়।",
+                "(d) মটৰ বোলা হয়।"
+              ]
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-4",
+              "no": 4,
+              "text": "পৰিবৰ্তী প্ৰবাহ জেনেৰেটৰ আৰু প্ৰত্যক্ষ প্ৰবাহ জেনেৰেটৰৰ মাজৰ আৱশ্যকীয় পাৰ্থক্যটো হৈছে",
+              "parts": [
+                "(a) পৰিবৰ্তী প্ৰবাহ জেনেৰেটৰত বিদ্যুৎ চুম্বক থাকে কিন্তু প্ৰত্যক্ষ প্ৰবাহ জেনেৰেটৰত স্থায়ী চুম্বক থাকে।",
+                "(b) প্ৰত্যক্ষ প্ৰবাহ জেনেৰেটৰে উচ্চ বিভৱ ভেদ উৎপন্ন কৰে।",
+                "(c) পৰিবৰ্তী প্ৰবাহ জেনেৰেটৰে উচ্চ বিভৱ ভেদ উৎপন্ন কৰে।",
+                "(d) পৰিবৰ্তী প্ৰবাহ জেনেৰেটৰত ফলা আঙঠি থাকে কিন্তু প্ৰত্যক্ষ প্ৰবাহ জেনেৰেটৰত এটা দিক্ পৰিবৰ্তক থাকে।"
+              ]
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-5",
+              "no": 5,
+              "text": "হ্ৰস্ববৰ্তনী (Short Circuit) হোৱাৰ সময়ত বৰ্তনীটোত প্ৰবাহ",
+              "parts": [
+                "(a) বুজন পৰিমাণে কমি যায়।",
+                "(b) সলনি নহয়।",
+                "(c) বুজন পৰিমাণে বৃদ্ধি পায়।",
+                "(d) অবিৰতভাৱে সলনি হয়।"
+              ]
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-6",
+              "no": 6,
+              "text": "তলৰ উক্তিসমূহ শুদ্ধ নে ভুল কোৱা।",
+              "parts": [
+                "(a) এটা বৈদ্যুতিক মটৰে যান্ত্ৰিক শক্তিক বৈদ্যুতিক শক্তিলৈ ৰূপান্তৰ কৰে।",
+                "(b) এটা বৈদ্যুতিক জেনেৰেটৰে বিদ্যুৎ-চুম্বকীয় আৱেশৰ মূলনীতি অনুসৰি কাৰ্য সম্পাদন কৰে।",
+                "(c) এডাল দীঘল বৃত্তাকাৰ প্ৰবাহযুক্ত পৰিবাহীৰ কেন্দ্ৰত চৌম্বক ক্ষেত্ৰখন সমান্তৰাল সৰল ৰেখা হ'ব।",
+                "(d) সেউজীয়া অন্তৰকযুক্ত তাঁৰক সাধাৰণতে বৈদ্যুতিক যোগানৰ সজীৱ তাঁৰ বোলে।"
+              ]
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-7",
+              "no": 7,
+              "text": "চৌম্বক ক্ষেত্ৰ উৎপন্ন কৰা দুটা পদ্ধতি উল্লেখ কৰা।"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-8",
+              "no": 8,
+              "text": "চ'লেনইডে কেনেদৰে চুম্বকৰ দৰে আচৰণ কৰে? এডাল দণ্ডচুম্বকৰ সহায়ত তুমি প্ৰবাহযুক্ত চ'লেনইড এটাৰ উত্তৰ মেৰু আৰু দক্ষিণ মেৰু নিৰ্ণয় কৰিব পাৰিবানে? ব্যাখ্যা কৰা।"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-9",
+              "no": 9,
+              "text": "চৌম্বক ক্ষেত্ৰত স্থাপন কৰা প্ৰবাহযুক্ত পৰিবাহী এডালে অনুভৱ কৰা বল কেতিয়া সৰ্বোচ্চ হয়?"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-10",
+              "no": 10,
+              "text": "ধৰা হওক তুমি কোঠা এটাত বেৰৰ ফালে পিঠি দি বহি আছা। ইলেকট্ৰনৰ কিৰণ এডাল পিছফালৰ বেৰৰ পৰা সমুখৰ বেৰলৈ অনুভূমিকভাৱে আহিছে। এই কিৰণডাল শক্তিশালী চুম্বকৰ দ্বাৰা সোঁফালে বিচ্যুত হৈছে। চৌম্বক ক্ষেত্ৰৰ দিশ কি হ'ব?"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-11",
+              "no": 11,
+              "text": "বৈদ্যুতিক মটৰৰ চিহ্নিত চিত্ৰ অংকন কৰা। ইয়াৰ মূলনীতি আৰু কাৰ্যপ্ৰণালী ব্যাখ্যা কৰা। বৈদ্যুতিক মটৰত ফলা আঙঠিৰ কাম কি?"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-12",
+              "no": 12,
+              "text": "বৈদ্যুতিক মটৰ ব্যৱহৃত হোৱা কেইবিধমান সঁজুলিৰ নাম লিখা।"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-13",
+              "no": 13,
+              "text": "অন্তৰিত তামৰ তাঁৰৰ কুণ্ডলী এটা গেলভেনমিটাৰ এটাৰ লগত সংযোগ কৰা হৈছে। যদি এডাল দণ্ডচুম্বক (i) কুণ্ডলীৰ ভিতৰলৈ ঠেলি দিয়ে, (ii) কুণ্ডলীৰ ভিতৰৰ পৰা আঁতৰাই আনে, (iii) কুণ্ডলীৰ অন্তৰ্ভাগত স্থিতিশীল অৱস্থাত ৰাখে, তেন্তে কি হ'ব?"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-14",
+              "no": 14,
+              "text": "দুটা বৃত্তাকাৰ কুণ্ডলী A আৰু B পৰস্পৰ ওচৰা-ওচৰিকৈ ৰখা হৈছে। A কুণ্ডলীত প্ৰবাহ পৰিৱৰ্তন হ'লে B কুণ্ডলীত প্ৰবাহ আৱিষ্ট হ'বনে? কাৰণ দৰ্শোৱা।"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-15",
+              "no": 15,
+              "text": "(i) প্ৰবাহযুক্ত পোন পৰিবাহীৰ কেউকাষে সৃষ্টি হোৱা চৌম্বক ক্ষেত্ৰৰ, (ii) চৌম্বক ক্ষেত্ৰ এখনৰ লম্বভাৱে স্থাপন কৰা প্ৰবাহযুক্ত পোন পৰিবাহী এডালে অনুভৱ কৰা বলৰ, আৰু (iii) চৌম্বক ক্ষেত্ৰ এখনত ঘূৰাওঁতে কুণ্ডলী এটাত আৱিষ্ট হোৱা প্ৰবাহৰ দিশ নিৰ্ণয় কৰাৰ নিয়ম উল্লেখ কৰা।"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-16",
+              "no": 16,
+              "text": "চিহ্নিত চিত্ৰৰ সহায়ত এটা বৈদ্যুতিক মটৰৰ মূলনীতি আৰু কাৰ্যপ্ৰণালী বৰ্ণনা কৰা। ইয়াত ব্ৰাছদুডালৰ কাম কি?"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-17",
+              "no": 17,
+              "text": "এটা বৈদ্যুতিক হ্ৰস্ববৰ্তনী (Short Circuit) কেতিয়া সংঘটিত হয়?"
+            },
+            {
+              "video": "magnetic effects of electric current class 10 exercise",
+              "id": "sc10c13-ex-18",
+              "no": 18,
+              "text": "ভূমি সংলগ্ন তাঁৰৰ কাম কি? ধাতুৰ সঁজুলিবোৰত ভূমি সংলগ্ন কৰাৰ প্ৰয়োজন কিয়?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "title": "শক্তিৰ উৎসসমূহ (Sources of Energy)",
+      "context": "Chapter notes (SEBA Class 10 Science, Chapter 14: Sources of Energy; in-text questions on pages 243-254, exercise on pages 254-255). Write every answer in simple Assamese (Assamese script), exam-friendly, textbook style: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = short structured points. Use only the facts listed here.\nKey facts: A good source of energy: does a large amount of work per unit volume or mass, is easily accessible, is easy to store and transport, and is economical. A good fuel: high calorific value (heat produced per unit mass), burns without much smoke / harmful gases, easily available, easy to store and transport, cheap, burns at a moderate rate with controlled ignition.\nConventional sources: fossil fuels (coal, petroleum, natural gas), thermal power plants, hydro power plants, wood. Fossil fuels were formed over millions of years from the remains of living organisms; they are non-renewable and will be exhausted (petroleum in about 40 years and coal in about 200 years as estimated in the book), so we should conserve them. Disadvantages of fossil fuels: burning causes air pollution (oxides of carbon, nitrogen and sulphur; the oxides of sulphur and nitrogen are acidic oxides that cause acid rain damaging water and soil resources); carbon dioxide gives the greenhouse effect and global warming; they are non-renewable and limited in stock. Efficiency of burning can be improved and pollution reduced by technology (e.g. cleaner burning, removing harmful gases from the exhaust). Thermal power plant: fuel (coal or oil) is burnt to heat water into steam, the steam turns a turbine and the turbine runs a generator to make electricity; it is called thermal because heat is produced by burning fuel and converted into electricity; plants are set up near coal or oil fields because transporting electricity is easier than transporting coal or petroleum. Hydro power plant: kinetic energy of flowing water or potential energy of water stored at a height is converted into electricity; dams are built across rivers to store water in a reservoir; water falls through pipes onto turbines that turn the generator; hydropower is renewable, India gets about one fourth of its electricity from it (figure 14.1). Problems of big dams: they can be built only at limited places, mostly hilly areas; submerge large areas of agricultural land and forests, destroy ecosystems; submerged vegetation rots anaerobically and releases methane (a greenhouse gas); people living there are displaced and rehabilitation is a big problem.\nImproved technology for conventional sources: Bio-mass: wood, cow dung, agricultural waste (plant and animal products) used as fuel; it produces much smoke and little heat; efficiency is improved by making charcoal (wood burnt in limited oxygen: water and volatile substances are driven off, charcoal burns without flames, is almost smokeless and has a higher heating capacity). Bio-gas (gobar gas): cow dung, plant waste, sewage decomposed by anaerobic micro-organisms in a closed digester without oxygen; main constituent methane (up to about 75%), also carbon dioxide, hydrogen and hydrogen sulphide; burns without smoke, leaves no residue like ash, high heating capacity; used for cooking and lighting; the leftover slurry is a good manure rich in nitrogen and phosphorus; it also safely disposes of waste and sewage. Biomass is a renewable source. Wind energy: kinetic energy of wind turns the blades of a windmill, which drive a turbine and generator; a wind energy farm has many windmills; a wind farm needs wind speed above 15 km/h; needs about 2 hectares of land per 1 MW; the cost of setting up is high; limited to certain places; needs storage cells for steady supply; also storms and cyclones can damage the towers; Denmark gets about 25% of its electricity from wind; Germany ranks first and India fifth in wind power; India's potential is about 45,000 MW; the largest wind farm is near Kanyakumari (Tamil Nadu), 380 MW. Traditional use of wind and flowing water has been improved (windmills to wind turbines; water wheels to modern hydro turbines).\nAlternative (non-conventional) sources. Solar energy: the Sun radiates a huge amount of energy; the solar constant is about 1.4 kJ per second per square metre (1.4 kW/m2) at the outer edge of the atmosphere; black surfaces absorb more heat than white or shining ones. Solar cooker: a box painted black inside with a glass sheet on top and a reflector mirror; the glass lid traps heat (greenhouse effect); a plane mirror reflector used in box cookers; a concave mirror is the best for a solar cooker / for concentrating sunlight because it converges (focuses) the sun's rays to a point, giving a high temperature; a plane mirror does not concentrate and a convex mirror diverges the rays. Solar water heater uses the same principle. Limitations: they work only in sunshine and cannot be used on cloudy days or at night, and some places have little sun. Solar cell: converts solar energy directly into electricity; a typical cell gives 0.5-1 V and about 0.7 W; many cells joined make a solar cell panel; advantages: no moving parts, little maintenance, work without focussing devices, can be installed in remote areas, long life; limitations: manufacture is costly (silicon of high grade, silver for connections), cost of panels is high; uses: artificial satellites, Mars orbiters, space probes, radio and wireless transmission, TV relay stations in remote areas, traffic signals, calculators, toys.\nEnergy from the sea: tidal energy: the rise and fall of sea level due to the gravitational pull of the moon; a dam is built across a narrow opening to the sea and the turbine in the dam turns the tidal energy into electricity; suitable sites are limited. Wave energy: kinetic energy of fast-moving waves near the sea shore is used to turn a turbine; practical only where waves are very strong. Ocean thermal energy: the surface water of the sea is warm and deep water is cold; an Ocean Thermal Energy Conversion (OTEC) plant works when the temperature difference between the surface and water about 2 km deep is 293 K (20 degrees C) or more; the warm surface water boils a volatile liquid like ammonia; the vapour turns the turbine; the cold deep water condenses the vapour back to liquid. Limitations of energy from the ocean: tidal energy needs suitable sites for dams; wave energy needs very strong waves; ocean thermal energy needs a large temperature difference; the efficiency is low and the cost is high. Geothermal energy: due to geological changes, molten rocks from the deep inside the earth are pushed up and trapped in hot spots; when underground water comes in contact with the hot spot it becomes steam; this steam is trapped in rocks and a pipe is inserted to bring it out to turn a turbine and produce electricity; cost of production is not high, but few commercially viable sites exist; New Zealand and the United States have many such plants.\nNuclear energy: nuclear fission: the nucleus of a heavy atom (uranium, plutonium, thorium) is bombarded with low-energy neutrons and breaks into two lighter nuclei, and the mass of the products is slightly less than the original; this mass difference (delta m) is converted into a large amount of energy by Einstein's equation E = mc2 (1905); 1 atomic mass unit corresponds to about 931 MeV. the fission of one uranium nucleus gives about ten million (10 to the power 7) times as much energy as the burning of one carbon atom of coal (book); in a nuclear reactor the chain reaction is controlled and the energy heats water into steam to run a turbine; nuclear power stations in India: Tarapur (Maharashtra), Rana Pratap Sagar (Rajasthan), Kalpakkam (Tamil Nadu), Narora (Uttar Pradesh), Kakrapar (Gujarat), Kaiga (Karnataka); nuclear energy is about 3% of India's electricity. Advantages of nuclear energy: a huge amount of energy from a small quantity of fuel; no air pollution of the fossil fuel type or greenhouse gases; continuous power. Hazards: storage and disposal of used fuel is a major problem because radioactive nuclear waste (harmful sub-atomic particles / radiation) can cause environmental contamination; risk of accidental leakage of nuclear radiation; very high cost of installation; limited availability of uranium. Nuclear fusion: two light nuclei (e.g. hydrogen isotopes, 2H + 2H gives 3He + neutron) combine to form a heavier nucleus with release of a huge amount of energy; it is the source of energy of the Sun and stars; it needs very high temperatures (millions of degrees) and pressure; hydrogen bomb is based on fusion.\nEnvironmental consequences: every energy source affects the environment in some way; even solar cells have no pollution in use but their manufacture causes some harm; CNG is cleaner than coal/petroleum but still a fossil fuel. How long will an energy source last: exhaustible sources (coal, petroleum) vs inexhaustible (sun); renewable sources (can be regenerated or replenished: solar, wind, hydro, bio-mass, tidal) vs non-renewable (coal, petroleum, natural gas, nuclear fuel). For Ex Q7: both classifications use the same basis, whether the source can be replenished or will be used up; so renewable = inexhaustible and non-renewable = exhaustible, and the options in (a) and (b) are the same. Ideal source of energy qualities are the same as a good source (above). Hydrogen as rocket fuel: very high energy per unit mass and burns to give only water (no CO2), so it is cleaner than CNG, but it is very costly to produce and store and is highly inflammable and explosive.\nTextbook answer key (Exercise): Q1 (b) a cloudy day; Q2 (c) nuclear energy; Q3 (c) nuclear energy (note: geothermal energy also does not come from the Sun, mention this); the rest are descriptive. Energy conservation measures (Q10): switch off lights and fans when not in use, use CFL/LED lamps, use public transport, cycling or walking, use solar water heaters and solar cookers, use renewable sources, maintain machines and vehicles. Effect of increasing energy demand on the environment: more burning of fossil fuels, so more air pollution, acid rain and global warming; more dams and thermal plants damage forests and ecosystems; nuclear waste.",
+      "sections": [
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 243)",
+          "questions": [
+            {
+              "video": "good source of energy good fuel class 10",
+              "id": "sc10c14-p243-1",
+              "no": 1,
+              "text": "শক্তিৰ ভাল উৎস কি?"
+            },
+            {
+              "video": "good source of energy good fuel class 10",
+              "id": "sc10c14-p243-2",
+              "no": 2,
+              "text": "ভাল ইন্ধন কি?"
+            },
+            {
+              "video": "good source of energy good fuel class 10",
+              "id": "sc10c14-p243-3",
+              "no": 3,
+              "text": "যদি তুমি আহাৰ গৰম কৰিবলৈ যিকোনো শক্তিৰ ব্যৱহাৰ কৰিবলৈ সক্ষম, তেন্তে কোনটো কৰিবা আৰু কিয়?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 248)",
+          "questions": [
+            {
+              "video": "fossil fuels disadvantages hydro power wind energy class 10",
+              "id": "sc10c14-p248-1",
+              "no": 1,
+              "text": "জীৱাশ্মজাত ইন্ধনৰ অসুবিধাসমূহ কি কি?"
+            },
+            {
+              "video": "fossil fuels disadvantages hydro power wind energy class 10",
+              "id": "sc10c14-p248-2",
+              "no": 2,
+              "text": "আমি শক্তিৰ বিকল্প উৎস বিচাৰো কিয়?"
+            },
+            {
+              "video": "fossil fuels disadvantages hydro power wind energy class 10",
+              "id": "sc10c14-p248-3",
+              "no": 3,
+              "text": "আমাৰ সুবিধাৰ বাবে বায়ু আৰু জল শক্তিৰ পৰম্পৰাগত ব্যৱহাৰৰ কি পৰিৱৰ্তন অনা হৈছে?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 253)",
+          "questions": [
+            {
+              "video": "solar cooker ocean energy geothermal nuclear energy class 10",
+              "id": "sc10c14-p253-1",
+              "no": 1,
+              "text": "কোন ধৰণৰ দাপোণ—অৱতল, উত্তল নে সমতল সৌৰ কুকাৰত ব্যৱহাৰৰ বাবে উৎকৃষ্ট? কিয়?"
+            },
+            {
+              "video": "solar cooker ocean energy geothermal nuclear energy class 10",
+              "id": "sc10c14-p253-2",
+              "no": 2,
+              "text": "মহাসমুদ্ৰৰ পৰা পাব পৰা শক্তিৰ সীমাবদ্ধতা কি কি?"
+            },
+            {
+              "video": "solar cooker ocean energy geothermal nuclear energy class 10",
+              "id": "sc10c14-p253-3",
+              "no": 3,
+              "text": "ভূ-তাপীয় শক্তি কি?"
+            },
+            {
+              "video": "solar cooker ocean energy geothermal nuclear energy class 10",
+              "id": "sc10c14-p253-4",
+              "no": 4,
+              "text": "নিউক্লীয় শক্তিৰ সুবিধাসমূহ কি কি?"
+            },
+            {
+              "video": "solar cooker ocean energy geothermal nuclear energy class 10",
+              "id": "sc10c14-p253-5",
+              "no": 5,
+              "text": "শক্তিৰ উৎস এটা প্ৰদূষণমুক্ত হ'ব পাৰেনে? কিয় পাৰে বা কিয় নোৱাৰে?"
+            },
+            {
+              "video": "solar cooker ocean energy geothermal nuclear energy class 10",
+              "id": "sc10c14-p253-6",
+              "no": 6,
+              "text": "ৰকেটৰ ইন্ধন হিচাপে হাইড্ৰ'জেন ব্যৱহৃত হয়। তোমালোকে ইয়াক CNG তকৈ পৰিষ্কাৰ ইন্ধন বুলি গণ্য কৰিবানে? কিয় কৰিবা বা কিয় নকৰা?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 254)",
+          "questions": [
+            {
+              "video": "renewable and exhaustible sources of energy class 10",
+              "id": "sc10c14-p254-1",
+              "no": 1,
+              "text": "তুমি নবীকৰণযোগ্য বুলি বিবেচনা কৰা শক্তিৰ দুটা উৎসৰ নাম লিখা। তোমাৰ পছন্দৰ কাৰণ দৰ্শোৱা।"
+            },
+            {
+              "video": "renewable and exhaustible sources of energy class 10",
+              "id": "sc10c14-p254-2",
+              "no": 2,
+              "text": "তুমি ক্ষয়িষ্ণু বুলি বিবেচনা কৰা শক্তিৰ দুটা উৎসৰ নাম উল্লেখ কৰা। তোমাৰ পছন্দৰ কাৰণ দৰ্শোৱা।"
+            }
+          ]
+        },
+        {
+          "title": "অনুশীলনী (Exercises, pages 254-255)",
+          "questions": [
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-1",
+              "no": 1,
+              "text": "পানী গৰম কৰিবলৈ সৌৰ জল হীটাৰ এটা ব্যৱহাৰ কৰিব নোৱাৰা দিনটো হৈছে এটা —",
+              "parts": [
+                "(a) ৰ'দজ্বল দিন",
+                "(b) ডাবৰীয়া দিন",
+                "(c) গৰম দিন",
+                "(d) বতাহে কোবোৱা দিন"
+              ]
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-2",
+              "no": 2,
+              "text": "তলৰ কোনটো জীৱ ভৰ শক্তিৰ উৎসৰ উদাহৰণ নহয়?",
+              "parts": [
+                "(a) খিৰি",
+                "(b) গোবৰ গেছ",
+                "(c) নিউক্লীয় শক্তি",
+                "(d) কয়লা"
+              ]
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-3",
+              "no": 3,
+              "text": "আমি ব্যৱহাৰ কৰা শক্তিৰ বহু সংখ্যক উৎসৰ শক্তি হ'ল সঞ্চিত সৌৰশক্তি। তলৰ কোনটো সৌৰ শক্তি আধাৰিত নহয়?",
+              "parts": [
+                "(a) ভূ-তাপীয় শক্তি",
+                "(b) বায়ু শক্তি",
+                "(c) নিউক্লীয় শক্তি",
+                "(d) জৈৱ উপাদান"
+              ]
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-4",
+              "no": 4,
+              "text": "শক্তিৰ প্ৰত্যক্ষ উৎস হিচাপে জীৱাশ্মজাত ইন্ধন আৰু সৌৰশক্তিৰ তুলনা কৰা আৰু সিহঁতৰ পাৰ্থক্য দেখুওৱা।"
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-5",
+              "no": 5,
+              "text": "শক্তিৰ উৎস হিচাপে জৈৱ উপাদান আৰু জলবিদ্যুতৰ তুলনা কৰা আৰু সিহঁতৰ পাৰ্থক্য দেখুওৱা।"
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-6",
+              "no": 6,
+              "text": "তলত দিয়া উৎসসমূহৰ পৰা শক্তি আহৰণ কৰাৰ সীমাবদ্ধতা কি কি?",
+              "parts": [
+                "(a) বতাহ",
+                "(b) তৰংগ",
+                "(c) জোৱাৰ-ভাটা"
+              ]
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-7",
+              "no": 7,
+              "text": "কি আধাৰত শক্তিৰ উৎসসমূহক (a) নবীকৰণযোগ্য আৰু অনবীকৰণযোগ্য, (b) ক্ষয়িষ্ণু আৰু অক্ষয়িষ্ণু বুলি শ্ৰেণীভুক্ত কৰিবা? (a) আৰু (b) ত উল্লেখ কৰা বাছনি (option) একেই নে?"
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-8",
+              "no": 8,
+              "text": "এটা আদৰ্শ শক্তি উৎসৰ গুণসমূহ কি কি?"
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-9",
+              "no": 9,
+              "text": "সৌৰ চুলা ব্যৱহাৰৰ সুবিধা আৰু অসুবিধাসমূহ কি কি? এনে স্থান আছেনে য'ত সৌৰ চুলাৰ ব্যৱহাৰ সীমিত?"
+            },
+            {
+              "video": "sources of energy class 10 exercise",
+              "id": "sc10c14-ex-10",
+              "no": 10,
+              "text": "পৰিবেশৰ ওপৰত শক্তিৰ বৰ্ধিত চাহিদাৰ প্ৰভাৱ কি কি? শক্তিৰ ব্যয় হ্ৰাস কৰিবলৈ তুমি কি কি পদক্ষেপ লোৱাৰ পৰামৰ্শ দিবা?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": 15,
+      "title": "আমাৰ পৰিৱেশ (Our Environment)",
+      "context": "Chapter notes (SEBA Class 10 Science, Chapter 15: Our Environment; in-text questions on pages 257-264, exercise on pages 264-265). Write every answer in simple Assamese (Assamese script), exam-friendly, textbook style: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = short structured points. Use only the facts listed here. Note: the Assamese textbook uses the words 'জীৱ নিম্নিকৰণ' for biodegradable and 'জীৱ অনিম্নিকৰণ' for non-biodegradable; keep the textbook's words.\nKey facts: Environment: the biotic (living) and abiotic (non-living) surroundings; its parts affect one another. Waste dumped into the environment (Activity 15.1: buried waste observed for weeks: vegetable peels, paper decompose; plastic, polythene, glass, metal do not). Biodegradable substances: broken down by biological processes (enzymes of bacteria, saprophytes and other decomposers), e.g. kitchen waste, fruit and vegetable peels, paper, cotton, jute, wood, dung, grass, leather, dead plants and animals. Non-biodegradable substances: not broken down by biological processes, e.g. plastic, polythene, glass, metals, DDT, aluminium cans, synthetic fibres; they remain in the environment for long. Why: enzymes are specific, so an enzyme that digests one substance cannot act on another (e.g. no enzyme to break down man-made plastic); also physical conditions like heat and pressure can change some substances slowly. Effects of biodegradable waste on the environment: it is decomposed and returns nutrients to the soil, but too much of it causes foul smell and disease through flies and rats (breeding ground for pathogens), uses up oxygen in water (water pollution) and increases bacteria growth. Effects of non-biodegradable substances: they remain in the environment for a very long time and are harmful to the environment and living things; they are not decomposed so they accumulate, block drains and sewers, pollute soil and water, harm animals that swallow them (plastic bags kill cattle), and reduce soil fertility; harmful chemicals can enter the food chain (biological magnification); they can be inert and pass into the soil and water.\nEcosystem: all interacting organisms in an area together with the non-living components (temperature, rainfall, wind, soil, minerals). Biotic components: producers (green plants and blue-green algae: make food by photosynthesis using sunlight), consumers (herbivores, carnivores, omnivores, parasites), decomposers (bacteria and fungi: break down dead remains and wastes into simple inorganic substances that go to the soil and are taken up by plants). Natural ecosystems: forest, pond, lake, river; man-made (artificial) ecosystems: garden, crop field, aquarium. Role of decomposers: they break down the dead remains of plants and animals and waste into simple substances, which enrich the soil with nutrients; they keep the environment clean and recycle materials; without them dead bodies would pile up and the soil would not get nutrients.\nFood chain: a sequence of organisms in which each eats the one below it and is eaten by the one above it, e.g. grass, deer, lion; grass, insect, frog, snake, hawk; the steps are called trophic levels: producers are the first trophic level, herbivores (primary consumers) the second, small carnivores (secondary consumers) the third, large carnivores (tertiary consumers) the fourth. Energy flow: the sun's energy is captured by producers (do not quote a percentage for how much sunlight plants capture, say only 'a small part'; the 10 percent law applies to transfer between trophic levels): only about 10% of the energy of one trophic level is passed on to the next level; the rest is lost as heat during respiration and other activities; so the chain has only 3-4 trophic levels; energy flow is unidirectional (one way): energy captured by producers never returns to the sun and energy passing to herbivores never goes back to producers. Food web: many food chains linked together in an ecosystem because an organism usually eats more than one kind of food. Biological magnification: harmful chemicals like pesticides used on crops are absorbed by plants/water, enter the food chain and are not broken down, so their concentration increases at each higher trophic level; human beings are at the top of food chains, so the maximum amount of these chemicals accumulates in our bodies; this is why even wheat, rice, vegetables, fruits, milk, meat and fish contain pesticide residues; the amount differs at different trophic levels (it is highest at the top level). If all organisms of one trophic level are removed: the level below would increase greatly and the level above would starve; the ecosystem is disturbed. Effects are not the same at all levels: removing producers affects everyone because all depend on them for food and energy, while removing top carnivores affects mainly the lower levels' numbers; no trophic level can be removed without harming the ecosystem; and producers, being the base, cannot be removed at all.\nOzone layer: ozone (O3) is a molecule of three oxygen atoms; O2 is ordinary oxygen essential for life; ozone is poisonous but in the upper atmosphere it forms a shield that absorbs the harmful ultraviolet (UV) radiation from the Sun, which causes skin cancer in humans. Formation: UV splits oxygen molecules, O2 gives O + O (UV radiation), then O + O2 gives O3. In 1980s the amount of ozone in the atmosphere dropped sharply; the main cause is chlorofluorocarbons (CFCs) used in refrigerators and fire extinguishers; in 1987 the United Nations Environment Programme (UNEP) agreed to freeze CFC production at the 1986 level. The ozone layer protects the earth; its depletion lets more UV reach the earth, harming living things in ecosystems. (Q p.264 Q1: answer what ozone is, and how its depletion affects ecosystems.)\nWaste management: garbage; segregate biodegradable and non-biodegradable waste; reduce, reuse, recycle; compost biodegradable waste; use of disposable items (plastic cups, plastic bags) causes problems; the book's 'think' box: earlier plastic disposable cups in trains; kulhads (clay cups) were suggested, but if lakhs of cups were made from clay the fertile top soil would be depleted; paper cups are now used (benefit: biodegradable, but they need trees and processing). Electronic waste (e-waste) contains hazardous materials; plastic can be recycled. Methods to reduce garbage: segregation, composting, reuse, recycling, using cloth or jute bags, avoiding disposable items, proper disposal in landfills, incineration under control.\nTextbook answer key (Exercise): Q1 (a), (c), (d) (the book key gives these three); Q2 (b) grass, goat and human; Q3 (d) all of the above.",
+      "sections": [
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 257)",
+          "questions": [
+            {
+              "video": "biodegradable and non biodegradable substances class 10",
+              "id": "sc10c15-p257-1",
+              "no": 1,
+              "text": "কিছুমান পদাৰ্থ জীৱ নিম্নিকৰণ আৰু আন কিছুমান জীৱ অনিম্নিকৰণ কিয় হয়?"
+            },
+            {
+              "video": "biodegradable and non biodegradable substances class 10",
+              "id": "sc10c15-p257-2",
+              "no": 2,
+              "text": "জীৱ নিম্নিকৰণ পদাৰ্থই পৰিবেশত প্ৰভাৱ পেলাব পৰা যিকোনো দুটা সম্ভাৱনাৰ বিষয়ে লিখা।"
+            },
+            {
+              "video": "biodegradable and non biodegradable substances class 10",
+              "id": "sc10c15-p257-3",
+              "no": 3,
+              "text": "জীৱ অনিম্নিকৰণ পদাৰ্থই পৰিবেশত প্ৰভাৱ পেলাব পৰা যিকোনো দুটা সম্ভাৱনাৰ বিষয়ে লিখা।"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 261)",
+          "questions": [
+            {
+              "video": "food chain trophic levels decomposers ecosystem class 10",
+              "id": "sc10c15-p261-1",
+              "no": 1,
+              "text": "পৌষ্টিক স্তৰ কি? উদাহৰণসহ এটা খাদ্য শৃংখলৰ বিভিন্ন পৌষ্টিক স্তৰৰ বিষয়ে লিখা।"
+            },
+            {
+              "video": "food chain trophic levels decomposers ecosystem class 10",
+              "id": "sc10c15-p261-2",
+              "no": 2,
+              "text": "পৰিস্থিতি তন্ত্ৰত বিয়োজকৰ ভূমিকা কি?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 264)",
+          "questions": [
+            {
+              "video": "ozone layer depletion CFC waste management class 10",
+              "id": "sc10c15-p264-1",
+              "no": 1,
+              "text": "অজ'ন কি আৰু ই কোন পৰিস্থিতি তন্ত্ৰত কেনেদৰে প্ৰভাৱ পেলায়?"
+            },
+            {
+              "video": "ozone layer depletion CFC waste management class 10",
+              "id": "sc10c15-p264-2",
+              "no": 2,
+              "text": "পেলনীয়া আৱৰ্জনাৰ সমস্যাৰ হ্ৰাস কৰিবলৈ তুমি কি পদক্ষেপ গ্ৰহণ কৰিবা? ইয়াৰ যিকোনো দুটা পদ্ধতিৰ বিষয়ে লিখা।"
+            }
+          ]
+        },
+        {
+          "title": "অনুশীলনী (Exercises, pages 264-265)",
+          "questions": [
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-1",
+              "no": 1,
+              "text": "তলত উল্লেখ কৰা কোনখনিত কেৱল জীৱ নিম্নিকৰণ পদাৰ্থ আছে?",
+              "parts": [
+                "(a) ঘাঁহ, ফুল আৰু চামৰা",
+                "(b) ঘাঁহ, কাঠ আৰু প্লাষ্টিক",
+                "(c) ফল-মূলৰ বাকলি, পিঠা আৰু টেঙাৰ ৰস",
+                "(d) পিঠা, কাঠ আৰু ঘাঁহ"
+              ]
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-2",
+              "no": 2,
+              "text": "তলত উল্লেখ কৰা কোনখনিয়ে খাদ্য শৃংখল গঠন কৰে?",
+              "parts": [
+                "(a) ঘাঁহ, ঘেঁহু আৰু আম",
+                "(b) ঘাঁহ, ছাগলী আৰু মানুহ",
+                "(c) ছাগলী, গৰু আৰু হাতী",
+                "(d) ঘাঁহ, মাছ আৰু ছাগলী"
+              ]
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-3",
+              "no": 3,
+              "text": "তলত উল্লেখ কৰাবিলাকৰ কোনকেইটা পৰিবেশ অনুকূল অভ্যাসৰ অন্তৰ্ভুক্ত?",
+              "parts": [
+                "(a) দোকান বা বজাৰ কৰিবলৈ যাওঁতে হাতত কাপোৰৰ মোনা লৈ যোৱা অভ্যাস।",
+                "(b) অপ্ৰয়োজনীয়ভাৱে জ্বলি থকা লাইট বা চলি থকা ফেনৰ চুইচ (Switch) বন্ধ কৰি ৰখা অভ্যাস।",
+                "(c) তোমাক মায়ে স্কুটাৰেৰে বিদ্যালয়লৈ অনা নিয়া কৰাৰ পৰিবৰ্তে তুমি নিজে খোজ কাঢ়ি যোৱা অভ্যাস।",
+                "(d) ওপৰৰ আটাইকেইটা অভ্যাস।"
+              ]
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-4",
+              "no": 4,
+              "text": "কোনো এটা পৌষ্টিক স্তৰৰ সকলোবিলাক জীৱকে ধ্বংস কৰি পেলালে কি ঘটিব?"
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-5",
+              "no": 5,
+              "text": "বেলেগ বেলেগ পৌষ্টিক স্তৰৰ পৰা সকলোবিলাক জীৱক ধ্বংস কৰিলে প্ৰত্যেক পৌষ্টিক স্তৰৰ ফলাফলৰ সৈতে একেদৰে প্ৰভাৱ পৰিবনে? পৰিস্থিতি তন্ত্ৰৰ কোনো হানি নোহোৱাকৈ যি কোনো এটা পৌষ্টিক স্তৰৰ সকলোবিলাক জীৱক আঁতৰাব পাৰিমনে?"
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-6",
+              "no": 6,
+              "text": "জৈৱিক বিবৰ্ধক (Biological Magnification) বুলিলে কি বুজা? পৰিস্থিতি তন্ত্ৰৰ বেলেগ বেলেগ স্তৰত ইয়াৰ প্ৰভাৱ বেলেগ বেলেগ হ'বনে?"
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-7",
+              "no": 7,
+              "text": "আমি সৃষ্টি কৰা জীৱ অনিম্নিকৰণ পদাৰ্থবিলাকৰ পৰা আমাৰ কি কি সমস্যা হ'ব পাৰে?"
+            },
+            {
+              "video": "our environment class 10 exercise biological magnification",
+              "id": "sc10c15-ex-8",
+              "no": 8,
+              "text": "আমি সৃষ্টি কৰা আৱৰ্জনাবিলাকেই যদি জীৱ নিম্নিকৰণ পদাৰ্থ হয় তেনেহ'লে পৰিবেশৰ ওপৰত একো প্ৰভাৱ নপৰাকৈ থাকিবনে?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": 16,
+      "title": "প্ৰাকৃতিক সম্পদৰ ব্যৱস্থাপনা (Management of Natural Resources)",
+      "context": "Chapter notes (SEBA Class 10 Science, Chapter 16: Management of Natural Resources; in-text questions on pages 269-276, exercise on pages 278-279). Write every answer in simple Assamese (Assamese script), exam-friendly, textbook style: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = short structured points. Use only the facts listed here. Questions that ask for the student's own region, school or habits (for example 'find the water sources in your area', 'list five things you did last week') have no single fixed answer: give a short model answer with common examples from Assam and tell the student to adapt it to their own area.\nKey facts: Why manage resources: natural resources (soil, air, water, forests, wildlife, coal, petroleum) are not unlimited; population growth increases demand; we must use them carefully so that present and future generations benefit; management should benefit all people, not only a rich and powerful few. Wasteful use (for example mining causing a lot of slag and pollution) must be avoided; waste disposal must be planned. Three R's: Reduce (use less: switch off lights and fans, repair leaking taps, do not waste food), Recycle (collect plastic, paper, glass and metal items and make new things from them; waste must be segregated first), Reuse (use again without changing the item, e.g. reuse envelopes, bottles from jam or pickle jars for storing things; better than recycling because no energy is used). Sustainable development: development that meets the needs of the present without harming the needs of future generations; it needs a change in the attitude of every person. Ganga Action Plan (1985): launched to clean the river Ganga, which was polluted by sewage and waste; coliform bacteria in water show contamination with human waste; pH of water can be tested with indicators (Activity 16.3: pH paper/litmus).\nForests and wildlife: forests are biodiversity hot spots; biodiversity (the variety of forms of life in an area) must be conserved because its loss disturbs the ecological balance; Stakeholders (four): (i) the local people who live in or near forests and depend on forest produce (fuel wood, fruits, bamboo, medicinal plants, fodder, grazing); (ii) the Forest Department of the government, which owns the land and controls forest resources; (iii) industrialists who use forest produce as raw material (for example tendu leaves for bidis, wood for paper, lac, sports goods) but do not depend on one forest region and do not care about its sustainability; (iv) wildlife and nature enthusiasts who want to conserve nature in its pristine form. Local people use forests sustainably (the British exploited forests for railways and ship building, and plantations like pine, teak and eucalyptus after independence reduced local biodiversity and damaged the needs of local people). Local people should have a role in management; industries and tourism should not be the main reason of destruction. Examples of people's participation: Khejarli (Rajasthan, 1731): Amrita Devi Bishnoi along with 363 others sacrificed their lives to protect khejri trees; the Bishnoi community protects trees and wildlife; the Government of India has instituted the Amrita Devi Bishnoi Wildlife Protection Award. Chipko Andolan (started in 1970 in Reni village in the Garhwal Himalayas): women hugged trees to stop contractors from cutting them; local people's non-violent protest saved the forest; it showed that conservation is important for local people's livelihood and led to better forest management. Arabari forest (Midnapore district, West Bengal, 1972): forest officer A.K. Banerjee involved villagers in protecting 1,272 hectares of degraded sal forest; in return villagers got employment in silviculture and protection, 25% of the final harvest, and permission to collect fuel wood and fodder; by 1983 the forest was rich and worth about Rs 12.5 crore. Sustainable management: balance between short-term gains and long-term benefits; local communities, not outside contractors, should have a say; environmental protection should be combined with the economic needs of local people. Tourist facilities in national parks, grazing, plastic bottles thrown by tourists, etc. can affect forests and wildlife (activity 16.7). Decentralised, people-based management is better.\nWater for all: water is essential for all life; in India water availability depends on rainfall (monsoon); even with abundant rain, rapid loss of tree cover, shifting of water use, industrial and urban waste and pollution have lowered groundwater and water quality; traditional systems built and managed locally gave water for centuries, but big projects taken over by the government reduced local control. Dams: store water for irrigation and generate electricity; canals (like the Indira Gandhi Canal in Rajasthan) bring water to far-off areas; but benefits often do not reach the poor and the people near the source (unequal distribution); problems of big dams: (i) social problems: displacement of farmers and tribal people without proper compensation or rehabilitation; (ii) economic problems: huge public money is spent without proportionate benefit; (iii) environmental problems: large-scale deforestation and loss of biodiversity. Examples: Tehri Dam on the Ganga, the Narmada Bachao Andolan against the height of the Sardar Sarovar dam, the Tawa Dam (1970) where displaced people are still fighting for justice. Water harvesting: ancient Indian methods to conserve rain water and groundwater: khadins, bandhis, tals, ahars, pynes, kulhs (Himachal Pradesh, small canals bringing water from glacier-fed streams to villages, managed by the village people; lost when taken over by the irrigation department), kandi (Jammu), surangams (Karnataka), eris (Tamil Nadu), bundhis, nadis (Rajasthan), bandharas and tals (Maharashtra). Watershed management: conserving soil and water, raising biomass production and groundwater levels, helping the local people. Crescent-shaped earthen embankments, check dams (small barriers of local material), sand and limestone reservoirs, earthen dams, pits: they hold rain water that recharges groundwater; water stored underground does not evaporate, spreads moisture to wells, plants and trees, does not provide breeding ground for mosquitoes, and is protected from contamination by human and animal waste. Comparison between hilly regions, plains and plateau: hilly areas use channels such as kulhs, pynes and kandi that bring stream water; plains and plateaus use tanks, bunds, ponds, earthen dams, eris, nadis, khadins, bandharas etc. that store rain water or direct it to fields.\nCoal and petroleum: fossil fuels; formed from the remains of organisms buried millions of years ago; estimated to last about 40 years (petroleum) and about 200 years (coal); formed from biomass so they contain carbon, hydrogen, nitrogen and sulphur; burning produces CO2 (greenhouse gas), oxides of sulphur, nitrogen and carbon monoxide (incomplete combustion), causing pollution and global warming; so they should be used wisely: use public transport, car-pool or cycling or walking, use CFL/LED bulbs, use stairs instead of lift, wear sweaters instead of using heaters, and improve engine efficiency (full burning of fuel); Euro I and Euro II norms: fuel emission standards (set for vehicles) to reduce air pollution.\nOverview: management of natural resources is complex; consider the interests of all stakeholders; those who exploit resources for profit should be made aware; resources should be used keeping individual and common needs in view; laws should be made. Textbook key points (What have you learnt): use resources carefully; three R's; stakeholders' interests decide forest management; water resources managed locally and traditionally; fossil fuels will run out so use them wisely.\nExercise Q3 (stakeholder with the authority): the best answer is that local people should have a major share, together with the forest department and wildlife enthusiasts, since they live in the forest, depend on it and have traditional knowledge; industrialists should not have the final say because their interest is short-term profit.",
+      "sections": [
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 269)",
+          "questions": [
+            {
+              "video": "why manage natural resources sustainable development class 10",
+              "id": "sc10c16-p269-1",
+              "no": 1,
+              "text": "পৰিবেশ হিতৈষী হ'বলৈ তোমাৰ কি কি অভ্যাসৰ পৰিৱৰ্তন কৰিব পাৰা?"
+            },
+            {
+              "video": "why manage natural resources sustainable development class 10",
+              "id": "sc10c16-p269-2",
+              "no": 2,
+              "text": "ক্ষণস্থায়ী উদ্দেশ্যেৰে সম্পদ আহৰণ কৰাৰ সুবিধা কি হ'ব পাৰে?"
+            },
+            {
+              "video": "why manage natural resources sustainable development class 10",
+              "id": "sc10c16-p269-3",
+              "no": 3,
+              "text": "সম্পদৰ এনেধৰণৰ সুবিধাৰ পৰা দীৰ্ঘমেয়াদী ব্যৱহাৰৰ সুবিধাবোৰ কেনেকৈ পাৰ্থক্য কৰিবা?"
+            },
+            {
+              "video": "why manage natural resources sustainable development class 10",
+              "id": "sc10c16-p269-4",
+              "no": 4,
+              "text": "সম্পদসমূহৰ সমভাৱে বিতৰণ হ'ব লাগে বুলি কিয় ভাৱা? আমাৰ প্ৰাকৃতিক সম্পদসমূহৰ সমবিতৰণৰ বিৰুদ্ধে কি শক্তিয়ে কাম কৰি আছে?"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 273)",
+          "questions": [
+            {
+              "video": "forests and wildlife conservation chipko khejarli arabari class 10",
+              "id": "sc10c16-p273-1",
+              "no": 1,
+              "text": "বন আৰু বন্যপ্ৰাণীসমূহ কিয় সংৰক্ষণ কৰিব লাগে?"
+            },
+            {
+              "video": "forests and wildlife conservation chipko khejarli arabari class 10",
+              "id": "sc10c16-p273-2",
+              "no": 2,
+              "text": "বনাঞ্চল সংৰক্ষণ সম্পৰ্কে মতামত আগবঢ়োৱা।"
+            }
+          ]
+        },
+        {
+          "title": "পাঠভিত্তিক প্ৰশ্ন (In-text Questions, page 276)",
+          "questions": [
+            {
+              "video": "water harvesting traditional methods dams class 10",
+              "id": "sc10c16-p276-1",
+              "no": 1,
+              "text": "তোমালোকৰ অঞ্চলত থকা পৰম্পৰাগত পানী সঞ্চয়ন পদ্ধতি বা ব্যৱস্থাবোৰ বিচাৰি উলিওৱা।"
+            },
+            {
+              "video": "water harvesting traditional methods dams class 10",
+              "id": "sc10c16-p276-2",
+              "no": 2,
+              "text": "পাহাৰীয়া অঞ্চল বা সমতল অঞ্চল বা মালভূমি অঞ্চলৰ পৰম্পৰাগত পানী সঞ্চয়ন পদ্ধতিবোৰৰ মাজত তুলনা কৰা।"
+            },
+            {
+              "video": "water harvesting traditional methods dams class 10",
+              "id": "sc10c16-p276-3",
+              "no": 3,
+              "text": "তোমালোকৰ স্থানীয় অঞ্চলৰ পানীৰ উৎসবোৰ বিচাৰি উলিওৱা। সকলো মানুহ বাস কৰা সেই অঞ্চলত পানী প্ৰচুৰ পৰিমাণে পাইনে?"
+            }
+          ]
+        },
+        {
+          "title": "অনুশীলনী (Exercises, pages 278-279)",
+          "questions": [
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-1",
+              "no": 1,
+              "text": "পৰিবেশৰ ক্ষমতা ৰক্ষাৰ কাৰণে ঘৰখনত কেনেধৰণৰ পৰিৱৰ্তনৰ পৰামৰ্শ আগবঢ়াবা?"
+            },
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-2",
+              "no": 2,
+              "text": "পৰিবেশৰ ক্ষমতা ৰক্ষাৰ কাৰণে তোমালোকৰ বিদ্যালয়ত কেনেধৰণৰ পৰিৱৰ্তনৰ পৰামৰ্শ দিবা?"
+            },
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-3",
+              "no": 3,
+              "text": "এই অধ্যায়ত আমি দেখিলো বন আৰু বন্যপ্ৰাণীৰ প্ৰধানকৈ চাৰিটা অংশীদাৰ (Stake holders) আছে। এইবোৰৰ ভিতৰত কোনটো অংশীদাৰৰ বনসম্পদৰ ব্যৱস্থাপনাৰ বিষয়ে সিদ্ধান্ত ল'ব পৰা কৰ্তৃত্ব থাকিব লাগে? তুমি কিয় তেনেকৈ ভাবা?"
+            },
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-4",
+              "no": 4,
+              "text": "তলৰ সম্পদসমূহৰ ওপৰত এজন সাধাৰণ ব্যক্তি হিচাপে কেনেধৰণৰ ব্যৱস্থাপনাৰ দায়িত্ব ল'বা?",
+              "parts": [
+                "(a) বন আৰু বন্যপ্ৰাণী",
+                "(b) জলসম্পদ",
+                "(c) কয়লা আৰু পেট্ৰ'লিয়াম"
+              ]
+            },
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-5",
+              "no": 5,
+              "text": "তুমি এজন সাধাৰণ ব্যক্তি হিচাপে বিভিন্ন ধৰণৰ প্ৰাকৃতিক সম্পদবোৰৰ ব্যৱহাৰ কম কৰিবলৈ কি কৰিবা?"
+            },
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-6",
+              "no": 6,
+              "text": "যোৱা এটা সপ্তাহ ধৰি তুমি কেনেধৰণৰ কাৰ্যপন্থা হাতত লৈছা তাৰ এটা তালিকা প্ৰস্তুত কৰা (পাঁচটাকৈ)",
+              "parts": [
+                "(a) আমাৰ প্ৰাকৃতিক সম্পদ সংৰক্ষণ",
+                "(b) আমাৰ প্ৰাকৃতিক সম্পদৰ ওপৰত হেঁচা বৃদ্ধি"
+              ]
+            },
+            {
+              "video": "management of natural resources class 10 exercise",
+              "id": "sc10c16-ex-7",
+              "no": 7,
+              "text": "এই পাঠত উত্থাপন হোৱা সমস্যাৰ ভিত্তিত আমাৰ প্ৰাকৃতিক সম্পদসমূহৰ বহনক্ষম ব্যৱহাৰৰ কাৰণে তোমালোকৰ জীৱন শৈলীৰ কি পৰিৱৰ্তন কৰিবা?"
             }
           ]
         }
