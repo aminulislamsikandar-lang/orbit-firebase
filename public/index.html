@@ -143,6 +143,13 @@ button.row[data-act="lock"]{opacity:.55}   /* every locked chapter looks the sam
 .pvb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvo iframe{flex:1;width:100%;border:0;background:var(--bg)}
 .pvb .pvf{margin:0;min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:inherit;border:0;border-radius:12px;font-weight:600}.pvb .pvf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pvx{display:none}
+.pvo.pvfs .pvb{display:none}
+.pvo.pvfs .pvx{display:flex;position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));width:40px;height:40px;padding:0;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;opacity:.75}
+.pvx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pvo.pvfs{background:#000}
+.pvo.pvfs iframe{background:#000}
+.pvo.pvrot{inset:auto;top:0;left:0;right:auto;bottom:auto;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg)}
 .rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .vrow{min-height:96px;padding:12px 14px;line-height:1.35}.vrow .pvi{color:var(--mut)}.row .pvi svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .vstage{position:relative;width:100%;margin-top:14px;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);padding-top:calc(56.25% + 64px)}
@@ -1266,13 +1273,24 @@ function pvHTML(){
  return head1('Public Videos')+`<div class="mut">Sabke liye free videos. Play dabao, video poori screen par khulega.</div>`+
   (cl.length?cl.map(c=>`<h2 class="sec" style="margin-top:22px">Class ${c}</h2><div class="rows">${by[c].map(v=>`<button class="row" data-act="pvopen" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span><span class="pvt">${esc(v.title)}</span><br><span class="pvd">${esc(v.desc||'')}</span></span></button>`).join('')}</div>`).join(''):'<p class="mut" style="margin-top:20px">Abhi koi video nahi hai.</p>');
 }
-function pvFull(){   // overlay (Q1 / public video) ko poori screen: Android/desktop me real fullscreen, iPhone me overlay pehle se poori window hai
+function pvFull(){   // overlay (Q1 / public video) ko poori screen: header chhup jaata hai, video poori jagah leta hai, phone landscape ho jaata hai
  const o=document.getElementById('pvo');if(!o)return;
  const fe=document.fullscreenElement||document.webkitFullscreenElement;
  if(fe){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}
- const f=o.requestFullscreen||o.webkitRequestFullscreen;if(!f)return;
- try{const r=f.call(o);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},()=>{})}catch(e){}
+ if(o.classList.contains('pvfs')){o.classList.remove('pvfs','pvrot');return}   // the no-API mode below (iPhone): back to the small screen
+ pvExitBtn(o);
+ const landscape=()=>{if(window.innerHeight>window.innerWidth)o.classList.add('pvrot')};   // phone could not turn: turn the picture instead
+ const f=o.requestFullscreen||o.webkitRequestFullscreen;
+ if(!f){o.classList.add('pvfs');landscape();return}   // iPhone: no element fullscreen, so the overlay itself goes edge to edge
+ try{const r=f.call(o);o.classList.add('pvfs');
+  const lock=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(p&&p.catch)p.catch(landscape);else landscape()}catch(e){landscape()}};
+  if(r&&r.then)r.then(lock,()=>{o.classList.add('pvfs');landscape()});else lock()}catch(e){o.classList.add('pvfs');landscape()}
 }
+function pvExitBtn(o){if(o.querySelector('.pvx'))return;const b=document.createElement('button');b.className='pvx';b.type='button';b.setAttribute('data-act','pvfull');b.setAttribute('aria-label','Chhoti screen');b.innerHTML=FULLI;o.appendChild(b)}
+function pvFsSync(){const o=document.getElementById('pvo');if(!o)return;const fe=document.fullscreenElement||document.webkitFullscreenElement;
+ if(fe===o)o.classList.add('pvfs');
+ else if(!fe){o.classList.remove('pvfs','pvrot');try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}}}
+document.addEventListener('fullscreenchange',pvFsSync);document.addEventListener('webkitfullscreenchange',pvFsSync);
 function closePV(){const o=document.getElementById('pvo');if(o)o.remove();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 function openPV(id){
  const v=PVS.find(x=>x.id===id);if(!v||lowData())return;
@@ -1419,7 +1437,37 @@ window.addEventListener('popstate',e=>{
  if(window.BOLO&&v!=='bolo')BOLO.leave();if(window.VLAB&&v!=='vlab')VLAB.leave();if(window.STUDY&&v!=='study')STUDY.leave();if(window.M3D&&v!=='models3d')M3D.leave();if(window.ABC&&v!=='abc')ABC.leave();if(window.VOICE&&v!=='read'&&v!=='talk')VOICE.leave();NAV=e.state.nav;LOCKED=null;VIEW=v;fixNav();navSave();if(v==='class'&&window.CLASSROOM)CLASSROOM.refresh();draw();openSide(false,true);window.scrollTo(0,0);
  if(fromVideo&&NAV.page==='chapter')window.scrollTo(0,VPY);   // back from a video: the student is at the video list again
 });
-try{history.replaceState({nav:NAV},'')}catch(e){}
+// Back button (mobile): the first history entry of a visit used to be the restored page itself, so Back left Orbit for the browser homepage.
+// Now a fresh visit is seeded as: [guard] > Home > (Index > Chapter) > current page, so Back walks up Orbit's own pages first.
+// On Home, the first Back shows a short message and the second Back (within 2.5 s) leaves. A reload keeps the stack the browser already has.
+(function(){
+ const g=window,H=g.history;let armed=0,toastEl=null,toastT=0;
+ const toast=t=>{try{if(!toastEl){toastEl=document.createElement('div');toastEl.setAttribute('role','status');toastEl.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:86vw;background:#222;color:#fff;padding:10px 16px;border-radius:12px;font:14px system-ui,sans-serif;z-index:99999;text-align:center;pointer-events:none';document.body.appendChild(toastEl)}toastEl.textContent=t;toastEl.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>{toastEl.style.display='none'},2500)}catch(e){}};
+ try{
+  const st=H.state;
+  if(st&&(st.nav||st.orbitGuard)){H.replaceState(st.orbitGuard?st:{...st,nav:st.nav||NAV},'')}   // reload / returning to this entry: keep the stack
+  else{
+   const cur=NAV,chain=[];
+   if(cur.page!=='home'){
+    chain.push({page:'home'});
+    if(['index','chapter','video',...CHSUB].includes(cur.page))chain.push({page:'index',org:cur.org,med:cur.med,cls:cur.cls,sub:cur.sub});
+    if(cur.page==='video'||CHSUB.includes(cur.page))chain.push({page:'chapter',org:cur.org,med:cur.med,cls:cur.cls,sub:cur.sub,ch:cur.ch});
+   }
+   H.replaceState({orbitGuard:1},'');
+   if(cur.page==='home')H.pushState({nav:cur},'');
+   else{chain.forEach(n=>H.pushState({nav:n},''));H.pushState({nav:cur},'')}
+  }
+ }catch(e){}
+ g.addEventListener('popstate',e=>{
+  if(!(e.state&&e.state.orbitGuard))return;
+  try{
+   if(armed&&Date.now()-armed<2500){armed=0;H.back();return}   // second Back in a row: let the browser leave
+   armed=Date.now();toast('Bahar jaane ke liye ek baar aur Back dabao');
+   NAV={page:'home'};VIEW='home';navSave();if(DATA)draw();
+   H.pushState({nav:NAV},'');
+  }catch(err){}
+ });
+})();
 function pin(id){if(PINS[id])delete PINS[id];else PINS[id]=Date.now();pinPersist();draw()}
 // Default translation language (Settings). Used by the translate icon, "Translate question" and the lesson reader.
 const dLang=id=>{const ks=trKeys(id?courseOfId(id):null);return ks.includes(ST.tlang)?ST.tlang:(ks.includes('as')?'as':ks[0])};
