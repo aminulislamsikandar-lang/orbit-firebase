@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Conductivity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Do metals conduct electricity?', 'ভাৰ্চুৱেল লেব: ধাতুৱে বিদ্যুৎ পৰিবহন কৰেনে?'),
+    names: [N('Choose & clip', 'বাছি লগোৱা'), N('Switch on', 'চুইচ অন'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Pick a sample from the buttons. The circuit has a battery, a bulb and two clips.', 'বুটামৰ পৰা এটা নমুনা বাছি লোৱা। বৃত্তত এটা বেটাৰী, এটা বাল্ব আৰু দুটা ক্লিপ আছে।'),
+      N('The sample is between the clips. Now close the circuit.', 'নমুনাটো ক্লিপ দুটাৰ মাজত আছে। এতিয়া বৃত্ত সম্পূৰ্ণ কৰা।'),
+      N('', '')],
+    act: [N('Clip the sample in', 'নমুনা লগোৱা'), N('Switch on', 'চুইচ অন কৰা'), N('Try another sample', 'আন নমুনা চেষ্টা কৰা')],
+    yes: N('Bulb glows: conductor', 'বাল্ব জ্বলে: পৰিবাহী'), no: N('Bulb stays off: not a conductor', 'বাল্ব নজ্বলে: পৰিবাহী নহয়'),
+    safe: N('Safety: use a low-voltage battery only. Never connect the clips to a plug socket.', 'সুৰক্ষা: কেৱল কম ভল্টেজৰ বেটাৰী ব্যৱহাৰ কৰা। ক্লিপ কেতিয়াও প্লাগ চকেটত নলগাবা।'),
+    res: {
+      Cu: N('Copper is a metal. It conducts electricity well, so the bulb glows. Metals are good conductors.', 'তাম এটা ধাতু। ই বিদ্যুৎ ভালকৈ পৰিবহন কৰে, গতিকে বাল্ব জ্বলে। ধাতু ভাল পৰিবাহী।'),
+      Al: N('Aluminium is a metal. It conducts electricity well, so the bulb glows.', 'এলুমিনিয়াম এটা ধাতু। ই বিদ্যুৎ ভালকৈ পৰিবহন কৰে, গতিকে বাল্ব জ্বলে।'),
+      Fe: N('Iron is a metal. It conducts electricity, so the bulb glows.', 'লোহা এটা ধাতু। ই বিদ্যুৎ পৰিবহন কৰে, গতিকে বাল্ব জ্বলে।'),
+      S: N('Sulphur is a non-metal. It does not conduct electricity. Most non-metals are poor conductors.', 'গন্ধক এটা অধাতু। ই বিদ্যুৎ পৰিবহন নকৰে। বেছিভাগ অধাতুৱেই বিদ্যুতৰ কুপৰিবাহী।'),
+      Gr: N('Graphite is a non-metal, but it conducts electricity. This is an exception.', 'গ্ৰেফাইট এটা অধাতু, তথাপি ই বিদ্যুৎ পৰিবহন কৰে। এইটো এটা ব্যতিক্ৰম।'),
+      Di: N('Diamond is also pure carbon, but it does not conduct electricity.', 'হীৰাও বিশুদ্ধ কাৰ্বন, কিন্তু ই বিদ্যুৎ পৰিবহন নকৰে।')
+    }
+  };
+  // key, chip label, drawing colour, conducts?
+  const S = [['Cu', N('Copper', 'তাম'), '#b8693a', 1], ['Al', N('Aluminium', 'এলুমিনিয়াম'), '#cfd5dc', 1], ['Fe', N('Iron', 'লোহা'), '#7d8590', 1], ['S', N('Sulphur', 'গন্ধক'), '#f2e04a', 0], ['Gr', N('Graphite', 'গ্ৰেফাইট'), '#3a3f46', 1], ['Di', N('Diamond', 'হীৰা'), '#bfe9ff', 0]];
+  let step = 0, cur = 'Cu';
+  $('app').innerHTML = `<style>@keyframes fl{to{stroke-dashoffset:-24}}.w{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.w.on{stroke:var(--hot);stroke-opacity:1;stroke-dasharray:8 6;animation:fl .7s linear infinite}</style>
+<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="chips" id="chips"></div>
+<div class="view"><svg viewBox="0 0 400 252" role="img" aria-label="${esc(t(TX.title))}">
+<path class="w" id="w1" d="M50 95V48H174"/><path class="w" id="w2" d="M226 48H352V190H272"/><path class="w" id="w3" d="M128 190H50V165"/>
+<rect x="28" y="95" width="44" height="70" rx="5" fill="var(--ans)" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="50" y="115" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:16px">+</text><text x="50" y="152" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:16px">−</text>
+<circle id="glow" cx="200" cy="48" r="44" fill="#ffd84a" style="opacity:0;transition:opacity .4s"/>
+<circle id="bulb" cx="200" cy="48" r="24" fill="var(--ans)" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5" style="transition:fill .4s"/>
+<path d="M190 58 L194 42 L200 54 L206 42 L210 58" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<rect x="188" y="72" width="24" height="9" rx="2" fill="currentColor" fill-opacity=".45"/>
+<rect x="120" y="182" width="14" height="16" rx="2" fill="currentColor" fill-opacity=".7"/><rect x="266" y="182" width="14" height="16" rx="2" fill="currentColor" fill-opacity=".7"/>
+<g id="smp" style="transform:translateY(32px);transition:transform .9s"><rect id="sr" x="128" y="183" width="144" height="14" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/><g id="sh" fill="#fff" fill-opacity=".8"></g></g>
+<text id="sn" x="200" y="247" text-anchor="middle" style="fill:var(--mut);font-size:12px"></text>
+</svg></div>
+<div class="pill" id="pill" style="visibility:hidden"></div>
+<p class="msg" id="msg" style="min-height:5em"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const sOf = k => S.find(s => s[0] === k);
+  function look() {
+    const s = sOf(cur); $('sr').setAttribute('fill', s[2]); $('sn').textContent = t(s[1]);
+    $('sh').innerHTML = cur === 'Di' ? '<path d="M150 188l6 4-6 4zM230 188l6 4-6 4z"/>' : cur === 'Al' || cur === 'Cu' ? '<rect x="140" y="185" width="90" height="3" rx="1.5"/>' : '';
+    $('sr').setAttribute('stroke-dasharray', cur === 'S' ? '6 3' : '0');
+  }
+  function lit(on) { ['w1', 'w2', 'w3'].forEach(i => $(i).classList.toggle('on', on)); $('glow').style.opacity = on ? .55 : 0; $('bulb').setAttribute('fill', on ? '#ffe680' : 'var(--ans)'); }
+  function ui() {
+    K.steps(TX.names, step);
+    $('chips').innerHTML = K.chips(S.map(s => [s[0], esc(t(s[1]))]), cur, 'k');
+    $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.k; reset(); });
+    $('act').textContent = t(TX.act[step]);
+    if (step < 2) { $('msg').textContent = t(TX.msg[step]); $('pill').style.visibility = 'hidden'; }
+  }
+  function reset() { step = 0; lit(false); $('smp').style.transform = 'translateY(32px)'; look(); ui(); }
+  function clip() { $('act').disabled = true; $('smp').style.transform = 'translateY(0)'; setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 950); }
+  function on() {
+    const s = sOf(cur); lit(!!s[3]); step = 2; ui();
+    $('pill').style.visibility = 'visible'; $('pill').className = 'pill ' + (s[3] ? 'ok' : 'bad'); $('pill').textContent = t(s[3] ? TX.yes : TX.no);
+    $('msg').innerHTML = '<b>' + esc(t(s[1])) + '</b>' + esc(t(TX.res[cur]));
+  }
+  $('act').onclick = () => [clip, on, reset][step]();
+  reset();
+})();
+</script></body></html>

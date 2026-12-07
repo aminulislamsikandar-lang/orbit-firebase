@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ionic Bond 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq">Na + Cl → Na⁺Cl⁻</div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  const TX = {
+    title: N('Ionic Bond 3D (NaCl)', 'আয়নিক বন্ধন (NaCl) 3D'),
+    cat: N('Cation', 'ক্যাটায়ন'), catT: N('Na → Na⁺ + e⁻: sodium loses 1 electron', 'Na → Na⁺ + e⁻: ছডিয়ামে ১টা ইলেক্ট্ৰন হেৰুৱায়'),
+    ani: N('Anion', 'এনায়ন'), aniT: N('Cl + e⁻ → Cl⁻: chlorine gains 1 electron', 'Cl + e⁻ → Cl⁻: ক্ল’ৰিনে ১টা ইলেক্ট্ৰন পায়'),
+    elec: N('electron', 'ইলেক্ট্ৰন'),
+    c: [
+      N('Sodium (2, 8, 1) has 1 electron in its outer shell. Chlorine (2, 8, 7) has 7.', 'ছডিয়ামৰ (২, ৮, ১) বাহিৰৰ কক্ষত ১টা ইলেক্ট্ৰন আছে। ক্ল’ৰিনৰ (২, ৮, ৭) বাহিৰৰ কক্ষত ৭টা।'),
+      N('The two atoms come close', 'পৰমাণু দুটা ওচৰ চাপি আহিছে'),
+      N('Na gives its 1 outer electron to Cl', 'Na ই নিজৰ বাহিৰৰ ১টা ইলেক্ট্ৰন Cl ক দিছে'),
+      N('Na⁺ (2, 8) and Cl⁻ (2, 8, 8) now have full outer shells. Opposite charges attract.', 'এতিয়া Na⁺ (২, ৮) আৰু Cl⁻ (২, ৮, ৮) ৰ বাহিৰৰ কক্ষ সম্পূৰ্ণ। বিপৰীত আধানে ইটোৱে সিটোক আকৰ্ষণ কৰে।'),
+      N('Na⁺ and Cl⁻ are held together by strong electrostatic attraction. This is the ionic bond. NaCl has formed.', 'Na⁺ আৰু Cl⁻ প্ৰবল স্থিৰবৈদ্যুতিক আকৰ্ষণে একেলগে বান্ধ খাই আছে। ইয়াকেই আয়নিক বন্ধন বোলে। NaCl গঠন হ’ল।')
+    ]
+  };
+  // dimensions: shell radii, atoms' x positions at the start / when close / when bonded
+  const R1 = .62, R2 = .92, R3 = 1.22, X0 = 2.35, X1 = 1.75, X2 = 1.07, EC = 0xfde047;
+  let p = 0, lastNa = '', lastCl = '';
+  $('ttl').textContent = t(TX.title);
+  $('c1').innerHTML = '<b>' + K.esc(t(TX.cat)) + '</b>' + K.esc(t(TX.catT));
+  $('c2').innerHTML = '<b>' + K.esc(t(TX.ani)) + '</b>' + K.esc(t(TX.aniT));
+  $('leg').innerHTML = K.legend(['Na', 'Cl']) + ' · <b style="color:var(--tx)">e⁻</b> = ' + K.esc(t(TX.elec));
+
+  const T = K.three($('cv'), { vw: 7.7, vh: 2.9, frame(now) {
+    if (!K.low) {
+      T.G.rotation.y = .3 * Math.sin(now / 1500); T.G.rotation.x = .12 * Math.sin(now / 2100);
+      na.s1.rotation.z = now / 1800; na.s2.rotation.z = -now / 2600; cl.s1.rotation.z = now / 1800; cl.s2.rotation.z = -now / 2600;
+    } else T.G.rotation.set(0, 0, 0);
+  } });
+
+  const eMat = new THREE.MeshStandardMaterial({ color: EC, roughness: .3, emissive: 0x000000 });
+  const eGeo = new THREE.SphereGeometry(.075, 12, 10);
+  const ringGeo = r => new THREE.TorusGeometry(r, .012, 6, 72);
+  function electrons(parent, r, angles) {
+    angles.forEach(a => { const e = new THREE.Mesh(eGeo, eMat); e.position.set(Math.cos(a) * r, Math.sin(a) * r, 0); parent.add(e); });
+  }
+  const step = (n, off) => Array.from({ length: n }, (_, i) => off + i * 2 * Math.PI / n);
+  function shell(parent, r, angles) {
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(ringGeo(r), new THREE.MeshBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: .55 }));
+    g.add(ring); electrons(g, r, angles); parent.add(g); return { g, ring };
+  }
+  function makeAtom(sym, outer) {
+    const g = new THREE.Group(), nuc = T.atom(sym);
+    g.add(nuc);
+    const a1 = shell(g, R1, [Math.PI / 2, -Math.PI / 2]), a2 = shell(g, R2, step(8, Math.PI / 8));
+    const a3 = shell(g, R3, outer);
+    T.G.add(g);
+    return { g, nuc, s1: a1.g, s2: a2.g, s3: a3.g, ring3: a3.ring };
+  }
+  // sodium: outer shell is EMPTY here, because its 1 electron is the travelling electron below
+  const na = makeAtom('Na', []);
+  // chlorine: 7 outer electrons, the slot facing sodium (angle 180 degrees) is left empty
+  const cl = makeAtom('Cl', [0, 1, 2, 3, 5, 6, 7].map(k => k * Math.PI / 4));
+  const eMove = new THREE.Mesh(new THREE.SphereGeometry(.1, 14, 12), eMat); T.G.add(eMove);
+  const bond = T.bond(); bond.material.color.set(0xf59e0b); T.G.add(bond);
+
+  function setLabel(a, txt, sym) {   // swap the symbol on the nucleus (Na -> Na+, Cl -> Cl-)
+    const old = a.nuc.children[0]; if (old) a.nuc.remove(old);
+    a.nuc.add(T.label(txt, K.EL[sym][1], K.EL[sym][0]));
+  }
+  function pose() {
+    const mv = sm((p - .15) / .25), tr = sm((p - .45) / .2), at = sm((p - .65) / .2);
+    let d = X0 - (X0 - X1) * mv; d = d - (X1 - X2) * at;   // distance from the middle to each atom
+    na.g.position.set(-d, 0, 0); cl.g.position.set(d, 0, 0);
+    // the travelling electron: starts on the Na outer shell, hops to the empty Cl slot
+    const sx = -d + R3, ex = d - R3;
+    eMove.position.set(sx + (ex - sx) * tr, .45 * Math.sin(Math.PI * tr), 0);
+    eMat.emissive.setRGB(tr > 0 && tr < 1 ? .5 : 0, tr > 0 && tr < 1 ? .45 : 0, 0);
+    // sodium loses its outer shell and shrinks; chlorine grows a little
+    const gone = sm((p - .6) / .1);
+    na.ring3.material.opacity = .55 * (1 - gone); na.nuc.scale.setScalar(1 - .15 * gone); cl.nuc.scale.setScalar(1 + .1 * sm((p - .6) / .1));
+    const ln = p >= .6 ? 'Na⁺' : 'Na', lc = p >= .6 ? 'Cl⁻' : 'Cl';
+    if (ln !== lastNa) { lastNa = ln; setLabel(na, ln, 'Na'); }
+    if (lc !== lastCl) { lastCl = lc; setLabel(cl, lc, 'Cl'); }
+    T.link(bond, na.g.position, cl.g.position, .9 * sm((p - .82) / .1));
+    $('c1').classList.toggle('on', p >= .65); $('c2').classList.toggle('on', p >= .65);
+    $('cap').textContent = p >= .9 ? t(TX.c[4]) : t(TX.c[p < .15 ? 0 : p < .45 ? 1 : p < .65 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 9, set(v) { p = v; pose(); } });
+  P.set(0); P.label();
+})();
+</script>
+</body></html>

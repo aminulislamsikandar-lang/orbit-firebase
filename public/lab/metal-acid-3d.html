@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Metal + Acid 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq">Zn + 2HCl → ZnCl₂ + H₂</div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  const TX = {
+    title: N('Metal + Acid 3D (Zn + HCl)', 'ধাতু + অম্ল (Zn + HCl) 3D'),
+    p1: N('Product 1', 'উৎপাদ ১'), p1T: N('ZnCl₂: zinc chloride, a salt', 'ZnCl₂: জিংক ক্ল’ৰাইড, এটা লৱণ'),
+    p2: N('Product 2', 'উৎপাদ ২'), p2T: N('H₂ gas: burns with a pop sound', 'H₂ গেছ: ‘পপ’ শব্দেৰে জ্বলে'),
+    c: [
+      N('Zn metal meets two HCl molecules of the dilute acid', 'Zn ধাতুৱে লঘু অম্লৰ দুটা HCl অণুৰ লগ পাইছে'),
+      N('The H–Cl bonds are breaking', 'H–Cl বন্ধন ভাঙি আছে'),
+      N('Zn is more reactive than H, so it takes the place of hydrogen', 'Zn, H তকৈ অধিক সক্ৰিয়, গতিকে ই হাইড্ৰ’জেনৰ ঠাই লয়'),
+      N('Zn–Cl bonds and an H–H bond are forming', 'Zn–Cl বন্ধন আৰু H–H বন্ধন গঠন হৈ আছে'),
+      N('ZnCl₂ has formed and hydrogen gas bubbles off. Zn displaced H from the acid.', 'ZnCl₂ গঠন হ’ল আৰু হাইড্ৰ’জেন গেছ ওলাই গ’ল। Zn য়ে অম্লৰ পৰা H ক আঁতৰালে।')
+    ]
+  };
+  // [symbol, start x, y, end x, y]
+  const A = [['Zn', -2.2, 0, -2.2, 0], ['Cl', .2, 1, -1.3, .95], ['H', 1.1, 1, 2.35, .25], ['Cl', .2, -1, -1.3, -.95], ['H', 1.1, -1, 3, .25]];
+  const B = [[2, 1, 's'], [4, 3, 's'], [0, 1, 'e'], [0, 3, 'e'], [2, 4, 'e']];   // [atom i, atom j, 's' = starting bond, 'e' = new bond]
+  let p = 0; const atoms = [], bonds = [];
+  $('ttl').textContent = t(TX.title);
+  $('c1').innerHTML = '<b>' + K.esc(t(TX.p1)) + '</b>' + K.esc(t(TX.p1T)); $('c2').innerHTML = '<b>' + K.esc(t(TX.p2)) + '</b>' + K.esc(t(TX.p2T));
+  $('leg').innerHTML = K.legend(['Zn', 'H', 'Cl']);
+  const T = K.three($('cv'), { vw: 6.7, vh: 2.9, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100); } });
+  T.G.position.x = -.4;
+  A.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+  B.forEach(b => { const m = T.bond(); T.G.add(m); bonds.push({ m, i: b[0], j: b[1], k: b[2] }); });
+  function pose() {
+    const m = sm((p - .3) / .4), up = sm((p - .85) / .15);
+    A.forEach((a, i) => {
+      const gas = i === 2 || i === 4;
+      atoms[i].position.set(a[1] + (a[3] - a[1]) * m, a[2] + (a[4] - a[2]) * m + (gas ? .55 * up : 0), 0);
+    });
+    bonds.forEach(b => T.link(b.m, atoms[b.i].position, atoms[b.j].position, b.k === 's' ? 1 - sm((p - .2) / .15) : sm((p - .65) / .15)));
+    $('c1').classList.toggle('on', p >= .85); $('c2').classList.toggle('on', p >= .85);
+    $('cap').textContent = t(TX.c[p >= .9 ? 4 : p < .2 ? 0 : p < .35 ? 1 : p < .65 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 9, set(v) { p = v; pose(); } });
+  P.set(0); P.label();
+})();
+</script>
+</body></html>

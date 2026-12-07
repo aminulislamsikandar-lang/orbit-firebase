@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: CO2 and lime water</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: CO₂ and lime water', 'ভাৰ্চুৱেল লেব: CO₂ আৰু চুণপানী'),
+    names: [N('Acid', 'অম্ল'), N('Lime water', 'চুণপানী'), N('More gas', 'অধিক গেছ')],
+    msg: [N('Tube A has sodium carbonate. Add dilute HCl to it.', 'নলী A ত ছডিয়াম কাৰ্বনেট আছে। ইয়াত লঘু HCl দিয়ক।'),
+      N('Gas is produced. Pass it through the lime water in tube B.', 'গেছ উৎপন্ন হৈছে। ইয়াক নলী B ৰ চুণপানীৰ মাজেদি পঠিয়াওক।'),
+      N('Keep passing the gas for a longer time.', 'গেছ বেছি সময় পঠিয়াই থাকক।')],
+    eq0: 'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂',
+    act: [N('Add dilute HCl', 'লঘু HCl দিয়া'), N('Pass the gas', 'গেছ পঠোৱা'), N('Pass more gas', 'আৰু গেছ পঠোৱা'), N('Do it again', 'আকৌ কৰা')],
+    r1: [N('Lime water turns milky', 'চুণপানী গাখীৰৰ দৰে বগা হ’ল'), N('Ca(OH)₂ + CO₂ → CaCO₃ + H₂O (white CaCO₃ forms)', 'Ca(OH)₂ + CO₂ → CaCO₃ + H₂O (বগা CaCO₃ গঠন হয়)')],
+    r2: [N('The milkiness disappears', 'গাখীৰৰ দৰে বগা ৰং নাইকিয়া হ’ল'), N('CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂ (dissolves in water)', 'CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂ (পানীত দ্ৰৱীভূত হয়)')],
+    safe: N('Safety: use very little acid and keep the tubes away from your face.', 'সুৰক্ষা: অম্ল অলপহে লওক আৰু নলীবোৰ মুখৰ পৰা আঁতৰত ৰাখক।')
+  };
+  let step = 0, busy = false; const ivs = [];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 50 400 220" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cA"><path d="M82 112V210a28 28 0 0 0 56 0V112Z"/></clipPath><clipPath id="cB"><path d="M262 122V210a28 28 0 0 0 56 0V122Z"/></clipPath></defs>
+<line x1="0" y1="262" x2="400" y2="262" stroke="var(--ln)" stroke-width="2"/>
+<g clip-path="url(#cA)"><ellipse cx="110" cy="236" rx="22" ry="6" fill="#f3f1ea"/><rect id="la" x="80" y="170" width="60" height="120" fill="#e3ecf6" fill-opacity=".85" style="transform:translateY(120px);transition:transform 1.2s"/></g>
+<g clip-path="url(#cB)"><rect x="260" y="165" width="60" height="100" fill="#d9ecf7" fill-opacity=".75"/><g id="milk" style="opacity:0"><rect x="260" y="165" width="60" height="100" fill="#eceff3"/><g id="mp" fill="#fdfdfb" stroke="rgba(128,128,128,.55)" stroke-width=".6"></g></g></g>
+<path d="M80 112V210a30 30 0 0 0 60 0V112M260 122V210a30 30 0 0 0 60 0V122" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="98" y="104" width="24" height="12" rx="2" fill="#b08968"/>
+<path d="M110 104V80H284V204" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3.5" stroke-linejoin="round"/>
+<g id="bub"></g>
+<text x="110" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">A</text><text x="290" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">B</text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  for (let i = 0; i < 34; i++) $('mp').appendChild(svgEl('circle', { cx: 264 + Math.random() * 52, cy: 168 + Math.random() * 70, r: 1.6 + Math.random() * 2.2 }));
+  function ui() { K.steps(TX.names, step); $('act').textContent = t(TX.act[step]); if (step === 0) $('msg').textContent = t(TX.msg[0]); else if (step === 1) $('msg').innerHTML = esc(t(TX.msg[1])) + '<b>' + esc(TX.eq0) + '</b>'; else if (step === 2) $('msg').innerHTML = '<b>' + esc(t(TX.r1[0])) + '</b>' + esc(t(TX.r1[1])) + ' ' + esc(t(TX.msg[2])); else $('msg').innerHTML = '<b>' + esc(t(TX.r2[0])) + '</b>' + esc(t(TX.r2[1])); }
+  function bubbles(x, y0, y1, ms) {
+    const iv = setInterval(() => {
+      const c = svgEl('circle', { cx: x + (Math.random() - .5) * 18, cy: y0, r: 1.8 + Math.random() * 2, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .7 });
+      c.style.transition = 'cy 1.1s linear,opacity 1.1s'; $('bub').appendChild(c);
+      requestAnimationFrame(() => { c.setAttribute('cy', y1); c.style.opacity = .2; }); setTimeout(() => c.remove(), 1200);
+    }, 190); ivs.push(iv); if (ms) setTimeout(() => { clearInterval(iv); }, ms);
+  }
+  function done(n) { setTimeout(() => { busy = false; $('act').disabled = false; step++; ui(); }, n); }
+  function go() {
+    if (busy) return; busy = true; $('act').disabled = true;
+    if (step === 0) { $('la').style.transform = 'translateY(0)'; bubbles(110, 226, 176, 3200); done(3300); }
+    else if (step === 1) { $('milk').style.transition = 'opacity 3.5s'; $('milk').style.opacity = .92; bubbles(284, 204, 170, 3500); done(3600); }
+    else if (step === 2) { $('milk').style.transition = 'opacity 4s'; $('milk').style.opacity = 0; bubbles(284, 204, 170, 4000); done(4100); }
+    else { ivs.forEach(clearInterval); $('bub').innerHTML = ''; $('la').style.transform = 'translateY(120px)'; $('milk').style.transition = 'none'; $('milk').style.opacity = 0; step = 0; busy = false; $('act').disabled = false; ui(); }
+  }
+  $('act').onclick = go; ui();
+})();
+</script>
+</body></html>

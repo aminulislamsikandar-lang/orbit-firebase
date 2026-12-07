@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Chlor-alkali process</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Chlor-alkali process', 'ভাৰ্চুৱেল লেব: ক্ল’ৰ-এলকালি প্ৰক্ৰিয়া'),
+    names: [N('Brine', 'লৱণ দ্ৰৱ'), N('Current', 'বিদ্যুৎ'), N('Products', 'উৎপাদ')],
+    msg: [N('Fill the cell with brine (concentrated NaCl solution).', 'কোষটোত লৱণ দ্ৰৱ (গাঢ় NaCl দ্ৰৱ) ভৰোৱা।'),
+      N('Pass electricity through the brine. Gases will form at both electrodes.', 'লৱণ দ্ৰৱৰ মাজেদি বিদ্যুৎ পঠোৱা। দুয়োটা ইলেক্ট্ৰ’ডত গেছ গঠন হ’ব।'),
+      N('Gas has collected at both electrodes. See the products.', 'দুয়োটা ইলেক্ট্ৰ’ডত গেছ জমা হ’ল। উৎপাদবোৰ চাওক।')],
+    act: [N('Fill the cell', 'কোষ ভৰোৱা'), N('Switch on the current', 'বিদ্যুৎ চলোৱা'), N('See the products', 'উৎপাদ চোৱা'), N('Do it again', 'আকৌ কৰা')],
+    res: [N('H₂ at the cathode, Cl₂ at the anode, NaOH in the solution', 'কেথ’ডত H₂, এন’ডত Cl₂, দ্ৰৱত NaOH'), N('2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂', '2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂')],
+    cat: N('Cathode (−): H₂', 'কেথ’ড (−): H₂'), ano: N('Anode (+): Cl₂', 'এন’ড (+): Cl₂'),
+    safe: N('Safety: chlorine is poisonous. Real labs do this only in a fume cupboard.', 'সুৰক্ষা: ক্ল’ৰিন বিষাক্ত। আচল লেবত ইয়াক ফিউম কাপব’ৰ্ডতহে কৰা হয়।')
+  };
+  let step = 0, busy = false; const ivs = [];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 50 400 220" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cp"><path d="M122 150V240a6 6 0 0 0 6 6H272a6 6 0 0 0 6 -6V150Z"/></clipPath></defs>
+<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-opacity=".75"><path d="M160 96V70H192M240 96V70H208"/></g>
+<line x1="192" y1="62" x2="192" y2="78" stroke="currentColor" stroke-width="4"/><line x1="203" y1="57" x2="203" y2="83" stroke="currentColor" stroke-width="2"/>
+<text x="150" y="64" font-size="14" font-weight="700" fill="currentColor">−</text><text x="244" y="64" font-size="14" font-weight="700" fill="currentColor">+</text>
+<g clip-path="url(#cp)"><rect id="liq" x="120" y="165" width="160" height="90" fill="#e3ecf6" fill-opacity=".85" style="transform:translateY(90px);transition:transform 1.3s"/></g>
+<path d="M122 150V240a6 6 0 0 0 6 6H272a6 6 0 0 0 6 -6V150" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="156" y="96" width="8" height="120" rx="2" fill="#4b5563"/><rect x="236" y="96" width="8" height="120" rx="2" fill="#4b5563"/>
+<rect x="142" y="120" width="36" height="92" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><rect x="222" y="120" width="36" height="92" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+<rect id="gc" x="143" y="121" width="34" height="0" fill="var(--card)"/><rect id="ga" x="223" y="121" width="34" height="0" fill="var(--card)"/>
+<g id="bub"></g>
+<text id="tc" x="160" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" style="opacity:0;transition:opacity .5s">H₂</text>
+<text id="ta" x="240" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" style="opacity:0;transition:opacity .5s">Cl₂</text>
+<text id="nm" x="200" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor"></text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  function ui() {
+    K.steps(TX.names, step); $('act').textContent = t(TX.act[step]);
+    if (step < 3) $('msg').textContent = t(TX.msg[step]); else $('msg').innerHTML = '<b>' + esc(t(TX.res[0])) + '</b>' + esc(t(TX.res[1]));
+  }
+  function bubbles(x, ms) {
+    const iv = setInterval(() => {
+      const c = svgEl('circle', { cx: x + (Math.random() - .5) * 8, cy: 200, r: 1.6 + Math.random() * 1.6, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .7 });
+      c.style.transition = 'cy 1s linear,opacity 1s'; $('bub').appendChild(c);
+      requestAnimationFrame(() => { c.setAttribute('cy', 150); c.style.opacity = .2; }); setTimeout(() => c.remove(), 1100);
+    }, 160); ivs.push(iv); setTimeout(() => clearInterval(iv), ms);
+  }
+  function done(ms) { setTimeout(() => { busy = false; $('act').disabled = false; step++; ui(); }, ms); }
+  function go() {
+    if (busy) return; busy = true; $('act').disabled = true;
+    if (step === 0) { $('liq').style.transform = 'translateY(0)'; $('nm').textContent = 'NaCl + H₂O'; done(1400); }
+    else if (step === 1) {
+      bubbles(160, 4000); bubbles(240, 4000); $('tc').style.opacity = 1; $('ta').style.opacity = 1; const t0 = performance.now();
+      const iv = setInterval(() => { const h = Math.min(64, (performance.now() - t0) / 4000 * 64); $('gc').setAttribute('height', h); $('ga').setAttribute('height', h); if (h >= 64) clearInterval(iv); }, 60); ivs.push(iv); done(4200);
+    } else if (step === 2) { $('nm').textContent = 'NaOH'; done(300); }
+    else { ivs.forEach(clearInterval); $('bub').innerHTML = ''; $('liq').style.transform = 'translateY(90px)'; $('gc').setAttribute('height', 0); $('ga').setAttribute('height', 0); $('tc').style.opacity = 0; $('ta').style.opacity = 0; $('nm').textContent = ''; step = 0; busy = false; $('act').disabled = false; ui(); }
+  }
+  $('act').onclick = go; ui();
+})();
+</script>
+</body></html>

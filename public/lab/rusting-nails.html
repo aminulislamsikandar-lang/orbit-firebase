@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Rusting of nails</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Rusting of iron nails', 'ভাৰ্চুৱেল লেব: লোহাৰ পেৰেকত মরিচা পৰা'),
+    names: [N('Fill', 'ভৰোৱা'), N('Seal', 'বন্ধ কৰা'), N('Nails', 'পেৰেক'), N('Wait', 'অপেক্ষা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Take three test tubes. A: ordinary tap water. B: boiled water (no dissolved air). C: anhydrous calcium chloride, which absorbs moisture.', 'তিনিটা পৰীক্ষা নলী লোৱা। A: সাধাৰণ নলৰ পানী। B: উতলোৱা পানী (দ্ৰৱীভূত বতাহ নাই)। C: অনাদ্ৰ কেলছিয়াম ক্ল’ৰাইড, যিয়ে আর্দ্ৰতা শোষণ কৰে।'),
+      N('In B, add a layer of oil on the water so air cannot enter. Close C with a cork.', 'B ত পানীৰ ওপৰত তেলৰ স্তৰ দিয়া যাতে বতাহ সোমাব নোৱাৰে। C ক কৰ্কেৰে বন্ধ কৰা।'),
+      N('Put one clean iron nail in each tube.', 'প্ৰতিটো নলীত এডাল চাফা লোহাৰ পেৰেক দিয়া।'),
+      N('Time-lapse: leave the tubes for a few days.', 'টাইম-লেপ্স: নলীকেইটা কেইদিনমান এৰি থোৱা।'),
+      N('Compare the three nails.', 'তিনিডাল পেৰেকৰ তুলনা কৰা।')],
+    act: [N('Fill the tubes', 'নলী ভৰোৱা'), N('Add oil and cork', 'তেল আৰু কৰ্ক লগোৱা'), N('Add the nails', 'পেৰেক দিয়া'), N('Wait 7 days', '৭ দিন অপেক্ষা কৰা'), N('Do it again', 'আকৌ কৰা')],
+    lA: N('A: air + water', 'A: বতাহ + পানী'), lB: N('B: water, no air', 'B: পানী, বতাহ নাই'), lC: N('C: air, no water', 'C: বতাহ আছে, পানী নাই'), days: N('days', 'দিন'),
+    safe: N('Safety: anhydrous CaCl₂ irritates skin and eyes. Handle it with care.', 'সুৰক্ষা: অনাদ্ৰ CaCl₂ য়ে ছাল আৰু চকুত জ্বালা কৰে। সাৱধানে ধৰা।'),
+    res: N('Only the nail in A rusted: it had both air and water. In B there is no air, and in C there is no water (moisture).', 'কেৱল A ৰ পেৰেকডালতহে মরিচা পৰিল: ইয়াত বতাহ আৰু পানী দুয়োটা আছিল। B ত বতাহ নাই, C ত পানী (আর্দ্ৰতা) নাই।'),
+    resH: N('Rusting needs air (oxygen) and water', 'মরিচা পৰিবলৈ বতাহ (অক্সিজেন) আৰু পানী লাগে')
+  };
+  const X = [70, 200, 330]; let step = 0;
+  const tube = (x, i) => `<clipPath id="cp${i}"><path d="M${x - 28} 66V196a28 28 0 0 0 56 0V66Z"/></clipPath>
+<g clip-path="url(#cp${i})"><rect id="w${i}" x="${x - 30}" y="112" width="60" height="130" fill="#7cc4f0" fill-opacity=".6" style="transform:translateY(140px);transition:transform 1s"/>
+${i === 1 ? `<rect id="oil" x="${x - 30}" y="106" width="60" height="14" fill="#e6c34d" fill-opacity=".85" style="opacity:0;transition:opacity .8s"/>` : ''}
+${i === 2 ? `<g id="cr" fill="#f4f1ea" stroke="#b9b4a6" stroke-width=".8" style="opacity:0;transition:opacity .8s">${[[-14, 214], [-4, 220], [8, 216], [16, 222], [-18, 224], [2, 226], [-8, 210], [12, 208], [-20, 212], [20, 212], [-2, 202], [6, 200]].map(c => `<circle cx="${x + c[0]}" cy="${c[1]}" r="4"/>`).join('')}</g>` : ''}</g>
+<path d="M${x - 28} 66V196a28 28 0 0 0 56 0V66" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+${i === 2 ? `<rect id="cork" x="${x - 31}" y="56" width="62" height="14" rx="3" fill="#c79a62" style="transform:translateY(-30px);opacity:0;transition:transform .8s,opacity .6s"/>` : ''}
+<g id="n${i}" style="transform:translate(${x}px,-20px);opacity:0;transition:transform 1s,opacity .5s"><line x1="0" y1="-30" x2="0" y2="0" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
+<g id="nb${i}" fill="#b9bec7"><rect x="-6" y="0" width="12" height="4" rx="1"/><rect x="-2.5" y="4" width="5" height="64"/><path d="M-2.5 68 L2.5 68 L0 78Z"/></g>
+<g id="rs${i}" fill="#7a3f22" style="opacity:0"><circle cx="-1" cy="18" r="2.4"/><circle cx="1.5" cy="30" r="2.8"/><circle cx="-1.5" cy="44" r="2.6"/><circle cx="1" cy="58" r="2.4"/><circle cx="0" cy="70" r="2"/></g></g>
+<text x="${x}" y="246" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:11.5px">${esc(t([TX.lA, TX.lB, TX.lC][i]))}</text>`;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 30 400 235" role="img" aria-label="${esc(t(TX.title))}">${X.map(tube).join('')}</svg>
+<span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s"></span></div>
+<p class="msg" id="msg" style="min-height:4.6em"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.resH)) + '</b>' + esc(t(TX.res));
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  const hx = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+  const mix = (a, b, k) => { const x = hx(a), y = hx(b); return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',') + ')'; };
+  const go = (n, ms) => { $('act').disabled = true; setTimeout(() => { $('act').disabled = false; step = n; ui(); }, ms); };
+  function fill() { $('w0').style.transform = $('w1').style.transform = 'translateY(0)'; $('cr').style.opacity = 1; go(1, 1100); }
+  function seal() { $('oil').style.opacity = 1; $('cork').style.opacity = 1; $('cork').style.transform = 'translateY(0)'; go(2, 1000); }
+  function nails() { X.forEach((x, i) => { $('n' + i).style.opacity = 1; $('n' + i).style.transform = 'translate(' + x + 'px,86px)'; }); go(3, 1200); }
+  function wait() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 5000;
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D);
+      $('clock').textContent = '⏩ ' + Math.round(k * 7) + ' ' + t(TX.days); $('nb0').setAttribute('fill', mix('#b9bec7', '#a8532a', k)); $('rs0').style.opacity = k; $('w0').setAttribute('fill', mix('#7cc4f0', '#c9a27a', k * .7));
+      if (k >= 1) { clearInterval(iv); step = 4; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 80);
+  }
+  function reset() {
+    step = 0; ['w0', 'w1', 'w2'].forEach(i => $(i).style.transform = 'translateY(140px)'); $('w0').setAttribute('fill', '#7cc4f0');
+    $('oil').style.opacity = 0; $('cr').style.opacity = 0; $('cork').style.opacity = 0; $('cork').style.transform = 'translateY(-30px)';
+    X.forEach((x, i) => { $('n' + i).style.opacity = 0; $('n' + i).style.transform = 'translate(' + x + 'px,-20px)'; $('rs' + i).style.opacity = 0; $('nb' + i).setAttribute('fill', '#b9bec7'); });
+    $('clock').style.opacity = 0; ui();
+  }
+  $('act').onclick = () => [fill, seal, nails, wait, reset][step]();
+  ui();
+})();
+</script></body></html>

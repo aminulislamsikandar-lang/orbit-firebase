@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Does it conduct?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Does it conduct?', 'ভাৰ্চুৱেল লেব: বিদ্যুৎ পৰিচালনা কৰেনে?'),
+    msg: N('Choose a solution, then switch on the circuit.', 'এটা দ্ৰৱ বাছক, তাৰ পাছত চুইচ অন কৰক।'),
+    on: N('Switch on', 'চুইচ অন কৰা'), off: N('Switch off', 'চুইচ অফ কৰা'),
+    yes: [N('The bulb glows', 'বাল্ব জ্বলে'), N('The acid gives H⁺ ions in water, so the solution carries current.', 'অম্লই পানীত H⁺ আয়ন দিয়ে, সেয়ে দ্ৰৱে বিদ্যুৎ পৰিচালনা কৰে।')],
+    no: [N('The bulb does not glow', 'বাল্ব নজ্বলে'), N('This solution has no free ions, so it does not conduct.', 'এই দ্ৰৱত মুক্ত আয়ন নাই, সেয়ে বিদ্যুৎ পৰিচালনা নকৰে।')],
+    safe: N('Safety: use a low-voltage battery only, never mains electricity.', 'সুৰক্ষা: কম ভল্টেজৰ বেটাৰী মাথোঁ ব্যৱহাৰ কৰক, ঘৰুৱা বিদ্যুৎ কেতিয়াও নহয়।')
+  };
+  const S = [[N('Dilute HCl', 'লঘু HCl'), 1, '#d6ebff'], [N('Dilute H₂SO₄', 'লঘু H₂SO₄'), 1, '#d6ebff'], [N('Glucose solution', 'গ্লুক’জ দ্ৰৱ'), 0, '#f4ecd0'], [N('Alcohol', 'এলকহল'), 0, '#eef3f7']];
+  let cur = 0, on = false;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="view"><svg viewBox="0 50 400 220" role="img" aria-label="${esc(t(TX.title))}">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd54a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-opacity=".75"><path d="M60 78V112H150V190"/><path d="M346 78V112H250V190"/><path d="M72 70H130M160 70H314"/></g>
+<line x1="60" y1="64" x2="60" y2="80" stroke="currentColor" stroke-width="4"/><line x1="70" y1="58" x2="70" y2="86" stroke="currentColor" stroke-width="2"/>
+<line id="sw" x1="130" y1="70" x2="156" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<circle id="gl2" cx="330" cy="70" r="44" fill="url(#gl)" style="opacity:0;transition:opacity .5s"/>
+<circle id="bulb" cx="330" cy="70" r="16" fill="#e5e7eb" stroke="currentColor" stroke-width="2" style="transition:fill .5s"/><path d="M322 76 L326 64 L330 76 L334 64 L338 76" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="120" y="150" width="160" height="96" rx="6" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect id="liq" x="122" y="172" width="156" height="72" fill="#d6ebff" fill-opacity=".8"/>
+<rect x="146" y="112" width="8" height="78" rx="2" fill="#4b5563"/><rect x="246" y="112" width="8" height="78" rx="2" fill="#4b5563"/>
+<text id="sname" x="200" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor"></text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<div class="chips" id="chips"></div>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  function ui() {
+    $('act').textContent = t(on ? TX.off : TX.on); $('liq').setAttribute('fill', S[cur][2]); $('sname').textContent = t(S[cur][0]);
+    const lit = on && S[cur][1] === 1;
+    $('sw').setAttribute('x2', on ? 160 : 156); $('sw').setAttribute('y2', on ? 70 : 50); $('bulb').setAttribute('fill', lit ? '#ffe36b' : '#e5e7eb'); $('gl2').style.opacity = lit ? 1 : 0;
+    if (!on) $('msg').textContent = t(TX.msg); else { const r = lit ? TX.yes : TX.no; $('msg').innerHTML = '<b>' + esc(t(r[0])) + '</b>' + esc(t(r[1])); }
+    $('chips').innerHTML = K.chips(S.map((s, i) => [i, esc(t(s[0]))]), cur, 's');
+  }
+  $('act').onclick = () => { on = !on; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { cur = +b.dataset.s; on = false; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

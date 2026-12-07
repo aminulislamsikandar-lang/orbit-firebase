@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Hammer test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Hammer test, metals vs non-metals', 'ভাৰ্চুৱেল লেব: হাতুৰী পৰীক্ষা, ধাতু আৰু অধাতু'),
+    names: [N('Place', 'ৰখা'), N('Hit', 'মৰা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Pick a sample. Place it on the iron block.', 'এটা নমুনা বাছি লোৱা। লোহাৰ ব্লকৰ ওপৰত ৰাখা।'), N('Now hit the sample with a hammer a few times.', 'এতিয়া নমুনাটোত হাতুৰীৰে কেইবাবাৰো মাৰা।'), N('', '')],
+    act: [N('Place on the block', 'ব্লকত ৰখা'), N('Hit with the hammer', 'হাতুৰীৰে মৰা'), N('Try another sample', 'আন নমুনা চেষ্টা কৰা')],
+    safe: N('Safety: wear goggles. Pieces can fly off when you hit a brittle sample.', 'সুৰক্ষা: চছমা পিন্ধা। ভঙ্গুৰ নমুনাত মাৰিলে টুকুৰাবোৰ উৰি আহিব পাৰে।'),
+    hM: N('Malleable: it flattens', 'ঘাতসহ (malleable): সমান হয়'), rM: N('The metal flattens into a thin sheet without breaking. Metals are malleable, and they can also be drawn into wires (ductile).', 'ধাতুটো নভঙাকৈ পাতল পাতত পৰিণত হয়। ধাতুক পিটি পাত কৰিব পাৰি (malleable) আৰু টানি তাঁৰ কৰিব পাৰি (ductile)।'),
+    hB: N('Brittle: it breaks', 'ভঙ্গুৰ (brittle): ভাঙি যায়'), rB: N('The sample breaks into pieces. Most non-metals are brittle and cannot be beaten into sheets.', 'নমুনাটো টুকুৰা-টুকুৰ হৈ ভাঙি যায়। বেছিভাগ অধাতুৱেই ভঙ্গুৰ, পিটি পাত কৰিব নোৱাৰি।')
+  };
+  // key, name, colour, metal?
+  const S = [['Cu', N('Copper', 'তাম'), '#b8693a', 1], ['Al', N('Aluminium', 'এলুমিনিয়াম'), '#cfd5dc', 1], ['Fe', N('Iron', 'লোহা'), '#7d8590', 1], ['S', N('Sulphur', 'গন্ধক'), '#f2e04a', 0], ['C', N('Coal', 'কয়লা'), '#2f3338', 0]];
+  const PC = [[-22, -16, -46, -34], [4, -22, 14, -52], [24, -10, 52, -30], [-10, -4, -30, 6], [14, -8, 36, 4], [-34, -6, -62, -4], [30, -26, 62, -14]];
+  let step = 0, cur = 'Cu', top = 200;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="chips" id="chips"></div>
+<div class="view"><svg viewBox="0 20 400 235" role="img" aria-label="${esc(t(TX.title))}">
+<rect x="80" y="200" width="240" height="30" rx="4" fill="#4a5059"/><rect x="100" y="230" width="200" height="14" fill="#3a3f46"/>
+<g id="sp" style="transform:translate(200px,-60px);opacity:0;transition:transform .8s,opacity .5s"><g id="sq" style="transition:transform .25s"><rect id="lump" x="-32" y="-40" width="64" height="40" rx="9" stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"/></g>
+<g id="pc" style="opacity:0;transition:opacity .15s">${PC.map((c, i) => `<polygon class="pp" data-dx="${c[2]}" data-dy="${c[3]}" points="${c[0]},${c[1]} ${c[0] + 14},${c[1] + 3} ${c[0] + 8},${c[1] + 14}" style="transition:transform .5s"/>`).join('')}</g></g>
+<g id="hm" style="transform:translate(200px,-30px);transition:transform .22s ease-in"><rect x="-26" y="-13" width="52" height="26" rx="4" fill="#9aa3ad" stroke="currentColor" stroke-opacity=".5"/><line x1="0" y1="-13" x2="0" y2="-95" stroke="#a9794a" stroke-width="7" stroke-linecap="round"/></g>
+<text id="sn" x="200" y="252" text-anchor="middle" style="fill:var(--mut);font-size:12px"></text>
+</svg></div>
+<p class="msg" id="msg" style="min-height:5em"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const sOf = k => S.find(s => s[0] === k), HY = y => 'translate(200px,' + (y - 13) + 'px)';
+  function look() {
+    const s = sOf(cur); $('lump').setAttribute('fill', s[2]); document.querySelectorAll('.pp').forEach(p => p.setAttribute('fill', s[2])); $('sn').textContent = t(s[1]);
+    $('lump').setAttribute('rx', s[3] ? 9 : 4);
+  }
+  function ui() {
+    K.steps(TX.names, step); $('chips').innerHTML = K.chips(S.map(s => [s[0], esc(t(s[1]))]), cur, 'k');
+    $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.k; reset(); });
+    $('act').textContent = t(TX.act[step]); if (step < 2) $('msg').textContent = t(TX.msg[step]);
+  }
+  function reset() {
+    step = 0; top = 200; $('sp').style.opacity = 0; $('sp').style.transform = 'translate(200px,-60px)'; $('sq').style.transform = 'scale(1,1)'; $('lump').style.opacity = 1;
+    $('pc').style.opacity = 0; document.querySelectorAll('.pp').forEach(p => p.style.transform = 'translate(0,0)'); $('hm').style.transform = 'translate(200px,-30px)'; look(); ui();
+  }
+  function place() { $('act').disabled = true; $('sp').style.opacity = 1; $('sp').style.transform = 'translate(200px,200px)'; $('hm').style.transform = HY(160); setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 900); }
+  function hit(n, ms) {   // one swing: up, then down onto the sample
+    setTimeout(() => { $('hm').style.transform = 'translate(200px,' + (top - 100) + 'px)'; }, ms);
+    setTimeout(() => { $('hm').style.transform = HY(top); n(); }, ms + 380);
+  }
+  function hammer() {
+    $('act').disabled = true; const metal = sOf(cur)[3];
+    if (metal) {
+      [[1.25, .72], [1.55, .48], [1.9, .3]].forEach((f, i) => hit(() => { $('sq').style.transform = 'scale(' + f[0] + ',' + f[1] + ')'; top = 200 - 40 * f[1]; $('hm').style.transform = HY(top); }, i * 750));
+    } else {
+      hit(() => { $('lump').style.opacity = 0; $('pc').style.opacity = 1; $('pc').style.transform = 'translate(0,0)'; document.querySelectorAll('.pp').forEach(p => p.style.transform = 'translate(' + p.dataset.dx + 'px,' + (-p.dataset.dy * -1) + 'px)'); $('hm').style.transform = HY(190); }, 0);
+    }
+    setTimeout(() => { $('act').disabled = false; step = 2; ui(); $('msg').innerHTML = '<b>' + esc(t(metal ? TX.hM : TX.hB)) + '</b>' + esc(t(metal ? TX.rM : TX.rB)); }, metal ? 2900 : 1500);
+  }
+  $('act').onclick = () => [place, hammer, reset][step]();
+  reset();
+})();
+</script></body></html>
