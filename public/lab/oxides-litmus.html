@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Nature of oxides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Are oxides acidic or basic?', 'ভাৰ্চুৱেল লেব: অক্সাইড অম্লীয় নে ক্ষাৰকীয়?'),
+    names: [N('Burn', 'জ্বলোৱা'), N('Dissolve', 'দ্ৰৱীভূত'), N('Litmus', 'লিটমাছ'), N('Result', 'ফলাফল')],
+    act: [N('Burn it', 'জ্বলোৱা'), N('Dissolve in water', 'পানীত দ্ৰৱীভূত কৰা'), N('Dip the litmus papers', 'লিটমাছ কাগজ ডুবোৱা'), N('Try the other one', 'আনটো চেষ্টা কৰা')],
+    msg0: N('Hold the sample with tongs and burn it in air. Do this only with a teacher.', 'নমুনাটো চিমটাৰে ধৰি বতাহত জ্বলোৱা। কেৱল শিক্ষকৰ উপস্থিতিত কৰা।'),
+    msg2: N('Dip a red and a blue litmus paper in the solution.', 'দ্ৰৱত এখন ৰঙা আৰু এখন নীলা লিটমাছ কাগজ ডুবোৱা।'),
+    safe: N('Safety: never look straight at burning magnesium, the light is very bright. Burn sulphur only in the open air or in a fume cupboard, because SO₂ fumes are harmful.', 'সুৰক্ষা: জ্বলন্ত ম্যাগনেছিয়ামলৈ পোনপটীয়াকৈ নাচাবা, পোহৰ অতি উজ্জ্বল। গন্ধক মুকলি বতাহত বা ফিউম কাৰ্ডত জ্বলোৱা, কাৰণ SO₂ ধোঁৱা ক্ষতিকাৰক।'),
+    red: N('red litmus', 'ৰঙা লিটমাছ'), blue: N('blue litmus', 'নীলা লিটমাছ')
+  };
+  const E = {
+    Mg: { n: N('Magnesium (metal)', 'ম্যাগনেছিয়াম (ধাতু)'), m1: N('2Mg + O₂ → 2MgO. White magnesium oxide forms. Dissolve it in water.', '2Mg + O₂ → 2MgO। বগা ম্যাগনেছিয়াম অক্সাইড গঠন হ’ল। ইয়াক পানীত দ্ৰৱীভূত কৰা।'),
+      h: N('Metal oxide: basic', 'ধাতুৰ অক্সাইড: ক্ষাৰকীয়'), r: N('MgO + H₂O → Mg(OH)₂. The solution is basic, so red litmus turns blue.', 'MgO + H₂O → Mg(OH)₂। দ্ৰৱ ক্ষাৰকীয়, গতিকে ৰঙা লিটমাছ নীলা হয়।'), redTo: '#3b6fd1', blueTo: '#3b6fd1' },
+    S: { n: N('Sulphur (non-metal)', 'গন্ধক (অধাতু)'), m1: N('S + O₂ → SO₂. Sulphur dioxide gas forms. Dissolve it in water.', 'S + O₂ → SO₂। গন্ধক ডাই অক্সাইড গেছ গঠন হ’ল। ইয়াক পানীত দ্ৰৱীভূত কৰা।'),
+      h: N('Non-metal oxide: acidic', 'অধাতুৰ অক্সাইড: অম্লীয়'), r: N('SO₂ + H₂O → H₂SO₃. The solution is acidic, so blue litmus turns red.', 'SO₂ + H₂O → H₂SO₃। দ্ৰৱ অম্লীয়, গতিকে নীলা লিটমাছ ৰঙা হয়।'), redTo: '#d6453d', blueTo: '#d6453d' }
+  };
+  const RED = '#d6453d', BLUE = '#3b6fd1';
+  let step = 0, cur = 'Mg';
+  $('app').innerHTML = `<style>@keyframes fk{0%,100%{transform:scale(1,1)}50%{transform:scale(.9,1.12)}}@keyframes wf{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-40px);opacity:0}}@keyframes bu{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-34px);opacity:0}}
+.fk{transform-box:fill-box;transform-origin:50% 100%;animation:fk .35s ease-in-out infinite}.wf{animation:wf 1.8s linear infinite}.bu{animation:bu 1.2s linear infinite}</style>
+<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="chips" id="chips"></div>
+<div class="view"><svg viewBox="0 20 400 235" role="img" aria-label="${esc(t(TX.title))}">
+<g id="sa">
+<line x1="340" y1="40" x2="262" y2="128" stroke="currentColor" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+<g id="smp"></g>
+<g id="fl" style="opacity:0;transition:opacity .5s"></g>
+<g id="pr" style="opacity:0;transition:opacity 1s"></g>
+</g>
+<g id="sb" style="opacity:0;transition:opacity .6s">
+<path d="M120 90V214a8 8 0 0 0 8 8H272a8 8 0 0 0 8-8V90" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect id="wt" x="122" y="132" width="156" height="90" fill="#9fd3f2" fill-opacity=".5" style="transition:fill .8s"/>
+<g id="mix" style="opacity:0;transition:opacity .8s"></g>
+<g id="lp" style="transform:translateY(-70px);transition:transform 1.1s">
+<line x1="168" y1="40" x2="168" y2="110" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><rect id="lpR" x="160" y="86" width="16" height="64" rx="2" fill="${RED}" style="transition:fill 1.3s"/>
+<line x1="232" y1="40" x2="232" y2="110" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><rect id="lpB" x="224" y="86" width="16" height="64" rx="2" fill="${BLUE}" style="transition:fill 1.3s"/></g>
+<text x="168" y="246" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.red))}</text><text x="232" y="246" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.blue))}</text>
+</g></svg></div>
+<p class="msg" id="msg" style="min-height:5.4em"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  function look() {
+    const mg = cur === 'Mg';
+    $('smp').innerHTML = mg ? '<rect x="226" y="112" width="42" height="9" rx="2" fill="#cfd5dc" transform="rotate(-38 247 117)"/>' : '<path d="M228 126h42l-6 14h-30z" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/><circle cx="249" cy="120" r="9" fill="#f2e04a"/>';
+    $('fl').innerHTML = mg ? '<circle cx="236" cy="104" r="32" fill="#ffe58a" fill-opacity=".45"/><circle cx="236" cy="104" r="19" fill="#fff6c8" stroke="#ffd24a" stroke-width="2"/><circle cx="236" cy="104" r="9" fill="#fff"/>' : '<ellipse class="fk" cx="249" cy="104" rx="9" ry="19" fill="#4f8cff" fill-opacity=".85"/><ellipse class="fk" cx="249" cy="109" rx="4" ry="10" fill="#cfe1ff"/>';
+    $('pr').innerHTML = mg ? '<ellipse cx="150" cy="212" rx="44" ry="11" fill="#f4f4f0" stroke="#b9b4a6"/><text x="150" y="196" text-anchor="middle" style="fill:var(--mut);font-size:12px">MgO</text>' : '<g fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"><path class="wf" d="M120 150q10-10 0-20t0-20"/><path class="wf" style="animation-delay:.6s" d="M150 160q10-10 0-20t0-20"/><path class="wf" style="animation-delay:1.2s" d="M180 150q10-10 0-20t0-20"/></g><text x="150" y="196" text-anchor="middle" style="fill:var(--mut);font-size:12px">SO₂ gas</text>';
+    $('mix').innerHTML = mg ? [[150, 200], [175, 205], [205, 198], [230, 206], [190, 188], [250, 192], [165, 178]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="5" fill="#fff" fill-opacity=".85"/>`).join('') : [[150, 190], [190, 196], [225, 188], [250, 198]].map((c, i) => `<circle class="bu" style="animation-delay:${i * .3}s" cx="${c[0]}" cy="${c[1]}" r="4" fill="#fff" fill-opacity=".8" stroke="currentColor" stroke-opacity=".3"/>`).join('');
+  }
+  function ui() {
+    K.steps(TX.names, step); $('chips').innerHTML = K.chips(['Mg', 'S'].map(k => [k, esc(t(E[k].n))]), cur, 'k');
+    $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.k; reset(); });
+    $('act').textContent = t(TX.act[step]); $('msg').textContent = step === 0 ? t(TX.msg0) : step === 1 ? t(E[cur].m1) : step === 2 ? t(TX.msg2) : '';
+  }
+  const go = (n, ms) => { $('act').disabled = true; setTimeout(() => { $('act').disabled = false; step = n; ui(); }, ms); };
+  function burn() { $('fl').style.opacity = 1; setTimeout(() => { $('pr').style.opacity = 1; $('smp').style.opacity = .35; }, 1500); setTimeout(() => { $('fl').style.opacity = 0; }, 2400); go(1, 2700); }
+  function dissolve() { $('sa').style.opacity = 0; $('sb').style.opacity = 1; setTimeout(() => { $('mix').style.opacity = 1; }, 700); setTimeout(() => { $('mix').style.opacity = 0; $('wt').setAttribute('fill', cur === 'Mg' ? '#cfe3ee' : '#9fd3f2'); }, 2200); go(2, 2600); }
+  function litmus() {
+    $('lp').style.transform = 'translateY(0)';
+    setTimeout(() => { if (cur === 'Mg') $('lpR').setAttribute('fill', BLUE); else $('lpB').setAttribute('fill', RED); }, 1400);
+    $('act').disabled = true; setTimeout(() => { $('act').disabled = false; step = 3; ui(); $('msg').innerHTML = '<b>' + esc(t(E[cur].h)) + '</b>' + esc(t(E[cur].r)); }, 3000);
+  }
+  function reset() {
+    step = 0; $('sa').style.opacity = 1; $('sb').style.opacity = 0; $('fl').style.opacity = 0; $('pr').style.opacity = 0; $('smp').style.opacity = 1; $('mix').style.opacity = 0;
+    $('lp').style.transform = 'translateY(-70px)'; $('lpR').setAttribute('fill', RED); $('lpB').setAttribute('fill', BLUE); $('wt').setAttribute('fill', '#9fd3f2'); look(); ui();
+  }
+  $('act').onclick = () => { if (step === 3) { cur = cur === 'Mg' ? 'S' : 'Mg'; reset(); } else [burn, dissolve, litmus][step](); };
+  reset();
+})();
+</script></body></html>

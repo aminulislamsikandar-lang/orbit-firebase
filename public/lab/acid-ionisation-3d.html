@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Acid in Water 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="chips" id="chips"></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Acid in Water 3D', 'পানীত এছিড 3D'),
+    c0: N('The molecules are dissolved in water.', 'অণুবোৰ পানীত দ্ৰৱীভূত হৈ আছে।'),
+    hion: N('H⁺ ions', 'H⁺ আয়ন'), bulb: N('Bulb (conducts electricity?)', 'বাল্ব (বিদ্যুৎ পৰিবাহিতা?)'), of: N('of', 'ৰ'), wait: N('…', '…'),
+    leg: N('Acids show acidic behaviour only in water: water helps the H⁺ to separate.', 'এছিডে পানীতহে এছিডীয় ধৰ্ম দেখুৱায়: পানীয়ে H⁺ পৃথক হোৱাত সহায় কৰে।')
+  };
+  const Z = [-.4, .3, -.2, .4, -.3, .2], GP = [[-1.8, .5], [0, .5], [1.8, .5], [-1.8, -.5], [0, -.5], [1.8, -.5]];
+  const TR = [[.9, .5], [-.9, .5], [.8, .5], [-.9, -.5], [.9, -.5], [-.8, -.5]];   // where each H⁺ travels (relative to its molecule)
+  const SUB = {
+    hcl: {
+      n: N('HCl (strong acid)', 'HCl (প্ৰবল এছিড)'), eq: 'HCl → H⁺ + Cl⁻', ion: [0, 1, 2, 3, 4, 5], B: { lb: 'Cl', col: 0x4ade80, r: .34 },
+      mid: N('Water pulls the H part away from every molecule…', 'পানীয়ে প্ৰতিটো অণুৰ পৰা H অংশ টানি আনিছে…'),
+      res: N('All HCl molecules broke into H⁺ and Cl⁻ (complete ionisation). Many H⁺, so it is a strong acid.', 'সকলো HCl অণু H⁺ আৰু Cl⁻ লৈ ভাগ হ’ল (সম্পূৰ্ণ আয়নীকৰণ)। H⁺ বেছি, সেয়ে প্ৰবল এছিড।'),
+      lamp: N('💡 Bright', '💡 উজ্জ্বল'), lg: N('H = hydrogen · Cl = chlorine', 'H = হাইড্ৰ’জেন · Cl = ক্ল’ৰিন')
+    },
+    ace: {
+      n: N('CH₃COOH (weak acid)', 'CH₃COOH (দুৰ্বল এছিড)'), eq: 'CH₃COOH ⇌ H⁺ + CH₃COO⁻', ion: [1], B: { lb: 'A', col: 0x94a3b8, r: .38 },
+      mid: N('Water pulls H⁺ off only a few molecules…', 'পানীয়ে অলপ অণুৰ পৰাহে H⁺ টানি আনিছে…'),
+      res: N('Only a few molecules broke up (partial ionisation). Few H⁺, so it is a weak acid.', 'অলপ অণুহে ভাগ হ’ল (আংশিক আয়নীকৰণ)। H⁺ কম, সেয়ে দুৰ্বল এছিড।'),
+      lamp: N('💡 Dim', '💡 পোহৰ কম'), lg: N('A = CH₃COO (the rest of the acid) · H = hydrogen', 'A = CH₃COO (এছিডৰ বাকী অংশ) · H = হাইড্ৰ’জেন')
+    },
+    glu: {
+      n: N('Glucose', 'গ্লুক’জ'), eq: 'C₆H₁₂O₆', ion: [], single: true, B: { lb: 'Glu', col: 0xfacc15, r: .42 },
+      mid: N('Nothing breaks: no H⁺ comes out.', 'একো নাভাগে: H⁺ নোলায়।'),
+      res: N('Glucose has hydrogen but does not give H⁺ ions in water, so it is not an acid.', 'গ্লুক’জত হাইড্ৰ’জেন আছে কিন্তু পানীত H⁺ আয়ন নিদিয়ে, সেয়ে ই এছিড নহয়।'),
+      lamp: N('✖ Does not glow', '✖ নজ্বলে'), lg: N('Glu = glucose molecule', 'Glu = গ্লুক’জ অণু')
+    }
+  };
+  let sub = 'hcl', p = 0, mols = [];
+  const BX = 2.8, BY = 1.3, BZ = 1;
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.6, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100);
+    mols.forEach((m, i) => {
+      const w = m.d > .9 && !K.low ? 1 : 0;
+      m.A.position.set(m.ab.x + w * .05 * Math.sin(now / 420 + i), m.ab.y + w * .05 * Math.cos(now / 510 + i), m.ab.z);
+      m.B.position.set(m.bb.x + w * .04 * Math.sin(now / 470 + i * 2), m.bb.y + w * .04 * Math.cos(now / 380 + i), m.bb.z);
+      if (!SUB[sub].single) T.link(m.bond, m.A.position, m.B.position, m.ion ? 1 - sm((p - .3) / .2) : 1);
+    });
+  } });
+  const ball = (r, col, lab, lab2) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), new THREE.MeshStandardMaterial({ color: col, roughness: .35, metalness: .1 }));
+    m.add(T.label(lab, r, col)); if (lab2) { const s = T.label(lab2, r, lab2.indexOf('H') === 0 ? 0xff7a59 : col); s.visible = false; m.add(s); }
+    return m;
+  };
+  function build() {
+    const S = SUB[sub]; T.clear(); mols = [];
+    const liq = new THREE.Mesh(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2), new THREE.MeshBasicMaterial({ color: 0x8fbdf0, transparent: true, opacity: .25, depthWrite: false }));
+    T.G.add(liq); T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(liq.geometry), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+    GP.forEach((g, i) => {
+      const ion = S.ion.indexOf(i) >= 0, B = ball(S.B.r, S.B.col, S.B.lb, S.single ? '' : S.B.lb + '⁻'), A = ball(.22, 0xf1f1f1, 'H', 'H⁺'), bond = T.bond();
+      T.G.add(B); if (S.single) { A.visible = false; bond.visible = false; } else { T.G.add(A); T.G.add(bond); }
+      mols.push({ A, B, bond, ion, d: 0, ab: new THREE.Vector3(), bb: new THREE.Vector3() });
+    });
+    $('eq').textContent = S.eq; $('leg').textContent = t(S.lg) + '. ' + t(TX.leg);
+    $('chips').innerHTML = K.chips(Object.keys(SUB).map(k => [k, esc(t(SUB[k].n))]), sub, 's');
+  }
+  function pose() {
+    const S = SUB[sub]; let n = 0;
+    mols.forEach((m, i) => {
+      const d = m.ion ? sm((p - .25) / .4) : 0; m.d = d; if (d > .5) n++;
+      m.bb.set(GP[i][0], GP[i][1], Z[i]); m.ab.set(GP[i][0] + .5 + (TR[i][0] - .5) * d, GP[i][1] + TR[i][1] * d, Z[i]);
+      if (S.single) return;
+      const on = d > .5; m.A.material.color.setHex(on ? 0xff7a59 : 0xf1f1f1); m.A.children[0].visible = !on; m.A.children[1].visible = on; m.B.children[0].visible = !on; m.B.children[1].visible = on;
+    });
+    const end = p >= .7;
+    $('c1').innerHTML = '<b>' + esc(t(TX.hion)) + '</b>' + (end ? n + ' / ' + mols.length : esc(t(TX.wait)));
+    $('c2').innerHTML = '<b>' + esc(t(TX.bulb)) + '</b>' + (end ? esc(t(S.lamp)) : esc(t(TX.wait)));
+    $('c1').classList.toggle('on', end); $('c2').classList.toggle('on', end);
+    $('cap').textContent = t(p < .2 ? TX.c0 : p < .7 ? S.mid : S.res);
+  }
+  const P = K.player({ button: 'play', dur: 7, set(v) { p = v; pose(); } });
+  $('ttl').textContent = t(TX.title);
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-s]'); if (!b || !SUB[b.dataset.s] || b.dataset.s === sub) return; sub = b.dataset.s; P.stop(); build(); P.set(0); P.label(); };
+  build(); P.set(0); P.label();
+})();
+</script>
+</body></html>

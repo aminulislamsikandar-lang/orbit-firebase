@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Thermite Reaction 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq">Fe₂O₃ + 2Al → Al₂O₃ + 2Fe</div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  K.EL.Fe = [0x8b95a1, .42, 'Fe', N('Iron', 'লোহা')]; K.EL.Al = [0xcbd5e1, .42, 'Al', N('Aluminium', 'এলুমিনিয়াম')];
+  const TX = {
+    title: N('Thermite Reaction 3D', 'থাৰ্মাইট বিক্ৰিয়া 3D'),
+    b1: N('Thermite reaction', 'থাৰ্মাইট বিক্ৰিয়া'), b1T: N('Very exothermic: the iron is produced in the molten state', 'অতি তাপমোচী: লোহা গলিত অৱস্থাত উৎপন্ন হয়'),
+    b2: N('Use', 'ব্যৱহাৰ'), b2T: N('Welding railway tracks and cracked machine parts', 'ৰেলৰ পাত আৰু ফাটি যোৱা যন্ত্ৰাংশ জোৰা লগোৱা'),
+    c: [
+      N('Iron(III) oxide (Fe₂O₃) and aluminium (Al) atoms', 'আয়ৰণ(III) অক্সাইড (Fe₂O₃) আৰু এলুমিনিয়াম (Al) পৰমাণু'),
+      N('Heat starts the reaction and the Fe–O bonds begin to break', 'তাপে বিক্ৰিয়া আৰম্ভ কৰে আৰু Fe–O বন্ধন ভাঙিবলৈ ধৰে'),
+      N('Al is more reactive than Fe, so it takes the oxygen', 'Al, Fe তকৈ অধিক সক্ৰিয়, গতিকে ই অক্সিজেন লয়'),
+      N('Al–O bonds form and the iron is set free', 'Al–O বন্ধন গঠন হয় আৰু লোহা মুক্ত হৈ পৰে'),
+      N('Al₂O₃ and molten iron have formed. Al displaced Fe from its oxide.', 'Al₂O₃ আৰু গলিত লোহা গঠন হ’ল। Al য়ে Fe ক তাৰ অক্সাইডৰ পৰা আঁতৰালে।')
+    ]
+  };
+  // [symbol, start x, y, end x, y]
+  const A = [['Fe', -3.3, 0, -3.1, -1.3], ['Fe', -1.5, 0, -2.0, -1.3], ['O', -2.4, .9, 1.2, .9], ['O', -2.4, 0, 1.2, 0], ['O', -2.4, -.9, 1.2, -.9], ['Al', 2.5, .9, .3, 0], ['Al', 2.5, -.9, 2.1, 0]];
+  const B = [];
+  [0, 1].forEach(f => [2, 3, 4].forEach(o => B.push([f, o, 's']))); [5, 6].forEach(a => [2, 3, 4].forEach(o => B.push([a, o, 'e'])));
+  let p = 0; const atoms = [], bonds = [];
+  $('ttl').textContent = t(TX.title);
+  $('c1').innerHTML = '<b>' + K.esc(t(TX.b1)) + '</b>' + K.esc(t(TX.b1T)); $('c2').innerHTML = '<b>' + K.esc(t(TX.b2)) + '</b>' + K.esc(t(TX.b2T));
+  $('leg').innerHTML = K.legend(['Fe', 'Al', 'O']);
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.6, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100); } });
+  T.G.position.x = .55;
+  A.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+  B.forEach(b => { const m = T.bond(); T.G.add(m); bonds.push({ m, i: b[0], j: b[1], k: b[2] }); });
+  function pose() {
+    const m = sm((p - .3) / .45);
+    A.forEach((a, i) => atoms[i].position.set(a[1] + (a[3] - a[1]) * m, a[2] + (a[4] - a[2]) * m, 0));
+    bonds.forEach(b => T.link(b.m, atoms[b.i].position, atoms[b.j].position, b.k === 's' ? 1 - sm((p - .2) / .2) : sm((p - .7) / .15)));
+    // the freed iron glows orange: it is molten
+    const hot = sm((p - .7) / .2); T.mats.Fe.color.copy(new THREE.Color(0x8b95a1).lerp(new THREE.Color(0xff8a3d), hot)); T.mats.Fe.emissive.copy(new THREE.Color(0xff5a00).multiplyScalar(.35 * hot));
+    $('c1').classList.toggle('on', p >= .9); $('c2').classList.toggle('on', p >= .9);
+    $('cap').textContent = t(TX.c[p >= .9 ? 4 : p < .15 ? 0 : p < .3 ? 1 : p < .65 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 10, set(v) { p = v; pose(); } });
+  P.set(0); P.label();
+})();
+</script>
+</body></html>

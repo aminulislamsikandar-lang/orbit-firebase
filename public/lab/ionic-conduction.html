@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Ionic compounds and electricity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Do ionic compounds conduct electricity?', 'ভাৰ্চুৱেল লেব: আয়নিক যৌগে বিদ্যুৎ পৰিবহন কৰেনে?'),
+    names: [N('Prepare', 'প্ৰস্তুত'), N('Switch on', 'চুইচ অন'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Pick a sample. Two electrodes are joined to a battery and a bulb.', 'এটা নমুনা বাছি লোৱা। দুটা ইলেক্ট্ৰ’ড এটা বেটাৰী আৰু এটা বাল্বৰ লগত যোৰা আছে।'), N('The electrodes are in the sample. Now close the circuit.', 'ইলেক্ট্ৰ’ড দুটা নমুনাত আছে। এতিয়া বৃত্ত সম্পূৰ্ণ কৰা।'), N('', '')],
+    act: [N('Prepare the sample', 'নমুনা প্ৰস্তুত কৰা'), N('Switch on', 'চুইচ অন কৰা'), N('Try another sample', 'আন নমুনা চেষ্টা কৰা')],
+    yes: N('Bulb glows: conducts', 'বাল্ব জ্বলে: পৰিবহন কৰে'), no: N('Bulb stays off: does not conduct', 'বাল্ব নজ্বলে: পৰিবহন নকৰে'),
+    safe: N('Safety: molten salt is extremely hot (about 800 °C), so in a real lab only the teacher shows it. Use a low-voltage battery only.', 'সুৰক্ষা: গলিত লৱণ অতি তপত (প্ৰায় ৮০০ °C), গতিকে প্ৰকৃত লেবত কেৱল শিক্ষকে দেখুৱায়। কম ভল্টেজৰ বেটাৰী ব্যৱহাৰ কৰা।'),
+    key: N('● Na⁺ ion  ● Cl⁻ ion', '● Na⁺ আয়ন  ● Cl⁻ আয়ন')
+  };
+  const S = [
+    ['sol', N('Solid NaCl', 'কঠিন NaCl'), 0, N('Solid NaCl does not conduct. The ions are held in fixed positions in the crystal.', 'কঠিন NaCl এ বিদ্যুৎ পৰিবহন নকৰে। স্ফটিকত আয়নবোৰ নিৰ্দিষ্ট স্থানত বান্ধ খাই থাকে।')],
+    ['aq', N('NaCl solution', 'NaCl ৰ দ্ৰৱ'), 1, N('NaCl solution conducts. The ions are free to move in water.', 'NaCl ৰ দ্ৰৱে বিদ্যুৎ পৰিবহন কৰে। পানীত আয়নবোৰ মুক্তভাৱে গতি কৰিব পাৰে।')],
+    ['mol', N('Molten NaCl', 'গলিত NaCl'), 1, N('Molten NaCl conducts. Heat frees the ions so that they can move.', 'গলিত NaCl এ বিদ্যুৎ পৰিবহন কৰে। তাপে আয়নবোৰ মুক্ত কৰে, গতিকে সিহঁতে গতি কৰিব পাৰে।')],
+    ['sug', N('Sugar solution', 'চেনিৰ দ্ৰৱ'), 0, N('Sugar solution does not conduct. Sugar is a covalent compound, so it has no ions.', 'চেনিৰ দ্ৰৱে বিদ্যুৎ পৰিবহন নকৰে। চেনি এটা সমযোজী যৌগ, গতিকে ইয়াত আয়ন নাই।')]
+  ];
+  const NA = '#f59e0b', CL = '#4ade80';
+  let step = 0, cur = 'sol';
+  const pos = [[140, 196], [160, 214], [182, 190], [200, 218], [222, 196], [244, 214], [150, 226], [172, 202], [208, 200], [232, 224], [258, 198], [192, 228]];
+  $('app').innerHTML = `<style>@keyframes il{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(-18px);opacity:0}}@keyframes ir{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(18px);opacity:0}}
+@keyframes fl{to{stroke-dashoffset:-24}}.w{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.w.on{stroke:var(--hot);stroke-opacity:1;stroke-dasharray:8 6;animation:fl .7s linear infinite}
+.mv .il{animation:il 1.1s linear infinite}.mv .ir{animation:ir 1.1s linear infinite}</style>
+<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="chips" id="chips"></div>
+<div class="view"><svg viewBox="0 0 400 268" role="img" aria-label="${esc(t(TX.title))}">
+<path class="w" id="w1" d="M50 95V48H174"/><path class="w" id="w2" d="M226 48H352V130H250V150"/><path class="w" id="w3" d="M150 150V130H50V165"/>
+<rect x="28" y="95" width="44" height="70" rx="5" fill="var(--ans)" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="50" y="115" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:16px">+</text><text x="50" y="152" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:16px">−</text>
+<circle id="glow" cx="200" cy="48" r="44" fill="#ffd84a" style="opacity:0;transition:opacity .4s"/>
+<circle id="bulb" cx="200" cy="48" r="24" fill="var(--ans)" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5" style="transition:fill .4s"/>
+<path d="M190 58 L194 42 L200 54 L206 42 L210 58" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><rect x="188" y="72" width="24" height="9" rx="2" fill="currentColor" fill-opacity=".45"/>
+<g id="bk" style="opacity:0;transition:opacity .7s"></g>
+<path d="M120 150V228a8 8 0 0 0 8 8H272a8 8 0 0 0 8-8V150" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="146" y="146" width="8" height="82" rx="2" fill="#6b7480"/><rect x="246" y="146" width="8" height="82" rx="2" fill="#6b7480"/>
+<text id="sn" x="200" y="263" text-anchor="middle" style="fill:var(--mut);font-size:12px"></text>
+</svg></div>
+<div class="pill" id="pill" style="visibility:hidden"></div>
+<p class="msg" id="msg" style="min-height:4.8em"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="mut" style="margin-top:6px"><span style="color:${NA}">●</span> Na⁺ &nbsp; <span style="color:${CL}">●</span> Cl⁻</p>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const sOf = k => S.find(s => s[0] === k);
+  function ions(free) {
+    return pos.map((p, i) => { const na = i % 2 === 0; return `<circle class="${free ? (na ? 'il' : 'ir') : ''}" cx="${p[0]}" cy="${p[1]}" r="5" fill="${na ? NA : CL}"/>`; }).join('');
+  }
+  function look() {
+    const k = cur; let h = '';
+    if (k === 'sol') { for (let r = 0; r < 2; r++) for (let c = 0; c < 9; c++) h += `<rect x="${134 + c * 14.5}" y="${208 + r * 14}" width="12" height="12" rx="2" fill="${(r + c) % 2 ? CL : NA}" fill-opacity=".9"/>`; }
+    else if (k === 'aq') h = '<rect x="122" y="178" width="156" height="56" fill="#9fd3f2" fill-opacity=".5"/>' + ions(true);
+    else if (k === 'mol') h = '<rect x="122" y="178" width="156" height="56" fill="#ff8a3d" fill-opacity=".8"/>' + ions(true) + '<path d="M150 242q8-14 0-22M200 242q8-14 0-22M250 242q8-14 0-22" fill="none" stroke="#ff7a1f" stroke-width="4" stroke-linecap="round" transform="translate(0,4)"/>';
+    else h = '<rect x="122" y="178" width="156" height="56" fill="#f5e6b8" fill-opacity=".7"/>' + pos.filter((p, i) => i % 2 === 0).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#e0bd6a"/><circle cx="${p[0] + 9}" cy="${p[1] + 3}" r="4.5" fill="#e0bd6a"/>`).join('');
+    $('bk').innerHTML = h; $('sn').textContent = t(sOf(k)[1]);
+  }
+  function lit(on) { ['w1', 'w2', 'w3'].forEach(i => $(i).classList.toggle('on', on)); $('glow').style.opacity = on ? .55 : 0; $('bulb').setAttribute('fill', on ? '#ffe680' : 'var(--ans)'); $('bk').classList.toggle('mv', on); }
+  function ui() {
+    K.steps(TX.names, step); $('chips').innerHTML = K.chips(S.map(s => [s[0], esc(t(s[1]))]), cur, 'k');
+    $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.k; reset(); });
+    $('act').textContent = t(TX.act[step]); if (step < 2) { $('msg').textContent = t(TX.msg[step]); $('pill').style.visibility = 'hidden'; }
+  }
+  function reset() { step = 0; lit(false); $('bk').style.opacity = 0; look(); ui(); }
+  function prep() { $('act').disabled = true; $('bk').style.opacity = 1; setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 900); }
+  function on() {
+    const s = sOf(cur); lit(!!s[2]); step = 2; ui();
+    $('pill').style.visibility = 'visible'; $('pill').className = 'pill ' + (s[2] ? 'ok' : 'bad'); $('pill').textContent = t(s[2] ? TX.yes : TX.no);
+    $('msg').innerHTML = '<b>' + esc(t(s[1])) + '</b>' + esc(t(s[3]));
+  }
+  $('act').onclick = () => [prep, on, reset][step]();
+  reset();
+})();
+</script></body></html>

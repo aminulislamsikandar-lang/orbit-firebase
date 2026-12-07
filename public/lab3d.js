@@ -17,7 +17,35 @@
     { t: 'lb', ic: '🔩', n: 'Fe nail + CuSO₄', d: 'Nail ko CuSO₄ me daalo, rang badalta dekho.', e: 'Fe + CuSO₄ → FeSO₄ + Cu', u: A + 'fe-cuso4.html' },
     { t: 'lb', ic: '⚪', n: 'Na₂SO₄ + BaCl₂', d: 'Boondein daalo aur safed precipitate banta dekho.', e: 'Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl', u: A + 'na2so4-bacl2.html' }
   ];
-  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1 };
+  // Chapter 2: Acids, Bases and Salts
+  const CH10_2 = [
+    { t: '3d', ic: '🧪', n: 'pH Scale 3D', d: 'Slider chalao, pH 0 se 14 tak H⁺ aur OH⁻ ki ginti aur rang badalte dekho.', e: 'pH 0 → 14', u: A + 'ph-scale-3d.html' },
+    { t: '3d', ic: '💧', n: 'Acid in Water 3D', d: 'Paani me HCl, CH₃COOH aur glucose ke molecules dekho: kaun H⁺ deta hai?', e: 'HCl → H⁺ + Cl⁻  |  CH₃COOH ⇌ H⁺ + CH₃COO⁻', u: A + 'acid-ionisation-3d.html' },
+    { t: '3d', ic: '⚖️', n: 'Neutralisation 3D', d: 'HCl aur NaOH milao: H⁺ aur OH⁻ jud kar paani banate hain. Acid ya base zyada ho to kya bachta hai?', e: 'HCl + NaOH → NaCl + H₂O', u: A + 'neutralisation-3d.html' },
+    { t: '3d', ic: '🔷', n: 'Water of Crystallisation 3D', d: 'Neela CuSO₄·5H₂O garam karo: paani nikalta hai aur rang safed. Paani dalo to neela wapas.', e: 'CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O', u: A + 'water-of-crystallisation-3d.html' },
+    { t: 'lb', ic: '🌈', n: 'Indicators lab', d: 'Acid, paani aur base me litmus, methyl orange, haldi aur phenolphthalein daalo, rang dekho.', e: 'Acid / Neutral / Base', u: A + 'indicators-lab.html' },
+    { t: 'lb', ic: '🫧', n: 'Zn + HCl: hydrogen gas', d: 'Zinc par HCl daalo, gas ka bubble banao aur jalti teeli se pop test karo.', e: 'Zn + 2HCl → ZnCl₂ + H₂↑', u: A + 'zn-hcl-hydrogen.html' },
+    { t: 'lb', ic: '🥛', n: 'CO₂ aur chuna paani', d: 'Gas chuna paani me bhejo: doodhiya hota hai, phir saaf ho jaata hai.', e: 'Ca(OH)₂ + CO₂ → CaCO₃ + H₂O', u: A + 'co2-limewater.html' },
+    { t: 'lb', ic: '💡', n: 'Kya solution bijli chalata hai?', d: 'Acid, glucose aur alcohol ke saath bulb ka circuit try karo.', e: 'Acid me H⁺ ions: bulb jalta hai', u: A + 'conductivity-acid.html' },
+    { t: 'lb', ic: '⚡', n: 'Chlor-alkali: namak ke ghol ka electrolysis', d: 'Brine me bijli bhejo: H₂, Cl₂ aur NaOH banta dekho.', e: '2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂', u: A + 'chlor-alkali.html' },
+    { t: 'lb', ic: '🍞', n: 'Baking soda ko garam karna', d: 'NaHCO₃ garam karo: paani ki boondein aur CO₂ (chuna paani doodhiya).', e: '2NaHCO₃ → Na₂CO₃ + H₂O + CO₂', u: A + 'baking-soda.html' }
+  ];
+  // Chapter 3: Metals and Non-metals
+  const CH10_3 = [
+    { t: '3d', ic: '🧂', n: 'Ionic Bond 3D (NaCl)', d: 'Na se Cl ko electron jaata dekho, ion bante aur bond banta dekho.', e: 'Na + Cl → Na⁺Cl⁻', u: A + 'ionic-bond-3d.html' },
+    { t: '3d', ic: '📊', n: 'Reactivity Series 3D', d: 'K se Au tak dhatuon ko sabse zyada se kam reactive kram me dekho.', e: 'K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au', u: A + 'reactivity-series-3d.html' },
+    { t: '3d', ic: '🧪', n: 'Metal + Acid 3D (Zn + HCl)', d: 'Zn, HCl se H ko hatakar uski jagah leta dekho, H₂ gas banti dekho.', e: 'Zn + 2HCl → ZnCl₂ + H₂', u: A + 'metal-acid-3d.html' },
+    { t: '3d', ic: '🟤', n: 'Rusting 3D (Fe + O₂)', d: 'Fe aur O₂ ke atom milkar rust (Fe₂O₃) banate dekho.', e: '4Fe + 3O₂ → 2Fe₂O₃', u: A + 'rusting-3d.html' },
+    { t: 'lb', ic: '💡', n: 'Conductivity: dhatu vs adhatu', d: 'Circuit me alag samples lagao aur bulb jalta ya bujhta dekho.', e: 'Metals conduct, most non-metals do not', u: A + 'conductivity.html' },
+    { t: 'lb', ic: '🫧', n: 'Zn + dil. HCl (H₂ gas)', d: 'Zn par HCl daalo, gas ko soap bubble me lo aur jalti teeli se pop test karo.', e: 'Zn + 2HCl → ZnCl₂ + H₂', u: A + 'zn-hcl.html' },
+    { t: 'lb', ic: '⚗️', n: 'Kaun kisko hatata hai?', d: 'Alag-alag metal strip aur salt solution jodkar displacement dekho.', e: 'Al > Zn > Fe > Cu', u: A + 'reactivity-lab.html' },
+    { t: 'lb', ic: '🟫', n: 'Rusting nails (3 test tubes)', d: 'Hawa aur paani ke bina nail par zang kyun nahi lagta, dekho.', e: 'Fe + O₂ + H₂O → rust', u: A + 'rusting-nails.html' },
+    { t: 'lb', ic: '🔬', n: 'Oxides: acidic ya basic', d: 'Mg aur S ko jalao, oxide ko paani me ghol kar litmus se test karo.', e: 'MgO basic | SO₂ acidic', u: A + 'oxides-litmus.html' },
+    { t: '3d', ic: '🔥', n: 'Thermite 3D (Fe₂O₃ + Al)', d: 'Al, Fe₂O₃ se oxygen leta dekho, pighla hua Fe free hota hai.', e: 'Fe₂O₃ + 2Al → Al₂O₃ + 2Fe', u: A + 'thermite-3d.html' },
+    { t: 'lb', ic: '🔨', n: 'Hammer test: dhatu vs adhatu', d: 'Alag samples par hathoda maaro: kaun patla hota hai, kaun tootta hai.', e: 'Metals: malleable | non-metals: brittle', u: A + 'hammer-test.html' },
+    { t: 'lb', ic: '🔌', n: 'Ionic compounds conduct karte hain?', d: 'Solid, solution aur molten NaCl ko circuit me test karo.', e: 'Free ions = current flows', u: A + 'ionic-conduction.html' }
+  ];
+  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3 };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => { const u = g.orbitUser ? g.orbitUser() : null; return (u && u.uid) || ''; };

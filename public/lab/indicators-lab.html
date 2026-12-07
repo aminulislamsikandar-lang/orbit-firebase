@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Indicators</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Indicators', 'ভাৰ্চুৱেল লেব: নিৰ্দেশক'),
+    names: [N('Fill', 'ভৰোৱা'), N('Add indicator', 'নিৰ্দেশক দিয়া'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Three test tubes: an acid (HCl), water and a base (NaOH). Fill them.', 'তিনিটা পৰীক্ষা নলী: এছিড (HCl), পানী আৰু ক্ষাৰক (NaOH)। সেইবোৰ ভৰোৱা।'),
+      N('Choose an indicator below, then add 2–3 drops to each tube.', 'তলত এটা নিৰ্দেশক বাছনি কৰা, তাৰ পিছত প্ৰতিটো নলীত ২–৩ ফোঁটা দিয়া।')],
+    act: [N('Fill the tubes', 'নলীবোৰ ভৰোৱা'), N('Add drops', 'ফোঁটা পেলোৱা'), N('Start again', 'আকৌ আৰম্ভ কৰা')],
+    tube: [N('Acid (HCl)', 'এছিড (HCl)'), N('Water', 'পানী'), N('Base (NaOH)', 'ক্ষাৰক (NaOH)')],
+    ind: N('Indicator', 'নিৰ্দেশক'),
+    safe: N('Safety: acids and bases can harm skin and eyes. Wear goggles, never taste them and wash your hands after the work.', 'সুৰক্ষা: এছিড আৰু ক্ষাৰকে ছাল আৰু চকুৰ ক্ষতি কৰিব পাৰে। চছমা পিন্ধা, কেতিয়াও সোৱাদ নলবা আৰু কামৰ পিছত হাত ধুই লোৱা।'),
+    rb: N('An indicator is a substance that changes colour in an acid or a base.', 'নিৰ্দেশক হৈছে এনে পদাৰ্থ যিয়ে এছিড বা ক্ষাৰকত ৰং সলায়।')
+  };
+  const IND = {
+    lit: { n: N('Litmus', 'লিটমাছ'), c: ['#e0443e', '#8a63c8', '#3b6fe0'], d: '#8a63c8',
+      res: N('Litmus solution: red in the acid, purple (no change) in water, blue in the base.', 'লিটমাছ দ্ৰৱ: এছিডত ৰঙা, পানীত বেঙুনীয়া (পৰিৱৰ্তন নাই), ক্ষাৰকত নীলা।') },
+    mo: { n: N('Methyl orange', 'মিথাইল অৰেঞ্জ'), c: ['#e53935', '#f59a2a', '#f5d02a'], d: '#f59a2a',
+      res: N('Methyl orange: red in the acid, orange in water, yellow in the base.', 'মিথাইল অৰেঞ্জ: এছিডত ৰঙা, পানীত কমলা, ক্ষাৰকত হালধীয়া।') },
+    tur: { n: N('Turmeric', 'হালধি'), c: ['#f4c20d', '#f4c20d', '#c0392b'], d: '#f4c20d',
+      res: N('Turmeric: stays yellow in the acid and in water, turns red-brown in the base.', 'হালধি: এছিড আৰু পানীত হালধীয়াই থাকে, ক্ষাৰকত ৰঙা-মটীয়া হয়।') },
+    php: { n: N('Phenolphthalein', 'ফিনল্ফথেলিন'), c: [null, null, '#ec4899'], d: '#dfe6ee',
+      res: N('Phenolphthalein: colourless in the acid and in water, pink in the base.', 'ফিনল্ফথেলিন: এছিড আৰু পানীত বৰ্ণহীন, ক্ষাৰকত গোলাপী।') }
+  };
+  const XS = [90, 200, 310], CLEAR = '#8fbdf0', sleep = ms => new Promise(r => setTimeout(r, ms));
+  let step = 0, ind = 'php', busy = false;
+  const tubes = XS.map((x, i) => `<clipPath id="c${i}"><path d="M${x - 26} 70V190a26 26 0 0 0 52 0V70Z"/></clipPath>`).join('');
+  const body = XS.map((x, i) => `<g clip-path="url(#c${i})"><rect id="l${i}" x="${x - 30}" y="100" width="60" height="130" style="fill:${CLEAR};fill-opacity:.45;transform:translateY(130px);transition:transform 1.2s,fill 1.4s,fill-opacity 1.4s"/></g>
+<path d="M${x - 26} 70V190a26 26 0 0 0 52 0V70" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<text x="${x}" y="252" text-anchor="middle" style="fill:var(--mut);font-size:12px">${esc(t(TX.tube[i]))}</text>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><defs>${tubes}</defs>
+<rect x="30" y="150" width="340" height="7" rx="3" style="fill:var(--ln)"/>
+${body}
+<g id="dr" style="transform:translate(-110px,-70px);transition:transform .5s;opacity:0"><path d="M194 6H206V24C206 30 194 30 194 24Z" fill="#b45309"/><path d="M198 28H202V58L200 66L198 58Z" fill="currentColor" fill-opacity=".55"/></g>
+<text id="it" x="10" y="20" style="opacity:0;fill:var(--mut);font-size:12px;transition:opacity .4s"></text>
+<g id="drops"></g></svg></div>
+<p class="msg" id="msg"></p>
+<div class="chips" id="chips"></div>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const col = (i, c) => { const l = $('l' + i); l.style.fill = c || CLEAR; l.style.fillOpacity = c ? .75 : .45; };
+  const clearCols = () => [0, 1, 2].forEach(i => col(i, null));
+  function ui() {
+    K.steps(TX.names, step);
+    $('msg').innerHTML = step === 2 ? '<b>' + esc(t(TX.rb)) + '</b>' + esc(t(IND[ind].res)) : esc(t(TX.msg[step]));
+    $('act').textContent = t(TX.act[step]); $('act').disabled = busy;
+    $('chips').innerHTML = K.chips(Object.keys(IND).map(k => [k, esc(t(IND[k].n))]), ind, 'i');
+    $('it').textContent = t(TX.ind) + ': ' + t(IND[ind].n);
+  }
+  async function fill() { busy = true; ui(); [0, 1, 2].forEach(i => { $('l' + i).style.transform = 'translateY(0)'; }); await sleep(1400); busy = false; step = 1; ui(); }
+  async function drop() {
+    busy = true; ui(); const I = IND[ind], dr = $('dr'); $('it').style.opacity = 1; dr.style.opacity = 1;
+    for (let i = 0; i < 3; i++) {
+      dr.style.transform = 'translate(' + (XS[i] - 200) + 'px,0)'; await sleep(600);
+      for (let k = 0; k < 3; k++) {
+        const c = svgEl('circle', { cx: XS[i], cy: 70, r: 3.5, fill: I.d, stroke: 'rgba(128,128,128,.6)', 'stroke-width': .6 }); c.style.transition = 'cy .3s ease-in,opacity .3s'; $('drops').appendChild(c);
+        requestAnimationFrame(() => c.setAttribute('cy', 104)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 300); }, 300);
+        if (k === 1) col(i, I.c[i]);
+        await sleep(330);
+      }
+    }
+    dr.style.transform = 'translate(0,-70px)'; await sleep(700); dr.style.opacity = 0; $('it').style.opacity = 0; await sleep(900);
+    busy = false; step = 2; ui();
+  }
+  function reset() { step = 0; clearCols(); [0, 1, 2].forEach(i => { $('l' + i).style.transform = 'translateY(130px)'; }); ui(); }
+  $('act').onclick = () => { if (!busy) [fill, drop, reset][step](); };
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-i]'); if (!b || busy || !IND[b.dataset.i] || b.dataset.i === ind) return;
+    ind = b.dataset.i; if (step === 2) { clearCols(); step = 1; } ui();
+  };
+  ui();
+})();
+</script></body></html>

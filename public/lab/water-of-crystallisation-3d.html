@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Water of Crystallisation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="chips" id="chips"></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Water of Crystallisation 3D', 'স্ফটিক পানী 3D'),
+    per: N('Water molecules per unit', 'প্ৰতি এককত পানীৰ অণু'), col: N('Colour', 'ৰং'), blue: N('Blue', 'নীলা'), white: N('White', 'বগা'),
+    leg: N('Big cube = one CuSO₄ unit; small spheres = water of crystallisation.', 'ডাঙৰ ঘন = এটা CuSO₄ একক; সৰু গোলক = স্ফটিক পানী।'),
+    modes: { heat: N('Heat 🔥', 'গৰম কৰক 🔥'), wet: N('Add water 💧', 'পানী যোগ কৰক 💧') },
+    heat: {
+      eq: 'CuSO₄·5H₂O  —heat→  CuSO₄ + 5H₂O',
+      c0: N('Blue crystals of CuSO₄·5H₂O: every unit holds 5 water molecules (water of crystallisation).', 'CuSO₄·5H₂O ৰ নীলা স্ফটিক: প্ৰতিটো এককত ৫ টা পানীৰ অণু থাকে (স্ফটিক পানী)।'),
+      c1: N('Heating drives the water of crystallisation out as vapour…', 'গৰম কৰিলে স্ফটিক পানী বাষ্প হৈ ওলাই যাইছে…'),
+      c2: N('Only white CuSO₄ (anhydrous) is left: the blue colour was due to the water.', 'কেৱল বগা CuSO₄ (নিৰ্জল) থাকিল: নীলা ৰং পানীৰ বাবেই আছিল।')
+    },
+    wet: {
+      eq: 'CuSO₄ + 5H₂O → CuSO₄·5H₂O',
+      c0: N('White anhydrous CuSO₄. Now water is added.', 'বগা নিৰ্জল CuSO₄। এতিয়া পানী যোগ কৰা হ’ব।'),
+      c1: N('Water molecules join the CuSO₄ units again…', 'পানীৰ অণুবোৰ আকৌ CuSO₄ ৰ লগত লগ লাগিছে…'),
+      c2: N('Blue CuSO₄·5H₂O is back: the colour returns with the water.', 'নীলা CuSO₄·5H₂O ঘূৰি আহিল: পানী পালে ৰং ঘূৰি আহে।')
+    }
+  };
+  const BLUE = new THREE.Color(0x2b7de9), WHITE = new THREE.Color(0xf4f4f4), UX = [-2.4, 0, 2.4];
+  let mode = 'heat', p = 0, units = [];
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.6, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .28 * Math.sin(now / 1600); T.G.rotation.x = K.low ? 0 : .1 * Math.sin(now / 2200);
+    const w = K.low ? 0 : 1;
+    units.forEach((u, i) => u.ws.forEach((q, j) => { const e = u.s * w; q.m.position.set(q.b.x + e * .12 * Math.sin(now / 300 + j + i), q.b.y + u.up + e * .08 * Math.cos(now / 350 + j), q.b.z); }));
+  } });
+  function build() {
+    T.clear(); units = [];
+    const dish = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, .1, 32), new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: .6 }));
+    dish.position.y = -1.3; T.G.add(dish);
+    UX.forEach((x, i) => {
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.05, 1.05), new THREE.MeshStandardMaterial({ color: 0x2b7de9, roughness: .3, metalness: .05 }));
+      cube.position.set(x, .1, 0); T.G.add(cube);
+      const lb = T.label('CuSO₄', .36, 0x2b7de9), lw = T.label('CuSO₄', .36, 0xf4f4f4); lw.visible = false; cube.add(lb); cube.add(lw);
+      const ws = [];
+      for (let j = 0; j < 5; j++) {
+        const a = j * Math.PI * 2 / 5 + i * .6, m = new THREE.Mesh(new THREE.SphereGeometry(.26, 18, 12), new THREE.MeshStandardMaterial({ color: 0x7dd3fc, roughness: .35, metalness: .1 }));
+        m.add(T.label('H₂O', .26, 0x7dd3fc)); T.G.add(m); ws.push({ m, b: new THREE.Vector3(x + Math.cos(a) * 1.05, .1 + Math.sin(a) * .85, Math.sin(a * 2) * .45) });
+      }
+      units.push({ cube, lb, lw, ws, s: 0, up: 0 });
+    });
+    $('chips').innerHTML = K.chips(Object.keys(TX.modes).map(x => [x, esc(t(TX.modes[x]))]), mode, 'm');
+    $('eq').textContent = TX[mode].eq;
+  }
+  function pose() {
+    const d = sm((p - .15) / .6), s = mode === 'heat' ? d : 1 - d, blue = 1 - s, M = TX[mode];
+    units.forEach(u => {
+      u.s = s; u.up = s * 1.6; u.cube.material.color.copy(WHITE).lerp(BLUE, blue); u.lb.visible = blue > .5; u.lw.visible = blue <= .5;
+      u.ws.forEach(q => { q.m.visible = mode === 'heat' ? s < .97 : true; });
+    });
+    const end = p >= .8;
+    $('c1').innerHTML = '<b>' + esc(t(TX.per)) + '</b>' + Math.round(5 * blue);
+    $('c2').innerHTML = '<b>' + esc(t(TX.col)) + '</b>' + esc(t(blue > .5 ? TX.blue : TX.white));
+    $('c1').classList.toggle('on', end); $('c2').classList.toggle('on', end);
+    $('cap').textContent = t(p < .15 ? M.c0 : p < .8 ? M.c1 : M.c2);
+  }
+  const P = K.player({ button: 'play', dur: 7, set(v) { p = v; pose(); } });
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (!b || !TX.modes[b.dataset.m] || b.dataset.m === mode) return; mode = b.dataset.m; P.stop(); build(); P.set(0); P.label(); };
+  build(); P.set(0); P.label();
+})();
+</script>
+</body></html>

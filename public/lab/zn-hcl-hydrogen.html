@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Zn + HCl</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>@keyframes fl{0%,100%{transform:scale(1,1)}50%{transform:scale(1.18,.88)}}.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .22s infinite}</style></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Zn + HCl', 'ভাৰ্চুৱেল লেব: Zn + HCl'),
+    names: [N('Add Zn', 'Zn দিয়া'), N('Add HCl', 'HCl দিয়া'), N('Pop test', 'পপ্ পৰীক্ষা')],
+    msg: [N('Put a few zinc (Zn) granules in the test tube.', 'পৰীক্ষা নলীত অলপ জিংক (Zn) দানা ৰাখা।'),
+      N('Pour dilute hydrochloric acid (HCl) into the tube and fit the cork with the delivery tube.', 'নলীত পাতল হাইড্ৰ’ক্ল’ৰিক এছিড (HCl) ঢালা আৰু নলেৰে সৈতে কৰ্ক লগোৱা।'),
+      N('Bubbles of gas rise from the zinc. The gas goes through the tube into the soap solution and fills a bubble. Now bring a burning splinter near it.', 'জিংকৰ পৰা গেছৰ বুদবুদ ওলাইছে। গেছ নলেৰে চাবোনৰ দ্ৰৱলৈ গৈ এটা বুদবুদ ভৰাইছে। এতিয়া জ্বলি থকা কাঠি ওচৰলৈ আনা।')],
+    act: [N('Add Zn granules', 'Zn দানা ৰাখা'), N('Pour dilute HCl', 'পাতল HCl ঢালা'), N('Bring the burning splinter', 'জ্বলি থকা কাঠি আনা'), N('Do it again', 'আকৌ কৰা')],
+    hcl: N('HCl (dilute)', 'HCl (পাতল)'), soap: N('Soap solution', 'চাবোনৰ দ্ৰৱ'),
+    safe: N('Safety: HCl is an acid. Wear goggles, keep the flame away from the tube mouth and never test a large amount of hydrogen: it can explode.', 'সুৰক্ষা: HCl এটা এছিড। চছমা পিন্ধা, জুই নলীৰ মুখৰ পৰা আঁতৰাই ৰাখা আৰু বেছি হাইড্ৰ’জেন কেতিয়াও পৰীক্ষা নকৰিবা: ই বিস্ফোৰিত হ’ব পাৰে।'),
+    res: N('Acid + metal → salt + hydrogen gas. The gas burned with a pop sound: it is hydrogen.', 'এছিড + ধাতু → লৱণ + হাইড্ৰ’জেন গেছ। গেছটো পপ্ শব্দেৰে জ্বলিল: ই হাইড্ৰ’জেন।')
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), ZN = [[96, 208, 6], [112, 213, 6], [126, 207, 6], [104, 198, 5], [120, 197, 5]];
+  let step = 0, busy = false, fz = null;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="tc"><path d="M82 90V192a28 28 0 0 0 56 0V90Z"/></clipPath></defs>
+<line x1="0" y1="236" x2="400" y2="236" stroke="var(--ln)" stroke-width="2"/>
+<g clip-path="url(#tc)"><rect id="liq" x="78" y="120" width="64" height="120" fill="#8fbdf0" fill-opacity=".45" style="transform:translateY(120px);transition:transform 1.4s"/>
+<g id="zn" style="transform:translateY(-80px);opacity:0;transition:transform .8s,opacity .5s" fill="#94a3b8" stroke="rgba(80,80,80,.6)" stroke-width="1">${ZN.map(z => `<circle cx="${z[0]}" cy="${z[1]}" r="${z[2]}"/>`).join('')}</g>
+<g id="fz"></g></g>
+<path d="M82 90V192a28 28 0 0 0 56 0V90" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="235" y="170" width="70" height="60" rx="4" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="237.5" y="188" width="65" height="40" fill="#bfe0ff" fill-opacity=".55"/><g id="gb"></g>
+<circle id="sb" cx="270" cy="150" r="22" fill="rgba(255,255,255,.3)" stroke="rgba(120,140,170,.9)" stroke-width="1.6" style="transform:scale(0);transform-origin:270px 150px;transition:transform 3s ease-out,opacity .15s"/>
+<g id="ck" style="transform:translateY(-30px);opacity:0;transition:transform .6s,opacity .5s"><rect x="96" y="82" width="28" height="16" rx="3" fill="#b45309"/><path d="M110 82V52H270V205" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="4"/></g>
+<text x="110" y="256" text-anchor="middle" style="fill:var(--mut);font-size:12px">Zn + HCl</text><text x="270" y="256" text-anchor="middle" style="fill:var(--mut);font-size:12px">${esc(t(TX.soap))}</text>
+<g id="dr" style="transform:translate(-90px,-70px);transition:transform .7s;opacity:0"><path d="M194 6H206V24C206 30 194 30 194 24Z" fill="#b45309"/><path d="M198 28H202V58L200 66L198 58Z" fill="currentColor" fill-opacity=".55"/><text x="214" y="40" style="fill:var(--mut);font-size:12px">${esc(t(TX.hcl))}</text></g>
+<g id="drops"></g>
+<circle id="fx" cx="284" cy="150" r="40" fill="#fbbf24" style="opacity:0;transform:scale(.1);transform-origin:284px 150px;transition:transform .35s,opacity .5s"/>
+<text id="pop" x="270" y="96" text-anchor="middle" style="opacity:0;font-size:22px;font-weight:800;fill:#ea580c;transition:opacity .2s">POP!</text>
+<g id="sp" style="transform:translate(356px,152px);opacity:0;transition:transform .9s,opacity .3s"><line x1="0" y1="0" x2="64" y2="-30" stroke="#92400e" stroke-width="4" stroke-linecap="round"/><path class="fl" d="M0 2C-9 -6 -4 -14 0 -22C4 -14 9 -6 0 2Z" fill="#f97316"/><path class="fl" d="M0 1C-4 -4 -2 -8 0 -12C2 -8 4 -4 0 1Z" fill="#fde047"/></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>Zn + 2HCl → ZnCl₂ + H₂↑</b>' + esc(t(TX.res));
+  function ui() { K.steps(TX.names, step); $('msg').innerHTML = step === 3 ? RES : esc(t(TX.msg[step])); $('act').textContent = t(TX.act[step]); $('act').disabled = busy; }
+  function bubbles() {
+    let n = 0; fz = setInterval(() => {
+      const z = ZN[n % ZN.length], c = svgEl('circle', { cx: z[0] + (Math.random() * 10 - 5), cy: z[1] - 6, r: 1.5 + Math.random() * 1.8, fill: 'none', stroke: 'rgba(255,255,255,.95)', 'stroke-width': 1 });
+      c.style.transition = 'cy .9s linear,opacity .9s'; $('fz').appendChild(c); requestAnimationFrame(() => { c.setAttribute('cy', 124); c.style.opacity = 0; }); setTimeout(() => c.remove(), 950);
+      if (n % 3 === 0) { const g = svgEl('circle', { cx: 270 + (Math.random() * 6 - 3), cy: 203, r: 2.4, fill: 'none', stroke: 'rgba(90,110,140,.9)', 'stroke-width': 1 }); g.style.transition = 'cy .7s linear,opacity .7s'; $('gb').appendChild(g); requestAnimationFrame(() => { g.setAttribute('cy', 190); g.style.opacity = 0; }); setTimeout(() => g.remove(), 750); }
+      n++;
+    }, 160);
+  }
+  async function addZn() { busy = true; ui(); $('zn').style.transform = 'translateY(0)'; $('zn').style.opacity = 1; await sleep(1000); busy = false; step = 1; ui(); }
+  async function addAcid() {
+    busy = true; ui(); const dr = $('dr'); dr.style.opacity = 1; dr.style.transform = 'translate(-90px,0)'; await sleep(700);
+    $('liq').style.transform = 'translateY(0)';
+    for (let k = 0; k < 10; k++) {
+      const c = svgEl('circle', { cx: 110, cy: 70, r: 3.5, fill: '#8fbdf0', stroke: 'rgba(128,128,128,.6)', 'stroke-width': .6 }); c.style.transition = 'cy .25s ease-in,opacity .25s'; $('drops').appendChild(c);
+      requestAnimationFrame(() => c.setAttribute('cy', 122)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 260); }, 250); await sleep(140);
+    }
+    dr.style.transform = 'translate(-90px,-70px)'; await sleep(500); dr.style.opacity = 0;
+    $('ck').style.transform = 'translateY(0)'; $('ck').style.opacity = 1; await sleep(700);
+    bubbles(); $('sb').style.transform = 'scale(1)'; await sleep(3300); busy = false; step = 2; ui();
+  }
+  async function pop() {
+    busy = true; ui(); const sp = $('sp'); sp.style.opacity = 1; await sleep(100); sp.style.transform = 'translate(298px,152px)'; await sleep(1000);
+    $('sb').style.opacity = 0; $('fx').style.opacity = .9; $('fx').style.transform = 'scale(1)'; $('pop').style.opacity = 1;
+    setTimeout(() => { $('fx').style.opacity = 0; }, 350); await sleep(900); $('pop').style.opacity = 0; sp.style.transform = 'translate(356px,152px)'; sp.style.opacity = 0; await sleep(700);
+    busy = false; step = 3; ui();
+  }
+  function reset() {
+    clearInterval(fz); $('fz').innerHTML = ''; $('gb').innerHTML = ''; step = 0; $('zn').style.opacity = 0; $('zn').style.transform = 'translateY(-80px)'; $('liq').style.transform = 'translateY(120px)';
+    $('ck').style.opacity = 0; $('ck').style.transform = 'translateY(-30px)'; const sb = $('sb'); sb.style.transition = 'none'; sb.style.transform = 'scale(0)'; sb.style.opacity = 1; sb.getBoundingClientRect(); sb.style.transition = 'transform 3s ease-out,opacity .15s';
+    $('fx').style.transition = 'none'; $('fx').style.transform = 'scale(.1)'; $('fx').getBoundingClientRect(); $('fx').style.transition = 'transform .35s,opacity .5s'; ui();
+  }
+  $('act').onclick = () => { if (!busy) [addZn, addAcid, pop, reset][step](); };
+  ui();
+})();
+</script></body></html>

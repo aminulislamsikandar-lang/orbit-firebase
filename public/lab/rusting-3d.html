@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rusting 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq">4Fe + 3O₂ → 2Fe₂O₃</div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  K.EL.Fe = [0x8b95a1, .42, 'Fe', N('Iron', 'লোহা')];
+  const TX = {
+    title: N('Rusting of Iron 3D', 'লোহাত মরিচা পৰা (Rusting) 3D'),
+    b1: N('Rust', 'মরিচা'), b1T: N('Hydrated iron(III) oxide, Fe₂O₃·xH₂O (reddish-brown)', 'আর্দ্র আয়রণ(III) অক্সাইড, Fe₂O₃·xH₂O (মেটীয়া-ৰঙা)'),
+    b2: N('Prevention', 'প্ৰতিৰোধ'), b2T: N('Painting, oiling, galvanising, alloying', 'ৰং কৰা, তেল লগোৱা, গেলভানাইজেচন, সংকৰ ধাতু'),
+    c: [
+      N('Iron (Fe) atoms of a nail meet oxygen (O₂) molecules from the air', 'পেৰেকৰ লোহা (Fe) পৰমাণুবোৰে বতাহৰ অক্সিজেন (O₂) অণুৰ লগ পাইছে'),
+      N('The O=O bonds break', 'O=O বন্ধন ভাঙি আছে'),
+      N('Oxygen atoms move towards iron atoms (air and moisture help this)', 'অক্সিজেন পৰমাণুবোৰ লোহাৰ পৰমাণুৰ ফালে গৈ আছে (বতাহ আৰু আর্দ্ৰতাই সহায় কৰে)'),
+      N('Fe–O bonds are forming', 'Fe–O বন্ধন গঠন হৈ আছে'),
+      N('Iron oxide, Fe₂O₃, has formed. This is rust. Moisture speeds up rusting.', 'আয়ৰণ অক্সাইড, Fe₂O₃, গঠন হ’ল। এইটোৱেই মরিচা। আর্দ্ৰতাই মরিচা পৰা দ্ৰুত কৰে।')
+    ]
+  };
+  // [symbol, start x, y, end x, y]
+  const A = [['Fe', -2.7, -1.4, -2.7, 0], ['Fe', -.9, -1.4, -.9, 0], ['Fe', .9, -1.4, .9, 0], ['Fe', 2.7, -1.4, 2.7, 0],
+    ['O', -3, 1.4, -1.8, .9], ['O', -2.4, 1.4, -1.8, 0], ['O', -.3, 1.4, -1.8, -.9], ['O', .3, 1.4, 1.8, .9], ['O', 2.4, 1.4, 1.8, 0], ['O', 3, 1.4, 1.8, -.9]];
+  const B = [[4, 5, 's'], [6, 7, 's'], [8, 9, 's']];
+  [[0, 1, 4], [0, 1, 5], [0, 1, 6], [2, 3, 7], [2, 3, 8], [2, 3, 9]].forEach(u => { B.push([u[0], u[2], 'e']); B.push([u[1], u[2], 'e']); });
+  let p = 0; const atoms = [], bonds = [];
+  $('ttl').textContent = t(TX.title);
+  $('c1').innerHTML = '<b>' + K.esc(t(TX.b1)) + '</b>' + K.esc(t(TX.b1T)); $('c2').innerHTML = '<b>' + K.esc(t(TX.b2)) + '</b>' + K.esc(t(TX.b2T));
+  $('leg').innerHTML = K.legend(['Fe', 'O']);
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.7, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100); } });
+  A.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+  B.forEach(b => { const m = T.bond(); T.G.add(m); bonds.push({ m, i: b[0], j: b[1], k: b[2] }); });
+  function pose() {
+    const m = sm((p - .3) / .45);
+    A.forEach((a, i) => atoms[i].position.set(a[1] + (a[3] - a[1]) * m, a[2] + (a[4] - a[2]) * m, 0));
+    bonds.forEach(b => T.link(b.m, atoms[b.i].position, atoms[b.j].position, b.k === 's' ? 1 - sm((p - .2) / .15) : sm((p - .7) / .15)));
+    // the iron turns rusty brown at the end
+    const r = sm((p - .75) / .2), c = new THREE.Color(0x8b95a1).lerp(new THREE.Color(0xb7542a), r); T.mats.Fe.color.copy(c);
+    $('c1').classList.toggle('on', p >= .9); $('c2').classList.toggle('on', p >= .9);
+    $('cap').textContent = t(TX.c[p >= .9 ? 4 : p < .2 ? 0 : p < .35 ? 1 : p < .65 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 10, set(v) { p = v; pose(); } });
+  P.set(0); P.label();
+})();
+</script>
+</body></html>

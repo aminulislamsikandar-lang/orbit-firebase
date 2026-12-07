@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Neutralisation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq">HCl + NaOH → NaCl + H₂O</div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="chips" id="chips"></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Neutralisation 3D', 'প্ৰশমন (Neutralisation) 3D'),
+    c0: N('Acid (HCl) and base (NaOH) solutions are mixed. H⁺ and OH⁻ ions are free.', 'এছিড (HCl) আৰু ক্ষাৰক (NaOH) ৰ দ্ৰৱ মিহলোৱা হ’ল। H⁺ আৰু OH⁻ মুক্তভাৱে আছে।'),
+    c1: N('H⁺ and OH⁻ join to make water…', 'H⁺ আৰু OH⁻ লগ লাগি পানী হৈছে…'),
+    wat: N('Water (H₂O) formed', 'পানী (H₂O) গঠন'), sol: N('Solution', 'দ্ৰৱ'), wait: N('…', '…'),
+    kind: { a: N('Acidic', 'এছিডীয়'), n: N('Neutral', 'নিৰপেক্ষ'), b: N('Basic', 'ক্ষাৰকীয়') },
+    res: {
+      a: N('OH⁻ ions finished first. Extra H⁺ is left, so the solution is still acidic.', 'OH⁻ আয়ন আগতে শেষ হ’ল। বাকী H⁺ থকাত দ্ৰৱ এতিয়াও এছিডীয়।'),
+      n: N('Every H⁺ met an OH⁻. Only water and salt (NaCl) are left: neutral.', 'প্ৰতিটো H⁺ এটা OH⁻ ৰ সৈতে লগ লাগিল। কেৱল পানী আৰু লৱণ (NaCl) থাকিল: নিৰপেক্ষ।'),
+      b: N('H⁺ ions finished first. Extra OH⁻ is left, so the solution is basic.', 'H⁺ আয়ন আগতে শেষ হ’ল। বাকী OH⁻ থকাত দ্ৰৱ ক্ষাৰকীয়।')
+    },
+    leg: N('Na⁺ and Cl⁻ stay in the solution as the salt NaCl. Liquid colour = universal indicator colour.', 'Na⁺ আৰু Cl⁻ লৱণ NaCl হিচাপে দ্ৰৱতে থাকে। তৰলৰ ৰং = ইউনিভাৰ্ছেল ইণ্ডিকেটৰৰ ৰং।'),
+    modes: { a: N('More acid', 'এছিড বেছি'), n: N('Equal', 'সমান'), b: N('More base', 'ক্ষাৰক বেছি') }
+  };
+  const MODE = { a: { nb: 3, col: 0xf47d2b }, n: { nb: 6, col: 0x4fb85a }, b: { nb: 9, col: 0x2f6fd0 } };
+  let mode = 'n', p = 0, parts = [], hs = [], os = [], k = 0, liq = null;
+  const BX = 2.8, BY = 1.3, BZ = 1, C0 = new THREE.Color(0x8fbdf0);
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.6, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100);
+    const w = K.low ? 0 : 1;
+    parts.forEach((q, i) => q.m.position.set(q.p.x + w * .05 * Math.sin(now / 420 + i), q.p.y + w * .05 * Math.cos(now / 510 + i), q.p.z));
+  } });
+  // scatter points inside the box, keeping them apart
+  function scatter(n) {
+    let s = 7, out = []; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let tries = 0; out.length < n && tries < 4000; tries++) {
+      const v = new THREE.Vector3((r() * 2 - 1) * 2.4, (r() * 2 - 1) * 1, (r() * 2 - 1) * .7);
+      if (out.every(o => o.distanceTo(v) > .62)) out.push(v);
+    }
+    while (out.length < n) out.push(new THREE.Vector3((r() * 2 - 1) * 2.4, (r() * 2 - 1) * 1, (r() * 2 - 1) * .7));
+    return out;
+  }
+  const ball = (sym, col, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), new THREE.MeshStandardMaterial({ color: col, roughness: .35, metalness: .1 })); m.add(T.label(sym, r, col)); return m; };
+  function build() {
+    const nb = MODE[mode].nb; k = Math.min(6, nb); T.clear(); parts = []; hs = []; os = [];
+    liq = new THREE.Mesh(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2), new THREE.MeshBasicMaterial({ color: 0x8fbdf0, transparent: true, opacity: .28, depthWrite: false }));
+    T.G.add(liq); T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(liq.geometry), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+    const pos = scatter(12 + 2 * nb + k); let c = 0;
+    const add = (sym, col, r, list) => { const q = { m: ball(sym, col, r), s: pos[c++], p: new THREE.Vector3() }; T.G.add(q.m); parts.push(q); if (list) list.push(q); return q; };
+    for (let i = 0; i < 6; i++) add('H⁺', 0xff7a59, .26, hs);
+    for (let i = 0; i < 6; i++) add('Cl⁻', 0x4ade80, .32);
+    for (let i = 0; i < nb; i++) add('Na⁺', 0xc084fc, .3);
+    for (let i = 0; i < nb; i++) add('OH⁻', 0x3b82f6, .3, os);
+    for (let i = 0; i < k; i++) { const q = { m: ball('H₂O', 0x7dd3fc, .34), s: pos[c++], p: new THREE.Vector3() }; q.m.visible = false; T.G.add(q.m); parts.push(q); hs[i].w = q; }
+    $('chips').innerHTML = K.chips(Object.keys(MODE).map(x => [x, esc(t(TX.modes[x]))]), mode, 'm');
+  }
+  function pose() {
+    const d = sm((p - .2) / .4), mg = d > .98, end = p >= .7;
+    parts.forEach(q => q.p.copy(q.s));
+    for (let i = 0; i < k; i++) {
+      const a = hs[i].s, b = os[i].s, mid = hs[i].w.s;
+      hs[i].p.copy(a).lerp(mid, d); os[i].p.copy(b).lerp(mid, d);
+      hs[i].m.visible = os[i].m.visible = !mg; hs[i].w.m.visible = mg; hs[i].w.p.copy(mid);
+    }
+    liq.material.color.copy(C0).lerp(new THREE.Color(MODE[mode].col), sm((p - .2) / .6));
+    $('c1').innerHTML = '<b>' + esc(t(TX.wat)) + '</b>' + (mg ? k : end ? k : esc(t(TX.wait)));
+    $('c2').innerHTML = '<b>' + esc(t(TX.sol)) + '</b>' + (end ? esc(t(TX.kind[mode])) : esc(t(TX.wait)));
+    $('c1').classList.toggle('on', end); $('c2').classList.toggle('on', end);
+    $('cap').textContent = t(p < .2 ? TX.c0 : p < .7 ? TX.c1 : TX.res[mode]);
+  }
+  const P = K.player({ button: 'play', dur: 7, set(v) { p = v; pose(); } });
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (!b || !MODE[b.dataset.m] || b.dataset.m === mode) return; mode = b.dataset.m; P.stop(); build(); P.set(0); P.label(); };
+  build(); P.set(0); P.label();
+})();
+</script>
+</body></html>

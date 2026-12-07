@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>pH Scale 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:var(--grad)}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:var(--grad)}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.psc{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--mut);margin:-2px 2px 0}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div><input class="ph" id="sl" type="range" min="0" max="14" step="1" value="7"><div class="psc"><span id="s0"></span><span>7</span><span id="s14"></span></div></div>
+<p class="cap" id="cap"></p>
+<div class="chips" id="chips"></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('pH Scale 3D', 'pH স্কেল 3D'),
+    kind: { a: N('Acidic', 'এছিডীয়'), n: N('Neutral', 'নিৰপেক্ষ'), b: N('Basic', 'ক্ষাৰকীয়') },
+    cap: {
+      a: N('Acidic: more H⁺ than OH⁻. The lower the pH, the more H⁺.', 'এছিডীয়: OH⁻ তকৈ H⁺ বেছি। pH যিমান কম, H⁺ সিমান বেছি।'),
+      n: N('Neutral: H⁺ and OH⁻ are equal in number.', 'নিৰপেক্ষ: H⁺ আৰু OH⁻ ৰ সংখ্যা সমান।'),
+      b: N('Basic: more OH⁻ than H⁺. The higher the pH, the more OH⁻.', 'ক্ষাৰকীয়: H⁺ তকৈ OH⁻ বেছি। pH যিমান বেছি, OH⁻ সিমান বেছি।')
+    },
+    acid: N('Acid', 'এছিড'), base: N('Base', 'ক্ষাৰক'), aria: N('pH value', 'pH মান'),
+    leg: N('Liquid colour = universal indicator colour. One pH step = 10× change in H⁺; the ion count here only shows the idea.', 'তৰলৰ ৰং = ইউনিভাৰ্ছেল ইণ্ডিকেটৰৰ ৰং। pH ৰ ১ ধাপ = H⁺ ৰ ১০ গুণ পৰিৱৰ্তন; ইয়াত আয়নৰ সংখ্যা কেৱল ধাৰণা দিবলৈ।'),
+    pre: [[1, N('Stomach acid', 'পাকস্থলীৰ এছিড')], [2, N('Lemon juice', 'নেমুৰ ৰস')], [6, N('Milk', 'গাখীৰ')], [7, N('Pure water', 'বিশুদ্ধ পানী')], [9, N('Baking soda', 'বেকিং ছ’ডা')], [14, N('NaOH', 'NaOH')]]
+  };
+  // universal indicator colours, one per pH step 0..14 (red -> green -> violet)
+  const STOPS = ['#e5233a', '#ea3b2c', '#f0592a', '#f47d2b', '#f6a82c', '#f5d62f', '#b8d93a', '#4fb85a', '#35b0a0', '#2f8fd0', '#2f6fd0', '#4a55c4', '#6a45b8', '#7f3aa8', '#8e2f9a'];
+  const colAt = p => { const x = Math.max(0, Math.min(14, p)), i = Math.min(13, Math.floor(x)); return new THREE.Color(STOPS[i]).lerp(new THREE.Color(STOPS[i + 1]), x - i); };
+  $('ttl').textContent = t(TX.title); $('s0').textContent = '0 · ' + t(TX.acid); $('s14').textContent = t(TX.base) + ' · 14'; $('leg').textContent = t(TX.leg);
+  $('sl').setAttribute('aria-label', t(TX.aria)); $('sl').style.setProperty('--grad', 'linear-gradient(90deg,' + STOPS.map((c, i) => c + ' ' + (i / 14 * 100).toFixed(1) + '%').join(',') + ')');
+
+  // 3D: a glass box of liquid with H+ (orange) and OH- (blue) ions drifting inside
+  const BX = 2.8, BY = 1.3, BZ = 1, R = .27;
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.6, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100);
+    all.forEach(m => {
+      if (!m.visible) return;
+      const v = m.userData.v, p = m.position;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      if (Math.abs(p.x) > BX - R) { p.x = Math.sign(p.x) * (BX - R); v[0] = -v[0]; }
+      if (Math.abs(p.y) > BY - R) { p.y = Math.sign(p.y) * (BY - R); v[1] = -v[1]; }
+      if (Math.abs(p.z) > BZ - R) { p.z = Math.sign(p.z) * (BZ - R); v[2] = -v[2]; }
+    });
+  } });
+  const liq = new THREE.Mesh(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2), new THREE.MeshBasicMaterial({ color: 0x4fb85a, transparent: true, opacity: .3, depthWrite: false }));
+  T.G.add(liq); T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(liq.geometry), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const geo = new THREE.SphereGeometry(R, 20, 14), HC = 0xff7a59, OC = 0x3b82f6;
+  const mk = (sym, col) => {
+    const m = new THREE.Mesh(geo, T.mats[sym] || (T.mats[sym] = new THREE.MeshStandardMaterial({ color: col, roughness: .35, metalness: .1 })));
+    m.add(T.label(sym, R, col)); m.position.set((Math.random() * 2 - 1) * (BX - R), (Math.random() * 2 - 1) * (BY - R), (Math.random() * 2 - 1) * (BZ - R));
+    m.userData.v = [0, 0, 0].map(() => (Math.random() < .5 ? -1 : 1) * (.25 + Math.random() * .35)); m.visible = false; T.G.add(m); return m;
+  };
+  const hs = [], os = [];
+  for (let i = 0; i < 26; i++) { hs.push(mk('H⁺', HC)); os.push(mk('OH⁻', OC)); }
+  const all = hs.concat(os);
+
+  function set(p) {
+    p = Math.max(0, Math.min(14, Math.round(p))); $('sl').value = p;
+    liq.material.color.copy(colAt(p));
+    const nH = p <= 7 ? Math.round(2 + (7 - p) * 3.4) : Math.round(2 * (14 - p) / 7), nO = p >= 7 ? Math.round(2 + (p - 7) * 3.4) : Math.round(2 * p / 7);
+    hs.forEach((m, i) => { m.visible = i < nH; }); os.forEach((m, i) => { m.visible = i < nO; });
+    const k = p < 7 ? 'a' : p > 7 ? 'b' : 'n', col = k === 'a' ? 'var(--bad)' : k === 'n' ? 'var(--ok)' : 'var(--cold)';
+    $('eq').textContent = 'pH = ' + p;
+    $('pill').textContent = t(TX.kind[k]); $('pill').style.color = col; $('pill').style.borderColor = col;
+    $('cap').textContent = t(TX.cap[k]);
+    $('chips').innerHTML = K.chips(TX.pre.map(([v, n]) => [v, esc(t(n)) + ' · ' + v]), p, 'p');
+  }
+  $('sl').oninput = () => set(+$('sl').value);
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-p]'); if (b) set(+b.dataset.p); };
+  set(7);
+})();
+</script>
+</body></html>
