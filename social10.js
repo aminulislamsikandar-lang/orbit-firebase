@@ -799,6 +799,146 @@ Long 5: (১) নামমাত্ৰ প্ৰধান ৰাষ্ট্ৰ�
           Q('s10c10-c5', 5, "ভাৰতবৰ্ষৰ সংসদীয় পদ্ধতিৰ চৰকাৰৰ উল্লেখযোগ্য বৈশিষ্ট্যসমূহৰ ওপৰত ব্যাখ্যা আগবঢ়োৱা।")
         ])
       ]
+    },
+    {
+      no: 11, title: 'আন্তৰ্জাতিক সংস্থা — ৰাষ্ট্ৰসংঘ আৰু অন্যান্য (International Organisation: United Nations and Others)', kind: 'ৰাজনীতি বিজ্ঞান (Political Science)',
+      context: `Chapter notes (SEBA Class 10 Social Science, Part III Political Science, Chapter 2: International Organisation - the United Nations and others; textbook pages 11-18, exercise on page 18). Write every answer in simple Assamese (Assamese script), exam-friendly: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = points in a short paragraph.
+Key facts (from the textbook):
+2.1 Objectives and organs. After the First World War (1914-18) the League of Nations was formed for lasting peace; it failed and the Second World War broke out in 1939. The United Nations Organisation was born on 24 October 1945 (51 original member states signed the Charter at the San Francisco conference); 24 October is celebrated as United Nations Day. Today it has 193 members. Its headquarters are in New York, USA.
+The UN Charter has 111 articles. Article 1 lists four objectives: (1) maintain international peace and security; (2) develop friendly relations among nations based on equal rights and self-determination; (3) achieve international cooperation in solving economic, social and cultural problems and promote respect for human rights and fundamental freedoms for all; (4) be a centre for harmonising the actions of nations to attain these ends.
+Principles: (1) the UN is based on the sovereign equality of all members; (2) members must fulfil the obligations of the Charter; (3) settle disputes by peaceful means without endangering peace, security and justice; (4) members must not use force against the territorial integrity or political independence of any state; (5) members must help the UN in any action it takes, and must not help a state against which the UN takes preventive or enforcement action; (6) the UN does not interfere in matters that are essentially within the domestic jurisdiction of a state.
+Six principal organs: (1) General Assembly, (2) Security Council, (3) Economic and Social Council, (4) Trusteeship Council, (5) International Court of Justice, (6) Secretariat.
+General Assembly: the largest organ; all member states are members; each state may send up to five representatives but has only one vote; meets once a year; works through committees.
+Security Council: the most important organ. 5 permanent members (USA, Great Britain, France, Russia, China) and originally 6 non-permanent members; in 1963 Article 23 was amended and non-permanent members became 10 (total 15). Non-permanent members are elected by the General Assembly for two years. Permanent members have the veto power; a decision needs the votes of 9 members including all five permanent members; if a permanent member votes 'no' (veto) the decision fails.
+Economic and Social Council (ECOSOC): 18 members at first; increased to 27 in 1965 and 54 in 1973; elected for 3 years by the General Assembly; works on international economic, social, cultural, educational and health matters (Article 55).
+Trusteeship Council (Article 76): looks after the trust territories so that they move towards self-government or independence; it has almost finished its work.
+International Court of Justice: seat at The Hague; 15 judges; the main judicial organ; settles disputes between states; its judgement is binding on the parties.
+Secretariat: headed by the Secretary-General, appointed by the General Assembly on the recommendation of the Security Council for 5 years, can be re-appointed. First Secretary-General: Trygve Lie of Norway. Present (as written in the textbook): Antonio Guterres of Portugal.
+Specialised agencies: ILO (International Labour Organization), WHO (World Health Organization), UNDP (United Nations Development Programme), UNHRC (UN Human Rights Commission), UNICEF (UN International Children's Emergency Fund), UNESCO (UN Educational, Scientific and Cultural Organization), IMF (International Monetary Fund), FAO (Food and Agriculture Organisation).
+2.2 UN and world peace: the UN has helped to settle many disputes peacefully; its record is mixed (USA's powerful position, some actions without UN approval). Disarmament: Disarmament Commission formed in January 1952; treaties: Partial Nuclear Test Ban Treaty 1963, Outer Space Treaty 1967, Nuclear Non-proliferation Treaty 1968, Seabed Control Treaty 1971, SALT-I 1972, SALT-II 1979, Nuclear Arms Control agreement 1993, START-1 (1991) and START-2 (1993), Comprehensive Test Ban Treaty (CTBT) 1996 (158 states signed), Preventive Diplomacy adopted in June 2007.
+2.3 UN and human rights: the UN Human Rights Commission was set up on 16 February 1946 (18 members at first, 21 in 1962, 53 in 1990; members elected for 3 years). Human Rights Declaration: adopted by the General Assembly on 10 December 1948 with the support of 48 states; 10 December is Human Rights Day; it has a preamble and 30 articles; two aims: (1) list the rights needed by all people; (2) member states accept these rights. It is not a binding treaty but a moral and political guide.
+India: National Human Rights Commission set up on 12 October 1993 (the President issued an ordinance on 28 September 1993; the Protection of Human Rights Act was passed in January 1994). The chairperson is a retired Chief Justice of the Supreme Court; members: a Supreme Court judge (serving or retired), a High Court chief justice (serving or retired), and two persons with knowledge of human rights; also chairpersons of the National Commission for Minorities, SC/ST Commission and Women's Commission are members; appointed by the President for 5 years.
+2.4 Other important international organisations (with headquarters): Commonwealth of Nations (London), Amnesty International (London), NATO (Brussels), International Renewable Energy Agency (UAE), APEC (Singapore), ASEAN (Jakarta), ICC cricket (Dubai), FIFA (Zurich), World Economic Forum (Geneva), International Hockey Federation (Lausanne, Switzerland), SAARC (Kathmandu).
+Exercise answers (Assamese), to be composed from the notes above. Very short: 1 ১৯৪৫ চনৰ ২৪ অক্টোবৰত দ্বিতীয় বিশ্বযুদ্ধৰ ভয়াবহতাৰ পিছত বিশ্বশান্তি ৰক্ষাৰ বাবে ৰাষ্ট্ৰসংঘ গঠন হৈছিল। 2 ছটা অংগ: সাধাৰণ সভা, নিৰাপত্তা পৰিষদ, অৰ্থনৈতিক আৰু সামাজিক পৰিষদ, ন্যাসৰক্ষী পৰিষদ, আন্তৰ্জাতিক ন্যায়ালয়, সচিবালয়। 3 ILO আৰু WHO (বা UNICEF, UNESCO)। 4 আংশিক পাৰমাণৱিক পৰীক্ষা নিষিদ্ধকৰণ চুক্তি (১৯৬৩) আৰু পাৰমাণৱিক অস্ত্ৰ সংকোচন চুক্তি (১৯৬৮)। 5 মানৱ অধিকাৰ হৈছে প্ৰত্যেক ব্যক্তিৰ মৰ্যাদাপূৰ্ণ জীৱন যাপনৰ বাবে প্ৰয়োজনীয় মৌলিক অধিকাৰ।
+VERIFY: the textbook's long-answer points were summarised from the notes above; check numbers (members 193, 111 articles) against the latest edition.`,
+      sections: [
+        sec('অতি চমু উত্তৰৰ প্ৰশ্ন (Very Short Answer Questions)', 'united nations organs class 10 political science', [
+          Q('s10c11-1', 1, "ৰাষ্ট্ৰসংঘ কিয় গঠন হৈছিল?"),
+          Q('s10c11-2', 2, "ৰাষ্ট্ৰসংঘৰ অংগকেইটাৰ নাম লিখা।"),
+          Q('s10c11-3', 3, "ৰাষ্ট্ৰসংঘৰ লগত জড়িত থকা দুটা এজেন্সীৰ নাম লিখা।"),
+          Q('s10c11-4', 4, "নিৰস্ত্ৰীকৰণ সম্পৰ্কত সম্পাদিত হোৱা দুখন চুক্তিৰ নাম লিখা।"),
+          Q('s10c11-5', 5, "মানৱ অধিকাৰ মানে কি বুজা?")
+        ]),
+        sec('দীঘল উত্তৰৰ প্ৰশ্ন (Long Answer Questions)', 'united nations human rights disarmament class 10', [
+          Q('s10c11-6', 6, "ৰাষ্ট্ৰসংঘ গঠনৰ উদ্দেশ্য আৰু ইয়াৰ নীতিকেইটা আলোচনা কৰা।"),
+          Q('s10c11-7', 7, "ৰাষ্ট্ৰসংঘ নিৰাপত্তা পৰিষদৰ ওপৰত এটা টোকা লিখা।"),
+          Q('s10c11-8', 8, "বিশ্বশান্তিৰ বাবে ৰাষ্ট্ৰসংঘই লোৱা পদক্ষেপসমূহ আলোচনা কৰা।"),
+          Q('s10c11-9', 9, "ভাৰতবৰ্ষৰ ৰাষ্ট্ৰীয় মানৱ অধিকাৰ আয়োগ সম্পৰ্কত এটা টোকা লিখা।"),
+          Q('s10c11-10', 10, "মানৱ অধিকাৰ সম্পৰ্কত ৰাষ্ট্ৰসংঘই লোৱা পদক্ষেপ আলোচনা কৰা।")
+        ]),
+        sec('অভ্যাস: বহুবিকল্প আৰু চমু প্ৰশ্ন (Extra Practice)', 'united nations class 10 political science mcq', [
+          Q('s10c11-11', 11, "ৰাষ্ট্ৰসংঘ কোন তাৰিখে জন্ম হৈছিল?", { options: ["(১) ১৫ আগষ্ট ১৯৪৭", "(২) ২৪ অক্টোবৰ ১৯৪৫", "(৩) ১০ ডিচেম্বৰ ১৯৪৮", "(৪) ২৬ জানুৱাৰী ১৯৫০"] }),
+          Q('s10c11-12', 12, "নিৰাপত্তা পৰিষদৰ স্থায়ী সদস্য কেইজন?", { options: ["(১) তিনি", "(২) চাৰি", "(৩) পাঁচ", "(৪) ছয়"] }),
+          Q('s10c11-13', 13, "আন্তৰ্জাতিক ন্যায়ালয় ক'ত অৱস্থিত?", { options: ["(১) নিউয়ৰ্ক", "(২) জেনেভা", "(৩) দ্য হেগ", "(৪) লণ্ডন"] }),
+          Q('s10c11-14', 14, "মানৱ অধিকাৰ দিৱস কোন তাৰিখে পালন কৰা হয়?", { options: ["(১) ২৪ অক্টোবৰ", "(২) ১০ ডিচেম্বৰ", "(৩) ১২ অক্টোবৰ", "(৪) ১৬ ফেব্ৰুৱাৰী"] }),
+          Q('s10c11-15', 15, "ৰাষ্ট্ৰসংঘৰ প্ৰথম সচিব প্ৰধান কোন আছিল?", { options: ["(১) কফি আন্নান", "(২) ট্ৰিগভে লী", "(৩) আন্তনিও গুটেৰেছ", "(৪) উ থাণ্ট"] }),
+          Q('s10c11-16', 16, "ভাৰতৰ ৰাষ্ট্ৰীয় মানৱ অধিকাৰ আয়োগ কেতিয়া গঠন কৰা হৈছিল?"),
+          Q('s10c11-17', 17, "ভেটো ক্ষমতা মানে কি? কোনে এই ক্ষমতা প্ৰয়োগ কৰিব পাৰে?"),
+          Q('s10c11-18', 18, "ৰাষ্ট্ৰসংঘৰ সাধাৰণ সভাৰ গঠন আৰু কাৰ্য লিখা।"),
+          Q('s10c11-19', 19, "জাতিসংঘ (League of Nations) কিয় ব্যৰ্থ হৈছিল?")
+        ])
+      ]
+    },
+    {
+      no: 12, title: 'মুদ্ৰা আৰু বেংক ব্যৱস্থা (Money and Banking)', kind: 'অৰ্থনীতি বিজ্ঞান (Economics)',
+      context: `Chapter notes (SEBA Class 10 Social Science, Part III Economics, Chapter 1: Money and Banking; textbook pages 19-36, exercise on page 37). Write every answer in simple Assamese (Assamese script), exam-friendly: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = points in a short paragraph.
+Key facts (from the textbook):
+1. Barter system: goods exchanged for goods. Drawbacks: lack of double coincidence of wants, no common measure of value, difficulty of storing value, difficulty of deferred payments, goods cannot be divided. Money evolved to remove these problems.
+2. Money = anything generally accepted as a medium of exchange, measure of value and store of value. Characteristics: general acceptability, portability, durability, divisibility, homogeneity, stability of value, limited supply, recognisability.
+3. Functions of money: medium of exchange, measure of value (unit of account), store of value, standard of deferred payment.
+4. Kinds of money (as classified in the book): full-bodied/standard money, token money, legal tender (unlimited legal tender and limited legal tender), non-legal tender (e.g. cheque), fiat money (money by government order; paper money and coins), representative/token money (face value is more than the metal or paper value, e.g. Rs 5 coin, Rs 100 note), cheque money (a cheque is not money but an order to pay; it has no general acceptability; called near money), standard money (rupee is the standard unit of India; 1 rupee = 100 paise), hot money, tight money (created when the central bank raises interest rates and credit shrinks), cheap money (created when the central bank lowers interest rates and credit expands), black money (income hidden from the government to avoid tax, arises from economic crime), high-powered money (the part of money supply directly controlled by the central bank).
+5. Role of money: makes exchange easy, helps the market price system, prices are expressed in money. Drawbacks of money: instability of value (inflation or deflation), concentration of wealth and social inequality, moral decay (corruption), black money.
+6. Bank: a financial institution that accepts deposits from savers and gives loans. Origin: word comes from the Italian 'banco' (bench); Bank of Venice is regarded as the first bank. In India the first bank was Bank of Hindustan (1770); the first bank of Assam was Guwahati Bank (1926).
+7. Classification of banks: (1) Central bank, (2) Commercial banks, (3) Industrial Development Bank of India (IDBI, 1964), (4) Regional Rural Banks (RRB, first 5 set up in 1975), (5) NABARD (1982), (6) SIDBI (1990; head office Lucknow).
+8. Central bank: apex bank of a country. Sweden's Riksbank (1656) is the oldest. In India it is the Reserve Bank of India, set up in 1935. Functions: (1) issues paper currency (monopoly), (2) controls the volume of deposit money and credit, (3) acts as banker to the commercial banks (lender of last resort), (4) banker, agent and adviser to the government, (5) custodian of foreign exchange, fixes exchange rate, (6) clearing house function, (7) developmental functions such as priority-sector lending, (8) other functions.
+9. Commercial bank functions: (1) accept deposits (current, fixed/time, savings), (2) give loans, (3) create credit (primary/passive deposits and derivative/active deposits; with a 20 percent reserve, deposit of 1000 can create total deposits of 5000, i.e. a multiple), (4) other services: safe custody of valuables, agency services, locker.
+10. IDBI: gives financial help to industry, promotes industrial development, lends to backward areas at low interest, trains for entrepreneurship. RRB: lends to small farmers, artisans and labourers at low interest, collects rural savings. NABARD: apex institution for agricultural and rural credit, refinances other banks, supervises. SIDBI: finances small industries, provides modern technology, helps marketing.
+11. Non-bank financial institutions also collect savings and give loans, but cannot accept cheques as payment and have no deposit insurance; they are registered with the RBI.
+VERIFY: some figures (counts of RRBs, years) may differ in newer editions.`,
+      sections: [
+        sec('অতি চমু উত্তৰৰ প্ৰশ্ন', 'money and banking class 10 economics SEBA', [
+          Q('s10c12-1', 1, "বিনিময় প্ৰথা কি?"),
+          Q('s10c12-2', 2, "মুদ্ৰা কি?"),
+          Q('s10c12-3', 3, "মুদ্ৰাৰ এটা মুখ্য কাৰ্য উল্লেখ কৰা।"),
+          Q('s10c12-4', 4, "অবিহিত মুদ্ৰাৰ এটা উদাহৰণ দিয়া।"),
+          Q('s10c12-5', 5, "প্ৰতিনিধিত্বমূলক কাগজী মুদ্ৰা কি?"),
+          Q('s10c12-6', 6, "বেংক কি?"),
+          Q('s10c12-7', 7, "ভাৰতীয় ৰিজাৰ্ভ বেংক কোন চনত স্থাপিত হৈছিল?"),
+          Q('s10c12-8', 8, "চলিত আমানত কি?")
+        ]),
+        sec('চমু উত্তৰৰ প্ৰশ্ন', 'money and banking class 10 economics SEBA', [
+          Q('s10c12-9', 9, "সংগতিবিহীন অভাৱে বিনিময় প্ৰথাত কিদৰে সমস্যাৰ সৃষ্টি কৰে?"),
+          Q('s10c12-10', 10, "মূল্যৰ ভাণ্ডাৰ বুলিলে কি বুজা?"),
+          Q('s10c12-11', 11, "মুদ্ৰাৰ কোনটো বৈশিষ্ট্য সবাতোকৈ গুৰুত্বপূৰ্ণ আৰু কিয়?"),
+          Q('s10c12-12', 12, "মুদ্ৰাৰ তাৰল্য গুণ কি?"),
+          Q('s10c12-13', 13, "'মুদ্ৰা সা-সামগ্ৰীৰ মূল্যৰ উমৈহতীয়া মাপকাঠী'— ব্যাখ্যা কৰা।"),
+          Q('s10c12-14', 14, "সসীম বিহিত আৰু অসীম বিহিত মুদ্ৰাৰ পাৰ্থক্য কি?"),
+          Q('s10c12-15', 15, "আঞ্চলিক গ্ৰাম্য বেংকে কি কাৰ্য সম্পাদন কৰে?"),
+          Q('s10c12-16', 16, "অনা-বেংক প্ৰতিষ্ঠানসমূহ বেংকতকৈ কি অৰ্থত বেলেগ?")
+        ]),
+        sec('দীঘল উত্তৰৰ প্ৰশ্ন', 'money and banking class 10 economics SEBA', [
+          Q('s10c12-17', 17, "বিনিময় প্ৰথাৰ চাৰিটা অসুবিধা ব্যাখ্যা কৰা।"),
+          Q('s10c12-18', 18, "মুদ্ৰাৰ যিকোনো চাৰিটা প্ৰধান বৈশিষ্ট্য ব্যাখ্যা কৰা।"),
+          Q('s10c12-19', 19, "মুদ্ৰাই সম্পাদন কৰা চাৰিটা প্ৰধান কাৰ্য ব্যাখ্যা কৰা।"),
+          Q('s10c12-20', 20, "চেক এখন মুদ্ৰা নে? তোমাৰ উত্তৰৰ সপক্ষে যুক্তি দৰ্শোৱা।"),
+          Q('s10c12-21', 21, "মুদ্ৰাই সৃষ্টি কৰিব পৰা চাৰিটা প্ৰধান অসুবিধা ব্যাখ্যা কৰা।"),
+          Q('s10c12-22', 22, "কেন্দ্ৰীয় বেংকৰ চাৰিটা প্ৰধান কাৰ্য ব্যাখ্যা কৰা।"),
+          Q('s10c12-23', 23, "বাণিজ্যিক বেংকৰ দুটা প্ৰধান কাৰ্য ব্যাখ্যা কৰা।"),
+          Q('s10c12-24', 24, "তলত উল্লেখ কৰা প্ৰতিষ্ঠানসমূহে কি কাৰ্য সম্পাদন কৰে চমুকৈ ব্যাখ্যা কৰা: (ক) আই ডি বি আই (খ) আঞ্চলিক গ্ৰাম্য বেংক (গ) কৃষি আৰু গ্ৰাম্য উন্নয়নৰ ৰাষ্ট্ৰীয় বেংক (ঘ) ভাৰতীয় ক্ষুদ্ৰ উদ্যোগ উন্নয়ন বেংক।")
+        ])
+      ]
+    },
+    {
+      no: 13, title: 'অৰ্থনৈতিক উন্নয়ন (Economic Development)', kind: 'অৰ্থনীতি বিজ্ঞান (Economics)',
+      context: `Chapter notes (SEBA Class 10 Social Science, Part III Economics, Chapter 2: Economic Development; textbook pages 38-47, exercise on page 47). Write every answer in simple Assamese (Assamese script), exam-friendly: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = points in a short paragraph.
+Key facts (from the textbook):
+2.1 Economic growth: increase in national income and per capita income over a period (usually 1 April to 31 March); national income = money value of all final goods and services produced in a year; per capita income = national income divided by population. Growth is a narrow, quantitative idea.
+2.2 Economic development: wider idea, includes growth plus structural, social and quality-of-life changes (health, education, living standard, poverty removal, reduced inequality, environment). Growth is a part of development; growth does not always mean development (benefits may go to few people, pollution, rise in prices only). Difference: growth = narrow, quantitative, only income; development = broad, qualitative, includes welfare.
+2.3 Human development: UNDP publishes the Human Development Report every year since 1990 (first prepared by Mahbub ul Haq). Three indicators of the Human Development Index (HDI): (1) life expectancy at birth (health), (2) education (adult literacy and enrolment), (3) standard of living (income). HDI is a statistic combining these three. Human development means widening people's choices (collective choices). The 2010 report added three new indices: Inequality-adjusted HDI, Gender Inequality Index, Multidimensional Poverty Index (MPI).
+2.4 Economic planning: control and direction of the national economy by a central authority to reach fixed goals in a fixed time. India's Five Year Plans were made by the Planning Commission. Plans: 1st 1951-56 ... 12th 2012-17 (annual plans 1966-69, 1978-80, 1990-92). Objectives: raise the growth rate, remove poverty and inequality, create employment, reduce regional disparity, self-reliance, balanced development.
+2.5 NITI Aayog: National Institution for Transforming India; formed on 1 January 2015 in place of the Planning Commission (announced by the PM in the Independence Day speech 2014); first meeting 8 February 2015. Chairperson: Prime Minister. Vice-Chairperson: appointed by the PM. Full-time members: 3 experts; part-time members: 2; ex-officio members: 4 Union ministers; Chief Executive Officer: an IAS officer; Governing Council: chief ministers and Lieutenant Governors of Union Territories.
+2.6 Democratic planning: planning in which people at different levels participate; bottom-up approach; decentralisation of power; three tiers: Centre, State, Local bodies (panchayat, municipality).
+2.7 India's planning: first phase 1950-51 to 1990-91 (mixed economy, strong public sector, socialistic pattern of society, aims: growth, modern technology, self-reliance, social justice; Green Revolution in 1960s; average growth about 3.5 percent; share of agriculture fell from 59 to 34.9 percent of GDP, services rose); second phase 1991-92 to date (economic reforms by the P. V. Narasimha Rao government in 1991 due to fiscal deficit, inflation, balance of payments crisis, loss-making public enterprises).
+Economic reform results: growth rate rose (9.5, 9.7, 9.2 percent in 2005-06 to 2007-08); inflation fell; foreign exchange reserve rose (about 328.7 billion dollars in July 2015). Problems of reform: competition may hurt small producers, consumerism, risk to national identity, need for good governance, financial inclusion.
+2.8 Liberalisation: relaxing of state control over the economy; 2.9 Privatisation: transfer of government enterprises to the private sector, disinvestment (selling of shares); 2.10 Globalisation: integration of the national economy with the world economy; a borderless world.
+2.11 Assam's current Five Year Plan (2012-17) aims: raise Assam's growth rate to 10 percent, reduce poverty and inequality, solve flood and erosion, agriculture growth 6 to 8 percent, self-reliance in energy, raise HDI through health and education, skill and self-employment, protect biodiversity and meet climate change, good governance.
+VERIFY: figures may differ in newer editions.`,
+      sections: [
+        sec('অতি চমু উত্তৰৰ প্ৰশ্ন (এটা বাক্যত ব্যাখ্যা)', 'economic development class 10 SEBA', [
+          Q('s10c13-1', 1, "অৰ্থনৈতিক বিকাশ কি?"),
+          Q('s10c13-2', 2, "অৰ্থনৈতিক উন্নয়ন কি?"),
+          Q('s10c13-3', 3, "মানৱ উন্নয়ন কি?"),
+          Q('s10c13-4', 4, "অৰ্থনৈতিক পৰিকল্পনা কি?"),
+          Q('s10c13-5', 5, "গণতান্ত্ৰিক পৰিকল্পনা কি?"),
+          Q('s10c13-6', 6, "উদাৰীকৰণ কি?"),
+          Q('s10c13-7', 7, "ব্যক্তিগতকৰণ কি?"),
+          Q('s10c13-8', 8, "গোলকীকৰণ বা বিশ্বায়ন কি?")
+        ]),
+        sec('চমু উত্তৰৰ প্ৰশ্ন', 'economic development class 10 SEBA', [
+          Q('s10c13-9', 9, "অৰ্থনৈতিক বিকাশ আৰু অৰ্থনৈতিক উন্নয়নৰ দুটা প্ৰধান পাৰ্থক্য উল্লেখ কৰা।"),
+          Q('s10c13-10', 10, "মানৱ উন্নয়নৰ তিনিটা সূচক কি কি?"),
+          Q('s10c13-11', 11, "সমষ্টিগত পছন্দৰ বিস্তাৰ সাধন হৈছে বুলিলে কি বুজিবা?"),
+          Q('s10c13-12', 12, "ভাৰতৰ পঞ্চবাৰ্ষিক পৰিকল্পনাৰ তিনিটা মূল লক্ষ্য উল্লেখ কৰা।"),
+          Q('s10c13-13', 13, "NITI আয়োগৰ সদস্যসকল কোন কোন?")
+        ]),
+        sec('দীঘল উত্তৰৰ প্ৰশ্ন', 'economic development class 10 SEBA', [
+          Q('s10c13-14', 14, "ভাৰতৰ পৰিকল্পিত অৰ্থনৈতিক উন্নয়নৰ প্ৰথমছোৱা (১৯৫১-১৯৯১) আৰু দ্বিতীয়ছোৱা (১৯৯১ৰপৰা বৰ্তমানলৈ)ৰ মাজত থকা এটা মূল পাৰ্থক্য ব্যাখ্যা কৰা।"),
+          Q('s10c13-15', 15, "ভাৰতত অৰ্থনৈতিক সংস্কাৰ প্ৰৱৰ্তনৰ তিনিটা মূল কাৰণ চমুকৈ ব্যাখ্যা কৰা।"),
+          Q('s10c13-16', 16, "অৰ্থনৈতিক সংস্কাৰৰ তিনিটা সুফল উল্লেখ কৰা।"),
+          Q('s10c13-17', 17, "অৰ্থনৈতিক সংস্কাৰ প্ৰৱৰ্তনৰ ফলত সৃষ্টি হোৱা দুটা অসুবিধা চমুকৈ ব্যাখ্যা কৰা।"),
+          Q('s10c13-18', 18, "অসমৰ চলিত পঞ্চবাৰ্ষিক পৰিকল্পনাৰ ছটা প্ৰধান লক্ষ্য উল্লেখ কৰা।")
+        ])
+      ]
     }
   ]
 };
