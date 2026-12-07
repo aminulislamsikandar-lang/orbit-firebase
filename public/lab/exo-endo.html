@@ -2,99 +2,69 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Exothermic vs Endothermic 3D</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/lab/kit.css"></head>
-<body><section class="vlab" id="app"></section>
-<script src="/lab/kit.js"></script>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="row2"><div><svg viewBox="0 0 220 110" id="dg" style="width:100%;height:70px;display:block;color:var(--tx)"><g style="font-size:10px;fill:var(--mut)"><path d="M12 6V100H214" fill="none" stroke="currentColor" stroke-opacity=".45"/><path id="curve" fill="none" stroke="currentColor" stroke-width="2.5"/><circle id="dot" r="6" style="fill:var(--tx)"/><line id="dh" stroke="currentColor" stroke-dasharray="3 2" stroke-opacity=".6"/><text x="16" y="12" id="tEn"></text><text id="tR" x="18"></text><text id="tP" x="150"></text></g></svg><p class="dgh" id="dh2"></p></div>
+<div><div class="tnum" id="tt"></div><div class="tbar"><i id="mk"></i></div><div class="tsc"><span>−30°C</span><span>25°C</span><span>90°C</span></div></div></div>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
 <script>
 (function () {
   'use strict';
-  const { t, $, esc, N, sm } = K;
-  const TX = {
-    title: N('Exothermic vs Endothermic 3D', 'Exothermic vs Endothermic 3D', 'তাপোৎপাদী বনাম তাপগ্ৰাহী (3D)'),
-    chap: N('Class 10 Science, Chapter 1. Atom level par: bond tootna (energy lagti hai) aur bond banna (energy nikalti hai).', 'Class 10 Science, Chapter 1. At atom level: breaking a bond takes energy, forming a bond releases energy.', 'দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১। পৰমাণু স্তৰত: বন্ধন ভাঙিলে শক্তি লাগে, বন্ধন গঠন হ’লে শক্তি ওলায়।'),
-    prog: N('Progress', 'Progress', 'অগ্ৰগতি'), diag: N('Energy diagram', 'Energy diagram', 'শক্তি চিত্ৰ'),
-    temp: N('Surroundings ka temperature', 'Temperature of the surroundings', 'পৰিৱেশৰ উষ্ণতা'),
-    en: N('Energy', 'Energy', 'শক্তি'), re: N('Reactants', 'Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'Products', 'উৎপাদ'), rp: N('Reaction ki pragati', 'Reaction progress', 'বিক্ৰিয়াৰ অগ্ৰগতি'),
-    drag: N('Ungli se ghumao to model ghoomta hai.', 'Drag with your finger to turn the model.', 'আঙুলিৰে ঘূৰালে মডেল ঘূৰে।')
-  };
-  /* atom: [element, [start x, y], [end x, y], arc?]   bond: [i, j, "b" = always | "s" = only before | "e" = only after] */
+  const { t, $, N, sm } = K;
+  const TX = { title: N('Exothermic vs Endothermic 3D', 'তাপোৎপাদী বনাম তাপগ্ৰাহী (3D)'), en: N('Energy', 'শক্তি'), re: N('Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'উৎপাদ') };
+  /* atom: [el,[sx,sy],[ex,ey],arc]  bond: [i,j,"b"|"s"|"e"] */
   const RX = [
-    { n: N('Exothermic', 'Exothermic', 'তাপোৎপাদী'), eq: N('CaO + H₂O → Ca(OH)₂ + heat', 'CaO + H₂O → Ca(OH)₂ + heat', 'CaO + H₂O → Ca(OH)₂ + তাপ'), out: 1, t0: 25, t1: 60, cx: -.4,
-      note: N('Quicklime + paani (slaking)', 'Quicklime + water (slaking)', 'কলিচুন + পানী (ছ্লেকিং)'),
+    { n: N('Exothermic', 'তাপোৎপাদী'), eq: 'CaO + H₂O → Ca(OH)₂ + heat', out: 1, t0: 25, t1: 60, cx: -.4, hd: N('ΔH − (heat out)', 'ΔH − (তাপ বাহিৰলৈ)'),
       a: [['Ca', [-1.6, 0], [-.2, 0]], ['O', [-2.5, 0], [-1.1, .3]], ['O', [2.4, .2], [.7, .3]], ['H', [1.8, .7], [-1.4, .8], 1], ['H', [2.9, .7], [1, .8]]],
       b: [[0, 1, 'b'], [2, 3, 's'], [2, 4, 'b'], [0, 2, 'e'], [1, 3, 'e']],
-      cap: [N('CaO aur H₂O (reactants)', 'CaO and H₂O (reactants)', 'CaO আৰু H₂O (বিক্ৰিয়ক)'), N('H₂O ka ek H, CaO ke O ki taraf ja raha hai', 'One H of H₂O moves towards the O of CaO', 'H₂O ৰ এটা H, CaO ৰ O ৰ ফাললৈ গৈ আছে'),
-        N('O–Ca aur O–H bond ban rahe hain → Ca(OH)₂', 'O–Ca and O–H bonds form → Ca(OH)₂', 'O–Ca আৰু O–H বন্ধন গঠন হৈ আছে → Ca(OH)₂'),
-        N('Bond banne me nikli energy tootne me lagi se zyada → heat bahar, temp badha', 'Energy released by forming bonds is more than energy used to break bonds → heat goes out, temperature rises', 'বন্ধন গঠনত নিৰ্গত শক্তি ভাঙিবলৈ লগা শক্তিতকৈ অধিক → তাপ বাহিৰলৈ ওলাল, উষ্ণতা বাঢ়িল')],
-      hd: N('ΔH − (heat bahar)', 'ΔH − (heat out)', 'ΔH − (তাপ বাহিৰলৈ)'), ih: N('Exothermic:', 'Exothermic:', 'তাপোৎপাদী:'),
-      info: N('Naye bonds banne me nikli energy, purane bonds todne me lagi energy se zyada hoti hai. Bachi energy heat ke roop me bahar nikalti hai, isliye temperature badhta hai. Real me kitna badhega wo CaO aur paani ki matra par depend karta hai (yahan ~60°C approx).',
-        'Energy released by forming new bonds is greater than the energy used to break old bonds. The extra energy leaves as heat, so the temperature rises. How much it rises depends on the amount of CaO and water (about 60°C here, approx).',
-        'নতুন বন্ধন গঠনত নিৰ্গত শক্তি পুৰণি বন্ধন ভাঙিবলৈ লগা শক্তিতকৈ অধিক। অতিৰিক্ত শক্তি তাপ হিচাপে ওলাই যায়, সেয়ে উষ্ণতা বাঢ়ে। কিমান বাঢ়িব সেয়া CaO আৰু পানীৰ পৰিমাণৰ ওপৰত নিৰ্ভৰ কৰে (ইয়াত প্ৰায় ৬০°C, আনুমানিক)।') },
-    { n: N('Endothermic', 'Endothermic', 'তাপগ্ৰাহী'), eq: N('Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O', 'Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O', 'Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O'), out: 0, t0: 25, t1: -20, cx: -1,
-      note: N('Net ionic hissa: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺, Cl⁻ spectator hain, nahi dikhaye)', 'Net ionic part: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺ and Cl⁻ are spectators, not shown)', 'নেট আয়নীয় অংশ: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺ আৰু Cl⁻ দৰ্শক, দেখুওৱা হোৱা নাই)'),
+      cap: [N('CaO and H₂O (reactants)', 'CaO আৰু H₂O (বিক্ৰিয়ক)'), N('One H of H₂O moves towards the O of CaO', 'H₂O ৰ এটা H, CaO ৰ O ৰ ফাললৈ গৈ আছে'), N('O–Ca and O–H bonds form → Ca(OH)₂', 'O–Ca আৰু O–H বন্ধন গঠন হৈ আছে → Ca(OH)₂'),
+        N('Energy released by new bonds is more than energy used to break old bonds → heat goes out, temperature rises', 'নতুন বন্ধনত নিৰ্গত শক্তি পুৰণি বন্ধন ভাঙিবলৈ লগা শক্তিতকৈ অধিক → তাপ বাহিৰলৈ ওলাল, উষ্ণতা বাঢ়িল')] },
+    { n: N('Endothermic', 'তাপগ্ৰাহী'), eq: 'NH₄⁺ + OH⁻ → NH₃ + H₂O (from Ba(OH)₂ + 2NH₄Cl)', out: 0, t0: 25, t1: -20, cx: -1, hd: N('ΔH + (heat in)', 'ΔH + (তাপ ভিতৰলৈ)'),
       a: [['N', [-2, 0], [-2.3, .1]], ['H', [-2.45, .45], [-2.8, .55]], ['H', [-2.45, -.45], [-2.8, -.45]], ['H', [-1.55, .45], [-1.85, .55]], ['H', [-1.55, -.45], [-.25, -.5], 1], ['O', [2, 0], [.3, -.1]], ['H', [2.55, 0], [.85, -.5]]],
       b: [[0, 1, 'b'], [0, 2, 'b'], [0, 3, 'b'], [0, 4, 's'], [5, 6, 'b'], [5, 4, 'e']],
-      cap: [N('NH₄⁺ aur OH⁻ (reactants)', 'NH₄⁺ and OH⁻ (reactants)', 'NH₄⁺ আৰু OH⁻ (বিক্ৰিয়ক)'), N('NH₄⁺ ka ek H, OH⁻ ke O ki taraf ja raha hai', 'One H of NH₄⁺ moves towards the O of OH⁻', 'NH₄⁺ ৰ এটা H, OH⁻ ৰ O ৰ ফাললৈ গৈ আছে'),
-        N('N–H bond tootkar O–H bond ban raha hai → NH₃ + H₂O', 'An N–H bond breaks and an O–H bond forms → NH₃ + H₂O', 'N–H বন্ধন ভাঙি O–H বন্ধন গঠন হৈ আছে → NH₃ + H₂O'),
-        N('Bond todne me zyada energy lagi → surroundings se heat li, temp ghata', 'Breaking bonds took more energy → heat taken from surroundings, temperature falls', 'বন্ধন ভাঙিবলৈ অধিক শক্তি লাগিল → পৰিৱেশৰ পৰা তাপ লোৱা হ’ল, উষ্ণতা কমিল')],
-      hd: N('ΔH + (heat andar)', 'ΔH + (heat in)', 'ΔH + (তাপ ভিতৰলৈ)'), ih: N('Endothermic:', 'Endothermic:', 'তাপগ্ৰাহী:'),
-      info: N('Purane bonds todne me lagi energy, naye bonds banne me nikli energy se zyada hoti hai. Ye fark surroundings se heat andar kheench kar poora hota hai, isliye temperature ghatta hai. Real demo me hydrated Ba(OH)₂·8H₂O use hota hai aur temperature lagbhag −20°C tak gir sakta hai (approx).',
-        'The energy used to break old bonds is more than the energy released by forming new bonds. The gap is filled by pulling heat in from the surroundings, so the temperature falls. A real demo uses hydrated Ba(OH)₂·8H₂O and the temperature can drop to about −20°C (approx).',
-        'পুৰণি বন্ধন ভাঙিবলৈ লগা শক্তি নতুন বন্ধন গঠনত নিৰ্গত শক্তিতকৈ অধিক। এই পাৰ্থক্য পৰিৱেশৰ পৰা তাপ টানি পূৰণ হয়, সেয়ে উষ্ণতা কমে। প্ৰকৃত পৰীক্ষাত হাইড্ৰেটেড Ba(OH)₂·8H₂O ব্যৱহাৰ হয় আৰু উষ্ণতা প্ৰায় −২০°C লৈকে নামিব পাৰে (আনুমানিক)।') }
+      cap: [N('NH₄⁺ and OH⁻ (reactants)', 'NH₄⁺ আৰু OH⁻ (বিক্ৰিয়ক)'), N('One H of NH₄⁺ moves towards the O of OH⁻', 'NH₄⁺ ৰ এটা H, OH⁻ ৰ O ৰ ফাললৈ গৈ আছে'), N('An N–H bond breaks and an O–H bond forms → NH₃ + H₂O', 'N–H বন্ধন ভাঙি O–H বন্ধন গঠন হৈ আছে → NH₃ + H₂O'),
+        N('Breaking bonds took more energy → heat taken from surroundings, temperature falls', 'বন্ধন ভাঙিবলৈ অধিক শক্তি লাগিল → পৰিৱেশৰ পৰা তাপ লোৱা হ’ল, উষ্ণতা কমিল')] }
   ];
-  let ri = 0, p = 0, P;
-  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
-<div id="tabs"></div><div class="eq" id="eq"></div><p class="mut" id="note" style="text-align:center"></p>
-<canvas class="stage" id="cv" role="img" aria-label="${esc(t(TX.title))}"></canvas><p class="cap" id="cap"></p>
-<label class="rng">${esc(t(TX.prog))}: <b id="pv">0%</b><input id="sl" type="range" min="0" max="1000" value="0"></label>
-<div class="chips"><button class="chip" id="play"></button><button class="chip" id="rs">${esc(t(K.COM.reset))}</button><button class="chip" id="nm" aria-pressed="true">${esc(t(K.COM.names))}</button></div>
-<h3 class="sec">${esc(t(TX.diag))}</h3>
-<svg viewBox="0 0 220 110" class="stage" style="max-width:340px;margin-top:6px" role="img" aria-label="${esc(t(TX.diag))}"><g style="font-size:9px;fill:var(--mut)"><path d="M12 6V100H214" fill="none" stroke="currentColor" stroke-opacity=".45"/><path id="curve" fill="none" stroke="currentColor" stroke-width="2"/><circle id="dot" r="5" style="fill:var(--tx)"/><line id="dh" stroke="currentColor" stroke-dasharray="3 2" stroke-opacity=".6"/><text x="16" y="12">${esc(t(TX.en))}</text><text id="tR" x="18"></text><text id="tP" x="150"></text><text x="214" y="108" text-anchor="end">${esc(t(TX.rp))}</text></g></svg><p class="cap" id="dh2" style="margin-top:2px"></p>
-<h3 class="sec">${esc(t(TX.temp))}</h3><div class="tnum" id="tt"></div><div class="tbar"><i id="mk"></i></div><div class="tscale"><span>−30°C</span><span>25°C</span><span>90°C</span></div>
-<div class="box" id="info"></div><p class="mut" id="leg"></p><p class="mut">${esc(t(TX.drag))}</p>`;
-  const pos = (a) => { const m = sm((p - .25) / .4); return [a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m + (a[3] ? Math.sin(Math.PI * m) * .9 : 0)]; };
-  const st = K.stage($('cv'), {
-    ratio: .66, fit: 4.1, yaw: 0, pitch: .1, sway: .25, anim: ST => !K.low && (p > .5 && p < 1 || !ST.moved),
-    render(ctx, V, ST) {
-      const r = RX[ri], atoms = r.a.map(a => { const q = pos(a); return { x: q[0], y: q[1], z: 0, e: a[0] }; });
-      const bonds = r.b.map(b => ({ a: b[0], b: b[1], o: b[2] === 'b' ? 1 : b[2] === 's' ? 1 - sm((p - .28) / .12) : sm((p - .6) / .12) }));
-      K.draw(ctx, V, atoms, bonds, { names: V.names });
-      if (p > .5 && p < 1) {   // energy particles: orange go out of the cluster, blue come into it
-        const rgb = r.out ? '255,138,61' : '96,165,250';
-        for (let i = 0; i < 14; i++) {
-          const ph = i / 14, ang = i * 2.4, y = -1.3 + (i % 5) * .65, u = (ST.t * .6 + ph) % 1, rr = r.out ? 1 + 2.4 * u : 3.4 - 2.4 * u;
-          const q = K.proj([r.cx + Math.cos(ang) * rr * 1.1, y * .7 + (r.out ? u * .4 : -u * .2), Math.sin(ang) * rr * .6], V), R = Math.max(.5, (Math.sin(Math.PI * u) + .05) * .11 * V.S * q.k);
-          const gr = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, R * 2.2); gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(.45, 'rgba(' + rgb + ',.9)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
-          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(q.x, q.y, R * 2.2, 0, 7); ctx.fill();
-        }
-      }
+  let ri = 0, p = 0, atoms = [], bonds = []; const en = [];
+  $('ttl').textContent = t(TX.title); $('tEn').textContent = t(TX.en);
+  const em = new THREE.MeshBasicMaterial({ color: 0xff8a3d }), eg = new THREE.SphereGeometry(.1, 12, 10);
+  const T = K.three($('cv'), {
+    vw: 8, vh: 3.6,
+    frame(now) {
+      const r = RX[ri], on = p > .5 && p < 1;
+      en.forEach(m => { const d = m.userData, u = ((now / 1000) * .6 + d.ph) % 1, rr = r.out ? 1 + 2.4 * u : 3.4 - 2.4 * u; m.visible = on; m.position.set(r.cx + Math.cos(d.a) * rr * 1.1, d.y * .7 + (r.out ? u * .4 : -u * .2), Math.sin(d.a) * rr * .6); m.scale.setScalar(Math.sin(Math.PI * u) + .05); });
+      T.G.rotation.y = K.low ? 0 : .25 * Math.sin(now / 1700); T.G.rotation.x = K.low ? 0 : .1 * Math.sin(now / 2300);
     }
   });
-  function setUp() {
-    const r = RX[ri], yR = r.out ? 38 : 74, yP = r.out ? 74 : 38, hp = 12;
-    $('curve').setAttribute('d', 'M12 ' + yR + ' H50 C78 ' + yR + ' 84 ' + hp + ' 110 ' + hp + ' S142 ' + yP + ' 170 ' + yP + ' H210');
-    $('tR').setAttribute('y', yR - 5); $('tR').textContent = t(TX.re); $('tP').setAttribute('y', yP + 12); $('tP').textContent = t(TX.pr);
+  for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(eg, em); m.userData = { ph: i / 14, a: i * 2.4, y: -1.3 + (i % 5) * .65 }; en.push(m); }
+  const curve = $('curve'), dot = $('dot');
+  function pose() {
+    const r = RX[ri], m = sm((p - .25) / .4);
+    r.a.forEach((a, i) => atoms[i].position.set(a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m + (a[3] ? Math.sin(Math.PI * m) * .9 : 0), 0));
+    bonds.forEach(b => T.link(b.m, atoms[b.i].position, atoms[b.j].position, b.k === 'b' ? 1 : b.k === 's' ? 1 - sm((p - .28) / .12) : sm((p - .6) / .12)));
+    const Tm = r.t0 + (r.t1 - r.t0) * sm((p - .45) / .5);
+    $('tt').textContent = Math.round(Tm) + '°C'; $('tt').style.color = Tm > 30 ? 'var(--hot)' : Tm < 20 ? 'var(--cold)' : 'var(--tx)'; $('mk').style.left = Math.max(0, Math.min(100, (Tm + 30) / 120 * 100)) + '%';
+    const f = sm((p - .25) / .5), pt = curve.getPointAtLength(f * curve.getTotalLength()); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+    $('cap').textContent = t(r.cap[p < .25 ? 0 : p < .6 ? 1 : p < .8 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 9, set(v) { p = v; pose(); } });
+  function load(i) {
+    ri = i; const r = RX[i]; P.stop(); T.clear(); atoms = []; bonds = [];
+    r.a.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+    r.b.forEach(b => { const m = T.bond(); T.G.add(m); bonds.push({ m, i: b[0], j: b[1], k: b[2] }); });
+    en.forEach(m => T.G.add(m)); em.color.setHex(r.out ? 0xff8a3d : 0x60a5fa);
+    $('eq').textContent = r.eq; $('tabs').innerHTML = K.chips(RX.map((x, k) => [k, K.esc(t(x.n))]), i, 'k');
+    const yR = r.out ? 38 : 74, yP = r.out ? 74 : 38;
+    curve.setAttribute('d', 'M12 ' + yR + ' H50 C78 ' + yR + ' 84 12 110 12 S142 ' + yP + ' 170 ' + yP + ' H210');
+    $('tR').setAttribute('y', yR - 5); $('tR').textContent = t(TX.re); $('tP').setAttribute('y', yP + 14); $('tP').textContent = t(TX.pr);
     const d = $('dh'); d.setAttribute('x1', 196); d.setAttribute('x2', 196); d.setAttribute('y1', yR); d.setAttribute('y2', yP);
     $('dh2').textContent = t(r.hd); $('dh2').style.color = r.out ? 'var(--hot)' : 'var(--cold)';
-  }
-  function pose() {
-    const r = RX[ri], T = r.t0 + (r.t1 - r.t0) * sm((p - .45) / .5), c = $('curve'), f = sm((p - .25) / .5), pt = c.getPointAtLength(f * c.getTotalLength());
-    $('dot').setAttribute('cx', pt.x); $('dot').setAttribute('cy', pt.y);
-    $('tt').textContent = Math.round(T) + '°C'; $('tt').style.color = T > 30 ? 'var(--hot)' : T < 20 ? 'var(--cold)' : 'var(--tx)';
-    $('mk').style.left = Math.max(0, Math.min(100, (T + 30) / 120 * 100)) + '%';
-    $('cap').textContent = t(r.cap[p < .25 ? 0 : p < .6 ? 1 : p < .8 ? 2 : 3]); st.setDirty();
-  }
-  P = K.player({ slider: 'sl', value: 'pv', button: 'play', dur: 9, set(v) { p = v; pose(); } });
-  function load(i) {
-    ri = i; const r = RX[i]; P.stop(); setUp(); P.set(0); P.label();
-    $('eq').textContent = t(r.eq); $('note').textContent = t(r.note);
-    $('tabs').innerHTML = K.chips(RX.map((x, k) => [k, esc(t(x.n))]), i, 'k');
-    const col = r.out ? 'var(--hot)' : 'var(--cold)';
-    $('info').innerHTML = `<b style="color:${col}">${esc(t(r.ih))}</b>${esc(t(r.info))}`;
-    const u = []; r.a.forEach(a => { if (u.indexOf(a[0]) < 0) u.push(a[0]); }); $('leg').innerHTML = K.legend(u);
+    P.set(0); P.label();
   }
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(+b.dataset.k); });
-  $('rs').onclick = () => { P.stop(); P.set(0); P.label(); };
-  $('nm').onclick = e => { st.names = !st.names; e.currentTarget.setAttribute('aria-pressed', String(st.names)); st.setDirty(); };
   load(0);
 })();
-</script></body></html>
+</script>
+</body></html>

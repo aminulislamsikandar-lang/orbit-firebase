@@ -44,7 +44,7 @@
     if (S.txt[u] != null || S.ld[u]) return;
     S.ld[u] = 1;
     g.fetch(u, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
-      .then(t => { S.txt[u] = withFit(t); }).catch(() => { S.txt[u] = ''; })
+      .then(t => { S.txt[u] = t; }).catch(() => { S.txt[u] = ''; })
       .then(() => { delete S.ld[u]; if (S.open === u && typeof g.draw === 'function') g.draw(); });
   }
   const get = (c, ch) => (c && ch && ITEMS[c.id + '|' + ch.no]) || [];
@@ -54,7 +54,7 @@
     const all = get(c, ch);
     const cur = S.open && all.find(x => x.u === S.open);
     if (cur && okUrl(cur.u)) return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0"><button class="chip" data-lb="close" style="margin:0">← Wapas</button><b style="font-size:14px">${esc(cur.ic)} ${esc(cur.n)}</b></div>
-${S.txt[cur.u] == null ? (need(cur.u), '<p class="mut">Lab load ho raha hai…</p>') : S.txt[cur.u] === '' ? '<p class="mut">Ye lab abhi khul nahi paya. Internet check karke dobara try karo.</p>' : `<iframe id="lab3d-frame" srcdoc="${esc(themed(S.txt[cur.u], c))}" title="${esc(cur.n)}" sandbox="allow-scripts" scrolling="no" style="display:block;width:100%;height:640px;border:0;border-radius:12px;overflow:hidden;background:transparent"></iframe>`}`;
+${S.txt[cur.u] == null ? (need(cur.u), '<p class="mut">Lab load ho raha hai…</p>') : S.txt[cur.u] === '' ? '<p class="mut">Ye lab abhi khul nahi paya. Internet check karke dobara try karo.</p>' : `<iframe id="lab3d-frame" srcdoc="${esc(themed(S.txt[cur.u], c))}" title="${esc(cur.n)}" sandbox="allow-scripts" scrolling="no" style="display:block;width:100%;height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:480px;border:0;border-radius:12px;overflow:hidden;background:transparent"></iframe>`}`;
     if (!all.length) return '<p class="mut" style="margin-top:18px">Abhi is chapter ke 3D aur lab nahi hain.</p>';
     const seen = readSeen(), n = all.filter(x => seen[x.u]).length;
     const list = all.filter(x => S.flt === 'all' || x.t === S.flt);

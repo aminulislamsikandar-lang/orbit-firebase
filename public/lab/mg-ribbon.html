@@ -22,9 +22,9 @@
     res: N('Combination reaction: Mg aur oxygen mil kar ek product (magnesium oxide) banate hain. Isme bahut heat aur roshni nikalti hai, isliye ye exothermic bhi hai.', 'Combination reaction: Mg and oxygen join to form one product (magnesium oxide). A lot of heat and light is released, so it is also exothermic.', 'সংযোজন বিক্ৰিয়া: Mg আৰু অক্সিজেন লগ লাগি এটা উৎপাদ (মেগনেছিয়াম অক্সাইড) গঠন কৰে। বহুত তাপ আৰু পোহৰ ওলায়, সেয়ে ই তাপোৎপাদীও।')
   };
   let step = 0;
-  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
-<div class="dots" id="dots"></div><p class="mut" id="stp" style="margin-top:4px"></p>
-<svg viewBox="0 50 400 220" class="stage" role="img" aria-label="${esc(t(TX.title))}" style="color:var(--tx)">
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 50 400 220" role="img" aria-label="${esc(t(TX.title))}">
 <defs><radialGradient id="glow"><stop offset="0" stop-color="#fffbe0" stop-opacity="1"/><stop offset=".5" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>
 <line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
 <path d="M90 244 Q170 270 250 244" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="3"/>
@@ -39,12 +39,11 @@
 <rect id="gloss" x="108" y="137" width="140" height="1.5" fill="#fff" opacity="0"/>
 </g>
 <rect id="sp" x="150" y="84" width="64" height="14" rx="2" fill="#c2a878" style="opacity:0;transition:transform .15s,opacity .2s"/>
-</svg>
-<p class="cap bad" id="warn" style="opacity:0;transition:opacity .3s">${esc(t(TX.warn))}</p>
-<p class="mut" id="msg" style="font-size:15px;color:var(--tx)"></p>
-<button class="btn" id="act"></button>
-<div class="safe">${esc(t(TX.safe))}</div>
-<div class="box res" id="res"><b>2Mg + O₂ → 2MgO</b>${esc(t(TX.res))}</div>`;
+</svg><span class="zl" id="warn" style="left:0;right:0;text-align:center;color:var(--bad);font-size:13px;text-transform:none;opacity:0;transition:opacity .3s">${esc(t(TX.warn))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>2Mg + O₂ → 2MgO</b>' + esc(t(TX.res));
   function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[Math.min(step, 3)]); $('act').textContent = t(TX.act[step > 3 ? 3 : step]); }
   function rub() {
     $('act').disabled = true; $('sp').style.opacity = 1; let n = 0;
@@ -68,13 +67,13 @@
         }
         if (b >= 1) {
           clearInterval(iv); $('warn').style.opacity = 0; $('fl').style.opacity = 0; $('rib').setAttribute('width', 0); $('gloss').setAttribute('opacity', 0);
-          step = 4; ui(); $('msg').textContent = t(TX.msg[3]); $('act').textContent = t(TX.act[3]); $('act').disabled = false; $('res').classList.add('on');
+          step = 4; ui(); $('msg').textContent = t(TX.msg[3]); $('act').textContent = t(TX.act[3]); $('act').disabled = false; $('msg').innerHTML = RES;
         }
       }, 120);
     }, 900);
   }
   function reset() {
-    step = 0; $('res').classList.remove('on'); $('ash').innerHTML = ''; $('ox').style.display = ''; $('ox').style.opacity = 1;
+    step = 0; $('ash').innerHTML = ''; $('ox').style.display = ''; $('ox').style.opacity = 1;
     $('rib').setAttribute('fill', '#7b808a'); $('rib').setAttribute('width', 140); $('gloss').setAttribute('width', 140); $('gloss').setAttribute('opacity', 0); $('fl').style.opacity = 0; $('rb').style.transform = 'translateY(-60px)'; ui();
   }
   $('act').onclick = () => { if (step === 0) rub(); else if (step === 1) { $('fl').style.opacity = 1; step = 2; ui(); } else if (step === 2) burn(); else reset(); };

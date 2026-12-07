@@ -23,9 +23,9 @@
   };
   let step = 0, pts = [];
   const PC = '#efe9dc';   // precipitate colour: cream, so it also shows on a white card
-  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
-<div class="dots" id="dots"></div><p class="mut" id="stp" style="margin-top:4px"></p>
-<svg viewBox="0 0 400 270" class="stage" role="img" aria-label="${esc(t(TX.title))}" style="color:var(--tx)">
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
 <defs><clipPath id="c"><path d="M172 60V200a28 28 0 0 0 56 0V60Z"/></clipPath></defs>
 <line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
 <g clip-path="url(#c)">
@@ -39,11 +39,11 @@
 <g id="dr" style="transform:translateY(-70px);transition:transform .8s;opacity:0"><path d="M194 6H206V24C206 30 194 30 194 24Z" fill="#b45309"/><path d="M198 28H202V58L200 66L198 58Z" fill="currentColor" fill-opacity=".55"/><text x="214" y="40" style="fill:var(--mut);font-size:12px">${esc(t(TX.dr))}</text></g>
 <text id="lbl" x="200" y="236" text-anchor="middle" style="opacity:0;transition:opacity .5s;fill:var(--mut);font-size:11px">${esc(t(TX.lbl))}</text>
 <g id="drops"></g>
-</svg>
-<p class="mut" id="msg" style="font-size:15px;color:var(--tx)"></p>
-<button class="btn" id="act"></button>
-<div class="safe">${esc(t(TX.safe))}</div>
-<div class="box res" id="res"><b>Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl</b>${esc(t(TX.res))}</div>`;
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl</b>' + esc(t(TX.res));
   function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
   function fill() { $('act').disabled = true; $('liq').style.transform = 'translateY(0)'; $('lbl').style.opacity = 1; setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 1400); }
   function drop() {
@@ -63,9 +63,9 @@
   }
   function settle() {
     $('act').disabled = true; pts.forEach(p => p.setAttribute('cy', 216 + Math.random() * 8)); $('milk').style.opacity = .06; $('lay').style.transform = 'translateY(0)';
-    setTimeout(() => { step = 3; ui(); $('act').disabled = false; $('res').classList.add('on'); }, 2700);
+    setTimeout(() => { step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }, 2700);
   }
-  function reset() { step = 0; pts = []; $('pt').innerHTML = ''; $('drops').innerHTML = ''; $('res').classList.remove('on'); $('liq').style.transform = 'translateY(170px)'; $('lbl').style.opacity = 0; $('milk').style.opacity = 0; $('lay').style.transform = 'translateY(24px)'; ui(); }
+  function reset() { step = 0; pts = []; $('pt').innerHTML = ''; $('drops').innerHTML = ''; $('liq').style.transform = 'translateY(170px)'; $('lbl').style.opacity = 0; $('milk').style.opacity = 0; $('lay').style.transform = 'translateY(24px)'; ui(); }
   $('act').onclick = () => [fill, drop, settle, reset][step]();
   ui();
 })();

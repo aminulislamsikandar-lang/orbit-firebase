@@ -2,51 +2,38 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Redox 3D</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/lab/kit.css"></head>
-<body><section class="vlab" id="app"></section>
-<script src="/lab/kit.js"></script>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq">CuO + H₂ → Cu + H₂O</div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box" id="c1"></div><div class="box" id="c2"></div></div>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
 <script>
 (function () {
   'use strict';
-  const { t, $, esc, N, sm } = K;
+  const { t, $, N, sm } = K;
   const TX = {
-    title: N('Redox 3D', 'Redox 3D', 'জাৰণ-বিজাৰণ (Redox) 3D'),
-    chap: N('Class 10 Science, Chapter 1. Oxygen kis se kis ke paas gaya? Play dabao ya slider ghumao.', 'Class 10 Science, Chapter 1. Which way does the oxygen go? Press Play or move the slider.', 'দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১। অক্সিজেন কাৰ পৰা কাৰ ওচৰলৈ গ’ল? আৰম্ভ কৰা বা স্লাইডাৰ ঘূৰোৱা।'),
-    prog: N('Progress', 'Progress', 'অগ্ৰগতি'),
-    red: N('Reduction', 'Reduction', 'বিজাৰণ'), redT: N('CuO → Cu: copper ne oxygen khoya', 'CuO → Cu: copper lost oxygen', 'CuO → Cu: তামে অক্সিজেন হেৰুৱালে'),
-    oxi: N('Oxidation', 'Oxidation', 'জাৰণ'), oxiT: N('H₂ → H₂O: hydrogen ne oxygen paya', 'H₂ → H₂O: hydrogen gained oxygen', 'H₂ → H₂O: হাইড্ৰ’জেনে অক্সিজেন পালে'),
-    agent: N('CuO oxidising agent hai (oxygen deta hai). H₂ reducing agent hai (oxygen leta hai).', 'CuO is the oxidising agent (it gives oxygen). H₂ is the reducing agent (it takes oxygen).', 'CuO জাৰক পদাৰ্থ (অক্সিজেন দিয়ে)। H₂ বিজাৰক পদাৰ্থ (অক্সিজেন লয়)।'),
-    c: [N('CuO mein oxygen, Cu se juda hai', 'In CuO, the oxygen is joined to Cu', 'CuO ত অক্সিজেন Cu ৰ লগত লাগি আছে'), N('Cu–O bond toot raha hai', 'The Cu–O bond is breaking', 'Cu–O বন্ধন ভাঙি আছে'),
-      N('Oxygen (peela glow) H₂ ki taraf ja raha hai', 'Oxygen (yellow glow) is moving towards H₂', 'অক্সিজেন (হালধীয়া জিলিকনি) H₂ ৰ ফাললৈ গৈ আছে'), N('O–H bond ban rahe hain', 'O–H bonds are forming', 'O–H বন্ধন গঠন হৈ আছে'), N('Cu alag, H₂O ban gaya', 'Cu is separate, H₂O has formed', 'Cu পৃথক, H₂O গঠন হ’ল')],
-    drag: N('Ungli se ghumao to model ghoomta hai.', 'Drag with your finger to turn the model.', 'আঙুলিৰে ঘূৰালে মডেল ঘূৰে।')
+    title: N('Redox 3D', 'জাৰণ-বিজাৰণ (Redox) 3D'),
+    red: N('Reduction', 'বিজাৰণ'), redT: N('CuO → Cu: copper lost oxygen', 'CuO → Cu: তামে অক্সিজেন হেৰুৱালে'), oxi: N('Oxidation', 'জাৰণ'), oxiT: N('H₂ → H₂O: hydrogen gained oxygen', 'H₂ → H₂O: হাইড্ৰ’জেনে অক্সিজেন পালে'),
+    agent: N('CuO is the oxidising agent (gives oxygen). H₂ is the reducing agent (takes oxygen).', 'CuO জাৰক পদাৰ্থ (অক্সিজেন দিয়ে)। H₂ বিজাৰক পদাৰ্থ (অক্সিজেন লয়)।'),
+    c: [N('In CuO, the oxygen is joined to Cu', 'CuO ত অক্সিজেন Cu ৰ লগত লাগি আছে'), N('The Cu–O bond is breaking', 'Cu–O বন্ধন ভাঙি আছে'), N('Oxygen (yellow glow) is moving towards H₂', 'অক্সিজেন (হালধীয়া জিলিকনি) H₂ ৰ ফাললৈ গৈ আছে'), N('O–H bonds are forming', 'O–H বন্ধন গঠন হৈ আছে'), N('Cu is separate, H₂O has formed', 'Cu পৃথক, H₂O গঠন হ’ল')]
   };
   const A = [['Cu', [-2.6, .2], [-3.2, .2]], ['O', [-1.7, .2], [1, .2]], ['H', [2.4, -.4], [1.7, -.25]], ['H', [3.1, -.4], [.3, -.25]]];
   const B = [[0, 1, 's'], [2, 3, 's'], [1, 2, 'e'], [1, 3, 'e']];
-  let p = 0;
-  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
-<div class="eq">CuO + H₂ → Cu + H₂O</div>
-<canvas class="stage" id="cv" role="img" aria-label="${esc(t(TX.title))}"></canvas><p class="cap" id="cap"></p>
-<label class="rng">${esc(t(TX.prog))}: <b id="pv">0%</b><input id="sl" type="range" min="0" max="1000" value="0"></label>
-<div class="chips"><button class="chip" id="play"></button><button class="chip" id="rs">${esc(t(K.COM.reset))}</button><button class="chip" id="nm" aria-pressed="true">${esc(t(K.COM.names))}</button></div>
-<div class="boxes"><div class="box" id="c1"><b>${esc(t(TX.red))}</b>${esc(t(TX.redT))}</div><div class="box" id="c2"><b>${esc(t(TX.oxi))}</b>${esc(t(TX.oxiT))}</div></div>
-<div class="box res" id="ag">${esc(t(TX.agent))}</div>
-<p class="mut">${K.legend(['Cu', 'O', 'H'])}</p><p class="mut">${esc(t(TX.drag))}</p>`;
-  const st = K.stage($('cv'), {
-    ratio: .52, fit: 4.2, yaw: 0, pitch: .1, sway: .28, anim: ST => !K.low && !ST.moved,
-    render(ctx, V) {
-      const m = sm((p - .3) / .4), mv = p > .3 && p < .7 ? 1 : 0;
-      const atoms = A.map((a, i) => ({ x: a[1][0] + (a[2][0] - a[1][0]) * m, y: a[1][1] + (a[2][1] - a[1][1]) * m, z: 0, e: a[0], glow: i === 1 ? mv : 0 }));
-      const bonds = B.map(b => ({ a: b[0], b: b[1], o: b[2] === 's' ? 1 - sm((p - .2) / .15) : sm((p - .65) / .15) }));
-      K.draw(ctx, V, atoms, bonds, { names: V.names });
-    }
-  });
-  const P = K.player({
-    slider: 'sl', value: 'pv', button: 'play', dur: 7, set(v) {
-      p = v; $('c1').classList.toggle('on', p >= .7); $('c2').classList.toggle('on', p >= .7); $('ag').classList.toggle('on', p >= .85);
-      $('cap').textContent = t(TX.c[p < .2 ? 0 : p < .35 ? 1 : p < .7 ? 2 : p < .85 ? 3 : 4]); st.setDirty();
-    }
-  });
-  $('rs').onclick = () => { P.stop(); P.set(0); P.label(); };
-  $('nm').onclick = e => { st.names = !st.names; e.currentTarget.setAttribute('aria-pressed', String(st.names)); st.setDirty(); };
+  let p = 0; const atoms = [], bonds = [];
+  $('ttl').textContent = t(TX.title); $('c1').innerHTML = '<b>' + K.esc(t(TX.red)) + '</b>' + K.esc(t(TX.redT)); $('c2').innerHTML = '<b>' + K.esc(t(TX.oxi)) + '</b>' + K.esc(t(TX.oxiT)); $('leg').innerHTML = K.legend(['Cu', 'O', 'H']);
+  const T = K.three($('cv'), { vw: 8.4, vh: 2.6, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100); } });
+  A.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); }); B.forEach(b => { const m = T.bond(); T.G.add(m); bonds.push({ m, i: b[0], j: b[1], k: b[2] }); });
+  function pose() {
+    const m = sm((p - .3) / .4);
+    A.forEach((a, i) => atoms[i].position.set(a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m, 0));
+    bonds.forEach(b => T.link(b.m, atoms[b.i].position, atoms[b.j].position, b.k === 's' ? 1 - sm((p - .2) / .15) : sm((p - .65) / .15)));
+    const mv = p > .3 && p < .7 ? 1 : 0; T.mats.O.emissive.setRGB(mv * .55, mv * .35, 0);
+    $('c1').classList.toggle('on', p >= .7); $('c2').classList.toggle('on', p >= .7);
+    $('cap').textContent = p >= .85 ? t(TX.c[4]) + '. ' + t(TX.agent) : t(TX.c[p < .2 ? 0 : p < .35 ? 1 : p < .7 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 7, set(v) { p = v; pose(); } });
   P.set(0); P.label();
 })();
-</script></body></html>
+</script>
+</body></html>

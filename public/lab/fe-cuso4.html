@@ -23,9 +23,9 @@
     res: N('Displacement reaction: zyada reactive iron, copper ko uske salt se hatakar uski jagah le leta hai. Isliye solution neela se halka hara hota hai aur nail par bhura copper jam jaata hai.', 'Displacement reaction: the more reactive iron pushes copper out of its salt and takes its place. So the solution turns from blue to pale green and brown copper sticks to the nail.', 'প্ৰতিস্থাপন বিক্ৰিয়া: অধিক সক্ৰিয় লোহাই তামক তাৰ লৱণৰ পৰা আঁতৰাই তাৰ ঠাই লয়। সেয়ে দ্ৰৱ নীলাৰ পৰা পাতল সেউজীয়া হয় আৰু পেৰেকত মেটীয়া তাম লাগি থাকে।')
   };
   let step = 0;
-  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
-<div class="dots" id="dots"></div><p class="mut" id="stp" style="margin-top:4px"></p>
-<svg viewBox="0 20 400 250" class="stage" role="img" aria-label="${esc(t(TX.title))}" style="color:var(--tx)">
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
 <defs><clipPath id="cA"><path d="M112 60V200a28 28 0 0 0 56 0V60Z"/></clipPath><clipPath id="cB"><path d="M232 60V200a28 28 0 0 0 56 0V60Z"/></clipPath></defs>
 <line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
 <g clip-path="url(#cA)"><rect id="lA" x="100" y="100" width="80" height="170" fill="#2b6fd6" fill-opacity=".85" style="transform:translateY(170px);transition:transform 1.3s"/></g>
@@ -40,12 +40,11 @@
 <g id="cu" fill="#b8693a" style="opacity:0"><circle cx="-2.5" cy="30" r="2"/><circle cx="2.5" cy="38" r="2.2"/><circle cx="-2.5" cy="48" r="2"/><circle cx="2.5" cy="56" r="2.3"/><circle cx="-2.5" cy="64" r="1.8"/><circle cx="2" cy="70" r="1.5"/></g>
 </g>
 <rect id="sp" x="330" y="205" width="64" height="12" rx="2" fill="#c2a878" style="opacity:0;transition:transform .15s,opacity .2s"/>
-</svg>
-<p class="cap" id="clock" style="opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.min))}</p>
-<p class="mut" id="msg" style="font-size:15px;color:var(--tx)"></p>
-<button class="btn" id="act"></button>
-<div class="safe">${esc(t(TX.safe))}</div>
-<div class="box res" id="res"><b>Fe + CuSO₄ → FeSO₄ + Cu</b>${esc(t(TX.res))}</div>`;
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.min))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>Fe + CuSO₄ → FeSO₄ + Cu</b>' + esc(t(TX.res));
   function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
   const hx = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
   const mix = (a, b, k) => { const x = hx(a), y = hx(b); return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',') + ')'; };
@@ -63,11 +62,11 @@
     const iv = setInterval(() => {
       const k = Math.min(1, (performance.now() - t0) / D);
       $('clock').textContent = '⏩ ' + Math.round(k * 20) + ' ' + t(TX.min); $('lB').setAttribute('fill', mix('#2b6fd6', '#8fd3a8', k)); $('nb').setAttribute('fill', mix('#b9bec7', '#a8643a', k)); $('cu').style.opacity = k;
-      if (k >= 1) { clearInterval(iv); step = 4; ui(); $('act').disabled = false; $('res').classList.add('on'); }
+      if (k >= 1) { clearInterval(iv); step = 4; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
     }, 80);
   }
   function reset() {
-    step = 0; $('res').classList.remove('on'); $('lA').style.transform = $('lB').style.transform = 'translateY(170px)';
+    step = 0; $('lA').style.transform = $('lB').style.transform = 'translateY(170px)';
     $('lA').setAttribute('fill', '#2b6fd6'); $('lB').setAttribute('fill', '#2b6fd6'); $('lbl').style.opacity = 0; $('clock').style.opacity = 0; $('th').style.opacity = 0;
     $('nail').style.transform = 'translate(380px,236px) rotate(90deg)'; $('nb').setAttribute('fill', '#8c6a55'); $('rust').style.display = ''; $('rust').style.opacity = 1; $('cu').style.opacity = 0; ui();
   }

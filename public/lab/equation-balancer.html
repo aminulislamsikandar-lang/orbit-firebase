@@ -2,24 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Equation Balancer 3D</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/lab/kit.css"></head>
-<body><section class="vlab" id="app"></section>
-<script src="/lab/kit.js"></script>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas><span class="zl" id="zl" style="left:8px"></span><span class="zl" id="zr" style="right:8px"></span><i class="zdiv"></i><i class="zar">→</i></div>
+<span class="pill" id="pill"></span><div class="chips" id="ctrl"></div><div class="chips" id="cnts"></div><div class="chips" id="rxs"></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
 <script>
 (function () {
   'use strict';
-  const { t, $, esc, N, EL, sm } = K;
-  const TX = {
-    title: N('Equation Balancer 3D', 'Equation Balancer 3D', 'সমীকৰণ সমতা (3D)'),
-    chap: N('Class 10 Science, Chapter 1. Slider se coefficient badlo aur dono taraf ke atom barabar karo.', 'Class 10 Science, Chapter 1. Move the sliders until both sides have the same atoms.', 'দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১। স্লাইডাৰ সলনি কৰি দুয়ো পক্ষৰ পৰমাণু সমান কৰা।'),
-    re: N('Reactants', 'Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'Products', 'উৎপাদ'),
-    coef: N('Coefficient', 'Coefficient', 'সহগ'), cnt: N('Atom ginti', 'Atom count', 'পৰমাণুৰ সংখ্যা'),
-    l: N('Left', 'Left', 'বাওঁ'), r: N('Right', 'Right', 'সোঁ'),
-    ok: N('Balanced! Equation sahi hai', 'Balanced! The equation is correct', 'সমতা হ’ল! সমীকৰণ শুদ্ধ'),
-    bad: N('Abhi balance nahi hai', 'Not balanced yet', 'এতিয়াও সমান হোৱা নাই'),
-    pick: N('Reaction chuno', 'Choose a reaction', 'বিক্ৰিয়া বাছক'),
-    note: N('Lal ghera: us atom ki ginti dono taraf alag hai. Hara ghera: sab barabar.', 'Red ring: that atom is not equal on both sides. Green ring: everything is equal.', 'ৰঙা ঘেৰ: সেই পৰমাণুৰ সংখ্যা দুয়ো পক্ষত সমান নহয়। সেউজীয়া ঘেৰ: সকলো সমান।')
-  };
-  // species: [formula text, [[element, x, y, z] ...]]
+  const { t, $, N } = K;
+  const TX = { title: N('Equation Balancer 3D', 'সমীকৰণ সমতা (3D)'), re: N('Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'উৎপাদ'), ok: N('Balanced! The equation is correct', 'সমতা হ’ল! সমীকৰণ শুদ্ধ'), bad: N('Not balanced yet', 'এতিয়াও সমান হোৱা নাই') };
   const SP = {
     H2: ['H₂', [['H', -.32, 0, 0], ['H', .32, 0, 0]]], O2: ['O₂', [['O', -.4, 0, 0], ['O', .4, 0, 0]]], H2O: ['H₂O', [['O', 0, .1, 0], ['H', .5, -.25, 0], ['H', -.5, -.25, 0]]],
     Mg: ['Mg', [['Mg', 0, 0, 0]]], MgO: ['MgO', [['Mg', -.4, 0, 0], ['O', .4, 0, 0]]], N2: ['N₂', [['N', -.38, 0, 0], ['N', .38, 0, 0]]],
@@ -27,67 +19,59 @@
     CH4: ['CH₄', [['C', 0, 0, 0], ['H', .4, .4, .4], ['H', .4, -.4, -.4], ['H', -.4, .4, -.4], ['H', -.4, -.4, .4]]], CO2: ['CO₂', [['C', 0, 0, 0], ['O', -.62, 0, 0], ['O', .62, 0, 0]]]
   };
   const RX = [{ L: ['H2', 'O2'], R: ['H2O'] }, { L: ['Mg', 'O2'], R: ['MgO'] }, { L: ['N2', 'H2'], R: ['NH3'] }, { L: ['CH4', 'O2'], R: ['CO2', 'H2O'] }];
-  const S = { ri: 0, coef: [], births: {} };
+  const S = { ri: 0, coef: [], births: {} }; let mols = [];
   const species = () => RX[S.ri].L.map(s => ({ id: s, side: 0 })).concat(RX[S.ri].R.map(s => ({ id: s, side: 1 })));
   const counts = side => { const c = {}; species().forEach((s, i) => { if (s.side === side) SP[s.id][1].forEach(a => { c[a[0]] = (c[a[0]] || 0) + S.coef[i]; }); }); return c; };
   const elems = () => { const o = []; species().forEach(s => SP[s.id][1].forEach(a => { if (o.indexOf(a[0]) < 0) o.push(a[0]); })); return o; };
   function status() { const l = counts(0), r = counts(1), st = {}; let all = true; elems().forEach(e => { st[e] = (l[e] || 0) === (r[e] || 0); if (!st[e]) all = false; }); return { l, r, st, all }; }
   const eqText = () => { const sp = species(), f = side => sp.map((s, i) => s.side === side ? (S.coef[i] > 1 ? S.coef[i] + ' ' : '') + SP[s.id][0] : null).filter(Boolean).join(' + '); return f(0) + ' → ' + f(1); };
+  $('ttl').textContent = t(TX.title); $('zl').textContent = t(TX.re); $('zr').textContent = t(TX.pr);
 
-  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
-<div class="eq" id="eq"></div><canvas class="stage" id="cv" role="img" aria-label="${esc(t(TX.title))}"></canvas>
-<span class="pill" id="pill"></span>
-<h3 class="sec">${esc(t(TX.coef))}</h3><div id="ctrl"></div>
-<h3 class="sec">${esc(t(TX.cnt))}</h3><table class="cnt" id="tbl"></table>
-<p class="mut">${esc(t(TX.note))}</p>
-<h3 class="sec">${esc(t(TX.pick))}</h3><div class="chips" id="rxs"></div>`;
-
+  let T = null;
+  T = K.three($('cv'), {
+    vw: 5.6, vh: 3, onfit: () => { if (T && S.coef.length) build(); },
+    frame(now) {
+      const s = status(), tt = now / 1000, pulse = .55 + .45 * Math.sin(tt * 5);
+      Object.keys(T.mats).forEach(e => { const c = T.mats[e].emissive; if (!(e in s.st)) c.setRGB(0, 0, 0); else if (s.all) c.setRGB(.02, .3 * pulse, .1 * pulse); else if (!s.st[e]) c.setRGB(.6 * pulse, .03, .03); else c.setRGB(0, 0, 0); });
+      mols.forEach(m => { const a = Math.min(1, (now - m.userData.b) / 300), e = 1 + 2.7 * Math.pow(a - 1, 3) + 1.7 * Math.pow(a - 1, 2); m.scale.setScalar(Math.max(.001, m.userData.base * e)); m.rotation.y = K.low ? m.userData.ph : tt * .9 + m.userData.ph; m.rotation.x = K.low ? .2 : .35 * Math.sin(tt * .7 + m.userData.ph); });
+    }
+  });
+  function mol(id) {
+    const g = new THREE.Group(), a = SP[id][1];
+    a.forEach(x => { const s = T.atom(x[0]); s.position.set(x[1], x[2], x[3]); g.add(s); });
+    for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
+      const p = new THREE.Vector3(a[i][1], a[i][2], a[i][3]), q = new THREE.Vector3(a[j][1], a[j][2], a[j][3]);
+      if (p.distanceTo(q) < .9) { const b = T.bond(); T.link(b, p, q, 1); g.add(b); }
+    }
+    return g;
+  }
+  function build() {
+    T.clear(); mols = []; const sp = species(), now = performance.now();
+    [0, 1].forEach(side => {
+      const list = []; sp.forEach((s, i) => { if (s.side === side) for (let k = 0; k < S.coef[i]; k++) list.push(s.id + '-' + i + '-' + k); });
+      const n = list.length, cols = Math.min(2, n), rows = Math.ceil(n / 2), gap = Math.min(1.55, T.H * .8 / rows, T.W * .44 / cols), sc = gap / 1.55;
+      list.forEach((key, idx) => {
+        const c = idx % 2, r = Math.floor(idx / 2), g = mol(key.split('-')[0]);
+        g.position.set((side ? 1 : -1) * T.W * .25 + (c - (cols - 1) / 2) * gap, ((rows - 1) / 2 - r) * gap - .1, 0);
+        const k = side + key; if (!S.births[k]) S.births[k] = now;
+        g.userData = { base: sc, b: S.births[k], ph: idx * 1.7 + side }; g.scale.setScalar(.001); T.G.add(g); mols.push(g);
+      });
+    });
+  }
   function ui(full) {
     const s = status(), sp = species();
     $('eq').textContent = eqText();
     if (full) {
-      $('ctrl').innerHTML = sp.map((x, i) => `<label class="rng">${SP[x.id][0]}: <b id="cv${i}">${S.coef[i]}</b><input type="range" min="1" max="6" step="1" value="${S.coef[i]}" data-i="${i}"></label>`).join('');
-      $('rxs').innerHTML = RX.map((r, i) => { const n = r.L.map(x => SP[x][0]).join(' + '); return `<button class="chip" data-r="${i}" aria-pressed="${i === S.ri}">${n}</button>`; }).join('') + `<button class="chip" data-r="reset">${esc(t(K.COM.reset))}</button>`;
-    }
-    $('tbl').innerHTML = `<tr><th></th><th>${esc(t(TX.l))}</th><th>${esc(t(TX.r))}</th><th></th></tr>` + elems().map(e => { const ok = s.st[e]; return `<tr class="${ok ? 'ok' : 'bad'}"><td><b>${e}</b></td><td>${s.l[e] || 0}</td><td>${s.r[e] || 0}</td><td>${ok ? '✓' : '✗'}</td></tr>`; }).join('');
+      $('ctrl').innerHTML = sp.map((x, i) => '<span class="sp"><b>' + SP[x.id][0] + '</b><button data-i="' + i + '" data-d="-1" aria-label="minus">−</button><i id="n' + i + '">' + S.coef[i] + '</i><button data-i="' + i + '" data-d="1" aria-label="plus">+</button></span>').join('');
+      $('rxs').innerHTML = K.chips(RX.map((r, i) => [i, r.L.map(x => SP[x][0]).join(' + ')]), S.ri, 'r') + '<button class="chip" data-r="reset">' + K.t(K.COM.reset) + '</button>';
+    } else sp.forEach((x, i) => { $('n' + i).textContent = S.coef[i]; });
+    $('cnts').innerHTML = elems().map(e => '<span class="ct ' + (s.st[e] ? 'ok' : 'bad') + '">' + e + ' ' + (s.l[e] || 0) + (s.st[e] ? ' = ' : ' ≠ ') + (s.r[e] || 0) + (s.st[e] ? ' ✓' : '') + '</span>').join('');
     const p = $('pill'); p.textContent = (s.all ? '✓ ' : '') + t(s.all ? TX.ok : TX.bad); p.className = 'pill ' + (s.all ? 'ok' : 'bad');
-    st.setDirty();
   }
-  function setRx(i) { S.ri = i; S.coef = species().map(() => 1); S.births = {}; ui(true); }
-
-  const cv = $('cv'), st = K.stage(cv, {
-    ratio: .9, fit: 3.7, yaw: 0, pitch: .12, anim: () => !K.low,
-    render(ctx, V, ST) {
-      const cs = getComputedStyle(document.documentElement), mut = cs.getPropertyValue('--mut').trim() || '#888', ln = cs.getPropertyValue('--ln').trim() || '#888';
-      const now = performance.now(), tt = ST.t, sp = species(), s = status(), pulse = K.low ? 1 : .55 + .45 * Math.sin(tt * 5);
-      // zone labels, centre line and arrow
-      ctx.strokeStyle = ln; ctx.lineWidth = 1; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(V.W / 2, 28); ctx.lineTo(V.W / 2, V.H - 8); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = mut; ctx.font = '600 ' + Math.max(11, Math.round(V.W / 30)) + 'px system-ui,sans-serif'; ctx.textBaseline = 'top';
-      ctx.textAlign = 'left'; ctx.fillText(t(TX.re).toUpperCase(), 10, 8); ctx.textAlign = 'right'; ctx.fillText(t(TX.pr).toUpperCase(), V.W - 10, 8);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 ' + Math.round(V.W / 11) + 'px system-ui,sans-serif'; ctx.fillText('→', V.W / 2, V.H / 2);
-      const atoms = [], bonds = [], half = 1.9;
-      [0, 1].forEach(side => {
-        const list = []; sp.forEach((x, i) => { if (x.side === side) for (let k = 0; k < S.coef[i]; k++) list.push({ id: x.id, key: side + x.id + i + '-' + k }); });
-        const n = list.length, cols = Math.min(2, n), rows = Math.ceil(n / 2), gap = Math.min(1.75, 3.4 / cols, 5.4 / rows), sc = gap / 1.75;
-        list.forEach((m, idx) => {
-          const c = idx % 2, r = Math.floor(idx / 2), cx = (side ? 1 : -1) * half + (c - (cols - 1) / 2) * gap, cy = ((rows - 1) / 2 - r) * gap - .25;
-          if (!S.births[m.key]) S.births[m.key] = now;
-          const a = Math.min(1, (now - S.births[m.key]) / 300), pop = Math.max(.001, sc * (1 + 2.7 * Math.pow(a - 1, 3) + 1.7 * Math.pow(a - 1, 2)));
-          const ph = idx * 1.7 + side, ry = K.low ? .5 + ph : tt * .9 + ph, rx = K.low ? .2 : .35 * Math.sin(tt * .7 + ph), base = atoms.length, A = SP[m.id][1];
-          A.forEach(q => {
-            const x1 = q[1] * Math.cos(ry) + q[3] * Math.sin(ry), z1 = -q[1] * Math.sin(ry) + q[3] * Math.cos(ry), y1 = q[2] * Math.cos(rx) - z1 * Math.sin(rx), z2 = q[2] * Math.sin(rx) + z1 * Math.cos(rx);
-            const e = q[0]; let halo = null;
-            if (s.all) halo = 'rgba(31,170,90,' + (.5 + .4 * pulse) + ')'; else if (!s.st[e]) halo = 'rgba(217,54,62,' + (.45 + .5 * pulse) + ')';
-            atoms.push({ x: cx + x1 * pop, y: cy + y1 * pop, z: z2 * pop, e, sc: pop, halo });
-          });
-          for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const d = Math.hypot(A[i][1] - A[j][1], A[i][2] - A[j][2], A[i][3] - A[j][3]); if (d < .9) bonds.push({ a: base + i, b: base + j, o: 1 }); }
-        });
-      });
-      K.draw(ctx, V, atoms, bonds, { names: true, bw: .9 });
-    }
-  });
-  $('ctrl').addEventListener('input', e => { const i = +e.target.dataset.i; if (isNaN(i)) return; S.coef[i] = +e.target.value; $('cv' + i).textContent = S.coef[i]; ui(false); });
-  $('rxs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setRx(b.dataset.r === 'reset' ? S.ri : +b.dataset.r); });
-  setRx(0);
+  function setRx(i) { S.ri = i; S.coef = species().map(() => 1); S.births = {}; ui(true); build(); }
+  $('ctrl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; S.coef[i] = Math.max(1, Math.min(6, S.coef[i] + +b.dataset.d)); ui(false); build(); });
+  $('rxs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRx(b.dataset.r === 'reset' ? S.ri : +b.dataset.r); });
+  setRx(0); T.fit();
 })();
-</script></body></html>
+</script>
+</body></html>
