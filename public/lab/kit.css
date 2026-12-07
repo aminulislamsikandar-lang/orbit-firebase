@@ -1,0 +1,52 @@
+/* Orbit lab kit: the look of the old Virtual Lab (public/vlab.js) and 3D Models (public/models3d.js) pages, for the files in public/lab/.
+   Colours come from the app's own theme variables. public/lab3d.js copies the app's current values into each lab page, so light, dark and kid mode all match.
+   The values below are only the fallback for opening a lab file on its own. */
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);--ok:#1f8f4d;--bad:#d9363e;--hot:#e8552b;--cold:#2f6fd0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1);--ok:#4ade80;--bad:#f87171;--hot:#ff8a3d;--cold:#60a5fa}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--tx);font:16px/1.55 Hind,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h2,h3{font-family:'Baloo 2',system-ui,sans-serif;margin:0;line-height:1.2}
+.vlab{border:1px solid var(--ln);border-radius:14px;padding:14px;background:var(--card);margin:0 0 4px}
+.sec{margin:0;font-size:20px}
+h3.sec{font-size:15px;margin:14px 0 4px}
+.mut{color:var(--mut);font-size:14px;margin:6px 0}
+.eq{font-weight:700;font-size:clamp(18px,5.4vw,24px);text-align:center;margin:12px 0 4px;line-height:1.35}
+.chips{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.chip{min-height:36px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:5px 14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
+.chip:disabled{cursor:default}
+.btn{display:block;width:100%;min-height:44px;background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:10px 16px;font-weight:600;margin-top:12px}
+.btn:disabled{opacity:.5;cursor:wait}
+.stage{display:block;width:100%;max-width:440px;margin:10px auto 0;border:1px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx)}
+canvas.stage{touch-action:pan-y}
+svg.stage{border:0;background:none}
+label.rng{display:block;margin-top:10px;color:var(--mut);font-size:14px}
+label.rng b{color:var(--tx)}
+input[type=range]{width:100%;margin:4px 0 0}
+.cap{text-align:center;font-weight:700;margin:8px 0 0;min-height:1.55em}
+.read{color:var(--mut);font-size:14px;margin:8px 0 0}
+.read b{color:var(--tx)}
+.box{background:var(--ans);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.box b{display:block;font-size:15px;margin-bottom:2px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.boxes .box{margin:0;border:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.boxes .box.on{opacity:1;border-color:var(--tx)}
+.safe{border:1px dashed var(--ln);border-radius:12px;padding:8px 12px;margin-top:12px;color:var(--mut);font-size:13px}
+.res{display:none}
+.res.on{display:block}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.pill{display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:5px 14px;border-radius:99px;border:1.5px solid;font-weight:700;font-size:14px;text-align:center}
+.pill.ok{border-color:var(--ok)}.pill.bad{border-color:var(--bad)}
+table.cnt{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+table.cnt td,table.cnt th{padding:4px;text-align:center}
+table.cnt th{font-size:13px;color:var(--mut);font-weight:600}
+.dots{display:flex;gap:6px;margin:10px 0 0}
+.dots i{flex:1;height:5px;border-radius:9px;background:var(--ln)}
+.dots i.d{background:var(--tx)}
+.tbar{position:relative;height:10px;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#9aa0a6 42%,#ff8a3d 70%,#e5483f);margin:12px 4px 4px}
+.tbar i{position:absolute;top:-5px;width:4px;height:20px;border-radius:3px;background:var(--tx);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.tscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.tnum{font-weight:700;font-size:26px;text-align:center;margin-top:6px}

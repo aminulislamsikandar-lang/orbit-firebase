@@ -1,85 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Redox 3D</title>
-<style>
-:root{--bg:#f6f7fb;--fg:#1b1f2a;--card:#fff;--bd:#e1e4ee;--mut:#667085;--acc:#4f46e5;--red:#2563eb;--oxi:#ea580c;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--fg:#eef0f8;--card:#181c2e;--bd:#2a3050;--mut:#9aa3c0;--acc:#818cf8;--red:#60a5fa;--oxi:#fb923c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1220;--fg:#eef0f8;--card:#181c2e;--bd:#2a3050;--mut:#9aa3c0;--acc:#818cf8;--red:#60a5fa;--oxi:#fb923c;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
-main{max-width:860px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:0}
-.sub{color:var(--mut);font-size:13px;margin:2px 0 10px}
-#eq{font-size:clamp(20px,5vw,30px);text-align:center;margin:12px 0 10px;font-weight:600}
-#wrap{position:relative;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card);height:clamp(260px,48vw,360px)}
-canvas{display:block;width:100%;height:100%}
-#cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:var(--acc);white-space:nowrap}
-.ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
-.ctl button{flex:none;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
-input[type=range]{flex:1;accent-color:var(--acc)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-@media(max-width:560px){.cards{grid-template-columns:1fr}}
-.card{border:2px solid var(--bd);border-radius:14px;padding:10px 12px;background:var(--card);opacity:.45;transition:.3s}
-.card h2{margin:0 0 4px;font-size:16px}
-.card p{margin:0;font-size:14px;color:var(--mut)}
-.card.on{opacity:1}
-#c1.on{border-color:var(--red)}#c1 h2{color:var(--red)}
-#c2.on{border-color:var(--oxi)}#c2 h2{color:var(--oxi)}
-#agent{margin-top:10px;font-size:14px;color:var(--mut);text-align:center;min-height:20px}
-#leg{display:flex;gap:12px;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
-</style>
-</head>
-<body>
-<main>
-<h1>Redox 3D</h1>
-<p class="sub">Oxygen kis se kis ke paas gaya? Play dabao ya slider ghumao</p>
-<div id="eq">CuO + H₂ → Cu + H₂O</div>
-<div id="wrap"><canvas id="cv"></canvas><div id="cap"></div></div>
-<div class="ctl"><button id="play">▶ Play</button><input type="range" id="sl" min="0" max="1000" value="0" aria-label="progress"></div>
-<div class="cards">
-<div class="card" id="c1"><h2>Reduction</h2><p>CuO → Cu: copper ne oxygen khoya</p></div>
-<div class="card" id="c2"><h2>Oxidation</h2><p>H₂ → H₂O: hydrogen ne oxygen paya</p></div>
-</div>
-<div id="agent"></div>
-<div id="leg"><span><b>Cu</b> = Copper</span><span><b>O</b> = Oxygen</span><span><b>H</b> = Hydrogen</span></div>
-</main>
-<script src="/three.min.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Redox 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
 <script>
-var E={Cu:[.4],O:[.32],H:[.22]};
-var A=[["Cu",[-2.6,.2],[-3.2,.2]],["O",[-1.7,.2],[1,.2]],["H",[2.4,-.4],[1.7,-.25]],["H",[3.1,-.4],[.3,-.25]]];
-var B=[[0,1,"s"],[2,3,"s"],[1,2,"e"],[1,3,"e"]];
-var $=function(i){return document.getElementById(i)},p=0,playing=false,last=0,atoms=[],bonds=[];
-var cv=$("cv"),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
-scene.add(new THREE.AmbientLight(0xffffff,.75));var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,6,8);scene.add(dl);
-var G=new THREE.Group();scene.add(G),UP=new THREE.Vector3(0,1,0),bg=new THREE.CylinderGeometry(.06,.06,1,10),MT={},LT={};
-function lab(t,r){var tx=LT[t];if(!tx){var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d");x.fillStyle="#1b1f2a";x.textAlign="center";x.textBaseline="middle";x.font="bold "+(t.length<2?80:64)+"px system-ui,sans-serif";x.fillText(t,64,68);tx=LT[t]=new THREE.CanvasTexture(c)}
-var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));s.scale.setScalar(r*2.8);s.renderOrder=10;return s}
-function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-Object.keys(E).forEach(function(k){MT[k]=new THREE.MeshStandardMaterial({color:0xf3f4f8,roughness:.35,metalness:.1})});
-A.forEach(function(a){var m=new THREE.Mesh(new THREE.SphereGeometry(E[a[0]][0],24,18),MT[a[0]]);m.add(lab(a[0],E[a[0]][0]));G.add(m);atoms.push(m)});
-B.forEach(function(b){var m=new THREE.Mesh(bg,new THREE.MeshStandardMaterial({color:0x9aa0a6,roughness:.5,transparent:true}));G.add(m);bonds.push({m:m,i:b[0],j:b[1],k:b[2]})});
-function setP(v){p=Math.max(0,Math.min(1,v));$("sl").value=Math.round(p*1000);pose()}
-function pose(){var m=sm((p-.3)/.4);
-A.forEach(function(a,i){atoms[i].position.set(a[1][0]+(a[2][0]-a[1][0])*m,a[1][1]+(a[2][1]-a[1][1])*m,0)});
-bonds.forEach(function(b){var o=b.k==="s"?1-sm((p-.2)/.15):sm((p-.65)/.15),P=atoms[b.i].position,Q=atoms[b.j].position,d=Q.clone().sub(P),L=d.length();
-b.m.visible=o>.02;b.m.material.opacity=o;b.m.scale.y=Math.max(.01,L);b.m.position.copy(P).add(Q).multiplyScalar(.5);b.m.quaternion.setFromUnitVectors(UP,d.normalize())});
-var mv=p>.3&&p<.7?1:0;MT.O.emissive.setRGB(mv*.55,mv*.35,0);
-$("c1").classList.toggle("on",p>=.7);$("c2").classList.toggle("on",p>=.7);
-$("agent").textContent=p>=.85?"CuO oxidising agent hai (oxygen deta hai). H₂ reducing agent hai (oxygen leta hai).":"";
-$("cap").textContent=p<.2?"CuO me oxygen, Cu se jura hai":p<.35?"Cu–O bond toot raha hai":p<.7?"Oxygen (peela glow) H₂ ki taraf ja raha hai":p<.85?"O–H bonds ban rahe hain":"Cu alag, H₂O ban gaya"}
-function layout(){var w=$("wrap").clientWidth,h=$("wrap").clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.3?17:12;cam.updateProjectionMatrix()}
-function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
-if(playing){setP(p+dt/7);if(p>=1){playing=false;$("play").textContent="↻ Replay"}}
-G.rotation.y=.3*Math.sin(now/1500);G.rotation.x=.12*Math.sin(now/2100);ren.render(scene,cam);requestAnimationFrame(frame)}
-$("play").addEventListener("click",function(){if(p>=1)setP(0);playing=!playing;$("play").textContent=playing?"❚❚ Pause":"▶ Play"});
-$("sl").addEventListener("input",function(e){playing=false;$("play").textContent="▶ Play";setP(+e.target.value/1000)});
-window.addEventListener("resize",layout);
-setP(0);layout();requestAnimationFrame(frame);
-</script>
-</body>
-</html>
+(function () {
+  'use strict';
+  const { t, $, esc, N, sm } = K;
+  const TX = {
+    title: N('Redox 3D', 'Redox 3D', 'জাৰণ-বিজাৰণ (Redox) 3D'),
+    chap: N('Class 10 Science, Chapter 1. Oxygen kis se kis ke paas gaya? Play dabao ya slider ghumao.', 'Class 10 Science, Chapter 1. Which way does the oxygen go? Press Play or move the slider.', 'দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১। অক্সিজেন কাৰ পৰা কাৰ ওচৰলৈ গ’ল? আৰম্ভ কৰা বা স্লাইডাৰ ঘূৰোৱা।'),
+    prog: N('Progress', 'Progress', 'অগ্ৰগতি'),
+    red: N('Reduction', 'Reduction', 'বিজাৰণ'), redT: N('CuO → Cu: copper ne oxygen khoya', 'CuO → Cu: copper lost oxygen', 'CuO → Cu: তামে অক্সিজেন হেৰুৱালে'),
+    oxi: N('Oxidation', 'Oxidation', 'জাৰণ'), oxiT: N('H₂ → H₂O: hydrogen ne oxygen paya', 'H₂ → H₂O: hydrogen gained oxygen', 'H₂ → H₂O: হাইড্ৰ’জেনে অক্সিজেন পালে'),
+    agent: N('CuO oxidising agent hai (oxygen deta hai). H₂ reducing agent hai (oxygen leta hai).', 'CuO is the oxidising agent (it gives oxygen). H₂ is the reducing agent (it takes oxygen).', 'CuO জাৰক পদাৰ্থ (অক্সিজেন দিয়ে)। H₂ বিজাৰক পদাৰ্থ (অক্সিজেন লয়)।'),
+    c: [N('CuO mein oxygen, Cu se juda hai', 'In CuO, the oxygen is joined to Cu', 'CuO ত অক্সিজেন Cu ৰ লগত লাগি আছে'), N('Cu–O bond toot raha hai', 'The Cu–O bond is breaking', 'Cu–O বন্ধন ভাঙি আছে'),
+      N('Oxygen (peela glow) H₂ ki taraf ja raha hai', 'Oxygen (yellow glow) is moving towards H₂', 'অক্সিজেন (হালধীয়া জিলিকনি) H₂ ৰ ফাললৈ গৈ আছে'), N('O–H bond ban rahe hain', 'O–H bonds are forming', 'O–H বন্ধন গঠন হৈ আছে'), N('Cu alag, H₂O ban gaya', 'Cu is separate, H₂O has formed', 'Cu পৃথক, H₂O গঠন হ’ল')],
+    drag: N('Ungli se ghumao to model ghoomta hai.', 'Drag with your finger to turn the model.', 'আঙুলিৰে ঘূৰালে মডেল ঘূৰে।')
+  };
+  const A = [['Cu', [-2.6, .2], [-3.2, .2]], ['O', [-1.7, .2], [1, .2]], ['H', [2.4, -.4], [1.7, -.25]], ['H', [3.1, -.4], [.3, -.25]]];
+  const B = [[0, 1, 's'], [2, 3, 's'], [1, 2, 'e'], [1, 3, 'e']];
+  let p = 0;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
+<div class="eq">CuO + H₂ → Cu + H₂O</div>
+<canvas class="stage" id="cv" role="img" aria-label="${esc(t(TX.title))}"></canvas><p class="cap" id="cap"></p>
+<label class="rng">${esc(t(TX.prog))}: <b id="pv">0%</b><input id="sl" type="range" min="0" max="1000" value="0"></label>
+<div class="chips"><button class="chip" id="play"></button><button class="chip" id="rs">${esc(t(K.COM.reset))}</button><button class="chip" id="nm" aria-pressed="true">${esc(t(K.COM.names))}</button></div>
+<div class="boxes"><div class="box" id="c1"><b>${esc(t(TX.red))}</b>${esc(t(TX.redT))}</div><div class="box" id="c2"><b>${esc(t(TX.oxi))}</b>${esc(t(TX.oxiT))}</div></div>
+<div class="box res" id="ag">${esc(t(TX.agent))}</div>
+<p class="mut">${K.legend(['Cu', 'O', 'H'])}</p><p class="mut">${esc(t(TX.drag))}</p>`;
+  const st = K.stage($('cv'), {
+    ratio: .52, fit: 4.2, yaw: 0, pitch: .1, sway: .28, anim: ST => !K.low && !ST.moved,
+    render(ctx, V) {
+      const m = sm((p - .3) / .4), mv = p > .3 && p < .7 ? 1 : 0;
+      const atoms = A.map((a, i) => ({ x: a[1][0] + (a[2][0] - a[1][0]) * m, y: a[1][1] + (a[2][1] - a[1][1]) * m, z: 0, e: a[0], glow: i === 1 ? mv : 0 }));
+      const bonds = B.map(b => ({ a: b[0], b: b[1], o: b[2] === 's' ? 1 - sm((p - .2) / .15) : sm((p - .65) / .15) }));
+      K.draw(ctx, V, atoms, bonds, { names: V.names });
+    }
+  });
+  const P = K.player({
+    slider: 'sl', value: 'pv', button: 'play', dur: 7, set(v) {
+      p = v; $('c1').classList.toggle('on', p >= .7); $('c2').classList.toggle('on', p >= .7); $('ag').classList.toggle('on', p >= .85);
+      $('cap').textContent = t(TX.c[p < .2 ? 0 : p < .35 ? 1 : p < .7 ? 2 : p < .85 ? 3 : 4]); st.setDirty();
+    }
+  });
+  $('rs').onclick = () => { P.stop(); P.set(0); P.label(); };
+  $('nm').onclick = e => { st.names = !st.names; e.currentTarget.setAttribute('aria-pressed', String(st.names)); st.setDirty(); };
+  P.set(0); P.label();
+})();
+</script></body></html>

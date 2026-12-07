@@ -1,120 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Exothermic vs Endothermic 3D (v2)</title>
-<style>
-:root{--bg:#f6f7fb;--fg:#1b1f2a;--card:#fff;--bd:#e1e4ee;--mut:#667085;--acc:#4f46e5;--hot:#ea580c;--cold:#2563eb;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--fg:#eef0f8;--card:#181c2e;--bd:#2a3050;--mut:#9aa3c0;--acc:#818cf8;--hot:#fb923c;--cold:#60a5fa;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1220;--fg:#eef0f8;--card:#181c2e;--bd:#2a3050;--mut:#9aa3c0;--acc:#818cf8;--hot:#fb923c;--cold:#60a5fa;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
-main{max-width:860px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:0}
-.sub{color:var(--mut);font-size:13px;margin:2px 0 10px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#eq{font-size:clamp(17px,4.4vw,26px);text-align:center;margin:14px 0 4px;font-weight:600}
-#note{text-align:center;color:var(--mut);font-size:14px;margin:0 0 10px}
-#wrap{position:relative;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card);height:clamp(260px,46vw,360px)}
-canvas{display:block;width:100%;height:100%}
-#cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:var(--acc);text-align:center;width:max-content;max-width:94%}
-#hd{position:absolute;right:12px;top:10px;font-size:13px;font-weight:700}
-.ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
-.ctl button{flex:none;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
-input[type=range]{flex:1;accent-color:var(--acc)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
-.box h2{font-size:12px;margin:0 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
-svg{width:100%;height:auto;display:block}
-svg text{fill:var(--mut);font-size:9px}
-#tt{font-size:28px;font-weight:700;margin:2px 0 8px}
-#bar{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#3b82f6,#e5e7eb 40%,#ef4444)}
-#mk{position:absolute;top:-4px;width:6px;height:20px;border-radius:3px;background:var(--fg);transform:translateX(-3px)}
-.sc{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}
-#info{margin-top:12px;border:2px solid var(--bd);border-radius:14px;padding:10px 12px;background:var(--card);font-size:14px}
-</style>
-</head>
-<body>
-<main>
-<h1>Exothermic vs Endothermic 3D</h1>
-<p class="sub">Atom level par: bond tootna (energy lagti hai) aur bond banna (energy nikalti hai)</p>
-<div class="chips" id="tabs"></div>
-<div id="eq"></div><p id="note"></p>
-<div id="wrap"><canvas id="cv"></canvas><div id="hd"></div><div id="cap"></div></div>
-<div class="ctl"><button id="play">▶ Play</button><input type="range" id="sl" min="0" max="1000" value="0" aria-label="progress"></div>
-<div class="grid">
-<div class="box"><h2>Energy diagram</h2>
-<svg viewBox="0 0 220 110"><path d="M12 6V100H214" fill="none" stroke="currentColor" stroke-opacity=".4"/><path id="curve" fill="none" stroke="currentColor" stroke-width="2"/><circle id="dot" r="5" fill="#4f46e5"/><line id="dh" stroke="currentColor" stroke-dasharray="3 2" stroke-opacity=".6"/><text x="16" y="12">Energy</text><text id="tR" x="18"></text><text id="tP" x="168"></text><text id="tH" x="120"></text><text x="150" y="108">Reaction progress</text></svg></div>
-<div class="box"><h2>Surroundings ka temperature</h2><div id="tt"></div><div id="bar"><i id="mk"></i></div><div class="sc"><span>−30°C</span><span>25°C</span><span>90°C</span></div></div>
-</div>
-<div id="info"></div>
-</main>
-<script src="/three.min.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Exothermic vs Endothermic 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
 <script>
-var R={Ca:.45,O:.32,H:.22,N:.3};
-/* atom: [el,[sx,sy],[ex,ey],arc]  bond: [i,j,"s"|"e"|"b"] */
-var RX=[{n:"Exothermic",eq:"CaO + H₂O → Ca(OH)₂ + heat",note:"Quicklime + paani (slaking)",t0:25,t1:60,out:1,cx:-.4,
-a:[["Ca",[-1.6,0],[-.2,0]],["O",[-2.5,0],[-1.1,.3]],["O",[2.4,.2],[.7,.3]],["H",[1.8,.7],[-1.4,.8],1],["H",[2.9,.7],[1,.8]]],
-b:[[0,1,"b"],[2,3,"s"],[2,4,"b"],[0,2,"e"],[1,3,"e"]],
-cap:["CaO aur H₂O (reactants)","H₂O ka ek H, CaO ke O ki taraf ja raha hai","O–Ca aur O–H bond ban rahe hain → Ca(OH)₂","Bond banne me jo energy nikli wo tootne me lagi se zyada → heat bahar, temp badha"],
-hd:'<span style="color:var(--hot)">ΔH negative</span>',
-info:'<b style="color:var(--hot)">Exothermic:</b> naye bonds banne me nikli energy, purane bonds todne me lagi energy se <b>zyada</b> hoti hai. Bachi hui energy <b>heat ke roop me bahar</b> nikalti hai, isliye temperature <b>badhta</b> hai. Real me temperature kitna badhega wo CaO aur paani ki matra par depend karta hai (yahan ~60°C approx).'},
-{n:"Endothermic",eq:"Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O",note:"Net ionic hissa: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺, Cl⁻ spectator hain, nahi dikhaye)",t0:25,t1:-20,out:0,cx:-1,
-a:[["N",[-2,0],[-2.3,.1]],["H",[-2.45,.45],[-2.8,.55]],["H",[-2.45,-.45],[-2.8,-.45]],["H",[-1.55,.45],[-1.85,.55]],["H",[-1.55,-.45],[-.25,-.5],1],["O",[2,0],[.3,-.1]],["H",[2.55,0],[.85,-.5]]],
-b:[[0,1,"b"],[0,2,"b"],[0,3,"b"],[0,4,"s"],[5,6,"b"],[5,4,"e"]],
-cap:["NH₄⁺ aur OH⁻ (reactants)","NH₄⁺ ka ek H, OH⁻ ke O ki taraf ja raha hai","N–H bond tootkar O–H bond ban raha hai → NH₃ + H₂O","Bond todne me zyada energy lagi → surroundings se heat li, temp ghata"],
-hd:'<span style="color:var(--cold)">ΔH positive</span>',
-info:'<b style="color:var(--cold)">Endothermic:</b> purane bonds todne me lagi energy, naye bonds banne me nikli energy se <b>zyada</b> hoti hai. Ye fark surroundings se <b>heat andar kheench kar</b> poora hota hai, isliye temperature <b>ghatta</b> hai. Real demo me hydrated Ba(OH)₂·8H₂O use hota hai aur temperature lagbhag −20°C tak gir sakta hai (approx).'}];
-var $=function(i){return document.getElementById(i)},ri=0,p=0,playing=false,last=0,T=25,atoms=[],bonds=[],en=[],LT={};
-var cv=$("cv"),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
-scene.add(new THREE.AmbientLight(0xffffff,.75));var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,6,8);scene.add(dl);
-var G=new THREE.Group();scene.add(G);var UP=new THREE.Vector3(0,1,0),bg=new THREE.CylinderGeometry(.06,.06,1,10),am=new THREE.MeshStandardMaterial({color:0xf3f4f8,roughness:.35,metalness:.1});
-function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-function lab(t,r){var tx=LT[t];if(!tx){var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d");x.fillStyle="#1b1f2a";x.textAlign="center";x.textBaseline="middle";x.font="bold "+(t.length<2?80:64)+"px system-ui,sans-serif";x.fillText(t,64,68);tx=LT[t]=new THREE.CanvasTexture(c)}
-var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));s.scale.setScalar(r*2.8);s.renderOrder=10;return s}
-var em=new THREE.MeshBasicMaterial({color:0xff8a3d}),eg=new THREE.SphereGeometry(.1,12,10);
-for(var i=0;i<14;i++){var m=new THREE.Mesh(eg,em);m.userData={ph:i/14,a:i*2.4,y:-1.3+(i%5)*.65};en.push(m)}
-var curve=$("curve"),dot=$("dot");
-function load(i){ri=i;var r=RX[i];while(G.children.length)G.remove(G.children[0]);atoms=[];bonds=[];
-r.a.forEach(function(a){var m=new THREE.Mesh(new THREE.SphereGeometry(R[a[0]],24,18),am);m.add(lab(a[0],R[a[0]]));G.add(m);atoms.push(m)});
-r.b.forEach(function(b){var m=new THREE.Mesh(bg,new THREE.MeshStandardMaterial({color:0x9aa0a6,roughness:.5,transparent:true}));G.add(m);bonds.push({m:m,i:b[0],j:b[1],k:b[2]})});
-en.forEach(function(m){G.add(m)});em.color.setHex(r.out?0xff8a3d:0x60a5fa);
-$("eq").textContent=r.eq;$("note").textContent=r.note;$("info").innerHTML=r.info;$("hd").innerHTML=r.hd;
-$("tabs").innerHTML=RX.map(function(x,k){return '<button class="chip'+(k===i?" on":"")+'" data-k="'+k+'">'+x.n+"</button>"}).join("");
-var yR=r.out?38:74,yP=r.out?74:38,hp=r.out?12:12;
-curve.setAttribute("d","M12 "+yR+" H50 C78 "+yR+" 84 "+hp+" 110 "+hp+" S142 "+yP+" 170 "+yP+" H210");
-$("tR").setAttribute("y",yR-5);$("tR").textContent="Reactants";$("tP").setAttribute("y",yP+12);$("tP").textContent="Products";
-var d=$("dh");d.setAttribute("x1",196);d.setAttribute("x2",196);d.setAttribute("y1",yR);d.setAttribute("y2",yP);
-$("tH").setAttribute("y",r.out?58:30);$("tH").textContent=r.out?"ΔH −  (heat bahar)":"ΔH +  (heat andar)";
-playing=false;$("play").textContent="▶ Play";setP(0)}
-function setP(v){p=Math.max(0,Math.min(1,v));$("sl").value=Math.round(p*1000);pose()}
-function pose(){var r=RX[ri],m=sm((p-.25)/.4);
-r.a.forEach(function(a,i){atoms[i].position.set(a[1][0]+(a[2][0]-a[1][0])*m,a[1][1]+(a[2][1]-a[1][1])*m+(a[3]?Math.sin(Math.PI*m)*.9:0),0)});
-bonds.forEach(function(b){var o=b.k==="b"?1:b.k==="s"?1-sm((p-.28)/.12):sm((p-.6)/.12),P=atoms[b.i].position,Q=atoms[b.j].position,d=Q.clone().sub(P),L=d.length();
-b.m.visible=o>.02;b.m.material.opacity=o;b.m.scale.y=Math.max(.01,L);b.m.position.copy(P).add(Q).multiplyScalar(.5);b.m.quaternion.setFromUnitVectors(UP,d.normalize())});
-T=r.t0+(r.t1-r.t0)*sm((p-.45)/.5);
-$("tt").textContent=Math.round(T)+"°C";$("tt").style.color=T>30?"var(--hot)":T<20?"var(--cold)":"var(--fg)";
-$("mk").style.left=Math.max(0,Math.min(100,(T+30)/120*100))+"%";
-var f=sm((p-.25)/.5),L=curve.getTotalLength(),pt=curve.getPointAtLength(f*L);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
-$("cap").textContent=p<.25?r.cap[0]:p<.6?r.cap[1]:p<.8?r.cap[2]:r.cap[3]}
-function layout(){var w=$("wrap").clientWidth,h=$("wrap").clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.3?14:9.5;cam.updateProjectionMatrix()}
-function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
-if(playing){setP(p+dt/9);if(p>=1){playing=false;$("play").textContent="↻ Replay"}}
-var r=RX[ri],on=p>.5&&p<1;
-en.forEach(function(m){var d=m.userData,u=((now/1000)*.6+d.ph)%1,rr=r.out?1+2.4*u:3.4-2.4*u;
-m.visible=on;m.position.set(r.cx+Math.cos(d.a)*rr*1.1,d.y*.7+(r.out?u*.4:-u*.2),Math.sin(d.a)*rr*.6);m.scale.setScalar(Math.sin(Math.PI*u)+.05)});
-G.rotation.y=.25*Math.sin(now/1700);G.rotation.x=.1*Math.sin(now/2300);ren.render(scene,cam);requestAnimationFrame(frame)}
-$("play").addEventListener("click",function(){if(p>=1)setP(0);playing=!playing;$("play").textContent=playing?"❚❚ Pause":"▶ Play"});
-$("sl").addEventListener("input",function(e){playing=false;$("play").textContent="▶ Play";setP(+e.target.value/1000)});
-$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)load(+b.dataset.k)});
-window.addEventListener("resize",layout);
-load(0);layout();requestAnimationFrame(frame);
-</script>
-</body>
-</html>
+(function () {
+  'use strict';
+  const { t, $, esc, N, sm } = K;
+  const TX = {
+    title: N('Exothermic vs Endothermic 3D', 'Exothermic vs Endothermic 3D', 'তাপোৎপাদী বনাম তাপগ্ৰাহী (3D)'),
+    chap: N('Class 10 Science, Chapter 1. Atom level par: bond tootna (energy lagti hai) aur bond banna (energy nikalti hai).', 'Class 10 Science, Chapter 1. At atom level: breaking a bond takes energy, forming a bond releases energy.', 'দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১। পৰমাণু স্তৰত: বন্ধন ভাঙিলে শক্তি লাগে, বন্ধন গঠন হ’লে শক্তি ওলায়।'),
+    prog: N('Progress', 'Progress', 'অগ্ৰগতি'), diag: N('Energy diagram', 'Energy diagram', 'শক্তি চিত্ৰ'),
+    temp: N('Surroundings ka temperature', 'Temperature of the surroundings', 'পৰিৱেশৰ উষ্ণতা'),
+    en: N('Energy', 'Energy', 'শক্তি'), re: N('Reactants', 'Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'Products', 'উৎপাদ'), rp: N('Reaction ki pragati', 'Reaction progress', 'বিক্ৰিয়াৰ অগ্ৰগতি'),
+    drag: N('Ungli se ghumao to model ghoomta hai.', 'Drag with your finger to turn the model.', 'আঙুলিৰে ঘূৰালে মডেল ঘূৰে।')
+  };
+  /* atom: [element, [start x, y], [end x, y], arc?]   bond: [i, j, "b" = always | "s" = only before | "e" = only after] */
+  const RX = [
+    { n: N('Exothermic', 'Exothermic', 'তাপোৎপাদী'), eq: N('CaO + H₂O → Ca(OH)₂ + heat', 'CaO + H₂O → Ca(OH)₂ + heat', 'CaO + H₂O → Ca(OH)₂ + তাপ'), out: 1, t0: 25, t1: 60, cx: -.4,
+      note: N('Quicklime + paani (slaking)', 'Quicklime + water (slaking)', 'কলিচুন + পানী (ছ্লেকিং)'),
+      a: [['Ca', [-1.6, 0], [-.2, 0]], ['O', [-2.5, 0], [-1.1, .3]], ['O', [2.4, .2], [.7, .3]], ['H', [1.8, .7], [-1.4, .8], 1], ['H', [2.9, .7], [1, .8]]],
+      b: [[0, 1, 'b'], [2, 3, 's'], [2, 4, 'b'], [0, 2, 'e'], [1, 3, 'e']],
+      cap: [N('CaO aur H₂O (reactants)', 'CaO and H₂O (reactants)', 'CaO আৰু H₂O (বিক্ৰিয়ক)'), N('H₂O ka ek H, CaO ke O ki taraf ja raha hai', 'One H of H₂O moves towards the O of CaO', 'H₂O ৰ এটা H, CaO ৰ O ৰ ফাললৈ গৈ আছে'),
+        N('O–Ca aur O–H bond ban rahe hain → Ca(OH)₂', 'O–Ca and O–H bonds form → Ca(OH)₂', 'O–Ca আৰু O–H বন্ধন গঠন হৈ আছে → Ca(OH)₂'),
+        N('Bond banne me nikli energy tootne me lagi se zyada → heat bahar, temp badha', 'Energy released by forming bonds is more than energy used to break bonds → heat goes out, temperature rises', 'বন্ধন গঠনত নিৰ্গত শক্তি ভাঙিবলৈ লগা শক্তিতকৈ অধিক → তাপ বাহিৰলৈ ওলাল, উষ্ণতা বাঢ়িল')],
+      hd: N('ΔH − (heat bahar)', 'ΔH − (heat out)', 'ΔH − (তাপ বাহিৰলৈ)'), ih: N('Exothermic:', 'Exothermic:', 'তাপোৎপাদী:'),
+      info: N('Naye bonds banne me nikli energy, purane bonds todne me lagi energy se zyada hoti hai. Bachi energy heat ke roop me bahar nikalti hai, isliye temperature badhta hai. Real me kitna badhega wo CaO aur paani ki matra par depend karta hai (yahan ~60°C approx).',
+        'Energy released by forming new bonds is greater than the energy used to break old bonds. The extra energy leaves as heat, so the temperature rises. How much it rises depends on the amount of CaO and water (about 60°C here, approx).',
+        'নতুন বন্ধন গঠনত নিৰ্গত শক্তি পুৰণি বন্ধন ভাঙিবলৈ লগা শক্তিতকৈ অধিক। অতিৰিক্ত শক্তি তাপ হিচাপে ওলাই যায়, সেয়ে উষ্ণতা বাঢ়ে। কিমান বাঢ়িব সেয়া CaO আৰু পানীৰ পৰিমাণৰ ওপৰত নিৰ্ভৰ কৰে (ইয়াত প্ৰায় ৬০°C, আনুমানিক)।') },
+    { n: N('Endothermic', 'Endothermic', 'তাপগ্ৰাহী'), eq: N('Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O', 'Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O', 'Ba(OH)₂ + 2NH₄Cl → BaCl₂ + 2NH₃ + 2H₂O'), out: 0, t0: 25, t1: -20, cx: -1,
+      note: N('Net ionic hissa: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺, Cl⁻ spectator hain, nahi dikhaye)', 'Net ionic part: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺ and Cl⁻ are spectators, not shown)', 'নেট আয়নীয় অংশ: NH₄⁺ + OH⁻ → NH₃ + H₂O (Ba²⁺ আৰু Cl⁻ দৰ্শক, দেখুওৱা হোৱা নাই)'),
+      a: [['N', [-2, 0], [-2.3, .1]], ['H', [-2.45, .45], [-2.8, .55]], ['H', [-2.45, -.45], [-2.8, -.45]], ['H', [-1.55, .45], [-1.85, .55]], ['H', [-1.55, -.45], [-.25, -.5], 1], ['O', [2, 0], [.3, -.1]], ['H', [2.55, 0], [.85, -.5]]],
+      b: [[0, 1, 'b'], [0, 2, 'b'], [0, 3, 'b'], [0, 4, 's'], [5, 6, 'b'], [5, 4, 'e']],
+      cap: [N('NH₄⁺ aur OH⁻ (reactants)', 'NH₄⁺ and OH⁻ (reactants)', 'NH₄⁺ আৰু OH⁻ (বিক্ৰিয়ক)'), N('NH₄⁺ ka ek H, OH⁻ ke O ki taraf ja raha hai', 'One H of NH₄⁺ moves towards the O of OH⁻', 'NH₄⁺ ৰ এটা H, OH⁻ ৰ O ৰ ফাললৈ গৈ আছে'),
+        N('N–H bond tootkar O–H bond ban raha hai → NH₃ + H₂O', 'An N–H bond breaks and an O–H bond forms → NH₃ + H₂O', 'N–H বন্ধন ভাঙি O–H বন্ধন গঠন হৈ আছে → NH₃ + H₂O'),
+        N('Bond todne me zyada energy lagi → surroundings se heat li, temp ghata', 'Breaking bonds took more energy → heat taken from surroundings, temperature falls', 'বন্ধন ভাঙিবলৈ অধিক শক্তি লাগিল → পৰিৱেশৰ পৰা তাপ লোৱা হ’ল, উষ্ণতা কমিল')],
+      hd: N('ΔH + (heat andar)', 'ΔH + (heat in)', 'ΔH + (তাপ ভিতৰলৈ)'), ih: N('Endothermic:', 'Endothermic:', 'তাপগ্ৰাহী:'),
+      info: N('Purane bonds todne me lagi energy, naye bonds banne me nikli energy se zyada hoti hai. Ye fark surroundings se heat andar kheench kar poora hota hai, isliye temperature ghatta hai. Real demo me hydrated Ba(OH)₂·8H₂O use hota hai aur temperature lagbhag −20°C tak gir sakta hai (approx).',
+        'The energy used to break old bonds is more than the energy released by forming new bonds. The gap is filled by pulling heat in from the surroundings, so the temperature falls. A real demo uses hydrated Ba(OH)₂·8H₂O and the temperature can drop to about −20°C (approx).',
+        'পুৰণি বন্ধন ভাঙিবলৈ লগা শক্তি নতুন বন্ধন গঠনত নিৰ্গত শক্তিতকৈ অধিক। এই পাৰ্থক্য পৰিৱেশৰ পৰা তাপ টানি পূৰণ হয়, সেয়ে উষ্ণতা কমে। প্ৰকৃত পৰীক্ষাত হাইড্ৰেটেড Ba(OH)₂·8H₂O ব্যৱহাৰ হয় আৰু উষ্ণতা প্ৰায় −২০°C লৈকে নামিব পাৰে (আনুমানিক)।') }
+  ];
+  let ri = 0, p = 0, P;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut">${esc(t(TX.chap))}</p>
+<div id="tabs"></div><div class="eq" id="eq"></div><p class="mut" id="note" style="text-align:center"></p>
+<canvas class="stage" id="cv" role="img" aria-label="${esc(t(TX.title))}"></canvas><p class="cap" id="cap"></p>
+<label class="rng">${esc(t(TX.prog))}: <b id="pv">0%</b><input id="sl" type="range" min="0" max="1000" value="0"></label>
+<div class="chips"><button class="chip" id="play"></button><button class="chip" id="rs">${esc(t(K.COM.reset))}</button><button class="chip" id="nm" aria-pressed="true">${esc(t(K.COM.names))}</button></div>
+<h3 class="sec">${esc(t(TX.diag))}</h3>
+<svg viewBox="0 0 220 110" class="stage" style="max-width:340px;margin-top:6px" role="img" aria-label="${esc(t(TX.diag))}"><g style="font-size:9px;fill:var(--mut)"><path d="M12 6V100H214" fill="none" stroke="currentColor" stroke-opacity=".45"/><path id="curve" fill="none" stroke="currentColor" stroke-width="2"/><circle id="dot" r="5" style="fill:var(--tx)"/><line id="dh" stroke="currentColor" stroke-dasharray="3 2" stroke-opacity=".6"/><text x="16" y="12">${esc(t(TX.en))}</text><text id="tR" x="18"></text><text id="tP" x="150"></text><text x="214" y="108" text-anchor="end">${esc(t(TX.rp))}</text></g></svg><p class="cap" id="dh2" style="margin-top:2px"></p>
+<h3 class="sec">${esc(t(TX.temp))}</h3><div class="tnum" id="tt"></div><div class="tbar"><i id="mk"></i></div><div class="tscale"><span>−30°C</span><span>25°C</span><span>90°C</span></div>
+<div class="box" id="info"></div><p class="mut" id="leg"></p><p class="mut">${esc(t(TX.drag))}</p>`;
+  const pos = (a) => { const m = sm((p - .25) / .4); return [a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m + (a[3] ? Math.sin(Math.PI * m) * .9 : 0)]; };
+  const st = K.stage($('cv'), {
+    ratio: .66, fit: 4.1, yaw: 0, pitch: .1, sway: .25, anim: ST => !K.low && (p > .5 && p < 1 || !ST.moved),
+    render(ctx, V, ST) {
+      const r = RX[ri], atoms = r.a.map(a => { const q = pos(a); return { x: q[0], y: q[1], z: 0, e: a[0] }; });
+      const bonds = r.b.map(b => ({ a: b[0], b: b[1], o: b[2] === 'b' ? 1 : b[2] === 's' ? 1 - sm((p - .28) / .12) : sm((p - .6) / .12) }));
+      K.draw(ctx, V, atoms, bonds, { names: V.names });
+      if (p > .5 && p < 1) {   // energy particles: orange go out of the cluster, blue come into it
+        const rgb = r.out ? '255,138,61' : '96,165,250';
+        for (let i = 0; i < 14; i++) {
+          const ph = i / 14, ang = i * 2.4, y = -1.3 + (i % 5) * .65, u = (ST.t * .6 + ph) % 1, rr = r.out ? 1 + 2.4 * u : 3.4 - 2.4 * u;
+          const q = K.proj([r.cx + Math.cos(ang) * rr * 1.1, y * .7 + (r.out ? u * .4 : -u * .2), Math.sin(ang) * rr * .6], V), R = Math.max(.5, (Math.sin(Math.PI * u) + .05) * .11 * V.S * q.k);
+          const gr = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, R * 2.2); gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(.45, 'rgba(' + rgb + ',.9)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(q.x, q.y, R * 2.2, 0, 7); ctx.fill();
+        }
+      }
+    }
+  });
+  function setUp() {
+    const r = RX[ri], yR = r.out ? 38 : 74, yP = r.out ? 74 : 38, hp = 12;
+    $('curve').setAttribute('d', 'M12 ' + yR + ' H50 C78 ' + yR + ' 84 ' + hp + ' 110 ' + hp + ' S142 ' + yP + ' 170 ' + yP + ' H210');
+    $('tR').setAttribute('y', yR - 5); $('tR').textContent = t(TX.re); $('tP').setAttribute('y', yP + 12); $('tP').textContent = t(TX.pr);
+    const d = $('dh'); d.setAttribute('x1', 196); d.setAttribute('x2', 196); d.setAttribute('y1', yR); d.setAttribute('y2', yP);
+    $('dh2').textContent = t(r.hd); $('dh2').style.color = r.out ? 'var(--hot)' : 'var(--cold)';
+  }
+  function pose() {
+    const r = RX[ri], T = r.t0 + (r.t1 - r.t0) * sm((p - .45) / .5), c = $('curve'), f = sm((p - .25) / .5), pt = c.getPointAtLength(f * c.getTotalLength());
+    $('dot').setAttribute('cx', pt.x); $('dot').setAttribute('cy', pt.y);
+    $('tt').textContent = Math.round(T) + '°C'; $('tt').style.color = T > 30 ? 'var(--hot)' : T < 20 ? 'var(--cold)' : 'var(--tx)';
+    $('mk').style.left = Math.max(0, Math.min(100, (T + 30) / 120 * 100)) + '%';
+    $('cap').textContent = t(r.cap[p < .25 ? 0 : p < .6 ? 1 : p < .8 ? 2 : 3]); st.setDirty();
+  }
+  P = K.player({ slider: 'sl', value: 'pv', button: 'play', dur: 9, set(v) { p = v; pose(); } });
+  function load(i) {
+    ri = i; const r = RX[i]; P.stop(); setUp(); P.set(0); P.label();
+    $('eq').textContent = t(r.eq); $('note').textContent = t(r.note);
+    $('tabs').innerHTML = K.chips(RX.map((x, k) => [k, esc(t(x.n))]), i, 'k');
+    const col = r.out ? 'var(--hot)' : 'var(--cold)';
+    $('info').innerHTML = `<b style="color:${col}">${esc(t(r.ih))}</b>${esc(t(r.info))}`;
+    const u = []; r.a.forEach(a => { if (u.indexOf(a[0]) < 0) u.push(a[0]); }); $('leg').innerHTML = K.legend(u);
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(+b.dataset.k); });
+  $('rs').onclick = () => { P.stop(); P.set(0); P.label(); };
+  $('nm').onclick = e => { st.names = !st.names; e.currentTarget.setAttribute('aria-pressed', String(st.names)); st.setDirty(); };
+  load(0);
+})();
+</script></body></html>
