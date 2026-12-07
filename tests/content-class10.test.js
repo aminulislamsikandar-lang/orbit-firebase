@@ -31,15 +31,15 @@ t('Assamese text really is Assamese script in the new questions (not an English 
 
 // ---- chapters: locked ones are really "coming soon"; chapter 0 (Revision) works everywhere ----
 const m = course('c10-maths');
-t('Maths: chapters 0..14 are listed (0 = Revision, 1 = Real Numbers ... 14 = Probability)', m.chapters.map(c => c.no).join() === [...Array(15).keys()].join());
-t('Maths: chapters 0 to 4 have questions; the others are locked with no sections', m.chapters.every(c => [0, 1, 2, 3, 4].includes(c.no) ? !c.locked && (c.sections || []).length > 0 : c.locked && !(c.sections || []).length));
+t('Maths: chapters 1..14 are listed (1 = Real Numbers ... 14 = Probability, no Revision section)', m.chapters.map(c => c.no).join() === [...Array(15).keys()].slice(1).join());
+t('Maths: all 14 chapters are open with questions', m.chapters.every(c => !c.locked && (c.sections || []).length > 0));
 t('Science (Assamese): chapters 1-16 are open with their textbook questions', (c => c.chapters.map(h => h.no).join() === '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16' && c.chapters.every(h => !h.locked && allQ({ chapters: [h] }).length > 10) && allQ(c).length === 438)(course('c10-science-as')));
 t('Science (Assamese): every question id of chapters 13-16 carries its own chapter number (sc10c13-... in chapter 13)', course('c10-science-as').chapters.filter(h => h.no >= 13).every(h => allQ({ chapters: [h] }).every(q => q.id.startsWith('sc10c' + h.no + '-'))));
 const lockRule = ch => !(ch.locked || !(ch.sections && ch.sections.length));
 t('Recall can be asked only when the app shows a chapter open: the lock rule and RECALL.isReady agree on every chapter of every course', QUIZ.courses.every(c => c.chapters.every(ch => RECALL.isReady(ch) === lockRule(ch))));
-const h0 = RECALL.findChapter(QUIZ, 'c10-maths', 0), h0s = RECALL.findChapter(QUIZ, 'c10-maths', '0');
-t('chapter number 0 is found (not treated as "missing"), as a number or a string', !!h0 && !!h0s && h0.ch.no === 0 && RECALL.isReady(h0.ch));
-t('a locked chapter is found but refused', (h => !!h && !RECALL.isReady(h.ch))(RECALL.findChapter(QUIZ, 'c10-maths', 5)));
+const h0 = RECALL.findChapter(QUIZ, 'c10-maths', 1), h0s = RECALL.findChapter(QUIZ, 'c10-maths', '1');
+t('a chapter is found by its number, as a number or a string', !!h0 && !!h0s && h0.ch.no === 1 && RECALL.isReady(h0.ch));
+t('a locked chapter is found but refused', (h => !!h && !RECALL.isReady(h.ch))(RECALL.findChapter(QUIZ, 'c10-social', 7)));
 
 // ---- app: catalog, chapter-0 handling ----
 const idx = read('public/index.html');

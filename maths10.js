@@ -1,12 +1,22 @@
 // Class 10 Mathematics, SEBA, Assamese medium (NCERT-based). Question ids start with m10c<chapter>- so they never clash with other courses.
 // Question text is in Assamese. `context` on a chapter is hidden from students and only sent to the AI (notes and answer keys, in English).
-// Chapter no 0 is the Revision section at the start of the book (R-1 to R-5); the app shows it with an R badge.
 // Chapters with `locked: true` (and no sections) show a lock in the index until their questions are added.
 // Chapter list and Chapter 1 sections follow the textbook contents page (14 chapters; 1.2 Fundamental Theorem of Arithmetic, 1.3 Revisiting irrational numbers).
 // NOTE: Chapter 1 question wording was written from the standard NCERT exercises; check it against textbook pages 13-27.
+// NOTE: Chapter 5 (Arithmetic Progressions) wording was written from the standard NCERT exercises 5.1-5.4 plus 6 extra practice questions of our own. Ex 5.2 was checked against the SEBA chapter PDF (Mathematics Chapter 5.pdf): it has 20 questions, so Q8 (50-term AP) was added; its id m10c5-b20 is out of order on purpose so saved answers stay on the right questions.
+// NOTE: Chapter 6 (Triangles) wording was written from the standard NCERT exercises 6.1-6.5 plus 6 extra practice questions of our own. Figures are described in words. Left out until the textbook figures are added: Ex 6.1 Q3, Ex 6.3 Q1 and Q4. Optional Ex 6.6 was added later (from the standard NCERT exercise; not checked against the SEBA PDF).
+// NOTE: Chapter 7 (Coordinate Geometry) wording was written from the standard NCERT exercises 7.1-7.3 plus 6 extra practice questions of our own. Ex 7.3 (area of a triangle) is not in the rationalised NCERT, so remove it if the SEBA book does not have it. Optional Ex 7.4 was added later (Q5 is left out because it needs the figure).
+// NOTE: Chapter 8 (Introduction to Trigonometry) wording was written from the standard NCERT exercises 8.1-8.4 plus 6 extra practice questions of our own; check it against the textbook.
+// NOTE: Chapter 9 (Some Applications of Trigonometry) wording was written from the standard NCERT Exercise 9.1 plus 6 extra practice questions of our own; word problems are written in full so no figure is needed. Check it against the textbook.
+// NOTE: Chapter 10 (Circles) wording was written from the standard NCERT exercises 10.1 and 10.2 plus 6 extra practice questions of our own; figures are described in words. Check it against the textbook.
+// NOTE: Chapter 11 (Areas Related to Circles) wording was written from the standard rationalised NCERT exercises 11.1 (sectors and segments) and 11.2 (combinations of figures) plus 6 extra practice questions of our own. Ex 11.2 Q4 and Q9 are left out because they depend on a figure; the shaded regions of the other figure questions are described in words. The old review exercise on the circle is not included. Check it against the textbook.
+// NOTE: Chapter 12 (Surface Areas and Volumes) wording was written from the standard rationalised NCERT exercises 12.1 to 12.3 (combination of solids, then conversion of solids) plus 6 extra practice questions of our own; the frustum of a cone is not included. Check it against the textbook.
+// NOTE: Chapter 13 (Statistics) wording was written from the standard rationalised NCERT exercises 13.1 (mean), 13.2 (mode) and 13.3 (median) plus 6 extra practice questions of our own; each frequency table is shown as a table with the question. Ex 14.4 (ogives) was added later and checked against the SEBA chapter PDF (Mathematics Chapter 14.pdf), which also confirms 6 questions in Ex 13.2. Check it against the textbook, especially the number of questions in Ex 13.2.
+// NOTE: Chapter 14 (Probability) wording was written from the standard NCERT Exercise 14.1 (25 questions) plus 6 extra practice questions of our own; figures are described in words. Check it against the textbook, especially Q22 (it refers to Example 13 of the book).
 const Q = (id, no, text, extra = {}) => ({ id, no, text, ...extra });
 const sec = (title, video, qs) => ({ title, questions: qs.map(q => ({ video, ...q })) });
 const locked = (no, title) => ({ no, title, locked: true });
+const T = (h1, h2, rows) => ({ head: [h1, h2], rows });   // two-column frequency table shown with a question
 
 module.exports = {
   id: 'c10-maths',
@@ -15,70 +25,6 @@ module.exports = {
   medium: 'Assamese',
   sourceLang: 'Assamese',   // answers are Assamese: the translate menu offers English / Hinglish / Bengali
   chapters: [
-    {
-      no: 0, title: 'পুনৰালোচনা (Revision)', kind: 'Revision',
-      context: `Chapter notes (Revision section at the start of the SEBA Class 10 Maths book: squares and square roots, cubes and cube roots, indices and powers, factorisation, congruence of triangles).
-Squares: a perfect square ends in 0, 1, 4, 5, 6 or 9 only (never 2, 3, 7, 8) and can end only in an even number of zeros. Between n^2 and (n+1)^2 there are 2n natural numbers. Square root by prime factorisation: pair equal prime factors and take one from each pair. To make a number a perfect square multiply by the smallest number that completes the unpaired primes, or divide by the product of the unpaired primes. The square root of a decimal: remove the decimal point, take the root, then place the point (digits after it halve). sqrt(2025) = 45 gives sqrt(20.25) = 4.5.
-Cubes: a number is a perfect cube when every prime in its factorisation appears a multiple of 3 times. To make a perfect cube multiply by the smallest number that brings each prime power up to a multiple of 3, or divide by the primes whose power is above the multiple of 3. The unit digit of a cube follows the unit digit of the number (3 gives 7, 7 gives 3, 2 gives 8, 8 gives 2, 4 gives 4, 9 gives 9).
-Indices: a^m x a^n = a^(m+n); a^m / a^n = a^(m-n); (a^m)^n = a^(mn); a^m x b^m = (ab)^m; a^m / b^m = (a/b)^m; a^0 = 1; a^(-1) = 1/a; (a/b)^(-1) = b/a; (-1)^n = 1 for even n and -1 for odd n. Standard form: K x 10^m with 1 <= K < 10 and m an integer.
-Factorisation: take out the common factor; group terms; use identities a^2 + 2ab + b^2 = (a+b)^2, a^2 - 2ab + b^2 = (a-b)^2, a^2 - b^2 = (a+b)(a-b), x^2 + (a+b)x + ab = (x+a)(x+b) (find two numbers whose product is the constant term and whose sum is the coefficient of x). For ax^2 + bx + c split the middle term using two numbers whose product is ac and sum is b.
-Congruence of triangles: valid rules are SSS, SAS (two sides and the included angle), ASA (two angles and the included side), AAS (two angles and a non-included side) and RHS (right angle, hypotenuse and one side). AAA and SSA (ASS) do not prove congruence. Congruent triangles have equal corresponding sides and angles (CPCT), the same shape and the same size; the symbol for congruent is the sign with an equals bar. To pick the rule, check whether the given equal angles enclose the given equal side (ASA) or not (AAS).
-Answer key (verified). R-1: Q1 units digit of the square: 272 gives 4, 79 gives 1, 400 gives 0, 2637 gives 9. Q2 reason not a perfect square: 1057 ends in 7, 7928 ends in 8, 222 ends in 2 (squares never end in 2, 3, 7, 8), 640 ends in a single zero (a square has an even number of end zeros). Q3 squares: 361, 1369, 2809, 6084. Q4 square roots: 42, 96, 88, 99. Q5 multiply by: 1525 = 5^2 x 61 so 61; 1008 = 2^4 x 3^2 x 7 so 7; 2028 = 2^2 x 3 x 13^2 so 3; 768 = 2^8 x 3 so 3. Q6 divide by: 468 = 2^2 x 3^2 x 13 so 13; 1584 = 2^4 x 3^2 x 11 so 11; 2645 = 5 x 23^2 so 5; 1620 = 2^2 x 3^4 x 5 so 5. Q7 roots: 3.5, 4.9, 12.1, 10.1. Q8 (a) (ii) 169 = 13^2 (b) (i) 19^2 = 361 (c) (ii) 36 (d) (ii) 572 (e) (ii) 4.5.
-R-2: Q1 not perfect cubes: 3757 and 3332 (3375 = 15^3 and 4096 = 16^3 are cubes). Q2 cubes: 6859, 9261, 12167, 19683. Q3 unit digit of the cube: 14 gives 4, 18 gives 2, 13 gives 7, 27 gives 3. Q4 multiply by: 5324 = 2^2 x 11^3 so 2; 3087 = 3^2 x 7^3 so 3; 3125 = 5^5 so 5; 648 = 2^3 x 3^4 so 9. Q5 divide by: 10368 = 2^7 x 3^4 so 6; 2187 = 3^7 so 3; 5000 = 2^3 x 5^4 so 5; 8192 = 2^13 so 2. Q6 cube roots: 11, 12, 13, 14. Q7 (a) (ii) 7 (b) (iii) 343 (c) (iii) 10 (d) (iii) m^3 (e) (iv) 9.
-R-3: Q1 1331; 2000; 32; 1/16. Q2 729 = 3^6; 3125 = 5^5; 3600 = 2^4 x 3^2 x 5^2; 108 x 192 = 2^8 x 3^4 (= 20736). Q3 225; 2^16 = 65536; 1; (8/5)^3 = 512/125. Q4 2^8 = 256 is greater than 8^2 = 64; 2.7 x 10^12 is greater than 1.5 x 10^8. Q5 2^(-3) x (-7)^(-3) = 1/(2 x (-7))^3 = 1/(-14)^3 = -1/2744; (-3)^(-4) x (5/3)^(-4) = 1/((-3)^4) x (3/5)^4 = 1/5^4 = 1/625. Q6 3.43 x 10^6; 7.004 x 10^10; 1.5 x 10^(-7); 1.436 x 10^(-5). Q7 1000100000; 0.00000302. Q8 m = 1. Q9 (a) (iii) (b) (iii) (c) (ii) (d) (iv) (e) (ii).
-R-4: Q1 HCF: 14pq; 4x; 10; x^2 y^2. Q2 4a^2(1 + 2a); 7xy(x - 3y); abc(a + b + c); a^2(a - b^2). Q3 (x + y)(x + 6); (x + 1)(y + 1); 6x(2x - 1)(2y + 1); (z - 7)(1 - xy). Q4 (2x + 3)^2; (5m + 3)^2; (x - 5)^2; (11b - 4c)^2; (3p + 4q)(3p - 4q); (l+m)^2 - (l-m)^2 = 4lm; (x - 15)(x + 2); (y - 9)(y + 4); (4y - 3)(y + 7); 3x^2 (x^2 - 5y)(x^2 + 3y).
-R-5: Q1 (c); Q2 (c) SAS; Q3 (b) SAS; Q4 (b) ASA; Q5 (c); Q6 (a); Q7 (c) ASA (AB lies between angle A and angle B, DE between D and E); Q8 (b) SSS; Q9 (b) congruence; Q10 (d).`,
-      sections: [
-        sec("অনুশীলনী R-1 (Exercise R-1) · বৰ্গ আৰু বৰ্গমূল", "square and square root class 9 revision", [
-          Q("m10c0-r1-1", 1, "তলৰ সংখ্যাকেইটাৰ বৰ্গ সংখ্যাৰ এককৰ স্থান কি হ'ব?", { parts: ["(i) 272", "(ii) 79", "(iii) 400", "(iv) 2637"] }),
-          Q("m10c0-r1-2", 2, "তলৰ সংখ্যাকেইটা পূৰ্ণবৰ্গ নোহোৱাৰ কাৰণ কি?", { parts: ["(i) 1057", "(ii) 7928", "(iii) 222", "(iv) 640"] }),
-          Q("m10c0-r1-3", 3, "তলৰ সংখ্যাকেইটাৰ বৰ্গ কিমান হ'ব?", { parts: ["(i) 19", "(ii) 37", "(iii) 53", "(iv) 78"] }),
-          Q("m10c0-r1-4", 4, "মৌলিক উৎপাদক বিশ্লেষণ পদ্ধতিৰে বৰ্গমূল নিৰ্ণয় কৰা :", { parts: ["(i) 1764", "(ii) 9216", "(iii) 7744", "(iv) 9801"] }),
-          Q("m10c0-r1-5", 5, "তলৰ প্ৰতিটো সংখ্যাৰ বাবে আটাইতকৈ সৰু কি সংখ্যাৰে পূৰণ কৰিলে সংখ্যাটো এটা পূৰ্ণবৰ্গ হ'ব?", { parts: ["(i) 1525", "(ii) 1008", "(iii) 2028", "(iv) 768"] }),
-          Q("m10c0-r1-6", 6, "তলৰ প্ৰতিটো সংখ্যাৰ বাবে আটাইতকৈ সৰু কি সংখ্যাৰে হৰণ কৰিলে সংখ্যাটো এটা পূৰ্ণবৰ্গ সংখ্যা হ'ব?", { parts: ["(i) 468", "(ii) 1584", "(iii) 2645", "(iv) 1620"] }),
-          Q("m10c0-r1-7", 7, "তলৰ দশমিক সংখ্যাবোৰৰ বৰ্গমূল নিৰ্ণয় কৰা।", { parts: ["(i) 12.25", "(ii) 24.01", "(iii) 146.41", "(iv) 102.01"] }),
-          Q("m10c0-r1-8", 8, "", { parts: ["(a) তলৰ কোনটো সংখ্যা অযুগ্ম সংখ্যাৰ বৰ্গ?  (i) 256  (ii) 169  (iii) 546  (iv) 754", "(b) তলৰ কোনটোৰ একক স্থানত 1 থাকিব?  (i) 19²  (ii) 34²  (iii) 18²  (iv) 20²", "(c) 18² আৰু 19² ৰ মাজত কেইটা স্বাভাৱিক সংখ্যা আছে?  (i) 38  (ii) 36  (iii) 42  (iv) 40", "(d) তলৰ কোনটো বৰ্গ সংখ্যা নহয়?  (i) 441  (ii) 572  (iii) 576  (iv) 729", "(e) √2025 = 45 হ'লে √20.25 হ'ব  (i) 45  (ii) 4.5  (iii) 0.45  (iv) 0.045"] })
-        ]),
-        sec("অনুশীলনী R-2 (Exercise R-2) · ঘন আৰু ঘনমূল", "cube and cube root class 9 revision", [
-          Q("m10c0-r2-1", 1, "তলৰ কোনবোৰ সংখ্যা পূৰ্ণঘন নহয়?", { parts: ["(i) 3757", "(ii) 3375", "(iii) 3332", "(iv) 4096"] }),
-          Q("m10c0-r2-2", 2, "তলৰ সংখ্যাকেইটাৰ ঘনফল নিৰ্ণয় কৰা।", { parts: ["(i) 19", "(ii) 21", "(iii) 23", "(iv) 27"] }),
-          Q("m10c0-r2-3", 3, "তলৰ প্ৰতিটো সংখ্যাৰ ঘনৰ একক স্থানৰ অংক কি হ'ব?", { parts: ["(i) 14", "(ii) 18", "(iii) 13", "(iv) 27"] }),
-          Q("m10c0-r2-4", 4, "তলৰ সংখ্যাবোৰ পূৰ্ণঘন হ'বলৈ আটাইতকৈ সৰু কি সংখ্যাৰে পূৰণ কৰিব লাগিব?", { parts: ["(i) 5324", "(ii) 3087", "(iii) 3125", "(iv) 648"] }),
-          Q("m10c0-r2-5", 5, "এটা পূৰ্ণঘন পাবলৈ আটাইতকৈ সৰু কি সংখ্যাৰে তলৰ সংখ্যাকেইটাক হৰণ কৰিব লাগিব?", { parts: ["(i) 10,368", "(ii) 2187", "(iii) 5000", "(iv) 8192"] }),
-          Q("m10c0-r2-6", 6, "নিম্নলিখিত সংখ্যাকেইটাৰ ঘনমূল উলিওৱা।", { parts: ["(i) 1331", "(ii) 1728", "(iii) 2197", "(iv) 2744"] }),
-          Q("m10c0-r2-7", 7, "প্ৰতিটো প্ৰশ্নৰ কাৰণে চাৰিটাকৈ উত্তৰ দিয়া আছে। শুদ্ধ উত্তৰটো লিখা।", { parts: ["(a) 23 ৰ ঘনৰ একক স্থানৰ অংকটো হ'ল—  (i) 6  (ii) 7  (iii) 8  (iv) 9", "(b) তলৰ কোনটো পূৰ্ণ ঘন?  (i) 652  (ii) 933  (iii) 343  (iv) 1002", "(c) ∛1000 ৰ মান  (i) 30  (ii) 100  (iii) 10  (iv) 1000", "(d) যদি m, n ৰ ঘনমূল হয় তেন্তে n ৰ মান হ'ব  (i) √m  (ii) ∛m  (iii) m³  (iv) m²", "(e) ∛8 + ∛27 + ∛64 ৰ মান হ'ব  (i) 6  (ii) 7  (iii) 8  (iv) 9"] })
-        ]),
-        sec("অনুশীলনী R-3 (Exercise R-3) · সূচক আৰু ঘাত", "laws of exponents standard form class 9 revision", [
-          Q("m10c0-r3-1", 1, "মান নিৰ্ণয় কৰা", { parts: ["(i) 11³", "(ii) 2 × 10³", "(iii) (1/2)⁻⁵", "(iv) (-4)⁻²"] }),
-          Q("m10c0-r3-2", 2, "তলৰ প্ৰতিটো সংখ্যাক সিহঁতৰ মৌলিক উৎপাদকৰ ঘাতৰ পূৰণৰূপে প্ৰকাশ কৰা", { parts: ["(i) 729", "(ii) 3125", "(iii) 3600", "(iv) 108 × 192"] }),
-          Q("m10c0-r3-3", 3, "সৰল কৰা :", { parts: ["(i) (-3)² × (-5)²", "(ii) (2³ × 2)⁴", "(iii) 2⁰ × 3⁰ × 4⁰", "(iv) (5/8)⁻⁷ × (8/5)⁻⁴"] }),
-          Q("m10c0-r3-4", 4, "তলৰ সংখ্যাবোৰৰ তুলনা কৰা", { parts: ["(i) 2⁸, 8²", "(ii) 2.7 × 10¹², 1.5 × 10⁸"] }),
-          Q("m10c0-r3-5", 5, "তলৰ ফলাফলবোৰ ধনাত্মক সূচকেৰে প্ৰকাশ কৰা।", { parts: ["(i) 2⁻³ × (-7)⁻³", "(ii) (-3)⁻⁴ × (5/3)⁻⁴"] }),
-          Q("m10c0-r3-6", 6, "তলৰ সংখ্যাবোৰ প্ৰামাণিক ৰূপত প্ৰকাশ কৰা।", { parts: ["(i) 3430,000", "(ii) 70,040,000,000", "(iii) 0.00000015", "(iv) 0.00001436"] }),
-          Q("m10c0-r3-7", 7, "তলৰ সংখ্যাবোৰ সাধাৰণ ৰূপত প্ৰকাশ কৰা।", { parts: ["(i) 1.0001 × 10⁹", "(ii) 3.02 × 10⁻⁶"] }),
-          Q("m10c0-r3-8", 8, "m নিৰ্ণয় কৰা যাতে (-3)^(m+1) × (-3)⁵ = (-3)⁷ হয়"),
-          Q("m10c0-r3-9", 9, "তলৰ প্ৰতিটো প্ৰশ্নৰ কাৰণে চাৰিটা উত্তৰ লিখা আছে। শুদ্ধ উত্তৰটো লিখা।", { parts: ["(a) 3⁻³ ৰ মান হ'ব।  (i) 3³  (ii) 3^(1/3)  (iii) 1/(3³)  (iv) 3 × 3", "(b) (2/3)² ৰ মান হ'ব।  (i) 1/(2 × 3)²  (ii) (2 × 3)⁻²  (iii) (3/2)⁻²  (iv) (3/2)^(1/2)", "(c) (-2/3)⁴ ৰ মান হ'ব।  (i) 8/12  (ii) 16/81  (iii) -16/81  (iv) -8/12", "(d) 0.000064 ৰ প্ৰামাণিক ৰূপটো হ'ল।  (i) 64 × 10⁴  (ii) 64 × 10⁻⁴  (iii) 6.4 × 10⁵  (iv) 6.4 × 10⁻⁵", "(e) 2.03 × 10⁻⁵ ৰ মানটো হ'ব।  (i) 0.203  (ii) 0.0000203  (iii) 203000  (iv) 0.00203"] })
-        ]),
-        sec("অনুশীলনী R-4 (Exercise R-4) · উৎপাদক বিশ্লেষণ", "factorisation algebraic expressions class 9 revision", [
-          Q("m10c0-r4-1", 1, "সাধাৰণ উৎপাদক উলিওৱা", { parts: ["(i) 14pq, 28p²q²", "(ii) 16x³, -4x², 32x", "(iii) 20pq, 30qr, 40rp", "(iv) 3x²y³, 10x³y², 6x²y²z"] }),
-          Q("m10c0-r4-2", 2, "উৎপাদক বিশ্লেষণ কৰা", { parts: ["(i) 4a² + 8a³", "(ii) 7x²y - 21xy²", "(iii) a²bc + ab²c + abc²", "(iv) a³ - a²b²"] }),
-          Q("m10c0-r4-3", 3, "উৎপাদক বিশ্লেষণ কৰা", { parts: ["(i) x² + xy + 6x + 6y", "(ii) xy + x + y + 1", "(iii) 24x²y + 12x² - 12xy - 6x", "(iv) z - 7 + 7xy - xyz"] }),
-          Q("m10c0-r4-4", 4, "উৎপাদকত প্ৰকাশ কৰা :", { parts: ["(i) 4x² + 12x + 9", "(ii) 25m² + 30m + 9", "(iii) x² - 10x + 25", "(iv) 121b² - 88bc + 16c²", "(v) 9p² - 16q²", "(vi) (l + m)² - (l - m)²", "(vii) x² - 13x - 30", "(viii) y² - 5y - 36", "(ix) 4y² + 25y - 21", "(x) 3x⁶ - 6x⁴y - 45x²y²"] })
-        ]),
-        sec("অনুশীলনী R-5 (Exercise R-5) · ত্ৰিভুজৰ সৰ্বাংগসমতা", "congruence of triangles SSS SAS ASA RHS class 9 revision", [
-          Q("m10c0-r5-1", 1, "দুটা ত্ৰিভুজ সৰ্বসম হ'ব যদিহে", { options: ["(a) সিহঁতৰ কালি সমান", "(b) সিহঁতৰ আকৃতি একে কিন্তু আকাৰ বেলেগ হ'ব পাৰে", "(c) সিহঁতৰ সকলো অনুৰূপ বাহু আৰু কোণবোৰ সমান", "(d) কেৱল সিহঁতৰ পৰিসীমা সমান।"] }),
-          Q("m10c0-r5-2", 2, "তলত দিয়া কোনটো সৰ্বসমতাৰ নিয়মমতে মান্য হ'ব?", { options: ["(a) AAA", "(b) SSA", "(c) SAS", "(d) ASS"] }),
-          Q("m10c0-r5-3", 3, "যদি এটা ত্ৰিভুজৰ দুটা বাহু আৰু সিহঁতৰ মধ্যৱৰ্তী কোণ আন এটা ত্ৰিভুজৰ দুটা বাহু আৰু সিহঁতৰ মধ্যৱৰ্তী কোণৰ সমান হয় তেন্তে ত্ৰিভুজ দুটা সৰ্বসম হোৱা চৰ্তটো হ'ব—", { options: ["(a) ASA", "(b) SAS", "(c) AAS", "(d) RHS"] }),
-          Q("m10c0-r5-4", 4, "দুটা কোণ আৰু সিহঁতৰ মধ্যৱৰ্তী বাহু সমান হ'লে কোনটো সৰ্বসমতা চৰ্ত ব্যৱহাৰ হয়?", { options: ["(a) AAS", "(b) ASA", "(c) SAS", "(d) RHS"] }),
-          Q("m10c0-r5-5", 5, "দুটা সমকোণী ত্ৰিভুজ RHS চৰ্তৰ দ্বাৰা সৰ্বসম হ'বলৈ সিহঁতৰ সমান জোখৰ", { options: ["(a) অতিভুজ আৰু এটা সূক্ষ্মকোণ থাকিব", "(b) দুটা সূক্ষ্মকোণ থাকিব", "(c) অতিভুজ আৰু এডাল অনুৰূপ বাহু থাকিব", "(d) আটাইবোৰ বাহু হ'ব।"] }),
-          Q("m10c0-r5-6", 6, "AAS সৰ্বসমতাৰ চৰ্তই বুজাই —", { options: ["(a) দুটা কোণ আৰু এটা বাহু যিটো কোণ দুটাৰ মধ্যৱৰ্তী নহয়।", "(b) দুটা বাহু আৰু এটা কোণ সমান", "(c) তিনিওটা কোণ সমান", "(d) এটা বাহু আৰু এটা কোণ সমান।"] }),
-          Q("m10c0-r5-7", 7, "যদি ∠A = ∠D, ∠B = ∠E আৰু AB = DE তেন্তে ∆ABC ≅ ∆DEF ৰ চৰ্ত হ'ব—", { options: ["(a) SAS", "(b) AAS", "(c) ASA", "(d) RHS"] }),
-          Q("m10c0-r5-8", 8, "∆ABC আৰু ∆PQR ৰ AB = PQ, BC = QR আৰু AC = PR হ'লে ত্ৰিভুজ দুটা সৰ্বসম হোৱাৰ চৰ্ত হ'ব—", { options: ["(a) ASA", "(b) SSS", "(c) SAS", "(d) RHS"] }),
-          Q("m10c0-r5-9", 9, "≅ চিহ্নটোৱে কি বুজায় ?", { options: ["(a) সদৃশতা", "(b) সৰ্বসমতা", "(c) সমান্তৰাল", "(d) লম্ব"] }),
-          Q("m10c0-r5-10", 10, "সৰ্বসম ত্ৰিভুজবোৰত থাকিব —", { options: ["(a) সমান অনুৰূপ বাহু", "(b) সমান অনুৰূপ কোণ", "(c) একে আকৃতি আৰু একে আকাৰ", "(d) এই সকলোবোৰ"] })
-        ])
-      ]
-    },
     {
       no: 1, title: 'বাস্তৱ সংখ্যা (Real Numbers)', kind: 'Number System',
       context: `Chapter notes (Class 10 Real Numbers, SEBA/NCERT current syllabus: the Fundamental Theorem of Arithmetic and irrational numbers).
@@ -217,15 +163,561 @@ Ex 4.4: Q1 (i) no real roots (ii) 2/sqrt3 twice (iii) (3 ± sqrt3)/2 (iv) 1/3 tw
         ])
       ]
     },
-    locked(5, 'সমান্তৰ প্ৰগতি (Arithmetic Progressions)'),
-    locked(6, 'ত্ৰিভুজ (Triangles)'),
-    locked(7, 'স্থানাংক জ্যামিতি (Coordinate Geometry)'),
-    locked(8, 'ত্ৰিকোণমিতিৰ পৰিচয় (Introduction to Trigonometry)'),
-    locked(9, 'ত্ৰিকোণমিতিৰ কিছুমান প্ৰয়োগ (Some Applications of Trigonometry)'),
-    locked(10, 'বৃত্ত (Circles)'),
-    locked(11, 'বৃত্ত সম্বন্ধীয় কালি (Areas Related to Circles)'),
-    locked(12, 'পৃষ্ঠকালি আৰু আয়তন (Surface Areas and Volumes)'),
-    locked(13, 'পৰিসংখ্যা (Statistics)'),
-    locked(14, 'সম্ভাৱিতা (Probability)')
+    {
+      no: 5, title: "সমান্তৰ প্ৰগতি (Arithmetic Progressions)", kind: 'Algebra',
+      context: `Chapter notes (Class 10 Arithmetic Progressions, SEBA Assamese medium). Answer in simple Assamese and show every step.
+AP: a, a + d, a + 2d, ... with first term a and common difference d (d = a2 - a1 = a3 - a2 ...). nth term an = a + (n - 1)d. Last term l: n = (l - a)/d + 1. Sum of first n terms Sn = n/2 [2a + (n - 1)d] = n/2 (a + l). Also an = Sn - S(n-1). Three numbers x, y, z are in AP when 2y = x + z. Check each case: a list is an AP only if every difference is the same. An answer for n must be a positive whole number, reject negative or fractional n.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 5.1: Q1 (i) AP, d = 8 (ii) not AP (iii) AP, d = 50 (iv) not AP. Q2 (i) 10, 20, 30, 40 (ii) -2, -2, -2, -2 (iii) 4, 1, -2, -5 (iv) -1, -1/2, 0, 1/2 (v) -1.25, -1.50, -1.75, -2.00. Q3 (i) 3, d = -2 (ii) -5, 4 (iii) 1/3, 4/3 (iv) 0.6, 1.1. Q4 AP: (ii) d = 1/2, then 4, 9/2, 5 (iii) d = -2, then -9.2, -11.2, -13.2 (iv) d = 4, then 6, 10, 14 (v) d = sqrt2, then 3 + 4sqrt2, 3 + 5sqrt2, 3 + 6sqrt2 (vii) d = -4, then -16, -20, -24 (viii) d = 0, then -1/2 three times (x) d = a, then 5a, 6a, 7a (xii) d = sqrt2, then sqrt50, sqrt72, sqrt98 (xv) d = 24, then 97, 121, 145. Not AP: (i), (vi), (ix), (xi), (xiii), (xiv).
+Ex 5.2: Q1 (i) a8 = 28 (ii) d = 2 (iii) a = 46 (iv) n = 10 (v) a105 = 3.5. Q2 (i) C (-77) (ii) B (22). Q3 (i) 14 (ii) 18, 8 (iii) 6.5, 8 (iv) -2, 0, 2, 4 (v) 58, 18, -2. Q4 16th. Q5 (i) 34 (ii) 27. Q6 no, as (n - 1) = 161/3 is not whole. Q7 178. Q8 64 (50 terms, so 3rd term 12 and 50th term 106 give d = 2, a = 8). Q9 5th term. Q10 d = 1. Q11 65th. Q12 100. Q13 128. Q14 60. Q15 n = 13. Q16 4, 10, 16, ... Q17 158. Q18 -13, -8, -3. Q19 2005. Q20 n = 10.
+Ex 5.3: Q1 (i) 245 (ii) -180 (iii) 5505 (iv) 33/20. Q2 (i) 1046.5 (ii) 286 (iii) -8930. Q3 (i) n = 16, S = 440 (ii) d = 7/3, S13 = 273 (iii) a = 4, S12 = 246 (iv) d = -1, a10 = 8 (v) a = -35/3, a9 = 85/3 (vi) n = 5, a5 = 34 (vii) n = 6, d = 54/5 (viii) n = 7, a = -8 (reject n = -2) (ix) d = 6 (x) a = 4. Q4 12 terms (reject n = -53/4). Q5 n = 16, d = 8/3. Q6 n = 38, S = 6973. Q7 1661. Q8 5610. Q9 Sn = n^2. Q10 (i) d = 4, S15 = 525 (ii) d = -5, S15 = -465. Q11 a1 = 3, S2 = 4, a2 = 1, a3 = -1, a10 = -15, an = 5 - 2n. Q12 4920. Q13 960. Q14 625. Q15 Rs 27750. Q16 160, 140, 120, 100, 80, 60, 40. Q17 234 trees. Q18 143 cm. Q19 16 rows, 5 logs in the top row (reject 25 rows). Q20 370 m.
+Ex 5.4 (optional): Q1 32nd term (-3). Q2 76 or 20. Q3 385 cm. Q4 x = 35. Q5 750 cubic metres.
+Extra practice: E1 b. E2 d. E3 b (k = 3). E4 b (d = 6). E5 a. E6 79.`,
+      sections: [
+        sec('অনুশীলনী 5.1 (Exercise 5.1)', 'arithmetic progression introduction common difference class 10', [
+          Q('m10c5-a1', 1, "তলৰ কোনবোৰ পৰিস্থিতিত জড়িত সংখ্যাবোৰৰ তালিকাই এটা সমান্তৰ প্ৰগতি গঠন কৰে আৰু কিয়?", { parts: ["(i) এখন টেক্সীৰ ভাড়া প্ৰথম কিলোমিটাৰৰ বাবে 15 টকা আৰু প্ৰত্যেক অতিৰিক্ত কিলোমিটাৰৰ বাবে 8 টকা। প্ৰতি কিলোমিটাৰৰ শেষত হোৱা ভাড়া।", "(ii) এটা চিলিণ্ডাৰত থকা বায়ুৰ পৰিমাণ, যেতিয়া এটা শূন্যকৰণ পাম্পে প্ৰতিবাৰতে চিলিণ্ডাৰত থকা বাকী বায়ুৰ 1/4 অংশ উলিয়াই নিয়ে।", "(iii) এটা কুঁৱা খান্দোতে প্ৰতি মিটাৰ খন্দাৰ পিছত হোৱা খৰচ, যেতিয়া প্ৰথম মিটাৰৰ বাবে 150 টকা আৰু তাৰ পিছৰ প্ৰতি মিটাৰৰ বাবে 50 টকাকৈ বৃদ্ধি হয়।", "(iv) প্ৰতি বছৰৰ শেষত বেংকৰ হিচাপত থকা ধন, যেতিয়া 10000 টকা বছৰি 8% চক্ৰবৃদ্ধি সুতত জমা কৰা হয়।"] }),
+          Q('m10c5-a2', 2, "তলত প্ৰথম পদ a আৰু সাধাৰণ অন্তৰ d দিয়া আছে। সমান্তৰ প্ৰগতিটোৰ প্ৰথম চাৰিটা পদ লিখা :", { parts: ["(i) a = 10, d = 10", "(ii) a = –2, d = 0", "(iii) a = 4, d = –3", "(iv) a = –1, d = 1/2", "(v) a = –1.25, d = –0.25"] }),
+          Q('m10c5-a3', 3, "তলৰ সমান্তৰ প্ৰগতিবোৰৰ প্ৰথম পদ আৰু সাধাৰণ অন্তৰ লিখা :", { parts: ["(i) 3, 1, –1, –3, …", "(ii) –5, –1, 3, 7, …", "(iii) 1/3, 5/3, 9/3, 13/3, …", "(iv) 0.6, 1.7, 2.8, 3.9, …"] }),
+          Q('m10c5-a4', 4, "তলৰ কোনবোৰ সমান্তৰ প্ৰগতি? যদি সমান্তৰ প্ৰগতি হয়, তেন্তে সাধাৰণ অন্তৰ d উলিওৱা আৰু তিনিটা পদ লিখা :", { parts: ["(i) 2, 4, 8, 16, …", "(ii) 2, 5/2, 3, 7/2, …", "(iii) –1.2, –3.2, –5.2, –7.2, …", "(iv) –10, –6, –2, 2, …", "(v) 3, 3 + √2, 3 + 2√2, 3 + 3√2, …", "(vi) 0.2, 0.22, 0.222, 0.2222, …", "(vii) 0, –4, –8, –12, …", "(viii) –1/2, –1/2, –1/2, –1/2, …", "(ix) 1, 3, 9, 27, …", "(x) a, 2a, 3a, 4a, …", "(xi) a, a², a³, a⁴, …", "(xii) √2, √8, √18, √32, …", "(xiii) √3, √6, √9, √12, …", "(xiv) 1², 3², 5², 7², …", "(xv) 1², 5², 7², 73, …"] })
+        ]),
+        sec('অনুশীলনী 5.2 (Exercise 5.2)', 'nth term of arithmetic progression class 10', [
+          Q('m10c5-b1', 1, "তলৰ তালিকাখনত থকা খালী ঠাইবোৰ পূৰণ কৰা, য'ত a হৈছে প্ৰথম পদ, d সাধাৰণ অন্তৰ আৰু aₙ সমান্তৰ প্ৰগতিটোৰ n তম পদ :", { parts: ["(i) a = 7, d = 3, n = 8, aₙ = ?", "(ii) a = –18, d = ?, n = 10, aₙ = 0", "(iii) a = ?, d = –3, n = 18, aₙ = –5", "(iv) a = –18.9, d = 2.5, n = ?, aₙ = 3.6", "(v) a = 3.5, d = 0, n = 105, aₙ = ?"] }),
+          Q('m10c5-b2', 2, "তলৰ প্ৰশ্নবোৰত শুদ্ধ উত্তৰটো বাছি উলিওৱা আৰু যুক্তি দিয়া :", { parts: ["(i) 10, 7, 4, … সমান্তৰ প্ৰগতিটোৰ 30 তম পদ হ'ল", "(ii) –3, –1/2, 2, … সমান্তৰ প্ৰগতিটোৰ 11 তম পদ হ'ল"], options: ["(i) (a) 97  (b) 77  (c) –77  (d) –87", "(ii) (a) 28  (b) 22  (c) –38  (d) –48½"] }),
+          Q('m10c5-b3', 3, "তলৰ সমান্তৰ প্ৰগতিবোৰত বাকচৰ ভিতৰৰ বিলুপ্ত পদবোৰ উলিওৱা :", { parts: ["(i) 2, □, 26", "(ii) □, 13, □, 3", "(iii) 5, □, □, 9½", "(iv) –4, □, □, □, □, 6", "(v) □, 38, □, □, □, –22"] }),
+          Q('m10c5-b4', 4, "3, 8, 13, 18, … সমান্তৰ প্ৰগতিটোৰ কোনটো পদ 78?"),
+          Q('m10c5-b5', 5, "তলৰ প্ৰতিটো সমান্তৰ প্ৰগতিত কেইটা পদ আছে উলিওৱা :", { parts: ["(i) 7, 13, 19, …, 205", "(ii) 18, 15½, 13, …, –47"] }),
+          Q('m10c5-b6', 6, "11, 8, 5, 2, … সমান্তৰ প্ৰগতিটোৰ এটা পদ –150 হয়নে পৰীক্ষা কৰা।"),
+          Q('m10c5-b7', 7, "এটা সমান্তৰ প্ৰগতিৰ 11 তম পদ 38 আৰু 16 তম পদ 73 হ'লে ইয়াৰ 31 তম পদ উলিওৱা।"),
+          Q('m10c5-b20', 8, "এটা সমান্তৰ প্ৰগতিত 50 টা পদ আছে, যাৰ তৃতীয় পদ 12 আৰু শেষ পদ 106। প্ৰগতিটোৰ 29 তম পদ উলিওৱা।"),
+          Q('m10c5-b8', 9, "এটা সমান্তৰ প্ৰগতিৰ তৃতীয় আৰু নৱম পদ ক্ৰমে 4 আৰু –8 হ'লে, ইয়াৰ কোনটো পদ শূন্য হ'ব?"),
+          Q('m10c5-b9', 10, "এটা সমান্তৰ প্ৰগতিৰ 17 তম পদ ইয়াৰ 10 তম পদতকৈ 7 বেছি। ইয়াৰ সাধাৰণ অন্তৰ উলিওৱা।"),
+          Q('m10c5-b10', 11, "3, 15, 27, 39, … সমান্তৰ প্ৰগতিটোৰ কোনটো পদ ইয়াৰ 54 তম পদতকৈ 132 বেছি হ'ব?"),
+          Q('m10c5-b11', 12, "দুটা সমান্তৰ প্ৰগতিৰ সাধাৰণ অন্তৰ একে। সিহঁতৰ 100 তম পদৰ পাৰ্থক্য 100 হ'লে, 1000 তম পদৰ পাৰ্থক্য কিমান হ'ব?"),
+          Q('m10c5-b12', 13, "তিনি অংকীয়া কিমানটা সংখ্যা 7 ৰে বিভাজ্য?"),
+          Q('m10c5-b13', 14, "10 আৰু 250 ৰ মাজত 4 ৰ কিমানটা গুণিতক আছে?"),
+          Q('m10c5-b14', 15, "63, 65, 67, … আৰু 3, 10, 17, … এই দুটা সমান্তৰ প্ৰগতিৰ n তম পদ n ৰ কি মানৰ বাবে সমান হ'ব?"),
+          Q('m10c5-b15', 16, "যি সমান্তৰ প্ৰগতিৰ তৃতীয় পদ 16 আৰু 7 ম পদ 5 ম পদতকৈ 12 বেছি, সেই সমান্তৰ প্ৰগতিটো উলিওৱা।"),
+          Q('m10c5-b16', 17, "3, 8, 13, …, 253 সমান্তৰ প্ৰগতিটোৰ শেষৰ পৰা 20 তম পদ উলিওৱা।"),
+          Q('m10c5-b17', 18, "এটা সমান্তৰ প্ৰগতিৰ 4 ৰ্থ আৰু 8 ম পদৰ সমষ্টি 24 আৰু 6 ষ্ঠ আৰু 10 ম পদৰ সমষ্টি 44। প্ৰগতিটোৰ প্ৰথম তিনিটা পদ উলিওৱা।"),
+          Q('m10c5-b18', 19, "সুব্বা ৰাওয়ে 1995 চনত বছৰি 5000 টকা দৰমহাত চাকৰি আৰম্ভ কৰিছিল আৰু প্ৰতি বছৰে 200 টকাকৈ দৰমহা বৃদ্ধি পাইছিল। কোনটো বছৰত তেওঁৰ দৰমহা 7000 টকা হৈছিল?"),
+          Q('m10c5-b19', 20, "ৰামকলীয়ে বছৰৰ প্ৰথম সপ্তাহত 5 টকা সঞ্চয় কৰিছিল আৰু তাৰ পিছত প্ৰতি সপ্তাহত সঞ্চয় 1.75 টকাকৈ বৃদ্ধি কৰিছিল। যদি n তম সপ্তাহত তেওঁৰ সঞ্চয় 20.75 টকা হয়, তেন্তে n উলিওৱা।")
+        ]),
+        sec('অনুশীলনী 5.3 (Exercise 5.3)', 'sum of first n terms arithmetic progression class 10', [
+          Q('m10c5-c1', 1, "তলৰ সমান্তৰ প্ৰগতিবোৰৰ সমষ্টি উলিওৱা :", { parts: ["(i) 2, 7, 12, …, 10 টা পদলৈ", "(ii) –37, –33, –29, …, 12 টা পদলৈ", "(iii) 0.6, 1.7, 2.8, …, 100 টা পদলৈ", "(iv) 1/15, 1/12, 1/10, …, 11 টা পদলৈ"] }),
+          Q('m10c5-c2', 2, "তলৰ সমষ্টিবোৰ উলিওৱা :", { parts: ["(i) 7 + 10½ + 14 + … + 84", "(ii) 34 + 32 + 30 + … + 10", "(iii) –5 + (–8) + (–11) + … + (–230)"] }),
+          Q('m10c5-c3', 3, "এটা সমান্তৰ প্ৰগতিত :", { parts: ["(i) a = 5, d = 3, aₙ = 50 হ'লে n আৰু Sₙ উলিওৱা।", "(ii) a = 7, a₁₃ = 35 হ'লে d আৰু S₁₃ উলিওৱা।", "(iii) a₁₂ = 37, d = 3 হ'লে a আৰু S₁₂ উলিওৱা।", "(iv) a₃ = 15, S₁₀ = 125 হ'লে d আৰু a₁₀ উলিওৱা।", "(v) d = 5, S₉ = 75 হ'লে a আৰু a₉ উলিওৱা।", "(vi) a = 2, d = 8, Sₙ = 90 হ'লে n আৰু aₙ উলিওৱা।", "(vii) a = 8, aₙ = 62, Sₙ = 210 হ'লে n আৰু d উলিওৱা।", "(viii) aₙ = 4, d = 2, Sₙ = –14 হ'লে n আৰু a উলিওৱা।", "(ix) a = 3, n = 8, S = 192 হ'লে d উলিওৱা।", "(x) l = 28, S = 144 আৰু মুঠ পদ সংখ্যা 9 হ'লে a উলিওৱা।"] }),
+          Q('m10c5-c4', 4, "9, 17, 25, … সমান্তৰ প্ৰগতিটোৰ কিমানটা পদ ল'লে সমষ্টি 636 হ'ব?"),
+          Q('m10c5-c5', 5, "এটা সমান্তৰ প্ৰগতিৰ প্ৰথম পদ 5, শেষ পদ 45 আৰু সমষ্টি 400। পদৰ সংখ্যা আৰু সাধাৰণ অন্তৰ উলিওৱা।"),
+          Q('m10c5-c6', 6, "এটা সমান্তৰ প্ৰগতিৰ প্ৰথম আৰু শেষ পদ ক্ৰমে 17 আৰু 350। যদি সাধাৰণ অন্তৰ 9 হয়, তেন্তে প্ৰগতিটোত কিমানটা পদ আছে আৰু সিহঁতৰ সমষ্টি কিমান?"),
+          Q('m10c5-c7', 7, "যি সমান্তৰ প্ৰগতিৰ d = 7 আৰু 22 তম পদ 149, সেই প্ৰগতিটোৰ প্ৰথম 22 টা পদৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-c8', 8, "এটা সমান্তৰ প্ৰগতিৰ দ্বিতীয় আৰু তৃতীয় পদ ক্ৰমে 14 আৰু 18। ইয়াৰ প্ৰথম 51 টা পদৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-c9', 9, "এটা সমান্তৰ প্ৰগতিৰ প্ৰথম 7 টা পদৰ সমষ্টি 49 আৰু প্ৰথম 17 টা পদৰ সমষ্টি 289 হ'লে, প্ৰথম n সংখ্যক পদৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-c10', 10, "প্ৰমাণ কৰা যে a₁, a₂, …, aₙ, … এটা সমান্তৰ প্ৰগতি গঠন কৰে, য'ত aₙ তলত দিয়াৰ দৰে সংজ্ঞাবদ্ধ। প্ৰতিটো ক্ষেত্ৰতে প্ৰথম 15 টা পদৰ সমষ্টিও উলিওৱা :", { parts: ["(i) aₙ = 3 + 4n", "(ii) aₙ = 9 – 5n"] }),
+          Q('m10c5-c11', 11, "যদি এটা সমান্তৰ প্ৰগতিৰ প্ৰথম n সংখ্যক পদৰ সমষ্টি 4n – n² হয়, তেন্তে প্ৰথম পদ (অৰ্থাৎ S₁) কিমান? প্ৰথম দুটা পদৰ সমষ্টি কিমান? দ্বিতীয় পদ কিমান? একেদৰে তৃতীয়, দশম আৰু n তম পদ উলিওৱা।"),
+          Q('m10c5-c12', 12, "6 ৰে বিভাজ্য প্ৰথম 40 টা ধনাত্মক অখণ্ড সংখ্যাৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-c13', 13, "8 ৰ প্ৰথম 15 টা গুণিতকৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-c14', 14, "0 আৰু 50 ৰ মাজৰ অযুগ্ম সংখ্যাবোৰৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-c15', 15, "এটা নিৰ্মাণ কামৰ চুক্তিত নিৰ্দিষ্ট তাৰিখৰ পিছত কাম শেষ কৰাত পলম হ'লে জৰিমনাৰ ব্যৱস্থা আছে। প্ৰথম দিনৰ বাবে 200 টকা, দ্বিতীয় দিনৰ বাবে 250 টকা, তৃতীয় দিনৰ বাবে 300 টকা, আদি; অৰ্থাৎ প্ৰতিটো দিনৰ জৰিমনা আগৰ দিনতকৈ 50 টকাকৈ বেছি। যদি ঠিকাদাৰে কামটো 30 দিন পলমকৈ শেষ কৰে, তেন্তে তেওঁ কিমান টকা জৰিমনা দিব লাগিব?"),
+          Q('m10c5-c16', 16, "এখন বিদ্যালয়ৰ সাতজন ছাত্ৰ-ছাত্ৰীক সামগ্ৰিক শৈক্ষিক কৃতিত্বৰ বাবে নগদ বঁটা দিবলৈ 700 টকা ব্যৱহাৰ কৰিব লাগে। যদি প্ৰতিটো বঁটা ইয়াৰ আগৰ বঁটাতকৈ 20 টকা কম হয়, তেন্তে প্ৰতিটো বঁটাৰ মান উলিওৱা।"),
+          Q('m10c5-c17', 17, "এখন বিদ্যালয়ত বায়ু প্ৰদূষণ কমাবলৈ ছাত্ৰ-ছাত্ৰীয়ে বিদ্যালয়ৰ ভিতৰত আৰু চাৰিওফালে গছ ৰোপণৰ সিদ্ধান্ত ল'লে। সিদ্ধান্ত হ'ল যে প্ৰতিটো শ্ৰেণীৰ প্ৰতিটো শাখাই সেই শ্ৰেণীৰ সংখ্যাৰ সমান গছ ৰুব, যেনে প্ৰথম শ্ৰেণীৰ এটা শাখাই 1 টা গছ, দ্বিতীয় শ্ৰেণীৰ এটা শাখাই 2 টা গছ ৰুব, আৰু এনেকৈ দ্বাদশ শ্ৰেণীলৈকে। প্ৰতিটো শ্ৰেণীত তিনিটাকৈ শাখা আছে। ছাত্ৰ-ছাত্ৰীয়ে মুঠ কিমানটা গছ ৰুব?"),
+          Q('m10c5-c18', 18, "A আৰু B কেন্দ্ৰ পৰ্যায়ক্ৰমে লৈ, A ৰ পৰা আৰম্ভ কৰি, 0.5 ছে.মি., 1.0 ছে.মি., 1.5 ছে.মি., 2.0 ছে.মি., … ব্যাসাৰ্ধৰ ক্ৰমিক অৰ্ধবৃত্তৰে এটা সৰ্পিল গঠন কৰা হৈছে। ক্ৰমিক তেৰটা অৰ্ধবৃত্তেৰে গঠিত সৰ্পিলটোৰ মুঠ দীঘ কিমান? (π = 22/7 লোৱা)"),
+          Q('m10c5-c19', 19, "200 টা কাঠৰ গুড়ি তলত দিয়া ধৰণে থপ খুওৱা হৈছে : তলৰ শাৰীত 20 টা, তাৰ পিছৰ শাৰীত 19 টা, তাৰ পিছৰ শাৰীত 18 টা, আৰু এনেকৈ। 200 টা গুড়ি কিমান শাৰীত আছে আৰু ওপৰৰ শাৰীত কিমানটা গুড়ি আছে?"),
+          Q('m10c5-c20', 20, "এটা আলু দৌৰত, আৰম্ভণি বিন্দুত এটা বাল্টি ৰখা আছে, যিটো প্ৰথম আলুৰ পৰা 5 মিটাৰ দূৰত। আনবোৰ আলু এটা সৰল ৰেখাত 3 মিটাৰ ব্যৱধানত ৰখা আছে। ৰেখাডালত দহটা আলু আছে। এজন প্ৰতিযোগীয়ে বাল্টিৰ পৰা আৰম্ভ কৰি আটাইতকৈ ওচৰৰ আলুটো তুলি লৈ দৌৰি আহি বাল্টিত পেলায়, তাৰ পিছত দৌৰি গৈ পৰৱৰ্তী আলুটো তুলি আনি বাল্টিত পেলায়, আৰু সকলো আলু বাল্টিত নোপোৱালৈকে একেদৰে চলাই থাকে। প্ৰতিযোগীজনে মুঠ কিমান দূৰত্ব দৌৰিব লাগিব?")
+        ]),
+        sec('অনুশীলনী 5.4 (Exercise 5.4, ঐচ্ছিক)', 'arithmetic progression word problems class 10', [
+          Q('m10c5-d1', 1, "121, 117, 113, … সমান্তৰ প্ৰগতিটোৰ কোনটো পদ প্ৰথম ঋণাত্মক পদ হ'ব?"),
+          Q('m10c5-d2', 2, "এটা সমান্তৰ প্ৰগতিৰ তৃতীয় আৰু সপ্তম পদৰ সমষ্টি 6 আৰু সিহঁতৰ পূৰণফল 8। প্ৰগতিটোৰ প্ৰথম ষোল্লটা পদৰ সমষ্টি উলিওৱা।"),
+          Q('m10c5-d3', 3, "এখন জখলাৰ ডাঙৰ-সৰু পাতবোৰ (ৰাংচ) 25 ছে.মি. ব্যৱধানত আছে। পাতবোৰৰ দীঘ তলৰ পৰা ওপৰলৈ সমানে সমানে কমি গৈছে, তলৰ পাতডালৰ দীঘ 45 ছে.মি. আৰু ওপৰৰ পাতডালৰ দীঘ 25 ছে.মি.। যদি ওপৰৰ আৰু তলৰ পাতৰ মাজৰ দূৰত্ব 2½ মিটাৰ হয়, তেন্তে পাতবোৰ বনাবলৈ কিমান দীঘ কাঠ লাগিব?"),
+          Q('m10c5-d4', 4, "এশাৰী ঘৰৰ নম্বৰ 1 ৰ পৰা 49 লৈ ক্ৰমিকভাৱে দিয়া হৈছে। দেখুওৱা যে x ৰ এনে এটা মান আছে যাতে x নম্বৰ ঘৰৰ আগৰ ঘৰবোৰৰ নম্বৰৰ সমষ্টি x নম্বৰ ঘৰৰ পিছৰ ঘৰবোৰৰ নম্বৰৰ সমষ্টিৰ সমান হয়। x ৰ মান উলিওৱা।"),
+          Q('m10c5-d5', 5, "এখন ফুটবল খেলপথাৰৰ এটা সৰু টাৰেচত 15 টা খুটি (step) আছে, প্ৰতিটোৰ দীঘ 50 মিটাৰ আৰু নিৰ্মাণত নিৰেট কংক্ৰিট ব্যৱহাৰ কৰা হৈছে। প্ৰতিটো খুটিৰ উচ্চতা 1/4 মিটাৰ আৰু প্ৰস্থ 1/2 মিটাৰ। টাৰেচটো নিৰ্মাণ কৰিবলৈ মুঠ কিমান আয়তনৰ কংক্ৰিট লাগিব উলিওৱা।")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'arithmetic progression mcq class 10', [
+          Q('m10c5-e1', 1, "5, 9, 13, … সমান্তৰ প্ৰগতিটোৰ 20 তম পদ হ'ল", { options: ['(a) 76', '(b) 81', '(c) 85', '(d) 77'] }),
+          Q('m10c5-e2', 2, "প্ৰথম 20 টা স্বাভাৱিক সংখ্যাৰ সমষ্টি হ'ল", { options: ['(a) 190', '(b) 200', '(c) 220', '(d) 210'] }),
+          Q('m10c5-e3', 3, "k + 2, 4k – 6, 3k – 2 তিনিটা ক্ৰমিক পদ সমান্তৰ প্ৰগতিত থাকিলে k ৰ মান হ'ল", { options: ['(a) 2', '(b) 3', '(c) –3', '(d) 4'] }),
+          Q('m10c5-e4', 4, "এটা সমান্তৰ প্ৰগতিৰ প্ৰথম n সংখ্যক পদৰ সমষ্টি Sₙ = 3n² + 5n হ'লে ইয়াৰ সাধাৰণ অন্তৰ হ'ল", { options: ['(a) 3', '(b) 6', '(c) 8', '(d) 14'] }),
+          Q('m10c5-e5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : 3, 6, 9, 12, … সমান্তৰ প্ৰগতিটোৰ 10 তম পদ 30।\nযুক্তি (R) : a প্ৰথম পদ আৰু d সাধাৰণ অন্তৰ হ'লে সমান্তৰ প্ৰগতিৰ n তম পদ aₙ = a + (n – 1)d।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c5-e6', 6, "এটা সমান্তৰ প্ৰগতিৰ 5 ম পদ 19 আৰু 12 তম পদ 47 হ'লে ইয়াৰ 20 তম পদ উলিওৱা।")
+        ])
+      ]
+    },
+    {
+      no: 6, title: "ত্ৰিভুজ (Triangles)", kind: 'Geometry',
+      context: `Chapter notes (Class 10 Triangles, SEBA Assamese medium). Answer in simple Assamese. For proofs write Given, To prove, Proof with a reason for every step. Draw the figure described in the question first.
+Key results. Similar figures: same shape, corresponding angles equal and corresponding sides proportional. Criteria: AA (or AAA), SSS, SAS. BPT (Thales): a line parallel to one side of a triangle meets the other two sides in the same ratio, AD/DB = AE/EC; its converse also holds. Areas of similar triangles are in the ratio of the squares of corresponding sides (also of altitudes, medians, perimeters squared). Pythagoras: in a right triangle hypotenuse^2 = sum of squares of the other two sides; the converse holds. If a perpendicular is drawn from the right angle to the hypotenuse, the two triangles formed are similar to each other and to the whole triangle.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 6.1: Q1 (i) similar (ii) similar (iii) equilateral (iv) equal, proportional. Ex 6.2: Q1 (i) EC = 2 cm (ii) AD = 2.4 cm. Q2 (i) no (1.3 is not 1.5) (ii) yes (iii) yes. Q3 use BPT in triangles ABC and ADC, then divide. Q4 BPT twice (DE || AC, DF || AE). Q5, Q6 converse of BPT. Q7 Q8 BPT and its converse. Q9 Q10 draw EF through O parallel to AB and DC; Q10 uses the converse.
+Ex 6.3: Q2 angle DOC = 55, DCO = 55, OAB = 55 degrees. Q3 AA from alternate angles. Q5 AA. Q6 ABE congruent to ACD gives AB = AC, AD = AE, so AD/AB = AE/AC; SAS with the common angle A. Q7 AA in each part (right angles and vertically opposite or common angles). Q8 AA (A = C, and angle ABE = angle CFB by AB || DC). Q9 AA with the common angle A. Q10 angle bisectors halve equal angles, so AA. Q11 AA: angle B = angle C and right angles. Q12, Q14 extend the median to double its length to get a parallelogram and use SSS, then SAS. Q13 AA on triangles CBA and CAD (common angle C). Q15 height = 42 m. Q16 use the similar triangles ABD and PQM.
+Ex 6.4: Q1 BC = 11.2 cm (ratio of areas 64:121 means sides 8:11). Q2 4 : 1. Q3 draw perpendiculars from A and D to BC and use similar right triangles. Q4 ratio of areas 1 gives ratio of sides 1, so SSS congruent. Q5 1 : 4. Q6 ratio of areas = (ratio of sides)^2 = (ratio of medians)^2. Q7 area of equilateral triangle on a side s is (root3/4)s^2; diagonal is root2 times the side, so the area is doubled. Q8 C (4 : 1). Q9 D (16 : 81).
+Ex 6.5: Q1 (i) right, hypotenuse 25 cm (ii) no (iii) no (iv) right, hypotenuse 13 cm. Q2 and Q3 use similar triangles on the altitude to the hypotenuse. Q4 Pythagoras. Q5 converse of Pythagoras. Q6 root3 a. Q7 diagonals of a rhombus bisect each other at right angles. Q8 use Pythagoras in the six right triangles around O. Q9 6 m. Q10 6 root7 m (about 15.87 m). Q11 300 root61 km (about 2343 km). Q12 13 m. Q13 Pythagoras on four triangles. Q14 and Q15 Pythagoras in the two right triangles formed by the altitude. Q16 altitude = (root3/2) side. Q17 C (90 degrees), because AB^2 + BC^2 = AC^2. Ex 6.6 (optional): Q1 draw CT parallel to PS to meet QP produced at T, then PT = PC and use BPT. Q2 DMBN is a rectangle, use similar triangles DMC and AND (right angles and equal angles). Q3 and Q4 use Pythagoras in the triangles ADB and ADC, with CD = BC + BD or BC - BD. Q5 apply Q3 and Q4 to the triangles ADC and ADB. Q6 drop perpendiculars from two vertices to the opposite side and use Q3 and Q4. Q7 AA similarity using angles in the same segment. Q8 AA similarity using the common angle P and the angles of the cyclic quadrilateral. Q9 prove by contradiction, or extend BA to meet the parallel to AD through C. Q10 string = 3 m; after 12 seconds the string is 2.4 m, so the fly is about 2.79 m away horizontally (1.59 m plus 1.2 m).
+Extra practice: E1 d (9 : 25). E2 b (4.5 cm). E3 b (7.2 cm). E4 c (9 m). E5 a. E6 30 cm.`,
+      sections: [
+        sec('অনুশীলনী 6.1 (Exercise 6.1)', 'similar figures similar triangles class 10', [
+          Q('m10c6-a1', 1, "বন্ধনীত দিয়া শুদ্ধ শব্দটো ব্যৱহাৰ কৰি খালী ঠাইবোৰ পূৰণ কৰা :", { parts: ["(i) সকলো বৃত্ত ______ (সৰ্বসম, সদৃশ)", "(ii) সকলো বৰ্গ ______ (সদৃশ, সৰ্বসম)", "(iii) সকলো ______ ত্ৰিভুজ সদৃশ (সমদ্বিবাহু, সমবাহু)", "(iv) একে সংখ্যক বাহু থকা দুটা বহুভুজ সদৃশ হ'ব যদি (a) সিহঁতৰ অনুৰূপ কোণবোৰ ______ আৰু (b) সিহঁতৰ অনুৰূপ বাহুবোৰ ______ (সমান, সমানুপাতিক)"] }),
+          Q('m10c6-a2', 2, "তলৰ প্ৰতিটোৰে দুটাকৈ ভিন্ন উদাহৰণ দিয়া : (i) সদৃশ চিত্ৰৰ যোৰ (ii) অসদৃশ চিত্ৰৰ যোৰ।")
+        ]),
+        sec('অনুশীলনী 6.2 (Exercise 6.2)', 'basic proportionality theorem thales theorem class 10', [
+          Q('m10c6-b1', 1, "△ABC ত D আৰু E বিন্দু দুটা ক্ৰমে AB আৰু AC বাহুৰ ওপৰত আৰু DE ∥ BC। তলৰ প্ৰতিটো ক্ষেত্ৰত অজ্ঞাত দৈৰ্ঘ্য উলিওৱা :", { parts: ["(i) AD = 1.5 ছে.মি., DB = 3 ছে.মি., AE = 1 ছে.মি. হ'লে EC উলিওৱা।", "(ii) AD অজ্ঞাত, DB = 7.2 ছে.মি., AE = 1.8 ছে.মি., EC = 5.4 ছে.মি. হ'লে AD উলিওৱা।"] }),
+          Q('m10c6-b2', 2, "△PQR ৰ PQ আৰু PR বাহুৰ ওপৰত ক্ৰমে E আৰু F দুটা বিন্দু। তলৰ প্ৰতিটো ক্ষেত্ৰত EF ∥ QR হয়নে নহয় লিখা :", { parts: ["(i) PE = 3.9 ছে.মি., EQ = 3 ছে.মি., PF = 3.6 ছে.মি. আৰু FR = 2.4 ছে.মি.", "(ii) PE = 4 ছে.মি., QE = 4.5 ছে.মি., PF = 8 ছে.মি. আৰু RF = 9 ছে.মি.", "(iii) PQ = 1.28 ছে.মি., PR = 2.56 ছে.মি., PE = 0.18 ছে.মি. আৰু PF = 0.36 ছে.মি."] }),
+          Q('m10c6-b3', 3, "ABCD এটা চতুৰ্ভুজ। ইয়াৰ কৰ্ণ AC ৰ ওপৰত L এটা বিন্দু আৰু AB ত M, AD ত N বিন্দু দুটা এনেকৈ লোৱা হৈছে যাতে LM ∥ CB আৰু LN ∥ CD। প্ৰমাণ কৰা যে AM/AB = AN/AD।"),
+          Q('m10c6-b4', 4, "△ABC ত D বিন্দুটো AB ৰ ওপৰত আৰু E বিন্দুটো BC ৰ ওপৰত, আৰু DE ∥ AC। F বিন্দুটো BE ৰ ওপৰত এনেকৈ লোৱা হৈছে যাতে DF ∥ AE। প্ৰমাণ কৰা যে BF/FE = BE/EC।"),
+          Q('m10c6-b5', 5, "△PQR ৰ ভিতৰত O এটা বিন্দু। OP ৰ ওপৰত D, PQ ৰ ওপৰত E আৰু PR ৰ ওপৰত F বিন্দুবোৰ এনেকৈ লোৱা হৈছে যাতে DE ∥ OQ আৰু DF ∥ OR। দেখুওৱা যে EF ∥ QR।"),
+          Q('m10c6-b6', 6, "O বিন্দুৰ পৰা OP, OQ আৰু OR ৰেখাখণ্ড তিনিডাল অঁকা হৈছে। OP, OQ আৰু OR ৰ ওপৰত ক্ৰমে A, B আৰু C বিন্দু এনেকৈ লোৱা হৈছে যাতে AB ∥ PQ আৰু AC ∥ PR। দেখুওৱা যে BC ∥ QR।"),
+          Q('m10c6-b7', 7, "উপপাদ্য 6.1 ব্যৱহাৰ কৰি প্ৰমাণ কৰা যে ত্ৰিভুজ এটাৰ এটা বাহুৰ মধ্যবিন্দুৰ মাজেৰে আন এটা বাহুৰ সমান্তৰালকৈ অঁকা ৰেখাই তৃতীয় বাহুক সমদ্বিখণ্ডিত কৰে।"),
+          Q('m10c6-b8', 8, "উপপাদ্য 6.2 ব্যৱহাৰ কৰি প্ৰমাণ কৰা যে ত্ৰিভুজ এটাৰ যিকোনো দুটা বাহুৰ মধ্যবিন্দু সংযোগী ৰেখাখণ্ড তৃতীয় বাহুৰ সমান্তৰাল।"),
+          Q('m10c6-b9', 9, "ABCD এটা ট্ৰেপিজিয়াম, যাত AB ∥ DC আৰু ইয়াৰ কৰ্ণ দুটা O বিন্দুত ছেদ কৰিছে। দেখুওৱা যে AO/BO = CO/DO।"),
+          Q('m10c6-b10', 10, "ABCD চতুৰ্ভুজৰ কৰ্ণ দুটা O বিন্দুত এনেকৈ ছেদ কৰিছে যে AO/BO = CO/DO। দেখুওৱা যে ABCD এটা ট্ৰেপিজিয়াম।")
+        ]),
+        sec('অনুশীলনী 6.3 (Exercise 6.3)', 'similarity of triangles AA SSS SAS criterion class 10', [
+          Q('m10c6-c2', 2, "ABCD চতুৰ্ভুজৰ কৰ্ণ AC আৰু BD, O বিন্দুত ছেদ কৰিছে আৰু △ODC ~ △OBA। যদি ∠BOC = 125° আৰু ∠CDO = 70° হয়, তেন্তে ∠DOC, ∠DCO আৰু ∠OAB উলিওৱা।"),
+          Q('m10c6-c3', 3, "AB ∥ DC হোৱা ABCD ট্ৰেপিজিয়ামৰ কৰ্ণ AC আৰু BD, O বিন্দুত ছেদ কৰিছে। দুটা ত্ৰিভুজৰ সদৃশতাৰ এটা নীতি ব্যৱহাৰ কৰি দেখুওৱা যে OA/OC = OB/OD।"),
+          Q('m10c6-c5', 5, "△PQR ৰ PR আৰু QR বাহুৰ ওপৰত ক্ৰমে S আৰু T দুটা বিন্দু এনেকৈ লোৱা হৈছে যাতে ∠P = ∠RTS। দেখুওৱা যে △RPQ ~ △RTS।"),
+          Q('m10c6-c6', 6, "△ABC ত D বিন্দুটো AB ৰ ওপৰত আৰু E বিন্দুটো AC ৰ ওপৰত। যদি △ABE ≅ △ACD হয়, তেন্তে দেখুওৱা যে △ADE ~ △ABC।"),
+          Q('m10c6-c7', 7, "△ABC ৰ উচ্চতা AD আৰু CE, P বিন্দুত ছেদ কৰিছে। দেখুওৱা যে :", { parts: ["(i) △AEP ~ △CDP", "(ii) △ABD ~ △CBE", "(iii) △AEP ~ △ADB", "(iv) △PDC ~ △BEC"] }),
+          Q('m10c6-c8', 8, "ABCD সামান্তৰিকৰ AD বাহুক বঢ়াই লোৱা ৰেখাৰ ওপৰত E এটা বিন্দু আৰু BE এ CD ক F বিন্দুত ছেদ কৰিছে। দেখুওৱা যে △ABE ~ △CFB।"),
+          Q('m10c6-c9', 9, "ABC আৰু AMP দুটা সমকোণী ত্ৰিভুজ, ক্ৰমে B আৰু M ত সমকোণ। ∠A দুয়োটা ত্ৰিভুজৰে সাধাৰণ কোণ (M বিন্দু AB ৰ ওপৰত আৰু P বিন্দু AC ৰ ওপৰত)। প্ৰমাণ কৰা যে (i) △ABC ~ △AMP (ii) CA/PA = BC/MP।"),
+          Q('m10c6-c10', 10, "CD আৰু GH ক্ৰমে ∠ACB আৰু ∠EGF ৰ সমদ্বিখণ্ডক, য'ত D আৰু H বিন্দু ক্ৰমে △ABC ৰ AB আৰু △EFG ৰ FE বাহুৰ ওপৰত আছে। যদি △ABC ~ △FEG হয়, তেন্তে দেখুওৱা যে :", { parts: ["(i) CD/GH = AC/FG", "(ii) △DCB ~ △HGE", "(iii) △DCA ~ △HGF"] }),
+          Q('m10c6-c11', 11, "ABC সমদ্বিবাহু ত্ৰিভুজ য'ত AB = AC। CB ক বঢ়াই লোৱা ৰেখাৰ ওপৰত E এটা বিন্দু। AD ⊥ BC (D, BC ৰ ওপৰত) আৰু EF ⊥ AC (F, AC ৰ ওপৰত) হ'লে প্ৰমাণ কৰা যে △ABD ~ △ECF।"),
+          Q('m10c6-c12', 12, "△ABC ৰ AB আৰু BC বাহু আৰু মধ্যমা AD, △PQR ৰ PQ আৰু QR বাহু আৰু মধ্যমা PM ৰ সৈতে ক্ৰমে সমানুপাতিক। দেখুওৱা যে △ABC ~ △PQR।"),
+          Q('m10c6-c13', 13, "△ABC ৰ BC বাহুৰ ওপৰত D এটা বিন্দু এনেকৈ লোৱা হৈছে যাতে ∠ADC = ∠BAC। দেখুওৱা যে CA² = CB · CD।"),
+          Q('m10c6-c14', 14, "△ABC ৰ AB আৰু AC বাহু আৰু মধ্যমা AD, আন এটা ত্ৰিভুজ PQR ৰ PQ আৰু PR বাহু আৰু মধ্যমা PM ৰ সৈতে ক্ৰমে সমানুপাতিক। দেখুওৱা যে △ABC ~ △PQR।"),
+          Q('m10c6-c15', 15, "6 মিটাৰ দীঘল এটা উলম্ব খুটাৰ ছাঁ মাটিত 4 মিটাৰ দীঘল। একে সময়তে এটা টাৱাৰৰ ছাঁ 28 মিটাৰ দীঘল। টাৱাৰটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c6-c16', 16, "AD আৰু PM ক্ৰমে △ABC আৰু △PQR ৰ মধ্যমা, আৰু △ABC ~ △PQR। প্ৰমাণ কৰা যে AB/PQ = AD/PM।")
+        ]),
+        sec('অনুশীলনী 6.4 (Exercise 6.4)', 'areas of similar triangles class 10', [
+          Q('m10c6-d1', 1, "△ABC ~ △DEF আৰু ইহঁতৰ কালি ক্ৰমে 64 বৰ্গ ছে.মি. আৰু 121 বৰ্গ ছে.মি.। যদি EF = 15.4 ছে.মি. হয়, তেন্তে BC উলিওৱা।"),
+          Q('m10c6-d2', 2, "AB ∥ DC হোৱা ABCD ট্ৰেপিজিয়ামৰ কৰ্ণ দুটা O বিন্দুত ছেদ কৰিছে। যদি AB = 2CD হয়, তেন্তে △AOB আৰু △COD ৰ কালিৰ অনুপাত উলিওৱা।"),
+          Q('m10c6-d3', 3, "ABC আৰু DBC একে ভূমি BC ৰ ওপৰত থকা দুটা ত্ৰিভুজ। যদি AD এ BC ক O বিন্দুত ছেদ কৰে, তেন্তে দেখুওৱা যে ar(△ABC)/ar(△DBC) = AO/DO।"),
+          Q('m10c6-d4', 4, "যদি দুটা সদৃশ ত্ৰিভুজৰ কালি সমান হয়, তেন্তে প্ৰমাণ কৰা যে ত্ৰিভুজ দুটা সৰ্বসম।"),
+          Q('m10c6-d5', 5, "D, E আৰু F ক্ৰমে △ABC ৰ AB, BC আৰু CA বাহুৰ মধ্যবিন্দু। △DEF আৰু △ABC ৰ কালিৰ অনুপাত উলিওৱা।"),
+          Q('m10c6-d6', 6, "প্ৰমাণ কৰা যে দুটা সদৃশ ত্ৰিভুজৰ কালিৰ অনুপাত ইহঁতৰ অনুৰূপ মধ্যমাৰ অনুপাতৰ বৰ্গৰ সমান।"),
+          Q('m10c6-d7', 7, "প্ৰমাণ কৰা যে বৰ্গ এটাৰ এটা বাহুৰ ওপৰত অঁকা সমবাহু ত্ৰিভুজৰ কালি সেই বৰ্গৰ এটা কৰ্ণৰ ওপৰত অঁকা সমবাহু ত্ৰিভুজৰ কালিৰ আধা।"),
+          Q('m10c6-d8', 8, "শুদ্ধ উত্তৰটো বাছি উলিওৱা আৰু যুক্তি দিয়া : ABC আৰু BDE দুটা সমবাহু ত্ৰিভুজ আৰু D, BC ৰ মধ্যবিন্দু। △ABC আৰু △BDE ৰ কালিৰ অনুপাত", { options: ['(a) 2 : 1', '(b) 1 : 2', '(c) 4 : 1', '(d) 1 : 4'] }),
+          Q('m10c6-d9', 9, "শুদ্ধ উত্তৰটো বাছি উলিওৱা আৰু যুক্তি দিয়া : দুটা সদৃশ ত্ৰিভুজৰ বাহুৰ অনুপাত 4 : 9। ত্ৰিভুজ দুটাৰ কালিৰ অনুপাত", { options: ['(a) 2 : 3', '(b) 4 : 9', '(c) 81 : 16', '(d) 16 : 81'] })
+        ]),
+        sec('অনুশীলনী 6.5 (Exercise 6.5)', 'pythagoras theorem converse class 10', [
+          Q('m10c6-e1', 1, "তলত ত্ৰিভুজৰ বাহুৰ দৈৰ্ঘ্য দিয়া হৈছে। কোনবোৰ সমকোণী ত্ৰিভুজ নিৰ্ণয় কৰা। সমকোণী ত্ৰিভুজ হ'লে ইয়াৰ অতিভুজৰ দৈৰ্ঘ্য লিখা।", { parts: ["(i) 7 ছে.মি., 24 ছে.মি., 25 ছে.মি.", "(ii) 3 ছে.মি., 8 ছে.মি., 6 ছে.মি.", "(iii) 50 ছে.মি., 80 ছে.মি., 100 ছে.মি.", "(iv) 13 ছে.মি., 12 ছে.মি., 5 ছে.মি."] }),
+          Q('m10c6-e2', 2, "PQR এটা ত্ৰিভুজ, P ত সমকোণ আৰু QR ৰ ওপৰত M এটা বিন্দু যাতে PM ⊥ QR। দেখুওৱা যে PM² = QM · MR।"),
+          Q('m10c6-e3', 3, "ABD এটা ত্ৰিভুজ, A ত সমকোণ আৰু AC ⊥ BD (C, BD ৰ ওপৰত)। দেখুওৱা যে :", { parts: ["(i) AB² = BC · BD", "(ii) AC² = BC · DC", "(iii) AD² = BD · CD"] }),
+          Q('m10c6-e4', 4, "ABC এটা সমদ্বিবাহু ত্ৰিভুজ, C ত সমকোণ। প্ৰমাণ কৰা যে AB² = 2AC²।"),
+          Q('m10c6-e5', 5, "ABC এটা সমদ্বিবাহু ত্ৰিভুজ য'ত AC = BC। যদি AB² = 2AC² হয়, তেন্তে প্ৰমাণ কৰা যে ABC এটা সমকোণী ত্ৰিভুজ।"),
+          Q('m10c6-e6', 6, "ABC এটা সমবাহু ত্ৰিভুজ আৰু ইয়াৰ বাহুৰ দৈৰ্ঘ্য 2a। ইয়াৰ প্ৰতিডাল উচ্চতা উলিওৱা।"),
+          Q('m10c6-e7', 7, "প্ৰমাণ কৰা যে ৰম্বাছ এটাৰ বাহুকেইটাৰ বৰ্গৰ সমষ্টি ইয়াৰ কৰ্ণ দুটাৰ বৰ্গৰ সমষ্টিৰ সমান।"),
+          Q('m10c6-e8', 8, "△ABC ৰ ভিতৰত O এটা বিন্দু আৰু OD ⊥ BC, OE ⊥ AC, OF ⊥ AB। দেখুওৱা যে :", { parts: ["(i) OA² + OB² + OC² – OD² – OE² – OF² = AF² + BD² + CE²", "(ii) AF² + BD² + CE² = AE² + CD² + BF²"] }),
+          Q('m10c6-e9', 9, "10 মিটাৰ দীঘল এখন জখলাই মাটিৰ পৰা 8 মিটাৰ ওপৰৰ এখন খিড়িকী স্পৰ্শ কৰে। দেৱালৰ তলৰ পৰা জখলাখনৰ ভৰি কিমান দূৰত আছে উলিওৱা।"),
+          Q('m10c6-e10', 10, "18 মিটাৰ উচ্চতাৰ এটা উলম্ব খুটাত লগোৱা 24 মিটাৰ দীঘল তাঁৰ এডালৰ আনটো মূৰ মাটিত এটা খুটাত বান্ধি থোৱা হৈছে। তাঁৰডাল টানকৈ থাকিবলৈ খুটাৰ তলৰ পৰা কিমান দূৰত খুঁটা সোমাব লাগিব?"),
+          Q('m10c6-e11', 11, "এখন বিমানবন্দৰৰ পৰা এখন বিমান ঘণ্টাত 1000 কিলোমিটাৰ বেগেৰে উত্তৰ দিশত উৰা মাৰিলে। একে সময়তে একেখন বিমানবন্দৰৰ পৰা আন এখন বিমানে ঘণ্টাত 1200 কিলোমিটাৰ বেগেৰে পশ্চিম দিশত উৰা মাৰিলে। 1½ ঘণ্টাৰ পিছত বিমান দুখনৰ মাজৰ দূৰত্ব কিমান হ'ব?"),
+          Q('m10c6-e12', 12, "সমতল মাটিত 6 মিটাৰ আৰু 11 মিটাৰ উচ্চতাৰ দুটা খুটা থিয় হৈ আছে। যদি খুটা দুটাৰ তলৰ মাজৰ দূৰত্ব 12 মিটাৰ হয়, তেন্তে খুটা দুটাৰ ওপৰৰ মূৰ দুটাৰ মাজৰ দূৰত্ব উলিওৱা।"),
+          Q('m10c6-e13', 13, "ABC ত্ৰিভুজৰ C ত সমকোণ। ইয়াৰ CA আৰু CB বাহুৰ ওপৰত ক্ৰমে D আৰু E দুটা বিন্দু। প্ৰমাণ কৰা যে AE² + BD² = AB² + DE²।"),
+          Q('m10c6-e14', 14, "△ABC ৰ A ৰ পৰা BC ৰ ওপৰত অঁকা লম্বই BC ক D বিন্দুত ছেদ কৰিছে আৰু DB = 3CD। প্ৰমাণ কৰা যে 2AB² = 2AC² + BC²।"),
+          Q('m10c6-e15', 15, "ABC সমবাহু ত্ৰিভুজৰ BC বাহুৰ ওপৰত D এটা বিন্দু এনেকৈ লোৱা হৈছে যাতে BD = (1/3)BC। প্ৰমাণ কৰা যে 9AD² = 7AB²।"),
+          Q('m10c6-e16', 16, "প্ৰমাণ কৰা যে সমবাহু ত্ৰিভুজ এটাৰ এটা বাহুৰ বৰ্গৰ তিনিগুণ ইয়াৰ এডাল উচ্চতাৰ বৰ্গৰ চাৰিগুণৰ সমান।"),
+          Q('m10c6-e17', 17, "শুদ্ধ উত্তৰটো বাছি উলিওৱা আৰু যুক্তি দিয়া : △ABC ত AB = 6√3 ছে.মি., AC = 12 ছে.মি. আৰু BC = 6 ছে.মি.। ∠B ৰ মান", { options: ['(a) 120°', '(b) 60°', '(c) 90°', '(d) 45°'] })
+        ]),
+        sec("অনুশীলনী 6.6 (Exercise 6.6, ঐচ্ছিক)", "triangles optional exercise class 10", [
+          Q("m10c6-f1", 1, "△PQR ত PS হৈছে ∠QPR ৰ সমদ্বিখণ্ডক (S বিন্দুটো QR ৰ ওপৰত)। প্ৰমাণ কৰা যে QS/SR = PQ/PR।"),
+          Q("m10c6-f2", 2, "△ABC ৰ B ত সমকোণ। D বিন্দুটো অতিভুজ AC ৰ ওপৰত আৰু DM ⊥ BC (M, BC ৰ ওপৰত), DN ⊥ AB (N, AB ৰ ওপৰত)। প্ৰমাণ কৰা যে :", { parts: ["(i) DM² = DN · MC", "(ii) DN² = DM · AN"] }),
+          Q("m10c6-f3", 3, "△ABC ত ∠ABC > 90° আৰু AD ⊥ CB (D বিন্দুটো CB ক বঢ়াই লোৱা ৰেখাৰ ওপৰত)। প্ৰমাণ কৰা যে AC² = AB² + BC² + 2BC · BD।"),
+          Q("m10c6-f4", 4, "△ABC ত ∠ABC < 90° আৰু AD ⊥ BC (D, BC ৰ ওপৰত)। প্ৰমাণ কৰা যে AC² = AB² + BC² – 2BC · BD।"),
+          Q("m10c6-f5", 5, "△ABC ৰ AD এডাল মধ্যমা আৰু AM ⊥ BC (M, BC ৰ ওপৰত)। প্ৰমাণ কৰা যে :", { parts: ["(i) AC² = AD² + BC · DM + (BC/2)²", "(ii) AB² = AD² – BC · DM + (BC/2)²", "(iii) AC² + AB² = 2AD² + (1/2)BC²"] }),
+          Q("m10c6-f6", 6, "প্ৰমাণ কৰা যে সামান্তৰিক এটাৰ কৰ্ণ দুটাৰ বৰ্গৰ সমষ্টি ইয়াৰ বাহু চাৰিটাৰ বৰ্গৰ সমষ্টিৰ সমান।"),
+          Q("m10c6-f7", 7, "এটা বৃত্তৰ AB আৰু CD দুডাল জ্যা বৃত্তটোৰ ভিতৰত P বিন্দুত ছেদ কৰিছে। প্ৰমাণ কৰা যে :", { parts: ["(i) △APC ~ △DPB", "(ii) AP · PB = CP · DP"] }),
+          Q("m10c6-f8", 8, "এটা বৃত্তৰ AB আৰু CD দুডাল জ্যাক বঢ়াই লোৱাত সিহঁতে বৃত্তটোৰ বাহিৰৰ P বিন্দুত ছেদ কৰিছে। প্ৰমাণ কৰা যে :", { parts: ["(i) △PAC ~ △PDB", "(ii) PA · PB = PC · PD"] }),
+          Q("m10c6-f9", 9, "△ABC ৰ BC বাহুৰ ওপৰত D এটা বিন্দু এনেকৈ লোৱা হৈছে যাতে BD/CD = AB/AC। প্ৰমাণ কৰা যে AD হ'ল ∠BAC ৰ সমদ্বিখণ্ডক।"),
+          Q("m10c6-f10", 10, "নাজিমাই এটা নৈত মাছ ধৰি আছে। তাইৰ মাছ ধৰা ৰডৰ আগটো পানীৰ পৃষ্ঠৰ পৰা 1.8 মিটাৰ ওপৰত আৰু ৰডৰ মূৰত সূতাৰ লগত লগা ফ্লাই (টোপ) পানীৰ ওপৰত তাইৰ পৰা 3.6 মিটাৰ আঁতৰত আৰু ৰডৰ আগৰ ঠিক তলৰ বিন্দুৰ পৰা 2.4 মিটাৰ আঁতৰত আছে। সূতাডাল (ৰডৰ আগৰ পৰা ফ্লাইলৈ) টানকৈ আছে বুলি ধৰি, তাই কিমান দীঘল সূতা বাহিৰত ৰাখিছে? যদি তাই প্ৰতি ছেকেণ্ডত 5 ছে.মি. হাৰত সূতা টানি লয়, তেন্তে 12 ছেকেণ্ডৰ পিছত ফ্লাইটোৰ তাইৰ পৰা আনুভূমিক দূৰত্ব কিমান হ'ব?")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'triangles mcq similar triangles pythagoras class 10', [
+          Q('m10c6-x1', 1, "△ABC ~ △DEF আৰু AB : DE = 3 : 5। △ABC আৰু △DEF ৰ কালিৰ অনুপাত হ'ল", { options: ['(a) 3 : 5', '(b) 5 : 3', '(c) 25 : 9', '(d) 9 : 25'] }),
+          Q('m10c6-x2', 2, "△ABC ত DE ∥ BC, য'ত D, AB ৰ ওপৰত আৰু E, AC ৰ ওপৰত। যদি AD = 4 ছে.মি., DB = 6 ছে.মি. আৰু AE = 3 ছে.মি. হয়, তেন্তে EC ৰ মান হ'ল", { options: ['(a) 4 ছে.মি.', '(b) 4.5 ছে.মি.', '(c) 5 ছে.মি.', '(d) 6 ছে.মি.'] }),
+          Q('m10c6-x3', 3, "9 ছে.মি., 12 ছে.মি. আৰু 15 ছে.মি. বাহু থকা ত্ৰিভুজ এটাত অতিভুজৰ ওপৰত অঁকা লম্বৰ দৈৰ্ঘ্য হ'ল", { options: ['(a) 6 ছে.মি.', '(b) 7.2 ছে.মি.', '(c) 7.5 ছে.মি.', '(d) 8 ছে.মি.'] }),
+          Q('m10c6-x4', 4, "1.5 মিটাৰ উচ্চতাৰ এজন ল'ৰাৰ ছাঁ 2 মিটাৰ দীঘল। একে সময়তে এজোপা গছৰ ছাঁ 12 মিটাৰ দীঘল। গছজোপাৰ উচ্চতা হ'ল", { options: ['(a) 6 মিটাৰ', '(b) 8 মিটাৰ', '(c) 9 মিটাৰ', '(d) 16 মিটাৰ'] }),
+          Q('m10c6-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : 5 ছে.মি., 12 ছে.মি. আৰু 13 ছে.মি. বাহু থকা ত্ৰিভুজ এটা সমকোণী ত্ৰিভুজ।\nযুক্তি (R) : ত্ৰিভুজ এটাৰ এটা বাহুৰ বৰ্গ আন দুটা বাহুৰ বৰ্গৰ সমষ্টিৰ সমান হ'লে, প্ৰথম বাহুৰ বিপৰীত কোণটো সমকোণ হয়।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c6-x6', 6, "△ABC ~ △PQR আৰু ইহঁতৰ কালিৰ অনুপাত 4 : 9। যদি △ABC ৰ পৰিসীমা 20 ছে.মি. হয়, তেন্তে △PQR ৰ পৰিসীমা কিমান?")
+        ])
+      ]
+    },
+    {
+      no: 7, title: "স্থানাংক জ্যামিতি (Coordinate Geometry)", kind: 'Geometry',
+      context: `Chapter notes (Class 10 Coordinate Geometry, SEBA Assamese medium). Answer in simple Assamese and show every step.
+Formulas. Distance between (x1, y1) and (x2, y2) = sqrt((x2 - x1)^2 + (y2 - y1)^2). Distance of (x, y) from the origin = sqrt(x^2 + y^2). Section formula (internal division in ratio m : n) = ((m x2 + n x1)/(m + n), (m y2 + n y1)/(m + n)). Mid-point = ((x1 + x2)/2, (y1 + y2)/2). Area of a triangle = 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|; three points are collinear when this is 0. Tips: a point on the x-axis is (x, 0), on the y-axis is (0, y). Equidistant: set the two distances (or their squares) equal. To classify a quadrilateral find all four sides and both diagonals: all sides equal and diagonals equal is a square; all sides equal only is a rhombus; opposite sides equal and diagonals equal is a rectangle; opposite sides equal only is a parallelogram. For three points to be collinear the longest distance equals the sum of the other two. In a parallelogram the diagonals bisect each other (equal mid-points).
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 7.1: Q1 (i) 2 root2 (ii) 4 root2 (iii) 2 root(a^2 + b^2). Q2 39 (also the distance between the two towns, 39 km). Q3 not collinear (root5 + root212 is not root265). Q4 yes, isosceles (root37, root37, 2). Q5 square, so Champa is correct (all sides 3 root2, both diagonals 6). Q6 (i) square (ii) no quadrilateral, the points A, C, B are collinear (iii) parallelogram. Q7 (-7, 0). Q8 y = 3 or y = -9. Q9 x = 4 or -4; QR = root41; PR = root82 (for x = 4) or 9 root2 (for x = -4). Q10 3x + y = 5.
+Ex 7.2: Q1 (1, 3). Q2 (2, -5/3) and (0, -7/3). Q3 take A as origin, AB along the x-axis and AD along the y-axis, AD = 100 m: green flag (2, 25), red flag (8, 20); distance root61 m (about 7.81 m); blue flag at (5, 22.5), the 5th line, 22.5 m along AD. Q4 2 : 7. Q5 1 : 1, point (-3/2, 0). Q6 x = 6, y = 3. Q7 A (3, -10). Q8 P (-2/7, -20/7) (AP : PB = 3 : 4). Q9 (-1, 7/2), (0, 5), (1, 13/2). Q10 24 square units (diagonals 4 root2 and 6 root2).
+Ex 7.3: Q1 (i) 21/2 (ii) 32 square units. Q2 (i) k = 4 (ii) k = 3. Q3 area 1 square unit, original area 4, ratio 1 : 4. Q4 28 square units (split into two triangles). Q5 area ABC = 6, the median AD (D = (4, 0)) gives areas 3 and 3. Ex 7.4 (optional; Q5 is left out because it needs the figure): Q1 2 : 9 (the point is (24/11, -4/11)). Q2 x + 3y = 7. Q3 the centre is (3, -2) (distance 5 from each of the three points). Q4 (1, 0) and (1, 4). Q6 area of ADE = 15/32 square units, area of ABC = 15/2, so the ratio is 1 : 16. Q7 (i) D = (7/2, 9/2) (ii) P = (11/3, 11/3) (iii) Q = R = (11/3, 11/3) (iv) the three points are the same point, the centroid, where the medians meet (v) ((x1 + x2 + x3)/3, (y1 + y2 + y3)/3). Q8 PQRS is a rhombus: all four sides are root61/2 and the diagonals are 6 and 5, which are unequal, so it is not a square or a rectangle.
+Extra practice: E1 c (5). E2 b (3, 2). E3 a (1 : 2). E4 b (root2 a). E5 a. E6 (0, 9).`,
+      sections: [
+        sec('অনুশীলনী 7.1 (Exercise 7.1)', 'distance formula coordinate geometry class 10', [
+          Q('m10c7-a1', 1, "তলৰ বিন্দু যোৰবোৰৰ মাজৰ দূৰত্ব উলিওৱা :", { parts: ["(i) (2, 3), (4, 1)", "(ii) (–5, 7), (–1, 3)", "(iii) (a, b), (–a, –b)"] }),
+          Q('m10c7-a2', 2, "(0, 0) আৰু (36, 15) বিন্দু দুটাৰ মাজৰ দূৰত্ব উলিওৱা। বিভাগ 7.2 ত আলোচনা কৰা A আৰু B শহৰ দুখনৰ মাজৰ দূৰত্বও এতিয়া উলিয়াব পাৰিবানে?"),
+          Q('m10c7-a3', 3, "(1, 5), (2, 3) আৰু (–2, –11) বিন্দু তিনিটা সমৰেখীয় হয়নে নহয় নিৰ্ণয় কৰা।"),
+          Q('m10c7-a4', 4, "(5, –2), (6, 4) আৰু (7, –2) বিন্দু তিনিটা এটা সমদ্বিবাহু ত্ৰিভুজৰ শীৰ্ষবিন্দু হয়নে পৰীক্ষা কৰা।"),
+          Q('m10c7-a5', 5, "এটা শ্ৰেণীকোঠাত 4 গৰাকী বন্ধু A(3, 4), B(6, 7), C(9, 4) আৰু D(6, 1) বিন্দুত বহি আছে। চম্পা আৰু চামেলী শ্ৰেণীকোঠাত সোমাই কিছুসময় চাই থকাৰ পিছত চম্পাই চামেলীক সুধিলে, \"তোমাৰ নহয়নে যে ABCD এটা বৰ্গ?\" চামেলীয়ে একমত নহ'ল। দূৰত্বৰ সূত্ৰ ব্যৱহাৰ কৰি কোনে শুদ্ধ কৈছে নিৰ্ণয় কৰা।"),
+          Q('m10c7-a6', 6, "তলৰ বিন্দুবোৰে যদি কোনো চতুৰ্ভুজ গঠন কৰে, তেন্তে চতুৰ্ভুজটোৰ নাম লিখা আৰু যুক্তি দিয়া :", { parts: ["(i) (–1, –2), (1, 0), (–1, 2), (–3, 0)", "(ii) (–3, 5), (3, 1), (0, 3), (–1, –4)", "(iii) (4, 5), (7, 6), (4, 3), (1, 2)"] }),
+          Q('m10c7-a7', 7, "x-অক্ষৰ ওপৰত থকা কোনটো বিন্দু (2, –5) আৰু (–2, 9) বিন্দু দুটাৰ পৰা সমদূৰবৰ্তী উলিওৱা।"),
+          Q('m10c7-a8', 8, "y ৰ কি মানৰ বাবে P(2, –3) আৰু Q(10, y) বিন্দু দুটাৰ মাজৰ দূৰত্ব 10 একক হ'ব উলিওৱা।"),
+          Q('m10c7-a9', 9, "যদি Q(0, 1) বিন্দুটো P(5, –3) আৰু R(x, 6) বিন্দুৰ পৰা সমদূৰবৰ্তী হয়, তেন্তে x ৰ মান উলিওৱা। QR আৰু PR ৰ দৈৰ্ঘ্যও উলিওৱা।"),
+          Q('m10c7-a10', 10, "x আৰু y ৰ মাজত এনে এটা সম্বন্ধ উলিওৱা যাতে (x, y) বিন্দুটো (3, 6) আৰু (–3, 4) বিন্দুৰ পৰা সমদূৰবৰ্তী হয়।")
+        ]),
+        sec('অনুশীলনী 7.2 (Exercise 7.2)', 'section formula internal division class 10', [
+          Q('m10c7-b1', 1, "(–1, 7) আৰু (4, –3) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডক 2 : 3 অনুপাতত বিভক্ত কৰা বিন্দুটোৰ স্থানাংক উলিওৱা।"),
+          Q('m10c7-b2', 2, "(4, –1) আৰু (–2, –3) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডৰ ত্ৰিখণ্ডক বিন্দু দুটাৰ স্থানাংক উলিওৱা।"),
+          Q('m10c7-b3', 3, "ক্ৰীড়া দিৱসৰ কাৰ্যসূচী পৰিচালনা কৰিবলৈ তোমালোকৰ আয়তাকাৰ বিদ্যালয়ৰ খেলপথাৰ ABCD ত 1 মিটাৰ ব্যৱধানত চক গুড়িৰে ৰেখা টনা হৈছে। AD ৰ কাষে কাষে 1 মিটাৰ ব্যৱধানত 100 টা ফুলৰ টব ৰখা হৈছে (A মূলবিন্দু, AB x-অক্ষ আৰু AD y-অক্ষ বুলি ধৰা)। নিহাৰিকাই 2 নং ৰেখাৰ ওপৰেদি AD ৰ 1/4 অংশ দূৰত্ব দৌৰি এটা সেউজীয়া পতাকা ৰোৱে। প্ৰীতে 8 নং ৰেখাৰ ওপৰেদি AD ৰ 1/5 অংশ দূৰত্ব দৌৰি এটা ৰঙা পতাকা ৰোৱে। পতাকা দুটাৰ মাজৰ দূৰত্ব কিমান? যদি ৰশ্মিয়ে পতাকা দুটাৰ সংযোগী ৰেখাখণ্ডৰ ঠিক মাজত এটা নীলা পতাকা ৰুব লাগে, তেন্তে তাই সেইটো কত ৰুব লাগিব?"),
+          Q('m10c7-b4', 4, "(–3, 10) আৰু (6, –8) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডক (–1, 6) বিন্দুটোৱে কি অনুপাতত বিভক্ত কৰে উলিওৱা।"),
+          Q('m10c7-b5', 5, "A(1, –5) আৰু B(–4, 5) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডক x-অক্ষই কি অনুপাতত বিভক্ত কৰে উলিওৱা। বিভাজন বিন্দুটোৰ স্থানাংকও উলিওৱা।"),
+          Q('m10c7-b6', 6, "যদি (1, 2), (4, y), (x, 6), (3, 5) বিন্দুকেইটা ক্ৰমে লোৱা এটা সামান্তৰিকৰ শীৰ্ষবিন্দু হয়, তেন্তে x আৰু y ৰ মান উলিওৱা।"),
+          Q('m10c7-b7', 7, "এটা বৃত্তৰ কেন্দ্ৰ (2, –3) আৰু AB বৃত্তটোৰ ব্যাস। B ৰ স্থানাংক (1, 4) হ'লে A বিন্দুৰ স্থানাংক উলিওৱা।"),
+          Q('m10c7-b8', 8, "A আৰু B বিন্দু দুটা ক্ৰমে (–2, –2) আৰু (2, –4)। AP = (3/7) AB আৰু P বিন্দুটো AB ৰেখাখণ্ডৰ ওপৰত থাকিলে P ৰ স্থানাংক উলিওৱা।"),
+          Q('m10c7-b9', 9, "A(–2, 2) আৰু B(2, 8) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডক চাৰিটা সমান অংশত বিভক্ত কৰা বিন্দুবোৰৰ স্থানাংক উলিওৱা।"),
+          Q('m10c7-b10', 10, "(3, 0), (4, 5), (–1, 4) আৰু (–2, –1) বিন্দুকেইটা ক্ৰমে লোৱা এটা ৰম্বাছৰ শীৰ্ষবিন্দু হ'লে ৰম্বাছটোৰ কালি উলিওৱা। [ইংগিত : ৰম্বাছৰ কালি = 1/2 × কৰ্ণ দুটাৰ পূৰণফল]")
+        ]),
+        sec('অনুশীলনী 7.3 (Exercise 7.3, ত্ৰিভুজৰ কালি)', 'area of triangle coordinate geometry class 10', [
+          Q('m10c7-c1', 1, "তলৰ শীৰ্ষবিন্দুবোৰ থকা ত্ৰিভুজৰ কালি উলিওৱা :", { parts: ["(i) (2, 3), (–1, 0), (2, –4)", "(ii) (–5, –1), (3, –5), (5, 2)"] }),
+          Q('m10c7-c2', 2, "তলৰ প্ৰতিটো ক্ষেত্ৰত k ৰ মান উলিওৱা, যাতে বিন্দুকেইটা সমৰেখীয় হয় :", { parts: ["(i) (7, –2), (5, 1), (3, k)", "(ii) (8, 1), (k, –4), (2, –5)"] }),
+          Q('m10c7-c3', 3, "(0, –1), (2, 1) আৰু (0, 3) শীৰ্ষবিন্দু থকা ত্ৰিভুজৰ বাহুকেইটাৰ মধ্যবিন্দু সংযোগ কৰি পোৱা ত্ৰিভুজৰ কালি উলিওৱা। এই কালিৰ সৈতে প্ৰদত্ত ত্ৰিভুজৰ কালিৰ অনুপাতো উলিওৱা।"),
+          Q('m10c7-c4', 4, "(–4, –2), (–3, –5), (3, –2) আৰু (2, 3) বিন্দুকেইটা ক্ৰমে লোৱা চতুৰ্ভুজৰ কালি উলিওৱা।"),
+          Q('m10c7-c5', 5, "নৱম শ্ৰেণীত তোমালোকে শিকিছিলা যে ত্ৰিভুজৰ মধ্যমাই ত্ৰিভুজটোক সমান কালিৰ দুটা ত্ৰিভুজত বিভক্ত কৰে। A(4, –6), B(3, –2) আৰু C(5, 2) শীৰ্ষবিন্দু থকা △ABC ৰ বাবে এই ফলাফল পৰীক্ষা কৰা।")
+        ]),
+        sec("অনুশীলনী 7.4 (Exercise 7.4, ঐচ্ছিক)", "coordinate geometry optional exercise class 10", [
+          Q("m10c7-d1", 1, "2x + y – 4 = 0 ৰেখাই A(2, –2) আৰু B(3, 7) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডক কি অনুপাতত বিভক্ত কৰে উলিওৱা।"),
+          Q("m10c7-d2", 2, "x আৰু y ৰ মাজত এনে এটা সম্বন্ধ উলিওৱা যাতে (x, y), (1, 2) আৰু (7, 0) বিন্দুকেইটা সমৰেখীয় হয়।"),
+          Q("m10c7-d3", 3, "(6, –6), (3, –7) আৰু (3, 3) বিন্দু তিনিটাৰ মাজেৰে যোৱা বৃত্তৰ কেন্দ্ৰ উলিওৱা।"),
+          Q("m10c7-d4", 4, "এটা বৰ্গৰ বিপৰীত শীৰ্ষবিন্দু দুটা (–1, 2) আৰু (3, 2)। বাকী দুটা শীৰ্ষবিন্দুৰ স্থানাংক উলিওৱা।"),
+          Q("m10c7-d6", 6, "△ABC ৰ শীৰ্ষবিন্দু A(4, 6), B(1, 5) আৰু C(7, 2)। AB আৰু AC বাহুক ক্ৰমে D আৰু E বিন্দুত ছেদ কৰা এডাল ৰেখা এনেকৈ অঁকা হৈছে যাতে AD/AB = AE/AC = 1/4। △ADE ৰ কালি উলিওৱা আৰু ইয়াক △ABC ৰ কালিৰ সৈতে তুলনা কৰা।"),
+          Q("m10c7-d7", 7, "A(4, 2), B(6, 5) আৰু C(1, 4) বিন্দুকেইটা △ABC ৰ শীৰ্ষবিন্দু।", { parts: ["(i) A ৰ পৰা অঁকা মধ্যমাই BC ক D বিন্দুত লগ পায়। D ৰ স্থানাংক উলিওৱা।", "(ii) AD ৰ ওপৰত P বিন্দু এনেকৈ উলিওৱা যাতে AP : PD = 2 : 1।", "(iii) মধ্যমা BE আৰু CF ৰ ওপৰত Q আৰু R বিন্দু এনেকৈ উলিওৱা যাতে BQ : QE = 2 : 1 আৰু CR : RF = 2 : 1।", "(iv) তুমি কি লক্ষ্য কৰিলা?", "(v) যদি A(x₁, y₁), B(x₂, y₂) আৰু C(x₃, y₃) △ABC ৰ শীৰ্ষবিন্দু হয়, তেন্তে ত্ৰিভুজটোৰ কেন্দ্ৰবিন্দুৰ (centroid) স্থানাংক উলিওৱা।"] }),
+          Q("m10c7-d8", 8, "ABCD এটা আয়ত, যাৰ শীৰ্ষবিন্দু A(–1, –1), B(–1, 4), C(5, 4) আৰু D(5, –1)। P, Q, R আৰু S ক্ৰমে AB, BC, CD আৰু DA ৰ মধ্যবিন্দু। চতুৰ্ভুজ PQRS বৰ্গ নে আয়ত নে ৰম্বাছ? তোমাৰ উত্তৰৰ যুক্তি দিয়া।")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'coordinate geometry mcq distance section formula class 10', [
+          Q('m10c7-x1', 1, "মূলবিন্দুৰ পৰা (3, 4) বিন্দুৰ দূৰত্ব হ'ল", { options: ['(a) 3', '(b) 4', '(c) 5', '(d) 7'] }),
+          Q('m10c7-x2', 2, "(–2, 6) আৰু (8, –2) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডৰ মধ্যবিন্দু হ'ল", { options: ['(a) (6, 4)', '(b) (3, 2)', '(c) (5, 4)', '(d) (3, 4)'] }),
+          Q('m10c7-x3', 3, "(2, –3) আৰু (5, 6) বিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডক x-অক্ষই যি অনুপাতত বিভক্ত কৰে সেয়া হ'ল", { options: ['(a) 1 : 2', '(b) 2 : 1', '(c) 1 : 3', '(d) 3 : 1'] }),
+          Q('m10c7-x4', 4, "a > 0 হ'লে (a, 0) আৰু (0, –a) বিন্দু দুটাৰ মাজৰ দূৰত্ব হ'ল", { options: ['(a) a', '(b) √2 a', '(c) 2a', '(d) a/√2'] }),
+          Q('m10c7-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : (1, 2), (3, 4) আৰু (5, 6) বিন্দু তিনিটা সমৰেখীয়।\nযুক্তি (R) : সমৰেখীয় তিনিটা বিন্দুৰে গঠিত ত্ৰিভুজৰ কালি শূন্য।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c7-x6', 6, "y-অক্ষৰ ওপৰত থকা কোনটো বিন্দু A(6, 5) আৰু B(–4, 3) বিন্দু দুটাৰ পৰা সমদূৰবৰ্তী উলিওৱা।")
+        ])
+      ]
+    },
+    {
+      no: 8, title: "ত্ৰিকোণমিতিৰ পৰিচয় (Introduction to Trigonometry)", kind: 'Trigonometry',
+      context: `Chapter notes (Class 10 Introduction to Trigonometry, SEBA Assamese medium). Answer in simple Assamese and show every step. Draw and label the right triangle first.
+Ratios for the acute angle A in a right triangle: sin A = opposite/hypotenuse, cos A = adjacent/hypotenuse, tan A = opposite/adjacent; cosec A = 1/sin A, sec A = 1/cos A, cot A = 1/tan A; tan A = sin A/cos A. Values: sin 0, 30, 45, 60, 90 = 0, 1/2, 1/sqrt2, sqrt3/2, 1; cos is the same list reversed; tan = 0, 1/sqrt3, 1, sqrt3, not defined; cot 0 is not defined. Complementary angles: sin(90 - A) = cos A, cos(90 - A) = sin A, tan(90 - A) = cot A, cot(90 - A) = tan A, sec(90 - A) = cosec A, cosec(90 - A) = sec A. Identities: sin^2 A + cos^2 A = 1; 1 + tan^2 A = sec^2 A; 1 + cot^2 A = cosec^2 A. Tips for identities: start from the more complicated side, change everything to sin and cos, and never move terms across the equals sign; sin and cos of an acute angle are between 0 and 1, sec and cosec are at least 1.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 8.1: Q1 AC = 25; (i) sin A = 7/25, cos A = 24/25 (ii) sin C = 24/25, cos C = 7/25. Q2 tan P - cot R = 5/12 - 5/12 = 0. Q3 cos A = root7/4, tan A = 3/root7. Q4 sin A = 15/17, sec A = 17/8. Q5 sin = 5/13, cos = 12/13, tan = 5/12, cot = 12/5, cosec = 13/5. Q6 take a right triangle with the two angles, both ratios give AC/BC; then the third sides and so angles are equal. Q7 (i) 49/64 (ii) 49/64. Q8 yes, both sides are 7/25. Q9 A = 30, C = 60: (i) 1 (ii) 0. Q10 QR = 12, PR = 13: sin P = 12/13, cos P = 5/13, tan P = 12/5. Q11 (i) false (ii) true (iii) false (iv) false (v) false.
+Ex 8.2: Q1 (i) 1 (ii) 2 (iii) (3 root2 - root6)/8 (iv) (43 - 24 root3)/11 (v) 67/12. Q2 (i) A (sin 60) (ii) D (0) (iii) A (0 degrees) (iv) C (tan 60). Q3 A = 45, B = 15. Q4 (i) false (ii) true (iii) false (iv) false, only at 45 (v) true.
+Ex 8.3: Q1 (i) 1 (ii) 1 (iii) 0 (iv) 0. Q2 use tan 48 = cot 42 and so on; cos 38 = sin 52. Q3 A = 36. Q4 tan A = tan(90 - B) gives A = 90 - B. Q5 A = 22. Q6 (B + C)/2 = 90 - A/2. Q7 cos 23 + sin 15.
+Ex 8.4: Q1 sin A = 1/root(1 + cot^2 A), sec A = root(1 + cot^2 A)/cot A, tan A = 1/cot A. Q2 cos A = 1/sec A, sin A = root(sec^2 A - 1)/sec A, tan A = root(sec^2 A - 1), cosec A = sec A/root(sec^2 A - 1), cot A = 1/root(sec^2 A - 1). Q3 (i) B (9) (ii) C (2) (iii) D (cos A) (iv) D (tan^2 A). Q4 all ten are identities (checked): (i) write cosec - cot as (1 - cos)/sin (ii) combine the fractions and use sin^2 + cos^2 = 1 (iii) change to sin and cos (iv) multiply numerator and denominator by (1 + cos) on the right side (v) divide numerator and denominator by sin A (vi) multiply under the root by (1 + sin A) (vii) take sin out of the top and cos out of the bottom (viii) expand and use the identities (ix) change to sin and cos (x) use 1 + tan^2 = sec^2 and 1 + cot^2 = cosec^2.
+Extra practice: E1 b. E2 c. E3 b. E4 b. E5 a. E6 7/5.`,
+      sections: [
+        sec('অনুশীলনী 8.1 (Exercise 8.1)', 'trigonometric ratios of acute angle class 10', [
+          Q('m10c8-a1', 1, "△ABC ত B ত সমকোণ, AB = 24 ছে.মি. আৰু BC = 7 ছে.মি.। উলিওৱা :", { parts: ["(i) sin A, cos A", "(ii) sin C, cos C"] }),
+          Q('m10c8-a2', 2, "△PQR ত Q ত সমকোণ, PQ = 12 ছে.মি., QR = 5 ছে.মি. আৰু PR = 13 ছে.মি.। tan P – cot R ৰ মান উলিওৱা।"),
+          Q('m10c8-a3', 3, "যদি sin A = 3/4 হয়, তেন্তে cos A আৰু tan A ৰ মান উলিওৱা।"),
+          Q('m10c8-a4', 4, "15 cot A = 8 দিয়া আছে। sin A আৰু sec A ৰ মান উলিওৱা।"),
+          Q('m10c8-a5', 5, "sec θ = 13/12 দিয়া আছে। আন সকলো ত্ৰিকোণমিতিক অনুপাতৰ মান উলিওৱা।"),
+          Q('m10c8-a6', 6, "যদি ∠A আৰু ∠B দুটা সূক্ষ্মকোণ আৰু cos A = cos B হয়, তেন্তে দেখুওৱা যে ∠A = ∠B।"),
+          Q('m10c8-a7', 7, "যদি cot θ = 7/8 হয়, তেন্তে মান উলিওৱা :", { parts: ["(i) (1 + sin θ)(1 – sin θ) / ((1 + cos θ)(1 – cos θ))", "(ii) cot² θ"] }),
+          Q('m10c8-a8', 8, "যদি 3 cot A = 4 হয়, তেন্তে (1 – tan² A)/(1 + tan² A) = cos² A – sin² A হয়নে নহয় পৰীক্ষা কৰা।"),
+          Q('m10c8-a9', 9, "△ABC ত B ত সমকোণ। যদি tan A = 1/√3 হয়, তেন্তে তলৰ মান উলিওৱা :", { parts: ["(i) sin A cos C + cos A sin C", "(ii) cos A cos C – sin A sin C"] }),
+          Q('m10c8-a10', 10, "△PQR ত Q ত সমকোণ, PR + QR = 25 ছে.মি. আৰু PQ = 5 ছে.মি.। sin P, cos P আৰু tan P ৰ মান নিৰ্ণয় কৰা।"),
+          Q('m10c8-a11', 11, "তলৰ উক্তিবোৰ শুদ্ধ নে ভুল লিখা আৰু যুক্তি দিয়া :", { parts: ["(i) tan A ৰ মান সদায় 1 তকৈ কম।", "(ii) A কোণৰ কোনো এটা মানৰ বাবে sec A = 12/5।", "(iii) cos A হৈছে A কোণৰ cosecant ৰ সংক্ষিপ্ত ৰূপ।", "(iv) cot A হৈছে cot আৰু A ৰ পূৰণফল।", "(v) কোনো এটা কোণ θ ৰ বাবে sin θ = 4/3।"] })
+        ]),
+        sec('অনুশীলনী 8.2 (Exercise 8.2)', 'trigonometric ratios of 0 30 45 60 90 degrees class 10', [
+          Q('m10c8-b1', 1, "তলৰ মানবোৰ উলিওৱা :", { parts: ["(i) sin 60° cos 30° + sin 30° cos 60°", "(ii) 2 tan² 45° + cos² 30° – sin² 60°", "(iii) cos 45° / (sec 30° + cosec 30°)", "(iv) (sin 30° + tan 45° – cosec 60°) / (sec 30° + cos 60° + cot 45°)", "(v) (5 cos² 60° + 4 sec² 30° – tan² 45°) / (sin² 30° + cos² 30°)"] }),
+          Q('m10c8-b2', 2, "শুদ্ধ উত্তৰটো বাছি উলিওৱা আৰু যুক্তি দিয়া :", { parts: ["(i) 2 tan 30° / (1 + tan² 30°) =", "(ii) (1 – tan² 45°) / (1 + tan² 45°) =", "(iii) sin 2A = 2 sin A তেতিয়াই শুদ্ধ হয় যেতিয়া A =", "(iv) 2 tan 30° / (1 – tan² 30°) ="], options: ["(i) (a) sin 60°  (b) cos 60°  (c) tan 60°  (d) sin 30°", "(ii) (a) tan 90°  (b) 1  (c) sin 45°  (d) 0", "(iii) (a) 0°  (b) 30°  (c) 45°  (d) 60°", "(iv) (a) cos 60°  (b) sin 60°  (c) tan 60°  (d) sin 30°"] }),
+          Q('m10c8-b3', 3, "যদি tan (A + B) = √3 আৰু tan (A – B) = 1/√3 ; 0° < A + B ≤ 90° ; A > B হয়, তেন্তে A আৰু B ৰ মান উলিওৱা।"),
+          Q('m10c8-b4', 4, "তলৰ উক্তিবোৰ শুদ্ধ নে ভুল লিখা আৰু যুক্তি দিয়া :", { parts: ["(i) sin (A + B) = sin A + sin B", "(ii) θ ৰ মান বাঢ়িলে sin θ ৰ মান বাঢ়ে।", "(iii) θ ৰ মান বাঢ়িলে cos θ ৰ মান বাঢ়ে।", "(iv) θ ৰ সকলো মানৰ বাবে sin θ = cos θ।", "(v) A = 0° ৰ বাবে cot A সংজ্ঞাবদ্ধ নহয়।"] })
+        ]),
+        sec('অনুশীলনী 8.3 (Exercise 8.3)', 'trigonometric ratios of complementary angles class 10', [
+          Q('m10c8-c1', 1, "মান উলিওৱা :", { parts: ["(i) sin 18° / cos 72°", "(ii) tan 26° / cot 64°", "(iii) cos 48° – sin 42°", "(iv) cosec 31° – sec 59°"] }),
+          Q('m10c8-c2', 2, "দেখুওৱা যে :", { parts: ["(i) tan 48° tan 23° tan 42° tan 67° = 1", "(ii) cos 38° cos 52° – sin 38° sin 52° = 0"] }),
+          Q('m10c8-c3', 3, "যদি tan 2A = cot (A – 18°) হয়, য'ত 2A এটা সূক্ষ্মকোণ, তেন্তে A ৰ মান উলিওৱা।"),
+          Q('m10c8-c4', 4, "যদি tan A = cot B হয়, তেন্তে প্ৰমাণ কৰা যে A + B = 90°।"),
+          Q('m10c8-c5', 5, "যদি sec 4A = cosec (A – 20°) হয়, য'ত 4A এটা সূক্ষ্মকোণ, তেন্তে A ৰ মান উলিওৱা।"),
+          Q('m10c8-c6', 6, "যদি A, B আৰু C ত্ৰিভুজ ABC ৰ অন্তঃকোণ হয়, তেন্তে দেখুওৱা যে sin ((B + C)/2) = cos (A/2)।"),
+          Q('m10c8-c7', 7, "sin 67° + cos 75° ক 0° আৰু 45° ৰ মাজৰ কোণৰ ত্ৰিকোণমিতিক অনুপাতৰ ৰূপত প্ৰকাশ কৰা।")
+        ]),
+        sec('অনুশীলনী 8.4 (Exercise 8.4)', 'trigonometric identities class 10', [
+          Q('m10c8-d1', 1, "sin A, sec A আৰু tan A ক cot A ৰ ৰূপত প্ৰকাশ কৰা।"),
+          Q('m10c8-d2', 2, "∠A ৰ আন সকলো ত্ৰিকোণমিতিক অনুপাত sec A ৰ ৰূপত লিখা।"),
+          Q('m10c8-d3', 3, "শুদ্ধ উত্তৰটো বাছি উলিওৱা আৰু যুক্তি দিয়া :", { parts: ["(i) 9 sec² A – 9 tan² A =", "(ii) (1 + tan θ + sec θ)(1 + cot θ – cosec θ) =", "(iii) (sec A + tan A)(1 – sin A) =", "(iv) (1 + tan² A)/(1 + cot² A) ="], options: ["(i) (a) 1  (b) 9  (c) 8  (d) 0", "(ii) (a) 0  (b) 1  (c) 2  (d) –1", "(iii) (a) sec A  (b) sin A  (c) cosec A  (d) cos A", "(iv) (a) sec² A  (b) –1  (c) cot² A  (d) tan² A"] }),
+          Q('m10c8-d4', 4, "তলৰ অভেদবোৰ প্ৰমাণ কৰা, য'ত জড়িত কোণবোৰ সূক্ষ্মকোণ আৰু ৰাশিবোৰ সংজ্ঞাবদ্ধ :", { parts: ["(i) (cosec θ – cot θ)² = (1 – cos θ)/(1 + cos θ)", "(ii) cos A/(1 + sin A) + (1 + sin A)/cos A = 2 sec A", "(iii) tan θ/(1 – cot θ) + cot θ/(1 – tan θ) = 1 + sec θ cosec θ  [ইংগিত : ৰাশিটো sin θ আৰু cos θ ৰ ৰূপত লিখা]", "(iv) (1 + sec A)/sec A = sin² A/(1 – cos A)  [ইংগিত : বাওঁপক্ষ আৰু সোঁপক্ষ আলগ আলগকৈ সৰল কৰা]", "(v) (cos A – sin A + 1)/(cos A + sin A – 1) = cosec A + cot A, cosec² A = 1 + cot² A অভেদটো ব্যৱহাৰ কৰি।", "(vi) √((1 + sin A)/(1 – sin A)) = sec A + tan A", "(vii) (sin θ – 2 sin³ θ)/(2 cos³ θ – cos θ) = tan θ", "(viii) (sin A + cosec A)² + (cos A + sec A)² = 7 + tan² A + cot² A", "(ix) (cosec A – sin A)(sec A – cos A) = 1/(tan A + cot A)  [ইংগিত : বাওঁপক্ষ আৰু সোঁপক্ষ আলগ আলগকৈ সৰল কৰা]", "(x) (1 + tan² A)/(1 + cot² A) = ((1 – tan A)/(1 – cot A))² = tan² A"] })
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'trigonometry mcq class 10', [
+          Q('m10c8-x1', 1, "θ এটা সূক্ষ্মকোণ আৰু sin θ = 1/2 হ'লে cos θ ৰ মান হ'ল", { options: ['(a) 1/2', '(b) √3/2', '(c) 1/√3', '(d) √3'] }),
+          Q('m10c8-x2', 2, "sin 30° + cos 60° ৰ মান হ'ল", { options: ['(a) 0', '(b) 1/2', '(c) 1', '(d) √3/2'] }),
+          Q('m10c8-x3', 3, "(1 – cos² θ)(1 + cot² θ) ৰ মান হ'ল", { options: ['(a) 0', '(b) 1', '(c) sin² θ', '(d) cos² θ'] }),
+          Q('m10c8-x4', 4, "tan 10° tan 20° tan 70° tan 80° ৰ মান হ'ল", { options: ['(a) 0', '(b) 1', '(c) 2', '(d) √3'] }),
+          Q('m10c8-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : sec² 35° – tan² 35° = 1।\nযুক্তি (R) : যিকোনো সূক্ষ্মকোণ θ ৰ বাবে sec² θ = 1 + tan² θ।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c8-x6', 6, "θ এটা সূক্ষ্মকোণ আৰু tan θ = 3/4 হ'লে sin θ + cos θ ৰ মান উলিওৱা।")
+        ])
+      ]
+    },
+    {
+      no: 9, title: "ত্ৰিকোণমিতিৰ কিছুমান প্ৰয়োগ (Some Applications of Trigonometry)", kind: 'Trigonometry',
+      context: `Chapter notes (Class 10 Some Applications of Trigonometry, SEBA Assamese medium). Answer in simple Assamese. First draw a neat figure and mark the given angles and lengths, then pick the right triangle and the right ratio.
+Terms: line of sight is the line from the eye to the object. Angle of elevation is the angle between the horizontal line through the eye and the line of sight when the object is above the horizontal. Angle of depression is the angle between the horizontal and the line of sight when the object is below it. The angle of depression from the top equals the angle of elevation from the bottom (alternate angles). In a right triangle: tan = opposite/adjacent (height/horizontal distance), sin = opposite/hypotenuse, cos = adjacent/hypotenuse. If two observations are made, write two equations, one for each triangle, and solve them together (for example the same height h gives two expressions for the distance). Add the height of the eye or the building when the observer stands on a building or is not at ground level. Values: tan 30 = 1/root3, tan 45 = 1, tan 60 = root3, sin 30 = 1/2, sin 60 = root3/2. When a number is needed, use root3 = 1.732 and give the answer in metres.
+Answer key (written from the standard NCERT exercise, check against the textbook). Ex 9.1: Q1 10 m. Q2 8 root3 m (about 13.86 m). Q3 3 m and 2 root3 m (about 3.46 m). Q4 10 root3 m (about 17.32 m). Q5 40 root3 m (about 69.28 m). Q6 19 root3 m (about 32.91 m; building height above the eye is 28.5 m). Q7 20 (root3 - 1) m (about 14.64 m). Q8 0.8 (root3 + 1) m (about 2.19 m). Q9 50/3 m (about 16.67 m). Q10 height 20 root3 m (about 34.64 m), the point is 20 m from the 60 degree pole and 60 m from the other pole. Q11 height 10 root3 m (about 17.32 m), canal width 10 m. Q12 7 (root3 + 1) m (about 19.12 m). Q13 75 (root3 - 1) m (about 54.9 m). Q14 58 root3 m (about 100.46 m; height above the eye is 87 m). Q15 3 seconds. Q16 h^2 = 4 x 9 = 36, so h = 6 m (tan A = h/4 and tan(90 - A) = h/9, product equals 1).
+Extra practice: E1 a. E2 b. E3 c. E4 c. E5 a. E6 4 root3 m (about 6.93 m).`,
+      sections: [
+        sec('অনুশীলনী 9.1 (Exercise 9.1)', 'height and distance angle of elevation depression class 10', [
+          Q('m10c9-a1', 1, "এজন চাৰ্কাছ শিল্পী 20 মিটাৰ দীঘল এডাল টানকৈ বন্ধা ৰছীৰে বগাই আছে, যিডাল এটা উলম্ব খুটাৰ ওপৰৰ মূৰৰ পৰা মাটিলৈকে টনা হৈছে। ৰছীডালে মাটিৰ সৈতে 30° কোণ কৰিলে খুটাডালৰ উচ্চতা উলিওৱা।"),
+          Q('m10c9-a2', 2, "ধুমুহাত এজোপা গছ ভাঙি গ'ল আৰু ভঙা অংশটো এনেকৈ হেলি পৰিল যে গছজোপাৰ ওপৰৰ মূৰটো মাটিত লাগি মাটিৰ সৈতে 30° কোণ কৰিলে। গছজোপাৰ তলৰ পৰা যি ঠাইত ওপৰৰ মূৰ মাটিত লাগিছে তাৰ দূৰত্ব 8 মিটাৰ। গছজোপাৰ (আগৰ) উচ্চতা উলিওৱা।"),
+          Q('m10c9-a3', 3, "এজন ঠিকাদাৰে এখন উদ্যানত শিশুৰ খেলাৰ বাবে দুটা স্লাইড লগাবলৈ পৰিকল্পনা কৰিছে। 5 বছৰতকৈ কম বয়সৰ শিশুৰ বাবে তেওঁ এনে এটা স্লাইড ভাল পায় যাৰ ওপৰৰ মূৰ 1.5 মিটাৰ উচ্চতাত আৰু মাটিৰ সৈতে 30° কোণত হেলনীয়া। ডাঙৰ শিশুৰ বাবে তেওঁ 3 মিটাৰ উচ্চতাত আৰু মাটিৰ সৈতে 60° কোণত হেলনীয়া এটা বেছি ঠেক স্লাইড বিচাৰে। প্ৰতিটো ক্ষেত্ৰত স্লাইডৰ দীঘ কিমান হ'ব লাগে?"),
+          Q('m10c9-a4', 4, "টাৱাৰ এটাৰ তলৰ পৰা 30 মিটাৰ দূৰৰ মাটিৰ এটা বিন্দুৰ পৰা টাৱাৰটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ 30°। টাৱাৰটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c9-a5', 5, "এখন ঘুৰী মাটিৰ পৰা 60 মিটাৰ ওপৰত উৰি আছে। ঘুৰীত লগোৱা সূতাডাল সাময়িকভাৱে মাটিৰ এটা বিন্দুত বান্ধি থোৱা হৈছে। সূতাডালৰ মাটিৰ সৈতে হেলনি 60°। সূতাডাল শিথিল নহয় বুলি ধৰি ইয়াৰ দীঘ উলিওৱা।"),
+          Q('m10c9-a6', 6, "1.5 মিটাৰ ওখ এটা ল'ৰা 30 মিটাৰ ওখ অট্টালিকা এটাৰ পৰা কিছু দূৰত থিয় হৈ আছে। অট্টালিকাটোৰ ফালে খোজ কাঢ়ি গ'লে তেওঁৰ চকুৰ পৰা অট্টালিকাটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ 30° ৰ পৰা 60° লৈ বাঢ়ি যায়। তেওঁ অট্টালিকাটোৰ ফালে কিমান দূৰত্ব খোজ কাঢ়িছিল উলিওৱা।"),
+          Q('m10c9-a7', 7, "20 মিটাৰ ওখ এটা অট্টালিকাৰ ওপৰত এটা সঞ্চালন টাৱাৰ লগোৱা আছে। মাটিৰ এটা বিন্দুৰ পৰা টাৱাৰটোৰ তলৰ আৰু ওপৰৰ মূৰৰ উন্নতি কোণ ক্ৰমে 45° আৰু 60°। টাৱাৰটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c9-a8', 8, "এটা বেদীৰ ওপৰত 1.6 মিটাৰ ওখ এটা মূৰ্তি থিয় হৈ আছে। মাটিৰ এটা বিন্দুৰ পৰা মূৰ্তিটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ 60° আৰু একে বিন্দুৰ পৰা বেদীৰ ওপৰৰ মূৰৰ উন্নতি কোণ 45°। বেদীটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c9-a9', 9, "টাৱাৰ এটাৰ তলৰ পৰা অট্টালিকা এটাৰ ওপৰৰ মূৰৰ উন্নতি কোণ 30° আৰু অট্টালিকাটোৰ তলৰ পৰা টাৱাৰটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ 60°। যদি টাৱাৰটো 50 মিটাৰ ওখ হয়, তেন্তে অট্টালিকাটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c9-a10', 10, "80 মিটাৰ বহল ৰাস্তা এটাৰ দুয়োপাৰে মুখামুখিকৈ সমান উচ্চতাৰ দুটা খুটা থিয় হৈ আছে। খুটা দুটাৰ মাজত ৰাস্তাত থকা এটা বিন্দুৰ পৰা খুটা দুটাৰ ওপৰৰ মূৰৰ উন্নতি কোণ ক্ৰমে 60° আৰু 30°। খুটাবোৰৰ উচ্চতা আৰু বিন্দুটোৰ পৰা খুটা দুটাৰ দূৰত্ব উলিওৱা।"),
+          Q('m10c9-a11', 11, "এটা খালৰ এটা পাৰত এটা টিভি টাৱাৰ উলম্বভাৱে থিয় হৈ আছে। টাৱাৰটোৰ ঠিক বিপৰীত দিশৰ আনটো পাৰৰ এটা বিন্দুৰ পৰা টাৱাৰটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ 60°। এই বিন্দুৰ পৰা টাৱাৰৰ তললৈ যোৱা ৰেখাৰ ওপৰত 20 মিটাৰ আঁতৰৰ আন এটা বিন্দুৰ পৰা টাৱাৰৰ ওপৰৰ মূৰৰ উন্নতি কোণ 30°। টাৱাৰটোৰ উচ্চতা আৰু খালটোৰ প্ৰস্থ উলিওৱা।"),
+          Q('m10c9-a12', 12, "7 মিটাৰ ওখ অট্টালিকা এটাৰ ওপৰৰ পৰা এটা কেবুল টাৱাৰৰ ওপৰৰ মূৰৰ উন্নতি কোণ 60° আৰু ইয়াৰ তলৰ মূৰৰ অৱনতি কোণ 45°। টাৱাৰটোৰ উচ্চতা নিৰ্ণয় কৰা।"),
+          Q('m10c9-a13', 13, "সাগৰ পৃষ্ঠৰ পৰা 75 মিটাৰ ওখ এটা বাতিঘৰৰ ওপৰৰ পৰা দুখন জাহাজৰ অৱনতি কোণ 30° আৰু 45° পোৱা গ'ল। যদি এখন জাহাজ আনখনৰ ঠিক পিছফালে বাতিঘৰৰ একে পাৰে থাকে, তেন্তে জাহাজ দুখনৰ মাজৰ দূৰত্ব উলিওৱা।"),
+          Q('m10c9-a14', 14, "1.2 মিটাৰ ওখ এজনী ছোৱালীয়ে মাটিৰ পৰা 88.2 মিটাৰ উচ্চতাত বতাহৰ লগে লগে সমতলত ভাঁহি যোৱা এটা বেলুন দেখা পালে। ছোৱালীজনীৰ চকুৰ পৰা যিকোনো মুহূৰ্তত বেলুনটোৰ উন্নতি কোণ 60°। কিছু সময়ৰ পিছত উন্নতি কোণ কমি 30° হ'ল। এই সময়ছোৱাত বেলুনটোৱে কিমান দূৰত্ব আগবাঢ়িছিল উলিওৱা।"),
+          Q('m10c9-a15', 15, "এটা সৰল ৰাজপথ এটা টাৱাৰৰ তললৈকে গৈছে। টাৱাৰৰ ওপৰত থিয় হৈ থকা এজন মানুহে টাৱাৰৰ তললৈ সমান দ্ৰুতিৰে আহি থকা এখন গাড়ীক 30° অৱনতি কোণত দেখিলে। 6 ছেকেণ্ডৰ পিছত গাড়ীখনৰ অৱনতি কোণ 60° পোৱা গ'ল। এই বিন্দুৰ পৰা গাড়ীখন টাৱাৰৰ তললৈ পোৱাত কিমান সময় লাগিব উলিওৱা।"),
+          Q('m10c9-a16', 16, "টাৱাৰ এটাৰ তলৰ পৰা একে সৰলৰেখাত থকা 4 মিটাৰ আৰু 9 মিটাৰ দূৰৰ দুটা বিন্দুৰ পৰা টাৱাৰটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ দুটা পৰিপূৰক (complementary)। প্ৰমাণ কৰা যে টাৱাৰটোৰ উচ্চতা 6 মিটাৰ।")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'height and distance mcq class 10', [
+          Q('m10c9-x1', 1, "10 মিটাৰ ওখ এটা খুটাৰ ছাঁ 10√3 মিটাৰ দীঘল হ'লে সূৰ্যৰ উন্নতি কোণ হ'ব", { options: ['(a) 30°', '(b) 45°', '(c) 60°', '(d) 90°'] }),
+          Q('m10c9-x2', 2, "10 মিটাৰ দীঘল এখন জখলা দেৱালত হেলনীয়াকৈ ৰখা আছে আৰু মাটিৰ সৈতে 60° কোণ কৰিছে। জখলাখনে দেৱালৰ কিমান উচ্চতালৈ পায়?", { options: ['(a) 5 মিটাৰ', '(b) 5√3 মিটাৰ', '(c) 10√3 মিটাৰ', '(d) 10/√3 মিটাৰ'] }),
+          Q('m10c9-x3', 3, "টাৱাৰ এটাৰ তলৰ পৰা 50 মিটাৰ দূৰৰ এটা বিন্দুৰ পৰা টাৱাৰটোৰ ওপৰৰ মূৰৰ উন্নতি কোণ 45°। টাৱাৰটোৰ উচ্চতা হ'ল", { options: ['(a) 25 মিটাৰ', '(b) 50/√3 মিটাৰ', '(c) 50 মিটাৰ', '(d) 50√3 মিটাৰ'] }),
+          Q('m10c9-x4', 4, "100 মিটাৰ ওখ এটা শিলৰ ওপৰৰ পৰা এখন নাওৰ অৱনতি কোণ 30°। নাওখনৰ পৰা শিলৰ তলৰ দূৰত্ব হ'ল", { options: ['(a) 100/√3 মিটাৰ', '(b) 100 মিটাৰ', '(c) 100√3 মিটাৰ', '(d) 200 মিটাৰ'] }),
+          Q('m10c9-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : সূৰ্যৰ উন্নতি কোণ বাঢ়িলে এটা উলম্ব খুটাৰ ছাঁৰ দীঘ কমে।\nযুক্তি (R) : ছাঁৰ দীঘ = খুটাৰ উচ্চতা × cot θ আৰু 0° ৰ পৰা 90° লৈ θ বাঢ়িলে cot θ ৰ মান কমে।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c9-x6', 6, "12 মিটাৰ ওখ অট্টালিকা এটাৰ ওপৰৰ পৰা এখন গাড়ীৰ অৱনতি কোণ 60°। অট্টালিকাটোৰ তলৰ পৰা গাড়ীখনৰ দূৰত্ব উলিওৱা।")
+        ])
+      ]
+    },
+    {
+      no: 10, title: "বৃত্ত (Circles)", kind: 'Geometry',
+      context: `Chapter notes (Class 10 Circles, SEBA Assamese medium). Answer in simple Assamese. For proofs write Given, To prove, Construction (if any), Proof with a reason for every step. Draw the circle, the centre and the tangents first.
+Key results. A tangent touches the circle at exactly one point (the point of contact); a secant meets it in two points; through a point on the circle there is exactly one tangent; from a point outside there are exactly two tangents; from a point inside there is none; a circle has infinitely many tangents and at most two parallel tangents in one direction. Theorem 10.1: the tangent at any point is perpendicular to the radius through the point of contact. Theorem 10.2: the two tangents drawn from an external point are equal in length. Consequences: the line joining the external point to the centre bisects the angle between the tangents and bisects the chord of contact at right angles; in quadrilateral OPTQ (O centre, P and Q points of contact, T external point) the angles at P and Q are 90 degrees, so angle POQ + angle PTQ = 180 degrees. If a quadrilateral circumscribes a circle, AB + CD = AD + BC. Pythagoras in the right triangle (radius, tangent, line from the centre to the external point): d^2 = r^2 + t^2.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 10.1: Q1 infinitely many. Q2 (i) one (ii) secant (iii) two (iv) point of contact. Q3 D (root119 cm). Q4 construction: draw a circle and a line l; draw a tangent parallel to l (touching at the end of the radius perpendicular to l) and a secant parallel to l (through a point inside the circle).
+Ex 10.2: Q1 A (7 cm). Q2 B (70 degrees). Q3 A (50 degrees). Q4 the tangents at the ends of a diameter are both perpendicular to the diameter, so the alternate interior angles are equal (90 each) and the tangents are parallel. Q5 use contradiction: if the perpendicular did not pass through the centre O, join O to the point of contact; that radius is also perpendicular, so two perpendiculars from one point to the tangent, impossible. Q6 3 cm. Q7 8 cm (half chord = root(25 - 9) = 4). Q8 equal tangent lengths from each vertex: AP = AS, BP = BQ, CR = CQ, DR = DS, add. Q9 join OC; the triangles OAP... use tangents from A and from B: angle OAB = half of angle XAB, angle OBA = half of angle X'BA, and the two co-interior angles sum to 180, so angle AOB = 90. Q10 in quadrilateral OPTQ angles at P and Q are 90 degrees. Q11 AB + CD = AD + BC gives 2AB = 2AD, so adjacent sides are equal, a rhombus. Q12 AB = 15 cm, AC = 13 cm (AE = AF = 7 cm, found using area = r x s and Heron's formula). Q13 equal tangent lengths make the triangles at the centre congruent in pairs, so the eight angles at the centre are four equal pairs and angle AOB + angle COD = 180 degrees.
+Extra practice: E1 b (15 cm). E2 d (90 degrees). E3 c (60 degrees). E4 b (30 cm). E5 a. E6 110 degrees.`,
+      sections: [
+        sec('অনুশীলনী 10.1 (Exercise 10.1)', 'tangent to a circle class 10', [
+          Q('m10c10-a1', 1, "এটা বৃত্তৰ কিমানডাল স্পৰ্শক থাকিব পাৰে?"),
+          Q('m10c10-a2', 2, "খালী ঠাইবোৰ পূৰণ কৰা :", { parts: ["(i) বৃত্ত এটাৰ স্পৰ্শকে বৃত্তটোক ______ বিন্দুত ছেদ কৰে।", "(ii) যি ৰেখাই বৃত্ত এটাক দুটা বিন্দুত ছেদ কৰে তাক ______ বোলে।", "(iii) বৃত্ত এটাৰ সৰ্বাধিক ______ ডাল সমান্তৰাল স্পৰ্শক থাকিব পাৰে।", "(iv) বৃত্তৰ স্পৰ্শক আৰু বৃত্তৰ সাধাৰণ বিন্দুটোক ______ বোলে।"] }),
+          Q('m10c10-a3', 3, "5 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ P বিন্দুৰ স্পৰ্শক PQ এ কেন্দ্ৰৰ মাজেৰে যোৱা এডাল ৰেখাক Q বিন্দুত এনেকৈ ছেদ কৰিছে যে OQ = 12 ছে.মি.। PQ ৰ দৈৰ্ঘ্য হ'ল :", { options: ['(a) 12 ছে.মি.', '(b) 13 ছে.মি.', '(c) 8.5 ছে.মি.', '(d) √119 ছে.মি.'] }),
+          Q('m10c10-a4', 4, "এটা বৃত্ত আঁকা আৰু প্ৰদত্ত ৰেখা এডালৰ সমান্তৰালকৈ দুডাল ৰেখা আঁকা, যাৰ এডাল বৃত্তটোৰ স্পৰ্শক আৰু আনডাল ছেদক।")
+        ]),
+        sec('অনুশীলনী 10.2 (Exercise 10.2)', 'tangents from external point theorems class 10', [
+          Q('m10c10-b1', 1, "Q বিন্দু এটাৰ পৰা বৃত্ত এটালৈ অঁকা স্পৰ্শকৰ দৈৰ্ঘ্য 24 ছে.মি. আৰু Q বিন্দুৰ পৰা কেন্দ্ৰৰ দূৰত্ব 25 ছে.মি.। বৃত্তটোৰ ব্যাসাৰ্ধ হ'ল :", { options: ['(a) 7 ছে.মি.', '(b) 12 ছে.মি.', '(c) 15 ছে.মি.', '(d) 24.5 ছে.মি.'] }),
+          Q('m10c10-b2', 2, "O কেন্দ্ৰৰ বৃত্ত এটালৈ T বিন্দুৰ পৰা TP আৰু TQ দুডাল স্পৰ্শক অঁকা হৈছে (P আৰু Q স্পৰ্শবিন্দু) আৰু ∠POQ = 110°। তেন্তে ∠PTQ ৰ মান হ'ল :", { options: ['(a) 60°', '(b) 70°', '(c) 80°', '(d) 90°'] }),
+          Q('m10c10-b3', 3, "O কেন্দ্ৰৰ বৃত্ত এটালৈ P বিন্দুৰ পৰা অঁকা PA আৰু PB স্পৰ্শক দুডাল পৰস্পৰৰ সৈতে 80° কোণ কৰিলে ∠POA ৰ মান হ'ল :", { options: ['(a) 50°', '(b) 60°', '(c) 70°', '(d) 80°'] }),
+          Q('m10c10-b4', 4, "প্ৰমাণ কৰা যে বৃত্ত এটাৰ ব্যাসৰ দুয়োমূৰত অঁকা স্পৰ্শক দুডাল সমান্তৰাল।"),
+          Q('m10c10-b5', 5, "প্ৰমাণ কৰা যে বৃত্ত এটাৰ স্পৰ্শকৰ স্পৰ্শবিন্দুত অঁকা লম্ব কেন্দ্ৰৰ মাজেৰে যায়।"),
+          Q('m10c10-b6', 6, "বৃত্ত এটাৰ কেন্দ্ৰৰ পৰা 5 ছে.মি. দূৰত্বত থকা A বিন্দু এটাৰ পৰা বৃত্তটোলৈ অঁকা স্পৰ্শকৰ দৈৰ্ঘ্য 4 ছে.মি.। বৃত্তটোৰ ব্যাসাৰ্ধ উলিওৱা।"),
+          Q('m10c10-b7', 7, "একে কেন্দ্ৰৰ দুটা বৃত্তৰ ব্যাসাৰ্ধ 5 ছে.মি. আৰু 3 ছে.মি.। ডাঙৰ বৃত্তটোৰ যি জ্যাই সৰু বৃত্তটোক স্পৰ্শ কৰে সেই জ্যা ডালৰ দৈৰ্ঘ্য উলিওৱা।"),
+          Q('m10c10-b8', 8, "ABCD চতুৰ্ভুজ এটা বৃত্তৰ পৰিলিখিত (অৰ্থাৎ চতুৰ্ভুজটোৰ চাৰিওটা বাহু বৃত্তটোৱে স্পৰ্শ কৰে)। প্ৰমাণ কৰা যে AB + CD = AD + BC।"),
+          Q('m10c10-b9', 9, "O কেন্দ্ৰৰ বৃত্ত এটাৰ XY আৰু X′Y′ দুডাল সমান্তৰাল স্পৰ্শক। স্পৰ্শবিন্দু C থকা আন এডাল স্পৰ্শক AB এ XY ক A বিন্দুত আৰু X′Y′ ক B বিন্দুত ছেদ কৰিছে। প্ৰমাণ কৰা যে ∠AOB = 90°।"),
+          Q('m10c10-b10', 10, "প্ৰমাণ কৰা যে এটা বহিঃস্থ বিন্দুৰ পৰা বৃত্ত এটালৈ অঁকা দুডাল স্পৰ্শকৰ মাজৰ কোণ, স্পৰ্শবিন্দু দুটাৰ সংযোগী ৰেখাখণ্ডই কেন্দ্ৰত উৎপন্ন কৰা কোণৰ সম্পূৰক।"),
+          Q('m10c10-b11', 11, "প্ৰমাণ কৰা যে বৃত্ত এটাক পৰিলিখিত কৰা সামান্তৰিক এটা ৰম্বাছ।"),
+          Q('m10c10-b12', 12, "4 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাক পৰিলিখিত কৰি △ABC এটা অঁকা হৈছে। স্পৰ্শবিন্দু D ই BC বাহুক BD আৰু DC দুটা খণ্ডত বিভক্ত কৰিছে আৰু ইহঁতৰ দৈৰ্ঘ্য ক্ৰমে 8 ছে.মি. আৰু 6 ছে.মি.। AB আৰু AC বাহুৰ দৈৰ্ঘ্য উলিওৱা।"),
+          Q('m10c10-b13', 13, "প্ৰমাণ কৰা যে বৃত্ত এটাক পৰিলিখিত কৰা চতুৰ্ভুজ এটাৰ বিপৰীত বাহুবোৰে বৃত্তটোৰ কেন্দ্ৰত সম্পূৰক কোণ উৎপন্ন কৰে।")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'circles tangents mcq class 10', [
+          Q('m10c10-x1', 1, "কেন্দ্ৰৰ পৰা 17 ছে.মি. দূৰৰ এটা বিন্দুৰ পৰা বৃত্তলৈ অঁকা স্পৰ্শকৰ দৈৰ্ঘ্য কিমান, যদি বৃত্তটোৰ ব্যাসাৰ্ধ 8 ছে.মি.?", { options: ['(a) 9 ছে.মি.', '(b) 15 ছে.মি.', '(c) 25 ছে.মি.', '(d) √353 ছে.মি.'] }),
+          Q('m10c10-x2', 2, "স্পৰ্শবিন্দুত স্পৰ্শক আৰু ব্যাসাৰ্ধৰ মাজৰ কোণ হ'ল", { options: ['(a) 30°', '(b) 45°', '(c) 60°', '(d) 90°'] }),
+          Q('m10c10-x3', 3, "P বিন্দুৰ পৰা বৃত্ত এটালৈ অঁকা PA আৰু PB স্পৰ্শক দুডালৰ মাজৰ কোণ ∠APB = 60° হ'লে ∠PAB ৰ মান হ'ল", { options: ['(a) 30°', '(b) 45°', '(c) 60°', '(d) 90°'] }),
+          Q('m10c10-x4', 4, "এটা বৃত্তই △ABC ৰ বাহুকেইটাক P, Q, R বিন্দুত স্পৰ্শ কৰিছে (P, AB ত; Q, BC ত; R, CA ত)। যদি AP = 4 ছে.মি., BP = 6 ছে.মি. আৰু CQ = 5 ছে.মি. হয়, তেন্তে ত্ৰিভুজটোৰ পৰিসীমা হ'ল", { options: ['(a) 15 ছে.মি.', '(b) 30 ছে.মি.', '(c) 25 ছে.মি.', '(d) 60 ছে.মি.'] }),
+          Q('m10c10-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : বৃত্ত এটাৰ P বিন্দুৰ স্পৰ্শক P বিন্দুগামী ব্যাসাৰ্ধৰ লম্ব।\nযুক্তি (R) : কেন্দ্ৰৰ পৰা স্পৰ্শকলৈ ক্ষুদ্ৰতম দূৰত্ব হ'ল ব্যাসাৰ্ধ, কিয়নো স্পৰ্শকৰ আন সকলো বিন্দু বৃত্তৰ বাহিৰত থাকে।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c10-x6', 6, "O কেন্দ্ৰৰ বৃত্ত এটালৈ P বিন্দুৰ পৰা অঁকা দুডাল স্পৰ্শকে বৃত্তটোক A আৰু B বিন্দুত স্পৰ্শ কৰিছে। যদি ∠APB = 70° হয়, তেন্তে ∠AOB উলিওৱা।")
+        ])
+      ]
+    },
+    {
+      no: 11, title: "বৃত্তৰ সৈতে জড়িত ক্ষেত্ৰফল (Areas Related to Circles)", kind: 'Mensuration',
+      context: `Chapter notes (Class 10 Areas Related to Circles, SEBA Assamese medium). Answer in simple Assamese and show every step. Use pi = 22/7 unless the question says another value; write units (cm, cm^2, m^2).
+Formulas. Circumference = 2 pi r; area of circle = pi r^2. For a sector of angle theta (degrees) in a circle of radius r: length of the arc = (theta/360) x 2 pi r; area of the sector = (theta/360) x pi r^2. Area of the segment = area of the sector - area of the triangle formed by the two radii and the chord. Area of the triangle with two sides r and the angle theta between them = 1/2 r^2 sin theta; for theta = 60 degrees it is (root3/4) r^2 and for 90 degrees it is r^2/2. Major segment = area of circle - area of minor segment. Area of an equilateral triangle of side a = (root3/4) a^2. Area of a ring (between two concentric circles) = pi (R^2 - r^2). A clock minute hand turns 6 degrees in 1 minute. Quadrant = sector of 90 degrees, semicircle = 180 degrees. For shaded-region problems: break the shape into known parts (circle, sector, triangle, square) and add or subtract.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 11.1: Q1 132/7 cm^2 (about 18.86). Q2 9.625 cm^2 (radius 3.5 cm). Q3 154/3 cm^2 (about 51.33). Q4 (i) 28.5 cm^2 (ii) 235.5 cm^2. Q5 (i) 22 cm (ii) 231 cm^2 (iii) 231 - 441 root3/4 cm^2 (about 40.04). Q6 minor segment 20.44 cm^2, major segment 686.06 cm^2. Q7 88.44 cm^2. Q8 (i) 19.625 m^2 (ii) increase 58.875 m^2. Q9 (i) 285 mm (ii) 385/4 = 96.25 mm^2. Q10 about 795.54 cm^2 (= 1589.28/2). Q11 about 1254.96 cm^2. Q12 about 189.97 km^2. Q13 each design is a segment, 6 designs cost Rs 162.68 (area of 6 designs 464.8 cm^2). Q14 D.
+Ex 11.2 (numbers follow the textbook; Q4 and Q9 are left out because they need the figure): Q1 161.54 cm^2 (diameter QR = 25 cm). Q2 154/3 = 51.33 cm^2. Q3 42 cm^2. Q5 68/7 = 9.71 cm^2. Q6 about 1888 cm^2 (exactly 3218.29 - 768 root3; 1889.65 with root3 = 1.73). Q7 42 cm^2. Q8 (i) about 400.57 m (ii) 4320 m^2. Q10 1620.5 cm^2 (side 200 cm, radius 100 cm). Q11 378 cm^2 (side 42 cm). Q12 (i) 9.625 cm^2 (ii) 6.125 cm^2. Q13 228 cm^2 (radius 20 root2 cm). Q14 308/3 = 102.67 cm^2. Q15 98 cm^2.
+Extra practice: E1 c (44 cm). E2 b (154 cm^2). E3 b (77 cm^2). E4 b (radius 2). E5 a. E6 12.57 cm (88/7).`,
+      sections: [
+        sec('অনুশীলনী 11.1 (Exercise 11.1, বৃত্তকলা আৰু বৃত্তখণ্ড)', 'area of sector and segment of a circle class 10', [
+          Q('m10c11-a1', 1, "(অন্যথা নকলে π = 22/7 লোৱা।) 6 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ বৃত্তকলাৰ কোণ 60° হ'লে বৃত্তকলাটোৰ কালি উলিওৱা।"),
+          Q('m10c11-a2', 2, "যি বৃত্তৰ পৰিধি 22 ছে.মি. তাৰ চতুৰ্থাংশৰ (quadrant) কালি উলিওৱা।"),
+          Q('m10c11-a3', 3, "ঘড়ী এটাৰ মিনিটৰ কাঁটাডালৰ দৈৰ্ঘ্য 14 ছে.মি.। 5 মিনিটত কাঁটাডালে যিমান কালি অতিক্ৰম কৰে তাক উলিওৱা।"),
+          Q('m10c11-a4', 4, "10 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ এডাল জ্যাই কেন্দ্ৰত এটা সমকোণ উৎপন্ন কৰিছে। তলৰ অনুৰূপ অংশৰ কালি উলিওৱা : (π = 3.14 লোৱা)", { parts: ["(i) ক্ষুদ্ৰ বৃত্তখণ্ড", "(ii) বৃহৎ বৃত্তকলা"] }),
+          Q('m10c11-a5', 5, "21 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাত এটা চাপে কেন্দ্ৰত 60° কোণ উৎপন্ন কৰিছে। উলিওৱা :", { parts: ["(i) চাপডালৰ দৈৰ্ঘ্য", "(ii) চাপডালে গঠন কৰা বৃত্তকলাৰ কালি", "(iii) অনুৰূপ জ্যাই গঠন কৰা বৃত্তখণ্ডৰ কালি"] }),
+          Q('m10c11-a6', 6, "15 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ এডাল জ্যাই কেন্দ্ৰত 60° কোণ উৎপন্ন কৰিছে। অনুৰূপ ক্ষুদ্ৰ আৰু বৃহৎ বৃত্তখণ্ডৰ কালি উলিওৱা। (π = 3.14 আৰু √3 = 1.73 লোৱা)"),
+          Q('m10c11-a7', 7, "12 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ এডাল জ্যাই কেন্দ্ৰত 120° কোণ উৎপন্ন কৰিছে। অনুৰূপ বৃত্তখণ্ডৰ কালি উলিওৱা। (π = 3.14 আৰু √3 = 1.73 লোৱা)"),
+          Q('m10c11-a8', 8, "15 মিটাৰ বাহুৰ বৰ্গাকাৰ ঘাঁহনিৰ এটা চুকত থকা খুঁটাত এটা ঘোঁৰা 5 মিটাৰ দীঘল ৰছীৰে বান্ধি থোৱা হৈছে। উলিওৱা : (π = 3.14 লোৱা)", { parts: ["(i) ঘোঁৰাটোৱে খাব পৰা ঘাঁহনিৰ অংশৰ কালি", "(ii) ৰছী 5 মিটাৰৰ ঠাইত 10 মিটাৰ দীঘল হ'লে ঘাঁহ খোৱা ঠাইৰ কালি কিমান বাঢ়িব"] }),
+          Q('m10c11-a9', 9, "ৰূপৰ তাঁৰেৰে 35 মিঃমিঃ ব্যাসৰ বৃত্তাকাৰ এটা ব্ৰোচ বনোৱা হৈছে। একে তাঁৰেৰে 5 ডাল ব্যাস বনোৱা হৈছে, যিয়ে বৃত্তটোক 10 টা সমান বৃত্তকলাত বিভক্ত কৰে। উলিওৱা :", { parts: ["(i) প্ৰয়োজনীয় ৰূপৰ তাঁৰৰ মুঠ দৈৰ্ঘ্য", "(ii) ব্ৰোচটোৰ প্ৰতিটো বৃত্তকলাৰ কালি"] }),
+          Q('m10c11-a10', 10, "এটা ছাতিত 8 ডাল সমান ব্যৱধানৰ শলা (ribs) আছে। ছাতিটোক 45 ছে.মি. ব্যাসাৰ্ধৰ সমতল বৃত্ত বুলি ধৰি দুডাল ক্ৰমিক শলাৰ মাজৰ অংশৰ কালি উলিওৱা।"),
+          Q('m10c11-a11', 11, "এখন গাড়ীত দুটা ৱাইপাৰ আছে, যিবোৰ ইটোৱে সিটোক ওপৰা-ওপৰি নহয়। প্ৰতিটো ৱাইপাৰৰ ব্লেডৰ দৈৰ্ঘ্য 25 ছে.মি. আৰু ই 115° কোণত ঘূৰে। প্ৰতিবাৰ ঘূৰোতে ব্লেড দুডালে মুঠ কিমান কালি পৰিষ্কাৰ কৰে উলিওৱা।"),
+          Q('m10c11-a12', 12, "পানীৰ তলৰ শিলৰ বিষয়ে জাহাজবোৰক সতৰ্ক কৰিবলৈ এটা বাতিঘৰে 16.5 কিলোমিটাৰ দূৰত্বলৈকে 80° কোণৰ এটা বৃত্তকলাত ৰঙা পোহৰ বিয়পায়। যি সাগৰৰ অংশত জাহাজবোৰক সতৰ্ক কৰা হয় তাৰ কালি উলিওৱা। (π = 3.14 লোৱা)"),
+          Q('m10c11-a13', 13, "এখন গোলাকাৰ টেবুল ঢাকনিত ছটা সমান নকশা আছে (প্ৰতিটো নকশা এটা বৃত্তখণ্ড, যাৰ জ্যাডাল ঢাকনিত অঁকা সুষম ষড়ভুজৰ এটা বাহু)। ঢাকনিখনৰ ব্যাসাৰ্ধ 28 ছে.মি. হ'লে প্ৰতি বৰ্গ ছে.মি. 0.35 টকা হিচাপে নকশাবোৰ বনাবলৈ কিমান খৰচ হ'ব উলিওৱা। (√3 = 1.7 লোৱা)"),
+          Q('m10c11-a14', 14, "শুদ্ধ উত্তৰটো বাছি উলিওৱা : R ব্যাসাৰ্ধৰ বৃত্ত এটাৰ p (ডিগ্ৰীত) কোণৰ বৃত্তকলাৰ কালি হ'ল", { options: ['(a) p/180 × 2πR', '(b) p/180 × πR²', '(c) p/360 × 2πR', '(d) p/720 × 2πR²'] })
+        ]),
+        sec('অনুশীলনী 11.2 (Exercise 11.2, সংযুক্ত আকৃতিৰ কালি)', 'area of combination of plane figures shaded region class 10', [
+          Q('m10c11-b1', 1, "(অন্যথা নকলে π = 22/7 লোৱা।) এটা বৃত্তৰ QR ব্যাস আৰু P বৃত্তটোৰ ওপৰত থকা বিন্দু, য'ত PQ = 24 ছে.মি., PR = 7 ছে.মি. আৰু O বৃত্তটোৰ কেন্দ্ৰ। QR ব্যাসৰ P ফালৰ অৰ্ধবৃত্তৰ পৰা △PQR বাদ দিলে পোৱা ছায়াযুক্ত অংশৰ কালি উলিওৱা।"),
+          Q('m10c11-b2', 2, "O কেন্দ্ৰৰ দুটা একে-কেন্দ্ৰী বৃত্তৰ ব্যাসাৰ্ধ ক্ৰমে 7 ছে.মি. আৰু 14 ছে.মি.। ∠AOC = 40° হ'লে দুয়ো বৃত্তৰ মাজৰ ৰিঙৰ যি অংশ এই 40° কোণৰ ভিতৰত পৰে, সেই ছায়াযুক্ত অংশৰ কালি উলিওৱা।"),
+          Q('m10c11-b3', 3, "ABCD এটা বৰ্গ আৰু ইয়াৰ বাহু 14 ছে.মি.। AD আৰু BC বাহুক ব্যাস লৈ বৰ্গটোৰ ভিতৰত দুটা অৰ্ধবৃত্ত APD আৰু BPC অঁকা হৈছে। বৰ্গটোৰ ভিতৰত অৰ্ধবৃত্ত দুটাৰ বাহিৰৰ অংশ (ছায়াযুক্ত) ৰ কালি উলিওৱা।"),
+          Q('m10c11-b5', 5, "4 ছে.মি. বাহুৰ এটা বৰ্গৰ প্ৰতিটো চুকৰ পৰা 1 ছে.মি. ব্যাসাৰ্ধৰ এটা বৃত্তৰ চতুৰ্থাংশ কটা হৈছে আৰু মাজত 2 ছে.মি. ব্যাসৰ এটা বৃত্তও কটা হৈছে। বৰ্গটোৰ বাকী থকা অংশৰ কালি উলিওৱা।"),
+          Q('m10c11-b6', 6, "32 ছে.মি. ব্যাসাৰ্ধৰ এখন বৃত্তাকাৰ টেবুল ঢাকনিত মাজত বৃত্তটোৰ অন্তঃস্থ এটা সমবাহু ত্ৰিভুজ ABC ৰাখি বাকী অংশত নকশা কৰা হৈছে। নকশাযুক্ত (ছায়াযুক্ত) অংশৰ কালি উলিওৱা। (√3 = 1.73 লোৱা)"),
+          Q('m10c11-b7', 7, "ABCD এটা বৰ্গ, ইয়াৰ বাহু 14 ছে.মি.। A, B, C আৰু D কেন্দ্ৰ লৈ চাৰিটা বৃত্ত এনেকৈ অঁকা হৈছে যাতে প্ৰতিটো বৃত্তে বাকী তিনিটাৰ দুটাক বাহিৰৰ পৰা স্পৰ্শ কৰে। বৰ্গটোৰ ভিতৰত বৃত্ত চাৰিটাৰ বাহিৰৰ অংশ (ছায়াযুক্ত) ৰ কালি উলিওৱা।"),
+          Q('m10c11-b8', 8, "এটা দৌৰ ট্ৰেকৰ বাওঁ আৰু সোঁ মূৰ অৰ্ধবৃত্তাকাৰ। ভিতৰৰ সমান্তৰাল ৰেখাখণ্ড দুডালৰ মাজৰ দূৰত্ব 60 মিটাৰ আৰু ইহঁতৰ প্ৰতিডালৰ দৈৰ্ঘ্য 106 মিটাৰ। যদি ট্ৰেকটোৰ প্ৰস্থ 10 মিটাৰ হয়, তেন্তে উলিওৱা :", { parts: ["(i) ভিতৰৰ কাষেৰে ট্ৰেকটোৰ চাৰিওফালৰ দূৰত্ব", "(ii) ট্ৰেকটোৰ কালি"] }),
+          Q('m10c11-b10', 10, "এটা সমবাহু ত্ৰিভুজ ABC ৰ কালি 17320.5 বৰ্গ ছে.মি.। ত্ৰিভুজটোৰ প্ৰতিটো শীৰ্ষবিন্দুক কেন্দ্ৰ কৰি ত্ৰিভুজটোৰ বাহুৰ আধা দৈৰ্ঘ্যৰ ব্যাসাৰ্ধৰ তিনিটা বৃত্ত অঁকা হৈছে। ত্ৰিভুজটোৰ ভিতৰত বৃত্তকলা তিনিটাৰ বাহিৰৰ অংশ (ছায়াযুক্ত) ৰ কালি উলিওৱা। (π = 3.14 আৰু √3 = 1.73205 লোৱা)"),
+          Q('m10c11-b11', 11, "এখন বৰ্গাকাৰ ৰুমালত 7 ছে.মি. ব্যাসাৰ্ধৰ নটা বৃত্তাকাৰ নকশা 3 × 3 সজ্জাত কৰা হৈছে (বৃত্তবোৰে ইটোৱে সিটোক আৰু বৰ্গৰ বাহুক স্পৰ্শ কৰে)। ৰুমালখনৰ বাকী থকা অংশৰ কালি উলিওৱা।"),
+          Q('m10c11-b12', 12, "OACB হৈছে O কেন্দ্ৰৰ আৰু 3.5 ছে.মি. ব্যাসাৰ্ধৰ বৃত্তৰ এটা চতুৰ্থাংশ। D বিন্দুটো OA ৰ ওপৰত আৰু OD = 2 ছে.মি.। চতুৰ্থাংশৰ পৰা △BOD বাদ দিলে পোৱা অংশ ছায়াযুক্ত। উলিওৱা :", { parts: ["(i) চতুৰ্থাংশ OACB ৰ কালি", "(ii) ছায়াযুক্ত অংশৰ কালি"] }),
+          Q('m10c11-b13', 13, "OABC এটা বৰ্গ, যিটো O কেন্দ্ৰৰ বৃত্তৰ চতুৰ্থাংশ OPBQ ৰ ভিতৰত অন্তঃস্থ (B বিন্দু চাপৰ ওপৰত)। যদি OA = 20 ছে.মি. হয়, তেন্তে চতুৰ্থাংশৰ ভিতৰত বৰ্গটো বাদ দিলে পোৱা ছায়াযুক্ত অংশৰ কালি উলিওৱা। (π = 3.14 লোৱা)"),
+          Q('m10c11-b14', 14, "AB আৰু CD হৈছে O কেন্দ্ৰৰ আৰু ক্ৰমে 21 ছে.মি. আৰু 7 ছে.মি. ব্যাসাৰ্ধৰ দুটা একে-কেন্দ্ৰী বৃত্তৰ চাপ। যদি ∠AOB = 30° হয়, তেন্তে ছায়াযুক্ত অংশ (দুয়ো চাপৰ মাজৰ অংশ) ৰ কালি উলিওৱা।"),
+          Q('m10c11-b15', 15, "ABC হৈছে 14 ছে.মি. ব্যাসাৰ্ধৰ (A কেন্দ্ৰৰ) এটা বৃত্তৰ চতুৰ্থাংশ আৰু BC ক ব্যাস লৈ এটা অৰ্ধবৃত্ত অঁকা হৈছে। অৰ্ধবৃত্তটোৰ ভিতৰত আৰু চতুৰ্থাংশটোৰ বাহিৰত থকা অংশ (ছায়াযুক্ত) ৰ কালি উলিওৱা।")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'areas related to circles mcq class 10', [
+          Q('m10c11-x1', 1, "7 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ পৰিধি হ'ল", { options: ['(a) 22 ছে.মি.', '(b) 154 ছে.মি.', '(c) 44 ছে.মি.', '(d) 49 ছে.মি.'] }),
+          Q('m10c11-x2', 2, "14 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ 90° কোণৰ বৃত্তকলাৰ কালি হ'ল", { options: ['(a) 77 বৰ্গ ছে.মি.', '(b) 154 বৰ্গ ছে.মি.', '(c) 308 বৰ্গ ছে.মি.', '(d) 616 বৰ্গ ছে.মি.'] }),
+          Q('m10c11-x3', 3, "7 ছে.মি. দীঘল মিনিটৰ কাঁটা এডালে 30 মিনিটত অতিক্ৰম কৰা কালি হ'ল", { options: ['(a) 38.5 বৰ্গ ছে.মি.', '(b) 77 বৰ্গ ছে.মি.', '(c) 154 বৰ্গ ছে.মি.', '(d) 22 বৰ্গ ছে.মি.'] }),
+          Q('m10c11-x4', 4, "বৃত্ত এটাৰ পৰিধি আৰু কালি সংখ্যাত সমান হ'লে বৃত্তটোৰ ব্যাসাৰ্ধ হ'ব", { options: ['(a) 1 একক', '(b) 2 একক', '(c) 4 একক', '(d) π একক'] }),
+          Q('m10c11-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : বৃত্ত এটাৰ ব্যাসাৰ্ধ দুগুণ কৰিলে ইয়াৰ কালি চাৰিগুণ হয়।\nযুক্তি (R) : বৃত্তৰ কালি = πr²।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c11-x6', 6, "10 ছে.মি. ব্যাসাৰ্ধৰ বৃত্ত এটাৰ 72° কোণৰ বৃত্তকলাৰ চাপৰ দৈৰ্ঘ্য উলিওৱা। (π = 22/7 লোৱা)")
+        ])
+      ]
+    },
+    {
+      no: 12, title: "পৃষ্ঠতলৰ কালি আৰু আয়তন (Surface Areas and Volumes)", kind: 'Mensuration',
+      context: `Chapter notes (Class 10 Surface Areas and Volumes, SEBA Assamese medium). Answer in simple Assamese and show every step. Use pi = 22/7 unless the question says another value; write units (cm^2, cm^3, m^3).
+Formulas. Cuboid: volume lbh, total surface area 2(lb + bh + hl). Cube of side a: volume a^3, total surface area 6a^2. Cylinder: curved surface 2 pi r h, total surface 2 pi r (r + h), volume pi r^2 h. Cone: slant height l = root(r^2 + h^2), curved surface pi r l, total surface pi r (l + r), volume (1/3) pi r^2 h. Sphere: surface 4 pi r^2, volume (4/3) pi r^3. Hemisphere: curved surface 2 pi r^2, total surface 3 pi r^2, volume (2/3) pi r^3.
+Combination solids: for surface area add only the surfaces you can see (the joined faces disappear); for volume add the volumes. If a part is scooped out, subtract its volume, and for surface area remove the area of the opening and add the area of the cavity surface. Conversion (melting or recasting): the volume stays the same, so equate the old and new volumes; if the same metal is cast into n small pieces, n x (volume of one piece) = volume of the big solid. Flow problems: volume of water in time t = cross-section area x speed x time (change km/h to m/h first). Convert all measurements to the same unit.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 12.1: Q1 160 cm^2. Q2 572 cm^2 (cylinder height 6 cm). Q3 214.5 cm^2 (cone height 12 cm, slant height 12.5 cm). Q4 greatest diameter 7 cm; surface area 332.5 cm^2. Q5 (1/4)(24 + pi) l^2 square units. Q6 220 mm^2 (cylinder part 9 mm). Q7 44 m^2 of canvas; cost Rs 22000. Q8 17.6 cm^2, about 18 cm^2. Q9 374 cm^2.
+Ex 12.2: Q1 pi cm^3 (about 3.14). Q2 66 cm^3 (cylinder part 8 cm). Q3 about 338 cm^3 (one gulab jamun is about 25.05 cm^3, cylinder part 2.2 cm). Q4 about 523.53 cm^3. Q5 100 shots. Q6 about 892.26 kg (volume 111532.8 cm^3). Q7 1.131 m^3 (1131428.57 cm^3 using 22/7). Q8 volume 346.51 cm^3, so the child is not correct.
+Ex 12.3: Q1 2.744 cm. Q2 12 cm. Q3 2.5 m. Q4 1.125 m. Q5 10 cones. Q6 400 coins. Q7 radius 36 cm, slant height 12 root13 cm (about 43.27 cm). Q8 562500 m^2 (56.25 hectares). Q9 5/3 hours, that is 1 hour 40 minutes.
+Extra practice: E1 b. E2 b. E3 b. E4 c (3 : 1). E5 a. E6 about 102.86 cm^3 (216 - 36 pi).`,
+      sections: [
+        sec('অনুশীলনী 12.1 (Exercise 12.1, সংযুক্ত ঠোসৰ পৃষ্ঠতল)', 'surface area of combination of solids class 10', [
+          Q('m10c12-a1', 1, "(অন্যথা নকলে π = 22/7 লোৱা।) প্ৰতিটোৰ আয়তন 64 ঘন ছে.মি. হোৱা দুটা ঘনকক মুৰে মুৰে লগ লগোৱা হৈছে। পোৱা আয়তঘনটোৰ পৃষ্ঠতলৰ কালি উলিওৱা।"),
+          Q('m10c12-a2', 2, "এটা পাত্ৰ ফোপোলা অৰ্ধগোলকৰ ওপৰত ফোপোলা বেলন বহুৱাই বনোৱা হৈছে। অৰ্ধগোলকটোৰ ব্যাস 14 ছে.মি. আৰু পাত্ৰটোৰ মুঠ উচ্চতা 13 ছে.মি.। পাত্ৰটোৰ ভিতৰৰ পৃষ্ঠতলৰ কালি উলিওৱা।"),
+          Q('m10c12-a3', 3, "এটা খেলনা 3.5 ছে.মি. ব্যাসাৰ্ধৰ শংকু আৰু একে ব্যাসাৰ্ধৰ অৰ্ধগোলকেৰে গঠিত (শংকুটো অৰ্ধগোলকৰ ওপৰত বহুওৱা)। খেলনাটোৰ মুঠ উচ্চতা 15.5 ছে.মি.। খেলনাটোৰ সমগ্ৰ পৃষ্ঠতলৰ কালি উলিওৱা।"),
+          Q('m10c12-a4', 4, "7 ছে.মি. বাহুৰ এটা ঘনকাকৃতি ব্লকৰ ওপৰত এটা অৰ্ধগোলক বহুওৱা হৈছে। অৰ্ধগোলকটোৰ সৰ্বাধিক ব্যাস কিমান হ'ব পাৰে? ঠোসটোৰ পৃষ্ঠতলৰ কালি উলিওৱা।"),
+          Q('m10c12-a5', 5, "এটা ঘনকাকৃতি কাঠৰ ব্লকৰ এটা মুখৰ পৰা এটা অৰ্ধগোলকাকৃতি গাঁত কটা হৈছে, যাতে অৰ্ধগোলকটোৰ ব্যাস l ঘনকটোৰ ধাৰৰ দৈৰ্ঘ্যৰ সমান হয়। বাকী থকা ঠোসটোৰ পৃষ্ঠতলৰ কালি উলিওৱা।"),
+          Q('m10c12-a6', 6, "ঔষধৰ কেপছুল এটা বেলনৰ দুয়োমূৰত দুটা অৰ্ধগোলক লগোৱা আকৃতিৰ। কেপছুলটোৰ সমগ্ৰ দৈৰ্ঘ্য 14 মিঃমিঃ আৰু ব্যাস 5 মিঃমিঃ। ইয়াৰ পৃষ্ঠতলৰ কালি উলিওৱা।"),
+          Q('m10c12-a7', 7, "এটা তম্বু বেলনাকৃতি অংশৰ ওপৰত শংকুৰ আকাৰৰ ছাদযুক্ত। বেলনাকৃতি অংশৰ উচ্চতা আৰু ব্যাস ক্ৰমে 2.1 মিটাৰ আৰু 4 মিটাৰ, আৰু ওপৰৰ শংকুৰ হেলনীয়া উচ্চতা 2.8 মিটাৰ। তম্বুটো বনাবলৈ ব্যৱহাৰ কৰা কেনভাছৰ কালি উলিওৱা। প্ৰতি বৰ্গ মিটাৰ 500 টকা দৰত কেনভাছৰ খৰচও উলিওৱা। (তম্বুৰ তলৰ অংশ কেনভাছেৰে ঢাকা নহয় বুলি ধৰা)"),
+          Q('m10c12-a8', 8, "2.4 ছে.মি. উচ্চতা আৰু 1.4 ছে.মি. ব্যাসৰ এটা নিৰেট বেলনৰ পৰা একে উচ্চতা আৰু একে ব্যাসৰ এটা শংকুৰ আকৃতিৰ গাঁত কটা হৈছে। বাকী থকা ঠোসটোৰ সমগ্ৰ পৃষ্ঠতলৰ কালি ওচৰৰ বৰ্গ ছে.মি. লৈ উলিওৱা।"),
+          Q('m10c12-a9', 9, "এটা নিৰেট বেলনৰ দুয়োমূৰৰ পৰা এটাকৈ অৰ্ধগোলক কাটি এটা কাঠৰ সামগ্ৰী বনোৱা হৈছে। বেলনটোৰ উচ্চতা 10 ছে.মি. আৰু ভূমিৰ ব্যাসাৰ্ধ 3.5 ছে.মি. হ'লে সামগ্ৰীটোৰ সমগ্ৰ পৃষ্ঠতলৰ কালি উলিওৱা।")
+        ]),
+        sec('অনুশীলনী 12.2 (Exercise 12.2, সংযুক্ত ঠোসৰ আয়তন)', 'volume of combination of solids class 10', [
+          Q('m10c12-b1', 1, "এটা ঠোস অৰ্ধগোলকৰ ওপৰত থিয় হৈ থকা শংকুৰ আকৃতিৰ, দুয়োটাৰে ব্যাসাৰ্ধ 1 ছে.মি. আৰু শংকুটোৰ উচ্চতা ইয়াৰ ব্যাসাৰ্ধৰ সমান। ঠোসটোৰ আয়তন π ৰ ৰূপত উলিওৱা।"),
+          Q('m10c12-b2', 2, "ইঞ্জিনিয়াৰিং ছাত্ৰী ৰেচেলক পাতল এলুমিনিয়ামৰ পাতেৰে এটা বেলনৰ দুয়োমূৰত দুটা শংকু লগোৱা আকৃতিৰ মডেল বনাবলৈ কোৱা হ'ল। মডেলটোৰ ব্যাস 3 ছে.মি. আৰু দৈৰ্ঘ্য 12 ছে.মি.। প্ৰতিটো শংকুৰ উচ্চতা 2 ছে.মি. হ'লে মডেলটোৰ ভিতৰত থকা বায়ুৰ আয়তন উলিওৱা। (বাহিৰৰ আৰু ভিতৰৰ মাপ প্ৰায় সমান বুলি ধৰা)"),
+          Q('m10c12-b3', 3, "এটা গুলাব জামুনত প্ৰায় 30% আয়তনলৈ চেনিৰ ৰস থাকে। প্ৰতিটো গুলাব জামুন বেলনৰ দুয়োমূৰত অৰ্ধগোলক লগোৱা আকৃতিৰ, দৈৰ্ঘ্য 5 ছে.মি. আৰু ব্যাস 2.8 ছে.মি.। 45 টা গুলাব জামুনত আনুমানিকভাৱে কিমান চেনিৰ ৰস থাকিব উলিওৱা।"),
+          Q('m10c12-b4', 4, "কাঠেৰে বনোৱা এটা কলম ষ্টেণ্ড আয়তঘন আকৃতিৰ, য'ত কলম ৰখাৰ বাবে চাৰিটা শংকুৰ আকৃতিৰ গাঁত আছে। আয়তঘনটোৰ মাপ 15 ছে.মি. × 10 ছে.মি. × 3.5 ছে.মি.। প্ৰতিটো গাঁতৰ ব্যাসাৰ্ধ 0.5 ছে.মি. আৰু গভীৰতা 1.4 ছে.মি.। সম্পূৰ্ণ ষ্টেণ্ডটোত থকা কাঠৰ আয়তন উলিওৱা।"),
+          Q('m10c12-b5', 5, "এটা পাত্ৰ উলটা শংকুৰ আকৃতিৰ। ইয়াৰ উচ্চতা 8 ছে.মি. আৰু খোলা ওপৰ মুখৰ ব্যাসাৰ্ধ 5 ছে.মি.। পাত্ৰটো কাণ্ডলৈকে পানীৰে ভৰোৱা আছে। 0.5 ছে.মি. ব্যাসাৰ্ধৰ গোলাকাৰ সীহৰ গুলীবোৰ পাত্ৰটোত পেলোৱাত পানীৰ এক-চতুৰ্থাংশ ওলাই গ'ল। পাত্ৰটোত কিমানটা সীহৰ গুলী পেলোৱা হৈছিল উলিওৱা।"),
+          Q('m10c12-b6', 6, "এটা নিৰেট লোহাৰ খুটা 220 ছে.মি. উচ্চতা আৰু 24 ছে.মি. ভূমি ব্যাসৰ এটা বেলনৰ ওপৰত 60 ছে.মি. উচ্চতা আৰু 8 ছে.মি. ব্যাসাৰ্ধৰ আন এটা বেলন বহুওৱা আকৃতিৰ। খুটাটোৰ ভৰ উলিওৱা, যদি 1 ঘন ছে.মি. লোহাৰ ভৰ প্ৰায় 8 গ্ৰাম। (π = 3.14 লোৱা)"),
+          Q('m10c12-b7', 7, "120 ছে.মি. উচ্চতা আৰু 60 ছে.মি. ব্যাসাৰ্ধৰ এটা লম্ব বৃত্তাকাৰ শংকু 60 ছে.মি. ব্যাসাৰ্ধৰ অৰ্ধগোলকৰ ওপৰত থিয় হৈ থকা এটা ঠোস, পানীৰে ভৰ্তি এটা লম্ব বৃত্তাকাৰ বেলনত তলত স্পৰ্শ হোৱাকৈ থিয়কৈ ৰখা হ'ল। বেলনটোৰ ব্যাসাৰ্ধ 60 ছে.মি. আৰু উচ্চতা 180 ছে.মি. হ'লে বেলনটোত থাকি যোৱা পানীৰ আয়তন উলিওৱা।"),
+          Q('m10c12-b8', 8, "এটা গোলাকাৰ কাঁচৰ পাত্ৰৰ এটা বেলনাকৃতি ডিঙি আছে, যাৰ দৈৰ্ঘ্য 8 ছে.মি. আৰু ব্যাস 2 ছে.মি.; গোলাকাৰ অংশৰ ব্যাস 8.5 ছে.মি.। পাত্ৰটোৱে ধৰি ৰখা পানী জুখি এটা ল'ৰাই ইয়াৰ আয়তন 345 ঘন ছে.মি. পাইছে। ওপৰৰ মাপবোৰ ভিতৰৰ মাপ বুলি ধৰি আৰু π = 3.14 লৈ পৰীক্ষা কৰা, তাই শুদ্ধ নেকি।")
+        ]),
+        sec('অনুশীলনী 12.3 (Exercise 12.3, এটা ঠোসৰ পৰা আন আকৃতিলৈ ৰূপান্তৰ)', 'conversion of solid from one shape to another class 10', [
+          Q('m10c12-c1', 1, "4.2 ছে.মি. ব্যাসাৰ্ধৰ এটা ধাতুৰ গোলক গলাই 6 ছে.মি. ব্যাসাৰ্ধৰ এটা বেলন বনোৱা হ'ল। বেলনটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c12-c2', 2, "6 ছে.মি., 8 ছে.মি. আৰু 10 ছে.মি. ব্যাসাৰ্ধৰ ধাতুৰ তিনিটা গোলক গলাই এটা মাত্ৰ নিৰেট গোলক বনোৱা হ'ল। পোৱা গোলকটোৰ ব্যাসাৰ্ধ উলিওৱা।"),
+          Q('m10c12-c3', 3, "20 মিটাৰ গভীৰ আৰু 7 মিটাৰ ব্যাসৰ এটা কুঁৱা খান্দি উলিওৱা মাটি সমানে বিয়পাই 22 মিটাৰ × 14 মিটাৰ এটা মঞ্চ বনোৱা হ'ল। মঞ্চটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c12-c4', 4, "3 মিটাৰ ব্যাসৰ এটা কুঁৱা 14 মিটাৰ গভীৰকৈ খন্দা হ'ল। খান্দি উলিওৱা মাটি কুঁৱাটোৰ চাৰিওফালে 4 মিটাৰ প্ৰস্থৰ বৃত্তাকাৰ ৰিঙৰ আকৃতিত সমানে বিয়পাই এটা বান্ধ বনোৱা হ'ল। বান্ধটোৰ উচ্চতা উলিওৱা।"),
+          Q('m10c12-c5', 5, "12 ছে.মি. ব্যাস আৰু 15 ছে.মি. উচ্চতাৰ এটা লম্ব বৃত্তাকাৰ বেলনাকৃতি পাত্ৰ আইচক্ৰিমেৰে ভৰ্তি। এই আইচক্ৰিম 12 ছে.মি. উচ্চতা আৰু 6 ছে.মি. ব্যাসৰ শংকুবোৰত ভৰোৱা হ'ব, যাৰ ওপৰত অৰ্ধগোলকৰ আকৃতিত আইচক্ৰিম থাকে। এনে কিমানটা শংকু আইচক্ৰিমেৰে ভৰাব পাৰি উলিওৱা।"),
+          Q('m10c12-c6', 6, "1.75 ছে.মি. ব্যাস আৰু 2 মিঃমিঃ বেধৰ কিমানটা ৰূপৰ মুদ্ৰা গলালে 5.5 ছে.মি. × 10 ছে.মি. × 3.5 ছে.মি. মাপৰ এটা আয়তঘন হ'ব?"),
+          Q('m10c12-c7', 7, "32 ছে.মি. উচ্চতা আৰু 18 ছে.মি. ভূমি ব্যাসাৰ্ধৰ এটা বেলনাকৃতি বাল্টি বালিৰে ভৰ্তি। বাল্টিটো মাটিত উবুৰি কৰি বালিবোৰ ঢালি এটা শংকুৰ আকৃতিৰ ডাৱৰ বনোৱা হ'ল। যদি ডাৱৰটোৰ উচ্চতা 24 ছে.মি. হয়, তেন্তে ইয়াৰ ব্যাসাৰ্ধ আৰু হেলনীয়া উচ্চতা উলিওৱা।"),
+          Q('m10c12-c8', 8, "6 মিটাৰ বহল আৰু 1.5 মিটাৰ গভীৰ এটা খালত পানী ঘণ্টাত 10 কিলোমিটাৰ বেগেৰে বৈ আছে। যদি 8 ছে.মি. থিতাপি পানী প্ৰয়োজন হয়, তেন্তে 30 মিনিটত ইয়াৰ পানীয়ে কিমান কালিৰ ভূমিত জলসিঞ্চন কৰিব পাৰিব?"),
+          Q('m10c12-c9', 9, "এজনী খেতিয়কে এটা খালৰ পৰা 20 ছে.মি. ভিতৰৰ ব্যাসৰ নলেৰে তাইৰ পথাৰৰ 10 মিটাৰ ব্যাস আৰু 2 মিটাৰ গভীৰতাৰ এটা বেলনাকৃতি ট্যাংকত সংযোগ কৰিছে। যদি নলেৰে পানী ঘণ্টাত 3 কিলোমিটাৰ হাৰত বৈ আহে, তেন্তে ট্যাংকটো কিমান সময়ত ভৰিব উলিওৱা।")
+        ]),
+        sec('অতিৰিক্ত অনুশীলন (Extra Practice)', 'surface area and volume mcq class 10', [
+          Q('m10c12-x1', 1, "3 ছে.মি. ব্যাসাৰ্ধৰ গোলক এটাৰ আয়তন হ'ল", { options: ['(a) 12π ঘন ছে.মি.', '(b) 36π ঘন ছে.মি.', '(c) 27π ঘন ছে.মি.', '(d) 108π ঘন ছে.মি.'] }),
+          Q('m10c12-x2', 2, "7 ছে.মি. ব্যাসাৰ্ধ আৰু 24 ছে.মি. উচ্চতাৰ শংকু এটাৰ বক্ৰ পৃষ্ঠতলৰ কালি হ'ল (π = 22/7)", { options: ['(a) 154 বৰ্গ ছে.মি.', '(b) 550 বৰ্গ ছে.মি.', '(c) 1100 বৰ্গ ছে.মি.', '(d) 176 বৰ্গ ছে.মি.'] }),
+          Q('m10c12-x3', 3, "7 ছে.মি. ব্যাসাৰ্ধৰ অৰ্ধগোলক এটাৰ সমগ্ৰ পৃষ্ঠতলৰ কালি হ'ল (π = 22/7)", { options: ['(a) 308 বৰ্গ ছে.মি.', '(b) 462 বৰ্গ ছে.মি.', '(c) 154 বৰ্গ ছে.মি.', '(d) 616 বৰ্গ ছে.মি.'] }),
+          Q('m10c12-x4', 4, "একে ভূমি ব্যাসাৰ্ধ আৰু একে উচ্চতাৰ এটা বেলন আৰু এটা শংকুৰ আয়তনৰ অনুপাত হ'ল", { options: ['(a) 1 : 3', '(b) 2 : 3', '(c) 3 : 1', '(d) 3 : 2'] }),
+          Q('m10c12-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : এটা ধাতুৰ গোলক গলাই এটা বেলন বনালে গোলকটোৰ আয়তন আৰু বেলনটোৰ আয়তন সমান হয়।\nযুক্তি (R) : ধাতু গলাই নতুন আকৃতি দিলে ধাতুৰ পৰিমাণ একে থাকে, কেৱল আকৃতি সলনি হয়।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c12-x6', 6, "6 ছে.মি. বাহুৰ এটা নিৰেট ঘনকৰ ভিতৰত সৰ্বাধিক ডাঙৰ গোলক এটা কটা হ'ল। ঘনকটোৰ বাকী থকা অংশৰ আয়তন উলিওৱা। (π = 22/7 লোৱা)")
+        ])
+      ]
+    },
+    {
+      no: 13, title: "পৰিসংখ্যা (Statistics)", kind: 'Statistics',
+      context: `Chapter notes (Class 10 Statistics, SEBA Assamese medium). Answer in simple Assamese and show every step in a table (class interval, frequency, class mark x, f x, cumulative frequency as needed).
+Formulas. Class mark x = (upper limit + lower limit)/2. Mean, direct method: mean = (sum of f x)/(sum of f). Assumed mean method: mean = a + (sum of f d)/(sum of f), where d = x - a. Step deviation method: mean = a + h (sum of f u)/(sum of f), where u = (x - a)/h. Mode = l + ((f1 - f0)/(2 f1 - f0 - f2)) x h, where l is the lower limit of the modal class (the class with the highest frequency), f1 its frequency, f0 the frequency of the class before it, f2 of the class after it, h the class size. Median = l + ((n/2 - cf)/f) x h, where the median class is the first class whose cumulative frequency is at least n/2, l its lower limit, cf the cumulative frequency of the class before it, f its frequency, h the class size. Empirical relation: mode = 3 median - 2 mean. If classes are not continuous (for example 118 - 126 and 127 - 135) first make them continuous by subtracting half the gap (0.5) from every lower limit and adding it to every upper limit. For 'less than' data make classes by subtracting consecutive cumulative frequencies. Choose the step deviation method when the class marks and h are large and have a common factor.
+Answer key (written from the standard NCERT exercises, check against the textbook). Ex 13.1: Q1 8.1 plants per house. Q2 Rs 545.20. Q3 f = 20. Q4 75.9 beats per minute. Q5 about 57.19 mangoes (make the classes continuous first, class marks 51, 54, 57, 60, 63). Q6 Rs 211. Q7 about 0.099 ppm. Q8 about 12.48 days. Q9 about 69.43 percent.
+Ex 13.2: Q1 mode about 36.82 years, mean about 35.38 years (the most patients are about 37 years old, the average age is about 35). Q2 about 65.63 hours. Q3 mode about Rs 1847.83, mean Rs 2662.50. Q4 mode about 30.63, mean about 29.21 (most states have about 30 students per teacher). Q5 about 4608.70 runs. Q6 about 44.71 cars.
+Ex 13.3: Q1 median 137 units, mean about 137.06, mode about 135.77 (all three are close). Q2 x = 8, y = 7. Q3 median age about 35.76 years (classes 18 - 20, 20 - 25, ... with frequencies 2, 4, 18, 21, 33, 11, 3, 6, 2). Q4 median 146.75 mm (classes 117.5 - 126.5 and so on). Q5 median about 3406.98 hours. Q6 median about 8.05, mean 8.32, mode about 7.88. Q7 median about 56.67 kg. Ex 14.4 (ogives; students draw the graphs on graph paper, so give the cumulative table, the points to plot and the method): Q1 less than 120: 12, 140: 26, 160: 34, 180: 40, 200: 50; plot (120, 12), (140, 26), (160, 34), (180, 40), (200, 50); the median is about Rs 138.57. Q2 less than 38: 0, 40: 3, 42: 5, 44: 9, 46: 14, 48: 28, 50: 32, 52: 35; n/2 = 17.5 lies in the class 46 - 48, so the median weight is 46.5 kg. Q3 more than 50: 100, 55: 98, 60: 90, 65: 78, 70: 54, 75: 16; plot (50, 100), (55, 98), (60, 90), (65, 78), (70, 54), (75, 16).
+Extra practice: E1 b (25). E2 a (7). E3 c. E4 c (25). E5 a. E6 18.`,
+      sections: [
+        sec("অনুশীলনী 13.1 (Exercise 13.1, গড়)", "mean of grouped data class 10", [
+          Q('m10c13-a1', 1, "এখন অঞ্চলৰ 20 টা ঘৰত থকা গছৰ সংখ্যাৰ তথ্য তলত দিয়া হৈছে। পৰিৱেশ সজাগতা কাৰ্যসূচীৰ অংশ হিচাপে এদল ছাত্ৰ-ছাত্ৰীয়ে এই তথ্য সংগ্ৰহ কৰিছিল। প্ৰতিটো ঘৰৰ গছৰ গড় সংখ্যা উলিওৱা। গড় উলিয়াবলৈ তুমি কোনটো পদ্ধতি ব্যৱহাৰ কৰিলা আৰু কিয়?", { table: T("গছৰ সংখ্যা", "ঘৰৰ সংখ্যা", [["0 – 2", "1"], ["2 – 4", "2"], ["4 – 6", "1"], ["6 – 8", "5"], ["8 – 10", "6"], ["10 – 12", "2"], ["12 – 14", "3"]]) }),
+          Q('m10c13-a2', 2, "এটা কাৰখানাৰ 50 জন শ্ৰমিকৰ দৈনিক মজুৰিৰ বিতৰণ তলত দিয়া হৈছে। উপযুক্ত পদ্ধতি ব্যৱহাৰ কৰি শ্ৰমিকসকলৰ গড় দৈনিক মজুৰি উলিওৱা।", { table: T("দৈনিক মজুৰি (টকাত)", "শ্ৰমিকৰ সংখ্যা", [["500 – 520", "12"], ["520 – 540", "14"], ["540 – 560", "8"], ["560 – 580", "6"], ["580 – 600", "10"]]) }),
+          Q('m10c13-a3', 3, "এটা অঞ্চলৰ শিশুসকলৰ দৈনিক হাত খৰচৰ বিতৰণ তলত দিয়া হৈছে। গড় হাত খৰচ 18 টকা। অনুপস্থিত গণসংখ্যা f উলিওৱা।", { table: T("দৈনিক হাত খৰচ (টকাত)", "শিশুৰ সংখ্যা", [["11 – 13", "7"], ["13 – 15", "6"], ["15 – 17", "9"], ["17 – 19", "13"], ["19 – 21", "f"], ["21 – 23", "5"], ["23 – 25", "4"]]) }),
+          Q('m10c13-a4', 4, "এটা হাস্পতালত এজন চিকিৎসকে 30 গৰাকী মহিলাক পৰীক্ষা কৰি প্ৰতি মিনিটত হৃদস্পন্দনৰ সংখ্যা লিপিবদ্ধ কৰিছিল আৰু তলত দিয়াৰ দৰে সাৰাংশ কৰিছিল। উপযুক্ত পদ্ধতি বাছি লৈ এই মহিলাসকলৰ প্ৰতি মিনিটত গড় হৃদস্পন্দন উলিওৱা।", { table: T("প্ৰতি মিনিটত হৃদস্পন্দন", "মহিলাৰ সংখ্যা", [["65 – 68", "2"], ["68 – 71", "4"], ["71 – 74", "3"], ["74 – 77", "8"], ["77 – 80", "7"], ["80 – 83", "4"], ["83 – 86", "2"]]) }),
+          Q('m10c13-a5', 5, "এটা খুচুৰা বজাৰত ফল বিক্ৰেতাই পেকিং বাকচত ৰখা আম বিক্ৰী কৰি আছিল। বাকচবোৰত থকা আমৰ সংখ্যা বেলেগ বেলেগ আছিল। বাকচৰ সংখ্যা অনুসৰি আমৰ বিতৰণ তলত দিয়া হৈছে। এটা পেকিং বাকচত থকা আমৰ গড় সংখ্যা উলিওৱা। গড় উলিয়াবলৈ তুমি কোনটো পদ্ধতি বাছি ল'লা?", { table: T("আমৰ সংখ্যা", "বাকচৰ সংখ্যা", [["50 – 52", "15"], ["53 – 55", "110"], ["56 – 58", "135"], ["59 – 61", "115"], ["62 – 64", "25"]]) }),
+          Q('m10c13-a6', 6, "এটা অঞ্চলৰ 25 টা পৰিয়ালৰ খাদ্যত দৈনিক খৰচৰ তালিকা তলত দিয়া হৈছে। উপযুক্ত পদ্ধতিৰে খাদ্যত গড় দৈনিক খৰচ উলিওৱা।", { table: T("দৈনিক খৰচ (টকাত)", "পৰিয়ালৰ সংখ্যা", [["100 – 150", "4"], ["150 – 200", "5"], ["200 – 250", "12"], ["250 – 300", "2"], ["300 – 350", "2"]]) }),
+          Q('m10c13-a7', 7, "বায়ুত SO₂ ৰ ঘনত্ব (প্ৰতি নিযুতত ভাগ, অৰ্থাৎ ppm) জানিবলৈ এখন নগৰৰ 30 টা অঞ্চলৰ তথ্য সংগ্ৰহ কৰা হৈছিল আৰু তলত দেখুওৱা হৈছে। বায়ুত SO₂ ৰ গড় ঘনত্ব উলিওৱা।", { table: T("SO₂ ৰ ঘনত্ব (ppm)", "গণসংখ্যা (অঞ্চলৰ সংখ্যা)", [["0.00 – 0.04", "4"], ["0.04 – 0.08", "9"], ["0.08 – 0.12", "9"], ["0.12 – 0.16", "2"], ["0.16 – 0.20", "4"], ["0.20 – 0.24", "2"]]) }),
+          Q('m10c13-a8', 8, "এজন শ্ৰেণী শিক্ষকে এটা শ্ৰেণীৰ 40 জন ছাত্ৰ-ছাত্ৰীৰ সমগ্ৰ সত্ৰৰ অনুপস্থিতিৰ তালিকা তলত দিয়াৰ দৰে ৰাখিছে। এজন ছাত্ৰ-ছাত্ৰী গড়ে কেইদিন অনুপস্থিত আছিল উলিওৱা।", { table: T("দিনৰ সংখ্যা", "ছাত্ৰ-ছাত্ৰীৰ সংখ্যা", [["0 – 6", "11"], ["6 – 10", "10"], ["10 – 14", "7"], ["14 – 20", "4"], ["20 – 28", "4"], ["28 – 38", "3"], ["38 – 40", "1"]]) }),
+          Q('m10c13-a9', 9, "তলৰ তালিকাখনত 35 খন নগৰৰ সাক্ষৰতাৰ হাৰ (শতাংশত) দিয়া হৈছে। গড় সাক্ষৰতাৰ হাৰ উলিওৱা।", { table: T("সাক্ষৰতাৰ হাৰ (%)", "নগৰৰ সংখ্যা", [["45 – 55", "3"], ["55 – 65", "10"], ["65 – 75", "11"], ["75 – 85", "8"], ["85 – 95", "3"]]) })
+        ]),
+        sec("অনুশীলনী 13.2 (Exercise 13.2, বহুলক)", "mode of grouped data class 10", [
+          Q('m10c13-b1', 1, "এটা হাস্পতালত এবছৰত ভৰ্তি হোৱা ৰোগীসকলৰ বয়সৰ তথ্য তলত দিয়া হৈছে। তথ্যখনৰ বহুলক আৰু গড় উলিওৱা। দুয়োটা কেন্দ্ৰীয় প্ৰৱণতাৰ পৰিমাপৰ তুলনা কৰা আৰু ব্যাখ্যা কৰা।", { table: T("বয়স (বছৰত)", "ৰোগীৰ সংখ্যা", [["5 – 15", "6"], ["15 – 25", "11"], ["25 – 35", "21"], ["35 – 45", "23"], ["45 – 55", "14"], ["55 – 65", "5"]]) }),
+          Q('m10c13-b2', 2, "225 টা বৈদ্যুতিক উপাদানৰ পৰ্যবেক্ষিত জীৱনকাল (ঘণ্টাত) ৰ তথ্য তলত দিয়া হৈছে। উপাদানবোৰৰ বহুলক জীৱনকাল নিৰ্ণয় কৰা।", { table: T("জীৱনকাল (ঘণ্টাত)", "গণসংখ্যা", [["0 – 20", "10"], ["20 – 40", "35"], ["40 – 60", "52"], ["60 – 80", "61"], ["80 – 100", "38"], ["100 – 120", "29"]]) }),
+          Q('m10c13-b3', 3, "এখন গাঁৱৰ 200 টা পৰিয়ালৰ মুঠ মাহেকীয়া ঘৰুৱা খৰচৰ বিতৰণ তলত দিয়া হৈছে। পৰিয়ালবোৰৰ বহুলক মাহেকীয়া খৰচ উলিওৱা। গড় মাহেকীয়া খৰচও উলিওৱা।", { table: T("খৰচ (টকাত)", "পৰিয়ালৰ সংখ্যা", [["1000 – 1500", "24"], ["1500 – 2000", "40"], ["2000 – 2500", "33"], ["2500 – 3000", "28"], ["3000 – 3500", "30"], ["3500 – 4000", "22"], ["4000 – 4500", "16"], ["4500 – 5000", "7"]]) }),
+          Q('m10c13-b4', 4, "তলত ভাৰতৰ উচ্চ মাধ্যমিক বিদ্যালয়ত ৰাজ্য অনুসৰি শিক্ষক-ছাত্ৰ অনুপাতৰ বিতৰণ দিয়া হৈছে। এই তথ্যৰ বহুলক আৰু গড় উলিওৱা। দুয়োটা পৰিমাপৰ ব্যাখ্যা কৰা।", { table: T("প্ৰতিজন শিক্ষকৰ ছাত্ৰৰ সংখ্যা", "ৰাজ্য/কেন্দ্ৰশাসিত অঞ্চলৰ সংখ্যা", [["15 – 20", "3"], ["20 – 25", "8"], ["25 – 30", "9"], ["30 – 35", "10"], ["35 – 40", "3"], ["40 – 45", "0"], ["45 – 50", "0"], ["50 – 55", "2"]]) }),
+          Q('m10c13-b5', 5, "তলৰ বিতৰণে বিশ্বৰ কিছুমান শ্ৰেষ্ঠ ব্যাটছমেনে এদিনীয়া আন্তৰ্জাতিক ক্ৰিকেট খেলত কৰা ৰানৰ সংখ্যা দেখুৱাইছে। তথ্যখনৰ বহুলক উলিওৱা।", { table: T("কৰা ৰান", "ব্যাটছমেনৰ সংখ্যা", [["3000 – 4000", "4"], ["4000 – 5000", "18"], ["5000 – 6000", "9"], ["6000 – 7000", "7"], ["7000 – 8000", "6"], ["8000 – 9000", "3"], ["9000 – 10000", "1"], ["10000 – 11000", "1"]]) }),
+          Q('m10c13-b6', 6, "এজন ছাত্ৰই এটা ৰাস্তাৰ এটা ঠাইত 3 মিনিটৰ 100 টা সময়ছোৱাত পাৰ হোৱা গাড়ীৰ সংখ্যা লিপিবদ্ধ কৰি তলত দিয়াৰ দৰে সাৰাংশ কৰিছিল। তথ্যখনৰ বহুলক উলিওৱা।", { table: T("গাড়ীৰ সংখ্যা", "গণসংখ্যা", [["0 – 10", "7"], ["10 – 20", "14"], ["20 – 30", "13"], ["30 – 40", "12"], ["40 – 50", "20"], ["50 – 60", "11"], ["60 – 70", "15"], ["70 – 80", "8"]]) })
+        ]),
+        sec("অনুশীলনী 13.3 (Exercise 13.3, মধ্যক)", "median of grouped data class 10", [
+          Q('m10c13-c1', 1, "এখন অঞ্চলৰ 68 জন উপভোক্তাৰ মাহেকীয়া বিদ্যুৎ ব্যৱহাৰৰ গণসংখ্যা বিতৰণ তলত দিয়া হৈছে। তথ্যখনৰ মধ্যক, গড় আৰু বহুলক উলিওৱা আৰু ইহঁতৰ তুলনা কৰা।", { table: T("মাহেকীয়া ব্যৱহাৰ (ইউনিটত)", "উপভোক্তাৰ সংখ্যা", [["65 – 85", "4"], ["85 – 105", "5"], ["105 – 125", "13"], ["125 – 145", "20"], ["145 – 165", "14"], ["165 – 185", "8"], ["185 – 205", "4"]]) }),
+          Q('m10c13-c2', 2, "তলৰ বিতৰণৰ মধ্যক 28.5 হ'লে x আৰু y ৰ মান উলিওৱা। (মুঠ গণসংখ্যা 60)", { table: T("শ্ৰেণী ব্যৱধান", "গণসংখ্যা", [["0 – 10", "5"], ["10 – 20", "x"], ["20 – 30", "20"], ["30 – 40", "15"], ["40 – 50", "y"], ["50 – 60", "5"]]) }),
+          Q('m10c13-c3', 3, "এজন জীৱন বীমা এজেণ্টে 100 জন বীমাকাৰীৰ বয়সৰ বিতৰণৰ তলৰ তথ্য পাইছিল। যদি বীমা কেৱল 18 বছৰ বা তাতকৈ অধিক কিন্তু 60 বছৰতকৈ কম বয়সৰ লোকক দিয়া হয়, তেন্তে মধ্যক বয়স গণনা কৰা।", { table: T("বয়স (বছৰত)", "বীমাকাৰীৰ সংখ্যা", [["20 তকৈ কম", "2"], ["25 তকৈ কম", "6"], ["30 তকৈ কম", "24"], ["35 তকৈ কম", "45"], ["40 তকৈ কম", "78"], ["45 তকৈ কম", "89"], ["50 তকৈ কম", "92"], ["55 তকৈ কম", "98"], ["60 তকৈ কম", "100"]]) }),
+          Q('m10c13-c4', 4, "এজোপা গছৰ 40 খন পাতৰ দৈৰ্ঘ্য ওচৰৰ মিলিমিটাৰলৈ জুখি তলৰ তালিকাত দেখুওৱা হৈছে। পাতবোৰৰ মধ্যক দৈৰ্ঘ্য উলিওৱা।", { table: T("দৈৰ্ঘ্য (মিঃমিঃত)", "পাতৰ সংখ্যা", [["118 – 126", "3"], ["127 – 135", "5"], ["136 – 144", "9"], ["145 – 153", "12"], ["154 – 162", "5"], ["163 – 171", "4"], ["172 – 180", "2"]]) }),
+          Q('m10c13-c5', 5, "400 টা নিয়ন বাল্বৰ জীৱনকালৰ বিতৰণ তলত দিয়া হৈছে। বাল্বৰ মধ্যক জীৱনকাল উলিওৱা।", { table: T("জীৱনকাল (ঘণ্টাত)", "বাল্বৰ সংখ্যা", [["1500 – 2000", "14"], ["2000 – 2500", "56"], ["2500 – 3000", "60"], ["3000 – 3500", "86"], ["3500 – 4000", "74"], ["4000 – 4500", "62"], ["4500 – 5000", "48"]]) }),
+          Q('m10c13-c6', 6, "স্থানীয় টেলিফোন ডাইৰেক্টৰীৰ পৰা যাদৃচ্ছিকভাৱে 100 টা উপাধি লৈ উপাধিবোৰত থকা ইংৰাজী বৰ্ণৰ সংখ্যাৰ গণসংখ্যা বিতৰণ তলত দিয়া হৈছে। উপাধিবোৰত থকা বৰ্ণৰ মধ্যক সংখ্যা নিৰ্ণয় কৰা। বৰ্ণৰ গড় সংখ্যা আৰু উপাধিবোৰৰ বহুলক আকাৰো উলিওৱা।", { table: T("বৰ্ণৰ সংখ্যা", "উপাধিৰ সংখ্যা", [["1 – 4", "6"], ["4 – 7", "30"], ["7 – 10", "40"], ["10 – 13", "16"], ["13 – 16", "4"], ["16 – 19", "4"]]) }),
+          Q('m10c13-c7', 7, "তলৰ বিতৰণত এটা শ্ৰেণীৰ 30 জন ছাত্ৰ-ছাত্ৰীৰ ওজন দিয়া হৈছে। ছাত্ৰ-ছাত্ৰীসকলৰ মধ্যক ওজন উলিওৱা।", { table: T("ওজন (কেজিত)", "ছাত্ৰ-ছাত্ৰীৰ সংখ্যা", [["40 – 45", "2"], ["45 – 50", "3"], ["50 – 55", "8"], ["55 – 60", "6"], ["60 – 65", "6"], ["65 – 70", "3"], ["70 – 75", "2"]]) })
+        ]),
+        sec("অনুশীলনী 14.4 (Exercise 14.4, ওজাইভ)", "ogive cumulative frequency graph class 10", [
+          Q("m10c13-o1", 1, "এটা কাৰখানাৰ 50 জন শ্ৰমিকৰ দৈনিক আয়ৰ বিতৰণ তলত দিয়া হৈছে। এই বিতৰণক 'তকৈ কম' (less than) ধৰণৰ সঞ্চয়ী গণসংখ্যা বিতৰণলৈ ৰূপান্তৰ কৰা আৰু ইয়াৰ ওজাইভ (ogive) আঁকা।", { table: T("দৈনিক আয় (টকাত)", "শ্ৰমিকৰ সংখ্যা", [["100 – 120", "12"], ["120 – 140", "14"], ["140 – 160", "8"], ["160 – 180", "6"], ["180 – 200", "10"]]) }),
+          Q("m10c13-o2", 2, "এটা বিদ্যালয়ৰ 35 জন ছাত্ৰ-ছাত্ৰীৰ স্বাস্থ্য পৰীক্ষাত লিপিবদ্ধ কৰা ওজন (কেজিত) তলত দিয়া হৈছে। 'তকৈ কম' ধৰণৰ ওজাইভ আঁকি মধ্যক ওজন উলিওৱা আৰু সূত্ৰেৰে ইয়াক পৰীক্ষা কৰা।", { table: T("ওজন (কেজিত)", "ছাত্ৰ-ছাত্ৰীৰ সংখ্যা (সঞ্চয়ী)", [["38 তকৈ কম", "0"], ["40 তকৈ কম", "3"], ["42 তকৈ কম", "5"], ["44 তকৈ কম", "9"], ["46 তকৈ কম", "14"], ["48 তকৈ কম", "28"], ["50 তকৈ কম", "32"], ["52 তকৈ কম", "35"]]) }),
+          Q("m10c13-o3", 3, "এখন গাঁৱৰ 100 খন পথাৰৰ প্ৰতি হেক্টৰ ঘেঁহুৰ উৎপাদন (কুইণ্টেলত) তলত দিয়া হৈছে। এই বিতৰণক 'তকৈ বেছি' (more than) ধৰণৰ বিতৰণলৈ ৰূপান্তৰ কৰি ইয়াৰ ওজাইভ আঁকা।", { table: T("প্ৰতি হেক্টৰ উৎপাদন (কুইণ্টেল)", "পথাৰৰ সংখ্যা", [["50 – 55", "2"], ["55 – 60", "8"], ["60 – 65", "12"], ["65 – 70", "24"], ["70 – 75", "38"], ["75 – 80", "16"]]) })
+        ]),
+        sec("অতিৰিক্ত অনুশীলন (Extra Practice)", "statistics mcq class 10", [
+          Q('m10c13-x1', 1, "20 – 30 শ্ৰেণী ব্যৱধানৰ শ্ৰেণী-মধ্যমান (class mark) হ'ল", { options: ['(a) 20', '(b) 25', '(c) 30', '(d) 50'] }),
+          Q('m10c13-x2', 2, "কোনো বিতৰণৰ গড় 10 আৰু মধ্যক 9 হ'লে বহুলক হ'ব (অভিজ্ঞতালব্ধ সূত্ৰ ব্যৱহাৰ কৰা)", { options: ['(a) 7', '(b) 8', '(c) 9', '(d) 10'] }),
+          Q('m10c13-x3', 3, "কোনো এটা বিতৰণৰ শ্ৰেণী ব্যৱধান আৰু গণসংখ্যা : 0 – 10 (5), 10 – 20 (8), 20 – 30 (12), 30 – 40 (7)। বহুলক শ্ৰেণীটো হ'ল", { options: ['(a) 0 – 10', '(b) 10 – 20', '(c) 20 – 30', '(d) 30 – 40'] }),
+          Q('m10c13-x4', 4, "কোনো বিতৰণৰ মুঠ গণসংখ্যা 50। মধ্যক শ্ৰেণীৰ আগৰ শ্ৰেণীৰ সঞ্চয়ী গণসংখ্যা 18, মধ্যক শ্ৰেণীৰ নিম্ন সীমা 20, গণসংখ্যা 14 আৰু শ্ৰেণী দৈৰ্ঘ্য 10 হ'লে মধ্যক হ'ব", { options: ['(a) 20', '(b) 22.5', '(c) 25', '(d) 27.5'] }),
+          Q('m10c13-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : 3, 7, 5, 9, 11 তথ্যৰ মধ্যক 7।\nযুক্তি (R) : তথ্যবোৰ ক্ৰমত সজালে পৰ্যবেক্ষণৰ সংখ্যা অযুগ্ম হ'লে মধ্যক হ'ল মাজৰ পৰ্যবেক্ষণটো।", { options: ['(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।', '(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।', '(c) (A) শুদ্ধ, কিন্তু (R) ভুল।', '(d) (A) ভুল, কিন্তু (R) শুদ্ধ।'] }),
+          Q('m10c13-x6', 6, "তলৰ বিতৰণৰ গড় উলিওৱা।", { table: T("শ্ৰেণী ব্যৱধান", "গণসংখ্যা", [["0 – 10", "4"], ["10 – 20", "6"], ["20 – 30", "10"]]) })
+        ])
+      ]
+    },
+    {
+      no: 14, title: "সম্ভাৱ্যতা (Probability)", kind: 'Probability',
+      context: `Chapter notes (Class 10 Probability, SEBA Assamese medium). Answer in simple Assamese and show every step. Write the sample space or the count of favourable and total outcomes first.
+Theoretical probability of an event E: P(E) = (number of outcomes favourable to E)/(total number of equally likely outcomes). 0 <= P(E) <= 1. An impossible event has probability 0, a sure (certain) event has probability 1. P(E) + P(not E) = 1, so P(not E) = 1 - P(E). The sum of the probabilities of all elementary events of an experiment is 1. A probability can never be negative or more than 1 (15 percent = 0.15 is acceptable). Outcomes must be equally likely before using the formula: for example 'boy or girl' is considered equally likely, but 'the car starts or does not start' is not.
+Standard sample spaces: one coin has 2 outcomes (H, T); two coins have 4 (HH, HT, TH, TT); three coins have 8; one die has 6 (1 to 6; primes 2, 3, 5; odd 1, 3, 5); two dice (or one die thrown twice) have 36 pairs, and the number of pairs giving each sum from 2 to 12 is 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. A deck has 52 cards: 4 suits (spades, clubs black; hearts, diamonds red) of 13 cards each; 12 face cards (king, queen, jack) of which 6 are red; 4 aces; 4 kings; 26 red cards. When an item is drawn and not replaced, the total count reduces by one. For geometric probability, probability = area of the favourable region/total area.
+Answer key (written from the standard NCERT exercise, check against the textbook). Ex 14.1: Q1 (i) 1 (ii) 0, impossible event (iii) 1, sure or certain event (iv) 1 (v) 0 and 1. Q2 (i) no (ii) no (iii) yes (iv) yes. Q3 a coin toss has two equally likely outcomes, so both teams have the same chance. Q4 B (-1.5). Q5 0.95. Q6 (i) 0 (ii) 1. Q7 0.008. Q8 (i) 3/8 (ii) 5/8. Q9 (i) 5/17 (ii) 8/17 (iii) 13/17. Q10 (i) 5/9 (ii) 17/18. Q11 5/13. Q12 (i) 1/8 (ii) 1/2 (iii) 3/4 (iv) 1. Q13 (i) 1/2 (ii) 1/2 (iii) 1/2. Q14 (i) 1/26 (ii) 3/13 (iii) 3/26 (iv) 1/52 (v) 1/4 (vi) 1/52. Q15 (i) 1/5 (ii) (a) 1/4 (b) 0. Q16 11/12. Q17 (i) 1/5 (ii) 15/19. Q18 (i) 9/10 (ii) 1/10 (iii) 1/5. Q19 (i) 1/3 (ii) 1/6. Q20 pi/24 (circle area pi/4 divided by rectangle area 6). Q21 (i) 31/36 (ii) 5/36. Q22 (i) sums 2 to 12 have probabilities 1/36, 2/36 (1/18), 3/36 (1/12), 4/36 (1/9), 5/36, 6/36 (1/6), 5/36, 4/36 (1/9), 3/36 (1/12), 2/36 (1/18), 1/36 (ii) no, the 11 sums are not equally likely. Q23 3/4. Q24 (i) 25/36 (ii) 11/36. Q25 (i) not correct, the outcomes HH, TT and one of each have probabilities 1/4, 1/4 and 1/2 (ii) correct, odd and even numbers are equally likely.
+Extra practice: E1 c. E2 b. E3 b. E4 c. E5 a. E6 3/4.`,
+      sections: [
+        sec("অনুশীলনী 14.1 (Exercise 14.1)", "probability theoretical approach class 10", [
+          Q('m10c14-a1', 1, "খালী ঠাইবোৰ পূৰণ কৰা :", { parts: ["(i) এটা ঘটনা E ৰ সম্ভাৱ্যতা + 'E নহয়' ঘটনাটোৰ সম্ভাৱ্যতা = ______।", "(ii) যি ঘটনা ঘটিব নোৱাৰে তাৰ সম্ভাৱ্যতা ______। এনে ঘটনাক ______ ঘটনা বোলে।", "(iii) যি ঘটনা নিশ্চিতভাৱে ঘটিব তাৰ সম্ভাৱ্যতা ______। এনে ঘটনাক ______ ঘটনা বোলে।", "(iv) এটা পৰীক্ষণৰ সকলো প্ৰাথমিক ঘটনাৰ সম্ভাৱ্যতাৰ সমষ্টি ______।", "(v) এটা ঘটনাৰ সম্ভাৱ্যতা ______ তকৈ বেছি বা সমান আৰু ______ তকৈ কম বা সমান।"] }),
+          Q('m10c14-a2', 2, "তলৰ কোনবোৰ পৰীক্ষণৰ ফলাফল সমসম্ভাৱ্য? ব্যাখ্যা কৰা।", { parts: ["(i) এজন চালকে গাড়ী এখন স্ট্ৰাৰ্ট কৰিবলৈ চেষ্টা কৰে। গাড়ীখন স্ট্ৰাৰ্ট হয় বা নহয়।", "(ii) এজন খেলুৱৈয়ে বাস্কেটবল বাস্কেটত পেলাবলৈ চেষ্টা কৰে। তেওঁ পেলাব পাৰে বা নোৱাৰে।", "(iii) এটা শুদ্ধ-অশুদ্ধ প্ৰশ্নৰ উত্তৰ দিবলৈ চেষ্টা কৰা হয়। উত্তৰটো শুদ্ধ বা অশুদ্ধ।", "(iv) এটা শিশু জন্ম হয়। শিশুটো ল'ৰা বা ছোৱালী।"] }),
+          Q('m10c14-a3', 3, "ফুটবল খেলৰ আৰম্ভণিতে কোনটো দলে বল পাব সেয়া ঠিক কৰিবলৈ মুদ্ৰা টছ কৰাটো কিয় এটা ন্যায্য উপায় বুলি ধৰা হয়?"),
+          Q('m10c14-a4', 4, "তলৰ কোনটো কোনো ঘটনাৰ সম্ভাৱ্যতা হ'ব নোৱাৰে?", { options: ["(a) 2/3", "(b) –1.5", "(c) 15%", "(d) 0.7"] }),
+          Q('m10c14-a5', 5, "যদি P(E) = 0.05 হয়, তেন্তে 'E নহয়' ৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a6', 6, "এটা বেগত কেৱল লেমুনৰ সোৱাদৰ কেণ্ডী আছে। মালিনীয়ে নেচাই বেগৰ পৰা এটা কেণ্ডী উলিয়ায়। তাই (i) কমলা সোৱাদৰ কেণ্ডী (ii) লেমুন সোৱাদৰ কেণ্ডী উলিওৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a7', 7, "দিয়া আছে যে 3 জন ছাত্ৰৰ এটা দলত 2 জন ছাত্ৰৰ জন্মদিন একে নহোৱাৰ সম্ভাৱ্যতা 0.992। 2 জন ছাত্ৰৰ জন্মদিন একে হোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a8', 8, "এটা বেগত 3 টা ৰঙা আৰু 5 টা কলা বল আছে। বেগৰ পৰা যাদৃচ্ছিকভাৱে এটা বল উলিওৱা হ'ল। বলটো (i) ৰঙা (ii) ৰঙা নহয়, হোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a9', 9, "এটা বাকচত 5 টা ৰঙা, 8 টা বগা আৰু 4 টা সেউজীয়া মাৰ্বল আছে। বাকচৰ পৰা যাদৃচ্ছিকভাৱে এটা মাৰ্বল উলিওৱা হ'ল। মাৰ্বলটো (i) ৰঙা (ii) বগা (iii) সেউজীয়া নহয়, হোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a10', 10, "এটা মাটিৰ ধন জমা কৰা পাত্ৰত (piggy bank) এশটা 50 পইচাৰ মুদ্ৰা, পঞ্চাশটা 1 টকাৰ মুদ্ৰা, বিশটা 2 টকাৰ মুদ্ৰা আৰু দহটা 5 টকাৰ মুদ্ৰা আছে। পাত্ৰটো উলটাই দিলে এটা মুদ্ৰা পৰাৰ সম্ভাৱনা সমান বুলি ধৰি, উলিওৱা মুদ্ৰাটো (i) 50 পইচাৰ মুদ্ৰা হোৱাৰ (ii) 5 টকাৰ মুদ্ৰা নহোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a11', 11, "গোপীয়ে তাৰ একুৱেৰিয়ামৰ বাবে দোকান এখনৰ পৰা এটা মাছ কিনিছে। দোকানীয়ে 5 টা পুৰুষ মাছ আৰু 8 টা মহিলা মাছ থকা এটা টেংকৰ পৰা যাদৃচ্ছিকভাৱে এটা মাছ উলিয়ালে। উলিওৱা মাছটো পুৰুষ মাছ হোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a12', 12, "এটা ভাগ্যৰ খেলত এডাল কাঁটা ঘূৰোৱা হয়, যিডাল 1, 2, 3, 4, 5, 6, 7, 8 সংখ্যাৰ এটাত আহি ৰয়, আৰু এই ফলাফলবোৰ সমসম্ভাৱ্য। কাঁটাডালে (i) 8 (ii) এটা অযুগ্ম সংখ্যা (iii) 2 তকৈ ডাঙৰ সংখ্যা (iv) 9 তকৈ সৰু সংখ্যা দেখুওৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a13', 13, "এটা পাশা এবাৰ দলিওৱা হ'ল। তলত দিয়াবোৰ পোৱাৰ সম্ভাৱ্যতা উলিওৱা :", { parts: ["(i) এটা মৌলিক সংখ্যা", "(ii) 2 আৰু 6 ৰ মাজৰ এটা সংখ্যা", "(iii) এটা অযুগ্ম সংখ্যা"] }),
+          Q('m10c14-a14', 14, "ভালদৰে ফেটি দিয়া 52 খন তাছৰ এটা ডেকৰ পৰা এখন তাছ উলিওৱা হ'ল। তলত দিয়াবোৰ পোৱাৰ সম্ভাৱ্যতা উলিওৱা :", { parts: ["(i) ৰঙা ৰঙৰ এজন ৰজা", "(ii) এখন ছবিযুক্ত তাছ (face card)", "(iii) এখন ৰঙা ছবিযুক্ত তাছ", "(iv) হৰতনৰ গোলাম (jack)", "(v) এখন স্পেড", "(vi) ইটাৰ ৰাণী (queen of diamonds)"] }),
+          Q('m10c14-a15', 15, "ইটাৰ দহ, গোলাম, ৰাণী, ৰজা আৰু এক্কা এই পাঁচখন তাছ ভালদৰে ফেটি, মুখ তললৈ কৰি ৰখা হ'ল। তাৰ পৰা যাদৃচ্ছিকভাৱে এখন তাছ তোলা হ'ল।", { parts: ["(i) তাছখন ৰাণী হোৱাৰ সম্ভাৱ্যতা কিমান?", "(ii) যদি ৰাণীখন তুলি একাষৰীয়াকৈ থোৱা হয়, তেন্তে দ্বিতীয়বাৰ তোলা তাছখন (a) এক্কা (b) ৰাণী হোৱাৰ সম্ভাৱ্যতা কিমান?"] }),
+          Q('m10c14-a16', 16, "132 টা ভাল কলমৰ লগত 12 টা ত্ৰুটিযুক্ত কলম ভুলতে মিহলি হৈ গ'ল। কলম চাই ই ত্ৰুটিযুক্ত নে নহয় কোৱা সম্ভৱ নহয়। এই কলমবোৰৰ পৰা যাদৃচ্ছিকভাৱে এটা কলম উলিওৱা হ'ল। কলমটো ভাল হোৱাৰ সম্ভাৱ্যতা নিৰ্ণয় কৰা।"),
+          Q('m10c14-a17', 17, "(i) 20 টা বাল্বৰ এটা লটত 4 টা ত্ৰুটিযুক্ত। লটটোৰ পৰা যাদৃচ্ছিকভাৱে এটা বাল্ব উলিওৱা হ'ল। বাল্বটো ত্ৰুটিযুক্ত হোৱাৰ সম্ভাৱ্যতা কিমান?\n(ii) ধৰা, (i) ত উলিওৱা বাল্বটো ত্ৰুটিযুক্ত নহয় আৰু ইয়াক পুনৰ লটত ভৰোৱা নহ'ল। এতিয়া বাকী বাল্বৰ পৰা যাদৃচ্ছিকভাৱে এটা বাল্ব উলিওৱা হ'ল। এই বাল্বটো ত্ৰুটিযুক্ত নহোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a18', 18, "এটা বাকচত 1 ৰ পৰা 90 লৈ সংখ্যা লিখা 90 খন চাকতি আছে। বাকচৰ পৰা যাদৃচ্ছিকভাৱে এখন চাকতি উলিওৱা হ'ল। চাকতিখনত (i) দুই অংকৰ সংখ্যা (ii) এটা পূৰ্ণবৰ্গ সংখ্যা (iii) 5 ৰে বিভাজ্য সংখ্যা থকাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a19', 19, "এটা শিশুৰ এটা পাশা আছে, যাৰ ছয়টা মুখত তলত দিয়া আখৰবোৰ আছে : A, B, C, D, E, A। পাশাটো এবাৰ দলিওৱা হ'ল। (i) A (ii) D পোৱাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a20', 20, "ধৰা, তুমি 3 মিটাৰ × 2 মিটাৰ আয়তাকাৰ অঞ্চলৰ ওপৰত যাদৃচ্ছিকভাৱে এটা পাশা পেলালা। পাশাটো অঞ্চলটোৰ ভিতৰত থকা 1 মিটাৰ ব্যাসৰ বৃত্তটোৰ ভিতৰত পৰাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a21', 21, "144 টা বল পেনৰ এটা লটত 20 টা ত্ৰুটিযুক্ত আৰু বাকীবোৰ ভাল। নূৰীয়ে কলম ভাল হ'লে কিনিব কিন্তু ত্ৰুটিযুক্ত হ'লে নিকিনে। দোকানীয়ে যাদৃচ্ছিকভাৱে এটা কলম উলিয়াই তাইক দিলে। (i) তাই কলমটো কিনাৰ (ii) তাই কলমটো নিকিনাৰ সম্ভাৱ্যতা কিমান?"),
+          Q('m10c14-a22', 22, "উদাহৰণ 13 ৰ (দুটা পাশা একেলগে দলিওৱা) প্ৰসংগ চোৱা। (i) তলৰ তালিকাখন সম্পূৰ্ণ কৰা (যোগফল = দুটা পাশাত পোৱা সংখ্যাৰ যোগফল)। (ii) এজন ছাত্ৰই যুক্তি দিয়ে যে 'যোগফল 2, 3, …, 12 এই 11 টা সম্ভাৱ্য ফলাফল আছে। গতিকে প্ৰতিটোৰ সম্ভাৱ্যতা 1/11।' তুমি এই যুক্তিৰ সৈতে একমত নেকি? তোমাৰ উত্তৰৰ স্বপক্ষে যুক্তি দিয়া।", { table: { head: ['পাশা দুটাৰ যোগফল', 'সম্ভাৱ্যতা'], rows: [['2','1/36'],['3','?'],['4','?'],['5','?'],['6','5/36'],['7','?'],['8','5/36'],['9','?'],['10','?'],['11','?'],['12','1/36']] } }),
+          Q('m10c14-a23', 23, "এটা খেলত এটা এক টকাৰ মুদ্ৰা 3 বাৰ টছ কৰি প্ৰতিবাৰৰ ফলাফল লিখি লোৱা হয়। যদি সকলো টছত একে ফলাফল আহে, অৰ্থাৎ তিনিটা হেড বা তিনিটা টেইল, তেন্তে হানিফে জিকে; নহ'লে হাৰে। হানিফে খেলত হাৰাৰ সম্ভাৱ্যতা গণনা কৰা।"),
+          Q('m10c14-a24', 24, "এটা পাশা দুবাৰ দলিওৱা হ'ল। (i) কোনো বাৰতে 5 নাহাৰ (ii) অন্ততঃ এবাৰ 5 অহাৰ সম্ভাৱ্যতা কিমান? [ইংগিত : এটা পাশা দুবাৰ দলিওৱা আৰু দুটা পাশা একেলগে দলিওৱা একেটাই পৰীক্ষণ বুলি ধৰা হয়]"),
+          Q('m10c14-a25', 25, "তলৰ কোনবোৰ যুক্তি শুদ্ধ আৰু কোনবোৰ শুদ্ধ নহয়? তোমাৰ উত্তৰৰ কাৰণ দিয়া।", { parts: ["(i) দুটা মুদ্ৰা একেলগে টছ কৰিলে তিনিটা সম্ভাৱ্য ফলাফল আছে—দুটা হেড, দুটা টেইল বা এটাকৈ। গতিকে এই প্ৰতিটো ফলাফলৰ সম্ভাৱ্যতা 1/3।", "(ii) এটা পাশা দলিওৱালে দুটা সম্ভাৱ্য ফলাফল আছে—অযুগ্ম সংখ্যা বা যুগ্ম সংখ্যা। গতিকে অযুগ্ম সংখ্যা পোৱাৰ সম্ভাৱ্যতা 1/2।"] })
+        ]),
+        sec("অতিৰিক্ত অনুশীলন (Extra Practice)", "probability mcq class 10", [
+          Q('m10c14-x1', 1, "এটা নিশ্চিত ঘটনাৰ সম্ভাৱ্যতা হ'ল", { options: ["(a) 0", "(b) 1/2", "(c) 1", "(d) 100"] }),
+          Q('m10c14-x2', 2, "52 খন তাছৰ এটা ভালদৰে ফেটি দিয়া ডেকৰ পৰা এখন তাছ উলিওৱা হ'ল। তাছখন এক্কা হোৱাৰ সম্ভাৱ্যতা হ'ল", { options: ["(a) 1/52", "(b) 1/13", "(c) 1/4", "(d) 4/13"] }),
+          Q('m10c14-x3', 3, "এটা বেগত 4 টা ৰঙা আৰু 6 টা নীলা বল আছে। যাদৃচ্ছিকভাৱে এটা বল উলিওৱা হ'লে বলটো নীলা হোৱাৰ সম্ভাৱ্যতা হ'ল", { options: ["(a) 2/5", "(b) 3/5", "(c) 1/10", "(d) 6/4"] }),
+          Q('m10c14-x4', 4, "যদি P(E) = 0.35 হয়, তেন্তে P(E নহয়) ৰ মান হ'ল", { options: ["(a) 0.35", "(b) 0.55", "(c) 0.65", "(d) 1.35"] }),
+          Q('m10c14-x5', 5, "উক্তি (A) আৰু যুক্তি (R) বিবেচনা কৰা।\nউক্তি (A) : এটা পাশা দলিওৱালে 6 তকৈ ডাঙৰ সংখ্যা পোৱাৰ সম্ভাৱ্যতা 0।\nযুক্তি (R) : অসম্ভৱ ঘটনাৰ সম্ভাৱ্যতা 0।", { options: ["(a) (A) আৰু (R) দুয়োটা শুদ্ধ আৰু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা দিয়ে।", "(b) (A) আৰু (R) দুয়োটা শুদ্ধ, কিন্তু (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নিদিয়ে।", "(c) (A) শুদ্ধ, কিন্তু (R) ভুল।", "(d) (A) ভুল, কিন্তু (R) শুদ্ধ।"] }),
+          Q('m10c14-x6', 6, "দুটা মুদ্ৰা একেলগে টছ কৰিলে অন্ততঃ এটা হেড পোৱাৰ সম্ভাৱ্যতা উলিওৱা।")
+        ])
+      ]
+    }
   ]
 };
