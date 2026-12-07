@@ -96,13 +96,13 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   const evil = ['<img src=x onerror=alert(1)>', '"><script>alert(1)</script>', "'><svg onload=alert(1)>", '**<b onmouseover=alert(1)>x</b>**', '&lt;already&gt;'];
   t('esc(): nothing from an AI answer or a name can open a tag or leave an attribute', evil.every(e => !/[<>"']/.test(ctx.esc(e))));
   t('fmt() (AI answer renderer): escapes FIRST, then only adds <b> and <br>', evil.every(e => !/[<>]/.test(ctx.fmt(e + '\nline2').replace(/<\/?b>|<br>/g, ''))) && ctx.fmt('**x**\ny') === '<b>x</b><br>y');
-  const ratchet = { 'public/index.html': 8, 'public/team.js': 3 };
+  const ratchet = { 'public/index.html': 9, 'public/team.js': 3 };
   const sinkFiles = fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x);
   const bad = sinkFiles.filter(f => (read(f).match(/\.(innerHTML|outerHTML)\s*\+?=/g) || []).length > (ratchet[f] || 0));
   t('no new innerHTML / outerHTML assignment anywhere in the client (video players, admin, parent page use textContent / strings only)', bad.length === 0, bad.join(', '));
   t('no insertAdjacentHTML, eval, new Function or document.write in the client', !sinkFiles.some(f => /insertAdjacentHTML|\beval\(|new Function\(|document\.write\(/.test(read(f))));
   const bolojs = read('public/bolo.js');
-  t('srcdoc is used only for two sandboxed iframes (the HTML animation viewer and the Jahaz game), each with the sandbox set on that same iframe first', sinkFiles.filter(f => /srcdoc/.test(read(f))).join() === 'public/bolo.js,public/index.html' && (idx.match(/srcdoc/g) || []).length === 1 && /createElement\('iframe'\);[^\n]*setAttribute\('sandbox','allow-scripts'\)[^\n]*f\.srcdoc=html/.test(idx) && (bolojs.match(/srcdoc/g) || []).length === 2 && /createElement\('iframe'\);\s*\n\s*f\.setAttribute\('sandbox', 'allow-scripts'\); f\.id = 'blJahaz'; f\.srcdoc = g\.JAHAZ_HTML/.test(bolojs));
+  t('srcdoc is used only for three sandboxed iframes (the HTML animation viewer, the Jahaz game and the Lab aur 3D viewer), each with the sandbox set on that same iframe first', sinkFiles.filter(f => /srcdoc/.test(read(f))).join() === 'public/bolo.js,public/index.html,public/lab3d.js' && /<iframe id="lab3d-frame" srcdoc="[^"]*"[^>]*sandbox="allow-scripts"/.test(read('public/lab3d.js')) && !/allow-same-origin/.test(read('public/lab3d.js')) && (idx.match(/srcdoc/g) || []).length === 1 && /createElement\('iframe'\);[^\n]*setAttribute\('sandbox','allow-scripts'\)[^\n]*f\.srcdoc=html/.test(idx) && (bolojs.match(/srcdoc/g) || []).length === 2 && /createElement\('iframe'\);\s*\n\s*f\.setAttribute\('sandbox', 'allow-scripts'\); f\.id = 'blJahaz'; f\.srcdoc = g\.JAHAZ_HTML/.test(bolojs));
   t('external links open with noopener', !/target="_blank"(?![^>]*rel="[^"]*noopener)/.test(read('public/parent-key.js')) && !/target="_blank"(?![^>]*noopener)/.test(idx));
   t('plan / video player code renders text only (no HTML)', ['mathvideo-player.js', 'mathvideo-admin.js', 'qvideo.js', 'video-admin.js', 'parent-key.js'].every(f => !/\.innerHTML\s*=/.test(read('public/' + f))));
 

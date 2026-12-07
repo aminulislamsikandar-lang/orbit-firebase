@@ -45,7 +45,7 @@ async function open(opts = {}) {
   const nav = () => p.w.eval('NAV.page');
   const group = p.q('.exrow .exbtns'), btns = group ? [...group.children] : [];
   t('a book button sits in the same group as EX, to its LEFT, after Back', btns.length === 2 && btns[0].dataset.act === 'chmenu' && btns[1].dataset.act === 'exnav' && btns[1].textContent === 'EX' && !!p.q('.exrow .back'));
-  t('the book button has a book icon (svg), a clear label, and starts closed', !!btns[0].querySelector('svg') && /videos, practice aur test/i.test(btns[0].getAttribute('aria-label')) && btns[0].getAttribute('aria-expanded') === 'false' && !p.q('[role=menu]'));
+  t('the book button has a book icon (svg), a clear label, and starts closed', !!btns[0].querySelector('svg') && /videos, practice, test aur lab/i.test(btns[0].getAttribute('aria-label')) && btns[0].getAttribute('aria-expanded') === 'false' && !p.q('[role=menu]'));
   t('the chapter page itself is clean: no Video lessons block and no Chapter quiz card on it', !p.q('.vid:not(.qv)') && !p.q('[data-qz]') && !/Video lessons/.test(p.txt()) && !/Chapter quiz/.test(p.txt()));   // .vid.qv is the per-question video slot: it stays under the questions
   p.click('[data-act=chmenu]'); await tick(60);
   const menu = p.q('[role=menu]');
