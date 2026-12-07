@@ -1,0 +1,48 @@
+/* Orbit lab kit: old Virtual Lab / 3D Models look. Each lab fits ONE screen (the frame in public/lab3d.js is a fixed height), nothing scrolls.
+   Colours come from the app's theme variables that lab3d.js copies in; the values below are only a fallback for opening a lab file alone. */
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);--ok:#1f8f4d;--bad:#d9363e;--hot:#e8552b;--cold:#2f6fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1);--ok:#4ade80;--bad:#f87171;--hot:#ff8a3d;--cold:#60a5fa}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body{color:var(--tx);font:15px/1.4 Hind,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-family:'Baloo 2',system-ui,sans-serif;margin:0;line-height:1.2}
+.vlab{height:100%;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--card);overflow:hidden}
+.sec{font-size:18px}
+.eq{font-weight:700;font-size:clamp(15px,4.6vw,21px);text-align:center;line-height:1.25}
+.view{position:relative;flex:1;min-height:90px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.view canvas,.view svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.view svg{color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{min-height:30px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:2px 11px;font-size:13px;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
+.btn{min-height:40px;background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:6px 16px;font-weight:600;font-size:15px}
+.btn:disabled{opacity:.5;cursor:wait}
+.cap{text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:0}
+.mut{color:var(--mut);font-size:12px;margin:0;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.zl{position:absolute;top:5px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.zdiv{position:absolute;left:50%;top:22px;bottom:6px;border-left:1px dashed var(--ln)}
+.zar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--mut);font-style:normal}
+.pill{align-self:center;padding:3px 14px;border-radius:99px;border:1.5px solid;font-weight:700;font-size:13px;text-align:center}
+.pill.ok,.ct.ok{color:var(--ok);border-color:var(--ok)}.pill.bad,.ct.bad{color:var(--bad);border-color:var(--bad)}
+.sp{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:2px 5px 2px 12px;font-size:15px}
+.sp button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ans);font-size:18px;line-height:1}
+.sp i{min-width:14px;text-align:center;font-style:normal;font-weight:700}
+.ct{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.box{background:var(--ans);border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.3;border:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.box b{display:block;font-size:13px}
+.box.on{opacity:1;border-color:var(--tx)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:4px;border-radius:9px;background:var(--ln)}.dots i.d{background:var(--tx)}
+.stp{font-size:12px;color:var(--mut);margin:0}
+.msg{font-size:13px;line-height:1.35;min-height:3.9em;margin:0}
+.msg b{display:block;font-size:14px}
+.safe{font-size:11px;color:var(--mut);margin:0}
+.row2{display:flex;gap:8px;align-items:stretch}.row2>div{flex:1;min-width:0}
+.tnum{font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.tbar{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#9aa0a6 42%,#ff8a3d 70%,#e5483f);margin:8px 4px 2px}
+.tbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--tx);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.tsc{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.dgh{font-size:11px;font-weight:700;text-align:center;margin:0}
+@media(max-height:560px){.safe{display:none}}

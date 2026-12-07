@@ -1,7 +1,8 @@
-// public/chmenu.js - the chapter menu: a book button left of "EX" on a chapter page. It opens a small card BELOW the button with what this chapter has: Videos, Practice and Test.
-// Each row opens its OWN page (index.html NAV.page 'chvideos' / 'chpractice' / 'chtest', through window.orbitChGo), so the chapter page itself stays clean:
+// public/chmenu.js - the chapter menu: a book button left of "EX" on a chapter page. It opens a small card BELOW the button with what this chapter has: Videos, Practice, Test and Lab aur 3D.
+// Each row opens its OWN page (index.html NAV.page 'chvideos' / 'chpractice' / 'chtest' / 'chlab', through window.orbitChGo), so the chapter page itself stays clean:
 //   Videos   the chapter's video lessons (the videos the admin added). In Admin mode (public/qvideo.js) the top of that page has "Chapter video add karo" and a Hatao button per chapter video (videosAdminHTML).
 //   Practice the AI question bar + History (public/chpractice.js) and the Chapter quiz card (public/quiz.js: Easy / Medium / Hard, one question at a time, instant right or wrong with a reason).
+//   Lab aur 3D  the chapter's 3D models and virtual-lab prototypes (public/lab3d.js; only shown enabled when the chapter has some).
 //   Test     a timed test of up to 10 questions mixed from every level of the chapter's approved quizzes (no hints until the end, then score, pass mark and a review of the wrong ones). testPageHTML draws it.
 // The Test uses only the quizzes the admin approved: no AI call is made here and the questions never change from the approved ones. Results stay on this phone (localStorage orbit.chtest.<uid>), like the Chapter quiz history.
 // index.html calls CHMENU.render(c, ch, { vids, qn, low, adm }) while it draws a chapter page -> { btn, panel }, and the button has data-act="chmenu" (handled by index.html, so EX and the menu close each other).
@@ -55,8 +56,9 @@
     const ready = st.s === 'ready', loading = st.s === 'loading', testOk = ready && st.n >= K.MIN_Q, running = !!(M.t && M.t.stage === 'run');
     const psub = ready ? 'Easy, Medium, Hard quiz aur AI se ek ek sawaal.' : 'AI se ek ek sawaal aur pichhle sawaal ki History.';
     const tsub = running ? 'Test chal raha hai. Wapas jaane ke liye dabao.' : testOk ? Math.min(K.MAX_Q, st.n) + ' sawaal, ' + Math.min(K.MAX_Q, st.n) + ' minute' + (last ? ' · pichhli baar ' + last.p + '%' : '') : loading ? 'Quiz load ho raha hai…' : ready ? 'Test ke liye kam se kam ' + K.MIN_Q + ' sawaal chahiye.' : 'Is chapter ka quiz abhi nahi bana.';
+    const ln = g.LAB3D ? g.LAB3D.count(x.c, x.ch) : 0, lsub = ln ? ln + ' 3D model aur virtual lab, khud chala kar dekho.' : 'Abhi is chapter ke 3D aur lab nahi hain.';
     return `<div class="card exp" role="menu" aria-label="Is chapter ke liye"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="sec" style="margin:0">Is chapter ke liye</h2><button class="chip" data-cm="close" aria-label="Menu band karo">✕</button></div>
-      ${row('videos', 'Videos', vsub, (vids > 0 || qn > 0 || !!x.adm) && (!x.low || !!x.adm))}${row('practice', 'Practice', psub, true)}${row('test', 'Test', tsub, testOk || running)}</div>`;
+      ${row('videos', 'Videos', vsub, (vids > 0 || qn > 0 || !!x.adm) && (!x.low || !!x.adm))}${row('practice', 'Practice', psub, true)}${row('test', 'Test', tsub, testOk || running)}${row('lab', 'Lab aur 3D', lsub, ln > 0)}</div>`;
   }
   // Admin mode only (the Videos page): add a one-shot chapter video and remove the ones this admin may remove. adm = [{id,title}] or null.
   function videosAdminHTML(adm) {
@@ -88,7 +90,7 @@
   function render(c, ch, o) {
     if (!c || !ch || c.custom || !uid() || !K) return { btn: '', panel: '' };
     setCtx(c, ch, o);
-    const btn = `<button class="chip exbtn" data-act="chmenu" aria-expanded="${M.open}" aria-label="Is chapter ke videos, practice aur test" title="Videos, Practice, Test">${BOOK}</button>`;
+    const btn = `<button class="chip exbtn" data-act="chmenu" aria-expanded="${M.open}" aria-label="Is chapter ke videos, practice, test aur lab" title="Videos, Practice, Test, Lab aur 3D">${BOOK}</button>`;
     return { btn, panel: M.open ? menuHTML() : '' };
   }
   // the Test page: a start card, then the running test, then the result
@@ -112,6 +114,7 @@
     else if (a === 'addvid') { const x = M.ctx; if (x && g.QVideo) g.QVideo.openChapter(x.c.id, x.ch.no); }
     else if (a === 'delvid') { if (g.QVideo) g.QVideo.remove(b.dataset.id); }
     else if (a === 'practice') go('chpractice');
+    else if (a === 'lab') { if (g.LAB3D) g.LAB3D.reset(); go('chlab'); }
     else if (a === 'test') { if (M.t && M.t.stage === 'run') go('chtest'); else if (g.orbitChPage && g.orbitChPage() === 'chtest') { start(); redraw(); } else go('chtest'); }
     else if (a === 'pick' && t && t.stage === 'run') { t.ans[t.i] = parseInt(b.dataset.i, 10); redraw(); }
     else if (a === 'next' && t && t.stage === 'run') { if (t.i + 1 >= t.qs.length) finish(false); else t.i++; redraw(); }

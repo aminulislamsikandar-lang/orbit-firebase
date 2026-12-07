@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Equation Balancer 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas><span class="zl" id="zl" style="left:8px"></span><span class="zl" id="zr" style="right:8px"></span><i class="zdiv"></i><i class="zar">→</i></div>
+<span class="pill" id="pill"></span><div class="chips" id="ctrl"></div><div class="chips" id="cnts"></div><div class="chips" id="rxs"></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N } = K;
+  const TX = { title: N('Equation Balancer 3D', 'সমীকৰণ সমতা (3D)'), re: N('Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'উৎপাদ'), ok: N('Balanced! The equation is correct', 'সমতা হ’ল! সমীকৰণ শুদ্ধ'), bad: N('Not balanced yet', 'এতিয়াও সমান হোৱা নাই') };
+  const SP = {
+    H2: ['H₂', [['H', -.32, 0, 0], ['H', .32, 0, 0]]], O2: ['O₂', [['O', -.4, 0, 0], ['O', .4, 0, 0]]], H2O: ['H₂O', [['O', 0, .1, 0], ['H', .5, -.25, 0], ['H', -.5, -.25, 0]]],
+    Mg: ['Mg', [['Mg', 0, 0, 0]]], MgO: ['MgO', [['Mg', -.4, 0, 0], ['O', .4, 0, 0]]], N2: ['N₂', [['N', -.38, 0, 0], ['N', .38, 0, 0]]],
+    NH3: ['NH₃', [['N', 0, .15, 0], ['H', .55, -.2, 0], ['H', -.28, -.2, .48], ['H', -.28, -.2, -.48]]],
+    CH4: ['CH₄', [['C', 0, 0, 0], ['H', .4, .4, .4], ['H', .4, -.4, -.4], ['H', -.4, .4, -.4], ['H', -.4, -.4, .4]]], CO2: ['CO₂', [['C', 0, 0, 0], ['O', -.62, 0, 0], ['O', .62, 0, 0]]]
+  };
+  const RX = [{ L: ['H2', 'O2'], R: ['H2O'] }, { L: ['Mg', 'O2'], R: ['MgO'] }, { L: ['N2', 'H2'], R: ['NH3'] }, { L: ['CH4', 'O2'], R: ['CO2', 'H2O'] }];
+  const S = { ri: 0, coef: [], births: {} }; let mols = [];
+  const species = () => RX[S.ri].L.map(s => ({ id: s, side: 0 })).concat(RX[S.ri].R.map(s => ({ id: s, side: 1 })));
+  const counts = side => { const c = {}; species().forEach((s, i) => { if (s.side === side) SP[s.id][1].forEach(a => { c[a[0]] = (c[a[0]] || 0) + S.coef[i]; }); }); return c; };
+  const elems = () => { const o = []; species().forEach(s => SP[s.id][1].forEach(a => { if (o.indexOf(a[0]) < 0) o.push(a[0]); })); return o; };
+  function status() { const l = counts(0), r = counts(1), st = {}; let all = true; elems().forEach(e => { st[e] = (l[e] || 0) === (r[e] || 0); if (!st[e]) all = false; }); return { l, r, st, all }; }
+  const eqText = () => { const sp = species(), f = side => sp.map((s, i) => s.side === side ? (S.coef[i] > 1 ? S.coef[i] + ' ' : '') + SP[s.id][0] : null).filter(Boolean).join(' + '); return f(0) + ' → ' + f(1); };
+  $('ttl').textContent = t(TX.title); $('zl').textContent = t(TX.re); $('zr').textContent = t(TX.pr);
+
+  let T = null;
+  T = K.three($('cv'), {
+    vw: 5.6, vh: 3, onfit: () => { if (T && S.coef.length) build(); },
+    frame(now) {
+      const s = status(), tt = now / 1000, pulse = .55 + .45 * Math.sin(tt * 5);
+      Object.keys(T.mats).forEach(e => { const c = T.mats[e].emissive; if (!(e in s.st)) c.setRGB(0, 0, 0); else if (s.all) c.setRGB(.02, .3 * pulse, .1 * pulse); else if (!s.st[e]) c.setRGB(.6 * pulse, .03, .03); else c.setRGB(0, 0, 0); });
+      mols.forEach(m => { const a = Math.min(1, (now - m.userData.b) / 300), e = 1 + 2.7 * Math.pow(a - 1, 3) + 1.7 * Math.pow(a - 1, 2); m.scale.setScalar(Math.max(.001, m.userData.base * e)); m.rotation.y = K.low ? m.userData.ph : tt * .9 + m.userData.ph; m.rotation.x = K.low ? .2 : .35 * Math.sin(tt * .7 + m.userData.ph); });
+    }
+  });
+  function mol(id) {
+    const g = new THREE.Group(), a = SP[id][1];
+    a.forEach(x => { const s = T.atom(x[0]); s.position.set(x[1], x[2], x[3]); g.add(s); });
+    for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
+      const p = new THREE.Vector3(a[i][1], a[i][2], a[i][3]), q = new THREE.Vector3(a[j][1], a[j][2], a[j][3]);
+      if (p.distanceTo(q) < .9) { const b = T.bond(); T.link(b, p, q, 1); g.add(b); }
+    }
+    return g;
+  }
+  function build() {
+    T.clear(); mols = []; const sp = species(), now = performance.now();
+    [0, 1].forEach(side => {
+      const list = []; sp.forEach((s, i) => { if (s.side === side) for (let k = 0; k < S.coef[i]; k++) list.push(s.id + '-' + i + '-' + k); });
+      const n = list.length, cols = Math.min(2, n), rows = Math.ceil(n / 2), gap = Math.min(1.55, T.H * .8 / rows, T.W * .44 / cols), sc = gap / 1.55;
+      list.forEach((key, idx) => {
+        const c = idx % 2, r = Math.floor(idx / 2), g = mol(key.split('-')[0]);
+        g.position.set((side ? 1 : -1) * T.W * .25 + (c - (cols - 1) / 2) * gap, ((rows - 1) / 2 - r) * gap - .1, 0);
+        const k = side + key; if (!S.births[k]) S.births[k] = now;
+        g.userData = { base: sc, b: S.births[k], ph: idx * 1.7 + side }; g.scale.setScalar(.001); T.G.add(g); mols.push(g);
+      });
+    });
+  }
+  function ui(full) {
+    const s = status(), sp = species();
+    $('eq').textContent = eqText();
+    if (full) {
+      $('ctrl').innerHTML = sp.map((x, i) => '<span class="sp"><b>' + SP[x.id][0] + '</b><button data-i="' + i + '" data-d="-1" aria-label="minus">−</button><i id="n' + i + '">' + S.coef[i] + '</i><button data-i="' + i + '" data-d="1" aria-label="plus">+</button></span>').join('');
+      $('rxs').innerHTML = K.chips(RX.map((r, i) => [i, r.L.map(x => SP[x][0]).join(' + ')]), S.ri, 'r') + '<button class="chip" data-r="reset">' + K.t(K.COM.reset) + '</button>';
+    } else sp.forEach((x, i) => { $('n' + i).textContent = S.coef[i]; });
+    $('cnts').innerHTML = elems().map(e => '<span class="ct ' + (s.st[e] ? 'ok' : 'bad') + '">' + e + ' ' + (s.l[e] || 0) + (s.st[e] ? ' = ' : ' ≠ ') + (s.r[e] || 0) + (s.st[e] ? ' ✓' : '') + '</span>').join('');
+    const p = $('pill'); p.textContent = (s.all ? '✓ ' : '') + t(s.all ? TX.ok : TX.bad); p.className = 'pill ' + (s.all ? 'ok' : 'bad');
+  }
+  function setRx(i) { S.ri = i; S.coef = species().map(() => 1); S.births = {}; ui(true); build(); }
+  $('ctrl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; S.coef[i] = Math.max(1, Math.min(6, S.coef[i] + +b.dataset.d)); ui(false); build(); });
+  $('rxs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRx(b.dataset.r === 'reset' ? S.ri : +b.dataset.r); });
+  setRx(0); T.fit();
+})();
+</script>
+</body></html>

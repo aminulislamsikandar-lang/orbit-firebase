@@ -358,7 +358,7 @@ const clsLabel=n=>CATALOG.classLabel?CATALOG.classLabel(n):'Class '+n;   // Clas
 const orgOf=id=>CATALOG.groups.flatMap(g=>g.items).find(o=>o.id===id);
 function pickList(org,cls,med){return((CATALOG.content[org]||{})[cls]||[]).map(([id,name])=>{const c=DATA&&DATA.courses.find(x=>x.id===id);return c&&(!med||(c.medium||'English')===med)?{c,name:name||c.subject}:null}).filter(Boolean)}
 const cTitle=c=>{for(const o in CATALOG.content)for(const k in CATALOG.content[o])for(const [id,n] of CATALOG.content[o][k])if(id===c.id&&n)return n;return c.subject};
-const CHSUB=['chvideos','chpractice','chtest'];   // the pages the chapter's book menu opens: Videos, Practice, Test (public/chmenu.js, chpractice.js)
+const CHSUB=['chvideos','chpractice','chtest','chlab'];   // the pages the chapter's book menu opens: Videos, Practice, Test, Lab aur 3D (public/chmenu.js, chpractice.js, lab3d.js)
 let NAV={page:'home'},LOCKED=null;
 try{
  const n=JSON.parse(localStorage.getItem(NKEY)||'null');
@@ -895,7 +895,7 @@ function chMenuHTML(c,ch){
  const adm=window.QVideo&&window.QVideo.active()?chAdminVids(c,ch).map(v=>({id:v.id,title:v.title})):null;   // admin mode: the chapter videos this admin can add to / remove
  return CHMENU.render(c,ch,{vids,qn,low:lowData(),adm});
 }
-// ---- the three pages the book menu opens (NAV.page chvideos / chpractice / chtest). Back goes to the chapter. ----
+// ---- the pages the book menu opens (NAV.page chvideos / chpractice / chtest / chlab). Back goes to the chapter. ----
 function chSubTop(c,ch,what){
  const lab=ch.no===0?esc(ch.title):`Chapter ${ch.no}`;
  return `<div class="exrow">${backHTML(ch.no===0?'Revision':`Chapter ${ch.no}`)}</div>`+head1(`${ch.no===0?ch.title:'Chapter '+ch.no}: ${what}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}${ch.no===0?'':' · '+esc(ch.title)}</div>`;
@@ -911,6 +911,9 @@ function chVideosPageHTML(c,ch){
 }
 function chPracticePageHTML(c,ch){
  return chSubTop(c,ch,'Practice')+(window.CHPRACTICE?CHPRACTICE.pageHTML(c,ch):'')+(window.QUIZ?QUIZ.chapterHTML(c,ch):'');
+}
+function chLabPageHTML(c,ch){
+ return chSubTop(c,ch,'Lab aur 3D')+(window.LAB3D?LAB3D.pageHTML(c,ch):'');
 }
 function chTestPageHTML(c,ch){
  return chSubTop(c,ch,'Test')+(window.CHMENU?CHMENU.testPageHTML(c,ch):'');
@@ -951,6 +954,7 @@ function navHTML(){
  if(NAV.page==='chvideos')return chVideosPageHTML(c,ch);
  if(NAV.page==='chpractice')return chPracticePageHTML(c,ch);
  if(NAV.page==='chtest')return chTestPageHTML(c,ch);
+ if(NAV.page==='chlab')return chLabPageHTML(c,ch);
  const EXH=exNavHTML(c,ch),CMH=chMenuHTML(c,ch);
  return `<div class="exrow">${backHTML('Chapters')}<span class="exbtns">${CMH.btn}${EXH.btn}</span></div>${EXH.panel}${CMH.panel}`+head1(ch.no===0?ch.title:`Chapter ${ch.no}: ${ch.title}`)+`<div class="mut">Class ${c.class} · ${esc(cTitle(c))}</div>`+lessonHTML(c,ch)+(CMH.btn?(window.QUIZ&&QUIZ.prefetch?(QUIZ.prefetch(c,ch),''):''):videosHTML(c,ch)+(window.QUIZ?QUIZ.chapterHTML(c,ch):''))+listHTML(()=>true,'',[{c,ch}],false)+`<p class="mut" style="margin-top:28px">AI se kabhi galti ho sakti hai. Exam se pehle apni kitab se check kar lo.</p>`;
 }
@@ -1866,6 +1870,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/chmenu-core.js"></script>
 <script src="/chmenu.js"></script>
 <script src="/chpractice.js"></script>
+<script src="/lab3d.js"></script>
 <script src="/exam.js"></script>
 <script src="/aireview.js"></script>
 <script src="/classroom.js"></script>

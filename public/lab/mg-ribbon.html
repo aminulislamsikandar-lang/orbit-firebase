@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Mg ribbon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Mg ribbon jalana', 'Virtual Lab: Burning a Mg ribbon', 'ভাৰ্চুৱেল লেব: Mg ফিতা জ্বলোৱা'),
+    chap: N('Activity 1.1: Class 10 Science, Chapter 1', 'Activity 1.1: Class 10 Science, Chapter 1', 'কাৰ্যকলাপ ১.১: দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১'),
+    names: [N('Saaf karo', 'Clean', 'চাফা কৰা'), N('Burner', 'Burner', 'বাৰ্ণাৰ'), N('Jalao', 'Burn', 'জ্বলোৱা'), N('Observe', 'Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Ribbon par MgO ki dhundli parat jami hai. Pehle sandpaper se ghiso.', 'The ribbon has a dull layer of MgO on it. Rub it with sandpaper first.', 'ফিতাডালত MgO ৰ আবেলী পৰত আছে। প্ৰথমে বালিকাগজেৰে ঘহা।'),
+      N('Ribbon saaf aur chamakdar hai. Ab burner jalao.', 'The ribbon is clean and shiny. Now light the burner.', 'ফিতাডাল চাফা আৰু চিকমিকিয়া। এতিয়া বাৰ্ণাৰ জ্বলোৱা।'),
+      N('Burner jal gaya. Ribbon ko lau ke upar le aao.', 'The burner is lit. Bring the ribbon over the flame.', 'বাৰ্ণাৰ জ্বলিছে। ফিতাডাল শিখাৰ ওপৰলৈ আনা।'),
+      N('Dekho kya hua: ribbon jal gaya aur safed ash bachi.', 'Look what happened: the ribbon burnt and white ash is left.', 'চোৱা কি হ’ল: ফিতাডাল জ্বলি গ’ল আৰু বগা ছাই ৰ’ল।')],
+    act: [N('Sandpaper se ghiso', 'Rub with sandpaper', 'বালিকাগজেৰে ঘহা'), N('Burner jalao', 'Light the burner', 'বাৰ্ণাৰ জ্বলোৱা'), N('Ribbon ko lau me lao', 'Hold the ribbon in the flame', 'ফিতাডাল শিখাত ধৰা'), N('Dobara karo', 'Do it again', 'আকৌ কৰা')],
+    warn: N('⚠ Seedhe roshni mat dekho!', '⚠ Do not look straight at the light!', '⚠ পোনপটীয়াকৈ পোহৰলৈ নাচাবা!'),
+    safe: N('Safety: tongs se pakdo, chashma pehno, aur Mg jalte waqt seedhe mat dekho.', 'Safety: hold it with tongs, wear goggles and do not look straight at burning Mg.', 'সুৰক্ষা: চিমটাৰে ধৰা, চছমা পিন্ধা আৰু Mg জ্বলি থকাৰ সময়ত পোনপটীয়াকৈ নাচাবা।'),
+    res: N('Combination reaction: Mg aur oxygen mil kar ek product (magnesium oxide) banate hain. Isme bahut heat aur roshni nikalti hai, isliye ye exothermic bhi hai.', 'Combination reaction: Mg and oxygen join to form one product (magnesium oxide). A lot of heat and light is released, so it is also exothermic.', 'সংযোজন বিক্ৰিয়া: Mg আৰু অক্সিজেন লগ লাগি এটা উৎপাদ (মেগনেছিয়াম অক্সাইড) গঠন কৰে। বহুত তাপ আৰু পোহৰ ওলায়, সেয়ে ই তাপোৎপাদীও।')
+  };
+  let step = 0;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 50 400 220" role="img" aria-label="${esc(t(TX.title))}">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#fffbe0" stop-opacity="1"/><stop offset=".5" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>
+<line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
+<path d="M90 244 Q170 270 250 244" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="3"/>
+<g id="ash"></g>
+<rect x="237" y="196" width="26" height="50" rx="4" fill="#6b7280"/><rect x="230" y="238" width="40" height="8" rx="3" fill="#4b5563"/>
+<g id="fl" transform="translate(250,196)" style="opacity:0;transition:.3s"><path d="M0 0 C-16 -14 -10 -30 0 -62 C10 -30 16 -14 0 0Z" fill="#60a5fa"/><path d="M0 -2 C-9 -12 -6 -26 0 -44 C6 -26 9 -12 0 -2Z" fill="#fde68a"/></g>
+<circle id="gl" cx="180" cy="140" r="100" fill="url(#glow)" style="opacity:0"/>
+<g id="rb" style="transition:transform .8s;transform:translateY(-60px)">
+<path d="M40 100 L112 136 M40 172 L112 142" stroke="#6b7280" stroke-width="5" stroke-linecap="round" fill="none"/>
+<rect id="rib" x="108" y="136" width="140" height="7" rx="3" fill="#7b808a" stroke="rgba(128,128,128,.55)" stroke-width=".6"/>
+<g id="ox" fill="#555a63"><circle cx="130" cy="139" r="2"/><circle cx="160" cy="140" r="2.5"/><circle cx="190" cy="139" r="2"/><circle cx="220" cy="140" r="2.5"/></g>
+<rect id="gloss" x="108" y="137" width="140" height="1.5" fill="#fff" opacity="0"/>
+</g>
+<rect id="sp" x="150" y="84" width="64" height="14" rx="2" fill="#c2a878" style="opacity:0;transition:transform .15s,opacity .2s"/>
+</svg><span class="zl" id="warn" style="left:0;right:0;text-align:center;color:var(--bad);font-size:13px;text-transform:none;opacity:0;transition:opacity .3s">${esc(t(TX.warn))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>2Mg + O₂ → 2MgO</b>' + esc(t(TX.res));
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[Math.min(step, 3)]); $('act').textContent = t(TX.act[step > 3 ? 3 : step]); }
+  function rub() {
+    $('act').disabled = true; $('sp').style.opacity = 1; let n = 0;
+    const iv = setInterval(() => {
+      $('sp').style.transform = 'translateX(' + (n % 2 ? 0 : 26) + 'px)'; $('ox').style.opacity = Math.max(0, 1 - n / 8); n++;
+      if (n > 9) { clearInterval(iv); $('sp').style.opacity = 0; $('ox').style.display = 'none'; $('rib').setAttribute('fill', '#dfe4ec'); $('gloss').setAttribute('opacity', .9); $('act').disabled = false; step = 1; ui(); }
+    }, 170);
+  }
+  function burn() {
+    $('act').disabled = true; $('rb').style.transform = 'translateY(0)';
+    setTimeout(() => {
+      const t0 = performance.now(), D = 3800, ash = $('ash'); $('warn').style.opacity = 1;
+      const iv = setInterval(() => {
+        const b = Math.min(1, (performance.now() - t0) / D), w = 140 * (1 - b);
+        $('rib').setAttribute('width', Math.max(0, w)); $('gloss').setAttribute('width', Math.max(0, w));
+        $('gl').style.opacity = b < 1 ? (.55 + Math.random() * .4) * Math.sin(Math.PI * Math.min(1, b * 1.05)) : 0;
+        if (b < 1) {
+          const c = svgEl('circle', { cx: 108 + w, cy: 141, r: 2 + Math.random() * 2.5, fill: '#efece4', stroke: 'rgba(128,128,128,.55)', 'stroke-width': .5 });
+          c.style.transition = 'cy .7s ease-in,cx .7s'; ash.appendChild(c);
+          requestAnimationFrame(() => { c.setAttribute('cy', 236 + Math.random() * 4); c.setAttribute('cx', 120 + Math.random() * 110); });
+        }
+        if (b >= 1) {
+          clearInterval(iv); $('warn').style.opacity = 0; $('fl').style.opacity = 0; $('rib').setAttribute('width', 0); $('gloss').setAttribute('opacity', 0);
+          step = 4; ui(); $('msg').textContent = t(TX.msg[3]); $('act').textContent = t(TX.act[3]); $('act').disabled = false; $('msg').innerHTML = RES;
+        }
+      }, 120);
+    }, 900);
+  }
+  function reset() {
+    step = 0; $('ash').innerHTML = ''; $('ox').style.display = ''; $('ox').style.opacity = 1;
+    $('rib').setAttribute('fill', '#7b808a'); $('rib').setAttribute('width', 140); $('gloss').setAttribute('width', 140); $('gloss').setAttribute('opacity', 0); $('fl').style.opacity = 0; $('rb').style.transform = 'translateY(-60px)'; ui();
+  }
+  $('act').onclick = () => { if (step === 0) rub(); else if (step === 1) { $('fl').style.opacity = 1; step = 2; ui(); } else if (step === 2) burn(); else reset(); };
+  ui();
+})();
+</script></body></html>

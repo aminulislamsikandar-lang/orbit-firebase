@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Exothermic vs Endothermic 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="row2"><div><svg viewBox="0 0 220 110" id="dg" style="width:100%;height:70px;display:block;color:var(--tx)"><g style="font-size:10px;fill:var(--mut)"><path d="M12 6V100H214" fill="none" stroke="currentColor" stroke-opacity=".45"/><path id="curve" fill="none" stroke="currentColor" stroke-width="2.5"/><circle id="dot" r="6" style="fill:var(--tx)"/><line id="dh" stroke="currentColor" stroke-dasharray="3 2" stroke-opacity=".6"/><text x="16" y="12" id="tEn"></text><text id="tR" x="18"></text><text id="tP" x="150"></text></g></svg><p class="dgh" id="dh2"></p></div>
+<div><div class="tnum" id="tt"></div><div class="tbar"><i id="mk"></i></div><div class="tsc"><span>−30°C</span><span>25°C</span><span>90°C</span></div></div></div>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  const TX = { title: N('Exothermic vs Endothermic 3D', 'তাপোৎপাদী বনাম তাপগ্ৰাহী (3D)'), en: N('Energy', 'শক্তি'), re: N('Reactants', 'বিক্ৰিয়ক'), pr: N('Products', 'উৎপাদ') };
+  /* atom: [el,[sx,sy],[ex,ey],arc]  bond: [i,j,"b"|"s"|"e"] */
+  const RX = [
+    { n: N('Exothermic', 'তাপোৎপাদী'), eq: 'CaO + H₂O → Ca(OH)₂ + heat', out: 1, t0: 25, t1: 60, cx: -.4, hd: N('ΔH − (heat out)', 'ΔH − (তাপ বাহিৰলৈ)'),
+      a: [['Ca', [-1.6, 0], [-.2, 0]], ['O', [-2.5, 0], [-1.1, .3]], ['O', [2.4, .2], [.7, .3]], ['H', [1.8, .7], [-1.4, .8], 1], ['H', [2.9, .7], [1, .8]]],
+      b: [[0, 1, 'b'], [2, 3, 's'], [2, 4, 'b'], [0, 2, 'e'], [1, 3, 'e']],
+      cap: [N('CaO and H₂O (reactants)', 'CaO আৰু H₂O (বিক্ৰিয়ক)'), N('One H of H₂O moves towards the O of CaO', 'H₂O ৰ এটা H, CaO ৰ O ৰ ফাললৈ গৈ আছে'), N('O–Ca and O–H bonds form → Ca(OH)₂', 'O–Ca আৰু O–H বন্ধন গঠন হৈ আছে → Ca(OH)₂'),
+        N('Energy released by new bonds is more than energy used to break old bonds → heat goes out, temperature rises', 'নতুন বন্ধনত নিৰ্গত শক্তি পুৰণি বন্ধন ভাঙিবলৈ লগা শক্তিতকৈ অধিক → তাপ বাহিৰলৈ ওলাল, উষ্ণতা বাঢ়িল')] },
+    { n: N('Endothermic', 'তাপগ্ৰাহী'), eq: 'NH₄⁺ + OH⁻ → NH₃ + H₂O (from Ba(OH)₂ + 2NH₄Cl)', out: 0, t0: 25, t1: -20, cx: -1, hd: N('ΔH + (heat in)', 'ΔH + (তাপ ভিতৰলৈ)'),
+      a: [['N', [-2, 0], [-2.3, .1]], ['H', [-2.45, .45], [-2.8, .55]], ['H', [-2.45, -.45], [-2.8, -.45]], ['H', [-1.55, .45], [-1.85, .55]], ['H', [-1.55, -.45], [-.25, -.5], 1], ['O', [2, 0], [.3, -.1]], ['H', [2.55, 0], [.85, -.5]]],
+      b: [[0, 1, 'b'], [0, 2, 'b'], [0, 3, 'b'], [0, 4, 's'], [5, 6, 'b'], [5, 4, 'e']],
+      cap: [N('NH₄⁺ and OH⁻ (reactants)', 'NH₄⁺ আৰু OH⁻ (বিক্ৰিয়ক)'), N('One H of NH₄⁺ moves towards the O of OH⁻', 'NH₄⁺ ৰ এটা H, OH⁻ ৰ O ৰ ফাললৈ গৈ আছে'), N('An N–H bond breaks and an O–H bond forms → NH₃ + H₂O', 'N–H বন্ধন ভাঙি O–H বন্ধন গঠন হৈ আছে → NH₃ + H₂O'),
+        N('Breaking bonds took more energy → heat taken from surroundings, temperature falls', 'বন্ধন ভাঙিবলৈ অধিক শক্তি লাগিল → পৰিৱেশৰ পৰা তাপ লোৱা হ’ল, উষ্ণতা কমিল')] }
+  ];
+  let ri = 0, p = 0, atoms = [], bonds = []; const en = [];
+  $('ttl').textContent = t(TX.title); $('tEn').textContent = t(TX.en);
+  const em = new THREE.MeshBasicMaterial({ color: 0xff8a3d }), eg = new THREE.SphereGeometry(.1, 12, 10);
+  const T = K.three($('cv'), {
+    vw: 8, vh: 3.6,
+    frame(now) {
+      const r = RX[ri], on = p > .5 && p < 1;
+      en.forEach(m => { const d = m.userData, u = ((now / 1000) * .6 + d.ph) % 1, rr = r.out ? 1 + 2.4 * u : 3.4 - 2.4 * u; m.visible = on; m.position.set(r.cx + Math.cos(d.a) * rr * 1.1, d.y * .7 + (r.out ? u * .4 : -u * .2), Math.sin(d.a) * rr * .6); m.scale.setScalar(Math.sin(Math.PI * u) + .05); });
+      T.G.rotation.y = K.low ? 0 : .25 * Math.sin(now / 1700); T.G.rotation.x = K.low ? 0 : .1 * Math.sin(now / 2300);
+    }
+  });
+  for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(eg, em); m.userData = { ph: i / 14, a: i * 2.4, y: -1.3 + (i % 5) * .65 }; en.push(m); }
+  const curve = $('curve'), dot = $('dot');
+  function pose() {
+    const r = RX[ri], m = sm((p - .25) / .4);
+    r.a.forEach((a, i) => atoms[i].position.set(a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m + (a[3] ? Math.sin(Math.PI * m) * .9 : 0), 0));
+    bonds.forEach(b => T.link(b.m, atoms[b.i].position, atoms[b.j].position, b.k === 'b' ? 1 : b.k === 's' ? 1 - sm((p - .28) / .12) : sm((p - .6) / .12)));
+    const Tm = r.t0 + (r.t1 - r.t0) * sm((p - .45) / .5);
+    $('tt').textContent = Math.round(Tm) + '°C'; $('tt').style.color = Tm > 30 ? 'var(--hot)' : Tm < 20 ? 'var(--cold)' : 'var(--tx)'; $('mk').style.left = Math.max(0, Math.min(100, (Tm + 30) / 120 * 100)) + '%';
+    const f = sm((p - .25) / .5), pt = curve.getPointAtLength(f * curve.getTotalLength()); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+    $('cap').textContent = t(r.cap[p < .25 ? 0 : p < .6 ? 1 : p < .8 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 9, set(v) { p = v; pose(); } });
+  function load(i) {
+    ri = i; const r = RX[i]; P.stop(); T.clear(); atoms = []; bonds = [];
+    r.a.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+    r.b.forEach(b => { const m = T.bond(); T.G.add(m); bonds.push({ m, i: b[0], j: b[1], k: b[2] }); });
+    en.forEach(m => T.G.add(m)); em.color.setHex(r.out ? 0xff8a3d : 0x60a5fa);
+    $('eq').textContent = r.eq; $('tabs').innerHTML = K.chips(RX.map((x, k) => [k, K.esc(t(x.n))]), i, 'k');
+    const yR = r.out ? 38 : 74, yP = r.out ? 74 : 38;
+    curve.setAttribute('d', 'M12 ' + yR + ' H50 C78 ' + yR + ' 84 12 110 12 S142 ' + yP + ' 170 ' + yP + ' H210');
+    $('tR').setAttribute('y', yR - 5); $('tR').textContent = t(TX.re); $('tP').setAttribute('y', yP + 14); $('tP').textContent = t(TX.pr);
+    const d = $('dh'); d.setAttribute('x1', 196); d.setAttribute('x2', 196); d.setAttribute('y1', yR); d.setAttribute('y2', yP);
+    $('dh2').textContent = t(r.hd); $('dh2').style.color = r.out ? 'var(--hot)' : 'var(--cold)';
+    P.set(0); P.label();
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(+b.dataset.k); });
+  load(0);
+})();
+</script>
+</body></html>

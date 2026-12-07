@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Na2SO4 + BaCl2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Na₂SO₄ + BaCl₂', 'Virtual Lab: Na₂SO₄ + BaCl₂', 'ভাৰ্চুৱেল লেব: Na₂SO₄ + BaCl₂'),
+    chap: N('Class 10 Science, Chapter 1: double displacement reaction', 'Class 10 Science, Chapter 1: double displacement reaction', 'দশম শ্ৰেণী বিজ্ঞান, অধ্যায় ১: দ্বি-প্ৰতিস্থাপন বিক্ৰিয়া'),
+    names: [N('Na₂SO₄', 'Na₂SO₄', 'Na₂SO₄'), N('BaCl₂', 'BaCl₂', 'BaCl₂'), N('Observe', 'Observe', 'পৰ্যবেক্ষণ')],
+    msg: [N('Test tube me Na₂SO₄ ka rangheen solution daalo.', 'Pour colourless Na₂SO₄ solution into the test tube.', 'পৰীক্ষা নলীত Na₂SO₄ ৰ বৰ্ণহীন দ্ৰৱ ঢালা।'),
+      N('Ab dropper se BaCl₂ solution ki boondein daalo.', 'Now add drops of BaCl₂ solution with the dropper.', 'এতিয়া ড্ৰপাৰেৰে BaCl₂ দ্ৰৱৰ ফোঁটা পেলোৱা।'),
+      N('Dekho solution dudhiya ho gaya, safed solid ban raha hai. Thodi der rukho.', 'The solution turned milky: a white solid is forming. Wait a little.', 'দ্ৰৱ গাখীৰৰ দৰে হ’ল, বগা কঠিন পদাৰ্থ গঠন হৈছে। অলপ অপেক্ষা কৰা।'),
+      N('Safed precipitate (BaSO₄) tube ke tale baith gaya, upar ka solution saaf hai.', 'The white precipitate (BaSO₄) has settled at the bottom and the solution above is clear.', 'বগা অধঃক্ষেপ (BaSO₄) নলীৰ তলত বহিল আৰু ওপৰৰ দ্ৰৱ স্বচ্ছ।')],
+    act: [N('Tube me Na₂SO₄ daalo', 'Pour Na₂SO₄ in the tube', 'নলীত Na₂SO₄ ঢালা'), N('BaCl₂ ki boondein daalo', 'Add BaCl₂ drops', 'BaCl₂ ৰ ফোঁটা পেলোৱা'), N('Thodi der rukho', 'Wait a little', 'অলপ অপেক্ষা কৰা'), N('Dobara karo', 'Do it again', 'আকৌ কৰা')],
+    lbl: N('Na₂SO₄ (rangheen)', 'Na₂SO₄ (colourless)', 'Na₂SO₄ (বৰ্ণহীন)'), dr: N('BaCl₂ solution', 'BaCl₂ solution', 'BaCl₂ দ্ৰৱ'), tube: N('Test tube', 'Test tube', 'পৰীক্ষা নলী'),
+    safe: N('Safety: BaCl₂ zehreela hai. Muh ya haath se mat lagao, chashma pehno aur kaam ke baad haath dho lo.', 'Safety: BaCl₂ is poisonous. Keep it off your mouth and hands, wear goggles and wash your hands after the work.', 'সুৰক্ষা: BaCl₂ বিষাক্ত। মুখ বা হাতত নলগাবা, চছমা পিন্ধা আৰু কামৰ পিছত হাত ধুই লোৱা।'),
+    res: N('Double displacement reaction: dono compounds ke ion aapas me jagah badalte hain. BaSO₄ paani me nahi ghulta, isliye wo safed precipitate (↓) ban kar neeche baith jaata hai.', 'Double displacement reaction: the ions of the two compounds swap places. BaSO₄ does not dissolve in water, so it settles down as a white precipitate (↓).', 'দ্বি-প্ৰতিস্থাপন বিক্ৰিয়া: দুয়োটা যৌগৰ আয়নে ইজনে সিজনৰ ঠাই সলায়। BaSO₄ পানীত নিগলে, সেয়ে ই বগা অধঃক্ষেপ (↓) হৈ তলত বহে।')
+  };
+  let step = 0, pts = [];
+  const PC = '#efe9dc';   // precipitate colour: cream, so it also shows on a white card
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="c"><path d="M172 60V200a28 28 0 0 0 56 0V60Z"/></clipPath></defs>
+<line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
+<g clip-path="url(#c)">
+<rect id="liq" x="160" y="100" width="80" height="170" fill="#8fbdf0" fill-opacity=".45" style="transform:translateY(170px);transition:transform 1.3s"/>
+<rect id="milk" x="160" y="100" width="80" height="130" fill="${PC}" style="opacity:0;transition:opacity 2s"/>
+<g id="pt" fill="${PC}" stroke="rgba(128,128,128,.5)" stroke-width=".4"></g>
+<rect id="lay" x="160" y="206" width="80" height="24" fill="${PC}" style="transform:translateY(24px);transition:transform 2.5s"/>
+</g>
+<path d="M172 60V200a28 28 0 0 0 56 0V60" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<text x="200" y="262" text-anchor="middle" style="fill:var(--mut);font-size:12px">${esc(t(TX.tube))}</text>
+<g id="dr" style="transform:translateY(-70px);transition:transform .8s;opacity:0"><path d="M194 6H206V24C206 30 194 30 194 24Z" fill="#b45309"/><path d="M198 28H202V58L200 66L198 58Z" fill="currentColor" fill-opacity=".55"/><text x="214" y="40" style="fill:var(--mut);font-size:12px">${esc(t(TX.dr))}</text></g>
+<text id="lbl" x="200" y="236" text-anchor="middle" style="opacity:0;transition:opacity .5s;fill:var(--mut);font-size:11px">${esc(t(TX.lbl))}</text>
+<g id="drops"></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl</b>' + esc(t(TX.res));
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function fill() { $('act').disabled = true; $('liq').style.transform = 'translateY(0)'; $('lbl').style.opacity = 1; setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 1400); }
+  function drop() {
+    $('act').disabled = true; $('dr').style.opacity = 1; $('dr').style.transform = 'translateY(0)'; let n = 0;
+    setTimeout(() => {
+      const iv = setInterval(() => {
+        const c = svgEl('circle', { cx: 200, cy: 70, r: 3.5, fill: '#e8d8c0' }); c.style.transition = 'cy .35s ease-in,opacity .3s'; $('drops').appendChild(c);
+        requestAnimationFrame(() => c.setAttribute('cy', 106)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 300); }, 350);
+        for (let k = 0; k < 7; k++) {
+          const p = svgEl('circle', { cx: 180 + Math.random() * 40, cy: 108 + Math.random() * 100, r: 1.8 + Math.random() * 2 }); p.style.opacity = 0; p.style.transition = 'opacity .5s,cy 2.5s ease-in'; $('pt').appendChild(p); pts.push(p);
+          requestAnimationFrame(() => { p.style.opacity = .95; });
+        }
+        $('milk').style.opacity = Math.min(.6, (n + 1) * .07); n++;
+        if (n >= 9) { clearInterval(iv); $('dr').style.transform = 'translateY(-70px)'; setTimeout(() => { $('dr').style.opacity = 0; $('act').disabled = false; step = 2; ui(); }, 900); }
+      }, 330);
+    }, 900);
+  }
+  function settle() {
+    $('act').disabled = true; pts.forEach(p => p.setAttribute('cy', 216 + Math.random() * 8)); $('milk').style.opacity = .06; $('lay').style.transform = 'translateY(0)';
+    setTimeout(() => { step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }, 2700);
+  }
+  function reset() { step = 0; pts = []; $('pt').innerHTML = ''; $('drops').innerHTML = ''; $('liq').style.transform = 'translateY(170px)'; $('lbl').style.opacity = 0; $('milk').style.opacity = 0; $('lay').style.transform = 'translateY(24px)'; ui(); }
+  $('act').onclick = () => [fill, drop, settle, reset][step]();
+  ui();
+})();
+</script></body></html>
