@@ -33,17 +33,19 @@
   const THEME = ['--bg', '--card', '--tx', '--mut', '--ln', '--ans', '--on', '--onbg', '--hov'];
   // The lab speaks the course's medium: Assamese medium course -> Assamese, English medium course -> English (the course id ending -as is the fallback).
   const medLang = c => { const m = c && c.medium; return m === 'Assamese' || (!m && c && /-as$/.test(c.id || '')) ? 'as' : 'en'; };
+  const LABV = Date.now().toString(36);   // fresh kit.css / kit.js on every app load
   function themed(t, c) {
     let css = '';
     try { const cs = g.getComputedStyle(g.document.body); THEME.forEach(k => { const v = cs.getPropertyValue(k).trim(); if (v && /^[#a-z0-9(),.% -]+$/i.test(v)) css += k + ':' + v + ';'; }); } catch (e) { /* keep the lab's own colours */ }
     const inj = '<script>window.ORBIT=' + JSON.stringify({ lang: medLang(c), low: !!(g.orbitLow && g.orbitLow()) }) + '<\/script>', sty = '<style>:root{' + css + '}</style>';
+    t = t.replace(/(\/lab\/kit\.(?:css|js))(?=["'])/g, '$1?v=' + LABV);
     t = /<head[^>]*>/i.test(t) ? t.replace(/<head[^>]*>/i, m => m + inj) : inj + t;
     return /<\/head>/i.test(t) ? t.replace(/<\/head>/i, () => sty + '</head>') : sty + t;
   }
   function need(u) {
     if (S.txt[u] != null || S.ld[u]) return;
     S.ld[u] = 1;
-    g.fetch(u, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+    g.fetch(u, { credentials: 'same-origin', cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
       .then(t => { S.txt[u] = t; }).catch(() => { S.txt[u] = ''; })
       .then(() => { delete S.ld[u]; if (S.open === u && typeof g.draw === 'function') g.draw(); });
   }
