@@ -552,7 +552,19 @@ function assameseMedium(P, cls) {
     vis: P.vis ? P.vis + '\n- Write any text labels in short Assamese; numbers, formulas and symbols stay as they are.' : P.vis,
     more: P.more ? P.more.replace(/in simple English/g, 'in simple Assamese (Assamese script)') + '\nWrite in Assamese; keep numbers, formulas and symbols as they are.' : P.more };
 }
-const baseProfileFor = course => course.custom ? CUSTOM.customProfile(course.class, course.subject, course.sourceLang || 'English')
+// ADRE (exam) courses: same helper as a student's own course, worded for the recruitment exam and written in the course's medium.
+// `base` (gk | maths | reasoning | english) tells the tutor what kind of paper it is; the English Language paper is always answered in English.
+const ADRE_BASE = { gk: 'General Knowledge (Assam and India)', maths: 'Mathematics (aptitude)', reasoning: 'Reasoning', english: 'English Language' };
+function adreProfile(course) {
+  const lang = course.base === 'english' ? 'English' : (course.medium || 'English');
+  const paper = ADRE_BASE[course.base] || 'General Knowledge';
+  const fix = t => String(t || '').replace(/Class 12 [^\n]*? tutor/g, 'ADRE ' + paper + ' tutor').replace(/Class 12 level/g, 'exam level').replace(/Class 12/g, 'ADRE').replace(/the student's own textbook/g, 'previous year questions and the notes given').replace(/the way a school exam answer is written/g, 'the way an ADRE exam answer is written').replace(/not a school study question/g, 'not an exam question').replace(/Apni kitab ka sawaal daalo/g, 'Apna sawaal daalo').replace(/textbook question/g, 'exam question').replace(/school students/g, 'job aspirants (Assam Direct Recruitment Examination, Grade III and IV)').replace(/\bschool\b/g, 'exam');
+  const bn = t => lang === 'Bengali' ? t.replace(/Write the answer in simple English\./, 'Write the answer in simple Bengali (Bengali script).').replace(/\(English\)/, '(Bengali)') : t;
+  const P = CUSTOM.customProfile(12, paper, lang === 'Bengali' ? 'English' : lang);
+  const note = '\n- This is an ADRE exam question (multiple choice most of the time): give the correct option first, then one or two lines of reason. If the chapter notes carry an answer key, it is the source of truth.';
+  return { ...P, answer: bn(fix(P.answer)) + note, tr: fix(P.tr), vis: fix(P.vis), more: bn(fix(P.more)), kinds: Object.fromEntries(Object.entries(P.kinds).map(([k, v]) => [k, fix(v)])) };
+}
+const baseProfileFor = course => course.exam ? adreProfile(course) : course.custom ? CUSTOM.customProfile(course.class, course.subject, course.sourceLang || 'English')
   : course.subject === 'Assamese' ? assameseProfile(course.class)
   : isEnglish(course) ? englishProfile(course.class)
   : course.subject === 'Hindi' ? hindiProfile(course.class)
@@ -569,7 +581,7 @@ const clientText = t => (typeof t === 'string' && t.length > 0 && t.length <= MA
 function buildPrompt(q, course, ch) {
   const parts = [];
   if (course && (isEnglish(course) || ['Hindi', 'Arabic', 'Assamese'].includes(course.subject)) && ch) parts.push(`Lesson: ${ch.title}${ch.author ? ' by ' + ch.author : ''}`);
-  if (course && (course.custom || course.subject === 'Mathematics' || course.subject === 'Social Science' || (course.subject === 'Science' && (course.class !== 10 || course.medium === 'Assamese'))) && ch && ch.title) parts.push(`Chapter: ${ch.title}`);
+  if (course && (course.custom || course.exam || course.subject === 'Mathematics' || course.subject === 'Social Science' || (course.subject === 'Science' && (course.class !== 10 || course.medium === 'Assamese'))) && ch && ch.title) parts.push(`Chapter: ${ch.title}`);
   parts.push((q.label || q.no) ? `Question ${q.label || q.no}: ${q.text}` : `Question: ${q.text}`);
   if (q.table) {
     parts.push('Table:');

@@ -511,7 +511,13 @@ function courseGateHTML(){
  const err=CSERR?`<p class="err">${esc(CSERR)}</p>`:'';
  const backBtn=`<button class="back" data-act="cstep" data-v="">${I.back}<span>Back</span></button>`;
  const parent='</div>';   // the "I am mentor" door (Padhai ka time for parents) now lives on the Kid mode screen (kidRoleHTML)
- if(CS.own)return head+backBtn+`<h1 style="font-size:26px;margin-top:8px">Custom</h1><p class="mut">Tum apna school, college ya university khud jodoge (Add course). Class 1 se College aur Master's tak chalega.</p><button class="btn" data-act="cssave" ${CSBUSY?'disabled':''}>${CSBUSY?SPN+'Save ho raha hai…':'Pakka karo'}</button>`+err+parent;
+ if(CS.own)return head+backBtn+`<h1 style="font-size:26px;margin-top:8px">Custom</h1><p class="mut">Tum apna school, college ya university khud jodoge (Add course). Class 1 se College aur Master's tak chalega.</p><button class="btn" data-act="cssave" ${CSBUSY?'disabled':''}>${CSBUSY?SPN+'Save ho raha hai…':'Pakka karo'}</button>`
+  +CATALOG.groups.filter(x=>x.inCustom).map(x=>`<h2 class="sec">${esc(x.t)}</h2><div class="gl">${x.items.map(o=>`<button class="gr" data-act="csexam" data-v="${o.id}"><span>${esc(o.name)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></button>`).join('')}</div>`).join('')+err+parent;
+ if(CSTEP==='exam'){   // a ready-made course inside Custom (ADRE): pick the medium, then its own Pakka karo
+  const o=orgOf(CS.org)||{name:''},ready=CATALOG.validLock(CS)&&!CS.own,n=ready?CATALOG.idsFor(CS,RAWD.courses).length:0;
+  return head+`<button class="back" data-act="csown">${I.back}<span>Back</span></button><h1 style="font-size:26px;margin-top:8px">${esc(o.name)}</h1>${o.sub?`<p class="mut">${esc(o.sub)}</p>`:''}<h2 class="sec">Medium</h2>`+chips(CATALOG.mediumsOf(CS.org),CS.med,'csmed',v=>v)
+   +(ready?(n?`<p class="mut" style="margin-top:14px">${esc(courseLabel(CS))}: ${n} subjects</p><button class="btn" data-act="cssave" ${CSBUSY?'disabled':''}>${CSBUSY?SPN+'Save ho raha hai…':'Pakka karo'}</button>`:`<p class="mut" style="margin-top:14px">${esc(courseLabel(CS))}: abhi content nahi hai (Coming soon). Koi aur chuno.</p>`):'')+err+parent;
+ }
  if(!CSTEP)return head+`<h1 style="font-size:26px;margin-top:16px">Apna course chuno</h1>`
   +`<div class="gtg"><button class="gt" data-act="cstep" data-v="school"><span class="gtt">School</span></button><button class="gt" data-act="csown"><span class="gtt">Custom</span></button><button class="gt" data-act="cstep" data-v="board"><span class="gtt">Board</span></button><button class="gt" data-act="kidmode"><span class="gtt">Kid</span></button></div>`+err+parent;
  const isB=CSTEP==='board',g=CATALOG.groups.find(x=>x.t===(isB?'Boards':'Schools'))||{items:[]};
@@ -934,7 +940,7 @@ function navHTML(){
  if(COURSE&&COURSE.own&&NAV.page==='home')return ownHomeHTML();
  if(NAV.page==='home'){
   const ini=n=>esc(n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase());
-  return (window.CLASSROOM?CLASSROOM.homeHTML():'')+head1('Apna board ya school chuno')+(window.RECALL&&RECALL.homeHTML?RECALL.homeHTML():'')+CATALOG.groups.map(g=>`<h2 class="sec">${g.t}</h2><div class="rows">${g.items.map(o=>rowHTML('org',`data-org="${o.id}"`,ini(o.name),o.name,o.sub||'',I.next)).join('')}</div>`).join('')+(window.CUSTOM?CUSTOM.homeHTML():'');
+  return (window.CLASSROOM?CLASSROOM.homeHTML():'')+head1('Apna board ya school chuno')+(window.RECALL&&RECALL.homeHTML?RECALL.homeHTML():'')+CATALOG.groups.filter(g=>!g.inCustom).map(g=>`<h2 class="sec">${g.t}</h2><div class="rows">${g.items.map(o=>rowHTML('org',`data-org="${o.id}"`,ini(o.name),o.name,o.sub||'',I.next)).join('')}</div>`).join('')+(window.CUSTOM?CUSTOM.homeHTML():'');
  }
  if(NAV.page==='pick'){
   const o=orgOf(NAV.org),chips=(list,cur,act,lab)=>`<div class="chips" role="group">${list.map(v=>`<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${lab(v)}</button>`).join('')}</div>`;
@@ -945,7 +951,7 @@ function navHTML(){
    res=L.length?`<h2 class="sec">Subjects</h2><div class="rows">${L.map(x=>rowHTML('pg',`data-p="index" data-cls="${x.c.class}" data-sub="${esc(x.c.subject)}"`,esc(x.name.charAt(0)),x.name,`${x.c.chapters.length} chapters`,I.next)).join('')}</div>`
     :`<div class="soon" style="margin-top:28px">${I.lock}<p>${clsLabel(NAV.cls)} (${esc(NAV.med)} medium): Coming soon.</p></div>`;
   }
-  return backHTML('Home')+head1(o.name)+`<h2 class="sec">Class</h2>${chips(CATALOG.classes[NAV.org]||[],NAV.cls,'pcls',clsLabel)}<h2 class="sec">Medium</h2>${chips(MEDIUMS,NAV.med,'pmed',v=>v)}${res}`;
+  return backHTML('Home')+head1(o.name)+`<h2 class="sec">Class</h2>${chips(CATALOG.classes[NAV.org]||[],NAV.cls,'pcls',clsLabel)}<h2 class="sec">Medium</h2>${chips(CATALOG.mediumsOf?CATALOG.mediumsOf(NAV.org):MEDIUMS,NAV.med,'pmed',v=>v)}${res}`;
  }
  const c=courseOf(NAV.cls,NAV.sub,NAV.med);
  if(NAV.page==='index'){
@@ -1791,6 +1797,7 @@ document.addEventListener('click',e=>{
  else if(act==='csmed'){CS.med=b.dataset.v;CSERR='';draw()}
  else if(act==='csparent'){PEEK=true;KID_STEP='';go('study')}
  else if(act==='csown'){CS={own:true};CSTEP='';CSERR='';draw()}
+ else if(act==='csexam'){CS={org:b.dataset.v,cls:CATALOG.EXAM_CLASS,med:''};CSTEP='exam';CSERR='';draw();window.scrollTo(0,0)}
  else if(act==='cstep'){CSTEP=b.dataset.v||'';CS={org:'',cls:0,med:''};CSERR='';draw();window.scrollTo(0,0)}
  else if(act==='kidmode'){KID_STEP='role';CSERR='';draw()}
  else if(act==='kiddev'){KID_STEP='dev';CSERR='';draw()}
