@@ -9,7 +9,7 @@
   const groups = [
     { t: 'Boards', items: [{ id: 'seba', name: 'SEBA', sub: 'Assam board' }, { id: 'cbse', name: 'CBSE', sub: 'Central board' }, { id: 'ajb', name: 'AJB', sub: 'Assam Jatiya Bidyalay' }] },
     { t: 'Schools', items: [{ id: 'nashib', name: 'Nashib Ali Academy' }, { id: 'popular', name: 'Popular Academy' }, { id: 'halimon', name: 'Halimon Nessa Academy' }, { id: 'adarsha', name: 'Adarsha Jatiya Bidiyaloy' }] },
-    { t: 'Exams', custom: true, items: [{ id: 'adre', name: 'ADRE', sub: 'Assam recruitment exam' }] }
+    { t: 'Ready-made courses', inCustom: true, items: [{ id: 'adre', name: 'ADRE', sub: 'Assam recruitment exam' }] }
   ];
   const classes = { seba: [9, 10], cbse: [9, 10], ajb: [1, 2, 3, 4, 5, 6, 7, 8], nashib: [2, 6, 7, 8, 9, 10], popular: [6, 7, 8, 9, 10], halimon: [3, 6, 7, 8, 9, 10], adarsha: [3], adre: [EXAM_CLASS] };
   const content = {
