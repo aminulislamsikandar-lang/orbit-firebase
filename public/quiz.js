@@ -46,6 +46,10 @@
   const S = { key: '', loaded: '', busy: false, quizzes: {}, level: '', play: null, err: '',
     adm: { for: '', docs: [], lvl: 'medium', n: 5, busy: false, msg: '', ok: false, draft: null } };
 
+  // ADRE (exam) chapters: ready-made bank (public/adre-bank.js) plus the AI questions this student added (kept in memory for this visit).
+  const LIVE = {};
+  const bankOf = (c, ch) => (g.ADRE_BANK && c && ch && Array.isArray(g.ADRE_BANK[c.id + '|' + ch.no])) ? g.ADRE_BANK[c.id + '|' + ch.no].concat(LIVE[c.id + '|' + ch.no] || []).map(x => { const it = cleanItem(x); return it ? Object.assign({ l: ORDER.includes(x.l) ? x.l : 'medium' }, it) : null; }).filter(Boolean) : null;
+
   function load(c, ch) {
     const k = c.id + '|' + ch.no, admin = isAdmin(), tag = k + (admin ? '|a' : '');
     if (S.loaded === tag || !cloud() || !uid()) return;
@@ -211,12 +215,23 @@
     // For the chapter menu (public/chmenu.js), read only: do the approved quizzes of this chapter exist, and their playable questions with the level of each.
     status(c, ch) {
       if (!c || !ch || c.custom || !uid()) return { s: 'none', n: 0 };
-      const k = c.id + '|' + ch.no;
+      const k = c.id + '|' + ch.no, bk = bankOf(c, ch);
+      if (bk && bk.length) return { s: 'ready', n: bk.length, levels: ORDER.filter(l => bk.some(x => x.l === l)) };
       if (S.key !== k || A.for !== k) return S.err && S.key === k ? { s: 'none', n: 0 } : { s: 'loading', n: 0 };
       const n = ORDER.reduce((t, l) => t + (S.quizzes[l] ? items(l).length : 0), 0);
       return { s: avail().length ? 'ready' : 'none', n, levels: avail() };
     },
+    // ADRE only: ask the server for 5 fresh AI questions on this chapter (parent key needed) and add them to the Test pool.
+    async fetchLive(c, ch) {
+      const r = await g.api('/api/exam-test', { course: c.id, ch: ch.no });
+      const list = r && Array.isArray(r.items) ? r.items : [];
+      this.addLive(c, ch, list);
+      return list;
+    },
+    isBank(c, ch) { return !!bankOf(c, ch); },
+    addLive(c, ch, list) { const k = c.id + '|' + ch.no; LIVE[k] = (LIVE[k] || []).concat((list || []).map(x => ({ q: x.q, o: x.o, a: x.a, e: x.e, l: 'medium' }))).slice(-30); },
     pool(c, ch) {
+      const bk = bankOf(c, ch); if (bk && bk.length) return bk;
       if (!c || !ch || S.key !== c.id + '|' + ch.no) return [];
       return ORDER.filter(l => S.quizzes[l]).flatMap(l => items(l).map(it => Object.assign({ l }, it)));
     },

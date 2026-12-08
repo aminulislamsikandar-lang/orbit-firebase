@@ -924,6 +924,18 @@ app.post('/api/practice', async (req, res) => {
   res.status(out.code === 'notes_short' ? 400 : 502).json({ error: msg || failMsgFor(req, out.status) });
 });
 
+// ---- ADRE Test: fresh AI questions for the chapter Test (BYOAK parent key, same checks as the admin quiz: grounded on the chapter notes) ----
+app.post('/api/exam-test', async (req, res) => {
+  const b = req.body || {};
+  if (!userKeyOf(req)) return res.status(403).json({ code: 'need_parent_key', error: 'AI se naye sawaal ke liye BYOAK mein parent ki Gemini key lagani hogi.' });
+  const hit = RECALL.findChapter(QUIZ, String(b.course || ''), b.ch);
+  if (!hit || !hit.course.exam || !RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye option sirf ADRE ke chapters ke liye hai.' });
+  if (!(await guardAI(req, res))) return;
+  const r = await QZ.generate({ course: hit.course, ch: hit.ch, level: 'medium', n: 5, ask: (system, prompt) => geminiFor(req, system, prompt, { json: true, temperature: 0.6, maxTokens: 4000, reqMs: 40000, budgetMs: 58000 }) });
+  if (!r.ok) { const e = QUIZ_ERR[r.code]; return e ? res.status(e[0]).json({ error: e[1], code: r.code }) : res.status(502).json({ error: failMsgFor(req, r.status), code: r.code }); }
+  res.json({ items: r.items.map(x => ({ q: x.q, o: x.o, a: x.a, e: x.e })) });
+});
+
 app.post('/api/talk/turn', async (req, res) => {
   const b = req.body || {};
   if (!needParentKey(req, res)) return;
