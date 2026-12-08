@@ -17,10 +17,10 @@ const fetchStub = async (url, init) => {
   state.fbCalls++; return respond(500, {});          // a backup provider (groq / openrouter) must never be reached for a key holder
 };
 const code = src.slice(src.indexOf('const USER_KEY_RE'), src.indexOf('// Free daily limit')) + '\n' + cut('async function fallbackChat', '// Common checks for every AI route');
-const mod = new Function('console', 'fetch', 'AbortSignal', 'KEYS', 'MODELS', 'FALLBACK', 'PLAN',
+const mod = new Function('console', 'fetch', 'AbortSignal', 'KEYS', 'MODELS', 'BYOK_MODELS', 'FALLBACK', 'PLAN',
   'let keyStart = 0;\n' + code + '\nreturn {gemini, geminiFor, failMsg, failMsgFor, userKeyOf, userKeysOf};')(
   { log: (...a) => state.logs.push(a.join(' ')), error: (...a) => state.logs.push(a.join(' ')) }, fetchStub, { timeout: () => undefined },
-  [SERVER_A, SERVER_B], ['m1', 'm2'], { groq: { name: 'Groq', key: () => 'GROQKEY', models: () => ['g1'], url: 'https://groq.test', headers: {}, maxTok: 4096 } }, require('../plan-core.js'));
+  [SERVER_A, SERVER_B], ['m1', 'm2'], ['m1', 'm2'], { groq: { name: 'Groq', key: () => 'GROQKEY', models: () => ['g1'], url: 'https://groq.test', headers: {}, maxTok: 4096 } }, require('../plan-core.js'));
 const req = key => ({ headers: key ? { 'x-user-key': key } : {} });
 const reset = (...script) => { state.calls = []; state.script = script; state.logs = []; state.fbCalls = 0; };
 const allLogs = () => state.logs.join('\n');
