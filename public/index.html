@@ -945,7 +945,7 @@ function navHTML(){
    res=L.length?`<h2 class="sec">Subjects</h2><div class="rows">${L.map(x=>rowHTML('pg',`data-p="index" data-cls="${x.c.class}" data-sub="${esc(x.c.subject)}"`,esc(x.name.charAt(0)),x.name,`${x.c.chapters.length} chapters`,I.next)).join('')}</div>`
     :`<div class="soon" style="margin-top:28px">${I.lock}<p>${clsLabel(NAV.cls)} (${esc(NAV.med)} medium): Coming soon.</p></div>`;
   }
-  return backHTML('Home')+head1(o.name)+`<h2 class="sec">Class</h2>${chips(CATALOG.classes[NAV.org]||[],NAV.cls,'pcls',clsLabel)}<h2 class="sec">Medium</h2>${chips(MEDIUMS,NAV.med,'pmed',v=>v)}${res}`;
+  return backHTML('Home')+head1(o.name)+`<h2 class="sec">Class</h2>${chips(CATALOG.classes[NAV.org]||[],NAV.cls,'pcls',clsLabel)}<h2 class="sec">Medium</h2>${chips(CATALOG.mediumsOf?CATALOG.mediumsOf(NAV.org):MEDIUMS,NAV.med,'pmed',v=>v)}${res}`;
  }
  const c=courseOf(NAV.cls,NAV.sub,NAV.med);
  if(NAV.page==='index'){
