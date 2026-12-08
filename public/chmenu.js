@@ -15,7 +15,7 @@
   const HKEY = 'orbit.chtest.';
   const readH = () => { try { const o = JSON.parse(g.localStorage.getItem(HKEY + uid()) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
   const pushH = (k, rec) => { try { const o = readH(); o[k] = (Array.isArray(o[k]) ? o[k] : []).concat([rec]).slice(-10); g.localStorage.setItem(HKEY + uid(), JSON.stringify(o)); } catch (e) { /* storage blocked */ } };
-  const M = { key: '', open: false, t: null, tick: null, ctx: null };   // t = the test: { stage: 'setup'|'run'|'done', qs, ans, i, endsAt, res }
+  const M = { key: '', open: false, t: null, tick: null, ctx: null, ai: { busy: false, msg: '' } };   // t = the test: { stage: 'setup'|'run'|'done', qs, ans, i, endsAt, res }
   const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;vertical-align:-0.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/></svg>';
 
   const left = () => (M.t && M.t.endsAt ? Math.max(0, Math.ceil((M.t.endsAt - Date.now()) / 1000)) : 0);
@@ -93,6 +93,21 @@
     const btn = `<button class="chip exbtn" data-act="chmenu" aria-expanded="${M.open}" aria-label="Is chapter ke videos, practice, test aur lab" title="Videos, Practice, Test, Lab aur 3D">${BOOK}</button>`;
     return { btn, panel: M.open ? menuHTML() : '' };
   }
+  // ADRE (exam) chapters only: add 5 fresh AI questions to the Test pool (needs the parent's Gemini key; the server checks it)
+  function aiHTML(c, ch) {
+    if (!g.QUIZ || !g.QUIZ.isBank || !g.QUIZ.isBank(c, ch)) return '';
+    return `<button class="btn" data-cm="aitest" ${M.ai.busy ? 'disabled aria-disabled="true"' : ''} style="margin:8px 0 0;display:block">${M.ai.busy ? 'AI sawaal bana raha hai…' : 'AI se naye sawaal jodo'}</button>${M.ai.msg ? '<p class="mut" style="margin:6px 0 0;font-size:13px">' + String(M.ai.msg).replace(/[<>&]/g, ' ') + '</p>' : ''}`;
+  }
+  async function aiAdd() {
+    const x = M.ctx; if (!x || M.ai.busy || !g.api) return;
+    M.ai = { busy: true, msg: '' }; redraw();
+    try {
+      const list = await g.QUIZ.fetchLive(x.c, x.ch);
+      M.ai = { busy: false, msg: list.length + ' naye AI sawaal pool mein jud gaye.' };
+    } catch (e) { M.ai = { busy: false, msg: g.errMsg ? g.errMsg(e) : (e && e.message) || 'Kuch gadbad hui. Dobara try karo.' }; }
+    redraw();
+  }
+
   // the Test page: a start card, then the running test, then the result
   function testPageHTML(c, ch) {
     if (!c || !ch || c.custom || !uid() || !K) return '';
@@ -102,7 +117,7 @@
     const n = Math.min(K.MAX_Q, st.n | 0);
     if (st.s === 'loading') return '<div class="card"><p class="mut" style="margin:0">Quiz load ho raha hai…</p></div>';
     if (!(st.s === 'ready' && st.n >= K.MIN_Q)) return `<div class="card"><p style="margin:0">${st.s === 'ready' ? 'Test ke liye kam se kam ' + K.MIN_Q + ' sawaal chahiye.' : 'Is chapter ka quiz abhi nahi bana.'}</p><p class="mut" style="margin:6px 0 0">Test admin ke approve kiye hue quiz se banta hai.</p></div>`;
-    return `<div class="card"><p style="margin:0 0 4px"><b>${n} sawaal, ${n} minute</b></p><p class="mut" style="margin:0 0 4px">Easy, Medium aur Hard sawaal mix hote hain. Test ke beech mein hint nahi milta. Aakhir mein score aur galat sawaal ka review milta hai.${last ? ' Pichhli baar: ' + last.p + '%.' : ''}</p><button class="btn" data-cm="test" style="margin:8px 0 0">Test shuru karo</button></div>`;
+    return `<div class="card"><p style="margin:0 0 4px"><b>${n} sawaal, ${n} minute</b></p><p class="mut" style="margin:0 0 4px">Easy, Medium aur Hard sawaal mix hote hain. Test ke beech mein hint nahi milta. Aakhir mein score aur galat sawaal ka review milta hai.${last ? ' Pichhli baar: ' + last.p + '%.' : ''}</p><button class="btn" data-cm="test" style="margin:8px 0 0">Test shuru karo</button>${aiHTML(c, ch)}</div>`;
   }
 
   g.document.addEventListener('click', e => {
@@ -119,6 +134,7 @@
     else if (a === 'pick' && t && t.stage === 'run') { t.ans[t.i] = parseInt(b.dataset.i, 10); redraw(); }
     else if (a === 'next' && t && t.stage === 'run') { if (t.i + 1 >= t.qs.length) finish(false); else t.i++; redraw(); }
     else if (a === 'quit' && t && t.stage === 'run') { stopTick(); M.t = null; M.open = false; redraw(); }
+    else if (a === 'aitest') aiAdd();
     else if (a === 'again') { M.t = null; start(); redraw(); }
   });
 
