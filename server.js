@@ -226,6 +226,8 @@ const MODELS = [...new Set([
   ...(process.env.GEMINI_MODELS || '').split(','),
   ...(process.env.GEMINI_MODELS ? [] : ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'])
 ].map(m => m.trim()).filter(Boolean))];
+// A student with a parent key (BYOAK) spends the PARENT's own quota, so the strongest model goes first there. Set GEMINI_BYOK_MODELS in Render to change it.
+const BYOK_MODELS = [...new Set((process.env.GEMINI_BYOK_MODELS || 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite').split(',').map(m => m.trim()).filter(Boolean))];
 // Videos (Get Video, Science video) have a long JSON answer, so a FAST model must come first or the time budget is gone before the next model is tried.
 // Set GEMINI_VIDEO_MODELS in Render to change it. Answers/translations keep using GEMINI_MODELS above.
 const VIDEO_MODELS = [...new Set((process.env.GEMINI_VIDEO_MODELS || 'gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.8-flash').split(',').map(m => m.trim()).filter(Boolean))];
@@ -694,7 +696,7 @@ async function gemini(system, prompt, opts = {}) {
   // Overload (503), timeout and wrong-model errors belong to the MODEL, so the other keys would hit the same wall: jump straight to the next model.
   // Only 429 (this key's own quota) moves on to the next key of the same model.
   modelLoop:
-  for (const model of (opts.models || MODELS)) {
+  for (const model of (opts.models || (own.length ? BYOK_MODELS : MODELS))) {
     for (let ki = 0; ki < order.length; ki++) {
       const apiKey = order[ki];
       for (let attempt = 1; attempt <= 2; attempt++) {
