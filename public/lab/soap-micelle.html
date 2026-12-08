@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Soap Micelle 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar" id="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  const TX = {
+    title: N('Soap Micelle 3D', 'ছাবোনৰ মাইচেল (3D)'),
+    tabs: [N('Soap molecule', 'ছাবোনৰ অণু'), N('Cleaning: micelle', 'পৰিষ্কাৰ: মাইচেল')],
+    mol: N('A soap molecule is the sodium or potassium salt of a long-chain carboxylic acid. Drag to turn it.', 'ছাবোনৰ অণু হৈছে দীঘল শিকলিৰ কাৰ্বক্সিলিক এছিডৰ ছডিয়াম বা পটাছিয়াম লৱণ। আঙুলিৰে ঘূৰাওক।'),
+    c: [N('Soap molecules in water: a water-loving head and an oil-loving tail.', 'পানীত ছাবোনৰ অণু: পানী-প্ৰেমী মূৰ আৰু তেল-প্ৰেমী নেজ।'),
+      N('The tails go into the oily dirt, the heads stay in the water.', 'নেজবোৰ তেলিয়া ময়লাত সোমায়, মূৰবোৰ পানীত থাকে।'),
+      N('Heads face outward all round: a micelle has formed.', 'মূৰবোৰ চাৰিওফালে বাহিৰমুৱা: মাইচেল গঠন হ’ল।'),
+      N('The micelle lifts the dirt off the cloth and rinsing washes it away. Micelles are big enough to scatter light, so soap solution looks cloudy.', 'মাইচেলে ময়লা কাপোৰৰ পৰা তুলি লয়, পানীৰে ধুলে ওলাই যায়। মাইচেল ডাঙৰ বাবে ছাবোনৰ দ্ৰৱে পোহৰ বিক্ষিপ্ত কৰে, গতিকে ঘোলা দেখা যায়।')],
+    head: N('Head: water-loving (hydrophilic), ionic', 'মূৰ: পানী-প্ৰেমী (হাইড্ৰ’ফিলিক), আয়নীয়'),
+    tail: N('Tail: oil-loving (hydrophobic), hydrocarbon chain', 'নেজ: তেল-প্ৰেমী (হাইড্ৰ’ফোবিক), হাইড্ৰ’কাৰ্বন শিকলি'),
+    dirt: N('Dirt / oil', 'ময়লা / তেল')
+  };
+  const HC = 0x2d7ff9, TC = 0xf5a524, DC = 0x6b4a2b;
+  let tab = 0, p = 0, mols = [], dirt = null, big = null, label = null, dragging = false, ry = 0;
+  $('ttl').textContent = t(TX.title);
+  const T = K.three($('cv'), {
+    vw: 7.2, vh: 4.4,
+    frame(now, dt) {
+      if (tab === 0) { T.G.rotation.set(0, 0, 0); if (big && !dragging && !K.low) big.rotation.y += dt * .6; }
+      else { T.G.rotation.y = K.low ? 0 : .25 * Math.sin(now / 1700); T.G.rotation.x = 0; }
+    }
+  });
+  const UP = new THREE.Vector3(0, 1, 0);
+  const hm = () => new THREE.MeshStandardMaterial({ color: HC, roughness: .35 }), tm = () => new THREE.MeshStandardMaterial({ color: TC, roughness: .5 });
+  let hG, tG, hM, tM;
+  function geos() {
+    hG = new THREE.SphereGeometry(.17, 20, 16);
+    const pts = []; for (let k = 0; k <= 10; k++) pts.push(new THREE.Vector3((k % 2 ? 1 : -1) * .045, -k * .09, 0));
+    tG = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, .035, 6); hM = hm(); tM = tm();
+  }
+  // a soap molecule: head at the origin, tail running down (-y)
+  function molecule() { const g = new THREE.Group(); g.add(new THREE.Mesh(hG, hM), new THREE.Mesh(tG, tM)); return g; }
+  function sprite(text) {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 96; const x = c.getContext('2d');
+    x.font = 'bold 54px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 160, 50); x.fillStyle = '#15204a'; x.fillText(text, 160, 50);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(2.4, .72, 1); return s;
+  }
+  // deterministic pseudo-random numbers, so the scene is the same every time
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  function loadMol() {
+    T.clear(); mols = []; dirt = null; geos();
+    big = new THREE.Group(); const m = molecule(); m.scale.setScalar(3.6); m.position.y = 1.6; big.add(m); T.G.add(big);
+    label = sprite('–COO⁻ Na⁺'); label.position.set(1.6, 1.6, 0); T.G.add(label);
+    big.rotation.set(.15, .5, 0);
+    $('cap').textContent = t(TX.mol); $('bar').style.display = 'none';
+  }
+
+  const R = 1.25, N0 = 22, FA = [], FB = [];
+  function loadClean() {
+    T.clear(); mols = []; big = null; label = null; seed = 7; geos();
+    const cloth = new THREE.Mesh(new THREE.BoxGeometry(7.6, .14, 2.6), new THREE.MeshStandardMaterial({ color: 0xa88f5c, roughness: 1 })); cloth.position.y = -1.55; T.G.add(cloth);
+    dirt = new THREE.Group(); const dm = new THREE.MeshStandardMaterial({ color: DC, roughness: .9, transparent: true, opacity: .85 });
+    dirt.add(new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), dm));
+    [[.35, .25, .2], [-.3, .3, .2], [.1, -.35, .35], [-.35, -.2, -.25]].forEach(o => { const l = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 10), dm); l.position.set(o[0], o[1], o[2]); dirt.add(l); });
+    T.G.add(dirt);
+    FA.length = 0; FB.length = 0;
+    for (let i = 0; i < N0; i++) {
+      const y = 1 - 2 * (i + .5) / N0, r = Math.sqrt(1 - y * y), a = i * 2.399963, u = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r), g = molecule(); T.G.add(g);
+      const sc = new THREE.Vector3((rnd() - .5) * 7, -.8 + rnd() * 2.5, (rnd() - .5) * 1.6);
+      if (Math.abs(sc.x) < 1.8 && sc.y < 1.3) sc.x += sc.x < 0 ? -2 : 2;
+      const q0 = new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize());
+      const lower = y < -.35, o = { g, u, sc, q0, q1: new THREE.Quaternion().setFromUnitVectors(UP, u), a0: lower ? .62 : .2 + .012 * i, a1: lower ? .85 : .55 + .008 * i, ph: rnd() * 6.28 }; mols.push(o);
+    }
+    $('bar').style.display = ''; P.set(0); P.label();
+  }
+  function pose(now) {
+    if (tab !== 1 || !dirt) return;
+    const lift = sm((p - .6) / .3), cy = -.85 + 1.25 * lift, C = new THREE.Vector3(0, cy, 0);
+    dirt.position.copy(C);
+    mols.forEach(o => {
+      const w = sm((p - o.a0) / (o.a1 - o.a0)), tgt = C.clone().add(o.u.clone().multiplyScalar(R)), bob = (1 - w) * .06 * Math.sin((now || 0) / 600 + o.ph);
+      o.g.position.copy(o.sc).lerp(tgt, w); o.g.position.y += bob; o.g.quaternion.copy(o.q0).slerp(o.q1, w);
+    });
+    $('cap').textContent = t(TX.c[p < .2 ? 0 : p < .55 ? 1 : p < .8 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 10, set(v) { p = v; pose(performance.now()); } });
+  // keep the loose molecules gently moving even when paused
+  (function tick() { if (tab === 1 && p < .2) pose(performance.now()); requestAnimationFrame(tick); })();
+
+  function leg() {
+    const d = (c, s) => '<span style="color:#' + ('000000' + c.toString(16)).slice(-6) + '">●</span> ' + K.esc(t(s));
+    $('leg').innerHTML = d(HC, TX.head) + '<br>' + d(TC, TX.tail) + (tab === 1 ? '<br>' + d(DC, TX.dirt) : '');
+  }
+  function load(i) {
+    tab = i; P.stop(); p = 0;
+    $('tabs').innerHTML = K.chips(TX.tabs.map((x, k) => [k, K.esc(t(x))]), i, 'k');
+    if (i === 0) loadMol(); else loadClean();
+    leg();
+  }
+  const cv = $('cv'); let lx = 0; cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
+  cv.addEventListener('pointermove', e => { if (dragging && big) { big.rotation.y += (e.clientX - lx) * .012; lx = e.clientX; } });
+  const up = () => { dragging = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(+b.dataset.k); });
+  load(0);
+})();
+</script>
+</body></html>

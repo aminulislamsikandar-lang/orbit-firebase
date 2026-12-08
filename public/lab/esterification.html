@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Esterification</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Esterification', 'ভাৰ্চুৱেল লেব: এষ্টাৰীকৰণ'),
+    names: [N('Mix', 'মিহলোৱা'), N('H₂SO₄', 'H₂SO₄'), N('Warm', 'গৰম'), N('Pour', 'ঢালা')],
+    act: [N('Pour ethanol and ethanoic acid in the tube', 'নলীত ইথানল আৰু ইথানইক এছিড ঢালা'), N('Add 2–3 drops of conc. H₂SO₄', 'গাঢ় H₂SO₄ ৰ ২–৩ ফোঁটা দিয়া'), N('Warm in a hot water bath', 'গৰম পানীৰ বাথত গৰম কৰা'), N('Pour into a beaker of water', 'পানীৰ বিকাৰত ঢালা'), N('Do it again', 'আকৌ কৰা')],
+    msg: [N('Take 1 mL ethanol and 1 mL ethanoic acid in a test tube.', 'পৰীক্ষা নলীত ১ mL ইথানল আৰু ১ mL ইথানইক এছিড লোৱা।'),
+      N('Now add 2–3 drops of concentrated sulphuric acid (it works as a catalyst).', 'এতিয়া গাঢ় ছালফিউৰিক এছিডৰ ২–৩ ফোঁটা দিয়া (ই প্ৰভাৱক হিচাপে কাম কৰে)।'),
+      N('Warm the tube in a hot water bath for a few minutes. Never heat it on a flame.', 'নলীটো কিছুসময় গৰম পানীৰ বাথত গৰম কৰা। পোনে পোনে জুইত গৰম নকৰিবা।'),
+      N('Pour the warm mixture into a beaker of cold water and smell it carefully.', 'গৰম মিশ্ৰণ ঠাণ্ডা পানীৰ বিকাৰত ঢালি সাৱধানে গোন্ধ লোৱা।')],
+    eq: 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',
+    res: N('A sweet, fruity smell comes out and a thin oily layer floats on the water. This is the ester ethyl ethanoate. An acid and an alcohol react to make an ester (esterification).', 'মিঠা, ফলৰ দৰে গোন্ধ ওলাল আৰু পানীৰ ওপৰত পাতল তেলৰ স্তৰ ভাহি থাকিল। এইটো এষ্টাৰ ইথাইল ইথানোৱেট। এছিড আৰু এলকহলৰ বিক্ৰিয়াত এষ্টাৰ হয় (এষ্টাৰীকৰণ)।'),
+    mixl: N('Ethanol + ethanoic acid', 'ইথানল + ইথানইক এছিড'), bath: N('Hot water bath', 'গৰম পানীৰ বাথ'), water: N('Cold water', 'ঠাণ্ডা পানী'), ester: N('Ester layer', 'এষ্টাৰৰ স্তৰ'), smell: N('Fruity smell', 'ফলৰ গোন্ধ'),
+    safe: N('Safety: conc. H₂SO₄ is highly corrosive, so do this only with your teacher and wear goggles. Ethanol burns easily: use a hot water bath, not a flame.', 'সুৰক্ষা: গাঢ় H₂SO₄ অতি ক্ষয়কাৰক, গতিকে শিক্ষকৰ লগত কৰিব আৰু চছমা পিন্ধিব। ইথানলে সহজে জুই লয়: জুই নহয়, গৰম পানীৰ বাথ ব্যৱহাৰ কৰক।')
+  };
+  let step = 0, to = [];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cT"><path d="M92 40V176a18 18 0 0 0 36 0V40Z"/></clipPath><clipPath id="cW"><path d="M60 120V200a8 8 0 0 0 8 8H152a8 8 0 0 0 8-8V120Z"/></clipPath><clipPath id="cB"><path d="M262 110V212a8 8 0 0 0 8 8H338a8 8 0 0 0 8-8V110Z"/></clipPath></defs>
+<line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
+<g id="bathG" style="opacity:0;transition:opacity .6s"><g clip-path="url(#cW)"><rect x="50" y="130" width="120" height="90" fill="#8fbdf0" fill-opacity=".35"/></g><path d="M60 120V200a8 8 0 0 0 8 8H152a8 8 0 0 0 8-8V120" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="3"/>
+<path d="M100 214Q110 226 120 214Q130 226 140 214" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round" opacity=".9"/><text x="110" y="238" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.bath))}</text></g>
+<g id="tg" style="transition:transform 1.2s"><g clip-path="url(#cT)"><rect id="liq" x="80" y="100" width="60" height="110" fill="#8fbdf0" fill-opacity=".4" style="transform:translateY(110px);transition:transform 1.2s"/></g>
+<path d="M92 40V176a18 18 0 0 0 36 0V40" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/></g>
+<g id="dr" style="transform:translateY(-60px);transition:transform .8s;opacity:0"><path d="M104 -4H116V14C116 20 104 20 104 14Z" fill="#b45309"/><path d="M108 18H112V38L110 46L108 38Z" fill="currentColor" fill-opacity=".55"/><text x="124" y="16" style="fill:var(--mut);font-size:11px">H₂SO₄</text></g>
+<g id="steam" style="opacity:0;transition:opacity .6s" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M95 112q-6 -10 0 -20t0 -20"/><path d="M110 112q-6 -10 0 -20t0 -20"/><path d="M125 112q-6 -10 0 -20t0 -20"/></g>
+<g clip-path="url(#cB)"><rect id="wat" x="250" y="150" width="110" height="80" fill="#8fbdf0" fill-opacity=".3" style="transform:translateY(80px);transition:transform 1s"/><rect id="est" x="250" y="150" width="110" height="7" fill="#f0c36a" fill-opacity=".85" style="opacity:0;transition:opacity 1.5s"/></g>
+<path d="M262 110V212a8 8 0 0 0 8 8H338a8 8 0 0 0 8-8V110" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="sm" style="opacity:0;transition:opacity 1s" fill="none" stroke="#e8590c" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"><path d="M285 140q-8 -12 0 -24t0 -24"/><path d="M304 140q-8 -12 0 -24t0 -24"/><path d="M323 140q-8 -12 0 -24t0 -24"/></g>
+<text id="sml" x="304" y="62" text-anchor="middle" style="fill:#e8590c;font-size:12px;opacity:0;transition:opacity 1s">${esc(t(TX.smell))}</text>
+<text id="el" x="304" y="238" text-anchor="middle" style="fill:var(--mut);font-size:11px;opacity:0;transition:opacity .6s">${esc(t(TX.water))}</text>
+<text id="ml" x="110" y="262" text-anchor="middle" style="fill:var(--mut);font-size:11px;opacity:0;transition:opacity .5s">${esc(t(TX.mixl))}</text>
+<g id="drops"></g><g id="pour" style="opacity:0;transition:opacity .4s"><path d="M150 52C200 40 250 60 290 112" fill="none" stroke="#8fbdf0" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 6"/></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  function ui() { K.steps(TX.names, step); $('act').textContent = t(TX.act[step]); if (step === 4) $('msg').innerHTML = '<b>' + esc(TX.eq) + '</b>' + esc(t(TX.res)); else $('msg').textContent = t(TX.msg[step]); }
+  function mix() { $('act').disabled = true; $('liq').style.transform = 'translateY(0)'; $('ml').style.opacity = 1; later(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function acid() {
+    $('act').disabled = true; $('dr').style.opacity = 1; $('dr').style.transform = 'translateY(0)'; let n = 0;
+    later(() => { const iv = setInterval(() => {
+      const c = svgEl('circle', { cx: 110, cy: 50, r: 3, fill: '#d4a017' }); c.style.transition = 'cy .3s ease-in,opacity .3s'; $('drops').appendChild(c); requestAnimationFrame(() => c.setAttribute('cy', 104)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 300); }, 300);
+      if (++n >= 3) { clearInterval(iv); $('dr').style.transform = 'translateY(-60px)'; later(() => { $('dr').style.opacity = 0; $('act').disabled = false; step = 2; ui(); }, 800); }
+    }, 420); to.push(iv); }, 900);
+  }
+  function warm() { $('act').disabled = true; $('bathG').style.opacity = 1; $('liq').style.fill = '#f0c36a'; later(() => { $('steam').style.opacity = 1; }, 1200); later(() => { $('steam').style.opacity = 0; $('act').disabled = false; step = 3; ui(); }, 3600); }
+  function pour() {
+    $('act').disabled = true; $('wat').style.transform = 'translateY(0)'; $('el').style.opacity = 1; later(() => { $('pour').style.opacity = 1; }, 800);
+    later(() => { $('pour').style.opacity = 0; $('est').style.opacity = 1; $('sm').style.opacity = 1; $('sml').style.opacity = 1; }, 2000);
+    later(() => { step = 4; ui(); $('act').disabled = false; }, 3400);
+  }
+  function reset() {
+    to.forEach(c => { clearTimeout(c); clearInterval(c); }); to = []; step = 0; $('liq').style.transform = 'translateY(110px)'; $('liq').style.fill = '#8fbdf0'; $('ml').style.opacity = 0; $('bathG').style.opacity = 0; $('tg').style.transform = 'translateY(0)';
+    $('wat').style.transform = 'translateY(80px)'; $('est').style.opacity = 0; $('sm').style.opacity = 0; $('sml').style.opacity = 0; $('el').style.opacity = 0; $('pour').style.opacity = 0; $('drops').innerHTML = ''; $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => [mix, acid, warm, pour, reset][step]();
+  ui();
+})();
+</script></body></html>

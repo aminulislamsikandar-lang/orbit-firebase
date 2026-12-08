@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Ethanol vs Ethanoic acid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Ethanol vs Ethanoic acid', 'ভাৰ্চুৱেল লেব: ইথানল আৰু ইথানইক এছিড'),
+    names: [N('Sample', 'নমুনা'), N('Litmus', 'লিটমাছ'), N('NaHCO₃', 'NaHCO₃'), N('Lime water', 'চুনৰ পানী')],
+    smp: { e: N('Ethanol (C₂H₅OH)', 'ইথানল (C₂H₅OH)'), a: N('Ethanoic acid (CH₃COOH)', 'ইথানইক এছিড (CH₃COOH)') },
+    act: [N('Pour the sample in the tube', 'নলীত নমুনা ঢালা'), N('Dip blue litmus paper', 'নীলা লিটমাছ কাগজ ডুবোৱা'), N('Add NaHCO₃ and close the tube', 'NaHCO₃ দি নলীৰ মুখ বন্ধ কৰা'), N('Wait and observe lime water', 'অপেক্ষা কৰি চুনৰ পানী পৰ্যবেক্ষণ কৰা'), N('Test the other sample', 'আনটো নমুনা পৰীক্ষা কৰা')],
+    m0: N('Choose a sample above, then pour it into the test tube.', 'ওপৰৰ পৰা এটা নমুনা বাছনি কৰি পৰীক্ষা নলীত ঢালা।'),
+    m1: N('Now dip a strip of blue litmus paper into the liquid.', 'এতিয়া নীলা লিটমাছ কাগজৰ টুকুৰা তৰলত ডুবোৱা।'),
+    m2: {
+      a: N('The blue litmus turned red, so ethanoic acid is an acid. Next, add a pinch of NaHCO₃ (baking soda) and close the tube; the gas will pass into lime water.', 'নীলা লিটমাছ ৰঙা হ’ল, গতিকে ইথানইক এছিড এটা এছিড। এতিয়া অলপ NaHCO₃ (বেকিং ছোডা) দি নলীৰ মুখ বন্ধ কৰা; গেছ চুনৰ পানীলৈ যাব।'),
+      e: N('The blue litmus stayed blue: ethanol does not change litmus. Next, add a pinch of NaHCO₃ and close the tube; any gas will pass into lime water.', 'নীলা লিটমাছ নীলাই থাকিল: ইথানলে লিটমাছৰ ৰং নসলায়। এতিয়া অলপ NaHCO₃ দি নলীৰ মুখ বন্ধ কৰা; যিকোনো গেছ চুনৰ পানীলৈ যাব।')
+    },
+    m3: {
+      a: N('Bubbles are rising (effervescence) and the gas is passing into the lime water. Wait and observe.', 'বুদ্‌বুদ উঠি আছে (ফেনিল ফুটনি) আৰু গেছ চুনৰ পানীলৈ যাই আছে। অপেক্ষা কৰি চোৱা।'),
+      e: N('Nothing happens: no bubbles, ethanol does not react with NaHCO₃. Wait and observe the lime water.', 'একো নহয়: বুদ্‌বুদ নাই, ইথানলে NaHCO₃ ৰ লগত বিক্ৰিয়া নকৰে। অপেক্ষা কৰি চুনৰ পানী চোৱা।')
+    },
+    res: {
+      a: N('The gas is CO₂: it turned lime water milky (Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O). So ethanoic acid is an acid.', 'গেছটো CO₂: ই চুনৰ পানী ঘোলা কৰিলে (Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O)। গতিকে ইথানইক এছিড এটা এছিড।'),
+      e: N('Lime water stayed clear, so no CO₂ was made. Ethanol is neutral: it does not turn litmus and does not react with NaHCO₃.', 'চুনৰ পানী স্বচ্ছ থাকিল, গতিকে CO₂ হোৱা নাই। ইথানল নিৰপেক্ষ: ই লিটমাছৰ ৰং নসলায় আৰু NaHCO₃ ৰ লগত বিক্ৰিয়া নকৰে।')
+    },
+    eqs: { a: 'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑', e: 'C₂H₅OH + NaHCO₃ → no reaction' },
+    lime: N('Lime water', 'চুনৰ পানী'), lit: N('Blue litmus', 'নীলা লিটমাছ'), pw: N('NaHCO₃', 'NaHCO₃'),
+    safe: N('Safety: Ethanol catches fire easily, so keep it away from flames. Use only dilute ethanoic acid, keep it off your skin and eyes, and wear goggles.', 'সুৰক্ষা: ইথানলে সহজে জুই লয়, গতিকে জুইৰ পৰা আঁতৰাই ৰাখা। কেৱল পাতল ইথানইক এছিড ব্যৱহাৰ কৰা, ছাল আৰু চকুৰ পৰা আঁতৰাই ৰাখা আৰু চছমা পিন্ধা।')
+  };
+  let step = 0, s = 'a', iv = [], to = [];
+  const PC = '#efe9dc';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="sm"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cA"><path d="M82 70V196a28 28 0 0 0 56 0V70Z"/></clipPath><clipPath id="cB"><path d="M272 70V196a28 28 0 0 0 56 0V70Z"/></clipPath></defs>
+<line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
+<g clip-path="url(#cA)"><rect id="lA" x="70" y="120" width="80" height="150" fill="#8fbdf0" fill-opacity=".4" style="transform:translateY(150px);transition:transform 1.2s"/><g id="bA"></g></g>
+<g clip-path="url(#cB)"><rect id="lB" x="260" y="130" width="80" height="140" fill="#8fbdf0" fill-opacity=".4" style="transform:translateY(140px);transition:transform 1.2s"/><rect id="milk" x="260" y="130" width="80" height="140" fill="${PC}" style="opacity:0;transition:opacity 3s"/><g id="bB"></g></g>
+<path d="M82 70V196a28 28 0 0 0 56 0V70" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<path d="M272 70V196a28 28 0 0 0 56 0V70" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="lit" style="transform:translateY(-70px);transition:transform .9s;opacity:0"><rect x="103" y="60" width="14" height="54" fill="#3b5bdb"/><rect id="litW" x="103" y="112" width="14" height="30" fill="#3b5bdb" style="transition:fill 1.6s"/><text x="124" y="76" style="fill:var(--mut);font-size:11px">${esc(t(TX.lit))}</text></g>
+<g id="dt" style="opacity:0;transition:opacity .6s"><rect x="96" y="58" width="28" height="14" rx="2" fill="#b45309"/><path d="M110 58V36H300V186" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="4"/></g>
+<g id="pw"></g>
+<text id="tA" x="110" y="262" text-anchor="middle" style="fill:var(--mut);font-size:11px;opacity:0;transition:opacity .5s"></text>
+<text id="tB" x="300" y="262" text-anchor="middle" style="fill:var(--mut);font-size:11px;opacity:0;transition:opacity .5s">${esc(t(TX.lime))}</text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  const stopAll = () => { iv.forEach(clearInterval); to.forEach(clearTimeout); iv = []; to = []; };
+  function msg() {
+    const m = [TX.m0, TX.m1, TX.m2[s], TX.m3[s]][step];
+    if (step === 4) $('msg').innerHTML = '<b>' + esc(TX.eqs[s]) + '</b>' + esc(t(TX.res[s])); else $('msg').textContent = t(m);
+  }
+  function ui() { K.steps(TX.names, step); msg(); $('act').textContent = t(TX.act[step]); $('sm').innerHTML = K.chips([['a', t(TX.smp.a)], ['e', t(TX.smp.e)]], s, 's'); $('tA').textContent = t(TX.smp[s]); }
+  function bubble(g, x0, x1, y0, y1) {
+    const c = svgEl('circle', { cx: x0 + Math.random() * (x1 - x0), cy: y0, r: 1.8 + Math.random() * 2, fill: '#fff', 'fill-opacity': .8, stroke: 'rgba(120,120,120,.6)', 'stroke-width': .6 });
+    c.style.transition = 'cy 1.1s ease-out,opacity 1.1s'; g.appendChild(c); requestAnimationFrame(() => { c.setAttribute('cy', y1); c.style.opacity = .1; }); setTimeout(() => c.remove(), 1150);
+  }
+  function fill() { $('act').disabled = true; $('lA').style.transform = 'translateY(0)'; $('lB').style.transform = 'translateY(0)'; $('tA').style.opacity = 1; $('tB').style.opacity = 1; later(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function dip() {
+    $('act').disabled = true; const L = $('lit'); L.style.opacity = 1; L.style.transform = 'translateY(0)';
+    later(() => { $('litW').style.fill = s === 'a' ? '#e03131' : '#3b5bdb'; }, 1000);
+    later(() => { $('act').disabled = false; step = 2; ui(); }, 2800);
+  }
+  function powder() {
+    $('act').disabled = true; $('lit').style.opacity = 0; const g = $('pw'); const lbl = svgEl('text', { x: 124, y: 38, style: 'fill:var(--mut);font-size:11px' }); lbl.textContent = t(TX.pw); g.appendChild(lbl); later(() => lbl.remove(), 1400);
+    for (let k = 0; k < 9; k++) later(() => {
+      const c = svgEl('circle', { cx: 104 + Math.random() * 12, cy: 42, r: 2.2, fill: '#fff', stroke: 'rgba(128,128,128,.7)', 'stroke-width': .6 }); c.style.transition = 'cy .5s ease-in,opacity .3s'; g.appendChild(c);
+      requestAnimationFrame(() => c.setAttribute('cy', 124)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 300); }, 520);
+    }, k * 110);
+    later(() => { $('dt').style.opacity = 1; }, 1300);
+    later(() => { if (s === 'a') { iv.push(setInterval(() => { bubble($('bA'), 90, 130, 214, 126); }, 140)); iv.push(setInterval(() => { bubble($('bB'), 292, 308, 186, 134); }, 220)); } }, 1800);
+    later(() => { $('act').disabled = false; step = 3; ui(); }, 2300);
+  }
+  function wait() {
+    $('act').disabled = true; if (s === 'a') $('milk').style.opacity = .9;
+    later(() => { stopAll(); $('bA').innerHTML = ''; $('bB').innerHTML = ''; step = 4; ui(); $('act').disabled = false; }, 3400);
+  }
+  function reset(ns) {
+    stopAll(); s = ns; step = 0; $('lA').style.transform = 'translateY(150px)'; $('lB').style.transform = 'translateY(140px)'; $('tA').style.opacity = 0; $('tB').style.opacity = 0; $('milk').style.opacity = 0;
+    $('bA').innerHTML = ''; $('bB').innerHTML = ''; $('pw').innerHTML = ''; $('dt').style.opacity = 0; $('lit').style.opacity = 0; $('lit').style.transform = 'translateY(-70px)'; $('litW').style.fill = '#3b5bdb'; $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => { if (step === 4) reset(s === 'a' ? 'e' : 'a'); else [fill, dip, powder, wait][step](); };
+  $('sm').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.s !== s) reset(b.dataset.s); });
+  ui();
+})();
+</script></body></html>
