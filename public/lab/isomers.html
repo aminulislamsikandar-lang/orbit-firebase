@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Isomers 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="mols"></div><div class="chips" id="opts"></div>
+<p class="cap" id="cap"></p><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N } = K;
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const TX = {
+    title: N('Structural Isomers 3D (C₅H₁₂)', 'গঠন সমযোগী (3D) · C₅H₁₂'),
+    skel: N('Show only carbon skeleton', 'কেৱল কাৰ্বনৰ কংকাল দেখুৱাওক'), spin: N('Auto-spin', 'নিজে নিজে ঘূৰক'),
+    same: N('Same formula', 'একে সূত্ৰ'), chain: N('Longest chain', 'আটাইতকৈ দীঘল শিকলি'), br: N('Branches', 'শাখা'), bp: N('Boiling point', 'উতলাংক'),
+    cap: N('Same atoms, different arrangement: these are structural isomers, so their properties differ.', 'একে পৰমাণু, বেলেগ সজ্জা: এইবোৰ গঠন সমযোগী, গতিকে ধৰ্ম বেলেগ।'),
+    drag: N('Drag to turn.', 'আঙুলিৰে ঘূৰাওক।')
+  };
+  const L = 1.15, LH = .93;
+  const ISO = {
+    n: { n: N('n-Pentane', 'n-পেণ্টেন'), iu: N('pentane', 'পেণ্টেন'), chain: 5, br: 0, bp: '36 °C',
+      c: [[-1.88, -.33, 0], [-.94, .33, 0], [0, -.33, 0], [.94, .33, 0], [1.88, -.33, 0]], b: [[0, 1], [1, 2], [2, 3], [3, 4]] },
+    i: { n: N('Isopentane', 'আইছ’পেণ্টেন'), iu: N('2-methylbutane', '২-মিথাইলবিউটেন'), chain: 4, br: 1, bp: '28 °C',
+      c: [[-1.41, -.33, 0], [-.47, .33, 0], [.47, -.33, 0], [1.41, .33, 0], [-.47, 1.0, .94]], b: [[0, 1], [1, 2], [2, 3], [1, 4]] },
+    x: { n: N('Neopentane', 'নিঅ’পেণ্টেন'), iu: N('2,2-dimethylpropane', '২,২-ডাইমিথাইলপ্ৰপেন'), chain: 3, br: 2, bp: '9.5 °C',
+      c: [[0, 0, 0], [.66, .66, .66], [.66, -.66, -.66], [-.66, .66, -.66], [-.66, -.66, .66]], b: [[0, 1], [0, 2], [0, 3], [0, 4]] }
+  };
+  const ORDER = ['n', 'i', 'x'];
+  const S = { k: 'n', skel: false, spin: !K.low, rx: .35, ry: .5 };
+  let T = null, root = null, hs = [], dragging = false;
+  $('ttl').textContent = t(TX.title);
+
+  // directions that fill a carbon up to 4 tetrahedral bonds
+  function fill(used) {
+    const k = used.length;
+    if (k === 3) return [used[0].clone().add(used[1]).add(used[2]).negate().normalize()];
+    if (k === 2) { const b = used[0].clone().add(used[1]).negate().normalize(), n = used[0].clone().cross(used[1]).normalize(); return [b.clone().multiplyScalar(.58).add(n.clone().multiplyScalar(.82)), b.clone().multiplyScalar(.58).sub(n.clone().multiplyScalar(.82))]; }
+    if (k === 1) {
+      const d = used[0], a = Math.abs(d.y) < .9 ? V(0, 1, 0) : V(1, 0, 0), p = d.clone().cross(a).normalize(), q = d.clone().cross(p).normalize();
+      return [0, 120, 240].map(g => { const r = g * Math.PI / 180; return d.clone().multiplyScalar(-1 / 3).add(p.clone().multiplyScalar(.943 * Math.cos(r))).add(q.clone().multiplyScalar(.943 * Math.sin(r))).normalize(); });
+    }
+    return [];
+  }
+
+  function build() {
+    T.clear(); hs = []; const I = ISO[S.k]; root = new THREE.Group(); T.G.add(root);
+    const P = I.c.map(c => V(c[0], c[1], c[2])), nb = P.map(() => []);
+    I.b.forEach(([i, j]) => { nb[i].push(j); nb[j].push(i); });
+    const atoms = { C: 0, H: 0 };
+    P.forEach(p => { const s = T.atom('C'); s.position.copy(p); root.add(s); atoms.C++; });
+    I.b.forEach(([i, j]) => { const b = T.bond(); T.link(b, P[i], P[j], 1); b.scale.x = b.scale.z = 1.15; root.add(b); });
+    P.forEach((p, i) => {
+      fill(nb[i].map(j => P[j].clone().sub(p).normalize())).forEach(d => {
+        const q = p.clone().add(d.multiplyScalar(LH)), h = T.atom('H'); h.position.copy(q); root.add(h); atoms.H++;
+        const b = T.bond(); T.link(b, p, q, 1); root.add(b);
+        h.material = h.material.clone(); h.material.transparent = true; hs.push({ h, b, lab: h.children[0] });
+      });
+    });
+    S.cnt = atoms; skel(); root.rotation.set(S.rx, S.ry, 0);
+  }
+  function skel() { hs.forEach(o => { o.h.material.opacity = S.skel ? .1 : 1; o.h.visible = !S.skel || true; if (o.lab) o.lab.visible = !S.skel; o.b.material.opacity = S.skel ? .12 : 1; }); }
+
+  function ui(full) {
+    const I = ISO[S.k], c = S.cnt || { C: 5, H: 12 };
+    $('eq').textContent = 'C₅H₁₂ · ' + t(I.n);
+    $('cnts').innerHTML = '<span class="ct ok">C ' + c.C + ' · H ' + c.H + ' ✓</span><span class="ct ok">' + K.esc(t(TX.chain)) + ': ' + I.chain + '</span><span class="ct ok">' + K.esc(t(TX.br)) + ': ' + I.br + '</span><span class="ct ok">' + K.esc(t(TX.bp)) + ' ' + I.bp + '</span>';
+    $('cap').textContent = t(I.iu) + ' · ' + t(TX.cap);
+    $('leg').innerHTML = K.legend(['C', 'H']) + ' · ' + K.esc(t(TX.drag));
+    if (full) {
+      $('mols').innerHTML = K.chips(ORDER.map(k => [k, K.esc(t(ISO[k].n))]), S.k, 'k');
+      $('opts').innerHTML = '<button class="chip" data-o="skel" aria-pressed="' + S.skel + '">' + K.esc(t(TX.skel)) + '</button><button class="chip" data-o="spin" aria-pressed="' + S.spin + '">' + K.esc(t(TX.spin)) + '</button>';
+    }
+  }
+
+  T = K.three($('cv'), {
+    vw: 6.2, vh: 3.6,
+    onfit: () => { if (T && !root) { build(); ui(true); } },
+    frame(now, dt) { if (!root) return; if (S.spin && !dragging) root.rotation.y += dt * .6; S.ry = root.rotation.y; }
+  });
+  const cv = $('cv'); let lx = 0, ly = 0; cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
+  cv.addEventListener('pointermove', e => { if (!dragging || !root) return; root.rotation.y += (e.clientX - lx) * .012; root.rotation.x += (e.clientY - ly) * .012; lx = e.clientX; ly = e.clientY; S.rx = root.rotation.x; });
+  const up = () => { dragging = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  $('mols').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.k = b.dataset.k; build(); ui(true); });
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.o === 'skel') { S.skel = !S.skel; skel(); } else S.spin = !S.spin;
+    ui(true);
+  });
+  T.fit();
+})();
+</script>
+</body></html>

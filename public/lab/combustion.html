@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Combustion 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div><span class="pill" id="pill"></span><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  const TX = {
+    title: N('Combustion 3D', 'দহন (3D)'),
+    c: [N('Reactants: methane and oxygen, bonds still joined', 'বিক্ৰিয়ক: মিথেন আৰু অক্সিজেন, বন্ধন এতিয়াও লাগি আছে'), N('Old bonds (C–H and O=O) are breaking', 'পুৰণি বন্ধন (C–H আৰু O=O) ভাঙি আছে'), N('Atoms are moving to new places', 'পৰমাণুবোৰ নতুন ঠাইলৈ গৈ আছে'), N('New bonds are forming', 'নতুন বন্ধন গঠন হৈ আছে'), null],
+    done: [N('Products are ready: CO₂ and H₂O. Heat and light are released.', 'উৎপাদ সাজু: CO₂ আৰু H₂O। তাপ আৰু পোহৰ ওলাল।'), N('Water forms, but carbon is left behind as black soot.', 'পানী হ’ল, কিন্তু কাৰ্বন ক’লা কলা-ধোঁৱা হিচাপে ৰৈ গ’ল।')]
+  };
+  /* atom: [element, [start x,y,z], [end x,y,z]]   bond: [i, j, order, "s" = only before | "e" = only after] */
+  const H4 = [[-3.55, .55, .3], [-2.45, .55, -.3], [-3.55, -.55, -.3], [-2.45, -.55, .3]];
+  const RX = [
+    { n: N('Complete combustion', 'সম্পূৰ্ণ দহন'), eq: 'CH₄ + 2O₂ → CO₂ + 2H₂O + heat + light', pill: N('Plenty of air: clean blue flame', 'যথেষ্ট বতাহ: পৰিষ্কাৰ নীলা শিখা'), ok: true, flame: 0x3b82f6, done: 0, bal: 'C 1 = 1 · H 4 = 4 · O 4 = 4',
+      a: [['C', [-3, 0, 0], [-.4, -1.2, 0]], ['H', H4[0], [-2.15, .65, 0]], ['H', H4[1], [-1.05, .65, 0]], ['H', H4[2], [1.65, .45, 0]], ['H', H4[3], [2.75, .45, 0]],
+        ['O', [2.3, 1.3, 0], [-1.6, -1.2, 0]], ['O', [3.1, 1.3, 0], [-1.6, 1.1, 0]], ['O', [2.3, -1.3, 0], [.8, -1.2, 0]], ['O', [3.1, -1.3, 0], [2.2, .9, 0]]],
+      b: [[0, 1, 1, 's'], [0, 2, 1, 's'], [0, 3, 1, 's'], [0, 4, 1, 's'], [5, 6, 2, 's'], [7, 8, 2, 's'], [0, 5, 2, 'e'], [0, 7, 2, 'e'], [6, 1, 1, 'e'], [6, 2, 1, 'e'], [8, 3, 1, 'e'], [8, 4, 1, 'e']], soot: false, fl: [-3.1, -.8] },
+    { n: N('Incomplete combustion', 'অসম্পূৰ্ণ দহন'), eq: 'CH₄ + O₂ → C (soot) + 2H₂O', pill: N('Little air: yellow sooty flame', 'কম বতাহ: হালধীয়া কলা-ধোঁৱা শিখা'), ok: false, flame: 0xffb020, done: 1, bal: 'C 1 = 1 · H 4 = 4 · O 2 = 2',
+      a: [['C', [-3, 0, 0], [-1.3, -.3, 0]], ['H', H4[0], [.25, .65, 0]], ['H', H4[1], [1.35, .65, 0]], ['H', H4[2], [2.25, -.65, 0]], ['H', H4[3], [3.35, -.65, 0]],
+        ['O', [2.6, 0, 0], [.8, 1.1, 0]], ['O', [3.4, 0, 0], [2.8, -.2, 0]]],
+      b: [[0, 1, 1, 's'], [0, 2, 1, 's'], [0, 3, 1, 's'], [0, 4, 1, 's'], [5, 6, 2, 's'], [5, 1, 1, 'e'], [5, 2, 1, 'e'], [6, 3, 1, 'e'], [6, 4, 1, 'e']], soot: true, fl: [-3.2, -.6] }
+  ];
+  let ri = 0, p = 0, atoms = [], bonds = [], soot = [], flame = null, fmat = null;
+  $('ttl').textContent = t(TX.title);
+  const T = K.three($('cv'), {
+    vw: 8.4, vh: 3.8,
+    frame(now) {
+      T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100);
+      if (flame) { const a = sm((p - .7) / .2); flame.visible = a > .02; fmat.opacity = .85 * a; flame.scale.set(1, (K.low ? 1 : 1 + .15 * Math.sin(now / 90)) * a + .01, 1); }
+    }
+  });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .9, transparent: true });
+  const sGeo = new THREE.SphereGeometry(.09, 10, 8), SO = [[.5, .3, .2], [-.5, .35, -.1], [.1, -.55, .2], [-.3, -.3, .5], [.45, -.2, -.4], [0, .6, -.3], [-.55, -.05, .3]];
+  function pose() {
+    const r = RX[ri], m = sm((p - .3) / .4);
+    r.a.forEach((a, i) => atoms[i].position.set(a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m, a[1][2] + (a[2][2] - a[1][2]) * m));
+    bonds.forEach(b => {
+      const P = atoms[b.i].position, Q = atoms[b.j].position, d = Q.clone().sub(P), pr = new THREE.Vector3(-d.y, d.x, 0);
+      if (pr.lengthSq() > 1e-4) pr.normalize().multiplyScalar(.1); else pr.set(0, .1, 0);
+      const op = b.k === 's' ? 1 - sm((p - .2) / .15) : sm((p - .65) / .15);
+      b.ms.forEach((mm, k) => { const o = pr.clone().multiplyScalar(k - (b.o - 1) / 2); T.link(mm, P.clone().add(o), Q.clone().add(o), op); mm.scale.x = mm.scale.z = b.o > 1 ? .7 : 1; });
+    });
+    const sa = sm((p - .75) / .2); soot.forEach((s, i) => { s.visible = sa > .02; s.material.opacity = sa; s.position.copy(atoms[0].position).add(new THREE.Vector3(SO[i][0], SO[i][1], SO[i][2])); });
+    $('cap').textContent = p >= .8 ? t(TX.done[r.done]) : t(TX.c[p < .2 ? 0 : p < .35 ? 1 : p < .65 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 8, set(v) { p = v; pose(); } });
+  function load(i) {
+    ri = i; const r = RX[i]; P.stop(); T.clear(); atoms = []; bonds = []; soot = [];
+    r.a.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+    r.b.forEach(b => { const ms = []; for (let k = 0; k < b[2]; k++) { const m = T.bond(); T.G.add(m); ms.push(m); } bonds.push({ ms, i: b[0], j: b[1], o: b[2], k: b[3] }); });
+    if (r.soot) for (let k = 0; k < SO.length; k++) { const s = new THREE.Mesh(sGeo, dark.clone()); s.visible = false; T.G.add(s); soot.push(s); }
+    fmat = new THREE.MeshBasicMaterial({ color: r.flame, transparent: true, opacity: 0 });
+    flame = new THREE.Mesh(new THREE.ConeGeometry(.3, .9, 16), fmat); flame.position.set(r.fl[0], r.fl[1], 0); flame.visible = false; T.G.add(flame);
+    $('eq').textContent = r.eq; $('tabs').innerHTML = K.chips(RX.map((x, k) => [k, K.esc(t(x.n))]), i, 'k');
+    const pl = $('pill'); pl.textContent = t(r.pill) + ' · ' + r.bal; pl.className = 'pill ' + (r.ok ? 'ok' : 'bad');
+    $('leg').innerHTML = K.legend(['C', 'H', 'O']);
+    P.set(0); P.label();
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(+b.dataset.k); });
+  load(0);
+})();
+</script>
+</body></html>

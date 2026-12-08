@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Soap vs Detergent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Soap vs Detergent', 'ভাৰ্চুৱেল লেব: ছাবোন আৰু ডিটাৰ্জেণ্ট'),
+    names: [N('Water', 'পানী'), N('Add', 'যোগ'), N('Shake', 'জোকাৰা'), N('Result', 'ফল')],
+    wt: { h: N('Hard water', 'কঠিন পানী'), s: N('Soft water', 'কোমল পানী') },
+    act: [N('Pour the water in both tubes', 'দুয়োটা নলীত পানী ঢালা'), N('Add soap and detergent', 'ছাবোন আৰু ডিটাৰ্জেণ্ট দিয়া'), N('Shake both tubes', 'দুয়োটা নলী জোকাৰা')],
+    again: { h: N('Try with soft water', 'কোমল পানীৰে পৰীক্ষা কৰা'), s: N('Try with hard water', 'কঠিন পানীৰে পৰীক্ষা কৰা') },
+    m0: N('Choose the water type above, then pour it into both tubes.', 'ওপৰৰ পৰা পানীৰ ধৰণ বাছি দুয়োটা নলীত ঢালা।'),
+    m1: N('Add soap solution to the left tube and detergent solution to the right tube.', 'বাওঁফালৰ নলীত ছাবোনৰ দ্ৰৱ আৰু সোঁফালৰ নলীত ডিটাৰ্জেণ্টৰ দ্ৰৱ দিয়া।'),
+    m2: N('Close and shake both tubes the same number of times.', 'দুয়োটা নলী বন্ধ কৰি একে সংখ্যক বাৰ জোকাৰা।'),
+    eq: { h: 'Soap + Ca²⁺/Mg²⁺ → insoluble scum', s: 'Soap + soft water → lather' },
+    res: {
+      h: N('Soap makes a white curdy scum with the Ca²⁺ and Mg²⁺ ions and gives little lather. Detergent makes no scum, so it lathers well and cleans.', 'ছাবোনে Ca²⁺ আৰু Mg²⁺ আয়নৰ লগত বগা ছিগা-ছিগা স্কাম গঠন কৰে আৰু কম ফেন দিয়ে। ডিটাৰ্জেণ্টে স্কাম নকৰে, গতিকে ভাল ফেন হয় আৰু পৰিষ্কাৰ কৰে।'),
+      s: N('In soft water both lather well and there is no scum. Soap works in soft water; detergent works in both hard and soft water.', 'কোমল পানীত দুয়োটাই ভাল ফেন দিয়ে আৰু স্কাম নহয়। ছাবোনে কোমল পানীত কাম কৰে; ডিটাৰ্জেণ্টে কঠিন আৰু কোমল দুয়ো পানীতে কাম কৰে।')
+    },
+    soap: N('Soap', 'ছাবোন'), det: N('Detergent', 'ডিটাৰ্জেণ্ট'),
+    safe: N('Safety: wash your hands after the activity and never taste any of the liquids.', 'সুৰক্ষা: কাম শেষ হ’লে হাত ধুব আৰু কোনো তৰল নাখাব।')
+  };
+  let step = 0, w = 'h', to = [];
+  const PC = '#efe9dc';
+  const tube = (cx, id) => `<g id="g${id}"><clipPath id="c${id}"><path d="M${cx - 28} 70V196a28 28 0 0 0 56 0V70Z"/></clipPath>
+<g clip-path="url(#c${id})"><rect id="l${id}" x="${cx - 40}" y="120" width="80" height="150" fill="#8fbdf0" fill-opacity=".4" style="transform:translateY(150px);transition:transform 1.2s"/><g id="s${id}"></g><g id="f${id}"></g></g>
+<path d="M${cx - 28} 70V196a28 28 0 0 0 56 0V70" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/></g>`;
+  const dropper = (cx, id, col) => `<g id="d${id}" style="transform:translateY(-70px);transition:transform .8s;opacity:0"><path d="M${cx - 6} 6H${cx + 6}V24C${cx + 6} 30 ${cx - 6} 30 ${cx - 6} 24Z" fill="${col}"/><path d="M${cx - 2} 28H${cx + 2}V50L${cx} 58L${cx - 2} 50Z" fill="currentColor" fill-opacity=".55"/></g>`;
+  $('app').innerHTML = `<style>@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="wc"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
+${tube(110, 'A')}${tube(290, 'B')}${dropper(110, 'A', '#b45309')}${dropper(290, 'B', '#2d7ff9')}
+<g id="drops"></g>
+<text x="110" y="262" text-anchor="middle" style="fill:var(--mut);font-size:12px">${esc(t(TX.soap))}</text>
+<text x="290" y="262" text-anchor="middle" style="fill:var(--mut);font-size:12px">${esc(t(TX.det))}</text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  function msg() { if (step === 3) $('msg').innerHTML = '<b>' + esc(TX.eq[w]) + '</b>' + esc(t(TX.res[w])); else $('msg').textContent = t([TX.m0, TX.m1, TX.m2][step]); }
+  function ui() {
+    K.steps(TX.names, step); msg(); $('act').textContent = t(step === 3 ? TX.again[w] : TX.act[step]);
+    $('wc').innerHTML = K.chips([['h', t(TX.wt.h)], ['s', t(TX.wt.s)]], w, 'w');
+  }
+  function foam(id, cx, n, hMax) {
+    const g = $('f' + id);
+    for (let i = 0; i < n; i++) later(() => {
+      const c = svgEl('circle', { cx: cx - 24 + Math.random() * 48, cy: 124 - Math.random() * hMax, r: 3.5 + Math.random() * 4.5, fill: '#fff', 'fill-opacity': .9, stroke: 'rgba(120,120,120,.55)', 'stroke-width': .7 });
+      c.style.opacity = 0; c.style.transition = 'opacity .4s'; g.appendChild(c); requestAnimationFrame(() => { c.style.opacity = 1; });
+    }, i * 45);
+  }
+  function scum() {
+    const g = $('sA');
+    for (let i = 0; i < 18; i++) later(() => {
+      const c = svgEl('ellipse', { cx: 88 + Math.random() * 44, cy: 126 + Math.random() * 82, rx: 3 + Math.random() * 3.5, ry: 2.2 + Math.random() * 2.2, fill: PC, stroke: 'rgba(110,110,110,.6)', 'stroke-width': .6 });
+      c.style.opacity = 0; c.style.transition = 'opacity .5s'; g.appendChild(c); requestAnimationFrame(() => { c.style.opacity = 1; });
+    }, i * 90);
+  }
+  function fill() { $('act').disabled = true; $('lA').style.transform = 'translateY(0)'; $('lB').style.transform = 'translateY(0)'; later(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function add() {
+    $('act').disabled = true; ['A', 'B'].forEach(i => { $('d' + i).style.opacity = 1; $('d' + i).style.transform = 'translateY(0)'; }); let n = 0;
+    later(() => {
+      const iv = setInterval(() => {
+        [[110, '#b45309'], [290, '#2d7ff9']].forEach(([x, col]) => { const c = svgEl('circle', { cx: x, cy: 66, r: 3.2, fill: col, 'fill-opacity': .8 }); c.style.transition = 'cy .35s ease-in,opacity .3s'; $('drops').appendChild(c); requestAnimationFrame(() => c.setAttribute('cy', 116)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 300); }, 350); });
+        if (++n >= 6) { clearInterval(iv); ['A', 'B'].forEach(i => { $('d' + i).style.transform = 'translateY(-70px)'; }); later(() => { ['A', 'B'].forEach(i => { $('d' + i).style.opacity = 0; }); $('act').disabled = false; step = 2; ui(); }, 900); }
+      }, 320); to.push(iv);
+    }, 900);
+  }
+  function shake() {
+    $('act').disabled = true; ['A', 'B'].forEach(i => { $('g' + i).style.animation = 'shk .16s 10'; });
+    later(() => { if (w === 'h') { scum(); foam('A', 110, 4, 8); } else foam('A', 110, 24, 38); foam('B', 290, 24, 38); }, 500);
+    later(() => { ['A', 'B'].forEach(i => { $('g' + i).style.animation = ''; }); step = 3; ui(); $('act').disabled = false; }, 2900);
+  }
+  function reset(nw) {
+    to.forEach(c => { clearTimeout(c); clearInterval(c); }); to = []; w = nw; step = 0;
+    ['A', 'B'].forEach(i => { $('l' + i).style.transform = 'translateY(150px)'; $('s' + i).innerHTML = ''; $('f' + i).innerHTML = ''; $('g' + i).style.animation = ''; $('d' + i).style.opacity = 0; $('d' + i).style.transform = 'translateY(-70px)'; });
+    $('drops').innerHTML = ''; $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => { if (step === 3) reset(w === 'h' ? 's' : 'h'); else [fill, add, shake][step](); };
+  $('wc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.w !== w) reset(b.dataset.w); });
+  ui();
+})();
+</script></body></html>

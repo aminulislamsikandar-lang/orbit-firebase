@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Homologous Series 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="mols"></div><div class="chips" id="opts"></div>
+<p class="cap" id="cap"></p><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N } = K;
+  const TX = {
+    title: N('Homologous Series 3D (Alkanes)', 'সমগনীয় শ্ৰেণী (3D) · এলকেন'),
+    add: N('+ Add one −CH₂−', '+ এটা −CH₂− যোগ কৰক'), spin: N('Auto-spin', 'নিজে নিজে ঘূৰক'),
+    gen: N('General formula CₙH₂ₙ₊₂', 'সাধাৰণ সূত্ৰ CₙH₂ₙ₊₂'), mass: N('Mass', 'ভৰ'),
+    first: N('Methane is the first member. Press + to add a −CH₂− unit.', 'মিথেন প্ৰথম সদস্য। −CH₂− যোগ কৰিবলৈ + টিপক।'),
+    diff: N('The glowing −CH₂− unit was added: +1 C, +2 H, +14 u. The properties stay similar.', 'জ্বলি থকা −CH₂− অংশ যোগ হ’ল: +১ C, +২ H, +১৪ u। ধৰ্মবোৰ প্ৰায় একে থাকে।'),
+    drag: N('Drag to turn.', 'আঙুলিৰে ঘূৰাওক।')
+  };
+  const NAMES = [N('Methane', 'মিথেন'), N('Ethane', 'ইথেন'), N('Propane', 'প্ৰপেন'), N('Butane', 'বিউটেন'), N('Pentane', 'পেণ্টেন')];
+  const SUB = '₀₁₂₃₄₅₆₇₈₉', sub = n => String(n).split('').map(d => SUB[+d]).join('');
+  const formula = n => 'C' + (n > 1 ? sub(n) : '') + 'H' + sub(2 * n + 2);
+  const mass = n => 12 * n + (2 * n + 2);
+  const S = { n: 1, spin: !K.low, rx: .3, ry: .5, prev: 0 };
+  let T = null, root = null, glow = [], dragging = false;
+  $('ttl').textContent = t(TX.title);
+
+  function layout(n) {
+    const A = [], B = [], gl = [], P = .98, Y = .3;
+    if (n === 1) {
+      const c = .65; A.push(['C', 0, 0, 0], ['H', c, c, c], ['H', c, -c, -c], ['H', -c, c, -c], ['H', -c, -c, c]);
+      [1, 2, 3, 4].forEach(i => B.push([0, i])); return { A, B, gl: [0, 1, 2, 3, 4] };
+    }
+    for (let i = 0; i < n; i++) A.push(['C', (i - (n - 1) / 2) * P, i % 2 ? Y : -Y, 0]);
+    for (let i = 0; i < n - 1; i++) B.push([i, i + 1]);
+    for (let i = 0; i < n; i++) {
+      const s = i % 2 ? 1 : -1, x = A[i][1], y = A[i][2], hs = [[x, y + s * .45, .8], [x, y + s * .45, -.8]];
+      if (i === 0) hs.push([x - .72, y + s * .5, 0]);
+      if (i === n - 1) hs.push([x + .72, y + s * .5, 0]);
+      hs.forEach(h => { A.push(['H', h[0], h[1], h[2]]); B.push([i, A.length - 1]); if (i === n - 1) gl.push(A.length - 1); });
+      if (i === n - 1) gl.push(i);
+    }
+    return { A, B, gl };
+  }
+
+  function build() {
+    T.clear(); glow = []; const L = layout(S.n); root = new THREE.Group(); T.G.add(root);
+    const at = L.A.map((x, i) => {
+      const s = T.atom(x[0]); s.position.set(x[1], x[2], x[3]); root.add(s);
+      if (S.n > 1 && L.gl.indexOf(i) >= 0) { s.material = s.material.clone(); glow.push(s); }
+      return s.position;
+    });
+    L.B.forEach(([i, j]) => { const b = T.bond(); T.link(b, at[i], at[j], 1); root.add(b); });
+    root.rotation.set(S.rx, S.ry, 0);
+  }
+
+  function ui(full) {
+    const n = S.n;
+    $('eq').textContent = formula(n) + ' · ' + t(NAMES[n - 1]);
+    $('cnts').innerHTML = '<span class="ct ok">n = ' + n + '</span><span class="ct ok">' + K.esc(t(TX.mass)) + ' ' + mass(n) + ' u' + (n > 1 ? ' (+14)' : '') + '</span>';
+    $('cap').textContent = t(n === 1 ? TX.first : TX.diff);
+    $('leg').innerHTML = K.legend(['C', 'H']) + ' · ' + K.esc(t(TX.gen)) + ' · ' + K.esc(t(TX.drag));
+    if (full) {
+      $('mols').innerHTML = K.chips(NAMES.map((x, i) => [i + 1, formula(i + 1)]), n, 'n');
+      $('opts').innerHTML = '<button class="btn" data-o="add"' + (n >= 5 ? ' disabled' : '') + '>' + K.esc(t(TX.add)) + '</button><button class="chip" data-o="spin" aria-pressed="' + S.spin + '">' + K.esc(t(TX.spin)) + '</button>';
+    }
+  }
+  function setN(n) { S.n = Math.max(1, Math.min(5, n)); ui(true); build(); }
+
+  T = K.three($('cv'), {
+    vw: 7, vh: 3.4,
+    onfit: () => { if (T && !root) build(); },
+    frame(now, dt) {
+      if (!root) return;
+      if (S.spin && !dragging) root.rotation.y += dt * .6;
+      S.ry = root.rotation.y; const p = .5 + .5 * Math.sin(now / 1000 * 5);
+      glow.forEach(m => m.material.emissive.setRGB(.55 * p, .35 * p, 0));
+    }
+  });
+  const cv = $('cv'); let lx = 0, ly = 0; cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
+  cv.addEventListener('pointermove', e => { if (!dragging || !root) return; root.rotation.y += (e.clientX - lx) * .012; root.rotation.x += (e.clientY - ly) * .012; lx = e.clientX; ly = e.clientY; S.rx = root.rotation.x; });
+  const up = () => { dragging = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  $('mols').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setN(+b.dataset.n); });
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.o === 'add') setN(S.n + 1); else { S.spin = !S.spin; ui(true); }
+  });
+  ui(true); T.fit();
+})();
+</script>
+</body></html>
