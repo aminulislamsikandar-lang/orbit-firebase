@@ -45,7 +45,19 @@
     { t: 'lb', ic: '🔨', n: 'Hammer test: dhatu vs adhatu', d: 'Alag samples par hathoda maaro: kaun patla hota hai, kaun tootta hai.', e: 'Metals: malleable | non-metals: brittle', u: A + 'hammer-test.html' },
     { t: 'lb', ic: '🔌', n: 'Ionic compounds conduct karte hain?', d: 'Solid, solution aur molten NaCl ko circuit me test karo.', e: 'Free ions = current flows', u: A + 'ionic-conduction.html' }
   ];
-  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3 };
+  // Chapter 4: Carbon and its Compounds (built one prototype at a time)
+  const CH10_4 = [
+    { t: '3d', ic: '🔗', n: 'Covalent Bond 3D', d: 'Electron share hote dekho: H₂, O₂, N₂, CH₄, CO₂, ethane, ethene, ethyne.', e: 'C ke 4 bond · single, double, triple', u: A + 'covalent-bond.html' },
+    { t: '3d', ic: '🧬', n: 'Homologous Series 3D', d: 'Alkane me har baar ek −CH₂− judta dekho: CH₄ se pentane tak.', e: 'CₙH₂ₙ₊₂ · har step +14 u', u: A + 'homologous-series.html' },
+    { t: '3d', ic: '🔀', n: 'Isomers 3D', d: 'C₅H₁₂ ke 3 isomers: ek hi formula, alag structure, alag boiling point.', e: 'n-pentane · isopentane · neopentane', u: A + 'isomers.html' },
+    { t: '3d', ic: '🔥', n: 'Combustion 3D', d: 'CH₄ jalta dekho: bond tootte-bante hain. Poora dahan (neeli lau) aur adhoora dahan (kaala dhuan).', e: 'CH₄ + 2O₂ → CO₂ + 2H₂O', u: A + 'combustion.html' },
+    { t: '3d', ic: '🧼', n: 'Soap Micelle 3D', d: 'Soap ka head-tail dekho, phir micelle banke kapde se maila uthate hue.', e: 'hydrophilic head · hydrophobic tail', u: A + 'soap-micelle.html' },
+    { t: 'lb', ic: '🧪', n: 'Ethanol vs Ethanoic acid', d: 'Litmus aur NaHCO₃ se test karo: kaun sa acid hai? CO₂ se chuna paani doodhiya hota dekho.', e: 'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂', u: A + 'ethanol-acid.html' },
+    { t: 'lb', ic: '🫧', n: 'Soap vs Detergent (hard water)', d: 'Kathor paani me soap se scum banta hai, detergent se jhaag. Narm paani se bhi compare karo.', e: 'Soap + Ca²⁺/Mg²⁺ → scum', u: A + 'soap-detergent.html' },
+    { t: '3d', ic: '⚗️', n: 'Hydrogenation 3D', d: 'Ethene me H₂ judta dekho: double bond khulta hai, ethane banta hai (Ni catalyst).', e: 'C₂H₄ + H₂ → C₂H₆', u: A + 'hydrogenation.html' },
+    { t: 'lb', ic: '🍎', n: 'Esterification', d: 'Ethanol + ethanoic acid + H₂SO₄ ko garam karo, phir paani me daalkar meethi fal jaisi khushboo suno.', e: 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O', u: A + 'esterification.html' }
+  ];
+  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4 };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => { const u = g.orbitUser ? g.orbitUser() : null; return (u && u.uid) || ''; };

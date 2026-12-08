@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Hydrogenation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div><span class="pill ok" id="pill"></span><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, sm } = K;
+  const TX = {
+    title: N('Hydrogenation 3D', 'হাইড্ৰ’জেনেচন (3D)'),
+    pill: N('Unsaturated → Saturated', 'অসম্পৃক্ত → সম্পৃক্ত'),
+    c: [N('Ethene (unsaturated, has a C=C double bond) and hydrogen, with a nickel catalyst.', 'ইথিন (অসম্পৃক্ত, C=C দ্বি-বান্ধনি আছে) আৰু হাইড্ৰ’জেন, নিকেল প্ৰভাৱকৰ সৈতে।'),
+      N('The double bond opens up and H–H breaks (the Ni catalyst helps).', 'দ্বি-বান্ধনি খোল খায় আৰু H–H ভাঙে (Ni প্ৰভাৱকে সহায় কৰে)।'),
+      N('The hydrogen atoms move to the carbons.', 'হাইড্ৰ’জেন পৰমাণুবোৰ কাৰ্বনৰ ফাললৈ যায়।'),
+      N('New C–H bonds are forming.', 'নতুন C–H বন্ধন গঠন হৈ আছে।')],
+    done: N('Ethane (saturated, only single bonds). Vegetable oils are hydrogenated this way to make vegetable ghee.', 'ইথেন (সম্পৃক্ত, কেৱল একক বান্ধনি)। উদ্ভিজ্জ তেল এইদৰে হাইড্ৰ’জেনেচন কৰি বনস্পতি ঘী বনোৱা হয়।'),
+    ni: N('Ni catalyst', 'Ni প্ৰভাৱক')
+  };
+  /* atom: [element, start [x,y,z], end [x,y,z]]   bond: [i, j, order, mode]  mode: a = stays, a2 = double that becomes single, s = only before, e = only after */
+  const A = [
+    ['C', [-.68, .3, 0], [-.78, .3, 0]], ['C', [.68, .3, 0], [.78, .3, 0]],
+    ['H', [-1.25, 1.2, 0], [-1.2, 1.06, -.44]], ['H', [-1.25, -.6, 0], [-1.2, -.46, -.44]],
+    ['H', [1.25, 1.2, 0], [1.2, 1.06, -.44]], ['H', [1.25, -.6, 0], [1.2, -.46, -.44]],
+    ['H', [-.45, -1.35, 0], [-1.2, .3, .88]], ['H', [.45, -1.35, 0], [1.2, .3, .88]]
+  ];
+  const B = [[0, 1, 2, 'a2'], [0, 2, 1, 'a'], [0, 3, 1, 'a'], [1, 4, 1, 'a'], [1, 5, 1, 'a'], [6, 7, 1, 's'], [0, 6, 1, 'e'], [1, 7, 1, 'e']];
+  let p = 0, atoms = [], bonds = [];
+  $('ttl').textContent = t(TX.title); $('eq').textContent = 'C₂H₄ + H₂ → C₂H₆ (Ni)'; $('pill').textContent = t(TX.pill); $('leg').innerHTML = K.legend(['C', 'H']);
+  const T = K.three($('cv'), { vw: 8, vh: 4.6, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2100); } });
+  function pose() {
+    const m = sm((p - .3) / .4);
+    A.forEach((a, i) => atoms[i].position.set(a[1][0] + (a[2][0] - a[1][0]) * m, a[1][1] + (a[2][1] - a[1][1]) * m, a[1][2] + (a[2][2] - a[1][2]) * m));
+    bonds.forEach(b => {
+      const P = atoms[b.i].position, Q = atoms[b.j].position, d = Q.clone().sub(P), pr = new THREE.Vector3(-d.y, d.x, 0);
+      if (pr.lengthSq() > 1e-4) pr.normalize().multiplyScalar(.1); else pr.set(0, .1, 0);
+      const sOut = 1 - sm((p - .2) / .15), eIn = sm((p - .65) / .15);
+      b.ms.forEach((mm, k) => {
+        const o = pr.clone().multiplyScalar(k - (b.o - 1) / 2); let op = b.k === 's' ? sOut : b.k === 'e' ? eIn : 1; if (b.k === 'a2' && k === 1) op = sOut;
+        T.link(mm, P.clone().add(o), Q.clone().add(o), op); mm.scale.x = mm.scale.z = b.o > 1 ? .7 : 1;
+      });
+    });
+    $('cap').textContent = p >= .8 ? t(TX.done) : t(TX.c[p < .2 ? 0 : p < .35 ? 1 : p < .65 ? 2 : 3]);
+  }
+  const P = K.player({ button: 'play', dur: 8, set(v) { p = v; pose(); } });
+  function label(text) {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 80; const x = c.getContext('2d');
+    x.font = 'bold 44px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 160, 42); x.fillStyle = '#15204a'; x.fillText(text, 160, 42);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(2.4, .6, 1); return s;
+  }
+  A.forEach(a => { const m = T.atom(a[0]); T.G.add(m); atoms.push(m); });
+  B.forEach(b => { const ms = []; for (let k = 0; k < b[2]; k++) { const m = T.bond(); T.G.add(m); ms.push(m); } bonds.push({ ms, i: b[0], j: b[1], o: b[2], k: b[3] }); });
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(6.6, .14, 1.8), new THREE.MeshStandardMaterial({ color: 0x8a94a6, metalness: .5, roughness: .4 })); slab.position.y = -1.95; T.G.add(slab);
+  const lb = label(t(TX.ni)); lb.position.set(2.2, -1.55, .5); T.G.add(lb);
+  P.set(0); P.label();
+})();
+</script>
+</body></html>
