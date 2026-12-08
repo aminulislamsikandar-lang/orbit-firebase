@@ -19,6 +19,9 @@ ok(Object.keys(CAT.classes).every(o => CAT.orgIds().includes(o)), 'every org wit
 // 2. validLock
 ok(CAT.validLock({ org: 'seba', cls: 10, med: 'Assamese' }), 'valid lock');
 ok(!CAT.validLock({ org: 'seba', cls: 6, med: 'Assamese' }), 'class not offered by that org');
+ok(CAT.validLock({ org: 'adre', cls: 19, med: 'Bengali' }), 'ADRE lock (Exam, Bengali) is valid');
+ok(!CAT.validLock({ org: 'seba', cls: 10, med: 'Bengali' }), 'Bengali only for ADRE');
+{ const r = read('firestore.rules'); ok(/org == 'adre'[\s\S]{0,160}cls == 19[\s\S]{0,120}'Bengali'/.test(r), 'firestore.rules lets ADRE save class 19 and Bengali'); }
 ok(!CAT.validLock({ org: 'nope', cls: 10, med: 'English' }), 'unknown org');
 ok(!CAT.validLock({ org: 'seba', cls: '10', med: 'English' }), 'class must be a number');
 ok(!CAT.validLock({ org: 'seba', cls: 10, med: 'Hindi' }), 'unknown medium');
