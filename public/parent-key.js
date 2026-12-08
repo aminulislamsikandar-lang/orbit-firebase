@@ -22,7 +22,7 @@
     bad_format: 'Ye key sahi nahi lag rahi. Poori key copy karke paste karein (beech mein space nahi hona chahiye).',
     invalid: 'Google ne ye key accept nahi ki. Naya key banakar try karein.',
     quota: 'Is key ki aaj ki free limit khatam ho gayi hai. Kal dobara chalega.',
-    busy: 'Google abhi busy hai. 1-2 minute baad "Test key" dobara dabayein.',
+    busy: 'Google abhi busy hai, key theek lag rahi hai. 1-2 minute baad dobara try karein.',
     net: 'Internet nahi hai. Net chalu karke dobara try karein.',
     login: 'Pehle bacche ke account se log in karein.',
     consent: 'Parent ki haan save nahi ho paayi. Internet check karke dobara try karein. Key save nahi hui.',
@@ -158,7 +158,7 @@
         const r = await PK.withRelay(() => g.fetch((g.ORBIT_API || '') + '/api/byok/test', { method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, 'X-User-Key': key }, body: '{}' }), [key]);
         const j = await r.json().catch(() => ({}));
-        return r.ok ? { ok: true, msg: 'Key sahi hai. Ab Orbit mein AI check chalega.' } : { ok: false, msg: ERR[j.code] || ERR.busy };
+        return r.ok ? { ok: true, msg: 'Key sahi hai. Ab Orbit mein AI check chalega.' } : { ok: false, busy: !ERR[j.code] || j.code === 'busy', msg: ERR[j.code] || ERR.busy };
       } catch (e) { return { ok: false, msg: ERR.net }; }
     },
 
@@ -271,11 +271,11 @@
     if (!PK.canAdd()) return say(PK.limitMsg(), true);
     say('Check ho raha hai…', false, true);
     const t = await PK.test(k);
-    if (!t.ok) return say(t.msg, true);
+    if (!t.ok && !t.busy) return say(t.msg, true);   // busy = Google overloaded, the key itself is fine: still connect it
     try { await PK.saveConsent(); } catch (e) { return say(ERR.consent, true); }   // consent first: no record, no key
     try { PK.add(k, s.remember); } catch (e) { return say(e.message, true); }
     Object.assign(s, { key: '', adding: false, consent: false, show: false });
-    say('Gemini connect ho gaya ✓', false);
+    say(t.ok ? 'Gemini connect ho gaya ✓' : 'Gemini connect ho gaya ✓ (Google abhi busy tha, key test nahi ho paayi. Thodi der baad AI chalega.)', false);
   }
 
   g.document.addEventListener('click', e => {
