@@ -12,8 +12,12 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid && (
         (request.resource.data.keys().hasOnly(['org', 'cls', 'med', 'at'])
           && request.resource.data.org in ['seba', 'cbse', 'ajb', 'nashib', 'popular', 'halimon', 'adarsha', 'adre']
-          && request.resource.data.cls is int && request.resource.data.cls >= 1 && request.resource.data.cls <= 12
-          && request.resource.data.med in ['Assamese', 'English']
+          && ((request.resource.data.org != 'adre'
+                && request.resource.data.cls is int && request.resource.data.cls >= 1 && request.resource.data.cls <= 12
+                && request.resource.data.med in ['Assamese', 'English'])
+              || (request.resource.data.org == 'adre'   // ADRE exam course: pseudo class 19, also in Bengali
+                && request.resource.data.cls == 19
+                && request.resource.data.med in ['Assamese', 'English', 'Bengali']))
           && request.resource.data.at is number)
         || (request.resource.data.keys().hasOnly(['own', 'at'])   // "my school or college is not in the list": the student adds their own courses
           && request.resource.data.own == true
