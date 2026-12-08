@@ -75,7 +75,7 @@ const allLogs = () => state.logs.join('\n');
   t('picture topic gets the student\'s key (and no longer needs a shared key when there is one)', /pictureTopic\(hit, id, userKeyOf\(req\)\)/.test(src) && /if \(!KEY && !userKey\) return ''/.test(src));
   t('video translation (as/bn) is paid with the same key', (src.match(/userKeyOf\(req\)\)/g) || []).length >= 4 && /mvTranslateCall\(src, budgetMs, userKey\)/.test(src) && /\.\.\.\(userKey \? \{ userKey \} : \{\}\)/.test(src));
   t('admin translate route is NOT paid with a student key (admin uses the shared keys)', (h => !/userKey/.test(h))(cut("app.post('/api/mathvideo/translate'", '// ---- Get Video: student pastes')));
-  t('key test route: a key Google refuses (401 / 400 / 403) is reported as "invalid"', /s === 400 \|\| s === 401 \|\| s === 403\) \? 'invalid'/.test(src));
+  t('key test route: only a dead key (gemini() status 401) is "invalid"; 400 / 500 / 503 / 504 are "busy" (the key itself is fine)', /code: s === 401 \? 'invalid' : s === 429 \? 'quota' : 'busy'/.test(src) && !/s === 400 \|\| s === 401 \|\| s === 403\) \? 'invalid'/.test(src));
 
   // ---- daily video limit ----
   for (const [name, from, to] of [['maths', "app.post('/api/mathvideo/generate'", "app.post('/api/sciencevideo/generate'"], ['science', "app.post('/api/sciencevideo/generate'", 'const PORT']]) {

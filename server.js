@@ -816,7 +816,9 @@ app.post('/api/byok/test', async (req, res) => {
   const r = await gemini('Reply with the single word OK.', 'ping', { userKey: k, relayUid: req.user && req.user.uid, maxTokens: 8, budgetMs: 25000, models: MODELS.slice(0, 3) });
   if (r.text) return res.json({ ok: true });
   const s = r.status;
-  res.status(s === 429 ? 429 : 400).json({ code: (s === 400 || s === 401 || s === 403) ? 'invalid' : s === 429 ? 'quota' : 'busy' });
+  // Only a dead key is "invalid": gemini() returns 401 for that (API_KEY_INVALID / 401 / 403 on the student's own key).
+  // A plain 400 can come from one model or the server's region, 500/503/504 mean Google is busy: the key itself is fine, so say "busy".
+  res.status(s === 429 ? 429 : 400).json({ code: s === 401 ? 'invalid' : s === 429 ? 'quota' : 'busy' });
 });
 app.get('/api/recall/quota', async (req, res) => res.json({ left: await freeLeft(req.user.uid) }));
 
