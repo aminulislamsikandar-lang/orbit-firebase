@@ -359,7 +359,7 @@ function showWelcome(){
 
 /* ---------- tutor prompt (English) ---------- */
 // A question opened from the 3-dot menu "Esperto" in the app (sessionStorage 'orbit-espq', written by index.html): Esperto skips the greeting and talks about it.
-let ESPQ=null;
+let ESPQ=null,autoStarted=false,needTap=false;
 try{const j=JSON.parse(sessionStorage.getItem('orbit-espq')||'null');if(j&&j.text&&Date.now()-(+j.ts||0)<30*60000)ESPQ={text:String(j.text).slice(0,1500),label:String(j.label||'').slice(0,20),course:String(j.course||'').slice(0,80)}}catch(e){}
 function questionLines(){
   if(!ESPQ)return [];
@@ -459,6 +459,9 @@ async function startSession(){
   if(!inCtx||!outCtx){return}   // the student pressed stop while the permission box was open
   try{await inCtx.resume();await outCtx.resume()}catch(e){}
   console.log('[esperto] audio contexts',inCtx.state,outCtx.state);
+  // Started by itself from the app menu (no tap inside this page): if the browser kept the audio paused, the next tap on the mic button wakes it instead of ending the session.
+  needTap=autoStarted&&(inCtx.state!=='running'||outCtx.state!=='running');
+  if(needTap)setStatus('Esperto ko sunne ke liye mic button ek baar dabao');
   analyser=outCtx.createAnalyser();analyser.fftSize=512;analyserBuf=new Uint8Array(analyser.fftSize);
   analyser.connect(outCtx.destination);
 
@@ -577,7 +580,10 @@ function updateMicUI(){
   micBtn.classList.toggle('on',connected);
   setIcon(micIcon,(connected||connecting)?ICON_STOP:ICON_MIC);
 }
-micBtn.onclick=()=>{ if(connected||connecting)endSession(); else startSession() };
+micBtn.onclick=()=>{ if(needTap){needTap=false;try{inCtx&&inCtx.resume();outCtx&&outCtx.resume()}catch(e){}return}
+  if(connected||connecting)endSession(); else startSession() };
+// Opened from the 3-dot menu "Esperto": start talking about the question by itself (the student already tapped in the app).
+if(ESPQ){autoStarted=true;setTimeout(()=>{if(!connected&&!connecting)startSession()},500)}
 showWelcome();
 
 /* ---------- usage cap, mute, board, photo ---------- */
