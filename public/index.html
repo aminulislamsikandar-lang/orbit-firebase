@@ -302,6 +302,7 @@ const I={
  close:ic('<path d="M6 6l12 12"/><path d="M18 6L6 18"/>'),
  mentor:ic('<path d="M4 5h16v11H9l-5 4z"/>'),
  home:ic('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
+ chat:ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>'),
  pin:ic('<line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24z"/>'),
  pyq:ic('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>'),
  pass:ic('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
@@ -820,7 +821,7 @@ function tblHTML(q){
 }
 function qHTML(q){
  const a=ANS[q.id]||{},txt=srcText(q.id),has=!!a.text,open=has&&!!OPEN[q.id],qm=!!ui(q.id).qm;
- return `<div class="card q ${has?'can':''}" data-qid="${q.id}"><button class="ic qdots ${has?'':'nochev'}" data-act="qm" data-id="${q.id}" aria-haspopup="menu" aria-expanded="${!!qm}" title="Aur options" aria-label="Question options">${I.more}</button>${qm?`<div class="qmenu" role="menu">${READY.ids[q.id]&&!has&&!a.loading?`<button class="qmi" role="menuitem" data-act="qready" data-id="${q.id}">${I.ready}<span>Ready answer</span></button>`:''}<button class="qmi" role="menuitem" data-act="pin" data-id="${q.id}">${I.pin}<span>${isPinned(q.id)?'Pin hatao':'Pin karo'}</span></button><button class="qmi" role="menuitem" data-act="qtr" data-id="${q.id}">${I.tr}<span>${ui(q.id).qt?'Translation chhupao':'Translate question'}</span></button><button class="qmi" role="menuitem" data-act="qcp" data-id="${q.id}">${ui(q.id).qcp==='ok'?I.ok:I.cp}<span>${ui(q.id).qcp==='ok'?'Copy ho gaya':ui(q.id).qcp==='err'?'Copy nahi hua':'Copy question'}</span></button>${readyShareItem(q.id)}${window.ACHECK?ACHECK.menuItem(q.id):''}${qvMenuVideos(q.id)}${qvMenuItem(q.id)}<button class="qmi" role="menuitem" data-act="qrep" data-id="${q.id}">${I.flag}<span>${esc(L4({hing:'Galti report karo',en:'Report a mistake',as:'ভুল জনাওক',bn:'ভুল জানাও'}))}</span></button></div>`:''}<div class="qb" ${has?`role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(q.label||('Q'+q.no+'.'))} Answer ${open?'chhupao':'dikhao'}"`:''}><div class="qbody"><div class="qn">${esc(q.label||('Q'+q.no+'.'))}${isPinned(q.id)?`<span class="pmark" title="Pinned" role="img" aria-label="Pinned">${I.pin}</span>`:''}</div>${q.text?`<p dir="auto">${esc(q.text)}</p>`:''}
+ return `<div class="card q ${has?'can':''}" data-qid="${q.id}"><button class="ic qdots ${has?'':'nochev'}" data-act="qm" data-id="${q.id}" aria-haspopup="menu" aria-expanded="${!!qm}" title="Aur options" aria-label="Question options">${I.more}</button>${qm?`<div class="qmenu" role="menu">${READY.ids[q.id]&&!has&&!a.loading?`<button class="qmi" role="menuitem" data-act="qready" data-id="${q.id}">${I.ready}<span>Ready answer</span></button>`:''}<button class="qmi" role="menuitem" data-act="pin" data-id="${q.id}">${I.pin}<span>${isPinned(q.id)?'Pin hatao':'Pin karo'}</span></button><button class="qmi" role="menuitem" data-act="qchat" data-id="${q.id}">${I.chat}<span>Chat</span></button><button class="qmi" role="menuitem" data-act="qesp" data-id="${q.id}">${I.ai}<span>Esperto</span></button><button class="qmi" role="menuitem" data-act="qtr" data-id="${q.id}">${I.tr}<span>${ui(q.id).qt?'Translation chhupao':'Translate question'}</span></button><button class="qmi" role="menuitem" data-act="qcp" data-id="${q.id}">${ui(q.id).qcp==='ok'?I.ok:I.cp}<span>${ui(q.id).qcp==='ok'?'Copy ho gaya':ui(q.id).qcp==='err'?'Copy nahi hua':'Copy question'}</span></button>${readyShareItem(q.id)}${window.ACHECK?ACHECK.menuItem(q.id):''}${qvMenuVideos(q.id)}${qvMenuItem(q.id)}<button class="qmi" role="menuitem" data-act="qrep" data-id="${q.id}">${I.flag}<span>${esc(L4({hing:'Galti report karo',en:'Report a mistake',as:'ভুল জনাওক',bn:'ভুল জানাও'}))}</span></button></div>`:''}<div class="qb" ${has?`role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(q.label||('Q'+q.no+'.'))} Answer ${open?'chhupao':'dikhao'}"`:''}><div class="qbody"><div class="qn">${esc(q.label||('Q'+q.no+'.'))}${isPinned(q.id)?`<span class="pmark" title="Pinned" role="img" aria-label="Pinned">${I.pin}</span>`:''}</div>${q.text?`<p dir="auto">${esc(q.text)}</p>`:''}
  ${tblHTML(q)}${figHTML(q.fig)}
  ${(q.parts||[]).map((p,i)=>`<p class="pt" dir="auto">${esc(p)}</p>${figHTML(q.figs&&q.figs[i])}`).join('')}
  ${(q.options||[]).map(p=>`<p class="pt" dir="auto">${esc(p)}</p>`).join('')}</div>${has?`<span class="chev ${open?'open':''}">${I.chev}</span>`:''}</div>
@@ -1654,6 +1655,19 @@ function reportCtx(id){const q=qFor(id)||{},c=courseOfId(id);
  return {qid:id,question:[q.text].concat(q.parts||[]).filter(Boolean).join(' '),answer:plain(srcText(id)),course:c?cLabel(c):'',lang:dLang(id)||'en'}}
 // Task 54: true while any answer is being read aloud (the cartoon face follows it).
 const anySay=()=>{for(const k in UI)if(UI[k]&&UI[k].say)return true;return false};
+// 3-dot menu "Chat": the question goes into the bottom chatbox (not drawn on screen); "Esperto": the Esperto page opens and talks about this question, no greeting.
+function qChatText(id){const q=qFor(id);return q?{q,text:qSrc(q),label:q.label||('Q'+q.no)}:null}
+function qChat(id){
+ const u=ui(id),o=qChatText(id);u.qm=false;
+ if(o&&o.text&&window.PROMPTBOX&&PROMPTBOX.attachQuestion)PROMPTBOX.attachQuestion({text:o.text,label:o.label});
+ draw();
+}
+function qEsperto(id){
+ const u=ui(id),o=qChatText(id),c=courseOfId(id);u.qm=false;
+ if(!o||!o.text){draw();return}
+ try{sessionStorage.setItem('orbit-espq',JSON.stringify({text:o.text.slice(0,1500),label:String(o.label).slice(0,20),course:c?cLabel(c):'',ts:Date.now()}))}catch(e){}
+ go('esperto');
+}
 async function qCopy(id){
  const u=ui(id),q=qFor(id);let txt=q?qSrc(q):'';
  // Maths questions carry their textbook id as invisible characters in front of the text. Get Video cuts it out again and the admin form fills Exercise / Question from it.
@@ -1759,7 +1773,7 @@ document.addEventListener('click',e=>{
  else if(act==='lstr'){const x=curCh();if(x)lessonTr(x.c,x.ch,+b.dataset.p)}
  else if(act==='lsall'){const x=curCh();if(x)lessonAll(x.c,x.ch)}
  else if(act==='rul'){const x=curCh();if(x)rulesGo(x.c,x.ch,+b.dataset.si)}
- else if(act==='nav')go(b.dataset.v);
+ else if(act==='nav'){if(b.dataset.v==='esperto'){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}go(b.dataset.v)}
  else if(act==='sgrp')toggleGroup(b.dataset.g);
  else if(act==='pvopen')openPV(id);
  else if(act==='vpage')openVideoPage(id);
@@ -1774,6 +1788,8 @@ document.addEventListener('click',e=>{
  else if(act==='qm'){const u=ui(id),was=u.qm;for(const k in UI)UI[k].qm=false;u.qm=!was;draw()}
  else if(act==='qtr'){const u=ui(id);if(u.qt){u.qt=null;u.qm=false;draw()}else qTr(id,dLang(id))}
  else if(act==='qcp')qCopy(id);
+ else if(act==='qchat')qChat(id);
+ else if(act==='qesp')qEsperto(id);
  else if(act==='qready'){ui(id).qm=false;ask(id,false,true)}
  else if(act==='qshare'){ui(id).qm=false;shareReady(id)}
  else if(act==='qunshare'){ui(id).qm=false;shareReady(id,true)}

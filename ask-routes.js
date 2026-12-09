@@ -40,16 +40,16 @@ function mount(app, d) {
 
   app.post('/api/ask', async (req, res) => {
     try {
-      const b = req.body || {}, text = A.cleanText(b.text), doc = A.cleanDoc(b.doc), files = A.validFiles(b.files);
+      const b = req.body || {}, text = A.cleanText(b.text), doc = A.cleanDoc(b.doc), qctx = A.cleanQctx(b.qctx), files = A.validFiles(b.files);
       if (files === null) return res.status(400).json({ error: 'Photo ya PDF sahi nahi hai. jpg, png ya PDF lo, 2 se zyada nahi.' });
       if (text.length < 2 && !files.length && !doc) return res.status(400).json({ error: 'Pehle apna sawal likho.' });
       const g = await gate(req, res, 'ask'); if (!g) return;
-      const ctx = await contextOf(req, b), plain = !files.length && !doc && !g.uk, key = A.cacheKey('ask', ctx, text);
+      const ctx = await contextOf(req, b), plain = !files.length && !doc && !qctx && !g.uk, key = A.cacheKey('ask', ctx, text);
       const hit = plain ? cget(key) : null;
       if (hit) return res.json({ answer: hit, left: await quotas.ask.left(g.uid) });
       if (!g.uk && !(await quotas.ask.take(g.uid))) return limitReply(res, 'ask');
       const back = () => { if (!g.uk) Promise.resolve(quotas.ask.refund(g.uid)).catch(() => {}); };
-      const r = await geminiFor(req, A.ASK_SYSTEM, A.buildAskPrompt({ text, doc, ctx, hasFiles: files.length > 0 }),
+      const r = await geminiFor(req, A.ASK_SYSTEM, A.buildAskPrompt({ text, doc, ctx, qctx, hasFiles: files.length > 0 }),
         { json: true, temperature: 0.3, maxTokens: 1800, images: files, ...(files.length ? { fallback: [] } : {}), reqMs: 30000, budgetMs: 55000 });
       if (!r.text) { back(); return res.status(502).json({ error: failMsgFor(req, r.status) }); }
       const out = A.parseAsk(r.text);

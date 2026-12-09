@@ -6,6 +6,7 @@ const G = require('./video-guard-core');
 // Nothing the student types is trusted: text is cleaned and cut, files are checked, and the AI's video JSON is rebuilt field by field below
 // (colours, numbers, text length, item count), so a wrong or hostile answer can never put markup or a script into the page.
 const MAX_TEXT = 600;            // characters of the question
+const MAX_QCTX = 1500;           // characters of the textbook question attached from the 3-dot menu "Chat"
 const MAX_DOC = 12000;           // characters of an attached text file (.txt .json .html .svg .md)
 const MAX_FILES = 2;             // photos / PDFs per question
 const MAX_FILE_B64 = 3000000;    // one file, base64 (the app shrinks photos to about 0.4 MB first)
@@ -16,6 +17,7 @@ const strip = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000
 const clean = (s, n) => strip(s).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
 const cleanText = raw => clean(raw, MAX_TEXT);
 const cleanDoc = raw => clean(raw, MAX_DOC);
+const cleanQctx = raw => clean(raw, MAX_QCTX);
 
 // Attached photos / PDFs -> [{mime, data}] (at most MAX_FILES); null when one of them is not acceptable.
 function validFiles(list) {
@@ -53,8 +55,9 @@ function contextLines({ cls, subject, medium, chapter, notes } = {}) {
   return l;
 }
 
-function buildAskPrompt({ text, doc, ctx, hasFiles }) {
+function buildAskPrompt({ text, doc, ctx, hasFiles, qctx }) {
   const p = contextLines(ctx);
+  if (qctx) p.push('The student opened this textbook question and is asking about it. The student text below is a doubt about this question:\n"""\n' + qctx + '\n"""');
   if (hasFiles) p.push('(The student attached a photo or PDF: read it and answer from it.)');
   if (doc) p.push('Attached file text:\n"""\n' + doc + '\n"""');
   p.push('Student question: ' + (text || '(see the attachment)'));
@@ -179,4 +182,4 @@ function parseAnime(text) {
   return video ? { video } : null;
 }
 
-module.exports = { MAX_TEXT, MAX_DOC, MAX_FILES, FILE_MIMES, cleanText, cleanDoc, validFiles, ASK_SYSTEM, buildAskPrompt, parseAsk, cacheKey, normQ, ANIME_SYSTEM, buildAnimePrompt, parseAnime, sanitizeVideo, parseVideo, checkVideo: (video, topic) => G.check(video, topic), readable, contextLines };
+module.exports = { MAX_TEXT, MAX_QCTX, MAX_DOC, cleanQctx, MAX_FILES, FILE_MIMES, cleanText, cleanDoc, validFiles, ASK_SYSTEM, buildAskPrompt, parseAsk, cacheKey, normQ, ANIME_SYSTEM, buildAnimePrompt, parseAnime, sanitizeVideo, parseVideo, checkVideo: (video, topic) => G.check(video, topic), readable, contextLines };

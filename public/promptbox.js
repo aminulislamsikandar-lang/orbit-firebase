@@ -108,7 +108,7 @@ body.pbx-on #app{padding-bottom:120px}
   }
 
   // ------------------------------------------------------------------ state
-  const S = { anime: false, menu: false, text: '', att: [], busy: false, res: null, copied: false, hits: [] };
+  const S = { anime: false, menu: false, text: '', att: [], busy: false, res: null, copied: false, hits: [], qctx: '', qlabel: '', qch: null };
   let root, ta, sendB, sheetEl, popEl, filesEl, fimg, fdoc, vid = null, vp = { i: 0, on: true, t: 0 };
 
   // Where the box is allowed: a logged-in student with a normal course, on the home / course / chapter pages. Never in kid mode or other screens.
@@ -284,7 +284,17 @@ body.pbx-on #app{padding-bottom:120px}
       drawStage(); tick();
     }
   }
-  function closeSheet() { S.res = null; vid = null; drawSheet(); }
+  function closeSheet() { S.res = null; vid = null; dropQ(); drawSheet(); }
+  // The textbook question attached from the 3-dot menu "Chat": it goes with every ask until the sheet is closed, another question is attached or the chapter changes. It is not drawn on screen.
+  function dropQ() { if (!S.qctx) return; S.qctx = ''; S.qlabel = ''; S.qch = null; if (ta) ta.removeAttribute('placeholder'); }
+  function attachQuestion(o) {
+    const t = String((o && o.text) || '').trim(); if (!t) return false;
+    S.qctx = t.slice(0, 1500); S.qlabel = String((o && o.label) || '').slice(0, 20);
+    S.qch = (typeof NAV !== 'undefined' && NAV) ? NAV.ch : null;
+    S.res = null; vid = null; drawSheet();
+    if (ta) { ta.setAttribute('placeholder', (S.qlabel ? S.qlabel + ' ke baare mein ' : '') + 'poochho...'); try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }
+    return true;
+  }
   function drawFiles() {
     filesEl.hidden = !S.att.length; clear(filesEl);
     S.att.forEach((a, i) => filesEl.appendChild(el('span', { class: 'pbx-chip' }, [el('span', { text: a.name }), btn('rmf', a.name + ' hatao', '', [icon('close')], { 'data-i': i })])));
@@ -327,6 +337,7 @@ body.pbx-on #app{padding-bottom:120px}
     S.busy = true; S.menu = false; S.hits = []; S.res = { kind: 'loading', q: text || att.map(a => a.name).join(', '), anime }; drawPop(); drawSheet();
     setText(''); S.att = []; drawFiles();
     const body = { text, ...context() };
+    if (S.qctx && !anime) body.qctx = S.qctx;
     try {
       let r;
       if (anime) r = await g.api('/api/anime', body);
@@ -394,6 +405,7 @@ body.pbx-on #app{padding-bottom:120px}
     if (!root) return;
     const on = allowed();
     root.hidden = !on; doc.body.classList.toggle('pbx-on', on);
+    if (S.qctx && (!on || (typeof NAV !== 'undefined' && NAV && NAV.ch !== S.qch))) dropQ();
   }
   function start() {
     build(); sync();
@@ -402,5 +414,5 @@ body.pbx-on #app{padding-bottom:120px}
     g.addEventListener('popstate', () => g.setTimeout(sync, 0));
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
-  g.PROMPTBOX = { sync, search, state: S, _t: { allowed, context } };
+  g.PROMPTBOX = { sync, search, attachQuestion, state: S, _t: { allowed, context } };
 })(window);
