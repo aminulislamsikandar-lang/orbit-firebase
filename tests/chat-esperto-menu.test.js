@@ -40,5 +40,11 @@ t('Esperto is told not to greet and starts on the question', /Do NOT greet and d
 t('no wave, and the stored question is removed once connected', /waveUntil=ESPQ\?0:/.test(es) && /if\(ESPQ\)\{try\{sessionStorage\.removeItem\('orbit-espq'\)/.test(es));
 t('without a question the greeting is unchanged', /Greet the student in two short sentences\. Say you are Esperto/.test(es));
 
+// the app shell must be refreshed (sw.js is stale-while-revalidate: without a new version the old esperto.html / index.html open first)
+const sw = R('public/sw.js');
+t('sw.js shell version is bumped (v160 or newer)', (+(/orbit-shell-v(\d+)/.exec(sw) || [])[1]) >= 160);
+t('Esperto starts by itself when opened with a question', /if\(ESPQ\)\{autoStarted=true;setTimeout\(\(\)=>\{if\(!connected&&!connecting\)startSession\(\)\},500\)\}/.test(es));
+t('a paused audio context after the auto start is woken by one mic tap (does not end the session)', /needTap=autoStarted&&/.test(es) && /if\(needTap\)\{needTap=false;/.test(es));
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
