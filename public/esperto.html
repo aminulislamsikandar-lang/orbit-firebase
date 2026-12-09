@@ -358,6 +358,16 @@ function showWelcome(){
 ['selClass','selSubject'].forEach(id=>$(id).addEventListener('change',showWelcome));
 
 /* ---------- tutor prompt (English) ---------- */
+// A question opened from the 3-dot menu "Esperto" in the app (sessionStorage 'orbit-espq', written by index.html): Esperto skips the greeting and talks about it.
+let ESPQ=null;
+try{const j=JSON.parse(sessionStorage.getItem('orbit-espq')||'null');if(j&&j.text&&Date.now()-(+j.ts||0)<30*60000)ESPQ={text:String(j.text).slice(0,1500),label:String(j.label||'').slice(0,20),course:String(j.course||'').slice(0,80)}}catch(e){}
+function questionLines(){
+  if(!ESPQ)return [];
+  return [
+    'The student opened you from this textbook question in the Orbit app'+(ESPQ.label||ESPQ.course?(' ('+[ESPQ.label,ESPQ.course].filter(Boolean).join(', ')+')'):'')+':\n"""\n'+ESPQ.text+'\n"""',
+    'Do NOT greet and do NOT introduce yourself. Start speaking right away about this exact question: say in one short sentence which question you are looking at, then give the first small hint or ask one small guiding question about its first part. Guide step by step, hints before answers; give the full answer only if the student is stuck or asks again. Stay on this question until the student asks for something else.'
+  ];
+}
 function buildPrompt(){
   const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra',''),pack=findPack();
   const langRule=lang==='auto'
@@ -368,6 +378,7 @@ function buildPrompt(){
       'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a '+(pack.generic?'school':'young school')+' student.',
       pack.prompt(studentName(pack)),
       pack.generic?langRule:'',
+      ...questionLines(),
       'Use the show_on_board tool to show key words and answer points while you talk.',
       'If the student shares a photo, read the question in it and guide her step by step.',
       'Politely refuse unsafe, adult or off-topic requests and bring the student back to the lesson.',
@@ -379,6 +390,7 @@ function buildPrompt(){
     'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a school student.',
     'Student: Class '+cls+', subject '+sub+', Assam board (SEBA) syllabus.',
     langRule,
+    ...questionLines(),
     'Teaching style: explain step by step in 3 to 5 short spoken sentences, then check understanding with one small question.',
     'For homework or sums, give a hint first. Give the full solution only when the student is stuck or asks again.',
     'Use simple words and everyday examples. Never read out long lists or symbols; say maths in spoken words.',
@@ -485,8 +497,8 @@ async function startSession(){
     if(msg.setupComplete){
       connected=true;connecting=false;sessionStart=Date.now();updateMicUI();
       endAt=Date.now()+Math.min((+store.get('mins','10'))*60000,remainingMs());startTimer();
-      waveUntil=performance.now()+2600;awaitGreeting=true;greetAt=performance.now();
-      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}))}
+      waveUntil=ESPQ?0:performance.now()+2600;awaitGreeting=true;greetAt=performance.now();
+      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:ESPQ?'Start now. Do not greet. Begin directly with the textbook question you were given.':pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}));if(ESPQ){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}}
       return;
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
