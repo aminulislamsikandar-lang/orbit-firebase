@@ -1,7 +1,7 @@
 // Orbit service worker: keeps the app page, its scripts and the question lists so chapters open offline.
 // API calls (/api/*) are never cached here; answers are stored by the page itself.
 // robots.txt, sitemap.xml and the Google verification file are NOT touched: they always go to the server.
-const SHELL = 'orbit-shell-v160';
+const SHELL = 'orbit-shell-v161';
 const FONTS = 'orbit-fonts-v1';
 const ASSETS = 'orbit-assets-v1';
 const LVIDEOS = 'orbit-lvideos-v1';   // lesson videos a student has watched (filled by public/lessonvideos.js, never cleared on an app update)
@@ -52,6 +52,19 @@ self.addEventListener('activate', e => {
   );
 });
 
+// esperto.html is network-first: a new deploy opens on the very first visit instead of the old saved copy (falls back to the saved copy offline).
+async function networkFirst(cacheName, key, request) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetch(request);
+    if (res && res.ok) cache.put(key, res.clone());
+    return res;
+  } catch (err) {
+    const hit = await cache.match(key);
+    return hit || Response.error();
+  }
+}
+
 async function staleWhileRevalidate(cacheName, key, request) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(key);
@@ -76,6 +89,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(staleWhileRevalidate(FONTS, r, r));
   } else if (same && AUDIO_LAZY.has(u.pathname)) {
     e.respondWith(lazyAudio(e, u.pathname));
+  } else if (same && u.pathname === '/esperto.html') {
+    e.respondWith(networkFirst(ASSETS, u.pathname, r));
   } else if (same && CORE_SET.has(u.pathname)) {
     // Ignore any ?query so /questions.json?x=1 and /questions.json share one saved copy.
     e.respondWith(staleWhileRevalidate(ASSETS, u.pathname, r));
