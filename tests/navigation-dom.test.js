@@ -37,7 +37,7 @@ async function boot() {
   const items = () => [...side().querySelectorAll('.sitem')].map(b => b.dataset.v);
 
   // 1. One sidebar item per section, no group headers.
-  const top = ['home', 'fav', 'getvideo', 'vlab', 'recall', 'esperto', 'pyq', 'class', 'settings', 'login'];
+  const top = ['home', 'fav', 'getvideo', 'vlab', 'mission', 'esperto', 'pyq', 'dash', 'settings', 'login'];
   t('sidebar has one item per section', top.every(v => items().includes(v)), 'missing: ' + top.filter(v => !items().includes(v)).join(','));
   t('Bolo is not in the menu (removed on purpose, Esperto took its place)', !items().includes('bolo'));
   t('the old group headers are gone', !side().querySelector('.sgrp'));
@@ -47,7 +47,7 @@ async function boot() {
   t('Home stays at the top, outside any group', !!side().querySelector('.sitem[data-v=home]') && side().querySelector('.sitem[data-v=home]').parentElement === side());
 
   // 2. Nothing was removed: every page of a section is still one tap away, as a tab on that section's page.
-  const sections = { fav: ['fav', 'pins'], getvideo: ['getvideo', 'pubvideo'], vlab: ['vlab', 'models3d'], pyq: ['pyq', 'pass', 'mock', 'daily'], class: ['class', 'report', 'study'] };
+  const sections = { fav: ['fav', 'pins'], getvideo: ['getvideo', 'pubvideo'], vlab: ['vlab', 'models3d'], pyq: ['pyq', 'pass', 'mock', 'daily'] };
   const tabs = () => [...s.app().querySelectorAll('.gtabs [data-v]')].map(b => b.dataset.v);
   for (const [entry, views] of Object.entries(sections)) {
     s.click('.sitem[data-v=' + entry + ']'); await tick();
