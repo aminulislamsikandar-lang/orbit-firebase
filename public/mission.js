@@ -4,7 +4,8 @@
 (function () {
   const g = typeof window !== 'undefined' ? window : globalThis;
   const SUBJECTS = () => [['Science', 13], ['Maths', 14], ['Social Science', 20], ['English', 15], ['Assamese', 18]];   // [name, chapters]; swap this one function for the course's real chapter counts
-  const BLOCKS = ['Esperto', 'Video / Audio', 'AI Test', 'Mixed Activity'];
+  const BLOCKS = ['Esperto', 'AI Test', 'Mixed Activity'], BMIN = [15, 15, 30], NB = BLOCKS.length;   // a day is 60 minutes in 3 blocks
+  const minsOf = n => BMIN.slice(0, Math.max(0, Math.min(NB, n))).reduce((a, b) => a + b, 0);
   const uid = () => (typeof USER !== 'undefined' && USER && USER.uid) || 'anon';
   const key = () => 'orbit.mission.' + uid();
   const p2 = n => String(n).padStart(2, '0');
@@ -30,7 +31,7 @@
     if (sv && typeof sv === 'object') Object.assign(C, sv, { uid: uid() });
     scr = C.made ? 'app' : 'maker'; bd = 0; msg = '';
   }
-  // Blocks done per day (0 to 4, 15 min each), kept on this phone per account. The Dashboard reads it; nothing else is stored.
+  // Blocks done per day (0 to 3: Esperto 15, AI Test 15, Mixed Activity 30 minutes), kept on this phone per account. The Dashboard reads it; nothing else is stored.
   const lkey = () => 'orbit.mission.log.' + uid();
   const readLog = () => { try { const o = JSON.parse(localStorage.getItem(lkey()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
   const writeLog = (day, n) => { try { const o = readLog(); o[day] = n; const k = Object.keys(o).sort().slice(-90); const r = {}; k.forEach(d => { r[d] = o[d]; }); localStorage.setItem(lkey(), JSON.stringify(r)); } catch (e) {} };
@@ -52,12 +53,12 @@
   const leftMs = () => { const n = new Date(), [h, mi] = String((C && C.time) || '19:00').split(':').map(Number); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, h || 0, mi || 0).getTime() - n.getTime(); };
   const fmtL = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60); };
   const timerP = () => `<p class="mut" style="margin:6px 0 0" aria-live="off">Khulne mein <b data-ms-timer>${fmtL(leftMs())}</b></p>`;
-  const mcard = (title, date, by, r, lock, tm) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}${tm ? timerP() + `<div style="margin-top:10px">${BLOCKS.map((b, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span class="mut" style="width:18px">${i + 1}</span><span style="flex:1">${b}</span><span class="mut">15 min</span></div>`).join('')}</div>` : ''}</div>`;
+  const mcard = (title, date, by, r, lock, tm) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}${tm ? timerP() + `<div style="margin-top:10px">${BLOCKS.map((b, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span class="mut" style="width:18px">${i + 1}</span><span style="flex:1">${b}</span><span class="mut">${BMIN[i]} min</span></div>`).join('')}</div>` : ''}</div>`;
   function dayV(P) {
-    const now = today(); if (bdDay !== now) { bdDay = now; bd = Math.min(4, Math.max(0, +readLog()[now] || 0)); }
+    const now = today(); if (bdDay !== now) { bdDay = now; bd = Math.min(NB, Math.max(0, +readLog()[now] || 0)); }
     let h = `<p class="mut" style="margin:0 0 10px">Aaj ${dmy(now)}. Exam mein ${P.d} din. Roz ${C.hours} ghanta, ${fmtT(C.time)}.</p>`;
     if (P.di < 0) h += '<div class="card"><b>Aaj</b><p class="mut" style="margin:4px 0 0">Pehla Mission kal se shuru hoga.</p>' + timerP() + '</div>';
-    else h += `<div class="card"><b>Aaj ka Mission</b><p class="mut" style="margin:2px 0 0">date: ${dmy(now)}</p>${lines(range(P, P.di, P.di))}<div style="margin-top:10px">${BLOCKS.map((m, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span aria-hidden="true">${i < bd ? '&#10003;' : '&#9675;'}</span><span style="flex:1">${m}</span><span class="mut">15 min</span></div>`).join('')}</div>${bd < 4 ? `<button class="btn vwide" data-ms="go">${bd ? 'Mission jaari rakho' : 'Mission shuru karo'}</button>` : '<p style="margin:12px 0 0;font-weight:700">Aaj ka Mission poora.</p>'}</div>`;
+    else h += `<div class="card"><b>Aaj ka Mission</b><p class="mut" style="margin:2px 0 0">date: ${dmy(now)}</p>${lines(range(P, P.di, P.di))}<div style="margin-top:10px">${BLOCKS.map((m, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span aria-hidden="true">${i < bd ? '&#10003;' : '&#9675;'}</span><span style="flex:1">${m}</span><span class="mut">${BMIN[i]} min</span></div>`).join('')}</div>${bd < NB ? `<button class="btn vwide" data-ms="go">${bd ? 'Mission jaari rakho' : 'Mission shuru karo'}</button>` : '<p style="margin:12px 0 0;font-weight:700">Aaj ka Mission poora.</p>'}</div>`;
     const k = P.di < 0 ? 0 : P.di + 1;
     if (k < P.tot) h += `<h2 class="sec">Kal</h2>${mcard('Kal ka Mission', addD(P.st, k), range(P, k, k), 0, 1, 1)}`;
     return h + `<button class="chip" data-ms="set" style="margin-top:10px">${open() ? 'Mission Maker badlo' : 'Mission Maker (1 se 3 tareekh ko khulega)'}</button>`;
@@ -87,7 +88,7 @@
   const badge = t => {
     if (!C.made) return '';
     const n = new Date(), isSun = n.getDay() === 0, last = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() === n.getDate();
-    if (t === 'day') return (+readLog()[today()] || 0) >= 4 ? tickI : dotI;
+    if (t === 'day') return (+readLog()[today()] || 0) >= NB ? tickI : dotI;
     return (t === 'weekly' ? isSun : last) ? dotI : '';
   };
   const nav = () => `<nav aria-label="Mission" style="position:sticky;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);margin:18px -16px 0;padding:6px 0">${['day', 'weekly', 'monthly'].map(t => { const lk = !C.made && t !== 'day'; return `<button data-ms="tab" data-t="${t}" data-badge="${badge(t) ? (badge(t) === tickI ? 'tick' : 'dot') : ''}" ${scr === 'app' && T === t ? 'aria-current="page"' : ''} aria-label="${t}${lk ? ' (locked)' : ''}" style="flex:1;background:none;border:0;position:relative;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:${scr === 'app' && T === t ? 'var(--tx)' : 'var(--mut)'};${lk ? 'opacity:.5;' : ''}font-weight:${scr === 'app' && T === t ? 700 : 400}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg>${t === 'day' ? 'Day' : t === 'weekly' ? 'Weekly' : 'Monthly'}${lk ? '<span style="position:absolute;margin:-2px 0 0 22px">' + lockI.replace('width="18" height="18"', 'width="12" height="12"') + '</span>' : (badge(t) ? '<span style="position:absolute;top:4px;left:calc(50% + 8px)">' + badge(t) + '</span>' : '')}</button>`; }).join('')}</nav>`;
@@ -109,7 +110,7 @@
       const b = e.target.closest && e.target.closest('[data-mission] [data-ms]'); if (!b) return;
       load(); const a = b.dataset.ms;
       if (a === 'tab') { if (!C.made && b.dataset.t !== 'day') { scr = 'maker'; msg = 'Pehle Mission banao.'; } else { T = b.dataset.t; scr = 'app'; msg = ''; } }
-      else if (a === 'go') { const n = today(); if (bdDay !== n) { bdDay = n; bd = Math.min(4, Math.max(0, +readLog()[n] || 0)); } bd = Math.min(4, bd + 1); writeLog(n, bd); }
+      else if (a === 'go') { const n = today(); if (bdDay !== n) { bdDay = n; bd = Math.min(NB, Math.max(0, +readLog()[n] || 0)); } bd = Math.min(NB, bd + 1); writeLog(n, bd); }
       else if (a === 'set') { scr = 'maker'; msg = ''; }
       else if (a === 'back') scr = 'app';
       else if (a === 'hrs') { if (open()) C.hours = +b.dataset.h; }
@@ -129,5 +130,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();
