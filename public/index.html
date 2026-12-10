@@ -1358,7 +1358,6 @@ function draw(){
  else if(VIEW==='refer')body=window.REFER?REFER.viewHTML():'';
  else if(VIEW==='ai')body=window.PARENT_KEY?PARENT_KEY.viewHTML():'';
  else if(VIEW==='recall')body=window.RECALL?RECALL.viewHTML():'';
- else if(VIEW==='dash')body=window.DASH?DASH.viewHTML():'';
  else if(VIEW==='mission')body=window.MISSION?MISSION.viewHTML():'';
  else if(VIEW==='class')body=window.CLASSROOM?CLASSROOM.viewHTML():'';
  else if(VIEW==='report')body=window.WEEKLY?WEEKLY.viewHTML():'';
@@ -1398,7 +1397,7 @@ function drawSide(){
  // One item per section. Pages that share a section (Favourite + Pinned, the two Videos pages, ...) show tabs at the top of the page; see SGROUPS.
  const item=(v,ico,label,badge,alts)=>`<button class="sitem" data-act="nav" data-v="${v}" ${VIEW===v||(alts&&alts.includes(VIEW))?'aria-current="page"':''}>${I[ico]}<span>${label}</span>${badge!=null?`<span class="sbadge">${badge}</span>`:''}</button>`;
  $('#side').innerHTML=`<div class="shead"><div class="logo" style="font-size:22px">${LOGO}Orbit</div><button class="ic" data-act="close" aria-label="Menu band karo">${I.close}</button></div>
- ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('mission','mission','Mission')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('dash','class','Meri progress')}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
+ ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('mission','mission','Mission')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('class','class','Meri progress',null,['report','study'])}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
  <div class="sgap"></div><div class="sline"></div>
  ${item('settings','set','Settings',null,['topper','faculty','dev','about'])}${item('login','login',USER?'Account':'Log in')}`;
 }
@@ -1940,7 +1939,6 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/parent-key.js"></script>
 <script src="/recall.js"></script>
 <script src="/mission.js"></script>
-<script src="/dash.js"></script>
 <script src="/answer-check.js"></script>
 <script src="/adre-bank.js"></script>
 <script src="/quiz.js"></script>
