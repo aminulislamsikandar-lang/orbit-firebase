@@ -52,7 +52,7 @@
   const leftMs = () => { const n = new Date(), [h, mi] = String((C && C.time) || '19:00').split(':').map(Number); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, h || 0, mi || 0).getTime() - n.getTime(); };
   const fmtL = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60); };
   const timerP = () => `<p class="mut" style="margin:6px 0 0" aria-live="off">Khulne mein <b data-ms-timer>${fmtL(leftMs())}</b></p>`;
-  const mcard = (title, date, by, r, lock, tm) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}${tm ? timerP() : ''}</div>`;
+  const mcard = (title, date, by, r, lock, tm) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}${tm ? timerP() + `<div style="margin-top:10px">${BLOCKS.map((b, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span class="mut" style="width:18px">${i + 1}</span><span style="flex:1">${b}</span><span class="mut">15 min</span></div>`).join('')}</div>` : ''}</div>`;
   function dayV(P) {
     const now = today(); if (bdDay !== now) { bdDay = now; bd = Math.min(4, Math.max(0, +readLog()[now] || 0)); }
     let h = `<p class="mut" style="margin:0 0 10px">Aaj ${dmy(now)}. Exam mein ${P.d} din. Roz ${C.hours} ghanta, ${fmtT(C.time)}.</p>`;
@@ -81,7 +81,16 @@
     ${msg ? `<p class="mut" role="alert" style="color:#c8472f">${esc(msg)}</p>` : ''}
     ${open() ? '<button class="btn vwide" data-ms="make">Save</button>' : '<button class="btn vwide" data-ms="back">Wapas</button>'}`;
   }
-  const nav = () => `<nav aria-label="Mission" style="position:sticky;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);margin:18px -16px 0;padding:6px 0">${['day', 'weekly', 'monthly'].map(t => { const lk = !C.made && t !== 'day'; return `<button data-ms="tab" data-t="${t}" ${scr === 'app' && T === t ? 'aria-current="page"' : ''} aria-label="${t}${lk ? ' (locked)' : ''}" style="flex:1;background:none;border:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:${scr === 'app' && T === t ? 'var(--tx)' : 'var(--mut)'};${lk ? 'opacity:.5;' : ''}font-weight:${scr === 'app' && T === t ? 700 : 400}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg>${t === 'day' ? 'Day' : t === 'weekly' ? 'Weekly' : 'Monthly'}${lk ? '<span style="position:absolute;margin:-2px 0 0 22px">' + lockI.replace('width="18" height="18"', 'width="12" height="12"') + '</span>' : ''}</button>`; }).join('')}</nav>`;
+  // Badge on a tab icon: a tick when that Mission is done, a yellow dot when it is open today. Day is done at 4 blocks; Weekly opens on Sunday, Monthly on the month's last day.
+  const dotI = '<svg viewBox="0 0 12 12" width="10" height="10" aria-label="Naya Mission"><circle cx="6" cy="6" r="5" fill="#e0b400"/></svg>';
+  const tickI = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Poora"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const badge = t => {
+    if (!C.made) return '';
+    const n = new Date(), isSun = n.getDay() === 0, last = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() === n.getDate();
+    if (t === 'day') return (+readLog()[today()] || 0) >= 4 ? tickI : dotI;
+    return (t === 'weekly' ? isSun : last) ? dotI : '';
+  };
+  const nav = () => `<nav aria-label="Mission" style="position:sticky;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);margin:18px -16px 0;padding:6px 0">${['day', 'weekly', 'monthly'].map(t => { const lk = !C.made && t !== 'day'; return `<button data-ms="tab" data-t="${t}" data-badge="${badge(t) ? (badge(t) === tickI ? 'tick' : 'dot') : ''}" ${scr === 'app' && T === t ? 'aria-current="page"' : ''} aria-label="${t}${lk ? ' (locked)' : ''}" style="flex:1;background:none;border:0;position:relative;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:${scr === 'app' && T === t ? 'var(--tx)' : 'var(--mut)'};${lk ? 'opacity:.5;' : ''}font-weight:${scr === 'app' && T === t ? 700 : 400}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg>${t === 'day' ? 'Day' : t === 'weekly' ? 'Weekly' : 'Monthly'}${lk ? '<span style="position:absolute;margin:-2px 0 0 22px">' + lockI.replace('width="18" height="18"', 'width="12" height="12"') + '</span>' : (badge(t) ? '<span style="position:absolute;top:4px;left:calc(50% + 8px)">' + badge(t) + '</span>' : '')}</button>`; }).join('')}</nav>`;
   function viewHTML() {
     load();
     const P = plan(), ttl = scr === 'maker' ? 'Mission Maker' : { day: 'Day Mission', weekly: 'Weekly Mission', monthly: 'Monthly Mission' }[T];

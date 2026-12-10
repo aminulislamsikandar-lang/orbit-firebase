@@ -11,7 +11,8 @@ t('empty: zeros, no sample numbers, tells to make a Mission', />0\/60</.test(e) 
 t('no AI Test / chapter sections of the old sample', !/AI Test<\/h2>|Chapter ki taiyari/.test(e));
 const log = {}; log[day(0)] = 2; log[day(1)] = 4; log[day(2)] = 4; log[day(5)] = 4;
 const d = run(log, { made: true, start: day(5), exam: iso(new Date(now.getTime() + 30 * 864e5)) });
-t('real log: 30 min today, 3 full days in the week, streak 0 today unfinished then 2', />30\/60</.test(d) && /3 \/ 7 din/.test(d) && /Streak: 2 din/.test(d) && /&#10003; Video/.test(d));
+const monK = (now.getDay() + 6) % 7, inWeek = [0, 1, 2, 5].filter(k => k <= monK && k !== 0).length;   // full days (1, 2, 5 days ago) that fall inside this Mon-Sun week
+t('real log: 30 min today, full days counted Monday to Sunday, streak 2', />30\/60</.test(d) && new RegExp(inWeek + ' / 7 din').test(d) && /Streak: 2 din/.test(d) && /&#10003; Video/.test(d) && /Somvaar se Ravivaar/.test(d));
 t('plan: full days since start and days left', /3 din poore/.test(d) && /6 din mein se/.test(d) && /Exam mein 30 din baaki/.test(d));
 t('no innerHTML in the page script', !/innerHTML/.test(src));
 console.log(p + ' passed, ' + f + ' failed');
@@ -39,6 +40,7 @@ console.log(p + ' passed, ' + f + ' failed');
   vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w }));
   const h = w.MISSION.viewHTML();
   t('starts-tomorrow card has a timer', /Pehla Mission kal se shuru hoga[\s\S]*data-ms-timer>\d\d:\d\d:\d\d</.test(h));
+  t('Kal ka Mission card lists the four Missions with 15 min each', ['Esperto', 'Video / Audio', 'AI Test', 'Mixed Activity'].every(b => h.includes('>' + b + '<')) && (h.match(/>15 min</g) || []).length === 4);
   t('Kal ka Mission card has a timer (HH:MM:SS)', /Kal ka Mission[\s\S]*Khulne mein <b data-ms-timer>\d\d:\d\d:\d\d</.test(h));
   store['orbit.mission.u7'] = JSON.stringify({ uid: 'u7', exam: far, sub: ['Science', 'Maths'], time: '19:00', hours: 1, made: true, start: iso(new Date(Date.now() - 864e5)) });
   const w3 = { localStorage: w.localStorage, USER: w.USER, draw() {} }; vm.runInNewContext(ms, Object.assign(w3, { window: w3, globalThis: w3 }));
@@ -56,5 +58,22 @@ console.log(p + ' passed, ' + f + ' failed');
   const m = w.MISSION.viewHTML().match(/data-ms-timer>(\d+):(\d\d):(\d\d)</), n = new Date();
   const want = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 19, 0).getTime() - n.getTime()) / 1000), got = m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : -999;
   t('timer ends at tomorrow 7:00 PM (' + got + ' vs ' + want + ')', Math.abs(got - want) <= 2);
+  console.log(p + ' passed, ' + f + ' failed');
+}
+
+// Tab badges: tick when Day is done (4 blocks), dot while it is open; Weekly/Monthly get a dot only on their day.
+{
+  const ms = fs.readFileSync(__dirname + '/../public/mission.js', 'utf8'), pad = n => String(n).padStart(2, '0');
+  const ymd = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
+  const run = blocks => {
+    const st = { 'orbit.mission.u5': JSON.stringify({ uid: 'u5', exam: ymd(new Date(Date.now() + 40 * 864e5)), sub: ['Science'], time: '19:00', hours: 1, made: true, start: ymd(new Date(Date.now() - 864e5)) }), 'orbit.mission.log.u5': JSON.stringify({ [ymd(new Date())]: blocks }) };
+    const w = { localStorage: { getItem: k => st[k] == null ? null : st[k], setItem() {} }, USER: { uid: 'u5' }, draw() {} };
+    vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w })); return w.MISSION.viewHTML();
+  };
+  const tabBadge = (h, tb) => (h.match(new RegExp('data-t="' + tb + '" data-badge="(\\w*)"')) || [])[1];
+  t('Day shows a dot while blocks are left', tabBadge(run(2), 'day') === 'dot');
+  t('Day shows a tick at 4 blocks', tabBadge(run(4), 'day') === 'tick');
+  const n = new Date(), sun = n.getDay() === 0, lastD = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() === n.getDate();
+  t('Weekly dot only on Sunday, Monthly dot only on the last day', tabBadge(run(0), 'weekly') === (sun ? 'dot' : '') && tabBadge(run(0), 'monthly') === (lastD ? 'dot' : ''));
   console.log(p + ' passed, ' + f + ' failed');
 }
