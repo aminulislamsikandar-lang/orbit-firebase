@@ -16,7 +16,7 @@
   function viewHTML() {
     const M = g.MISSION, log = M && M.log ? M.log() : {}, sm = M && M.summary ? M.summary() : { made: false };
     const now = iso(new Date()), blk = d => Math.min(4, Math.max(0, +log[d] || 0)), min = d => blk(d) * 15;
-    const bd = blk(now), core = min(now), wk = [0, 1, 2, 3, 4, 5, 6].map(i => addD(now, i - 6)), full = wk.filter(d => blk(d) === 4).length;
+    const bd = blk(now), core = min(now), wk = [0, 1, 2, 3, 4, 5, 6].map(i => addD(now, i - 6)), mon = addD(now, -((d2(now).getDay() + 6) % 7)), wkMS = [0, 1, 2, 3, 4, 5, 6].map(i => addD(mon, i)), full = wkMS.filter(d => d <= now && blk(d) === 4).length;
     let st = 0; for (let i = blk(now) === 4 ? 0 : 1; blk(addD(now, -i)) === 4; i++) st++;
     let plan = '<p class="mut" style="margin:0">Mission abhi banaya nahi. Mission page par Mission Maker se banao.</p>';
     if (sm.made && sm.start) {
@@ -25,7 +25,7 @@
     }
     return `<div data-dash><h1 style="font-size:26px;margin-top:14px">Dashboard</h1><p class="mut" style="margin:0 0 10px">Sirf dekhne ke liye. Ye sab Mission ke blocks se bana hai. Har block 15 minute ka.</p>
     <h2 class="sec">Aaj</h2><div class="card"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1">${ring(core, 60, 'var(--ok,#2f9e5f)')}</div><div style="flex:1"><div style="font:700 28px/1 Georgia,serif">${core}/60</div><div class="mut" style="margin:2px 0 8px">minute Core time</div>${MS.map((m, i) => `<div style="font-size:13px;opacity:${i < bd ? 1 : .45}">${i < bd ? '&#10003; ' : ''}${m}</div>`).join('')}</div></div></div>
-    <h2 class="sec">Is hafte ka lakshya</h2><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${full} / 7 din poore</b><span class="mut">Streak: ${st} din</span></div>${bar(full / 7 * 100)}<div style="display:flex;gap:6px;margin-top:10px">${wk.map(d => `<div style="flex:1;text-align:center;font-size:12px" class="mut"><i style="display:block;width:100%;aspect-ratio:1;border-radius:50%;border:1.6px solid ${blk(d) === 4 ? 'var(--tx)' : 'var(--ln)'};background:${blk(d) === 4 ? 'var(--tx)' : 'none'};margin-bottom:3px"></i>${DAYN[d2(d).getDay()]}</div>`).join('')}</div></div>
+    <h2 class="sec">Is hafte ka lakshya (Somvaar se Ravivaar)</h2><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${full} / 7 din poore</b><span class="mut">Streak: ${st} din</span></div>${bar(full / 7 * 100)}<div style="display:flex;gap:6px;margin-top:10px">${wkMS.map(d => `<div style="flex:1;text-align:center;font-size:12px;opacity:${d > now ? .45 : 1}" class="mut"><i style="display:block;width:100%;aspect-ratio:1;border-radius:50%;border:1.6px solid ${blk(d) === 4 ? 'var(--tx)' : 'var(--ln)'};background:${blk(d) === 4 ? 'var(--tx)' : 'none'};margin-bottom:3px"></i>${DAYN[d2(d).getDay()]}</div>`).join('')}</div></div>
     <h2 class="sec">Pichhle 7 din (Core minute)</h2><div class="card"><svg viewBox="0 0 330 120" width="100%" role="img" aria-label="Core minutes, last 7 days">${wk.map((d, i) => `<rect x="${i * 47 + 8}" y="${100 - min(d) * 1.4}" width="30" height="${Math.max(2, min(d) * 1.4)}" rx="6" fill="var(--tx)" opacity="${i === 6 ? 1 : .55}"/><text x="${i * 47 + 23}" y="116" text-anchor="middle" font-size="12" fill="var(--mut)">${DAYN[d2(d).getDay()]}</text>`).join('')}</svg></div>
     <h2 class="sec">Mission ka safar</h2><div class="card">${plan}</div></div>`;
   }
