@@ -30,6 +30,10 @@
     if (sv && typeof sv === 'object') Object.assign(C, sv, { uid: uid() });
     scr = C.made ? 'app' : 'maker'; bd = 0; msg = '';
   }
+  // Blocks done per day (0 to 4, 15 min each), kept on this phone per account. The Dashboard reads it; nothing else is stored.
+  const lkey = () => 'orbit.mission.log.' + uid();
+  const readLog = () => { try { const o = JSON.parse(localStorage.getItem(lkey()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+  const writeLog = (day, n) => { try { const o = readLog(); o[day] = n; const k = Object.keys(o).sort().slice(-90); const r = {}; k.forEach(d => { r[d] = o[d]; }); localStorage.setItem(lkey(), JSON.stringify(r)); } catch (e) {} };
   const save = () => { try { localStorage.setItem(key(), JSON.stringify(C)); } catch (e) {} };
   const E = () => C.exam || addD(today(), 80);
   const open = () => !C.made || +today().slice(8) <= 3;   // the maker changes only on the 1st to 3rd of a month
@@ -46,7 +50,7 @@
   const range = (P, a, b) => { const by = []; for (let j = Math.max(0, a); j <= Math.min(b, P.tot - 1); j++) P.ch(j).forEach(c => grp(by, c)); return by; };
   const mcard = (title, date, by, r, lock) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}</div>`;
   function dayV(P) {
-    const now = today(); if (bdDay !== now) { bdDay = now; bd = 0; }
+    const now = today(); if (bdDay !== now) { bdDay = now; bd = Math.min(4, Math.max(0, +readLog()[now] || 0)); }
     let h = `<p class="mut" style="margin:0 0 10px">Aaj ${dmy(now)}. Exam mein ${P.d} din. Roz ${C.hours} ghanta, ${fmtT(C.time)}.</p>`;
     if (P.di < 0) h += '<div class="card"><b>Aaj</b><p class="mut" style="margin:4px 0 0">Pehla Mission kal se shuru hoga.</p></div>';
     else h += `<div class="card"><b>Aaj ka Mission</b><p class="mut" style="margin:2px 0 0">date: ${dmy(now)}</p>${lines(range(P, P.di, P.di))}<div style="margin-top:10px">${BLOCKS.map((m, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span aria-hidden="true">${i < bd ? '&#10003;' : '&#9675;'}</span><span style="flex:1">${m}</span><span class="mut">15 min</span></div>`).join('')}</div>${bd < 4 ? `<button class="btn vwide" data-ms="go">${bd ? 'Mission jaari rakho' : 'Mission shuru karo'}</button>` : '<p style="margin:12px 0 0;font-weight:700">Aaj ka Mission poora.</p>'}</div>`;
@@ -86,7 +90,7 @@
       const b = e.target.closest && e.target.closest('[data-mission] [data-ms]'); if (!b) return;
       load(); const a = b.dataset.ms;
       if (a === 'tab') { if (!C.made && b.dataset.t !== 'day') { scr = 'maker'; msg = 'Pehle Mission banao.'; } else { T = b.dataset.t; scr = 'app'; msg = ''; } }
-      else if (a === 'go') bd = Math.min(4, bd + 1);
+      else if (a === 'go') { const n = today(); if (bdDay !== n) { bdDay = n; bd = Math.min(4, Math.max(0, +readLog()[n] || 0)); } bd = Math.min(4, bd + 1); writeLog(n, bd); }
       else if (a === 'set') { scr = 'maker'; msg = ''; }
       else if (a === 'back') scr = 'app';
       else if (a === 'hrs') { if (open()) C.hours = +b.dataset.h; }
@@ -106,5 +110,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, blocksDone: () => { load(); return bdDay === today() ? bd : 0; }, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();
