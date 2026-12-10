@@ -29,8 +29,8 @@ ok(!CAT.validLock(null) && !CAT.validLock({}), 'empty lock');
 ok(!CAT.validLock({ org: '__proto__', cls: 10, med: 'English' }) && !CAT.validLock({ org: 'constructor', cls: 10, med: 'English' }), 'prototype names are not orgs');
 
 // 3. idsFor
-eq(CAT.idsFor({ org: 'seba', cls: 10, med: 'Assamese' }, courses).sort(), ['c10-english-as', 'c10-maths', 'c10-science-as', 'c10-social'], 'SEBA 10 Assamese');
-eq(CAT.idsFor({ org: 'seba', cls: 10, med: 'English' }, courses), ['c10-science', 'c10-english', 'c10-maths-en'], 'SEBA 10 English');
+eq(CAT.idsFor({ org: 'seba', cls: 10, med: 'Assamese' }, courses).sort(), ['c10-arabic-as', 'c10-assamese', 'c10-english-as', 'c10-maths', 'c10-science-as', 'c10-social'], 'SEBA 10 Assamese');
+eq(CAT.idsFor({ org: 'seba', cls: 10, med: 'English' }, courses), ['c10-science', 'c10-english', 'c10-maths-en', 'c10-advmaths-en'], 'SEBA 10 English');
 eq(CAT.idsFor({ org: 'halimon', cls: 8, med: 'Assamese' }, courses), ['c8-english', 'c8-social-as'], 'Halimon 8 Assamese');
 eq(CAT.idsFor({ org: 'halimon', cls: 8, med: 'English' }, courses), [], 'Halimon 8 English has nothing yet');
 eq(CAT.idsFor({ org: 'cbse', cls: 10, med: 'English' }, courses), [], 'CBSE has no content yet');

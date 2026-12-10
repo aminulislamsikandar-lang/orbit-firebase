@@ -572,7 +572,7 @@ const baseProfileFor = course => course.exam ? adreProfile(course) : course.cust
   : course.subject === 'Hindi' ? hindiProfile(course.class)
   : course.subject === 'Arabic' ? arabicProfile(course.class)
   : course.subject === 'Social Science' ? socialProfile(course.class)
-  : course.subject === 'Mathematics' ? mathsProfile(course.class, course.medium) : scienceProfile(course.class);
+  : (course.subject === 'Mathematics' || course.subject === 'Advanced Maths') ? mathsProfile(course.class, course.medium) : scienceProfile(course.class);
 const profileFor = course => (course.medium === 'Assamese' && (course.subject === 'Social Science' || course.subject === 'Science'))
   ? assameseMedium(baseProfileFor(course), course.class) : baseProfileFor(course);
 
@@ -583,7 +583,7 @@ const clientText = t => (typeof t === 'string' && t.length > 0 && t.length <= MA
 function buildPrompt(q, course, ch) {
   const parts = [];
   if (course && (isEnglish(course) || ['Hindi', 'Arabic', 'Assamese'].includes(course.subject)) && ch) parts.push(`Lesson: ${ch.title}${ch.author ? ' by ' + ch.author : ''}`);
-  if (course && (course.custom || course.exam || course.subject === 'Mathematics' || course.subject === 'Social Science' || (course.subject === 'Science' && (course.class !== 10 || course.medium === 'Assamese'))) && ch && ch.title) parts.push(`Chapter: ${ch.title}`);
+  if (course && (course.custom || course.exam || course.subject === 'Mathematics' || course.subject === 'Advanced Maths' || course.subject === 'Social Science' || (course.subject === 'Science' && (course.class !== 10 || course.medium === 'Assamese'))) && ch && ch.title) parts.push(`Chapter: ${ch.title}`);
   parts.push((q.label || q.no) ? `Question ${q.label || q.no}: ${q.text}` : `Question: ${q.text}`);
   if (q.table) {
     parts.push('Table:');
