@@ -46,3 +46,15 @@ console.log(p + ' passed, ' + f + ' failed');
   t('when today has a Mission, only the Kal card has the timer', (h3.match(/data-ms-timer/g) || []).length === 1);
   console.log(p + ' passed, ' + f + ' failed');
 }
+// The countdown ends at tomorrow's Mission time (here 19:00), not at midnight.
+{
+  const ms = fs.readFileSync(__dirname + '/../public/mission.js', 'utf8'), pad = n => String(n).padStart(2, '0');
+  const ymd = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
+  const st = { 'orbit.mission.u8': JSON.stringify({ uid: 'u8', exam: ymd(new Date(Date.now() + 40 * 864e5)), sub: ['Science'], time: '19:00', hours: 1, made: true, start: ymd(new Date(Date.now() + 864e5)) }) };
+  const w = { localStorage: { getItem: k => st[k] == null ? null : st[k], setItem() {} }, USER: { uid: 'u8' }, draw() {} };
+  vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w }));
+  const m = w.MISSION.viewHTML().match(/data-ms-timer>(\d+):(\d\d):(\d\d)</), n = new Date();
+  const want = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 19, 0).getTime() - n.getTime()) / 1000), got = m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : -999;
+  t('timer ends at tomorrow 7:00 PM (' + got + ' vs ' + want + ')', Math.abs(got - want) <= 2);
+  console.log(p + ' passed, ' + f + ' failed');
+}

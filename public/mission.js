@@ -48,8 +48,8 @@
   const rg = a => { a = [...a].sort((x, y) => x - y); const o = []; a.forEach(n => { const l = o[o.length - 1]; if (l && l[1] === n - 1) l[1] = n; else o.push([n, n]); }); return o.map(r => r[0] === r[1] ? r[0] : r[0] + '-' + r[1]).join(', '); };
   const lines = (by, r) => by.length ? by.map(l => `<div style="font-weight:600;margin-top:8px">${esc(l[0])}</div><div class="mut" style="margin:0">chapter: ${r ? rg(l[1]) : l[1].join(', ')}</div>`).join('') : '<div class="mut">Revision</div>';
   const range = (P, a, b) => { const by = []; for (let j = Math.max(0, a); j <= Math.min(b, P.tot - 1); j++) P.ch(j).forEach(c => grp(by, c)); return by; };
-  // Countdown to the start of tomorrow, when "Kal ka Mission" becomes "Aaj ka Mission". Ticked every second by the interval below (textContent only).
-  const leftMs = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).getTime() - n.getTime(); };
+  // Countdown to tomorrow's Mission time (the Time set in Mission Maker, default 7:00 PM). Ticked every second by the interval below (textContent only).
+  const leftMs = () => { const n = new Date(), [h, mi] = String((C && C.time) || '19:00').split(':').map(Number); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, h || 0, mi || 0).getTime() - n.getTime(); };
   const fmtL = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60); };
   const timerP = () => `<p class="mut" style="margin:6px 0 0" aria-live="off">Khulne mein <b data-ms-timer>${fmtL(leftMs())}</b></p>`;
   const mcard = (title, date, by, r, lock, tm) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}${tm ? timerP() : ''}</div>`;
@@ -94,7 +94,7 @@
       const els = document.querySelectorAll ? document.querySelectorAll('[data-mission] [data-ms-timer]') : [];
       if (!els.length) return;
       const l = leftMs(); els.forEach(e => { e.textContent = fmtL(l); });
-      if (l < 1500 || today() !== tickDay) { tickDay = today(); redraw(); }   // midnight: tomorrow's Mission becomes today's
+      if (today() !== tickDay) { tickDay = today(); redraw(); }   // midnight: tomorrow's Mission becomes today's
     }, 1000);
     document.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-mission] [data-ms]'); if (!b) return;
