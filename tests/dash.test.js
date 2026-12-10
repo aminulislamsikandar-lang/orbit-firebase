@@ -30,3 +30,19 @@ console.log(p + ' passed, ' + f + ' failed');
   t('after a reload the log still says 2 blocks', w2.MISSION.log()[today] === 2);
   console.log(p + ' passed, ' + f + ' failed');
 }
+// Day page: a countdown to tomorrow sits on the locked "Kal ka Mission" card and on the "starts tomorrow" card.
+{
+  const ms = fs.readFileSync(__dirname + '/../public/mission.js', 'utf8'), store = {};
+  const tom = iso(new Date(Date.now() + 864e5)), far = iso(new Date(Date.now() + 40 * 864e5));
+  store['orbit.mission.u7'] = JSON.stringify({ uid: 'u7', exam: far, sub: ['Science', 'Maths'], time: '19:00', hours: 1, made: true, start: tom });
+  const w = { localStorage: { getItem: k => store[k] == null ? null : store[k], setItem() {} }, USER: { uid: 'u7' }, draw() {} };
+  vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w }));
+  const h = w.MISSION.viewHTML();
+  t('starts-tomorrow card has a timer', /Pehla Mission kal se shuru hoga[\s\S]*data-ms-timer>\d\d:\d\d:\d\d</.test(h));
+  t('Kal ka Mission card has a timer (HH:MM:SS)', /Kal ka Mission[\s\S]*Khulne mein <b data-ms-timer>\d\d:\d\d:\d\d</.test(h));
+  store['orbit.mission.u7'] = JSON.stringify({ uid: 'u7', exam: far, sub: ['Science', 'Maths'], time: '19:00', hours: 1, made: true, start: iso(new Date(Date.now() - 864e5)) });
+  const w3 = { localStorage: w.localStorage, USER: w.USER, draw() {} }; vm.runInNewContext(ms, Object.assign(w3, { window: w3, globalThis: w3 }));
+  const h3 = w3.MISSION.viewHTML();
+  t('when today has a Mission, only the Kal card has the timer', (h3.match(/data-ms-timer/g) || []).length === 1);
+  console.log(p + ' passed, ' + f + ' failed');
+}
