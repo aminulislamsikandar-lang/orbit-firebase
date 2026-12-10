@@ -55,7 +55,7 @@ t('the student text is never written to a database in the route', !/(firestore|s
 // client
 const C = read('public/recall.js'), H = read('public/index.html');
 t('index.html loads recall.js', /<script src="\/recall\.js"><\/script>/.test(H));
-t('sidebar has a Recall AI item next to Advanced AI Features', /item\('recall','recall','Recall AI'\)/.test(H));
+t('sidebar has a Mission item in place of Recall AI (Mission page replaced the Recall AI sidebar item)', /item\('mission','mission','Mission'\)/.test(H) && !/item\('recall','recall','Recall AI'\)/.test(H));
 t('the recall view is routed', /VIEW==='recall'\)body=window\.RECALL/.test(H));
 t('the recall icon exists', /\brecall:ic\(/.test(H));
 t('page never stores the typed text', !/localStorage\.setItem\([^)]*text/.test(C) && /k: st\.key, t: j\.total, at: Date\.now\(\)/.test(C));
