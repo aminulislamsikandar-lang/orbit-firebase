@@ -106,5 +106,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, blocksDone: () => { load(); return bdDay === today() ? bd : 0; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();
