@@ -37,7 +37,7 @@ async function boot() {
   const items = () => [...side().querySelectorAll('.sitem')].map(b => b.dataset.v);
 
   // 1. One sidebar item per section, no group headers.
-  const top = ['home', 'fav', 'getvideo', 'vlab', 'recall', 'esperto', 'pyq', 'class', 'settings', 'login'];
+  const top = ['home', 'fav', 'getvideo', 'vlab', 'mission', 'esperto', 'pyq', 'class', 'settings', 'login'];
   t('sidebar has one item per section', top.every(v => items().includes(v)), 'missing: ' + top.filter(v => !items().includes(v)).join(','));
   t('Bolo is not in the menu (removed on purpose, Esperto took its place)', !items().includes('bolo'));
   t('the old group headers are gone', !side().querySelector('.sgrp'));
