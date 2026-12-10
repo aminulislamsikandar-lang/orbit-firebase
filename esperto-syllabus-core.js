@@ -3,7 +3,7 @@
 // so a new chapter added to a course file reaches Esperto without touching Esperto.
 // Shape: { '7': { 'Math': [ { medium: 'English'|'Assamese', chapters: [ { no, title, kind, author, questions: [text, ...] } ] } ], ... } }
 const SUBJECT_MAP = {            // course subject -> the names in Esperto's Subject dropdown
-  'Mathematics': 'Math', 'Math': 'Math', 'Science': 'Science', 'Social Science': 'Social Science', 'Social Science (History)': 'Social Science',
+  'Mathematics': 'Math', 'Advanced Maths': 'Math', 'Math': 'Math', 'Science': 'Science', 'Social Science': 'Social Science', 'Social Science (History)': 'Social Science',
   'Assamese': 'Assamese', 'English': 'English', 'First Flight': 'English', 'English Grammar': 'English', 'Hindi': 'Hindi',
   'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Biology': 'Biology'
 };
