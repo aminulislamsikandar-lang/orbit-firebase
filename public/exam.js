@@ -8,6 +8,8 @@
   'use strict';
   const g = window;
   const MOCK_N = 20, MOCK_SECS = 1200, DAILY_N = 5, PASS = 60, MIN_MOCK = 5, MIN_DAILY = 3;
+  let secsOver = 0;   // set by Mission (AI Test block): a number or a function giving the seconds for the NEXT mock test; 0 = the normal MOCK_SECS
+  const secsNow = () => { const v = typeof secsOver === 'function' ? secsOver() : secsOver; return v > 0 ? v : MOCK_SECS; };
   const MKEY = 'orbit.mock.', DKEY = 'orbit.daily.';
   const OK = '#1a7f37', BAD = '#cf222e';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -118,7 +120,7 @@
     const pg = poolGate(c, T, MIN_MOCK); if (pg) return pg;
     const n = Math.min(MOCK_N, S.pools[c.id].items.length), h = ((rd(MKEY)[c.id]) || []), last = h.length ? h[h.length - 1] : null;
     return `<div class="card"><h2 class="sec" style="margin:0 0 6px">${T}</h2>${courseSelect(c)}` +
-      `<p style="margin:8px 0 4px">${n} sawaal · ${Math.round(MOCK_SECS / 60)} minute · sab chapters se mixed</p>` +
+      `<p style="margin:8px 0 4px">${n} sawaal · ${Math.round(secsNow() / 60)} minute · sab chapters se mixed</p>` +
       `<p class="mut" style="margin:0 0 10px;font-size:12.5px">Beech me sahi jawab nahi dikhta. Submit ke baad score, kamzor chapters aur galti ka reason milta hai.${last ? ` Pichhli baar ${last.p}%.` : ''}</p>` +
       `<button class="btn" data-ex="mstart" style="margin:0">Test shuru karo</button></div>`;
   }
@@ -148,7 +150,7 @@
     const rng = rngFrom((Date.now() ^ hash(c.id)) >>> 0), n = Math.min(MOCK_N, p.items.length);
     const qs = pickSpread(p.items, n, rng).map(it => mixOptions(it, rng));
     stopTick();
-    S.m = { stage: 'run', course: c.id, qs, ans: qs.map(() => null), flag: qs.map(() => 0), i: 0, endsAt: Date.now() + MOCK_SECS * 1000, warn: false, res: null };
+    S.m = { stage: 'run', course: c.id, qs, ans: qs.map(() => null), flag: qs.map(() => 0), i: 0, endsAt: Date.now() + secsNow() * 1000, warn: false, res: null };
     S.tick = setInterval(() => {
       if (S.m.stage !== 'run') { stopTick(); return; }
       if (left() <= 0) { finish(true); redraw(); return; }
@@ -239,6 +241,7 @@
     viewHTML(view) { return view === 'daily' ? dailyHTML() : mockHTML(); },
     // leaving the page does not stop a running test: the clock is a time stamp, so it is still right when the student comes back
     hash, rngFrom, shuffle, buildPool, pickSpread, mixOptions, score, ymd, shiftDay, streakShown, streakBump, fmt,
+    setSecs(v) { secsOver = v; },
     PASS, MOCK_N, MOCK_SECS, DAILY_N, MIN_MOCK, MIN_DAILY,
     _state: S, _reset() { stopTick(); S.course = ''; S.pools = {}; S.busy = {}; S.err = {}; S.m = freshM(); }
   };

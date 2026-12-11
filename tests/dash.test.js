@@ -16,18 +16,17 @@ t('real log: 30 min today, full days counted Monday to Sunday, streak 2', />30\/
 t('plan: full days since start and days left', /3 din poore/.test(d) && /6 din mein se/.test(d) && /Exam mein 30 din baaki/.test(d));
 t('no innerHTML in the page script', !/innerHTML/.test(src));
 console.log(p + ' passed, ' + f + ' failed');
-// Mission keeps a per-day log that survives a reload.
+// Mission keeps a per-day log that survives a reload (blocks now finish by time, see mission-lock.test.js).
 {
-  const store = {}, hand = {}, ms = fs.readFileSync(__dirname + '/../public/mission.js', 'utf8');
-  const w = { localStorage: { getItem: k => store[k] == null ? null : store[k], setItem: (k, v) => { store[k] = String(v); } }, USER: { uid: 'u9' }, draw() {}, document: { addEventListener: (n, fn) => { hand[n] = fn; } } };
-  vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w, document: w.document, localStorage: w.localStorage, USER: w.USER }));
-  w.MISSION.viewHTML();
-  const click = { target: { closest: () => ({ dataset: { ms: 'go' } }) } };
-  hand.click(click); hand.click(click);
+  const store = {}, ms = fs.readFileSync(__dirname + '/../public/mission.js', 'utf8');
+  const tom = iso(new Date(Date.now() - 864e5)), far = iso(new Date(Date.now() + 40 * 864e5));
+  store['orbit.mission.u9'] = JSON.stringify({ uid: 'u9', exam: far, sub: ['Science', 'Maths'], time: '00:00', hours: 1, made: true, start: tom });
+  const mkw = () => { const w = { localStorage: { getItem: k => store[k] == null ? null : store[k], setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, USER: { uid: 'u9' }, draw() {}, document: { addEventListener() {} } }; vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w })); return w; };
+  const w = mkw(); w.MISSION.viewHTML();
+  w.MISSION._start(0); w.MISSION._tick(900); w.MISSION._start(2); w.MISSION._tick(1800);
   const today = iso(new Date());
   t('two blocks are written to the log', JSON.parse(store['orbit.mission.log.u9'] || '{}')[today] === 2);
-  const w2 = Object.assign({}, w, { document: { addEventListener() {} } });
-  vm.runInNewContext(ms, Object.assign(w2, { window: w2, globalThis: w2, document: w2.document, localStorage: w.localStorage, USER: w.USER }));
+  const w2 = mkw();
   t('after a reload the log still says 2 blocks', w2.MISSION.log()[today] === 2);
   console.log(p + ' passed, ' + f + ' failed');
 }
