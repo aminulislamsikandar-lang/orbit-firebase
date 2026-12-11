@@ -73,7 +73,8 @@ t('Class 10 Science pack stays a sensible size', p10.prompt('').length < 40000, 
 t('Class 10 Science notes carry no exercise answer key', !/answer key|\(c\) nuclear/i.test(p10.prompt('')));
 
 // First Flight (Class 10 English) is one book for both mediums: Esperto lists it once, under the English subject
-t('Class 10 English (First Flight) is under English and listed once', (b => b.length === 1 && b[0].course === 'c10-english' && b[0].chapters.length === 8)(syl10['10'].English || []));
+t('Class 10 English (First Flight) is under English and listed once', (b => b.filter(x => x.course === 'c10-english').length === 1 && b.find(x => x.course === 'c10-english').chapters.length === 8 && !b.some(x => x.course === 'c10-english-as'))(syl10['10'].English || []));
+t('Class 10 English Grammar is under English too, listed once (both mediums are one book)', (b => b.filter(x => x.course === 'c10-grammar').length === 1 && b.find(x => x.course === 'c10-grammar').chapters.length === 10 && !b.some(x => x.course === 'c10-grammar-as'))(syl10['10'].English || []));
 t('Esperto has a Class 10 English pack that names First Flight chapter 1', (p => !!p && p.prompt('').includes('A Letter to God'))(win10.ESPERTO_PACKS.find(x => x.cls === '10' && x.subject === 'English')));
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
