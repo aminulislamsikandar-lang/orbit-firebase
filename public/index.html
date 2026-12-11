@@ -1433,6 +1433,7 @@ function goBack(){
 }
 function go(v){
  if(kidOn())return;   // Kid mode: no other page
+ if(window.MISSION&&MISSION.guard&&!MISSION.guard(v))return;   // Mission is locked (7 PM screen or a running block)
  if(v==='home'){openSide(false,true);navTo({page:'home'});return}
  stopSay();
  VIEW=v;if(window.BOLO&&v!=='bolo')BOLO.leave();if(v==='class'&&window.CLASSROOM)CLASSROOM.refresh();if(window.VOICE&&v!=='read'&&v!=='talk')VOICE.leave();if(window.VLAB&&v!=='vlab')VLAB.leave();if(window.STUDY&&v!=='study')STUDY.leave();if(window.M3D&&v!=='models3d')M3D.leave();if(window.ABC&&v!=='abc')ABC.leave();if(window.REFER&&v!=='refer')REFER.leave();
@@ -1441,6 +1442,7 @@ function go(v){
 }
 window.addEventListener('popstate',e=>{
  if(kidOn())return;
+ if(window.MISSION&&MISSION.guard&&!MISSION.guard((e.state&&e.state.view)||'home')){try{history.pushState({nav:NAV,view:VIEW},'')}catch(x){}return}
  if(!(e.state&&e.state.nav)||!DATA)return;
  const v=e.state.view||'home',fromVideo=NAV.page==='video';
  stopSay();
