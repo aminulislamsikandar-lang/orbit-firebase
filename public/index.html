@@ -1172,7 +1172,7 @@ const qvMenuVideos=id=>{const vs=lowData()?[]:qVids(id);return vs.map((v,i)=>`<b
 const qvMenuItem=id=>window.QVideo&&window.QVideo.active()?`<button class="qmi" role="menuitem" data-act="qvadd" data-id="${id}">${I.vid}<span>Add video</span></button><button class="qmi" role="menuitem" data-act="ytadd" data-id="${id}">${I.vid}<span>${window.YTP&&window.YTP.has(id)?'Edit YouTube link':'YouTube link'}</span></button>`:'';
 window.orbitUser=()=>USER;window.orbitKid=()=>({on:kidOn(),role:KIDROLE});   // public/kidplan.js: is this a Kid-mode account, and which role is on this device
 window.orbitGo=v=>go(v);window.orbitView=()=>VIEW;   // the free-plan pages (plan.js) open and check an app view
-window.orbitCourses=()=>DATA?DATA.courses.filter(c=>!c.custom).map(c=>({id:c.id,title:cTitle(c),class:c.class,subject:c.subject,chapters:(c.chapters||[]).map(ch=>({no:ch.no,title:ch.title}))})):[];   // the student's own courses (Mock test / Daily challenge)
+window.orbitCourses=()=>DATA?DATA.courses.filter(c=>!c.custom).map(c=>({id:c.id,title:cTitle(c),class:c.class,subject:c.subject,chapters:(c.chapters||[]).map(ch=>({no:ch.no,title:ch.title,ready:!ch.locked&&(ch.sections||[]).some(s=>(s.questions||[]).length>0)}))})):[];   // the student's own courses (Mock test / Daily challenge)
 window.orbitLang=()=>ST.tlang;
 window.orbitLow=()=>lowData();
 window.orbitRedraw=()=>{if(DATA)draw()};
@@ -1358,7 +1358,7 @@ function draw(){
  else if(VIEW==='refer')body=window.REFER?REFER.viewHTML():'';
  else if(VIEW==='ai')body=window.PARENT_KEY?PARENT_KEY.viewHTML():'';
  else if(VIEW==='recall')body=window.RECALL?RECALL.viewHTML():'';
- else if(VIEW==='dash')body=window.DASH?DASH.viewHTML():'';
+ else if(VIEW==='dash')body=window.MISSION&&MISSION.viewHTML?MISSION.viewHTML(true):(window.DASH?DASH.viewHTML():'');
  else if(VIEW==='mission')body=window.MISSION?MISSION.viewHTML():'';
  else if(VIEW==='class')body=window.CLASSROOM?CLASSROOM.viewHTML():'';
  else if(VIEW==='report')body=window.WEEKLY?WEEKLY.viewHTML():'';
@@ -1435,6 +1435,7 @@ function goBack(){
 function go(v){
  if(kidOn())return;   // Kid mode: no other page
  if(window.MISSION&&MISSION.guard&&!MISSION.guard(v))return;   // Mission is locked (7 PM screen or a running block)
+ if(v==='mission'&&window.MISSION&&MISSION.enter)MISSION.enter();   // opening Mission from the menu lands on its Overview
  if(v==='home'){openSide(false,true);navTo({page:'home'});return}
  stopSay();
  VIEW=v;if(window.BOLO&&v!=='bolo')BOLO.leave();if(v==='class'&&window.CLASSROOM)CLASSROOM.refresh();if(window.VOICE&&v!=='read'&&v!=='talk')VOICE.leave();if(window.VLAB&&v!=='vlab')VLAB.leave();if(window.STUDY&&v!=='study')STUDY.leave();if(window.M3D&&v!=='models3d')M3D.leave();if(window.ABC&&v!=='abc')ABC.leave();if(window.REFER&&v!=='refer')REFER.leave();
@@ -1944,6 +1945,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/recall.js"></script>
 <script src="/mission.js"></script>
 <script src="/dash.js"></script>
+<script src="/mextra.js"></script>
 <script src="/answer-check.js"></script>
 <script src="/adre-bank.js"></script>
 <script src="/quiz.js"></script>

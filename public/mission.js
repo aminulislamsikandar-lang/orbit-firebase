@@ -21,9 +21,12 @@
   const IC = {
     day: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15" r="1.4"/>',
     weekly: '<path d="M4 7h16M4 12h16M4 17h10M18 15l1.6 1.6L22 14"/>',
-    monthly: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11M15 9v11M4 14.5h16"/>'
+    monthly: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11M15 9v11M4 14.5h16"/>',
+    overview: '<path d="M5 20V11M12 20V5M19 20v-7"/>',
+    core: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>',
+    extra: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'
   };
-  let tickDay = iso(new Date()), C = null, T = 'day', scr = 'app', bd = 0, bdDay = '', msg = '';
+  let tickDay = iso(new Date()), C = null, T = 'overview', K = 'core', scr = 'app', bd = 0, bdDay = '', msg = '';
   function load() {
     if (C && C.uid === uid()) return;
     let sv = null; try { sv = JSON.parse(localStorage.getItem(key()) || 'null'); } catch (e) {}
@@ -53,7 +56,15 @@
   const leftMs = () => { const n = new Date(), [h, mi] = String((C && C.time) || '19:00').split(':').map(Number); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, h || 0, mi || 0).getTime() - n.getTime(); };
   // Mission cannot be started before today's Mission time (default 7:00 PM). <= 0 means the time has arrived.
   const startMs = () => { const n = new Date(), [h, mi] = String((C && C.time) || '19:00').split(':').map(Number); return new Date(n.getFullYear(), n.getMonth(), n.getDate(), h || 0, mi || 0).getTime() - n.getTime(); };
-  const canStart = () => startMs() <= 0;
+  // The Mission has a fixed window: from the Mission time for the chosen hours (7:00 PM + 1 hour = 8:00 PM). A block can start only if it can end by the close
+  // (plus 1 minute for the taps between blocks); a block still running 1 minute after the close is stopped and does not count.
+  const hrs = () => Math.max(1, Math.min(3, +((C && C.hours) || 1) || 1));
+  const endMs = () => startMs() + hrs() * 3600000;   // > 0 while the window is open
+  const TOL = 60000;
+  const inWindow = () => startMs() <= 0 && endMs() > 0;
+  const fits = i => inWindow() && endMs() + TOL >= BMIN[i] * 60000;
+  const canStart = () => inWindow();
+  const endClock = () => { const [h, mi] = String((C && C.time) || '19:00').split(':').map(Number), t = ((h || 0) * 60 + (mi || 0) + hrs() * 60) % 1440; return p2(Math.floor(t / 60)) + ':' + p2(t % 60); };
   const fmtL = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60); };
   const timerP = () => `<p class="mut" style="margin:6px 0 0" aria-live="off">Khulne mein <b data-ms-timer>${fmtL(leftMs())}</b></p>`;
   const mcard = (title, date, by, r, lock, tm) => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b>${lock ? lockI : ''}</div><p class="mut" style="margin:2px 0 0">date: ${dmy(date)}</p>${lines(by, r)}${tm ? timerP() + `<div style="margin-top:10px">${BLOCKS.map((b, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span class="mut" style="width:18px">${i + 1}</span><span style="flex:1">${b}</span><span class="mut">${BMIN[i]} min</span></div>`).join('')}</div>` : ''}</div>`;
@@ -61,7 +72,7 @@
     const now = today(); if (bdDay !== now) { bdDay = now; bd = Math.min(NB, Math.max(0, +readLog()[now] || 0)); }
     let h = `<p class="mut" style="margin:0 0 10px">Aaj ${dmy(now)}. Exam mein ${P.d} din. Roz ${C.hours} ghanta, ${fmtT(C.time)}.</p>`;
     if (P.di < 0) h += '<div class="card"><b>Aaj</b><p class="mut" style="margin:4px 0 0">Pehla Mission kal se shuru hoga.</p>' + timerP() + '</div>';
-    else { const dl = doneList(); h += `<div class="card"><b>Aaj ka Mission</b><p class="mut" style="margin:2px 0 0">date: ${dmy(now)}</p>${lines(range(P, P.di, P.di))}<div style="margin-top:10px">${BLOCKS.map((m, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span aria-hidden="true">${dl.includes(i) ? '&#10003;' : '&#9675;'}</span><span style="flex:1">${m}</span><span class="mut">${BMIN[i]} min</span></div>`).join('')}</div>${dl.length < NB ? (SS ? `<p style="margin:12px 0 0">Chal raha hai: <b>${BLOCKS[SS.blk]}</b> · baaki <b data-ms-sess>${fmtL(remain() * 1000)}</b></p>` : canStart() ? `<button class="btn vwide" data-ms="go">Mission shuru karo</button>` : `<p class="mut" style="margin:12px 0 0" aria-live="off">Mission ${fmtT(C.time)} se pehle shuru nahi hoga. Shuru hone mein <b data-ms-start>${fmtL(startMs())}</b></p>`) : '<p style="margin:12px 0 0;font-weight:700">Aaj ka Mission poora.</p>'}</div>`; }
+    else { const dl = doneList(); h += `<div class="card"><b>Aaj ka Mission</b><p class="mut" style="margin:2px 0 0">date: ${dmy(now)}</p>${lines(range(P, P.di, P.di))}<div style="margin-top:10px">${BLOCKS.map((m, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)"><span aria-hidden="true">${dl.includes(i) ? '&#10003;' : '&#9675;'}</span><span style="flex:1">${m}${i === 1 && dl.includes(1) && aiScore() >= 0 ? ' · ' + aiScore() + '/' + AIN + ' sahi' : ''}</span><span class="mut">${BMIN[i]} min</span></div>`).join('')}</div>${dl.length < NB ? (SS ? `<p style="margin:12px 0 0">Chal raha hai: <b>${BLOCKS[SS.blk]}</b> · baaki <b data-ms-sess>${fmtL(remain() * 1000)}</b></p>` : (inWindow() && BLOCKS.some((m, i) => !dl.includes(i) && fits(i))) ? `<button class="btn vwide" data-ms="go">Mission shuru karo</button>` : startMs() > 0 ? `<p class="mut" style="margin:12px 0 0" aria-live="off">Mission ${fmtT(C.time)} se pehle shuru nahi hoga (time: ${fmtT(C.time)} se ${fmtT(endClock())}). Shuru hone mein <b data-ms-start>${fmtL(startMs())}</b></p>` : `<p class="mut" style="margin:12px 0 0">Aaj ka Mission ka time (${fmtT(C.time)} se ${fmtT(endClock())}) nikal gaya. ${NB - dl.length} task reh gaye.</p>`) : '<p style="margin:12px 0 0;font-weight:700">Aaj ka Mission poora.</p>'}</div>`; }
     const k = P.di < 0 ? 0 : P.di + 1;
     if (k < P.tot) h += `<h2 class="sec">Kal</h2>${mcard('Kal ka Mission', addD(P.st, k), range(P, k, k), 0, 1, 1)}`;
     return h + `<button class="chip" data-ms="set" style="margin-top:10px">${open() ? 'Mission Maker badlo' : 'Mission Maker (1 se 3 tareekh ko khulega)'}</button>`;
@@ -94,17 +105,35 @@
     if (t === 'day') return (+readLog()[today()] || 0) >= NB ? tickI : dotI;
     return (t === 'weekly' ? isSun : last) ? dotI : '';
   };
-  const nav = () => `<nav aria-label="Mission" style="position:sticky;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);margin:18px -16px 0;padding:6px 0">${['day', 'weekly', 'monthly'].map(t => { const lk = !C.made && t !== 'day'; return `<button data-ms="tab" data-t="${t}" data-badge="${badge(t) ? (badge(t) === tickI ? 'tick' : 'dot') : ''}" ${scr === 'app' && T === t ? 'aria-current="page"' : ''} aria-label="${t}${lk ? ' (locked)' : ''}" style="flex:1;background:none;border:0;position:relative;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:${scr === 'app' && T === t ? 'var(--tx)' : 'var(--mut)'};${lk ? 'opacity:.5;' : ''}font-weight:${scr === 'app' && T === t ? 700 : 400}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg>${t === 'day' ? 'Day' : t === 'weekly' ? 'Weekly' : 'Monthly'}${lk ? '<span style="position:absolute;margin:-2px 0 0 22px">' + lockI.replace('width="18" height="18"', 'width="12" height="12"') + '</span>' : (badge(t) ? '<span style="position:absolute;top:4px;left:calc(50% + 8px)">' + badge(t) + '</span>' : '')}</button>`; }).join('')}</nav>`;
-  function viewHTML() {
-    load();
+  // Fixed bottom bars. Overview page: 4 icons (Day, Weekly, Monthly, Overview). Day / Weekly / Monthly pages: 2 icons (Core, Extra).
+  const BARSTY = 'position:fixed;left:50%;transform:translateX(-50%);bottom:var(--mbar,0px);width:100%;max-width:640px;box-sizing:border-box;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))';
+  const bbtn = (att, name, label, cur, lk, bdg) => `<button ${att} ${cur ? 'aria-current="page"' : ''} aria-label="${label}${lk ? ' (locked)' : ''}" style="flex:1;background:none;border:0;position:relative;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:${cur ? 'var(--tx)' : 'var(--mut)'};${lk ? 'opacity:.5;' : ''}font-weight:${cur ? 700 : 400}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[name]}</svg>${label}${lk ? '<span style="position:absolute;margin:-2px 0 0 22px">' + lockI.replace('width="18" height="18"', 'width="12" height="12"') + '</span>' : (bdg ? '<span style="position:absolute;top:4px;left:calc(50% + 8px)">' + bdg + '</span>' : '')}</button>`;
+  const LBL = { day: 'Day', weekly: 'Weekly', monthly: 'Monthly', overview: 'Overview', core: 'Core', extra: 'Extra' };
+  const bar4 = cur => `<nav aria-label="Mission" style="${BARSTY}">${['day', 'weekly', 'monthly', 'overview'].map(t => (b => bbtn(`data-ms="tab" data-t="${t}" data-badge="${b ? (b === tickI ? 'tick' : 'dot') : ''}"`, t, LBL[t], cur === t, !C.made && (t === 'weekly' || t === 'monthly'), b))(t === 'overview' ? '' : badge(t))).join('')}</nav>`;
+  const bar2 = cur => `<nav aria-label="Core aur Extra" style="${BARSTY}">${['core', 'extra'].map(k => bbtn(`data-ms="sub" data-k="${k}"`, k, LBL[k], cur === k, false, '')).join('')}</nav>`;
+  const SPACER = '<div aria-hidden="true" style="height:76px"></div>';
+  const backI = () => (typeof I !== 'undefined' && I && I.back) || '';
+  // Extra = missions the student asks the AI to build (public/mextra.js); Core = the 3 blocks.
+  const extraV = () => g.MEXTRA && typeof g.MEXTRA.viewHTML === 'function' ? g.MEXTRA.viewHTML(T) : '<div class="card"><b>Extra Mission</b><p class="mut" style="margin:6px 0 0">Extra Mission abhi load nahi hua. Page dobara kholo.</p></div>';
+  // ov = true: the Dashboard page (sidebar "Meri progress") always shows this hub's Overview
+  function viewHTML(ov) {
+    load(); ensure();
+    if (SS && SS.blk === 1) return aiHTML();   // the AI Test is on the Mission page itself, nothing else
+    if (ov || (scr !== 'maker' && T === 'overview')) {
+      const d = g.DASH && typeof g.DASH.viewHTML === 'function' ? g.DASH.viewHTML() : '';
+      const ex = g.MEXTRA && typeof g.MEXTRA.summaryHTML === 'function' ? g.MEXTRA.summaryHTML() : '';
+      return `<div data-mission>${d}${ex}${SPACER}${bar4('overview')}</div>`;
+    }
     const P = plan(), ttl = scr === 'maker' ? 'Mission Maker' : { day: 'Day Mission', weekly: 'Weekly Mission', monthly: 'Monthly Mission' }[T];
-    const body = scr === 'maker' ? makerV() : T === 'day' ? dayV(P) : T === 'weekly' ? weekV(P) : monthV(P);
-    return `<div data-mission><h1 style="font-size:26px;margin-top:14px">${ttl}</h1>${body}${C.made || scr !== 'maker' ? nav() : ''}</div>`;
+    const core = scr === 'maker' ? makerV() : T === 'day' ? dayV(P) : T === 'weekly' ? weekV(P) : monthV(P);
+    const body = scr !== 'maker' && K === 'extra' ? extraV() : core;
+    const back = scr !== 'maker' ? `<button class="back" data-ms="tab" data-t="overview">${backI()}<span>Overview</span></button>` : '';
+    return `<div data-mission>${back}<h1 style="font-size:26px;margin-top:14px">${ttl}</h1>${body}${SPACER}${scr === 'maker' ? (C.made ? bar4('') : '') : bar2(K)}</div>`;
   }
   const redraw = () => { if (typeof g.draw === 'function') g.draw(); };
   // ---- Locked Mission session ----
   // From the Mission time (default 7:00 PM) a locked screen asks for ONE of the 3 blocks: Esperto (15 min, locked to the Esperto page),
-  // AI Test (15 min, locked to the Mock test page) or Mixed Activity (30 min, free use but the student must stay online).
+  // AI Test (15 min, 5 AI-made MCQs from today's chapter, shown on the Mission page itself) or Mixed Activity (30 min, free use but the student must stay online).
   // Time only counts while the screen is visible and the phone is online. The running block is kept in localStorage, so a reload resumes it.
   const dkey = () => 'orbit.mission.done.' + uid(), skey = () => 'orbit.mission.sess.' + uid();
   const readDone = () => { try { const o = JSON.parse(localStorage.getItem(dkey()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
@@ -115,42 +144,96 @@
     try { const o = readDone(); o[d] = l; const r = {}; Object.keys(o).sort().slice(-30).forEach(k => { r[k] = o[k]; }); localStorage.setItem(dkey(), JSON.stringify(r)); } catch (e) {}
     writeLog(d, l.length);
   };
-  const DESC = ['Esperto page khulega. 15 minute tak usi me raho.', 'MCQ test do. 15 minute me.', 'App me kuch bhi karo. 30 minute online raho.'];
+  const DESC = ['Esperto page khulega. 15 minute tak usi me raho.', 'AI 5 MCQ banayega. 15 minute me jawab do.', 'App me kuch bhi karo. 30 minute online raho.'];
   const blkLen = i => BMIN[i] * 60;
-  let SS = null, SSuid = null, lastT = 0, lastSv = 0, free = false, sig = '', ovEl = null, barEl = null;
+  let hold = false, SS = null, SSuid = null, lastT = 0, lastSv = 0, free = false, sig = '', ovEl = null, barEl = null;
   const readSess = () => { try { const o = JSON.parse(localStorage.getItem(skey()) || 'null'); if (o && o.day === today() && o.blk >= 0 && o.blk < NB && !doneList().includes(o.blk)) return { day: o.day, blk: o.blk, el: Math.max(0, +o.el || 0) }; } catch (e) {} return null; };
   const writeSess = () => { try { if (SS) localStorage.setItem(skey(), JSON.stringify(SS)); else localStorage.removeItem(skey()); } catch (e) {} };
   const ensure = () => { if (SSuid !== uid()) { SS = readSess(); SSuid = uid(); } if (SS && SS.day !== today()) { SS = null; writeSess(); } };
   const ready = () => typeof USER !== 'undefined' && !!USER && (typeof COURSE_STATE === 'undefined' || COURSE_STATE === 'set') && !(typeof kidOn === 'function' && kidOn());
   const remain = () => SS ? Math.max(0, blkLen(SS.blk) - SS.el) : 0;
   function pickNeeded() {
-    try { if (!ready()) return false; load(); ensure(); if (!C || !C.made || SS) return false; const P = plan(); return P.di >= 0 && P.di < P.tot && canStart() && doneList().length < NB; } catch (e) { return false; }
+    try { if (!ready()) return false; load(); ensure(); if (!C || !C.made || SS) return false; const P = plan(); const dl = doneList(); return P.di >= 0 && P.di < P.tot && dl.length < NB && BLOCKS.some((b, i) => !dl.includes(i) && fits(i)); } catch (e) { return false; }
   }
   // true = this page may open now (used by go() and the Back button in index.html)
   function guard(v) {
-    try { if (free || !ready()) return true; load(); ensure(); if (SS) return SS.blk === 2 || (SS.blk === 0 && v === 'esperto') || (SS.blk === 1 && v === 'mock'); return !pickNeeded(); } catch (e) { return true; }
+    try { if (free || !ready()) return true; load(); ensure(); if (SS) return SS.blk === 2 || (SS.blk === 0 && v === 'esperto') || (SS.blk === 1 && v === 'mission'); return !pickNeeded(); } catch (e) { return true; }
+  }
+  // ---- AI Test: 5 AI-made MCQs from today's Mission chapter, shown on the Mission page (it is not the Mock test) ----
+  const AIK = () => 'orbit.mission.aitest.' + uid(), AIN = 5;
+  const okQ = it => it && typeof it.q === 'string' && it.q && Array.isArray(it.o) && it.o.length === 4 && it.o.every(o => typeof o === 'string' && o) && Number.isInteger(it.a) && it.a >= 0 && it.a < 4 && typeof it.e === 'string' && it.e;
+  const aiRead = () => { try { const o = JSON.parse(localStorage.getItem(AIK()) || 'null'); if (o && o.day === today() && Array.isArray(o.items) && o.items.length === AIN && o.items.every(okQ) && Number.isInteger(o.n) && o.n >= 0 && o.n < AIN && Number.isInteger(o.pick) && o.pick >= -1 && o.pick < 4 && Number.isInteger(o.right) && o.right >= 0 && o.right <= AIN) return o; } catch (e) {} return null; };
+  const aiWrite = o => { try { localStorage.setItem(AIK(), JSON.stringify(o)); } catch (e) {} };
+  const aiClear = () => { try { localStorage.removeItem(AIK()); } catch (e) {} };
+  const aiScore = () => { try { const o = JSON.parse(localStorage.getItem(AIK()) || 'null'); return o && o.day === today() && Number.isInteger(o.score) ? o.score : -1; } catch (e) { return -1; } };
+  let atBusy = false, atErr = '';
+  const SUBKEY = { 'Science': ['science'], 'Maths': ['math'], 'Social Science': ['social'], 'English': ['english', 'first flight'], 'Assamese': ['assamese'] };
+  // today's chapter -> the student's course and chapter (if that chapter has no notes yet, the first chapter of the subject that has)
+  function aiTarget() {
+    const P = plan(), by = range(P, P.di, P.di), sub = by[0] && by[0][0], no = by[0] && by[0][1][0];
+    const list = typeof g.orbitCourses === 'function' ? g.orbitCourses() : [], ks = SUBKEY[sub] || [String(sub || '').toLowerCase()];
+    const mine = (Array.isArray(list) ? list : []).filter(c => c && Array.isArray(c.chapters) && ks.some(k => (String(c.subject) + ' ' + String(c.title)).toLowerCase().includes(k)));
+    let hit = null;
+    for (const c of mine) { const ch = c.chapters.find(x => x.no === no && x.ready !== false); if (ch) { hit = { c, ch }; break; } }
+    if (!hit) for (const c of mine) { const ch = c.chapters.find(x => x.no > 0 && x.ready !== false); if (ch) { hit = { c, ch }; break; } }
+    return hit && { course: hit.c.id, ch: hit.ch.no, label: (hit.c.title || hit.c.subject || '') + ' · ' + hit.ch.title };
+  }
+  async function startAITest() {
+    load(); ensure();
+    if (atBusy || SS || !fits(1) || doneList().includes(1)) return;
+    atErr = '';
+    if (!aiRead()) {
+      if (typeof g.api !== 'function') { atErr = 'AI Test abhi is screen par available nahi hai.'; return sync(); }
+      const tg = aiTarget();
+      if (!tg) { atErr = 'Aaj ke Mission ke subject ka koi chapter abhi ready nahi hai. Esperto ya Mixed Activity chuno.'; return sync(); }
+      atBusy = true; sync();
+      try {
+        const j = await g.api('/api/mission/aitest', { course: tg.course, ch: tg.ch });
+        const items = j && Array.isArray(j.items) ? j.items : [];
+        if (items.length !== AIN || !items.every(okQ)) throw new Error('AI ka jawab samajh nahi aaya. Dobara try karo.');
+        aiWrite({ day: today(), label: tg.label, items: items.map(x => ({ q: x.q, o: x.o.slice(), a: x.a, e: x.e })), n: 0, pick: -1, right: 0 });
+      } catch (e) { atBusy = false; atErr = (typeof g.errMsg === 'function' ? g.errMsg(e) : (e && e.message)) || 'Kuch gadbad hui. Dobara try karo.'; return sync(); }
+      atBusy = false;
+    }
+    startBlock(1);
+  }
+  function aiPick(k) { const o = aiRead(); if (!o || !SS || SS.blk !== 1 || o.pick >= 0 || !(k >= 0 && k < 4)) return; o.pick = k; if (k === o.items[o.n].a) o.right++; aiWrite(o); }
+  function aiNext() {
+    const o = aiRead(); if (!o || !SS || SS.blk !== 1 || o.pick < 0) return;
+    if (o.n >= AIN - 1) { aiWrite({ day: today(), score: o.right }); finishBlock(); } else { o.n++; o.pick = -1; aiWrite(o); }
+  }
+  function aiHTML() {
+    const o = aiRead();
+    if (!o) return `<div data-mission><div class="card">AI Test load nahi hua. Thodi der me wapas aa jaayega.</div>${SPACER}</div>`;
+    const it = o.items[o.n], ans = o.pick >= 0;
+    const opts = it.o.map((x, k) => { const right = ans && k === it.a, wrong = ans && k === o.pick && k !== it.a; return `<button class="chip" data-ms="atpick" data-v="${k}" ${ans ? 'disabled' : ''} style="display:block;width:100%;text-align:left;margin:0 0 8px;${right ? 'background:rgba(46,160,67,.2)' : wrong ? 'background:rgba(220,53,69,.2)' : ''}">${esc(x)}${right ? ' &#10003;' : wrong ? ' &#10007;' : ''}</button>`; }).join('');
+    const fb = ans ? `<p style="margin:4px 0 10px"><b>${o.pick === it.a ? 'Sahi!' : 'Galat.'}</b> ${esc(it.e)}</p><button class="btn vwide" data-ms="atnext">${o.n === AIN - 1 ? 'Test poora karo' : 'Agla sawaal'}</button>` : '';
+    return `<div data-mission><h1 style="font-size:26px">AI Test</h1><p class="mut" style="margin:0 0 12px">${esc(o.label || '')}</p><div class="card"><p class="mut" style="margin:0 0 6px">Sawaal ${o.n + 1} / ${AIN} · ${o.right} sahi</p><p style="margin:0 0 12px"><b>${esc(it.q)}</b></p>${opts}${fb}</div>${SPACER}</div>`;
   }
   function startBlock(i) {
-    load(); ensure(); if (SS || !canStart() || !(i >= 0 && i < NB) || doneList().includes(i)) return;
+    load(); ensure(); if (SS || !fits(i) || !(i >= 0 && i < NB) || doneList().includes(i)) return;
+    if (i === 1 && !aiRead()) return;   // the AI Test starts only once its 5 questions are there (startAITest)
     SS = { day: today(), blk: i, el: 0 }; writeSess(); lastT = Date.now();
     if (i === 0) { try { sessionStorage.removeItem('orbit-espq'); } catch (e) {} if (typeof g.go === 'function') g.go('esperto'); }
-    else if (i === 1) { if (g.EXAM && typeof g.EXAM.setSecs === 'function') g.EXAM.setSecs(() => Math.max(60, Math.ceil(remain()))); if (typeof g.go === 'function') g.go('mock'); }
+    else if (i === 1) { if (typeof g.go === 'function') { hold = true; try { g.go('mission'); } finally { hold = false; } } }
     sync();
   }
-  function finishBlock() {
-    const b = SS.blk; markDone(b); SS = null; writeSess();
-    if (b === 1 && g.EXAM && typeof g.EXAM.setSecs === 'function') g.EXAM.setSecs(0);
-    if (b !== 2 && typeof g.go === 'function') { free = true; try { g.go('mission'); } finally { free = false; } }
-    redraw();
-  }
+  function leave(b) { if (b !== 2 && typeof g.go === 'function') { free = true; hold = true; try { g.go('mission'); } finally { free = false; hold = false; } } redraw(); sync(); }
+  function finishBlock() { const b = SS.blk; markDone(b); SS = null; writeSess(); leave(b); }
+  // a block that did not finish (deadline of the Mission window, or the AI Test not finished in 15 minutes) is dropped and does not count
+  function cancelBlock() { const b = SS.blk; SS = null; writeSess(); if (b === 1) aiClear(); leave(b); }
   function sessTick(dtOv) {
     const nowT = Date.now(), dt = dtOv != null ? dtOv : (lastT ? Math.min(3, Math.max(0, (nowT - lastT) / 1000)) : 0); lastT = nowT;
     if (ready()) {
       load(); ensure();
       if (SS) {
-        if (sessLive()) SS.el += dt;
-        if (SS.el >= blkLen(SS.blk)) finishBlock();
-        else if (nowT - lastSv > 4000) { writeSess(); lastSv = nowT; }
+        if (startMs() <= 0 && endMs() + TOL <= 0) cancelBlock();
+        else {
+          if (sessLive()) SS.el += dt;
+          if (SS.blk === 1 && !aiRead()) cancelBlock();
+          else if (SS.el >= blkLen(SS.blk)) { if (SS.blk === 1) cancelBlock(); else finishBlock(); }
+          else if (nowT - lastSv > 4000) { writeSess(); lastSv = nowT; }
+        }
       }
     }
     sync();
@@ -164,8 +247,8 @@
     const on = ready(); if (on) { try { load(); ensure(); } catch (e) {} }
     const need = on && pickNeeded(), run = on && SS, dl = need ? doneList() : [];
     // a locked Esperto / AI Test block keeps the student on its page, even after a reload
-    if (run && SS.blk < 2 && typeof VIEW !== 'undefined' && typeof g.go === 'function') { const w = SS.blk === 0 ? 'esperto' : 'mock'; if (VIEW !== w) g.go(w); }
-    const s = need ? 'pick|' + dl.join(',') + '|' + C.time : run ? 'bar|' + SS.blk : '';
+    if (run && SS.blk < 2 && typeof VIEW !== 'undefined' && typeof g.go === 'function') { const w = SS.blk === 0 ? 'esperto' : 'mission'; if (VIEW !== w) g.go(w); }
+    const s = need ? 'pick|' + dl.join(',') + '|' + C.time + '|' + hrs() + '|' + BLOCKS.map((b, i) => (fits(i) ? 1 : 0)).join('') + '|' + (atBusy ? 1 : 0) + '|' + atErr : run ? 'bar|' + SS.blk : '';
     if (s !== sig) {
       sig = s;
       if (need) {
@@ -174,11 +257,14 @@
         ovEl.setAttribute('style', 'position:fixed;inset:0;z-index:9500;background:var(--bg);color:var(--tx);overflow:auto;display:flex;align-items:center;padding:24px');
         const box = el('div', 'max-width:420px;width:100%;margin:0 auto');
         box.appendChild(el('h1', 'font-size:28px;margin:0 0 6px', 'Mission shuru karo'));
-        box.appendChild(el('p', 'margin:0 0 18px', fmtT(C.time) + ' ho gaye. Ek task chuno. Chunne ke baad uska time poora hone tak lock rahega.', { class: 'mut' }));
+        box.appendChild(el('p', 'margin:0 0 8px', fmtT(C.time) + ' se ' + fmtT(endClock()) + ' tak ka Mission. Ek task chuno. Chunne ke baad uska time poora hone tak lock rahega.', { class: 'mut' }));
+        { const wp = el('p', 'margin:0 0 16px', 'Mission khatam hone mein ', { class: 'mut' }); wp.appendChild(el('b', null, fmtL(endMs()), { 'data-ms-win': '' })); box.appendChild(wp); }
         BLOCKS.forEach((b, i) => {
           if (dl.includes(i)) { const c = el('div', 'display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;opacity:.6', null, { class: 'card' }); c.appendChild(el('span', null, '\u2713 ' + b)); c.appendChild(el('span', null, 'Ho gaya', { class: 'mut' })); box.appendChild(c); }
-          else { const bt = el('button', 'margin:0 0 10px;text-align:left', null, { class: 'btn vwide', 'data-ms': 'blk', 'data-b': String(i) }); bt.appendChild(el('b', null, b)); bt.appendChild(document.createTextNode(' \u00b7 ' + BMIN[i] + ' min')); bt.appendChild(el('span', 'display:block;font-weight:400;font-size:13px;opacity:.8', DESC[i])); box.appendChild(bt); }
+          else { const fit = fits(i) && !atBusy, bt = el('button', 'margin:0 0 10px;text-align:left' + (fit ? '' : ';opacity:.5'), null, { class: 'btn vwide', 'data-ms': 'blk', 'data-b': String(i) }); if (!fit) bt.setAttribute('disabled', ''); bt.appendChild(el('b', null, b)); bt.appendChild(document.createTextNode(' \u00b7 ' + BMIN[i] + ' min')); bt.appendChild(el('span', 'display:block;font-weight:400;font-size:13px;opacity:.8', fits(i) ? DESC[i] : 'Time kam bacha, ye task ab poora nahi ho sakta.')); box.appendChild(bt); }
         });
+        if (atBusy) box.appendChild(el('p', 'margin:6px 0 0', 'AI sawaal bana raha hai\u2026', { role: 'status' }));
+        if (atErr) box.appendChild(el('p', 'margin:6px 0 0;color:var(--no,#d9534f)', atErr, { role: 'alert' }));
         box.appendChild(el('p', 'margin:6px 0 0', 'Aaj ' + dl.length + ' / ' + NB + ' poore.', { class: 'mut' }));
         ovEl.textContent = ''; ovEl.appendChild(box);
       } else if (ovEl) { ovEl.remove(); ovEl = null; }
@@ -191,6 +277,7 @@
         document.body.style.paddingBottom = '56px';
       } else if (barEl) { barEl.remove(); barEl = null; document.body.style.paddingBottom = ''; }
     }
+    if (need && ovEl) { const wn = ovEl.querySelector('[data-ms-win]'); if (wn) wn.textContent = fmtL(endMs()); }
     if (run && barEl) {
       const t = barEl.querySelector('[data-ms-sess]'); if (t) t.textContent = fmtL(remain() * 1000);
       const q = barEl.querySelector('[data-ms-pause]'); if (q) q.textContent = sessLive() ? '' : ' · ruka hua (online raho)';
@@ -209,9 +296,16 @@
     document.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-mission] [data-ms]'); if (!b) return;
       load(); const a = b.dataset.ms;
-      if (a === 'tab') { if (!C.made && b.dataset.t !== 'day') { scr = 'maker'; msg = 'Pehle Mission banao.'; } else { T = b.dataset.t; scr = 'app'; msg = ''; } }
+      if (a === 'tab') {
+        const t = b.dataset.t;
+        if (!C.made && t !== 'day' && t !== 'overview') { scr = 'maker'; msg = 'Pehle Mission banao.'; }
+        else { T = t; K = 'core'; scr = 'app'; msg = ''; if (t !== 'overview' && typeof VIEW !== 'undefined' && VIEW === 'dash' && typeof g.go === 'function') { hold = true; try { g.go('mission'); } finally { hold = false; } } }
+      }
+      else if (a === 'sub') { K = b.dataset.k === 'extra' ? 'extra' : 'core'; }
       else if (a === 'go') { sync(); }
-      else if (a === 'blk') { startBlock(+b.dataset.b); }
+      else if (a === 'blk') { const bi = +b.dataset.b; if (bi === 1) startAITest(); else startBlock(bi); }
+      else if (a === 'atpick') { aiPick(+b.dataset.v); }
+      else if (a === 'atnext') { aiNext(); }
       else if (a === 'set') { scr = 'maker'; msg = ''; }
       else if (a === 'back') scr = 'app';
       else if (a === 'hrs') { if (open()) C.hours = +b.dataset.h; }
@@ -231,5 +325,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, guard, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'overview'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();

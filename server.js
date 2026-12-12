@@ -615,6 +615,12 @@ const limited = key => aiLimiter.hit(key);
 const CUSTOM_DAILY_AI = Math.max(1, parseInt(process.env.CUSTOM_DAILY_AI || '40', 10) || 40), CUSTOM_DAILY_PHOTOS = Math.max(1, parseInt(process.env.CUSTOM_DAILY_PHOTOS || '8', 10) || 8);
 const CUSTOM_AI_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'ai', max: CUSTOM_DAILY_AI }), CUSTOM_PHOTO_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'photos', max: CUSTOM_DAILY_PHOTOS });
 setInterval(() => { CUSTOM_AI_QUOTA.prune(); CUSTOM_PHOTO_QUOTA.prune(); }, 3600000).unref();
+// Mission Extra: free students can make a few AI missions a day (env EXTRA_DAILY_AI); with the parent's Gemini key there is no limit.
+const EXTRA_DAILY = Math.max(1, parseInt(process.env.EXTRA_DAILY_AI || '3', 10) || 3), EXTRA_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'extra', max: EXTRA_DAILY });
+setInterval(() => { EXTRA_QUOTA.prune(); }, 3600000).unref();
+// Mission AI Test (Core block 2): 5 AI MCQs for today's chapter. A few a day for free students (env MISSION_TEST_DAILY_AI); no limit with the parent's Gemini key.
+const MTEST_DAILY = Math.max(1, parseInt(process.env.MISSION_TEST_DAILY_AI || '3', 10) || 3), MTEST_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'mtest', max: MTEST_DAILY });
+setInterval(() => { MTEST_QUOTA.prune(); }, 3600000).unref();
 
 // ---- one place that talks to Gemini -------------------------------------
 // Tries each model in order. If Google says "busy" (503/429/500) or is slow,
@@ -1087,6 +1093,44 @@ app.post('/api/quiz/generate', async (req, res) => {
 });
 
 // ---- answer ---------------------------------------------------------------
+// ---- Mission AI Test: 5 AI MCQs for the chapter of today's Core Mission (extra-core.js generateTest, grounded on the chapter notes). Nothing is stored here. ----
+app.post('/api/mission/aitest', async (req, res) => {
+  const b = req.body || {};
+  const hit = RECALL.findChapter(QUIZ, String(b.course || ''), b.ch);
+  if (!hit) return res.status(400).json({ error: 'Chapter sahi nahi hai.' });
+  if (!RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye chapter abhi available nahi hai (coming soon).' });
+  if (!(await guardAI(req, res))) return;
+  if (!userKeyOf(req)) {   // free student: a few a day; a failed AI call gives the use back
+    const uid = req.user.uid;
+    if (!(await MTEST_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'mtest', error: 'Aaj ke AI Test (' + MTEST_DAILY + ') ban chuke. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' });
+    res.on('finish', () => { if (res.statusCode >= 400) Promise.resolve(MTEST_QUOTA.refund(uid)).catch(() => {}); });
+  }
+  const r = await EXTRA.generateTest({ course: hit.course, ch: hit.ch, askAI: (system, prompt) => geminiFor(req, system, prompt, { json: true, temperature: 0.6, maxTokens: 4000, reqMs: 40000, budgetMs: 58000 }) });
+  if (!r.ok) { const e = EXTRA_ERR[r.code]; return e ? res.status(e[0]).json({ error: e[1], code: r.code }) : res.status(502).json({ error: failMsgFor(req, r.status), code: r.code }); }
+  res.json({ items: r.items });
+});
+
+// ---- Mission Extra: the student's own AI-made mission for ONE chapter (extra-core.js): MCQs grounded on the chapter notes + plain task instructions. Nothing is stored here. ----
+const EXTRA = require('./extra-core');
+const EXTRA_ERR = { bad_scope: [400, 'Ye Mission page sahi nahi hai.'], bad_minutes: [400, 'Minute sahi nahi hain. Dobara chuno.'], bad_kind: [400, 'Task ka type sahi nahi hai.'], notes_short: QUIZ_ERR.notes_short, bad_json: QUIZ_ERR.bad_json, too_few: QUIZ_ERR.too_few };
+app.post('/api/extra/generate', async (req, res) => {
+  const b = req.body || {};
+  const hit = RECALL.findChapter(QUIZ, String(b.course || ''), b.ch);
+  if (!hit) return res.status(400).json({ error: 'Chapter sahi nahi hai.' });
+  if (!RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye chapter abhi available nahi hai (coming soon). Koi aur chapter chuno.' });
+  const p = EXTRA.clean(b);
+  if (!p.ok) return res.status(EXTRA_ERR[p.code][0]).json({ error: EXTRA_ERR[p.code][1], code: p.code });
+  if (!(await guardAI(req, res))) return;
+  if (!userKeyOf(req)) {   // free student: a few a day; a failed AI call gives the use back
+    const uid = req.user.uid;
+    if (!(await EXTRA_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'extra', error: 'Aaj ke Extra Mission (' + EXTRA_DAILY + ') ban chuke. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' });
+    res.on('finish', () => { if (res.statusCode >= 400) Promise.resolve(EXTRA_QUOTA.refund(uid)).catch(() => {}); });
+  }
+  const r = await EXTRA.generate({ course: hit.course, ch: hit.ch, scope: p.scope, minutes: p.minutes, kind: p.kind, ask: p.ask, askAI: (system, prompt) => geminiFor(req, system, prompt, { json: true, temperature: 0.6, maxTokens: 4000, reqMs: 40000, budgetMs: 58000 }) });
+  if (!r.ok) { const e = EXTRA_ERR[r.code]; return e ? res.status(e[0]).json({ error: e[1], code: r.code }) : res.status(502).json({ error: failMsgFor(req, r.status), code: r.code }); }
+  res.json({ mission: r.mission });
+});
+
 app.post('/api/answer', async (req, res) => {
   const hit = guard(req, res); if (!hit) return;
   const { q, course, ch } = hit, P = profileFor(course);
