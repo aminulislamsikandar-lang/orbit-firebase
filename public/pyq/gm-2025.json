@@ -1,0 +1,758 @@
+{
+ "id": "gm-2025",
+ "subject": "General Maths",
+ "year": 2025,
+ "title": "SEBA HSLC General Mathematics 2025",
+ "code": "B25-GM",
+ "minutes": 180,
+ "marks": 100,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is an irrational number?",
+   "o": [
+    "√2/√8",
+    "√3/(3√5)",
+    "√5/√20",
+    "√63/√7"
+   ],
+   "a": 1,
+   "e": "√2/√8 = 1/2, √5/√20 = 1/2 aur √63/√7 = √9 = 3 rational hain. √3/(3√5) irrational hai."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "When the polynomial p(x) = x³ + 4x² − 3x + 2 is divided by x + 1, what is the remainder?",
+   "o": [
+    "4",
+    "−4",
+    "8",
+    "−8"
+   ],
+   "a": 2,
+   "e": "Remainder = p(−1) = −1 + 4 + 3 + 2 = 8."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the graph of a polynomial cuts x-axis at two points and y-axis at one point, then the number of zeroes of the polynomial is",
+   "o": [
+    "at least 1",
+    "at least 2",
+    "at most 1",
+    "at most 2"
+   ],
+   "a": 1,
+   "e": "Zeroes x-axis ke cut points hote hain. Do points cut hue, to kam se kam 2 zeroes hain."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is a linear equation in two variables?",
+   "o": [
+    "5x − 2y = 0",
+    "x + x² − 2y + 8 = 0",
+    "x + 2y + 10 = x² + y",
+    "3x − 2y² + 1 = 3x"
+   ],
+   "a": 0,
+   "e": "Sirf 5x − 2y = 0 mein x aur y ki power 1 hai. Baaki mein x² ya y² hai."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "For which value(s) of p does the pair of equations 4x + py + 8 = 0 and 2x + 2y + 2 = 0 have unique solution?",
+   "o": [
+    "For all values of p, except 4",
+    "For all values of p, except 2",
+    "For p = 4 only",
+    "For p = 2 only"
+   ],
+   "a": 0,
+   "e": "Unique solution ke liye a1/a2 ≠ b1/b2: 4/2 ≠ p/2, yani p ≠ 4."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "For what value of p, the equation (p − 2)x² + 3x + 5 = 0 cannot be quadratic?",
+   "o": [
+    "1",
+    "2",
+    "−2",
+    "0"
+   ],
+   "a": 1,
+   "e": "x² ka coefficient zero ho to quadratic nahi rehta: p − 2 = 0, p = 2."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The roots of the equation ax² + bx + c = 0, a ≠ 0 are real and unequal. Which of the following is true about the value of the discriminant D?",
+   "o": [
+    "D < 0",
+    "D > 0",
+    "D = 0",
+    "D ≤ 0"
+   ],
+   "a": 1,
+   "e": "Real aur alag roots ke liye D = b² − 4ac > 0."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which among the following is the correct expression for the 70th term of the sequence 4, 9, 14, 19, 24, ...?",
+   "o": [
+    "4 + (70 × 5)",
+    "4 + (69 × 5)",
+    "5 + (70 × 4)",
+    "5 + (69 × 4)"
+   ],
+   "a": 1,
+   "e": "a = 4, d = 5. a70 = a + 69d = 4 + 69 × 5."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The first term of an AP is −20 and the sum of the first 20 terms is −350. Which among the following is the last term of this AP?",
+   "o": [
+    "15",
+    "55",
+    "−15",
+    "−55"
+   ],
+   "a": 2,
+   "e": "S20 = 10(2a + 19d) = 10(−40 + 19d) = −350, to 19d = 5. a20 = −20 + 19d = −20 + 5 = −15."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If in △ABC, AB = 6 cm and DE ∥ BC, such that AE = (1/5)AC, what is the length of AD?",
+   "o": [
+    "1.5 cm",
+    "0.9 cm",
+    "1.2 cm",
+    "0.6 cm"
+   ],
+   "a": 2,
+   "e": "DE ∥ BC, to AD/AB = AE/AC = 1/5. AD = 6/5 = 1.2 cm.",
+   "img": "gm25-q10"
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If AB/QR = AC/PQ, XZ/QP = XY/PR and ∠A = ∠Q = ∠Z, then which among the following is true?",
+   "o": [
+    "△ABC ~ △QRP ~ △XYZ",
+    "△BAC ~ △QPR ~ △YZX",
+    "△ABC ~ △PQR ~ △XYZ",
+    "△ABC ~ △QRP ~ △ZYX"
+   ],
+   "a": 3,
+   "e": "Pehle ratio se A↔Q, B↔R, C↔P, yani △ABC ~ △QRP. Dusre se Z↔Q, Y↔R, X↔P, yani △QRP ~ △ZYX. Dono ko jodo."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "For which value of k, the points (7, −2), (5, 1) and (3, k) are collinear?",
+   "o": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "a": 1,
+   "e": "Teeno points ek line par hon to slope barabar: (1+2)/(5−7) = (k−1)/(3−5), −3/2 = (k−1)/(−2), k − 1 = 3, k = 4."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "For what value of a will the distance between the points A(a, 4) and B(2, 7) be 5 units?",
+   "o": [
+    "6",
+    "−2",
+    "6 or −2",
+    "2 or −6"
+   ],
+   "a": 2,
+   "e": "(a−2)² + 9 = 25, (a−2)² = 16, a − 2 = ±4, a = 6 ya −2."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the value of cot25° cot35° cot45° cot55° cot65°?",
+   "o": [
+    "1/√3",
+    "√3",
+    "2√3",
+    "1"
+   ],
+   "a": 3,
+   "e": "cot65° = tan25°, cot55° = tan35°. Pairs ka product 1 aur cot45° = 1, to answer 1."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If sec A + tan A = 1/x, then x + 1/x = ?",
+   "o": [
+    "2 tan A",
+    "2 sec A",
+    "sec A",
+    "tan A"
+   ],
+   "a": 1,
+   "e": "(sec A + tan A)(sec A − tan A) = 1, to sec A − tan A = x. Dono ko jodo: x + 1/x = 2 sec A."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the figure given below, if ∠QOR = 100°, then what is the value of ∠OPR?",
+   "o": [
+    "100°",
+    "80°",
+    "60°",
+    "40°"
+   ],
+   "a": 3,
+   "e": "PQ, PR tangents hain, to ∠QPR = 180° − 100° = 80°. OP angle ko barabar baantta hai: ∠OPR = 80°/2 = 40°.",
+   "img": "gm25-q16"
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The area of a sector of a circle with radius R and central angle 30° is",
+   "o": [
+    "(π/6)R",
+    "(π/12)R",
+    "(π/12)R²",
+    "(π/13)R²"
+   ],
+   "a": 2,
+   "e": "Area = (30/360) × πR² = πR²/12."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. The radius of the circle is",
+   "o": [
+    "24.5 cm",
+    "15 cm",
+    "12 cm",
+    "7 cm"
+   ],
+   "a": 3,
+   "e": "Tangent radius par 90° hota hai: r² = 25² − 24² = 625 − 576 = 49, r = 7 cm."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the perimeter and the area of a circle are numerically equal, then the radius of the circle is",
+   "o": [
+    "2 units",
+    "π units",
+    "4 units",
+    "7 units"
+   ],
+   "a": 0,
+   "e": "2πr = πr², to r = 2 units."
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Three identical solid cubes of side k units are joined end-to-end horizontally. What is the volume in cubic units of the resulting cuboid?",
+   "o": [
+    "27k³",
+    "18k³",
+    "9k³",
+    "3k³"
+   ],
+   "a": 3,
+   "e": "Cuboid: length 3k, width k, height k. Volume = 3k × k × k = 3k³."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the curved surface areas of a cylinder and a cone of same radii are numerically equal and the height of the cylinder is 2 cm, then the slant height of the cone is",
+   "o": [
+    "2 cm",
+    "4 cm",
+    "6 cm",
+    "8 cm"
+   ],
+   "a": 1,
+   "e": "2πrh = πrl, to l = 2h = 2 × 2 = 4 cm."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the mean and median, respectively, of the first 5 prime numbers?",
+   "o": [
+    "5, 5",
+    "5.2, 5",
+    "5.6, 5",
+    "3.6, 5"
+   ],
+   "a": 2,
+   "e": "Primes: 2, 3, 5, 7, 11. Sum = 28, mean = 28/5 = 5.6. Beech wali value 5 median hai."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Two fair dice are thrown together. What is the probability of not getting same number in both?",
+   "o": [
+    "1/6",
+    "1/36",
+    "5/6",
+    "1"
+   ],
+   "a": 2,
+   "e": "Same number ke 6 outcomes (36 mein se), to P(same) = 1/6. P(not same) = 1 − 1/6 = 5/6."
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A letter is chosen at random from English alphabet. What is the probability that the letter chosen lies between i and x?",
+   "o": [
+    "7/26",
+    "15/26",
+    "7/13",
+    "8/13"
+   ],
+   "a": 2,
+   "e": "i aur x ke beech j se w tak: 14 letters. P = 14/26 = 7/13."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If p ∝ q and when p = 6, then q = 30. Now if p = 2, then what is the value of q?",
+   "o": [
+    "12",
+    "20",
+    "10",
+    "15"
+   ],
+   "a": 2,
+   "e": "q = kp, 30 = k × 6, k = 5. p = 2 par q = 5 × 2 = 10."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is a perfect cube?",
+   "o": [
+    "652",
+    "933",
+    "343",
+    "1002"
+   ],
+   "a": 2,
+   "e": "343 = 7 × 7 × 7 = 7³."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is a square of an odd natural number?",
+   "o": [
+    "256",
+    "169",
+    "546",
+    "754"
+   ],
+   "a": 1,
+   "e": "169 = 13², aur 13 odd hai. 256 = 16² (even), 546 aur 754 perfect square nahi."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following rational numbers have terminating decimal? (i) 17/8  (ii) 17/125  (iii) 17/(2³5²)  (iv) 17/3",
+   "o": [
+    "(i), (ii), (iii)",
+    "(i), (ii), (iv)",
+    "(i), (iii), (iv)",
+    "(ii), (iii), (iv)"
+   ],
+   "a": 0,
+   "e": "Denominator sirf 2 aur 5 ke factors ka ho to decimal terminating hota hai. (i) 8 = 2³, (ii) 125 = 5³, (iii) 2³5². (iv) mein 3 hai, isliye non-terminating."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "mcq",
+   "q": "For any primes p and q, p² and q² are (X) prime numbers (Y) composite numbers (Z) co-prime numbers",
+   "o": [
+    "Y and Z are true",
+    "Only X is true",
+    "Only Z is true",
+    "X and Z are true"
+   ],
+   "a": 0,
+   "e": "p² ke 1, p aur p² factors hain, to wo composite hai (Y sahi). X galat hai. Z: p ≠ q ho to co-prime. Diye hue options mein (a) sabse sahi hai. Official key se verify karo."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A quadratic polynomial p(x) = x² + bx + c has zeroes α and β. If α + β = 7 and α² + β² = 29, then what are the values of b and c?",
+   "o": [
+    "b = 7, c = 20",
+    "b = −7, c = 10",
+    "b = 7, c = 10",
+    "b = −7, c = 20"
+   ],
+   "a": 1,
+   "e": "α + β = −b = 7, to b = −7. α² + β² = (α+β)² − 2αβ = 49 − 2c = 29, to c = 10."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the value of the polynomial p(x) = ax³ + bx² + cx + d is 10 for x = 0 and 15 for x = 1, then what is the value of a + b + c?",
+   "o": [
+    "25",
+    "10",
+    "5",
+    "15"
+   ],
+   "a": 2,
+   "e": "p(0) = d = 10. p(1) = a + b + c + d = 15, to a + b + c = 15 − 10 = 5."
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What are the vertices of the triangle formed by the graph of the equations 4x − y − 8 = 0 and 2x − 3y + 6 = 0 with x-axis?",
+   "o": [
+    "(2, 0), (3, 4), (3, 0)",
+    "(−3, 0), (3, 4), (2, 0)",
+    "(0, −2), (3, 4), (0, 8)",
+    "(0, −8), (3, 4), (0, 2)"
+   ],
+   "a": 1,
+   "e": "Pehli line x-axis (y = 0) par x = 2 deti hai, dusri x = −3. Dono lines (3, 4) par milti hain. Vertices: (2, 0), (−3, 0), (3, 4)."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the lines x = 2, y = 3 and px + 2y − 10p = 0 meet at a point, then what is the value of p?",
+   "o": [
+    "1/3",
+    "−1/3",
+    "−3/4",
+    "3/4"
+   ],
+   "a": 3,
+   "e": "Point (2, 3) teesri line par ho: 2p + 6 − 10p = 0, 8p = 6, p = 3/4."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If α and β are the zeroes of the polynomial p(x) = 4x² + 2bx + 9, such that α + β = 0, then the value of b is",
+   "o": [
+    "6",
+    "4",
+    "2",
+    "0"
+   ],
+   "a": 3,
+   "e": "α + β = −2b/4 = 0, to b = 0."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which term of the AP −49, −42, −35, ... is 0?",
+   "o": [
+    "9th",
+    "7th",
+    "8th",
+    "6th"
+   ],
+   "a": 2,
+   "e": "a = −49, d = 7. −49 + (n−1)7 = 0, n − 1 = 7, n = 8."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the figure given below, △ODC ~ △OBA, ∠BOC = 125° and ∠CDO = 70°. Find ∠DOC and ∠OAB.",
+   "o": [
+    "50°, 50°",
+    "55°, 55°",
+    "60°, 60°",
+    "65°, 65°"
+   ],
+   "a": 1,
+   "e": "∠DOC = 180° − 125° = 55° (linear pair). △ODC mein ∠OCD = 180° − 70° − 55° = 55°. Similar triangles mein ∠OAB = ∠OCD = 55°.",
+   "img": "gm25-q36"
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "mcq",
+   "q": "To divide a line segment PQ in the ratio 5 : 7, what is the minimum number of points to be marked at equal intervals on the ray drawn at P?",
+   "o": [
+    "7",
+    "5",
+    "12",
+    "2"
+   ],
+   "a": 2,
+   "e": "Minimum points = 5 + 7 = 12."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The area of a triangle whose vertices are (3, 0), (3, 4) and (x, 0) is 6 square units. Then what is the value of x?",
+   "o": [
+    "0",
+    "4",
+    "6",
+    "9"
+   ],
+   "a": 0,
+   "e": "Area = (1/2) × 4 × |x − 3| = 6, |x − 3| = 3, to x = 0 ya x = 6. Dono options (a) aur (c) satisfy karte hain, yani sawaal mein dikkat hai. Official key se verify karo."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The line segment joining the points of contact of two parallel tangents of a circle is a/an",
+   "o": [
+    "radius of the circle",
+    "diameter of the circle",
+    "secant of the circle",
+    "arc of the circle"
+   ],
+   "a": 1,
+   "e": "Do parallel tangents ke contact points diametrically opposite hote hain, isliye unhe jodne wala segment diameter hai."
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If sin θ + cos θ = √3, then which among the following is correct?",
+   "o": [
+    "sin θ = cos θ",
+    "sin θ · cos θ = 1",
+    "sin θ · tan θ = 1",
+    "sin θ · cot θ = 1"
+   ],
+   "a": 1,
+   "e": "Dono taraf square: 1 + 2 sin θ cos θ = 3, to sin θ cos θ = 1. (Note: sin θ + cos θ ka maximum √2 hota hai, to sawaal khud mein dikkat wala hai, lekin diye options mein (b) hi nikalta hai.)"
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the figure given below, if XA = 7 cm, YB = 5 cm, then XY = ?",
+   "o": [
+    "17 cm",
+    "10 cm",
+    "12 cm",
+    "14 cm"
+   ],
+   "a": 2,
+   "e": "Ek external point se circle par tangents barabar hote hain. XA = XC = 7 cm aur YA = YB = 5 cm. XY = XA + AY = 7 + 5 = 12 cm.",
+   "img": "gm25-q41"
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The heights of a cylinder and a cone are in the ratio 2 : 3 and their volumes are in the ratio 9 : 8. Then the ratio of their radii is",
+   "o": [
+    "27 : 16",
+    "9 : 16",
+    "4 : 3",
+    "3 : 4"
+   ],
+   "a": 3,
+   "e": "πr₁²h₁ / ((1/3)πr₂²h₂) = 9/8. Is mein h₁/h₂ = 2/3 rakho: 3 × (2/3) × r₁²/r₂² = 9/8, to r₁²/r₂² = 9/16, r₁ : r₂ = 3 : 4."
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If 21 is removed from the data 11, 12, 14, 14, 15, 17, 19, 20, 21 then the median of the new set of data is decreased by",
+   "o": [
+    "2",
+    "1",
+    "0.5",
+    "1.5"
+   ],
+   "a": 2,
+   "e": "Pehle 9 values: median 5th value = 15. 21 hatane ke baad 8 values: median = (14 + 15)/2 = 14.5. Kami = 0.5."
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If three coins are tossed at the same time, how many outcomes will there be?",
+   "o": [
+    "6",
+    "3",
+    "9",
+    "8"
+   ],
+   "a": 3,
+   "e": "2 × 2 × 2 = 8 outcomes."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The value of ∛8 + ∛27 + ∛64 is",
+   "o": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "a": 3,
+   "e": "2 + 3 + 4 = 9."
+  },
+  {
+   "no": 46,
+   "marks": 2,
+   "type": "short",
+   "q": "Express in factors: xy + x + y + 1",
+   "e": "xy + x + y + 1 = x(y + 1) + 1(y + 1) = (x + 1)(y + 1)."
+  },
+  {
+   "no": 47,
+   "marks": 2,
+   "type": "short",
+   "q": "Show that every positive even integer is of the form 2q, and that every positive odd integer is of the form 2q + 1, where q is some integer.",
+   "e": "Euclid ke division lemma se a = 2q + r, jahan r = 0 ya 1.\nAgar r = 0 ho to a = 2q, yani a even hai.\nAgar r = 1 ho to a = 2q + 1, yani a odd hai.\nIsliye har positive even integer 2q ke roop mein aur har positive odd integer 2q + 1 ke roop mein hota hai."
+  },
+  {
+   "no": 48,
+   "marks": 2,
+   "type": "short",
+   "q": "Prove that (sec θ − tan θ)² = (1 − sin θ)/(1 + sin θ)",
+   "e": "LHS = (1/cos θ − sin θ/cos θ)² = (1 − sin θ)²/cos²θ\n= (1 − sin θ)²/(1 − sin²θ)\n= (1 − sin θ)²/((1 − sin θ)(1 + sin θ))\n= (1 − sin θ)/(1 + sin θ) = RHS."
+  },
+  {
+   "no": 49,
+   "marks": 2,
+   "type": "short",
+   "q": "For acute angles A and B, sin B = cos(A + 60°). Find tan(A + B).",
+   "e": "cos(A + 60°) = sin(90° − A − 60°) = sin(30° − A).\nsin B = sin(30° − A), to B = 30° − A, yani A + B = 30°.\ntan(A + B) = tan 30° = 1/√3."
+  },
+  {
+   "no": 50,
+   "marks": 2,
+   "type": "short",
+   "q": "A child has a die, whose six faces show the letters A, B, C, D, E, A. The die is thrown once. What is the probability of getting (i) A and (ii) D?",
+   "e": "Total outcomes = 6.\n(i) A do faces par hai: P(A) = 2/6 = 1/3.\n(ii) D ek face par hai: P(D) = 1/6."
+  },
+  {
+   "no": 51,
+   "marks": 3,
+   "type": "short",
+   "q": "Solve the following equations: 2x + y = 5 and 3x + 2y = 8",
+   "e": "Pehli equation ko 2 se guna karo: 4x + 2y = 10.\nDusri se ghatao: (4x + 2y) − (3x + 2y) = 10 − 8, to x = 2.\n2(2) + y = 5, to y = 1.\nHal: x = 2, y = 1."
+  },
+  {
+   "no": 52,
+   "marks": 3,
+   "type": "short",
+   "q": "The difference of squares of two positive numbers is 180. The square of the smaller number is 8 times the larger number. Find the two numbers.",
+   "e": "Bada x, chhota y. x² − y² = 180 aur y² = 8x.\nx² − 8x = 180, x² − 8x − 180 = 0, (x − 18)(x + 10) = 0.\nx positive hai, to x = 18.\ny² = 8 × 18 = 144, y = 12.\nSankhyaen: 18 aur 12."
+  },
+  {
+   "no": 53,
+   "marks": 3,
+   "type": "short",
+   "q": "In an arithmetic progression, the sum of the first n terms is 3n²/2 + 13n/2. Find its 25th term.",
+   "e": "S25 = 3(625)/2 + 13(25)/2 = (1875 + 325)/2 = 1100.\nS24 = 3(576)/2 + 13(24)/2 = (1728 + 312)/2 = 1020.\na25 = S25 − S24 = 1100 − 1020 = 80."
+  },
+  {
+   "no": 54,
+   "marks": 3,
+   "type": "short",
+   "q": "X and Y are the points on sides AB and AC respectively of △ABC. If AX = 4 cm, XB = 10 cm, AY = 6 cm, YC = 15 cm, show that 2BC = 7XY.",
+   "e": "AX/XB = 4/10 = 2/5 aur AY/YC = 6/15 = 2/5.\nBaudhayan (converse of BPT) se XY ∥ BC.\nTab △AXY ~ △ABC (AA), to XY/BC = AX/AB = 4/14 = 2/7.\n7XY = 2BC, yani 2BC = 7XY.",
+   "img": "gm25-q54"
+  },
+  {
+   "no": 55,
+   "marks": 3,
+   "type": "short",
+   "q": "If the points A(6, 1), B(8, 2), C(9, 4) and D(p, 3) are the vertices of a parallelogram, taken in order, then find the value of p.",
+   "e": "Parallelogram ke diagonals AC aur BD ek dusre ko bisect karte hain, to dono ke mid-points same.\nAC ka mid-point = ((6 + 9)/2, (1 + 4)/2) = (15/2, 5/2).\nBD ka mid-point = ((8 + p)/2, (2 + 3)/2) = ((8 + p)/2, 5/2).\n(8 + p)/2 = 15/2, to p = 7."
+  },
+  {
+   "no": 56,
+   "marks": 3,
+   "type": "long",
+   "q": "Prove that the lengths of tangents drawn from an external point to a circle are equal.",
+   "e": "Given: P bahar ka point, centre O wale circle par tangents PQ aur PR.\nProve: PQ = PR.\nConstruction: OQ, OR aur OP jodo.\nTangent radius par perpendicular hota hai, to ∠OQP = ∠ORP = 90°.\n△OQP aur △ORP mein: OQ = OR (radii), OP = OP (common), ∠OQP = ∠ORP = 90°.\nRHS congruence se △OQP ≅ △ORP, to PQ = PR (CPCT). Proved."
+  },
+  {
+   "no": 57,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the area of the sector of a circle with radius 4 cm and of angle 30°. Also find the area of the corresponding major sector. (Use π = 3.14)",
+   "e": "Sector ka area = (30/360) × 3.14 × 4 × 4 = 3.14 × 16/12 = 4.19 cm² (lagbhag).\nPoore circle ka area = 3.14 × 16 = 50.24 cm².\nMajor sector = 50.24 − 4.19 = 46.05 cm² (lagbhag)."
+  },
+  {
+   "no": 58,
+   "marks": 3,
+   "type": "short",
+   "q": "A toy is in the form of a cone of radius 3.5 cm mounted on a hemisphere of same radius. The total height of the toy is 15.5 cm. Find the total surface area of the toy.",
+   "e": "Cone ki height = 15.5 − 3.5 = 12 cm.\nSlant height l = √(12² + 3.5²) = √(144 + 12.25) = √156.25 = 12.5 cm.\nCone ka CSA = πrl = (22/7) × 3.5 × 12.5 = 137.5 cm².\nHemisphere ka CSA = 2πr² = 2 × (22/7) × 3.5 × 3.5 = 77 cm².\nTotal surface area = 137.5 + 77 = 214.5 cm²."
+  },
+  {
+   "no": 59,
+   "marks": 3,
+   "type": "short",
+   "q": "The mean of the following data is 22. Find the value of x. Class interval: 0-10, 10-20, 20-30, 30-40, 40-50. Frequency: 12, x, 6, 7, 9.",
+   "e": "Class marks: 5, 15, 25, 35, 45.\nΣf = 12 + x + 6 + 7 + 9 = 34 + x.\nΣfx = 60 + 15x + 150 + 245 + 405 = 860 + 15x.\nMean = 22: 860 + 15x = 22(34 + x) = 748 + 22x.\n112 = 7x, to x = 16."
+  },
+  {
+   "no": 60,
+   "marks": 4,
+   "type": "long",
+   "q": "Construct a right-angled triangle with its base and height as 4 cm and 3 cm respectively. Draw another triangle having sides 2/3 times the corresponding sides of the right triangle.",
+   "e": "Steps:\n1. BC = 4 cm kheencho. B par 90° banao aur BA = 3 cm kato. AC jodo (hypotenuse 5 cm).\n2. B se ek ray BX banao jo BC ke saath neeche ki taraf acute angle banaye.\n3. BX par 3 barabar points B1, B2, B3 mark karo (3 = 2 aur 3 mein bada).\n4. B3 ko C se jodo. B2 se B3C ke parallel line kheencho jo BC ko C' par kaate.\n5. C' se CA ke parallel line kheencho jo BA ko A' par kaate.\n△A'BC' wahi triangle hai jiski sides △ABC ki 2/3 hain (BC' = 8/3 cm, BA' = 2 cm, A'C' = 10/3 cm).\n(Diagram khud banakar practice karo.)"
+  },
+  {
+   "no": 61,
+   "marks": 4,
+   "type": "long",
+   "q": "Find the zeroes of the polynomial x² + 7x + 10, and verify the relationship between the zeroes and the coefficients.",
+   "e": "x² + 7x + 10 = x² + 5x + 2x + 10 = (x + 5)(x + 2).\nZeroes: x = −2 aur x = −5.\nZeroes ka sum = −2 + (−5) = −7 = −(7)/1 = −b/a.\nZeroes ka product = (−2)(−5) = 10 = 10/1 = c/a.\nRelationship verified."
+  }
+ ]
+}

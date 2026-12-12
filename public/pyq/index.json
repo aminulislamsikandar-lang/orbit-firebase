@@ -1,0 +1,16 @@
+{
+ "subjects": [
+  {
+   "id": "gm",
+   "name": "General Maths",
+   "papers": [
+    {
+     "id": "gm-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 61
+    }
+   ]
+  }
+ ]
+}
