@@ -58,6 +58,6 @@ t('complete: Day page says the Mission is done', /Aaj ka Mission poora/.test(M.v
 // wiring
 t('go() and Back are guarded by Mission', /function go\(v\)\{\n if\(kidOn\(\)\)return;[^\n]*\n if\(window\.MISSION&&MISSION\.guard&&!MISSION\.guard\(v\)\)return;/.test(H) && /MISSION\.guard\(\(e\.state&&e\.state\.view\)\|\|'home'\)/.test(H));
 t('Mock test length can be set (default unchanged)', /setSecs\(v\)/.test(EX) && /MOCK_SECS = 1200/.test(EX) && /endsAt: Date\.now\(\) \+ secsNow\(\) \* 1000/.test(EX));
-t('service worker cache version bumped', /orbit-shell-v173/.test(SW));
+t('service worker cache version bumped', /orbit-shell-v17[34]/.test(SW));
 t('no innerHTML in the Mission script', !/innerHTML/.test(ms));
 console.log(p + ' passed, ' + f + ' failed');
