@@ -11,6 +11,18 @@
      "count": 61
     }
    ]
+  },
+  {
+   "id": "gs",
+   "name": "General Science",
+   "papers": [
+    {
+     "id": "gs-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 64
+    }
+   ]
   }
  ]
 }
