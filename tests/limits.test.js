@@ -105,7 +105,7 @@ const mk = (db, kind, max) => L.createStoredQuota({ db, kind, max, now, log: sil
   t('server: the three limits are stored quotas on the Firestore handle', /createStoredQuota\(\{ db: FSDB, kind: 'recall'/.test(src) && /createStoredQuota\(\{ db: FSDB, kind: 'ai'/.test(src) && /createStoredQuota\(\{ db: FSDB, kind: 'photos'/.test(src));
   t('server: no more in-memory FREE_USED map', !/FREE_USED/.test(src));
   t('server: Firestore handle exists only with a service account; login check does not need one', /FIREBASE_SERVICE_ACCOUNT/.test(src) && /if \(sa\) FSDB = admin\.firestore\(\)/.test(src) && /verifyIdToken/.test(src));
-  t('server: every AI route waits for guardAI (21 routes, none without await)', (src.replace('async function guardAI(req, res)', '').match(/guardAI\(req, res\)/g) || []).length === (src.match(/await guardAI\(req, res\)/g) || []).length && (src.match(/await guardAI\(req, res\)/g) || []).length === 21);   // 21 = the 19 before + /api/practice + /api/exam-test
+  t('server: every AI route waits for guardAI (23 routes, none without await)', (src.replace('async function guardAI(req, res)', '').match(/guardAI\(req, res\)/g) || []).length === (src.match(/await guardAI\(req, res\)/g) || []).length && (src.match(/await guardAI\(req, res\)/g) || []).length === 23);   // 23 = the 19 before + /api/practice + /api/exam-test + /api/extra/generate + /api/mission/aitest
   t('rules: dailyUsage is closed to the app (only the server, through the Admin SDK, uses it)', /match \/dailyUsage\/\{id\}\s*\{\s*allow read, write: if false;/.test(rules));
   const code = rules.split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n');
   t('rules: braces are balanced', (code.match(/\{/g) || []).length === (code.match(/\}/g) || []).length);
