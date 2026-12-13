@@ -114,244 +114,139 @@
   },
   {
    "no": 16,
-   "marks": 1,
+   "marks": 10,
    "type": "short",
-   "q": "(ক) তলৰ যিকোনো এটাৰ ব্যাসবাক্যসহ সমাসৰ নাম লিখা ঃ\nৰামলক্ষ্মণ, নৰৰত্ন, হাঁহিমুখ",
-   "e": "ৰামলক্ষ্মণ = ৰাম আৰু লক্ষ্মণ, দ্বন্দ্ব সমাস. নৰৰত্ন = নৰ ৰূপী ৰত্ন, ৰূপক কৰ্মধাৰয়. হাঁহিমুখ = হাঁহিযুক্ত মুখ, মধ্যপদলোপী কৰ্মধাৰয়. (Koi ek likho.)"
+   "q": "তলৰ প্ৰশ্নবোৰৰ উত্তৰ লিখা (প্ৰতিটো ১ নম্বৰ) ঃ\n(ক) তলৰ যিকোনো এটাৰ ব্যাসবাক্যসহ সমাসৰ নাম লিখা ঃ\nৰামলক্ষ্মণ, নৰৰত্ন, হাঁহিমুখ\n(খ) তলৰ যিকোনো এটা শব্দৰ সন্ধি ভাঙা ঃ\nউচ্চাৰণ, নাৰিক, মহোদয়\n(গ) তলত দিয়া বাক্যটি সৰল বাক্যলৈ পৰিৱৰ্তন কৰা ঃ\nপৃথিৱী যে ঘূৰণীয়া হয়, সেইটো সকলোৱে জানে।\n(ঘ) তলত দিয়া যিকোনো এটা শব্দৰ ‘ণ’ বা ‘ষ’ হোৱাৰ কাৰণ লিখা ঃ\nৰাৱণ, কাৰণ, দুষ্ট\n(ঙ) যথাস্থানত যতি চিহ্ন বহুওৱা ঃ\nশিক্ষকে ক’লে অংক কেইটা ঘৰত কৰি আনিবা\n(চ) তলৰ যিকোনো এটাৰ অৰ্থ প্ৰকাশ হোৱাকৈ এটি বাক্য-ৰচনা কৰা ঃ\nডলাৰ বগৰী, ভাত ঘৰ, মূৰে কপালে হাত দিয়া\n(ছ) তলৰ যিকোনো এটা শব্দৰ বিপৰীতাৰ্থক শব্দ লিখা ঃ\nআদৰ, উচিত, চিনাকি\n(জ) এটা শব্দত প্ৰকাশ কৰা (যিকোনো এটা) ঃ\nযাৰ সৰুতে মাক-বাপেক মৰিছে, যি সদায় ঘূৰি ফুৰে, যি কথাৰ অৰ্থ নাই\n(ঝ) তলত দিয়া যিকোনো এটা শব্দৰ প্ৰত্যয় ভাঙি দেখুওৱা ঃ\nনাৱৰীয়া, ফুলনি, ৰান্ধনি\n(ঞ) তলৰ যিকোনো এটা শব্দৰ সমাৰ্থক শব্দ লিখা ঃ\nএন্ধাৰ, তনয়, স্বামী",
+   "e": "ৰামলক্ষ্মণ = ৰাম আৰু লক্ষ্মণ, দ্বন্দ্ব সমাস. নৰৰত্ন = নৰ ৰূপী ৰত্ন, ৰূপক কৰ্মধাৰয়. হাঁহিমুখ = হাঁহিযুক্ত মুখ, মধ্যপদলোপী কৰ্মধাৰয়. (Koi ek likho.)\nউচ্চাৰণ = উৎ + চাৰণ; নাৰিক = নৌ + ইক (naavik); মহোদয় = মহা + উদয়.\nসৰল বাক্য: সকলোৱে পৃথিৱী ঘূৰণীয়া বুলি জানে। (Jodne wala 'যে...সেইটো' hata kar ek hi kriya wala vakya.)\nৰাৱণ/কাৰণ: 'ৰ' ke baad 'ণ' hota hai (ৰ-কাৰৰ পিছত ণ). দুষ্ট: ট-বৰ্গৰ আগত 'ষ' হয় (ষ + ট).\nশিক্ষকে ক’লে, “অংক কেইটা ঘৰত কৰি আনিবা।”\nMool vakya-rachna karo. Udaharan: 'মূৰে কপালে হাত দিয়া' = chinta/dukh mein padna: 'ফছল নষ্ট হোৱা দেখি খেতিয়কজনে মূৰে কপালে হাত দিলে।' Baaki idioms ka arth confirm karna. Official key se verify karo.\nআদৰ → অনাদৰ; উচিত → অনুচিত; চিনাকি → অচিনাকি.\nযাৰ সৰুতে মাক-বাপেক মৰিছে = অনাথ; যি সদায় ঘূৰি ফুৰে = যাযাবৰ/ভ্ৰাম্যমাণ; যি কথাৰ অৰ্থ নাই = অৰ্থহীন/অসাৰ।\nনাৱৰীয়া = নাও + ৰীয়া; ফুলনি = ফুল + নি; ৰান্ধনি = ৰান্ধ + নি.\nএন্ধাৰ = আন্ধাৰ/তমিস্ৰা; তনয় = পুত্ৰ/সন্তান; স্বামী = পতি/গিৰিয়েক."
   },
   {
    "no": 17,
-   "marks": 1,
-   "type": "short",
-   "q": "(খ) তলৰ যিকোনো এটা শব্দৰ সন্ধি ভাঙা ঃ\nউচ্চাৰণ, নাৰিক, মহোদয়",
-   "e": "উচ্চাৰণ = উৎ + চাৰণ; নাৰিক = নৌ + ইক (naavik); মহোদয় = মহা + উদয়."
-  },
-  {
-   "no": 18,
-   "marks": 1,
-   "type": "short",
-   "q": "(গ) তলত দিয়া বাক্যটি সৰল বাক্যলৈ পৰিৱৰ্তন কৰা ঃ\nপৃথিৱী যে ঘূৰণীয়া হয়, সেইটো সকলোৱে জানে।",
-   "e": "সৰল বাক্য: সকলোৱে পৃথিৱী ঘূৰণীয়া বুলি জানে। (Jodne wala 'যে...সেইটো' hata kar ek hi kriya wala vakya.)"
-  },
-  {
-   "no": 19,
-   "marks": 1,
-   "type": "short",
-   "q": "(ঘ) তলত দিয়া যিকোনো এটা শব্দৰ ‘ণ’ বা ‘ষ’ হোৱাৰ কাৰণ লিখা ঃ\nৰাৱণ, কাৰণ, দুষ্ট",
-   "e": "ৰাৱণ/কাৰণ: 'ৰ' ke baad 'ণ' hota hai (ৰ-কাৰৰ পিছত ণ). দুষ্ট: ট-বৰ্গৰ আগত 'ষ' হয় (ষ + ট)."
-  },
-  {
-   "no": 20,
-   "marks": 1,
-   "type": "short",
-   "q": "(ঙ) যথাস্থানত যতি চিহ্ন বহুওৱা ঃ\nশিক্ষকে ক’লে অংক কেইটা ঘৰত কৰি আনিবা",
-   "e": "শিক্ষকে ক’লে, “অংক কেইটা ঘৰত কৰি আনিবা।”"
-  },
-  {
-   "no": 21,
-   "marks": 1,
-   "type": "short",
-   "q": "(চ) তলৰ যিকোনো এটাৰ অৰ্থ প্ৰকাশ হোৱাকৈ এটি বাক্য-ৰচনা কৰা ঃ\nডলাৰ বগৰী, ভাত ঘৰ, মূৰে কপালে হাত দিয়া",
-   "e": "Mool vakya-rachna karo. Udaharan: 'মূৰে কপালে হাত দিয়া' = chinta/dukh mein padna: 'ফছল নষ্ট হোৱা দেখি খেতিয়কজনে মূৰে কপালে হাত দিলে।' Baaki idioms ka arth confirm karna. Official key se verify karo."
-  },
-  {
-   "no": 22,
-   "marks": 1,
-   "type": "short",
-   "q": "(ছ) তলৰ যিকোনো এটা শব্দৰ বিপৰীতাৰ্থক শব্দ লিখা ঃ\nআদৰ, উচিত, চিনাকি",
-   "e": "আদৰ → অনাদৰ; উচিত → অনুচিত; চিনাকি → অচিনাকি."
-  },
-  {
-   "no": 23,
-   "marks": 1,
-   "type": "short",
-   "q": "(জ) এটা শব্দত প্ৰকাশ কৰা (যিকোনো এটা) ঃ\nযাৰ সৰুতে মাক-বাপেক মৰিছে, যি সদায় ঘূৰি ফুৰে, যি কথাৰ অৰ্থ নাই",
-   "e": "যাৰ সৰুতে মাক-বাপেক মৰিছে = অনাথ; যি সদায় ঘূৰি ফুৰে = যাযাবৰ/ভ্ৰাম্যমাণ; যি কথাৰ অৰ্থ নাই = অৰ্থহীন/অসাৰ।"
-  },
-  {
-   "no": 24,
-   "marks": 1,
-   "type": "short",
-   "q": "(ঝ) তলত দিয়া যিকোনো এটা শব্দৰ প্ৰত্যয় ভাঙি দেখুওৱা ঃ\nনাৱৰীয়া, ফুলনি, ৰান্ধনি",
-   "e": "নাৱৰীয়া = নাও + ৰীয়া; ফুলনি = ফুল + নি; ৰান্ধনি = ৰান্ধ + নি."
-  },
-  {
-   "no": 25,
-   "marks": 1,
-   "type": "short",
-   "q": "(ঞ) তলৰ যিকোনো এটা শব্দৰ সমাৰ্থক শব্দ লিখা ঃ\nএন্ধাৰ, তনয়, স্বামী",
-   "e": "এন্ধাৰ = আন্ধাৰ/তমিস্ৰা; তনয় = পুত্ৰ/সন্তান; স্বামী = পতি/গিৰিয়েক."
-  },
-  {
-   "no": 26,
    "marks": 4,
    "type": "long",
    "q": "তলৰ যিকোনো এটা প্ৰশ্নৰ উত্তৰ লিখা ঃ\n(ক) ভাৱ-সম্প্ৰসাৰণ কৰা ঃ\nকথাত বঁটা পায়, কথাত কটা যায়।\n(খ) তুমি শ্ৰেণী কোঠাত থাকোঁতে হঠাৎ মূৰৰ বিষত ভুগিব লগা হোৱাৰ বাবে বিদ্যালয়ৰ পৰা অৰ্ধ-ছুটী বিচাৰি শ্ৰেণী শিক্ষকৰ জৰিয়তে বিদ্যালয় প্ৰধানলৈ এখন আবেদন পত্ৰ লিখা। (আবেদনত তোমাৰ নাম, ঠিকনা উল্লেখ নকৰিবা)\n(গ) তোমাৰ অঞ্চলৰ বাট-পথ, দলং আদি নষ্ট হোৱাত সেইবোৰৰ মেৰামতিৰ কাৰণে চৰকাৰৰ দৃষ্টি আকৰ্ষণ কৰি বাতৰি কাকতৰ সম্পাদকলৈ এখন প্ৰতিবেদন লিখা।",
    "e": "(ক) Bhav: meethi, vinamra baat se samman/inaam milta hai, kadwi baat se jhagda aur nuksan. Isliye soch kar bolna chahiye; udaharan do. (খ) Format: Sevaloi, Pradhan Shikshak mahodoy, Vishay: ardh-chhuti, Mahodoy, sir-dard ka karan, anurodh, 'Bidhāyei / Apunar agyakari', (naam/thikana mat likho), shikshak ke madhyam se. (গ) Format: sampadak ko patra/report; sadak-pul ki buri halat, asuvidha, sarkar se jaldi marammat ki mang. Official key se verify karo."
   },
   {
-   "no": 27,
+   "no": 18,
    "marks": 8,
    "type": "long",
    "q": "তলৰ যিকোনো এটা বিষয়ৰ ওপৰত এখনি ৰচনা লিখা ঃ\n(ক) ছাত্ৰ-ছাত্ৰী আৰু সমাজসেৱা\n(আৰম্ভণি - সমাজ সেৱাৰ আৱশ্যকতা - ছাত্ৰ-ছাত্ৰীৰ দায়িত্ব - সামৰণি)\n(খ) পৰিৱেশ প্ৰদূষণ\n(আৰম্ভণি - পৰিৱেশ প্ৰদূষণৰ কাৰণ - প্ৰতিকাৰ - সামৰণি)\n(গ) ক্ষুদ্ৰ সঞ্চয়\n(আৰম্ভণি - ক্ষুদ্ৰ সঞ্চয়ৰ উপকাৰিতা - ক্ষুদ্ৰ সঞ্চয় ব্যৱস্থা - সামৰণি)",
    "e": "Koi ek vishay chuno aur diye gaye 4 bindu (aarambh, mahatva/karan, upay/vyavastha, samapti) par ~250-300 shabd likho. (খ) mein: vayu/jal/dhwani pradushan, factory, plastic, ped katna; upay: vriksharopan, plastic kam, jagrukta. (গ) mein: dak-ghar/bank/post office bachat, sanchay ki aadat, bhavishya ke liye suraksha. Official key se verify karo."
   },
   {
-   "no": 28,
+   "no": 19,
    "marks": 4,
    "type": "short",
    "q": "‘বৈচিত্ৰ্যময় অসম’ নামৰ দ্ৰুতপাঠ সন্নিৱিষ্ট যিকোনো দুটা জনগোষ্ঠীৰ বিশেষভাৱে বৰঙণি যোগোৱা একোজনকৈ ব্যক্তিৰ বিষয়ে চমু টোকা লিখা।",
    "e": "Paath mein di gayi do janjatiyon (jaise Bodo, Karbi, Mising, Deori, Rabha, Tiwa etc.) ke ek-ek prasiddh vyakti ka sankshipt parichay (2 marks har ek) likho; naam paath se confirm karo. Official key se verify karo."
   },
   {
-   "no": 29,
+   "no": 20,
    "marks": 2,
    "type": "short",
    "q": "তোমাৰ দ্ৰুতপাঠত সন্নিৱিষ্ট অসমৰ যিকোনো এটা জনগোষ্ঠীৰ উৎসৱ-পাৰ্বণ সম্পৰ্কে চমুকৈ লিখা।",
    "e": "Koi ek janjati chuno (jaise Bodo - Bwisagu/Baisagu, Mising - Ali-Ai-Ligang, Karbi - Rongker, Deori - Bohagiyo Bisu) aur uska utsav, samay, tarika 3-4 line mein likho. Official key se verify karo."
   },
   {
-   "no": 30,
+   "no": 21,
    "marks": 4,
    "type": "long",
    "q": "তলত দিয়া গদ্যাংশৰ মূলভাৱ লিখা ঃ\nচৰিত্ৰবান মানুহ পবিত্ৰ জলৰ নিচিনা। সিহঁত নিজেও পবিত্ৰ আৰু আনকো পবিত্ৰ কৰে। চৰিত্ৰৱন্ত মানুহক চৰিত্ৰহীন মানুহে পেটে পেটে ভয় কৰে আৰু সিহঁতৰ আগত বেয়া কাম কৰিবলৈ সংকোচ বোধ কৰে। ধন আৰু বিদ্যালয়ৰ পৰা মানুহে ক্ষমতা লাভ কৰে, কিন্তু চৰিত্ৰৰ পৰা মহত্ব প্ৰাপ্ত হয়। কু-চৰিত্ৰই মানুহক পশুত্বলৈ নমায়; কিন্তু সুচৰিত্ৰই দেৱত্বলৈ তোলে। সুচৰিত্ৰ মনুষ্যত্বৰ সাৰ, এতেকে সি উন্নতিৰ মেৰুদণ্ডৰ নিচিনা।",
    "e": "Mool bhav: charitra manushya ki sabse badi sampatti hai. Dhan aur vidya se shakti milti hai par mahanta charitra se milti hai; sucharitra insaan ko devatva ki or le jata hai aur kucharitra pashutva ki or. Isliye charitra hi unnati ki reedh hai. Official key se verify karo."
   },
   {
-   "no": 31,
+   "no": 22,
    "marks": 1,
    "type": "short",
    "q": "অতি চমু উত্তৰ লিখা ঃ\nনালন্দা বিশ্ববিদ্যালয়ৰ ন তলীয়া পুথিভঁৰালটোৰ নাম কি আছিল ?",
    "e": "Nalanda ki nau-manzila library ka naam Ratnodadhi tha (Ratnasagar, Ratnodadhi, Ratnaranjak mein se). Official key se verify karo."
   },
   {
-   "no": 32,
+   "no": 23,
    "marks": 2,
    "type": "short",
    "q": "চমু উত্তৰ লিখা ঃ (যিকোনো এটা)\n(ক) শ্ৰীধান্যকটক বিশ্ববিদ্যালয়ৰ বিষয়ে চমুটোকা লিখা।\n(খ) সেনাপতি ভীষ্মৰ যুদ্ধোৎসৱ দেখি কি কি ৰণবাদ্যৰ মহাশব্দ হৈছিল ?",
    "e": "(খ) Mahabharat ke anusaar shankh, bheri, mridang, dhol, nagade, gomukh jaise ranvadyon ki bhayankar dhwani hui. (ক) Shri Dhanyakatak (Andhra, Amaravati ke paas) prachin Bauddh vishwavidyalaya tha; paath se vistar likho. Official key se verify karo."
   },
   {
-   "no": 33,
+   "no": 24,
    "marks": 4,
    "type": "long",
    "q": "উত্তৰ লিখা ঃ\nপ্ৰাচীন কালৰ ভাৰতবৰ্ষৰ বিখ্যাত শিক্ষাকেন্দ্ৰ তক্ষশীলা বিশ্ববিদ্যালয়ৰ বিষয়ে তোমাৰ পাঠ্যপুথিৰ আলমত লিখা।\nনাইবা\nঅৰ্জুনে যুদ্ধক্ষেত্ৰলৈ গৈ কাক কাক দেখা পালে আৰু তেওঁলোকক দেখা পাই শ্ৰীকৃষ্ণক কি ক’লে তোমাৰ নিজৰ ভাষাৰে লিখা।",
    "e": "(ক) Takshashila: Gandhar (aaj Pakistan) mein, Rawalpindi ke paas; Vedas, chikitsa, ganit, rajneeti, yuddhkala ki shiksha; Panini, Chanakya, Jivak jaise vidwan; shishya door-door se aate the. (খ) Arjun ne yuddhkshetra mein apne guru, pitamah (Bhishma), Dronacharya, chacha, bhai, mitra aur sambandhiyon ko dekha, mohit hua aur Krishna se bola ki apno se yuddh nahi karega, haath-pair kaanp rahe hain, dhanush chhod diya. Official key se verify karo."
   },
   {
-   "no": 34,
+   "no": 25,
    "marks": 1,
    "type": "short",
    "q": "অতি চমু উত্তৰ লিখা ঃ\nঅসমীয়া কোনজন সাহিত্যিকক ‘অসম কেশৰী’ আখ্যা দিয়া হৈছে ?",
    "e": "Ambikagiri Raichoudhury ko 'Asam Keshari' kaha jata hai. Official key se verify karo."
   },
   {
-   "no": 35,
+   "no": 26,
    "marks": 2,
    "type": "short",
    "q": "ধৰ ঝাড়ু ধৰ ভাই\nআৰু চাবৰ সময় নাই -\n— তাৎপৰ্য বুজাই লিখা।\nনাইবা\nকপিল মুনিৰ চমু পৰিচয় দিয়া।",
    "e": "(ক) Tatparya: ab dekhne-sochne ka waqt nahi, jhadu uthakar desh ki safai/seva mein lag jao; kaam karne ka samay aa gaya hai. (খ) Kapil Muni Sankhya darshan ke pravartak the, Maharshi Kardam aur Devahuti ke putra. Official key se verify karo."
   },
   {
-   "no": 36,
+   "no": 27,
    "marks": 4,
    "type": "long",
    "q": "‘ধৰ ঝাড়ু ধৰ ভাই’ - কবিতাটোৰ মাজেৰে কবি বায়চৌধুৰীদেৱৰ স্বদেশপ্ৰেমৰ ভাৱ কিদৰে প্ৰকাশ পাইছে লিখা।\nনাইবা\n“মোহিনী স্বৰূপে, অমৃত পিয়ালো\nসাধিলো দেৱৰ কাম,” — কোনে মোহিনী ৰূপ ধাৰণ কৰিছিল ? তেওঁ কাক অমৃত খুৱাই দেৱতাৰ কাৰ্য সাধন কৰিছিল; খৰচি মাৰি লিখা।",
    "e": "(ক) Kavita mein kavi desh ko saaf-suthra aur unnat banane, aalas chhodkar mehnat karne ka aahvan karte hain; yahi unka deshprem hai. (খ) Mohini roop Bhagwan Vishnu ne dharan kiya aur devtaon ko amrit pilakar asuron ko dhoka diya (Samudra manthan ki katha). Official key se verify karo."
   },
   {
-   "no": 37,
-   "marks": 1,
+   "no": 28,
+   "marks": 7,
    "type": "short",
-   "q": "(ক) তলৰ বাক্যটি শুদ্ধকৈ লিখা ঃ\nতোমাৰ দেউতা ঘৰত আছেনে ?",
-   "e": "Vakya lagbhag shuddh hai; spelling 'দেউতা' sahi hai. Printed form mein doosri galti saaf nahi dikhti. Official key se verify karo."
+   "q": "ব্যাকৰণ (প্ৰতিটো ১ নম্বৰ) ঃ\n(ক) তলৰ বাক্যটি শুদ্ধকৈ লিখা ঃ\nতোমাৰ দেউতা ঘৰত আছেনে ?\n(খ) ‘পৰা’ উপসৰ্গ ব্যৱহাৰ কৰি এটা শুদ্ধ বাক্য লিখা।\n(গ) খালী ঠাইত উপযুক্ত অনুসৰ্গ বহুওৱা ঃ\nতুমি ____________ স্কুললৈ নগ’লা।\n(ঘ) তলত দিয়া যিকোনো এটাৰ সমাৰ্থক শব্দ লিখা ঃ\nমিত্ৰ, কন্যা\n(ঙ) তলত দিয়া যিকোনো এটা শব্দৰ আধুনিক ৰূপ লিখা ঃ\nতাসম্বাক, ৰজনী\n(চ) তলত দিয়া যিকোনো এটা শব্দৰ বিপৰীত শব্দ লিখা ঃ\nস্বদেশ, সুবিধা\n(ছ) তলত দিয়া যিকোনো এটা শব্দৰ বিপৰীত লিংগ লিখা ঃ\nল’ৰা, দেউতা",
+   "e": "Vakya lagbhag shuddh hai; spelling 'দেউতা' sahi hai. Printed form mein doosri galti saaf nahi dikhti. Official key se verify karo.\nউদাহৰণ: বীৰ জোৱানজনৰ পৰাক্ৰম দেখি সকলোৱে প্ৰশংসা কৰিলে। (পৰা- + ক্ৰম = পৰাক্ৰম; পৰাজয় भी chalega.)\nUdaharan: 'তুমি আজি স্কুললৈ নগ’লা।' (Print mein blank ke liye sahi shabd 'কিয়/আজি' jaisa hai.) Official key se verify karo.\nমিত্ৰ = বন্ধু/সখা; কন্যা = জীয়ৰী/ছোৱালী.\nৰজনী → ৰাতি (aadhunik rup). তাসম্বাক ka aadhunik rup paath se confirm karo. Official key se verify karo.\nস্বদেশ → বিদেশ; সুবিধা → অসুবিধা.\nল’ৰা → ছোৱালী; দেউতা → মাক/আই."
   },
   {
-   "no": 38,
-   "marks": 1,
-   "type": "short",
-   "q": "(খ) ‘পৰা’ উপসৰ্গ ব্যৱহাৰ কৰি এটা শুদ্ধ বাক্য লিখা।",
-   "e": "উদাহৰণ: বীৰ জোৱানজনৰ পৰাক্ৰম দেখি সকলোৱে প্ৰশংসা কৰিলে। (পৰা- + ক্ৰম = পৰাক্ৰম; পৰাজয় भी chalega.)"
-  },
-  {
-   "no": 39,
-   "marks": 1,
-   "type": "short",
-   "q": "(গ) খালী ঠাইত উপযুক্ত অনুসৰ্গ বহুওৱা ঃ\nতুমি ____________ স্কুললৈ নগ’লা।",
-   "e": "Udaharan: 'তুমি আজি স্কুললৈ নগ’লা।' (Print mein blank ke liye sahi shabd 'কিয়/আজি' jaisa hai.) Official key se verify karo."
-  },
-  {
-   "no": 40,
-   "marks": 1,
-   "type": "short",
-   "q": "(ঘ) তলত দিয়া যিকোনো এটাৰ সমাৰ্থক শব্দ লিখা ঃ\nমিত্ৰ, কন্যা",
-   "e": "মিত্ৰ = বন্ধু/সখা; কন্যা = জীয়ৰী/ছোৱালী."
-  },
-  {
-   "no": 41,
-   "marks": 1,
-   "type": "short",
-   "q": "(ঙ) তলত দিয়া যিকোনো এটা শব্দৰ আধুনিক ৰূপ লিখা ঃ\nতাসম্বাক, ৰজনী",
-   "e": "ৰজনী → ৰাতি (aadhunik rup). তাসম্বাক ka aadhunik rup paath se confirm karo. Official key se verify karo."
-  },
-  {
-   "no": 42,
-   "marks": 1,
-   "type": "short",
-   "q": "(চ) তলত দিয়া যিকোনো এটা শব্দৰ বিপৰীত শব্দ লিখা ঃ\nস্বদেশ, সুবিধা",
-   "e": "স্বদেশ → বিদেশ; সুবিধা → অসুবিধা."
-  },
-  {
-   "no": 43,
-   "marks": 1,
-   "type": "short",
-   "q": "(ছ) তলত দিয়া যিকোনো এটা শব্দৰ বিপৰীত লিংগ লিখা ঃ\nল’ৰা, দেউতা",
-   "e": "ল’ৰা → ছোৱালী; দেউতা → মাক/আই."
-  },
-  {
-   "no": 44,
+   "no": 29,
    "marks": 4,
    "type": "short",
    "q": "তলত দিয়া যিকোনো দুটা ছন্দৰ সূত্ৰ লিখি উদাহৰণ দিয়া ঃ\nকুসুমমালা, লেচাৰি, পয়াৰ",
    "e": "Pyar: 14 akshar ki pankti, 8+6 par yati, do pankti mein tuk. Lechari/Kusummala ke sutra aur udaharan textbook se likho; mujhe exact sutra pakka yaad nahi. Official key se verify karo."
   },
   {
-   "no": 45,
+   "no": 30,
    "marks": 4,
    "type": "long",
    "q": "[GROUP - C] Q1. Translate any one of the following into your mother language (তলৰ যিকোনো এটা তোমাৰ মাতৃভাষালৈ অনুবাদ কৰা) ঃ\n(a) पुनः एकदा कश्चन कुक्कुरः तत्र आगतवान्। ततः स मार्जारः कुक्कुरं दृष्ट्वा पलायितवान्। ततः मुनिः मार्जारमपि तपः प्रभावेन कुक्कुरं कृतवान्।\n(b) रामः अयोध्यायाः राजा। एषा नन्दिन्याः लेखनी। वृक्षस्य शाखानां कर्तनं न कुरु। अहं भारतवर्षस्य नागरिकः।\n(c) नैव महोदयः। राघवः अनुपस्थितः अस्ति। सः मात्रा सह मातुलस्य गृहं गतवान्।",
    "e": "(a) আন এদিন কোনোবা এটা কুকুৰ তালৈ আহিল। তেতিয়া সেই মেকুৰীটোৱে কুকুৰ দেখি পলাই গ'ল। তাৰ পাছত মুনিয়ে তপস্যাৰ প্ৰভাৱত মেকুৰীটোকো কুকুৰ কৰি দিলে। (b) ৰাম অযোধ্যাৰ ৰজা। এইজনী নন্দিনীৰ কলম। গছৰ ডালবোৰ নাকাটিবা। মই ভাৰতবৰ্ষৰ নাগৰিক। (c) নহয় মহোদয়। ৰাঘৱ অনুপস্থিত আছে। সি মাকৰ সৈতে মোমায়েকৰ ঘৰলৈ গৈছিল।"
   },
   {
-   "no": 46,
+   "no": 31,
    "marks": 2,
    "type": "short",
    "q": "[GROUP - C] Q2. Answer any one of the following (তলৰ যিকোনো এটাৰ উত্তৰ লিখা) ঃ\n(a) What are the importance of sports in student life ? (ছাত্ৰজীৱনত ক্ৰীড়াৰ আৱশ্যকতা কি ?)\n(b) Write the name of four sections of हितोपदेशः । (হিতোপদেশৰ চাৰিটা ভাগৰ নাম লিখা।)",
    "e": "(b) Hitopadesh ke 4 bhag: Mitralabh, Suhridbheda, Vigraha, Sandhi. (a) Sharir swasth rehta hai, anushasan, team spirit, tanav kam, man lagta hai, khel-bhavna aur chaitanya badhta hai."
   },
   {
-   "no": 47,
+   "no": 32,
    "marks": 3,
    "type": "short",
    "q": "[GROUP - C] Q3. Fill in the blanks in following verse with appropriate words (উপযুক্ত শব্দৰে খালী ঠাই পূৰণ কৰা) ঃ\n__________ पुनः पुनरपि प्रतिहन्यमानाः।\n__________ च उत्तमजनाः न __________ ।\nOR / নাইবা\n__________ लोकं जयति __________ दीनताम्।\nगुरुन् शुश्रूषया जीयाद्धनुषा एव __________ ।",
    "e": "Pehla shlok (Nitishatak): 'विघ्नैः पुनः पुनरपि प्रतिहन्यमानाः, प्रारब्धमुत्तमजनाः न परित्यजन्ति' - blanks: विघ्नैः / प्रारब्धम् / परित्यजन्ति. Doosra OR shlok: 'सत्येन लोकं जयति, दानेन दीनताम्' - blanks: सत्येन / दानेन; aakhiri blank (shatrun/shatrum) pakka nahi. Official key se verify karo."
   },
   {
-   "no": 48,
+   "no": 33,
    "marks": 3,
    "type": "short",
    "q": "[GROUP - C] Q4. Answer the following questions in Sanskrit (তলৰ প্ৰশ্নবোৰৰ উত্তৰ সংস্কৃততে লিখা) ঃ\n(a) कक्षायां कः अनुपस्थितः अस्ति ?\n(b) मनोजः किं विषयं ज्ञातुमिच्छति ?\n(c) विनोदनाटके काः अंशग्रहणं कुर्वन्ति ?\nOR / নাইবা\nWrite the Sanskrit Synonyms of any three of the following words (তলৰ শব্দবোৰৰ যিকোনো তিনিটাৰ সংস্কৃত প্ৰতিশব্দ লিখা) ঃ\nचित्राणि, सभायाः, सखिभिः, विषयं",
    "e": "(a) राघवः अनुपस्थितः अस्ति (Q1(c) ke anusaar). (b),(c) paath-based; exact uttar yaad nahi (c: chhatra/chhatraayen naatak mein bhaag lete hain, paath dekho). OR: चित्राणि = आलेख्यानि; सभायाः = परिषदः; सखिभिः = मित्रैः; विषयं = अर्थम्/प्रसङ्गम्. Official key se verify karo."
   },
   {
-   "no": 49,
+   "no": 34,
    "marks": 3,
    "type": "short",
    "q": "[GROUP - C] Q5. Match the following words of Group-A with the words of Group-B (তলত দিয়া ‘ক’ অংশৰ শব্দবোৰ ‘খ’ অংশৰ সৈতে মিলোৱা) ঃ\nGroup-A: एका, एकं, सखिभिः\nGroup-B: नाटकम्, सह, वार्त्ता",
    "e": "एका - वार्त्ता (एका वार्त्ता); एकं - नाटकम् (एकं नाटकम्); सखिभिः - सह (सखिभिः सह). Official key se verify karo."
   },
   {
-   "no": 50,
+   "no": 35,
    "marks": 10,
    "type": "short",
    "q": "[GROUP - C] Q6.\n(a) Derive any two of the following words (যিকোনো দুটা শব্দৰ ব্যুৎপত্তি লিখা) ঃ\n(i) ‘कृतवान्’ in Q.no. 1.(a)\n(ii) ‘अस्ति’ in Q.no. 1.(c)\n(iii) ‘कुरु’ in Q.no. 1.(b)\n(iv) ‘गतवान्’ in Q.no. 1.(c)\n(b) Decline any two of the following words (যিকোনো দুটাৰ শব্দৰূপ লিখা) ঃ\n(i) ‘अस्मद्’ in 2nd case ending Singular\n(ii) ‘राजन्’ in 5th case ending Dual\n(iii) ‘पितृ’ in 7th case ending Plural\n(iv) ‘सखि’ in 3rd case ending Singular\n(c) Conjugate any two of the following (যিকোনো দুটাৰ ধাতুৰূপ লিখা) ঃ\n(i) √कृ + लृट् स्यामि\n(ii) √अस् + लोट् तु\n(iii) √विद् + लङ् द्\n(iv) √हन् + लट् अन्ति\n(d) Change any three from noun to adjective from the following (যিকোনো তিনিটাৰ বিশেষ্যৰ পৰা বিশেষণ পদ গঠন কৰা) ঃ\nदिनम्, शिक्षा, अतिथिः, अधुना",

@@ -1,0 +1,543 @@
+{
+ "id": "ss-2023",
+ "subject": "Social Science",
+ "year": 2023,
+ "title": "SEBA HSLC Social Science 2023",
+ "code": "3051",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(i) During which British Viceroy's period the Partition of Bengal took place?",
+   "o": [
+    "Lord Curzon",
+    "Lord William Bentinck",
+    "Robert Clive",
+    "Lord Warren Hastings"
+   ],
+   "a": 0,
+   "e": "Bengal ka vibhajan 1905 mein hua tha, tab Viceroy Lord Curzon the."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(ii) Between whom was the treaty of Allahabad signed?",
+   "o": [
+    "between Shah Alam and Lord Curzon",
+    "between Bahadur Shah and Lord Curzon",
+    "between Shah Alam and Robert Clive",
+    "between Bahadur Shah and Robert Clive"
+   ],
+   "a": 2,
+   "e": "Allahabad ki sandhi 1765 mein Mughal badshah Shah Alam II aur Robert Clive ke beech hui (Buxar ke yuddh ke baad)."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(iii) The Rowlatt Act was passed in the year:",
+   "o": [
+    "1916",
+    "1917",
+    "1918",
+    "1919"
+   ],
+   "a": 3,
+   "e": "Rowlatt Act March 1919 mein pass hua tha. Isi ke virodh mein Jallianwala Bagh jaisi ghatnayein hui."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(iv) The Jaintia Revolt of 1861 was led by:",
+   "o": [
+    "Tikendrajit",
+    "Sambhudhan Kachari",
+    "Ukiang Nongbah",
+    "Piyoli Phukan"
+   ],
+   "a": 2,
+   "e": "Jaintia vidroh (1860-62) ka netritva U Kiang Nongbah ne kiya tha."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(v) The oldest and the first public university of North-East India is:",
+   "o": [
+    "Dibrugarh University",
+    "Assam University",
+    "Guwahati University",
+    "Tezpur University"
+   ],
+   "a": 2,
+   "e": "Gauhati University 1948 mein bani, yeh Purvottar Bharat ka sabse purana aur pehla university hai."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(vi) The govt. recognised Classical Dance form of Tamil Nadu is:",
+   "o": [
+    "Kathakali",
+    "Kuchipudi",
+    "Kathak",
+    "Bharatnatyam"
+   ],
+   "a": 3,
+   "e": "Tamil Nadu ka shastriya nritya Bharatnatyam hai. Kathakali Kerala ka, Kuchipudi Andhra ka, Kathak Uttar Bharat ka hai."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(vii) Which of the following is not a primary occupation?",
+   "o": [
+    "fishing",
+    "forest resource collection",
+    "manufacturing process",
+    "agricultural activity"
+   ],
+   "a": 2,
+   "e": "Manufacturing dwitiyak (secondary) vritti hai. Machhli pakadna, van sampada aur kheti prathamik vritti hain."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(viii) Which of the following is not applied to 'resource'?",
+   "o": [
+    "cannot be exchanged",
+    "does not have market value",
+    "brings about human welfare",
+    "may have both utility and harmful effects"
+   ],
+   "a": 0,
+   "e": "Sampada mein utility, exchange value aur manav kalyan hota hai, isliye 'hastantar nahi kiya ja sakta' sampada par lagu nahi hota. Lekin (b) bhi lagbhag isi tarah ka hai, to question thoda ambiguous hai. Official key se verify karo."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(ix) What is the amount of Carbon di-Oxide in atmosphere?",
+   "o": [
+    "0.0035%",
+    "0.035%",
+    "0.35%",
+    "3.35%"
+   ],
+   "a": 1,
+   "e": "Pathyapustak ke anusar vayumandal mein CO2 lagbhag 0.035% hai. Official key se verify karo."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "1(x) Which of the following gases in the atmosphere causes acid rain?",
+   "o": [
+    "Argon",
+    "Carbon Monoxide",
+    "Nitrogen",
+    "Sulphur di-Oxide"
+   ],
+   "a": 3,
+   "e": "Sulphur dioxide (aur nitrogen oxides) paani se mil kar sulphuric acid banate hain, jisse acid rain hoti hai."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(i) According to census of India of 2011 what percentage of India's population live in Assam?",
+   "o": [
+    "2.39%",
+    "2.79%",
+    "2.60%",
+    "3.6%"
+   ],
+   "a": 2,
+   "e": "Assam ki aabadi 2011 mein lagbhag 3.12 crore thi, jo Bharat ki kul aabadi ka lagbhag 2.58% (lagbhag 2.60%) hai. Sabse nazdeeki option 2.60%."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(ii) The first stream of human migration to Assam was:",
+   "o": [
+    "The Austric group of people",
+    "The Tibeto-Burman language speaking Mongoloids",
+    "The Ahoms",
+    "The Koch Rajbongshis"
+   ],
+   "a": 0,
+   "e": "Assam mein sabse pehle Austric (Austro-Asiatic) samuh ke log aaye the."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(iii) Through the 42nd constitutional amendment of 1976 three important words were incorporated in the preamble of the Indian constitution. These words are:",
+   "o": [
+    "Sovereign, Republic, Unity",
+    "Socialist, Secular, Unity",
+    "Democratic, Republic, Unity",
+    "Secular, Sovereign, Unity"
+   ],
+   "a": 1,
+   "e": "42ve sanshodhan (1976) se Prastavana mein Socialist, Secular aur Integrity (akhandta) jude. Diye gaye options mein sabse sahi (b) hai ('Unity' ko Integrity maan kar)."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(iv) The number of permanent member states in the security council of the UNO is five (5). Four among these are USA, Great Britain, France, China. The fifth permanent member state is:",
+   "o": [
+    "India",
+    "Russia",
+    "Nepal",
+    "Pakistan"
+   ],
+   "a": 1,
+   "e": "Suraksha Parishad ke 5 sthayi sadasya: USA, UK, France, China aur Russia."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(v) The Government of India Act, 1935:\n(i) Introduced federal system in India.\n(ii) Introduced a parliamentary form of government in a limited form in pre-independence India.\nIn perspective of the above two statements, the correct alternative is:",
+   "o": [
+    "Both (i) and (ii) are correct",
+    "Both (i) and (ii) are incorrect",
+    "Only (i) is correct",
+    "Only (ii) is correct"
+   ],
+   "a": 0,
+   "e": "1935 ke Act ne sanghiya vyavastha ka prastav diya aur pradeshon mein seemit sansadiya sarkar shuru ki. Dono kathan sahi hain."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(vi) In India, the Chairman of the National Human Rights Commission is to be:",
+   "o": [
+    "Chief Justice of the Supreme Court",
+    "Chief Justice of the High Court",
+    "Retired Chief Justice of the Supreme Court",
+    "Retired Chief Justice of High Court"
+   ],
+   "a": 2,
+   "e": "NHRC ka adhyaksh Supreme Court ka retired Chief Justice hota hai."
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(vii) Which of the following financial institutions was made operational since 1990 to promote modernisation, expansion and to create markets for the products of the small industries in India?",
+   "o": [
+    "National Bank for Agriculture and Rural Development (NABARD)",
+    "Small Industries Development Bank of India (SIDBI)",
+    "Regional Rural Banks (RRBs)",
+    "Life Insurance Corporation of India (LICI)"
+   ],
+   "a": 1,
+   "e": "SIDBI 1990 mein laya gaya, laghu udyogon ke vikas ke liye."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(viii) The five stages in the process of evolution of money are:",
+   "o": [
+    "Paper money → Coinage → Metallic Standard → Animal Standard → Barter System",
+    "Barter System → Animal Standard → Metallic Standard → Coinage → Paper Money",
+    "Barter System → Paper Money → Metallic Standard → Animal Standard → Coinage",
+    "Animal Standard → Metallic Standard → Coinage → Barter System → Paper Money"
+   ],
+   "a": 1,
+   "e": "Mudra ka kramik vikas: vastu vinimay, pashu mudra, dhatu mudra (metallic standard), sikke aur kagazi mudra."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(ix) The duration of a financial year in India is:",
+   "o": [
+    "January 1 to December 31",
+    "February 1 to January 31",
+    "March 1 to February 28/29",
+    "April 1 to March 31"
+   ],
+   "a": 3,
+   "e": "Bharat mein vitteey varsh 1 April se 31 March tak chalta hai."
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2(x) Identify the main objectives of Indian economy during the period of Five Year Plans from the alternatives given below:\n(i) To remove socio-economic and regional inequalities\n(ii) To attain self-reliance\n(iii) To raise the rate of economic growth\n(iv) To remove poverty",
+   "o": [
+    "(i), (ii), (iv)",
+    "(i), (iii), (iv)",
+    "(i), (ii), (iii), (iv)",
+    "(i), (ii), (iii)"
+   ],
+   "a": 2,
+   "e": "Panchvarshiya yojanaon ke ye chaaron lakshya the, isliye (c) sahi hai."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "short",
+   "q": "3(i) Name the Congress representative who participated in the Second Round Table Conference of 1931.",
+   "e": "Mahatma Gandhi. Woh Congress ke akele pratinidhi the."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "short",
+   "q": "3(ii) Who led the Revolt of 1857 in Assam?",
+   "e": "Maniram Dewan (Maniram Dutta Barua) ne Assam mein 1857 ke vidroh ka netritva kiya, Piyoli Barua unke sahyogi the."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "short",
+   "q": "3(iii) Who was the first editor of 'Jonaki'?",
+   "e": "Chandra Kumar Agarwala."
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "short",
+   "q": "3(iv) Who wrote 'Arthashastra'?",
+   "e": "Kautilya (Chanakya)."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "short",
+   "q": "3(v) Name the smallest ocean in the world.",
+   "e": "Arctic Ocean (Arctic Mahasagar)."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "short",
+   "q": "3(vi) Name the least densely populated district of Assam.",
+   "e": "Dima Hasao (2011 ki janganana ke anusar sabse kam ghanatva)."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "short",
+   "q": "3(vii) Which yarn of Assam is famous in the world as 'Golden Silk'?",
+   "e": "Muga silk."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "short",
+   "q": "3(viii) Who presided over the first meeting of the Constituent Assembly which was formed for the preparation of the constitution of India?",
+   "e": "Dr. Sachchidananda Sinha (asthayi adhyaksh), 9 December 1946 ko."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "short",
+   "q": "3(ix) What is called Current Deposit?",
+   "e": "Woh jama rashi jise khatadhari kabhi bhi cheque se bina notice ke nikal sakta hai. Ise demand deposit bhi kehte hain. Usually isme byaaj nahi milta."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "short",
+   "q": "3(x) Who is the Chairman of NITI Aayog?",
+   "e": "Bharat ke Pradhan Mantri (Narendra Modi) NITI Aayog ke adhyaksh hain."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "short",
+   "q": "4(i) The demand of complete independence was raised in the ________ session of the Congress. (Karachi / Madras / Calcutta / Lahore)",
+   "e": "Lahore (1929, adhyaksh Jawaharlal Nehru)."
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "short",
+   "q": "4(ii) The British officer who died at the hands of public in the Phulaguri Dhawa Revolt was ________. (Lieutenant Singer / McCabe / J.D. Anderson / Herbert Sconce)",
+   "e": "Lieutenant Singer (1861)."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "short",
+   "q": "4(iii) The International Yoga Day is celebrated on ________. (21st June / 5th June / 27th June / 30th June)",
+   "e": "21st June."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "short",
+   "q": "4(iv) World Environment Day is celebrated on ________. (22nd March / 22nd April / 5th June / 5th September)",
+   "e": "5th June."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "short",
+   "q": "4(v) The boundary between North America and South America is formed by the ________. (Red Sea / Panama Canal / Mediterranean Sea / Ural Mountain)",
+   "e": "Panama Canal."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "short",
+   "q": "4(vi) The total area of Assam is ________ sq. km. (78,438 / 78,428 / 78,458 / 78,448)",
+   "e": "78,438 sq. km."
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "short",
+   "q": "4(vii) 'The United Nations Organisation' was born on ________ October, 1945. (21st / 22nd / 23rd / 24th)",
+   "e": "24th October 1945."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "short",
+   "q": "4(viii) ________ is not a characteristics of money. (General acceptability / Homogeneity / Liquidity / Easily Perishable good)",
+   "e": "Easily Perishable good. Mudra tikau honi chahiye, jaldi kharab hone wali nahi."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "short",
+   "q": "4(ix) The First Five Year Plan in India began in the year ________. (1948 / 1949 / 1950 / 1951)",
+   "e": "1951 (1 April 1951 se)."
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "short",
+   "q": "4(x) The process in which the benefits of economic growth and development is ensured to each and every section of people in the society is called ________. (commercialisation / globalization / financial inclusion / liberalisation)",
+   "e": "Financial inclusion."
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "short",
+   "q": "5(i) Write whether true or false: Leeladhar Barua was the Assamese who participated the Dandi March of Gandhi.",
+   "e": "True (Sahi). Pathyapustak mein Leeladhar Barua ko Dandi March mein shamil Assamese vyakti bataya gaya hai. Official key se verify karo."
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "short",
+   "q": "5(ii) Write whether true or false: The book 'Hastibidyarnava' was written by Mahapurush Sankardeva.",
+   "e": "False (Galat). 'Hastividyarnava' Sukumar Barkaith ne likhi thi, Sankardeva ne nahi."
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "short",
+   "q": "5(iii) Write whether true or false: The Andes is the longest mountain range in the world.",
+   "e": "True (Sahi). Dakshin America ki Andes sabse lambi parvat shrinkhla hai."
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "short",
+   "q": "5(iv) Write whether true or false: The full expanded form of CTBT is Comprehensive Test Block Treaty.",
+   "e": "False (Galat). Sahi roop hai Comprehensive Test Ban Treaty."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "short",
+   "q": "5(v) Write whether true or false: The issue of paper currency in a country is the monopoly right of the Central Bank.",
+   "e": "True (Sahi). Bharat mein RBI note chhapta hai (1 rupaye ka note Vitt Mantralay jari karta hai)."
+  },
+  {
+   "no": 46,
+   "marks": 4,
+   "type": "short",
+   "q": "6. Briefly discuss the contribution of Swadeshi Movement towards national education.",
+   "e": "Swadeshi andolan (1905) mein angrezi shiksha ka bahishkar hua aur rashtriya shiksha par zor diya gaya. 1906 mein National Council of Education bani. Bengal National College, Jadavpur ka Bengal Technical Institute jaise sansthan khule. Mukhya baatein: (1) shiksha rashtriya bhavna aur Bharatiya bhashaon mein. (2) vyavsayik aur takniki shiksha. (3) Assam mein bhi rashtriya vidyalaya khule aur chhatron ne sarkari schoolon ka bahishkar kiya. Isse rashtriya jagruti aur swabhiman badha."
+  },
+  {
+   "no": 47,
+   "marks": 4,
+   "type": "short",
+   "q": "7. What were the positive and negative aspects of the Non-Cooperation Movement?\nOR\nWrite a brief note on the Jallianwala Bagh Massacre.",
+   "e": "Asahyog andolan (1920-22). Sakaratmak: pehli baar poore desh ki janta, kisan, mahilayein shamil hui; videshi vastuon ka bahishkar aur khadi ko badhava; Hindu-Muslim ekta (Khilafat); Congress jan-andolan ban gayi. Nakaratmak: Chauri Chaura (Feb 1922) ki hinsa ke baad Gandhiji ne andolan waapas liya; Hindu-Muslim ekta toot gayi; andolan se turant swaraj nahi mila.\nOR\nJallianwala Bagh: 13 April 1919 ko Amritsar mein Rowlatt Act ke virodh mein shaanti sabha ho rahi thi. General Dyer ne bina chetavani ke bheed par goli chalwayi. Saikdon log mare aur hazaron ghayal hue. Poore desh mein aakrosh bhadka, Tagore ne Knighthood lauta di. Is ghatna ne Asahyog andolan ki zameen taiyar ki."
+  },
+  {
+   "no": 48,
+   "marks": 4,
+   "type": "short",
+   "q": "8. Discuss in brief the importance of the revolt of 1857 in Assam.",
+   "e": "Assam mein 1857 ke vidroh ka netritva Maniram Dewan ne kiya, Piyoli Barua unke saath the. Unhone Kandarpeshwar Singha ko phir se gaddi par bithane ki yojana banayi, lekin yojana khul gayi aur 26 February 1858 ko dono ko phansi di gayi. Mahatva: (1) yeh angrezi shasan ke viruddh Assam ka pehla sangathit prayas tha. (2) Maniram ne angrezon ki arthik niti (chai baghan, kar) ka virodh kiya. (3) Assam ke logon mein rashtriya chetna jagi. (4) bhavishya ke andolanon ko prerna mili."
+  },
+  {
+   "no": 49,
+   "marks": 5,
+   "type": "long",
+   "q": "9. Give an account on the role of Assam in the Quit India Movement.\nOR\nWrite the objectives and activities of Jorhat Sarbajanik Sabha.",
+   "e": "Bharat Chhodo andolan (August 1942) mein Assam ne badhchadh kar hissa liya. Congress ke bade netaon ki giraftari ke baad janta ne hartal, juloos, aur police thanon par dharna diya. Kanaklata Barua Gohpur thane par tiranga fehrate hue shahid hui (20 Sept 1942); Mukunda Kakoti bhi shahid hue. Bhogeshwari Phukanani Barhampur mein shahid hui. Kushal Konwar ko Sarupathar mein rail patri ukhadne ke aarop mein phansi di gayi. Dhekiajuli aur anya jagahon par goli chali. Gopinath Bordoloi, Omeo Kumar Das aadi neta jail gaye. Is tarah Assam ne azadi ki ladai mein yogdan diya.\nOR\nJorhat Sarbajanik Sabha (1884): Uddeshya: janta ki samasyayein sarkar ke saamne rakhna, Assamiyon ke adhikar ki raksha, shiksha aur sudhaar. Karya: sarkar ko memorandum bheje, Assamiyon ko naukri mein sthan, nyaypalika ke sudhar, afeem ke virodh jaisi maangein uthayi, aur rajnitik jagruti phailayi. Details ke liye official key se verify karo."
+  },
+  {
+   "no": 50,
+   "marks": 3,
+   "type": "short",
+   "q": "10. Mention three factors that create unity among diversity in Indian Culture.\nOR\nWrite a short note on the Vaishnavite Literature of Assam.",
+   "e": "Anekta mein ekta ke teen karak: (1) Bhaugolik ekta: Himalaya se samudra tak ek hi desh. (2) Dharmik aur sanskritik ekta: tyohar, tirth, dharmik granth (Ramayan, Mahabharat) sabhi jagah mante hain. (3) Rajnitik aur sanvaidhanik ekta: ek Samvidhan, ek nagarikta, ek shasan. (Anya: Sanskrit/Hindi sampark bhasha, rail aadi.)\nOR\nAssam ka Vaishnavi sahitya: Srimanta Sankardeva ne (15-16vi sadi) ekasharan naam dharma ke prachar ke liye kirtan ghosha, borgeet, ankiya naat (jaise Rukmini Haran), bhatima likhe. Madhavdeva ne Namghosha, Borgeet aur jhumura likhe. Anantha Kandali, Madhav Kandali (Assamiya Ramayan) bhi mahatvapurn hain. Isne Assamiya bhasha aur sanskriti ko mazboot kiya."
+  },
+  {
+   "no": 51,
+   "marks": 4,
+   "type": "short",
+   "q": "11. What is Economic Geography? Mention three major branches of Economic Geography.",
+   "e": "Arthik bhugol: bhugol ki woh shakha jo manav ki arthik gatividhiyon (utpadan, vitaran aur upbhog) aur unke prithvi ke saath sambandh ka adhyayan karti hai. Teen mukhya shakhayein: (1) Krishi bhugol (agricultural geography), (2) Audyogik bhugol (industrial geography), (3) Parivahan aur vyapar ka bhugol (transport & trade geography). Anya: khanij bhugol, sansadhan bhugol. Official key se shakhaon ke naam verify karo."
+  },
+  {
+   "no": 52,
+   "marks": 4,
+   "type": "short",
+   "q": "12. What types of problems can be created by global warming? Give four examples.",
+   "e": "Global warming se prithvi ka taapman badhta hai aur jalvayu badalti hai. Samasyayein: (1) glacier aur barf pighalna, samudra star badhna aur tatiya ilake doobna. (2) baadh, sookha, toofan jaisi chargewali ghatnayein badhna. (3) kheti aur khadyann utpadan par bura asar. (4) jeev-jantu aur paudhon ki prajatiyan khatam hona aur bimariyan badhna."
+  },
+  {
+   "no": 53,
+   "marks": 5,
+   "type": "long",
+   "q": "13. Briefly describe the earth's lithosphere and hydrosphere.\nOR\nBriefly discuss the Physical Characteristics of Asia.",
+   "e": "Lithosphere (sthalmandal): prithvi ki thos upari parat, jisme mahadweep, parvat, pathar aur mitti hain. Prithvi ke lagbhag 29% hisse mein sthal hai. Hydrosphere (jalmandal): prithvi ka sara jal, jisme mahasagar, sagar, nadiyan, jheelein aur bhumigat jal hain. Lagbhag 71% bhag jal se dhaka hai, jisme 97% khara paani hai.\nOR\nAsia: sabse bada mahadweep. Uttar mein Arctic, dakshin mein Hind Mahasagar, purv mein Prashant, pashchim mein Europe. Himalaya jaise unche parvat (Everest), Tibet ka pathar, Gangetic aur Siberia ke maidan, Ganga, Brahmaputra, Yangtze jaisi nadiyan, Thar jaisa registan, aur alag alag jalvayu kshetra hain."
+  },
+  {
+   "no": 54,
+   "marks": 5,
+   "type": "long",
+   "q": "14. Mention the problems of agricultural development in Assam.\nOR\nBriefly discuss the causes responsible for variation in the distribution of Assam's population with examples.",
+   "e": "Assam mein krishi ki samasyayein: (1) har saal ki baadh aur kataav, (2) chhote aur bikhre khet, (3) purane tarike aur kam mashinikaran, (4) sinchai ki kami, (5) acche beej, khaad aur karz ki kami, (6) bhandaran aur vipanan suvidha ki kami.\nOR\nAbadi ke vitaran mein antar ke karan: bhumi ki banawat (maidan mein jyada, pahadi ilake mein kam, jaise Karbi Anglong, Dima Hasao mein kam aur Brahmaputra ghati mein jyada), upjau mitti, jalvayu, sinchai, udyog aur parivahan ki suvidha, shahri karan (Guwahati jaisi jagah mein adhik)."
+  },
+  {
+   "no": 55,
+   "marks": 4,
+   "type": "long",
+   "q": "15. Draw a sketch map of Assam and locate therein any two of the following with names:\n(a) The oldest oil refinery of India\n(b) The Head Quarters of North-East Frontier Railway\n(c) The largest tea garden of Asia\nOR (For Blind Candidates Only)\nWrite briefly about the water resources of Assam.",
+   "e": "Map par Assam ki rooprekha banakar kisi do ko dikhao: (a) Digboi (Tinsukia zila) mein Bharat ki sabse purani refinery. (b) Maligaon (Guwahati) mein NF Railway ka mukhyalaya. (c) Asia ka sabse bada chai bagan: Hoograjuli (Tinsukia), isme main sure nahi hoon. Official key se verify karo.\nOR (blind): Assam ke jal sansadhan: Brahmaputra aur Barak jaisi badi nadiyan aur unki sahayak nadiyan, beel aur jheelein (jaise Deepor Beel), bhumigat jal, aur barsat ka paani. Inse sinchai, matsya palan, jal parivahan aur jal vidyut ko labh milta hai."
+  },
+  {
+   "no": 56,
+   "marks": 3,
+   "type": "short",
+   "q": "16. Write briefly the characteristics of the Indian Federal System.\nOR\nFrom which country's constitution the concept of India's parliamentary democracy is followed? Mention two differences of the parliamentary democratic system of India as compared to that country.",
+   "e": "Bharatiya sanghiya vyavastha ki visheshtayein: (1) likhit aur sarvopari Samvidhan. (2) kendra aur rajyon ke beech shaktiyon ka vibhajan (Union, State, Concurrent list). (3) swatantra nyaypalika. (4) dohri sarkar. (5) kathor sanshodhan prakriya.\nOR\nSansadiya loktantra Britain (UK) ke Samvidhan se liya gaya hai. Do antar: (1) Bharat ka Samvidhan likhit hai, Britain ka aanshik roop se alikhit. (2) Bharat mein rashtrapati nirvachit hota hai aur Bharat ganrajya hai, Britain mein raja/rani vanshanugat hote hain. (Anya: Bharat mein nyayik samiksha, Britain mein Sansad sarvopari.)"
+  }
+ ]
+}
