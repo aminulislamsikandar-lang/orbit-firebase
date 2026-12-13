@@ -68,12 +68,31 @@ console.log(p + ' passed, ' + f + ' failed');
   const run = blocks => {
     const st = { 'orbit.mission.u5': JSON.stringify({ uid: 'u5', exam: ymd(new Date(Date.now() + 40 * 864e5)), sub: ['Science'], time: '19:00', hours: 1, made: true, start: ymd(new Date(Date.now() - 864e5)) }), 'orbit.mission.log.u5': JSON.stringify({ [ymd(new Date())]: blocks }) };
     const w = { localStorage: { getItem: k => st[k] == null ? null : st[k], setItem() {} }, USER: { uid: 'u5' }, draw() {} };
-    vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w })); return (w.MISSION._tab('overview'), w.MISSION.viewHTML());
+    vm.runInNewContext(ms, Object.assign(w, { window: w, globalThis: w })); return (w.MISSION._tab('day'), w.MISSION.viewHTML());
   };
   const tabBadge = (h, tb) => (h.match(new RegExp('data-t="' + tb + '" data-badge="(\\w*)"')) || [])[1];
   t('Day shows a dot while blocks are left', tabBadge(run(2), 'day') === 'dot');
   t('Day shows a tick at 3 blocks', tabBadge(run(3), 'day') === 'tick');
   const n = new Date(), sun = n.getDay() === 0, lastD = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() === n.getDate();
   t('Weekly dot only on Sunday, Monthly dot only on the last day', tabBadge(run(0), 'weekly') === (sun ? 'dot' : '') && tabBadge(run(0), 'monthly') === (lastD ? 'dot' : ''));
+  console.log(p + ' passed, ' + f + ' failed');
+}
+// Meri progress Day / Weekly / Monthly: dashboard only (Core half here, Extra half in MEXTRA.progressHTML), view only.
+{
+  const dsrc = fs.readFileSync(__dirname + '/../public/dash.js', 'utf8'), xsrc = fs.readFileSync(__dirname + '/../public/mextra.js', 'utf8');
+  const log = {}; log[day(0)] = 3;
+  const w = { MISSION: { log: () => log, summary: () => ({ made: false }) } };
+  vm.runInNewContext(dsrc, Object.assign(w, { window: w, globalThis: w }));
+  const dd = w.DASH.scopeHTML('day'), wk = w.DASH.scopeHTML('weekly'), mo = w.DASH.scopeHTML('monthly');
+  t('progress Day: Core ring for today, no buttons', /Day Dashboard/.test(dd) && />60\/60</.test(dd) && />Core</.test(dd) && !/<button/.test(dd));
+  t('progress Weekly: weekly goal and the last 7 days chart', /Weekly Dashboard/.test(wk) && /din poore/.test(wk) && /Pichhle 7 din/.test(wk) && !/<button/.test(wk));
+  const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  t('progress Monthly: this month calendar with every day of the month and the Core minutes', /Monthly Dashboard/.test(mo) && new RegExp('>' + dim + '</i>').test(mo) && /minute Core time is mahine/.test(mo) && /1 \/ \d+ din poore/.test(mo) && !/<button/.test(mo));
+  t('progress: the full Overview is unchanged', /Pichhle 7 din/.test(w.DASH.viewHTML()) && /Mission ka safar/.test(w.DASH.viewHTML()));
+  const store = {}, key = 'orbit.mission.extra.u3', ymd = iso(now);
+  store[key] = JSON.stringify({ min: { [ymd]: 20 }, cur: {} });
+  const xw = { localStorage: { getItem: k => store[k] == null ? null : store[k], setItem() {} }, USER: { uid: 'u3' } };
+  vm.runInNewContext(xsrc, Object.assign(xw, { window: xw, globalThis: xw }));
+  ['day', 'weekly', 'monthly'].forEach(s => { const h = xw.MEXTRA.progressHTML(s); t('progress Extra ' + s + ': minutes shown, no running mission, no buttons', />(Aaj|Is hafte|Is mahine): 20 min</.test(h) && /Abhi koi Extra Mission nahi/.test(h) && !/<button/.test(h) && !/data-mx=/.test(h)); });
   console.log(p + ' passed, ' + f + ' failed');
 }

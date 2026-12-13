@@ -125,31 +125,43 @@ const day = M => (M._tab('day'), M.viewHTML());
     x.D.set(new Date(2026, 11, 12, 0, 0, 1).getTime());   // next day: the old block is dropped, nothing is locked before 7 PM
     t('next day: old block dropped, no lock before 7 PM', x.M._sess() === null && x.M._need() === false);
   }
-// Mission hub: Overview has a 4-icon fixed bar; Day / Weekly / Monthly have a 2-icon fixed bar (Core, Extra)
+// Mission page: no Overview. A 3-icon fixed bar (Day, Weekly, Monthly) and a Core / Extra switch under the title.
+// Meri progress page (viewHTML(true)): the 4-icon bar stays (Day, Weekly, Monthly, Overview) but it only shows the dashboard, never the mission blocks.
 {
   const x4 = phone({ now: new Date(2026, 11, 12, 10, 0, 0).getTime() }), w4 = x4.w, M4 = x4.M;
-  w4.DASH = { viewHTML: () => '<div data-dash>OVERVIEW-PAGE</div>' };
+  w4.DASH = { viewHTML: () => '<div data-dash>OVERVIEW-PAGE</div>', scopeHTML: s => '<div data-dash>CORE-' + s + '</div>' };
+  w4.MEXTRA = Object.assign(w4.MEXTRA || {}, { summaryHTML: () => '<div>EXTRA-SUM</div>', progressHTML: s => '<div>EXTRA-' + s + '</div>' });
   const tabs = h => (h.match(/data-ms="tab" data-t="(\w+)"/g) || []).map(x => x.match(/data-t="(\w+)"/)[1]).join();
+  const ptabs = h => (h.match(/data-ms="ptab" data-t="(\w+)"/g) || []).map(x => x.match(/data-t="(\w+)"/)[1]).join();
   const subs = h => (h.match(/data-ms="sub" data-k="(\w+)"/g) || []).map(x => x.match(/data-k="(\w+)"/)[1]).join();
   M4.enter();
   let h = M4.viewHTML();
-  t('hub: opens on the Overview with 4 icons in order Day, Weekly, Monthly, Overview', /OVERVIEW-PAGE/.test(h) && tabs(h) === 'day,weekly,monthly,overview' && subs(h) === '');
-  t('hub: the bar is fixed to the bottom of the screen', /<nav aria-label="Mission" style="position:fixed;[^"]*bottom:var\(--mbar,0px\)/.test(h));
-  t('hub: Overview icon is the current page', /data-t="overview"[^>]*aria-current="page"/.test(h));
+  t('mission: opens on Day, the Overview page is gone', !/OVERVIEW-PAGE/.test(h) && /Day Mission/.test(h) && !/Overview/.test(h) && !/data-t="overview"/.test(h));
+  t('mission: bottom bar has 3 icons in order Day, Weekly, Monthly, fixed to the bottom', tabs(h) === 'day,weekly,monthly' && ptabs(h) === '' && /<nav aria-label="Mission" style="position:fixed;[^"]*bottom:var\(--mbar,0px\)/.test(h));
   ['day', 'weekly', 'monthly'].forEach(x => {
     M4._tab(x); h = M4.viewHTML();
-    t('hub: ' + x + ' page has the 2-icon Core / Extra fixed bar and a back link to Overview', subs(h) === 'core,extra' && /<nav aria-label="Core aur Extra" style="position:fixed;/.test(h) && tabs(h) === 'overview');
-    t('hub: ' + x + ' Core is current and shows the Mission', /data-k="core"[^>]*aria-current="page"/.test(h) && new RegExp({ day: 'Day Mission', weekly: 'Weekly Mission', monthly: 'Monthly Mission' }[x]).test(h));
+    t('mission: ' + x + ' page has the Core / Extra switch and the 3-icon bar with ' + x + ' current', subs(h) === 'core,extra' && tabs(h) === 'day,weekly,monthly' && new RegExp('data-t="' + x + '"[^>]*aria-current="page"').test(h) && !/Overview/.test(h));
+    t('mission: ' + x + ' Core is current and shows the Mission', /data-k="core"[^>]*aria-current="page"/.test(h) && new RegExp({ day: 'Day Mission', weekly: 'Weekly Mission', monthly: 'Monthly Mission' }[x]).test(h));
   });
   M4._tab('day', 'extra'); h = M4.viewHTML();
-  t('hub: Extra shows its own page, not the Core blocks', /Extra Mission/.test(h) && !/Aaj ka Mission/.test(h) && /data-k="extra"[^>]*aria-current="page"/.test(h));
-  M4.enter(); t('hub: opening Mission from the menu lands on Overview again', /OVERVIEW-PAGE/.test(M4.viewHTML()));
-  t('hub: the Dashboard page (viewHTML(true)) is the same Overview', /OVERVIEW-PAGE/.test(M4.viewHTML(true)) && tabs(M4.viewHTML(true)) === 'day,weekly,monthly,overview');
+  t('mission: Extra shows its own page, not the Core blocks', /Extra Mission/.test(h) && !/Aaj ka Mission/.test(h) && /data-k="extra"[^>]*aria-current="page"/.test(h));
+  M4._tab('overview'); h = M4.viewHTML();
+  t('mission: an unknown / old "overview" tab falls back to Day', /Day Mission/.test(h) && !/OVERVIEW-PAGE/.test(h));
+  M4._tab('monthly'); M4.enter(); t('mission: opening Mission from the menu lands on Day', /Day Mission/.test(M4.viewHTML()));
+  h = M4.viewHTML(true);
+  t('progress: opens on Overview with the 4 icons Day, Weekly, Monthly, Overview (view only buttons)', /OVERVIEW-PAGE/.test(h) && /EXTRA-SUM/.test(h) && ptabs(h) === 'day,weekly,monthly,overview' && tabs(h) === '' && /data-t="overview"[^>]*aria-current="page"/.test(h) && /<nav aria-label="Meri progress" style="position:fixed;/.test(h));
+  ['day', 'weekly', 'monthly'].forEach(x => {
+    M4._ptab(x); h = M4.viewHTML(true);
+    t('progress: ' + x + ' shows the Core and Extra dashboard only, no mission blocks or buttons', new RegExp('CORE-' + x).test(h) && new RegExp('EXTRA-' + x).test(h) && !/data-ms="(blk|go|sub|set)"/.test(h) && !/Mission shuru karo/.test(h) && !/data-mx=/.test(h) && ptabs(h) === 'day,weekly,monthly,overview' && new RegExp('data-t="' + x + '"[^>]*aria-current="page"').test(h));
+  });
+  M4._ptab('overview');
+  M4._tab('weekly'); h = M4.viewHTML();
+  t('progress tab does not change the Mission page tab', /Weekly Mission/.test(h));
 }
 // wiring
 t('go() and Back are guarded by Mission', /function go\(v\)\{\n if\(kidOn\(\)\)return;[^\n]*\n if\(window\.MISSION&&MISSION\.guard&&!MISSION\.guard\(v\)\)return;/.test(H) && /MISSION\.guard\(\(e\.state&&e\.state\.view\)\|\|'home'\)/.test(H));
 t('the phone tells which chapters have notes (ready) so Mission can pick one', /ready:!ch\.locked&&\(ch\.sections\|\|\[\]\)\.some\(s=>\(s\.questions\|\|\[\]\)\.length>0\)/.test(H));
-t('service worker cache version bumped', /orbit-shell-v175/.test(SW));
+t('service worker cache version bumped', /orbit-shell-v176/.test(SW));
 t('no innerHTML in the Mission script', !/innerHTML/.test(ms));
 t('the AI Test no longer opens the Mock test', !/g\.go\('mock'\)/.test(ms) && !/setSecs/.test(ms));
 console.log(p + ' passed, ' + f + ' failed');

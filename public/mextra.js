@@ -122,6 +122,19 @@
   // ---- numbers for the Mission Overview ----
   const weekMin = () => { const st = S(), n = today(), mon = addD(n, -((new Date(n + 'T00:00:00').getDay() + 6) % 7)); let a = 0; for (let i = 0; i < 7; i++) a += st.min[addD(mon, i)] || 0; return a; };
   const minToday = () => S().min[today()] || 0;
+  const monthMin = () => { const st = S(), ym = today().slice(0, 7); return Object.keys(st.min).filter(d => d.slice(0, 7) === ym).reduce((a, d) => a + st.min[d], 0); };
+  // Meri progress (view only): the Extra half of the Day / Weekly / Monthly tabs - minutes done in that period and the running Extra mission of that scope. No buttons.
+  function progressHTML(scope) {
+    scope = SCOPES[scope] ? scope : 'day';
+    const c = S().cur[scope], mins = scope === 'weekly' ? weekMin() : scope === 'monthly' ? monthMin() : minToday();
+    const per = { day: 'Aaj', weekly: 'Is hafte', monthly: 'Is mahine' }[scope];
+    let line = '<p class="mut" style="margin:6px 0 0">Abhi koi Extra Mission nahi chal raha.</p>';
+    if (c) {
+      const all = firstOpen(c) < 0, late = !all && expired(c), m = c.mission;
+      line = `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--ln)"><b>${esc(m.title)}</b><p class="mut" style="margin:2px 0 0">${doneMins(c)} / ${m.minutes} min · ${all ? 'Poora' : late ? 'Deadline nikal gaya' : 'Deadline: ' + esc(dlLabel(scope, c))}</p></div>`;
+    }
+    return `<h2 class="sec">Extra (AI Mission)</h2><div class="card" data-mextra-prog="${scope}"><div style="display:flex;justify-content:space-between"><b>${per}: ${mins} min</b><span class="mut">${SCOPE_NAME[scope]} Extra</span></div>${line}<p class="mut" style="margin:6px 0 0">Extra ka time Core ke 60 minute, tick aur streak me nahi ginta.</p></div>`;
+  }
   function summaryHTML() {
     return `<h2 class="sec">Extra (AI Mission)</h2><div class="card" data-mextra-sum><div style="display:flex;justify-content:space-between"><b>Aaj: ${minToday()} min</b><span class="mut">Is hafte: ${weekMin()} min</span></div><p class="mut" style="margin:6px 0 0">Extra ka time Core ke 60 minute, tick aur streak me nahi ginta.</p></div>`;
   }
@@ -184,5 +197,5 @@
     g.document.addEventListener('input', e => { const b = find(e, '[data-mission] textarea[data-mx="ask"]'); if (b) act('ask', { v: b.value }, scopeNow()); });
   }
 
-  g.MEXTRA = { viewHTML, summaryHTML, act, minToday, weekMin, sane, SCOPES, _form: F, _state: S, _reset() { ST = null; SUID = null; Object.assign(F, { course: '', ch: '', kind: 'mixed', ask: '', busy: false, err: '', fresh: {}, minutes: { day: 15, weekly: 45, monthly: 90 } }); } };
+  g.MEXTRA = { viewHTML, summaryHTML, progressHTML, monthMin, act, minToday, weekMin, sane, SCOPES, _form: F, _state: S, _reset() { ST = null; SUID = null; Object.assign(F, { course: '', ch: '', kind: 'mixed', ask: '', busy: false, err: '', fresh: {}, minutes: { day: 15, weekly: 45, monthly: 90 } }); } };
 })();
