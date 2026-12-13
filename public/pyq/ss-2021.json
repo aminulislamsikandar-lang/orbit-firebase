@@ -1,0 +1,312 @@
+{
+ "id": "ss-2021",
+ "subject": "Social Science",
+ "year": 2021,
+ "title": "SEBA HSLC Social Science 2021",
+ "code": "C4",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(a). When did the British Parliament pass the Indian Independence Act?",
+   "o": [
+    "February, 1947",
+    "June, 1947",
+    "July, 1947",
+    "March, 1947"
+   ],
+   "a": 2,
+   "e": "Indian Independence Act British Parliament ne July 1947 mein pass kiya (18 July 1947 ko Royal assent). Isi se 15 August 1947 ko India aur Pakistan bane."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(b). Who wrote the application to Moffat Mills against fixation of high land revenue from the Assamese peasants?",
+   "o": [
+    "Maniram Dewan",
+    "Piyali Barua",
+    "Mahatma Gandhi",
+    "Anandaram Dhekial Phukan"
+   ],
+   "a": 0,
+   "e": "Maniram Dewan ne 1853 mein Moffat Mills ko Assam ke kisanon ki taraf se land revenue badhane ke khilaf application likhi."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(c). Who was the President of the ad hoc committee of Assam Provincial Congress formed in June 1921?",
+   "o": [
+    "Kuladhar Chaliha",
+    "Gopinath Bordoloi",
+    "Nabin Chandra Bordoloi",
+    "Bishnuram Medhi"
+   ],
+   "a": 2,
+   "e": "June 1921 mein bani ad hoc committee ke president Nabin Chandra Bordoloi mane jaate hain. Thoda confusion ho sakta hai (Kuladhar Chaliha bhi 1921 ke Congress se jude the). Official key se verify karo."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(d). Which Ahom king started the construction of multi-storied Talatal Ghar in Assam?",
+   "o": [
+    "Rajeshwar Singha",
+    "Chakradhwaj Singha",
+    "Chandrakanta Singha",
+    "Rudra Singha"
+   ],
+   "a": 3,
+   "e": "Talatal Ghar ka nirman Rudra Singha ne shuru karaya, baad mein Rajeshwar Singha ne ise poora/vistar kiya. Sources mein thoda fark milta hai. Official key se verify karo."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(e). Which one of the following is an abiotic resource?",
+   "o": [
+    "Air",
+    "Bacteria",
+    "Fungus",
+    "Crop"
+   ],
+   "a": 0,
+   "e": "Abiotic matlab nirjeev. Air (vayu) nirjeev hai; bacteria, fungus aur crop jeevit (biotic) hain."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(f). Which one of the following gases is not responsible for global warming?",
+   "o": [
+    "Carbon dioxide",
+    "Ozone",
+    "Methane",
+    "Nitrous oxide"
+   ],
+   "a": 1,
+   "e": "CO2, methane aur nitrous oxide mukhya greenhouse gases hain. Ozone ko textbook mein global warming ki gas ke roop mein nahi ginte (stratospheric ozone UV se bachata hai), isliye answer Ozone. Troposphere ka ozone thoda greenhouse effect deta hai, isliye Official key se verify karo."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(g). Which one of the following is the largest ocean in the world?",
+   "o": [
+    "Indian Ocean",
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Southern Ocean"
+   ],
+   "a": 2,
+   "e": "Pacific Ocean (Prashant Mahasagar) duniya ka sabse bada mahasagar hai, lagbhag 16.5 crore sq km."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Q1(h). When was the 'Cabinet Mission' sent to India by the British Government?",
+   "o": [
+    "August, 1935",
+    "July, 1945",
+    "March, 1946",
+    "August, 1947"
+   ],
+   "a": 2,
+   "e": "Cabinet Mission March 1946 mein India aaya (Pethick-Lawrence, Stafford Cripps, A.V. Alexander). Ye sattaa hastantaran ka plan lekar aaya tha."
+  },
+  {
+   "no": 9,
+   "marks": 2,
+   "type": "short",
+   "q": "Q2. Who for the first time used the term 'Satyagraha'? What is its actual meaning?",
+   "e": "Satyagraha shabd sabse pehle Mahatma Gandhi ne use kiya (South Africa mein). Iska asli matlab hai 'satya ke liye agrah', yaani satya par dridh rehna aur ahinsa se anyay ka virodh karna (satya = truth, agraha = firmness)."
+  },
+  {
+   "no": 10,
+   "marks": 2,
+   "type": "short",
+   "q": "Q3. When was Yandaboo Treaty signed? What was its result?",
+   "e": "Yandaboo Treaty 24 February 1826 ko British aur Burma ke beech sign hui. Result: Burma ne Assam par apna daava chhod diya, Assam, Cachar, Jaintia aur Manipur par British ka prabhav hua aur Assam par British shasan ki shuruaat hui (Arakan aur Tenasserim bhi British ko mile)."
+  },
+  {
+   "no": 11,
+   "marks": 2,
+   "type": "short",
+   "q": "Q4. Mention two popular literary works of Bhattadeva.",
+   "e": "Bhattadeva ki do prasiddh rachnayen: Katha Gita aur Katha Bhagawat. Ye Assamese gadya (prose) ke pehle roop mane jaate hain. Isliye unhe Assamese gadya sahitya ka janak kehte hain."
+  },
+  {
+   "no": 12,
+   "marks": 3,
+   "type": "short",
+   "q": "Q5. When was 'Muslim League' formed in India? Mention its two objectives.",
+   "e": "Muslim League 30 December 1906 ko Dhaka mein bani (Nawab Salimullah ke netritva mein). Do uddeshya: (1) Muslimon mein British sarkar ke prati wafadari badhana aur unke rajnitik adhikaron ki raksha karna. (2) Muslimon ki zarooraton aur ichchhaon ko sarkar ke saamne rakhna aur dusre samudayon ke prati dushmani rokna."
+  },
+  {
+   "no": 13,
+   "marks": 3,
+   "type": "short",
+   "q": "Q6. Mention three causes of the failure of 1857 Revolt in Assam.\nOR\nWrite in brief about the role of 'Raijmel' (Peoples' Assembly) towards the Peasants' Revolt in Assam.",
+   "e": "Teen karan: (1) Vidroh ki yojana samay se pehle khul gayi aur Maniram Dewan aur Piyali Barua jaise neta pakde gaye aur phansi di gayi (Feb 1858). (2) Sahi sangathan, neta aur ekta ki kami thi, kai upper class log British ke saath rahe. (3) British ke paas behtar hathiyar aur sena thi, vidrohiyon ke paas kam sansadhan the.\nOR: Raij Mel logon ki sabha thi jahan kisan apni samasya (tax badhna, afeem par rok) par charcha karte aur sangathit hote the. Phulaguri Dhawa (1861) aur Patharughat (1894) jaise kisan vidrohon mein Raij Mel ne logon ko ekjut kiya, tax na dene ka faisla kiya aur British ke khilaf avaaz uthayi."
+  },
+  {
+   "no": 14,
+   "marks": 3,
+   "type": "short",
+   "q": "Q7. Briefly discuss the role of National Congress against the Partition of Bengal during the Swadeshi Movement.",
+   "e": "1905 mein Lord Curzon ne Bengal ka vibhajan kiya. Congress ne iska virodh kiya. 1905 ke Banaras adhiveshan (Gokhale ki adhyakshta) mein Swadeshi aur boycott ka samarthan hua. Surendranath Banerjee, Bipin Chandra Pal, Lala Lajpat Rai aur Tilak jaise netaon ne videshi saman ka bahishkar aur swadeshi vastuon ka prachar kiya. 1906 ke Calcutta adhiveshan (Dadabhai Naoroji) mein 'Swaraj' ko lakshya ghoshit kiya gaya. Andolan ke karan 1911 mein vibhajan radd hua."
+  },
+  {
+   "no": 15,
+   "marks": 4,
+   "type": "short",
+   "q": "Q8. When did the Civil Disobedience Movement take place in India? How was it conducted by Mahatma Gandhi?\nOR\nWhen was the Jallianwala Bagh Massacre taken place? Briefly describe the incident.",
+   "e": "Civil Disobedience Movement 1930 mein shuru hua. Gandhiji ne 12 March 1930 ko Sabarmati se Dandi tak ~240 mile ki Dandi March (78 sathiyon ke saath) ki aur 6 April 1930 ko Dandi mein namak kanoon toda. Phir videshi kapde, sharab ki dukanon aur sarkari schools ka bahishkar, tax na dene ka andolan chala. Gandhiji giraftar hue; 1931 mein Gandhi-Irwin Pact hua.\nOR: Jallianwala Bagh hatyakand 13 April 1919 ko Amritsar mein hua. Rowlatt Act ke virodh mein shantipurn sabha par General Dyer ke order se bina chetavani goli chalayi gayi, bagh ka ek hi raasta tha. Sainkdon log mare (sarkari aankda 379) aur hazaron ghayal hue. Isse poore desh mein gussa fail gaya."
+  },
+  {
+   "no": 16,
+   "marks": 5,
+   "type": "long",
+   "q": "Q9. Discuss the contribution of Asomiya Bhasa Unnati Sadhini Sabha in Assam.",
+   "e": "Asomiya Bhasa Unnati Sadhini Sabha 1888 mein Kolkata mein Assamese chhatron (Lakshminath Bezbaroa, Chandra Kumar Agarwala, Hemchandra Goswami aadi) ne banayi. Yogdan: (1) Sabha ne 'Jonaki' patrika (1889) nikali jisse Assamese sahitya mein naya yug (Jonaki yug) aaya. (2) Assamese bhasha ki shuddh vartani aur vyakaran par kaam kiya. (3) Bhasha ko Bangla ka roop batane wale tarkon ka khandan kiya aur Assamese ka swatantra astitva sthapit kiya. (4) Sahitya, natak, kavita ko badhava diya aur likhne walon ko prerna di. (5) Ye Sabha baad ke Asam Sahitya Sabha (1917) ke liye aadhar bani. Is tarah isne Assamese bhasha, sahitya aur rashtriya chetna ko majboot kiya."
+  },
+  {
+   "no": 17,
+   "marks": 4,
+   "type": "short",
+   "q": "Q10. Write a note on the art and paintings of Assam.",
+   "e": "Assam ki chitrakala purani hai. Medieval kaal mein hastalikhit pothiyon par chitra bane: Hastividyarnava (haathi ka vigyan), Chitra Bhagawat, Gita Govinda aadi. Sankardev ne Vrindavani Vastra aur Sat Kand Ramayan ke liye chitra banwaye. Chitra sanchi pat (aagar bark) par aur prakritik rangon (hengul, haital) se bane. Ahom raja Rudra Singha ke samay chitrakala ko sanrakshan mila. Sattras mein mukhauta (mask) aur dream paintings bhi hoti thi. Aadhunik kaal mein Gauhati Art School aur kai kalakaron ne is parampara ko aage badhaya."
+  },
+  {
+   "no": 18,
+   "marks": 3,
+   "type": "short",
+   "q": "Q11. Throw light on the revenue system introduced by the East India Company in Assam.",
+   "e": "British ne Assam mein paik pratha khatam karke naqad (cash) mein land revenue lagayi. Zameen ki naap karke use kheti ki kism (rupit, faringati aadi) ke hisab se baanta gaya aur bigha/puran ke anusaar rate tay hua. Revenue samay-samay par badhai gayi (1860 ke baad bahut badhi) jisse kisan naraz hue aur Phulaguri jaise vidroh hue. Afeem aur anya cheezon par bhi kar lagaye gaye. Official key se verify karo."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "Q12. Name the continental land blocks on the north and south of the Tethys Sea.",
+   "e": "Tethys Sagar ke uttar mein Angaraland (Laurasia) aur dakshin mein Gondwanaland tha."
+  },
+  {
+   "no": 20,
+   "marks": 2,
+   "type": "short",
+   "q": "Q13. Write the names of the States and Countries that surround the State of Assam.",
+   "e": "Assam ke charon taraf ke rajya: Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya aur West Bengal. Desh: Bhutan (uttar) aur Bangladesh (dakshin-pashchim)."
+  },
+  {
+   "no": 21,
+   "marks": 3,
+   "type": "short",
+   "q": "Q14. What is desertification? Mention its two causes.",
+   "e": "Desertification matlab upjau ya hari bhari zameen ka dheere-dheere registan jaisa banjar ho jana. Do karan: (1) Jungalon ki ati katai (deforestation). (2) Ati charai (overgrazing) aur galat kheti/jalvayu parivartan."
+  },
+  {
+   "no": 22,
+   "marks": 2,
+   "type": "short",
+   "q": "Q15. What is non-renewable resource? Give an example.",
+   "e": "Non-renewable (anavikarneey) sansadhan wo hain jo ek baar use hone par dobara nahi bante ya bahut lambe samay (laakhon saal) mein bante hain. Udaharan: koyla, petroleum."
+  },
+  {
+   "no": 23,
+   "marks": 4,
+   "type": "long",
+   "q": "Q16. What is meant by 'conservation of resources'? Mention two methods of resource conservation.\nOR\nWrite a note on the classification of resources.",
+   "e": "Conservation of resources: sansadhanon ka samajhdari se aur kam barbaadi ke saath upyog taki wo bhavishya ki peedhiyon ke liye bhi bache rahein. Do tarike: (1) Afforestation/van sanrakshan aur ped lagana. (2) Recycling aur punah upyog tatha energy ke vaikalpik (solar, wind) srot apnana.\nOR: Sansadhanon ka vargikaran: (a) Utpatti ke aadhar par: biotic (jaise ped, jeev) aur abiotic (jaise hawa, khanij). (b) Samapti ke aadhar par: renewable (surya ki roshni, hawa) aur non-renewable (koyla, tel). (c) Swamitva ke aadhar par: vyaktigat, samudayik, rashtriya aur antarrashtriya. (d) Vikas ke star par: sambhavit, vikasit, bhandar (stock) aur reserve."
+  },
+  {
+   "no": 24,
+   "marks": 3,
+   "type": "short",
+   "q": "Q17. Briefly describe the mineral resources of Assam.",
+   "e": "Assam mein mukhya khanij: (1) Petroleum aur natural gas: Digboi, Naharkatiya, Moran, Lakwa, Rudrasagar. (2) Koyla: Makum, Margherita, Nazira (kam grade, adhik sulphur). (3) Limestone: Karbi Anglong aur Dima Hasao. (4) Anya: sillimanite, dolomite, iron ore, clay aur radioactive minerals (thoda)."
+  },
+  {
+   "no": 25,
+   "marks": 5,
+   "type": "long",
+   "q": "Q18. Write briefly about the distribution of oceans and continents in the world.\nOR\nBriefly describe the Continental Drift Theory.",
+   "e": "Prithvi ka lagbhag 71% hissa jal aur 29% sthal hai. 7 mahadwip: Asia, Africa, North America, South America, Antarctica, Europe, Australia (Asia sabse bada). 5 mahasagar: Pacific (sabse bada), Atlantic, Indian, Southern aur Arctic. Uttari goladh mein sthal zyada hai (land hemisphere), dakshini goladh mein jal zyada hai (water hemisphere). Adhikansh mahadwip uttar mein chaude aur dakshin ki taraf nukile hain.\nOR: Continental Drift Theory (Alfred Wegener, 1912): kabhi sare mahadwip ek bade sthalkhand Pangaea mein jude the, jo Panthalassa se ghira tha. Pangaea tootkar Laurasia (uttar) aur Gondwanaland (dakshin) bana, phir aur tootkar aaj ke mahadwip bane aur dheere-dheere khiske. Praman: mahadwipon ke kinaron ka jigsaw jaisa mel (Africa aur S. America), ek jaise fossils (Mesosaurus, Glossopteris), chattanon aur glacial jamav ki samanta."
+  },
+  {
+   "no": 26,
+   "marks": 5,
+   "type": "long",
+   "q": "Q19. Discuss the causes of industrial backwardness in Assam. (English line is cut off in the scan; reconstructed from the other languages.)\nOR\nDiscuss the prospects of agro-based industries in Assam.",
+   "e": "Karan: (1) Poonji ki kami aur nivesh kam. (2) Yatayat aur sanchar ki kharab suvidha, bhaugolik door-door sthiti. (3) Bijli aur urja ki kami. (4) Kushal shramik aur udyami ki kami. (5) Baadh aur ugravad se asthirata. (6) Bazar tak pahunch kam aur kaccha maal bahar bhejna.\nOR: Prospects: Assam mein kheti aur hariyali ka acchha aadhar hai, isliye chai, chawal mill, sugar, jute, fruit processing (anannas, santra), bans-ber, resham/sericulture, machhli aur masale par aadharit udyog badh sakte hain. Sasta shram, upjau zameen, sarkari protsahan aur badhti maang se rozgar aur aay badh sakti hai. Official key se verify karo."
+  },
+  {
+   "no": 27,
+   "marks": 2,
+   "type": "short",
+   "q": "Q20. How is land polluted?",
+   "e": "Zameen ka pradushan hota hai: plastic aur kachra phenkne se, rasayanik khaad aur keetnashak ke ati upyog se, factory ke zehrile kachre se, khanan (mining) se aur ped kaatne se mitti ka kataav hone se."
+  },
+  {
+   "no": 28,
+   "marks": 4,
+   "type": "long",
+   "q": "Q21. Draw a sketch map of Assam and locate therein any two of the following with names: (a) State capital (b) Silk town (c) The first oil refinery of India\nOR\n(For Blind Candidates only) Write a brief account on the tea industry of Assam.",
+   "e": "Map par kisi bhi do ko naam ke saath dikhao: (a) State capital: Dispur (Guwahati ke paas). (b) Silk town: Sualkuchi (Kamrup, Brahmaputra ke uttari tat par). (c) India ki pehli oil refinery: Digboi (Tinsukia). Map ki outline banakar dono jagah dot lagakar naam likho.\nOR (blind candidates): Assam duniya ke bade chai utpadakon mein hai. Chai ke bagan Brahmaputra aur Barak ghati mein hain (Dibrugarh, Jorhat, Sivasagar, Tinsukia). 1830s mein Chabua mein shuruat hui. Chai se rozgar aur nirayat se aay hoti hai."
+  },
+  {
+   "no": 29,
+   "marks": 2,
+   "type": "short",
+   "q": "Q22. Mention any four agencies of the UNO.",
+   "e": "UNO ki agencies: WHO (swasthya), UNESCO (shiksha, vigyan, sanskriti), FAO (kheti aur khadya), UNICEF (bachchon ke liye), ILO, IMF, World Bank mein se koi bhi chaar."
+  },
+  {
+   "no": 30,
+   "marks": 3,
+   "type": "short",
+   "q": "Q23. What is barter? Mention two disadvantages of barter system.",
+   "e": "Barter matlab vastu ke badle vastu ka seedha len-den, bina paise ke. Do nuksaan: (1) Double coincidence of wants ka na milna (dono ko ek dusre ki cheez chahiye hona zaroori). (2) Common measure of value na hona aur vastu ko chhote hisson mein baantna mushkil."
+  },
+  {
+   "no": 31,
+   "marks": 3,
+   "type": "short",
+   "q": "Q24. Briefly discuss the role of the UNO in world peace.",
+   "e": "UNO ka mukhya kaam vishwa shanti banaye rakhna hai. Security Council ke zariye jhagde sulajhane, sainya karrwai aur sanctions lagane, peacekeeping force bhejna (Korea, Suez, Cyprus aadi), nishastrikaran ko badhava dena, aur Human Rights/anya agencies se garibi, bimari aur ashanti ke karan kam karna."
+  },
+  {
+   "no": 32,
+   "marks": 3,
+   "type": "short",
+   "q": "Q25. What is economic planning? Mention its two important needs.",
+   "e": "Economic planning matlab desh ke sansadhanon ka ek nishchit samay mein, pehle se tay lakshyon ke anusaar yojanabaddh upyog. Do zarooratein: (1) Garibi, berozgari aur asamanta door karna. (2) Sansadhanon ka sahi upyog karke tezi se aarthik vikas karna."
+  },
+  {
+   "no": 33,
+   "marks": 2,
+   "type": "short",
+   "q": "Q26. What is bank? Mention its one important role.",
+   "e": "Bank wo sanstha hai jo logon ki bachat (deposit) leti hai aur karz (loan) deti hai. Ek mukhya bhumika: bachat jama karke udyogon, kisanon aur vyapaaron ko karz dena, jisse arthvyavastha badhti hai."
+  },
+  {
+   "no": 34,
+   "marks": 2,
+   "type": "short",
+   "q": "Q27. Mention two important characteristics of democratic planning.",
+   "e": "(1) Yojana banane mein janta aur chune hue pratinidhiyon ki bhagidari hoti hai. (2) Yojana sarvajan ke kalyan ke liye hoti hai aur jabardasti nahi, lokatantrik tarike se lagu hoti hai (nijee kshetra ko bhi jagah milti hai)."
+  },
+  {
+   "no": 35,
+   "marks": 4,
+   "type": "long",
+   "q": "Q28. Explain in brief how the ideals of the Indian Constitution have been manifested in its Preamble.",
+   "e": "Preamble mein Sambidhan ke aadarsh saaf dikhte hain: India ko Sovereign, Socialist, Secular, Democratic, Republic ghoshit kiya gaya hai. Sabhi nagrikon ko Nyay (social, economic, political), Swatantrata (vichar, abhivyakti, dharm), Samanta (avsar aur pratishtha ki) aur Bandhutva (fraternity) ka vaada hai, jisse vyakti ki garima aur rashtra ki ekta aur akhandta surakshit rahe. Ye 26 November 1949 ko apnaya gaya."
+  }
+ ]
+}

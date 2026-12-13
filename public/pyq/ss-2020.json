@@ -1,0 +1,312 @@
+{
+ "id": "ss-2020",
+ "subject": "Social Science",
+ "year": 2020,
+ "title": "SEBA HSLC Social Science 2020",
+ "code": "C4",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "When did the Chauri - Chaura violence take place?",
+   "o": [
+    "5th February, 1922",
+    "31st January, 1930",
+    "8th August, 1942",
+    "6th April, 1919"
+   ],
+   "a": 0,
+   "e": "Chauri-Chaura ki hinsak ghatna 5 February 1922 ko hui, iske baad Gandhiji ne Asahyog Andolan waapas le liya."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who was hanged along with Maniram Dewan?",
+   "o": [
+    "Mayaram Nazir",
+    "Sheikh Farmud Ali",
+    "Piyali Barua",
+    "Dutiram Barua"
+   ],
+   "a": 2,
+   "e": "Maniram Dewan ke saath Piyali Barua ko 1858 mein Jorhat mein phansi di gayi thi (1857 ki kranti ke dauran)."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who formed the Assam Association in 1903?",
+   "o": [
+    "Padmanath Gohain Barua",
+    "Hemchandra Goswami",
+    "Nabin Chandra Bordoloi",
+    "Manik Chandra Barua"
+   ],
+   "a": 3,
+   "e": "Assam Association 1903 mein Sibsagar mein Manik Chandra Barua ne banayi."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following population groups follows Buddhism?",
+   "o": [
+    "Khasi",
+    "Khamti",
+    "Adi",
+    "Karbi"
+   ],
+   "a": 1,
+   "e": "Khamti log Theravada Buddh dharm ko maante hain."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is man-made resource?",
+   "o": [
+    "River",
+    "Mineral Oil",
+    "Irrigation Canal",
+    "Forest"
+   ],
+   "a": 2,
+   "e": "Nadi, khanij tel aur van prakritik sampada hain; sinchai nahar insaan ne banayi, isliye manav-nirmit sampada."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the proportion of carbon-dioxide in atmosphere?",
+   "o": [
+    "0.0035%",
+    "0.035%",
+    "0.35%",
+    "3.35%"
+   ],
+   "a": 1,
+   "e": "Textbook ke hisaab se vayumandal mein CO₂ lagbhag 0.035% hai (aajkal ~0.04%). Options mein 0.035% sabse sahi hai."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which sea separates Asia from Africa?",
+   "o": [
+    "Red sea",
+    "Mediterranean sea",
+    "Caspian sea",
+    "Adriatic sea"
+   ],
+   "a": 0,
+   "e": "Lohit Sagar (Red Sea) Asia aur Africa ko alag karta hai."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which word was incorporated in the preamble of Indian Constitution through the 42nd amendment in 1976?",
+   "o": [
+    "Sovereign",
+    "Democratic",
+    "Republic",
+    "Socialist"
+   ],
+   "a": 3,
+   "e": "42wen sanshodhan (1976) se Prastavana mein Socialist, Secular aur Integrity shabd jode gaye. Options mein sirf Socialist hai."
+  },
+  {
+   "no": 9,
+   "marks": 2,
+   "type": "short",
+   "q": "When was Gandhi - Irwin Pact signed? Mention one outcome of the agreement.",
+   "e": "Gandhi-Irwin Pact 5 March 1931 ko hua. Result: Congress ne Civil Disobedience Andolan roka aur Gandhiji Second Round Table Conference (London) mein gaye; sarkar ne satyagrahi qaidiyon ko choda."
+  },
+  {
+   "no": 10,
+   "marks": 2,
+   "type": "short",
+   "q": "Who formed Ahom Sabha? What was its most important activity?",
+   "e": "Ahom Sabha 1893 mein Padmanath Gohain Barua ne banayi. Iska mukhya karya Ahom samaj ke saamajik, shaikshanik aur rajnaitik vikas ke liye kaam karna tha (shiksha ka prachar, purani kuritiyan hatana)."
+  },
+  {
+   "no": 11,
+   "marks": 2,
+   "type": "short",
+   "q": "Mention two folk dances of Darrang district.",
+   "e": "Darrang zile ke lok-nritya: Bagurumba (Bodo) aur Bihu nritya; Deodhani/Ojapali bhi prachlit hain. Official key se verify karo."
+  },
+  {
+   "no": 12,
+   "marks": 3,
+   "type": "short",
+   "q": "When did Swadeshi Movement take place in India? What was its contribution to the rise of national industry?\nOR\nWrite briefly the contribution of women in Swadeshi Movement in India.",
+   "e": "Swadeshi Andolan 1905 mein Bang-bhang ke virodh mein shuru hua. Yogdaan: videshi saman ka bahishkar hua, desi kapda mill, sabun, mitti ke bartan, bank aur bima companies khuli, swadeshi udyog badhe. OR: mahilaon ne videshi vastu ka bahishkar kiya, charkha chalaya, juloos aur sabhaon mein hissa liya (jaise Sarala Devi Chaudhurani, Basanti Devi), chandra-dan diya."
+  },
+  {
+   "no": 13,
+   "marks": 3,
+   "type": "short",
+   "q": "What was \"Partition of Bengal\"? Mention its two important consequences.",
+   "e": "1905 mein Lord Curzon ne Bengal ko do hisson (Purvi Bengal-Assam aur Pashchimi Bengal) mein baant diya. Parinam: (1) Swadeshi aur Boycott Andolan shuru hua; (2) Hindu-Muslim phoot badhi aur Muslim League (1906) bani. 1911 mein bhang radd hua."
+  },
+  {
+   "no": 14,
+   "marks": 3,
+   "type": "short",
+   "q": "Write a note on the \"Peasant Revolt of Patharughat\".",
+   "e": "Patharughat (Darrang) mein January 1894 mein kisanon ne zameen ke lagan (revenue) ki badhottari ke virodh mein vidroh kiya. Ve ras'se (raij-mel) sabha mein ikatthe hue; British police ne goli chalayi jisme kai kisan mare gaye. Isse Assam mein kisan jagriti badhi."
+  },
+  {
+   "no": 15,
+   "marks": 3,
+   "type": "short",
+   "q": "Mention the impacts of Revolt of 1857 in Assam.\nOR\nWrite the significance of Jaintia Revolt against the British.",
+   "e": "1857 ka asar: Maniram Dewan aur Piyali Barua ko phansi, Kandarpeshwar Singha ko saza, British ne Assam mein shasan sakht kiya aur logon mein swatantrata ki bhavna jagi. OR Jaintia Vidroh (1860-63): British ke income tax lagane ke virodh mein; Jaintia logon ki swadhinta-prem ki misaal, ye Assam ke pahle bade janandolanon mein gina jata hai. Official key se verify karo."
+  },
+  {
+   "no": 16,
+   "marks": 4,
+   "type": "long",
+   "q": "What was the background behind launching Quit India Movement by Gandhi? How did he lead this movement?",
+   "e": "Background: Cripps Mission ki asafalta, dwitiya vishwa yuddh mein bharat ko zabardasti jhonkna, mahangai. Gandhiji ne 8 August 1942 ko Bombay mein 'Karenge ya Marenge' naara diya. British ne sabhi bade netaon ko giraftar kiya; janta ne swayam andolan chalaya, hartal, juloos, tar-patri todna."
+  },
+  {
+   "no": 17,
+   "marks": 4,
+   "type": "short",
+   "q": "Write briefly about celebration of Bihu festival in Assam.",
+   "e": "Bihu Assam ka rashtriya tyohar hai: Rongali/Bohag Bihu (April, naya saal, nritya-geet), Kati/Kongali Bihu (October, tulsi ke niche diya), Bhogali/Magh Bihu (January, fasal ka tyohar, bhoj aur meji)."
+  },
+  {
+   "no": 18,
+   "marks": 5,
+   "type": "long",
+   "q": "How did the Non Co-operation Movement spread in Assam?\nOR\nHow did Assamese nationalism grow in Assam during the freedom movement?",
+   "e": "Assam mein Asahyog Andolan 1921 mein Gandhiji ke aane ke baad failaa: Tarun Ram Phukan, Nabin Bordoloi, Chandranath Sarma aadi ne netritva kiya; videshi vastra ki holi, school-college chhode, charkha. OR: Assam Association, Ahom Sabha, Jorhat Sarbajanik Sabha, Asamiya sahitya (Chandrakumar Agarwala, Lakshminath Bezbaroa) aur Congress se jagriti."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "Define \"Economic Geography\". What is its subject matter?",
+   "e": "Economic Geography vah shakha hai jo manushya ke arthik karyon (kheti, udyog, vyapar) aur unke bhaugolik sthanon ke sambandh ka adhyayan karti hai. Vishayvastu: sampada, utpadan, vitaran, vyapar aur parivahan."
+  },
+  {
+   "no": 20,
+   "marks": 2,
+   "type": "short",
+   "q": "How does water pollution occur?",
+   "e": "Jal pradushan udyog ka kachra, ghar ka sewage, kheti ke ras-ayan (khad, keetnashak), tel-risav aur plastic waste ke nadiyon-talabon mein girne se hota hai."
+  },
+  {
+   "no": 21,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the names of two countries of Europe located in the Mediterranean region.",
+   "e": "Italy aur Spain (Greece, France bhi)."
+  },
+  {
+   "no": 22,
+   "marks": 2,
+   "type": "short",
+   "q": "Mention four Mineral resources of Assam.\nOR\nMention two plain tribes and two hill tribes of Assam.",
+   "e": "Khanij: petroleum (kachcha tel), prakritik gas, koyla, chuna-patthar. OR: Maidani: Bodo, Mising/Kachari; Pahadi: Karbi, Dimasa (Rabha bhi)."
+  },
+  {
+   "no": 23,
+   "marks": 3,
+   "type": "short",
+   "q": "Write three consequences of global warming.",
+   "e": "(1) Glacier pighalna aur samudr-star badhna; (2) mausam ka badalna: baadh, sukha, tufan; (3) fasal aur jaiv-vividhta par bura asar."
+  },
+  {
+   "no": 24,
+   "marks": 3,
+   "type": "short",
+   "q": "Mention three problems of economic development in Assam.\nOR\nWrite a note on population distribution in Assam.",
+   "e": "Samasyayen: baadh aur kataav, udyog ki kami / pichhdi paridhi, kharab parivahan, bekari, poonji ki kami. OR: Brahmaputra aur Barak ghati mein ghana basaav, pahadi zilon (Karbi Anglong, Dima Hasao) mein kam; kul mila kar asamaan vitaran."
+  },
+  {
+   "no": 25,
+   "marks": 4,
+   "type": "long",
+   "q": "What is meant by \"Resource\"? Mention its basic characteristics with examples.",
+   "e": "Sampada: prakriti ki vah vastu jo manushya ke liye upyogi ho. Visheshta: upyogita, sampada ka sthan-samay ke saath badlav, manushya ki zaroorat; udaharan: jal, khanij, mitti, vayu."
+  },
+  {
+   "no": 26,
+   "marks": 4,
+   "type": "long",
+   "q": "Draw a Sketch-map of Assam and locate there in any two of the following with names: (a) Bio-Technology Park (b) A Bird Sanctuary (c) Largest Tea Garden of Asia\nOR\n(For Blind Candidates Only) Write briefly about agro-based industries of Assam.",
+   "e": "(a) Bio-Technology Park: Guwahati (Amingaon); (b) Bird sanctuary: Deepor Beel (Guwahati) ya Dihing Patkai; (c) Asia ka sabse bada chai-bagan: Hoolungooree (Jorhat, Mariani ke paas), mera anuman hai. Official key se verify karo. Blind option: chai, jute, chawal mill, chini, resham."
+  },
+  {
+   "no": 27,
+   "marks": 5,
+   "type": "long",
+   "q": "Discuss the physical characteristics of Asia.\nOR\nDescribe the distribution and characteristics of the oceans.",
+   "e": "Asia: sabse bada mahadwip; uttar mein Siberia ka maidan, madhya mein Pamir/Himalaya, dakshin mein Deccan, rann-registan; nadiyan Yangtze, Ganga, Indus. OR: Prashant, Atlantic, Hind, Arctic (aur Southern) mahasagar; kul sagar prithvi ka ~71%, khara paani (~35 ppt)."
+  },
+  {
+   "no": 28,
+   "marks": 5,
+   "type": "long",
+   "q": "Discuss the role of agriculture to the economy of Assam.\nOR\nWrite an account on railway transport development in Assam.",
+   "e": "Kheti Assam ki 70% abadi ka sahara, chawal, chai, jute, ganna; udyog ko kachcha maal. OR: Assam mein rail 1881 se Dibru-Sadiya line se shuru, Northeast Frontier Railway ka mukhyalaya Maligaon, ab Guwahati hub; broad gauge badhti hui."
+  },
+  {
+   "no": 29,
+   "marks": 2,
+   "type": "short",
+   "q": "When was UNO established? What is its basic objective?",
+   "e": "UNO 24 October 1945 ko bana. Mukhya lakshya: vishwa shanti aur suraksha banaye rakhna, desho ke beech dosti aur sahyog."
+  },
+  {
+   "no": 30,
+   "marks": 2,
+   "type": "short",
+   "q": "Is a cheque money? Give arguments in favour of your answer.",
+   "e": "Cheque paisa nahin hai, ye ek sadhan (credit instrument) hai. Ise vidhik mudra ki tarah kisi ko svikar karna zaroori nahin; bank mein paisa ho tabhi bhugtaan hota hai."
+  },
+  {
+   "no": 31,
+   "marks": 2,
+   "type": "short",
+   "q": "Which organisation is the publisher of the World Human Development Report? What are the indicators used for calculating Human Development Index?",
+   "e": "UNDP (United Nations Development Programme). Indicators: swasthya (jeevan-ayu), shiksha (school ke varsh) aur jeevan-star (per capita income)."
+  },
+  {
+   "no": 32,
+   "marks": 3,
+   "type": "long",
+   "q": "Describe briefly the structure and functions of the National Human Rights Commission of India.",
+   "e": "NHRC (1993): adhyaksh (Supreme Court ke purv CJI), 4 sadasya. Karya: manav adhikaar ulanghan ki jaanch, jail dauri, jagrukta."
+  },
+  {
+   "no": 33,
+   "marks": 3,
+   "type": "long",
+   "q": "What is NABARD? What are its main functions?\nOR\nWhat is IDBI? When was it established? Mention its two primary functions.",
+   "e": "NABARD: National Bank for Agriculture and Rural Development (1982), kheti aur gramin vikas ko rin; sahkari bank ko madad. OR IDBI: Industrial Development Bank of India, sthapna 1964, karya: udyogon ko lamba rin dena, udyog vikas."
+  },
+  {
+   "no": 34,
+   "marks": 3,
+   "type": "short",
+   "q": "What is NITI Aayog? When was it formed? Who is its chairman?",
+   "e": "NITI = National Institution for Transforming India; Planning Commission ki jagah 1 January 2015 ko bana. Adhyaksh: Pradhan Mantri (Narendra Modi)."
+  },
+  {
+   "no": 35,
+   "marks": 4,
+   "type": "long",
+   "q": "Is India a federal country like that of the USA? Explain.\nOR\nWhy is India called Sovereign Socialist Secular Democratic Republic?",
+   "e": "India ek sanghiya desh hai par USA se alag: ekal nagrikta, majboot kendra (Rajya sabha), rajya ka vishesh sthan. Kendra-rajya adhikar suchi alag. OR Sampoorna prabhutvasampann, samajvadi, dharmnirpeksh, loktantrik, ganrajya: Prastavana ke anusar."
+  }
+ ]
+}

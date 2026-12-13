@@ -39,6 +39,18 @@
      "year": 2025,
      "title": "HSLC 2025",
      "count": 64
+    },
+    {
+     "id": "gs-2021",
+     "year": 2021,
+     "title": "HSLC 2021",
+     "count": 41
+    },
+    {
+     "id": "gs-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 40
     }
    ]
   },
@@ -75,6 +87,30 @@
      "year": 2023,
      "title": "HSLC 2023",
      "count": 56
+    },
+    {
+     "id": "ss-2021",
+     "year": 2021,
+     "title": "HSLC 2021",
+     "count": 35
+    },
+    {
+     "id": "ss-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 35
+    },
+    {
+     "id": "ss-2019",
+     "year": 2019,
+     "title": "HSLC 2019 (scan adhura)",
+     "count": 26
+    },
+    {
+     "id": "ss-2018",
+     "year": 2018,
+     "title": "HSLC 2018 (scan adhura)",
+     "count": 31
     }
    ]
   },

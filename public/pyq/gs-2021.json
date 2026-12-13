@@ -1,0 +1,369 @@
+{
+ "id": "gs-2021",
+ "subject": "General Science",
+ "year": 2021,
+ "title": "SEBA HSLC General Science 2021",
+ "code": "B21-GS (C3)",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A solution turns red litmus blue. Its pH is likely to be",
+   "o": [
+    "1",
+    "4",
+    "5",
+    "10"
+   ],
+   "a": 3,
+   "e": "Red litmus ko blue sirf base karta hai. Base ka pH 7 se zyada hota hai, isliye pH 10."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "An element reacts with oxygen to give a compound with a high melting point. This compound is also soluble in water. The element is likely to be",
+   "o": [
+    "calcium",
+    "carbon",
+    "silicon",
+    "iron"
+   ],
+   "a": 0,
+   "e": "Calcium ionic oxide (CaO) banata hai jiska melting point high hota hai aur jo paani me ghulta hai. Carbon aur silicon ke oxide covalent hote hain, iron ka oxide paani me nahi ghulta."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Using Mendeleev's Periodic Table the formula predicted for the oxide of element 'K' is",
+   "o": [
+    "KO₂",
+    "K₂O",
+    "K₂O₃",
+    "K₂O₂"
+   ],
+   "a": 1,
+   "e": "Mendeleev ke table me K group I ka element hai (valency 1), isliye oxide ka formula K₂O. Question me table nahi chhapa tha, group I maan kar solve kiya hai. Official key se verify karo."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Sphygmomanometer is an instrument which is used to measure the ______ of a man.",
+   "o": [
+    "blood pressure",
+    "O₂ level in the blood",
+    "blood sugar level",
+    "level of urea in the blood"
+   ],
+   "a": 0,
+   "e": "Sphygmomanometer se blood pressure (raktachap) naapte hain."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The growth inhibiting hormone found to be present in plants is",
+   "o": [
+    "auxin",
+    "gibberellin",
+    "cytokinin",
+    "abscisic acid"
+   ],
+   "a": 3,
+   "e": "Abscisic acid growth ko rokta hai (patte murjhana, seed dormancy). Auxin, gibberellin aur cytokinin growth badhate hain."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "When two pea plants, one with yellow and round seeds and the other with green and wrinkled seeds are crossed, the plants of the F₂ generation will be obtained in the ratio of",
+   "o": [
+    "1 : 1",
+    "3 : 1",
+    "9 : 3 : 3 : 1",
+    "1 : 1 : 1 : 1"
+   ],
+   "a": 2,
+   "e": "Yeh dihybrid cross hai (seed colour aur seed shape). F₂ generation me phenotype ratio 9 : 3 : 3 : 1 aata hai."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Where should an object be placed in front of a convex lens to get a real image of the size of the object?",
+   "o": [
+    "At infinity",
+    "At the principal focus of the lens",
+    "At twice of the focal length",
+    "Between the optical center of the lens and its principal focus"
+   ],
+   "a": 2,
+   "e": "Object 2F par rakhne se image bhi 2F par banta hai, real, ulti aur object ke barabar size ki."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The formation of rainbow",
+   "o": [
+    "occurs in the same direction as the Sun",
+    "occurs in the opposite direction as the Sun",
+    "does not depend on the direction of the Sun",
+    "None of the above"
+   ],
+   "a": 1,
+   "e": "Rainbow tab dikhta hai jab Sun observer ke peeche ho. Isliye rainbow Sun ki ulti disha me banta hai."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The SI unit of electric charge is",
+   "o": [
+    "coulomb",
+    "volt",
+    "watt",
+    "joule"
+   ],
+   "a": 0,
+   "e": "Electric charge ka SI unit coulomb (C) hai."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is an example of non-conventional source of energy?",
+   "o": [
+    "Fossil fuels",
+    "Thermal power plants",
+    "Hydropower plants",
+    "Solar energy"
+   ],
+   "a": 3,
+   "e": "Solar energy non-conventional (vaikalpik) source hai. Baaki teeno conventional hain."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "short",
+   "q": "Write the balanced equation for the following chemical reaction:\nHydrogen + Chlorine → Hydrogen chloride",
+   "e": "H₂ + Cl₂ → 2HCl. Dono taraf H ke 2 aur Cl ke 2 atom hain, isliye balanced hai."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "short",
+   "q": "Give an example of a metal which is a poor conductor of heat.",
+   "e": "Lead (Pb) ya mercury (Hg) heat ke kharab conductor hain."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "short",
+   "q": "Draw the structure for the compound butanone.",
+   "e": "Butanone (ketone, 4 carbon) ka structure: CH₃–CO–CH₂–CH₃.\nExpanded form: H₃C–C(=O)–CH₂–CH₃, yaani doosre carbon par C=O (carbonyl) group, bachhe carbon par H."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "short",
+   "q": "What is genetic drift?\nOR\nWhat is variation?",
+   "e": "Genetic drift: kisi chhoti population me sirf sanyog (chance) se kuch genes ki frequency badal jaana, bina natural selection ke.\nOR Variation: ek hi species ke jeevon ke beech paye jaane wale antar (farak), jo reproduction ke dauraan DNA ke copy hone me chhoti galtiyon aur gene ke mel se aate hain."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "short",
+   "q": "What do you mean by least distance of distinct vision?",
+   "e": "Aankh se wo sabse kam doori jahan rakhi vastu bina thakan ke saaf dikhti hai. Normal aankh ke liye yeh lagbhag 25 cm hota hai."
+  },
+  {
+   "no": 16,
+   "marks": 2,
+   "type": "short",
+   "q": "What is a balanced chemical equation? Why should chemical equations be balanced?",
+   "e": "Balanced equation wo hai jisme reaction ke dono taraf har element ke atoms ki sankhya barabar ho. Equation balance isliye karte hain kyunki law of conservation of mass ke anusar reaction me mass na banta hai na nasht hota hai. Udaharan: 2H₂ + O₂ → 2H₂O."
+  },
+  {
+   "no": 17,
+   "marks": 2,
+   "type": "short",
+   "q": "Explain why does an aqueous solution of an acid conduct electricity.",
+   "e": "Acid paani me ghulne par H⁺ (hydrogen/hydronium) ions aur negative ions me tut jata hai. Ye ions charge ko le jaate hain, isliye solution bijli conduct karta hai. Udaharan: HCl → H⁺ + Cl⁻."
+  },
+  {
+   "no": 18,
+   "marks": 2,
+   "type": "short",
+   "q": "With the help of suitable diagrams, describe the food obtaining process of amoeba.\nOR\nWhat are the biological catalysts? What is their function?",
+   "e": "Amoeba me holozoic nutrition hota hai. Amoeba bhojan ke paas pseudopodia (jhoothe paer) nikalkar use gher leta hai aur food vacuole bana leta hai (phagocytosis). Vacuole me enzymes se bhojan pachta hai, pacha hua bhojan cytoplasm me failta hai aur bacha hua kachra shareer ki sataha se bahar nikal diya jata hai. (Diagram: pseudopodia se bhojan ko gherte hue 3-4 steps banao.)\nOR Biological catalysts enzymes hain. Ye jeev ki chemical reactions ki speed badhate hain, khud reaction me khatam nahi hote. Udaharan: amylase starch ko sugar me todta hai."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "Name the respiratory pigment present in our blood and state its function.\nOR\nWhat is ATP? Why it is known as the energy currency for most cellular processes?",
+   "e": "Respiratory pigment haemoglobin hai (RBC me). Ye phephdon se oxygen lekar shareer ke tissues tak pahunchata hai aur kuch CO₂ bhi le jata hai.\nOR ATP (adenosine triphosphate) ek molecule hai jisme energy store hoti hai. Cell ki zyadatar kriyaon (muscle contraction, synthesis, transport) ke liye energy ATP ke phosphate bond todne se turant milti hai, isliye ise energy currency kehte hain."
+  },
+  {
+   "no": 20,
+   "marks": 2,
+   "type": "short",
+   "q": "With a neat labelled diagram, describe a nerve cell.\nOR\nDescribe a reflex arc.",
+   "e": "Nerve cell (neuron) me 3 bhaag hote hain: cell body (cyton) jisme nucleus hota hai, dendrites jo information lete hain aur axon jo information aage bhejta hai (axon terminal par synapse). Impulse dendrite se cell body tak aur axon se agle neuron tak jata hai. (Diagram me dendrite, cell body, nucleus, axon, axon terminal label karo.)\nOR Reflex arc: receptor (e.g. skin) → sensory neuron → spinal cord (relay neuron) → motor neuron → effector (muscle). Isme dimaag shamil nahi hota isliye reaction turant hoti hai, jaise garam cheez se haath hata lena."
+  },
+  {
+   "no": 21,
+   "marks": 2,
+   "type": "short",
+   "q": "How does a unisexual flower differ from a bisexual flower? Give one example each for both the types.\nOR\nGive the names of two agents that help in cross-pollination. How do a seed and a fruit develop?",
+   "e": "Unisexual flower me sirf stamen (nar) ya sirf pistil (maada) hota hai, udaharan papita, kheera. Bisexual flower me stamen aur pistil dono hote hain, udaharan sarson, gudhal (hibiscus).\nOR Cross-pollination ke agent: hawa aur keet (ya paani, janwar). Fertilisation ke baad ovule seed ban jata hai aur ovary phal (fruit) me badal jati hai."
+  },
+  {
+   "no": 22,
+   "marks": 2,
+   "type": "short",
+   "q": "Find the focal length of a convex mirror whose radius of curvature is 30 cm.",
+   "e": "f = R/2 = 30/2 = 15 cm. Convex mirror ka focus peeche hota hai, isliye f = +15 cm."
+  },
+  {
+   "no": 23,
+   "marks": 2,
+   "type": "short",
+   "q": "How much work is done in moving a charge of 5 C across two points having a potential difference of 10 V?",
+   "e": "W = q × V = 5 × 10 = 50 J."
+  },
+  {
+   "no": 24,
+   "marks": 2,
+   "type": "short",
+   "q": "Why do two magnetic lines of force not intersect each other?",
+   "e": "Agar do field lines ek bindu par katti, to us bindu par compass needle ki do disha hoti, jo sambhav nahi. Ek bindu par field ki sirf ek hi disha hoti hai. (Marks margin me kata hua tha, 2 maan liye.)"
+  },
+  {
+   "no": 25,
+   "marks": 2,
+   "type": "short",
+   "q": "Give any two ways in which biodegradable substances would affect the environment.",
+   "e": "1) Ye sadkar badbu aur bimari phailane wale jeevon (disease vectors) ko badhate hain. 2) Sadte samay oxygen ki kami kar sakte hain aur paani ko pradushit karte hain. (Ya: decomposers se mitti me poshak tatva wapas aate hain.)"
+  },
+  {
+   "no": 26,
+   "marks": 2,
+   "type": "short",
+   "q": "State the different trophic levels of a food chain with examples.",
+   "e": "Pehla level: producers (hare paudhe, ghaas). Doosra: primary consumers (herbivore, jaise hiran, tidda). Teesra: secondary consumers (carnivore, jaise saanp, mendhak). Chautha: tertiary consumers (top carnivore, jaise baaz, sher). Udaharan chain: ghaas → tidda → mendhak → saanp → baaz."
+  },
+  {
+   "no": 27,
+   "marks": 3,
+   "type": "short",
+   "q": "A metal compound A reacts with dilute hydrochloric acid to produce a gas which extinguishes a burning candle. Identify the gas produced. If calcium chloride is one of the products formed in the above reaction, then name the metal compound A and write the balanced chemical equation for the reaction.\nOR\nWhat is acid rain? How does it affect our aquatic life?",
+   "e": "Gas carbon dioxide (CO₂) hai. Compound A calcium carbonate (CaCO₃) hai.\nCaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂\nOR Acid rain: jab SO₂ aur NO₂ jaisi gaisen baarish ke paani me ghulti hain to pH 5.6 se kam wali baarish hoti hai. Isse nadi/jheel ka pH girta hai aur machhli jaise jalcharon ki maut ho jati hai."
+  },
+  {
+   "no": 28,
+   "marks": 3,
+   "type": "short",
+   "q": "If about 3 mL of sodium sulphate solution is mixed with about 3 mL of barium chloride solution, a white insoluble substance is produced.\n(a) Write the chemical equation of the above reaction. (1)\n(b) What is the white insoluble substance produced in the above reaction? (1)\n(c) To which type of chemical reaction does it belong? (1)\nOR\nWhat are oxidation and reduction reactions? Explain with examples.",
+   "e": "(a) Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl\n(b) White precipitate barium sulphate (BaSO₄).\n(c) Double displacement reaction (precipitation reaction bhi).\nOR Oxidation: oxygen judna ya hydrogen nikalna (electron kholna). Reduction: oxygen nikalna ya hydrogen judna. Udaharan: CuO + H₂ → Cu + H₂O, yahan CuO reduce hua aur H₂ oxidise hua."
+  },
+  {
+   "no": 29,
+   "marks": 3,
+   "type": "short",
+   "q": "What was the basis of arrangement of elements in Mendeleev's Periodic Table? Besides gallium, what other elements have since been discovered that were left by Mendeleev in his Periodic Table?\nOR\nWhat is the need to classify the elements? Mention the limitations of Newlands' law of octaves.",
+   "e": "Mendeleev ne elements ko unke atomic mass ke badhte kram me aur similar chemical properties (formula of hydrides/oxides) ke hisab se arrange kiya. Gallium ke alawa scandium aur germanium baad me khoje gaye (unhone inhe eka-aluminium, eka-boron, eka-silicon naam diya tha).\nOR Elements ko classify karna isliye zaroori hai ki unka adhyayan aasaan ho. Newlands ki limitations: yeh niyam sirf calcium tak chalta hai, naye elements ke liye jagah nahi thi, aur kai jagah alag gun wale elements ek group me aa gaye (e.g. Co, Ni aur halogens ke saath)."
+  },
+  {
+   "no": 30,
+   "marks": 3,
+   "type": "short",
+   "q": "In the following table, some groups of three elements arranged downwards in order of increasing atomic masses are given. Find out which of these groups form Dobereiner triads.\n\nGroup A / Atomic Mass: N 14.0, P 31.0, As 74.9\nGroup B / Atomic Mass: Ca 40.1, Sr 87.6, Ba 137.3\nGroup C / Atomic Mass: Cl 35.5, Br 79.9, I 126.9",
+   "e": "Triad me beech wale element ka mass baaki do ke average ke lagbhag hota hai.\nA: (14.0 + 74.9)/2 = 44.45, jabki P = 31.0, isliye triad nahi.\nB: (40.1 + 137.3)/2 = 88.7, Sr = 87.6, lagbhag barabar, isliye triad.\nC: (35.5 + 126.9)/2 = 81.2, Br = 79.9, lagbhag barabar, isliye triad.\nAnswer: Group B aur Group C Dobereiner triads hain."
+  },
+  {
+   "no": 31,
+   "marks": 3,
+   "type": "short",
+   "q": "Which is the main thinking part of the brain? How can any smell be detected?\nOR\nHow does leaf movement of the sensitive plants differ from the shoot movement towards light?",
+   "e": "Dimaag ka main sochne wala hissa cerebrum (forebrain) hai. Smell nose ke olfactory receptors pakadte hain, signal sensory nerve se forebrain ke olfactory bulb aur phir cerebrum tak jata hai, jahan smell pehchani jati hai.\nOR Chhuimui (Mimosa) ke patte ka hilna touch par hota hai, ye growth se juda nahi hai, cells me turgor (paani) badalne se hota hai aur dishahin (nastic) hai. Shoot ka light ki taraf mudna phototropism hai, jisme auxin ke karan shoot ki ek taraf zyada growth hoti hai aur disha light ke hisab se tay hoti hai."
+  },
+  {
+   "no": 32,
+   "marks": 3,
+   "type": "short",
+   "q": "What is a placenta? What functions does it perform?\nOR\nWhat is germination? From which part of the seed do the future shoot and root develop? Which part of it stores food?",
+   "e": "Placenta garbhashay ki deewar me bana disc jaisa tantu hai jo maa aur bhrun ko jodta hai. Kaam: maa ke khoon se bhrun ko oxygen aur poshan dena, bhrun ka CO₂ aur kachra maa ke khoon me bhejna.\nOR Germination: beej ka ankur nikalkar naye paudhe me badalna. Embryo ke plumule se shoot aur radicle se root banti hai. Food cotyledon (beejpatra) me store hota hai."
+  },
+  {
+   "no": 33,
+   "marks": 3,
+   "type": "short",
+   "q": "How many pairs of sex chromosomes are contained by the human beings? How is the sex of an offspring determined in human?\nOR\nWhat are acquired and inherited traits? Explain.",
+   "e": "Insaan me kul 23 pair chromosome hote hain, jinme se 1 pair sex chromosome ka hota hai. Mahila me XX, purush me XY. Maa sirf X wala egg deti hai, pita ka sperm X ya Y ho sakta hai. X sperm + egg → ladki (XX), Y sperm + egg → ladka (XY). Isliye bachche ka ling pita ke sperm se tay hota hai.\nOR Acquired traits jeevan kaal me paaye jate hain (jaise kasrat se muscle) aur DNA nahi badalte, isliye agli peedhi me nahi jate. Inherited traits mata-pita ke gene se milte hain (jaise aankh ka rang) aur agli peedhi me jate hain."
+  },
+  {
+   "no": 34,
+   "marks": 3,
+   "type": "long",
+   "q": "What do you mean by an electric circuit? Draw an electric circuit comprising of a cell, an electric bulb, an ammeter and a plug key.\nOR\nState Ohm's law. Draw V-I graph for nichrome wire.",
+   "e": "Electric circuit bijli ke current ka ek continuous band raasta hai. Diagram: cell, plug key, ammeter aur bulb ko series me tar se jodkar closed loop banao (key band hone par current bahega, ammeter series me).\nOR Ohm ka niyam: constant temperature par conductor ke dono sirdon ke beech potential difference V uske current I ke samanupati hota hai, V = IR. Nichrome tar ka V-I graph origin se guzarne wali seedhi line hoti hai (V on x-axis, I on y-axis)."
+  },
+  {
+   "no": 35,
+   "marks": 3,
+   "type": "long",
+   "q": "Two circular coils A and B are placed close to each other. If the current in the coil A is changed, will some current be induced in the coil B? Give reasons.\nOR\nAn electron enters a magnetic field at right angles to it as shown in the figure below. What will be the direction of force acting on the electron? Justify your answer.\n(Figure: magnetic field lines pointing to the right; the electron moves vertically downward.)",
+   "e": "Haan, coil B me current induce hoga. A me current badalne se uske chumbakiya kshetra me parivartan hota hai, to B se guzarne wali magnetic field lines badalti hain aur electromagnetic induction ke karan B me induced current aata hai.\nOR Electron neeche ki taraf ja raha hai, matlab conventional current upar ki taraf. Fleming ke left-hand rule se (field right, current upar) bal page ke andar ki taraf (kagaz ke tal ke lambvat, andar) lagega.",
+   "img": "gs-2021-q35"
+  },
+  {
+   "no": 36,
+   "marks": 3,
+   "type": "long",
+   "q": "A person cannot see nearby objects distinctly but can see distant objects clearly. What could be the defect the person is suffering from? Draw a ray diagram correcting the defect.\nOR\nSunlight is made up of seven colours. To prove this idea by Newton, explain the recombination of the spectrum of white light by drawing a ray diagram.",
+   "e": "Defect hypermetropia (door-drishti dosh) hai, kyunki nazdeek ki cheezen saaf nahi dikhti. Karan: aankh ka lens kam mota ya aankh ka gola chhota hone se nazdeek ki vastu ka image retina ke peeche banta hai. Sudhaar: convex lens ka chashma, jo kiranon ko pehle hi converge karke image retina par laata hai. (Diagram: bina lens ke image retina ke peeche, convex lens ke saath retina par.)\nOR Newton ne pehle prism se safed roshni ke 7 rang (VIBGYOR) banaye, phir ek doosra ulta prism pehle prism ke saath rakha. Doosra prism sabhi rangon ko wapas milakar safed roshni bana deta hai, isse prove hota hai ki sunlight saat rangon ki hai. (Diagram: do prism ulte rakh kar.)"
+  },
+  {
+   "no": 37,
+   "marks": 3,
+   "type": "short",
+   "q": "What is solar cell panel? What are the advantages associated with solar cells?",
+   "e": "Bahut saare solar cells ko jodkar bana panel solar cell panel hai, jo sunlight se seedhe bijli banata hai. Fayde: koi gati wala hissa nahi, rakh rakhaav kam, door-daraaz jagahon par kaam karta hai, pradushan nahi karta. (Silicon jaise semiconductor se bante hain.)"
+  },
+  {
+   "no": 38,
+   "marks": 5,
+   "type": "short",
+   "q": "(a) Define malleability. (1)\n(b) What is allotrope? Write the two allotropes of carbon. (2)\n(c) Explain amphoteric oxides with examples. (2)\nOR\n(a) Which gas is produced when dilute hydrochloric acid is added to a reactive metal? (1)\n(b) Write the chemical equations for the following reactions: (i) Reaction of iron with steam (ii) Reaction of calcium with water (2)\n(c) What happens when zinc is added to a solution of iron(II) sulphate? Write the chemical reaction that takes place. (2)",
+   "e": "(a) Malleability: dhatu ko peet kar patli chadar banane ka gun (e.g. sone ya aluminium ki foil).\n(b) Ek hi element ke alag-alag roop jinke bhautik gun alag par rasayanik gun same hote hain. Carbon ke allotropes: diamond aur graphite (fullerene bhi).\n(c) Wo oxides jo acid aur base dono se react karke salt aur paani dete hain. Udaharan Al₂O₃ aur ZnO. Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O, Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O.\nOR (a) Hydrogen gas.\n(b) (i) 3Fe + 4H₂O(steam) → Fe₃O₄ + 4H₂  (ii) Ca + 2H₂O → Ca(OH)₂ + H₂\n(c) Zinc iron se zyada reactive hai, isliye FeSO₄ se iron ko displace karta hai. Hare rang ka solution rang-heen hota hai aur iron jamta hai. Zn + FeSO₄ → ZnSO₄ + Fe."
+  },
+  {
+   "no": 39,
+   "marks": 5,
+   "type": "short",
+   "q": "(a) Mention two properties of carbon which lead to the huge number of carbon compounds. (1)\n(b) Write the reaction when ethanol is heated with alkaline KMnO₄ solution. Name the product of this reaction. (2)\n(c) Draw the electron dot structures of the following: (i) Propanol (ii) Propyne (2)\nOR\n(a) What are unsaturated carbon compounds? (1)\n(b) A mixture of oxygen and ethyne is burnt for welding of iron. Explain why a mixture of ethyne and air is not used. (2)\n(c) Write the structures of the two structural isomers for butane and give their names. (2)",
+   "e": "(a) Catenation (carbon ke atoms ka aapas me lambi chain/ring banana) aur tetravalency (valency 4).\n(b) CH₃CH₂OH → (alkaline KMnO₄, heat) → CH₃COOH. Product ethanoic acid (acetic acid) hai, kyunki KMnO₄ oxidising agent hai.\n(c) (i) Propanol CH₃CH₂CH₂OH: teen carbon ki chain, har C par H ke shared pairs, aakhri C par O–H. (ii) Propyne CH₃–C≡CH: do C ke beech 3 shared pair (triple bond). (Diagram me dots/crosses se har bond ke shared electron pair dikhao.)\nOR (a) Wo carbon compounds jinme carbon-carbon ke beech double ya triple bond ho (e.g. ethene, ethyne).\n(b) Hawa me bahut nitrogen hoti hai jo combustion me support nahi karti, isse temperature kam hota hai aur welding ke layak itni garmi nahi milti. Oxygen + ethyne me bahut high temperature (~3000 °C) milta hai.\n(c) Butane C₄H₁₀ ke isomers: n-butane CH₃–CH₂–CH₂–CH₃ aur 2-methylpropane (isobutane) CH₃–CH(CH₃)–CH₃."
+  },
+  {
+   "no": 40,
+   "marks": 5,
+   "type": "long",
+   "q": "Why do organisms require food? In what form and where do the food substances that we consume get stored ultimately in our body? What are the different ways in which glucose is oxidized to provide energy in various organisms? (1+1/2+1/2+3 = 5)\nOR\nDraw a neat labelled diagram of a longitudinal section of the human heart and show the course of blood flows through it with arrow marks, and describe the course of blood flow very briefly. State the importance of the valves present in between the auricles and ventricles. (2+2+1 = 5)",
+   "e": "Jeevon ko energy, growth aur toot-phoot ki marammat ke liye food chahiye. Khana aakhir me glucose banta hai jo glycogen ke roop me liver aur muscles me store hota hai. Glucose ke oxidation ke tareeke: (1) aerobic respiration: oxygen ke saath, glucose → CO₂ + H₂O + zyada energy (mitochondria me). (2) anaerobic respiration: oxygen ke bina, jaise yeast me glucose → ethanol + CO₂ + energy. (3) muscle cells me oxygen ki kami par glucose → lactic acid + thodi energy.\nOR Heart ke diagram me 4 chambers (right/left atrium, right/left ventricle), vena cava, pulmonary artery/vein, aorta aur valves label karo. Blood ka raasta: body se deoxygenated blood vena cava → right atrium → right ventricle → pulmonary artery → lungs. Lungs se oxygenated blood pulmonary vein → left atrium → left ventricle → aorta → pure shareer. Atrium aur ventricle ke beech valves blood ko ulti disha me jane se rokte hain (ek hi disha me bahaav)."
+  },
+  {
+   "no": 41,
+   "marks": 5,
+   "type": "long",
+   "q": "A convex mirror used for rear view of a car has a radius of curvature of 2 metre. If a truck is located at 15 metre from this mirror, find the position, nature and size of the image.\nOR\nWe wish to obtain an erect image of an object using a concave mirror of focal length 20 cm. What should be the range of distance of the object from the mirror? What is the nature of the image? Is the image larger or smaller than the object? Draw a ray diagram to show the image formation.",
+   "e": "R = 2 m to f = +1 m, u = −15 m.\n1/v = 1/f − 1/u = 1/1 + 1/15 = 16/15, to v = 15/16 ≈ +0.94 m (mirror ke peeche).\nm = −v/u = −(0.9375)/(−15) = +1/16 ≈ 0.0625.\nImage mirror ke peeche 0.94 m par, virtual, seedha (erect) aur bahut chhota (object ka 1/16 size).\nOR Erect image ke liye object pole aur focus ke beech hona chahiye, yaani doori 0 se 20 cm ke beech (u < 20 cm). Image virtual, erect aur object se bada (enlarged) hoti hai, mirror ke peeche. (Ray diagram: pole aur F ke beech object, parallel ray F se guzarti hui reflect hoti hai aur reflected rays ko peeche badhane par image milti hai.)"
+  }
+ ]
+}
