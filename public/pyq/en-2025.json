@@ -1,0 +1,767 @@
+{
+ "id": "en-2025",
+ "subject": "English",
+ "year": 2025,
+ "title": "SEBA HSLC English 2025",
+ "code": "C1",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Brilliant scientist though he was, Griffin was rather a lawless person.\" Which of the following alternatives expresses the writer's attitude to Griffin? [Hint: Footprints without Feet]\n\nOR\n\nWhen the young lawyer reached New Mullion his \"eager expectations of a sweet and simple countryside was severely disappointed.\" Why? [Hint: The Hack Driver] (Options for the OR part: (a) The streets were muddy and houses looked dull. (b) Small rivers overflowed the streets and houses did not have good paint. (c) The streets were dirty and the shops were painted brown or were bare of any paint. (d) The shops were painted black and the streets were dirty.)",
+   "o": [
+    "accusation",
+    "disappointment",
+    "disapproval",
+    "appreciation"
+   ],
+   "a": 2,
+   "e": "Writer Griffin ko lawless kehta hai, yani uske kaam ko pasand nahi karta: disapproval. OR wale part ka answer (c) hai: Hack Driver mein New Mullion ki streets gandi thi aur shops brown rang ki ya bina paint ki thi. OR wale part ke options text mein diye hain. Official key se verify karo."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the indirect form of the following sentence - My friend said to me, \"Have you had your lunch?\"",
+   "o": [
+    "My friend asked me if I had had my lunch.",
+    "My friend told me if I had my lunch.",
+    "My friend said to me if I have had my lunch.",
+    "My friend asked me if I had my lunch."
+   ],
+   "a": 0,
+   "e": "Yes/no question ka reporting verb 'asked' + 'if' hota hai, aur present perfect 'have had' past perfect 'had had' ban jata hai."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Hey! a tea garden!\" Rajvir cried excitedly. But Pranjol didn't share Rajvir's excitement. Why was it so?",
+   "o": [
+    "Because Pranjol did not like tea gardens.",
+    "Because Pranjol loved the hills.",
+    "Because Pranjol was familiar with the landscape dotted with tea gardens.",
+    "Because Pranjol was annoyed with Rajvir."
+   ],
+   "a": 2,
+   "e": "Pranjol Assam ka tha, isliye tea gardens uske liye naye nahi the."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "On receiving the letter from the postmaster, Lencho did not seem surprised because -",
+   "o": [
+    "he knew everything before hand.",
+    "he was confident of receiving a reply from God.",
+    "he had dreamt about God's reply.",
+    "he knew the postmaster was a good man."
+   ],
+   "a": 1,
+   "e": "Lencho ko God par poora vishwas tha, isliye reply milne par use hairani nahi hui."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "According to the author of \"Coorg\", the people of Coorg are possibly descendents of the ________ or the ________. Choose the correct option to fill in the blanks.",
+   "o": [
+    "Arabs and Greeks",
+    "Arabs and Afghans",
+    "Africans and Greeks",
+    "Africans and Afghans"
+   ],
+   "a": 0,
+   "e": "Lesson ke anusar Coorg ke log shayad Arab ya Greek (Roman/Greek) logon ke vanshaj hain. Official key se verify karo."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the correct tense form and fill in the blank. The train ________ before we reached the station.",
+   "o": [
+    "will have left",
+    "was left",
+    "had left",
+    "has left"
+   ],
+   "a": 2,
+   "e": "Do past actions mein jo pehle hui uske liye past perfect: had left."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Man's goodness is a flame that can be hidden but never extinguished.\" In this line from \"Long Walk to Freedom\", provide a word that has same meaning with the underlined word (extinguished).",
+   "o": [
+    "put out",
+    "suppose",
+    "ignite",
+    "start out"
+   ],
+   "a": 0,
+   "e": "Extinguish = bujhana, yani put out."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What does the boy feel when he loses the ball as mentioned in \"The Ball Poem\"?",
+   "o": [
+    "anxious",
+    "sad",
+    "stressed",
+    "timid"
+   ],
+   "a": 1,
+   "e": "Ball kho jane par bachcha dukhi (sad) hota hai; wo apni pyari cheez ka nuksan mehsoos karta hai. Official key se verify karo."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "How did the junior assistant of the law firm feel when he was sent to serve summons. [Hint: The Hack Driver]\n\nOR\n\nChoose the correct synonym for the underlined word in the following sentence from \"Footprints without Feet\". The bewildered boys had been following a scientist who had just discovered how to make human body transparent. (Options for the OR part: (a) terrified (b) befooled (c) baffled (d) traumatised)",
+   "o": [
+    "He felt sad.",
+    "He found the work unpleasant.",
+    "He felt joyful.",
+    "He used to be anxious."
+   ],
+   "a": 1,
+   "e": "Summons serve karna junior ke liye anchaha kaam tha. OR wale part ka answer (c) baffled hai (bewildered = confused). Pehle part ke liye Official key se verify karo."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Thirty-one minutes,\" Ausable said moodily. \"The appointment was for twelve-thirty. I wish I knew you learned about the report, Max.\" What report was referred to by Ausable? [Hint: The Midnight Visitor]\n\nOR\n\n\"The safe was not going to be hard to open.\" Horace Danby thought so because - (Options for the OR part: (a) He had lived with locks and safes all his life. (b) Horace was familiar with the design of the safe. (c) The owners left the keys behind. (d) Horace would be assisted by the servants.)",
+   "o": [
+    "Report concerning some new missiles",
+    "Report concerning espionage",
+    "Report on Nazi occupation",
+    "Report concerning World Wars"
+   ],
+   "a": 0,
+   "e": "Max ko Ausable ki ek nayi missiles wali report ki khabar mili thi. OR wale part ke liye lagbhag (a) sahi hai (Horace ne zindagi bhar locks aur safes ke saath kaam kiya). Official key se verify karo."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Did you ________ the references from Shakespeare's drama? Fill in the blank.",
+   "o": [
+    "site",
+    "cite",
+    "sited",
+    "cited"
+   ],
+   "a": 1,
+   "e": "'Did you' ke baad verb ka base form aata hai: cite (hawala dena)."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the correct option to fill in the blank: ________ the long run, it is important to listen ________ our instincts before taking a major decision.",
+   "o": [
+    "in, to",
+    "during, for",
+    "in, through",
+    "for, to"
+   ],
+   "a": 0,
+   "e": "Idiom 'in the long run' aur 'listen to'."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "With reference to the chapter \"Tea from Assam\", what do you think is the speaker's tone in the quoted sentence - \"You seem to have done your homework before coming\".",
+   "o": [
+    "casual",
+    "appreciative",
+    "sarcastic",
+    "humorous"
+   ],
+   "a": 2,
+   "e": "Pranjol ka lehja tana marne wala (sarcastic) hai, kyunki wo Rajvir ki tea ke bare mein padhai par vyang karta hai. Official key se verify karo."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the following statements with reference to \"A Tiger in the Zoo\" and choose the correct option - Statement 1 - Ferocious animals like tigers are a threat to the natural and human world. Statement 2 - Zoo animals become quite placid inside their cage.",
+   "o": [
+    "Both Statement 1 and Statement 2 are true.",
+    "Both Statement 1 and Statement 2 are false.",
+    "Statement 1 is true and Statement 2 is false.",
+    "Statement 1 is false and Statement 2 is true."
+   ],
+   "a": 1,
+   "e": "Kavita mein tiger cage mein gusse se tehelta hai (placid nahi), aur wo jungle mein hona chahiye. Dono statements poem ke anusar sahi nahi lagte. Official key se verify karo."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the option that correctly changes the voice of the given sentence: I cooked all the dessert items served yesterday.",
+   "o": [
+    "All the dessert items served yesterday were cooked by me.",
+    "All the dessert items served yesterday were my cooking.",
+    "All the dessert items are cooked by me which were served yesterday.",
+    "All the dessert items cooked by me was served yesterday."
+   ],
+   "a": 0,
+   "e": "Active se passive: object + were cooked + by me."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "According to the poet Leslie Norris, where should the tiger ideally be? [Hint: A Tiger in the Zoo]",
+   "o": [
+    "quietly walking in a cage in the zoo.",
+    "sleeping in a concrete cell in the zoo.",
+    "snarling around the houses at the jungle's edge.",
+    "resting under the sun outside the cage."
+   ],
+   "a": 2,
+   "e": "Poem mein tiger ko jungle ke kinare gharon ke aas-paas ghurrate hue hona chahiye."
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The small boy in \"The Ball Poem\" is experiencing -",
+   "o": [
+    "realisation",
+    "joy",
+    "elation",
+    "gladness"
+   ],
+   "a": 0,
+   "e": "Bachcha zindagi ka sabak, yani nuksan ki realisation, seekh raha hai."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the poem \"Animals\", the poet claims that he can live with -",
+   "o": [
+    "machines",
+    "plants",
+    "friends",
+    "animals"
+   ],
+   "a": 3,
+   "e": "Whitman kehte hain: 'I think I could turn and live with animals'."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Select the correct combination of sentence for the given sentences. He has no strength. He has no intelligence.",
+   "o": [
+    "He has neither strength and no either intelligence.",
+    "He has no strength and either no intelligence.",
+    "He has neither strength nor intelligence.",
+    "He has neither strength and intelligence."
+   ],
+   "a": 2,
+   "e": "Neither ... nor jodi."
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In \"The Tale of Custard, the Dragon,\" how is Custard portrayed before the arrival of the pirates?",
+   "o": [
+    "as a cowardly and timid dragon.",
+    "as a fierce and intimidating dragon.",
+    "as a clumsy and lazy dragon.",
+    "as an intelligent and cunning dragon."
+   ],
+   "a": 0,
+   "e": "Custard sabse darpok tha: 'Custard the dragon wished for a rock to hide'."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Fill in the blank in the following sentence: Lina is ________ careful than her sister.",
+   "o": [
+    "more",
+    "little",
+    "least",
+    "most"
+   ],
+   "a": 0,
+   "e": "Comparison ke liye 'more ... than'."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "mcq",
+   "q": "With reference to \"The Ball Poem\", choose the statement that correctly identifies the underlined words. I would not intrude on him. (I = ?, him = ?)",
+   "o": [
+    "The poet would not intrude on the boy.",
+    "The passerby would not intrude on the boy.",
+    "The boy would not intrude on the poet.",
+    "The speaker would not intrude on the poet."
+   ],
+   "a": 0,
+   "e": "'I' poet hai aur 'him' wo chhota bachcha."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"A plague of locusts would have left more than this.\" Lencho made this remark as his crops were destroyed by -",
+   "o": [
+    "a landslide",
+    "a hailstorm",
+    "a drought",
+    "a flood"
+   ],
+   "a": 1,
+   "e": "Kheton ko ole (hailstorm) ne barbad kiya."
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The ceremonies taking place in the sandstone amphitheatre of Pretoria refer to the celebration of South Africa's first ________ and ________ Government.",
+   "o": [
+    "autocratic and non-racial",
+    "democratic and racial",
+    "democratic and non-racial",
+    "autocratic and racial"
+   ],
+   "a": 2,
+   "e": "Pehli democratic aur non-racial sarkar."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In this sentence from \"A Letter to God\", which literary device is used by the author to describe the field? \"The field was white as if covered with salt.\"",
+   "o": [
+    "Metaphor",
+    "Simile",
+    "Irony",
+    "Pun"
+   ],
+   "a": 1,
+   "e": "'as if' se tulna ki hai: simile."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"I have been reading as much as I could about tea,\" Rajvir said, \"No one really knows who discovered tea but there are many legends.\" While making this statement in 'Tea from Assam' Rajvir suggests that the traditional stories regarding the origin of tea are not ________ till today. Choose the correct option to fill in the gap.",
+   "o": [
+    "documented",
+    "contradicted",
+    "authenticated",
+    "disregarded"
+   ],
+   "a": 2,
+   "e": "Legends ki sachchai ka koi pramaan nahi, yani authenticated nahi. Official key se verify karo."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the poem 'Amanda', what is Amanda's primary desire?",
+   "o": [
+    "to become a mermaid",
+    "to be alone and free",
+    "to become an artist",
+    "to travel around the world"
+   ],
+   "a": 1,
+   "e": "Amanda bar-bar 'I'm freeee' sochti hai; wo akeli aur azad rehna chahti hai."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Why does even the most laidback individual becomes adventurous in Coorg?",
+   "o": [
+    "Because Coorgi people do not welcome laidback persons.",
+    "Because Coorgi culture is adventure friendly.",
+    "Because the environment offers opportunities for adventure sports and activities.",
+    "Because laidback people find it difficult to while away time at Coorg."
+   ],
+   "a": 2,
+   "e": "Coorg mein trekking, rafting jaise adventure ke mauke hain."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Coorgi homes have a tradition of hospitality and they are more than willing to recount numerous tales of valour....\" Which of the following options is closest to the meaning of the underlined part (to recount)?",
+   "o": [
+    "to count",
+    "to narrate",
+    "to renounce",
+    "to prevent"
+   ],
+   "a": 1,
+   "e": "Recount = batana, sunana: narrate."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"There is a languid, emerald sea, where the sole inhabitant is me -.....\" [Hint: Amanda] Choose the correct synonym for the underlined word (languid) -",
+   "o": [
+    "dynamic",
+    "animated",
+    "relaxed",
+    "spirited"
+   ],
+   "a": 2,
+   "e": "Languid = sust, shant: relaxed."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the correct question tag to fill in the blank - He is a teacher ________",
+   "o": [
+    "ain't he?",
+    "wasn't he?",
+    "is he?",
+    "isn't he?"
+   ],
+   "a": 3,
+   "e": "Positive statement ka tag negative: isn't he?"
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the correct option to fill in the blank - All tickets for the cultural night have been ________.",
+   "o": [
+    "sold out",
+    "sold away",
+    "sold up",
+    "sold off"
+   ],
+   "a": 0,
+   "e": "Phrasal verb 'sold out' = sab bik gaye."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Horace Danby never got a chance to work on a new plan after the Shotover Grange episode. Why? Because -\n\nOR\n\n\"And as the light came on Fowler had his first authentic thrill of the day.\" In this sentence from \"The Midnight Visitor\", what thrill is being referred to? (Options for the OR part: (a) A stranger with a pistol stood inside the hotel room. (b) The hotel had arranged for a surprise welcome. (c) Fowler was thrilled to enter the luxurious hotel room. (d) Fowler came to know of a secret shared by Ausable.)",
+   "o": [
+    "He was put behind the bars.",
+    "He was exhausted of all plans.",
+    "He went away to a different place.",
+    "He was upset with his accomplice."
+   ],
+   "a": 0,
+   "e": "Horace pakda gaya aur jail gaya. OR wale part ka answer (a) hai: batti jalne par kamre mein pistol liye ek ajnabi khada tha. OR wale part ke options text mein diye hain."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the two statements with reference to \"Madam Rides the Bus\". Statement I - Valli had many playmates of her age in her neighbourhood. Statement II - Valli gained many new unusual experiences by watching the street.",
+   "o": [
+    "Statement I is True and Statement II is False.",
+    "Statement I is False and Statement II is True.",
+    "Both Statement I and Statement II are True.",
+    "Both Statement I and Statement II are False."
+   ],
+   "a": 1,
+   "e": "Valli ke paas apni umar ke saathi nahi the, wo gali dekh kar naye anubhav leti thi."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The structure they created formed the basis of one of the harshest, more inhumane societies that world has ever known. What does 'structure' refer to in this sentence from \"Long Walk to Freedom\"?",
+   "o": [
+    "the amphitheatre",
+    "apartheid",
+    "the city roads",
+    "government and offices"
+   ],
+   "a": 1,
+   "e": "Structure se matlab apartheid system."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the story \"A Letter to God\", what was the most likely response that the postmaster expected in Lencho's second letter to God?",
+   "o": [
+    "sorrow",
+    "happiness",
+    "gratitude",
+    "indignation"
+   ],
+   "a": 2,
+   "e": "Postmaster ne paise bheje, isliye wo dhanyavaad ki ummeed karta tha. Lekin Lencho ne naraazgi jatayi."
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the literary device used in this line from \"Animals\" - \"I think I could turn and live with animals....\"",
+   "o": [
+    "alliteration",
+    "simile",
+    "assonance",
+    "metaphor"
+   ],
+   "a": 2,
+   "e": "Lines mein 'I think I' ki long 'i' awaaz repeat hoti hai: assonance. Official key se verify karo."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the correct option to complete the sentence. She gave ________ money she had to the beggar.",
+   "o": [
+    "the little",
+    "the few",
+    "much",
+    "many"
+   ],
+   "a": 0,
+   "e": "Money uncountable hai; 'the little' = jo thoda tha wo sab."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Fowler felt let down. Why? [Hint: The Midnight Visitor] Because -\n\nOR\n\n\"Just leave it to me and you will have them within an hour\" - What is the context of this sentence quoted from 'A Question of Trust'? (Options for the OR part: (a) It's about books and Horace's library collection. (b) It's about the kitchen and food. (c) It's about the safe and the jewellery. (d) It's about the woman's cosmetics box.)",
+   "o": [
+    "Fowler did not get good food to eat.",
+    "Fowler realised that the secret agent was not coming to the hotel.",
+    "The secret agent led him to a hotel room which was rather gloomy.",
+    "Fowler could not understand what the secret agent said."
+   ],
+   "a": 2,
+   "e": "Fowler ko Ausable ka kamra aur secret agent ka tareeka umeed se alag laga. OR wale part ka answer (c): safe aur jewellery. Pehle part ke liye Official key se verify karo."
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Shivering with cold he hurried to Drury Lane...\" Which of the following alternatives explain the reason behind the subject's visit to Drury Lane? [Hint: Footprints without Feet]\n\nOR\n\n\"But if I did not think much about Lutkins, the office did. I found them all upset.\" What made the office upset? [Hint: The Hack Driver] (Options for the OR part: (a) Because the speaker didn't bother much about Lutkins although he was paid for it. (b) Because the speaker left Lutkins behind and gave away important papers to him. (c) Because Lutkins was still missing and was supposed to be presented at the court the next day. (d) Because Lutkins had made fun of the office and wasted their time.)",
+   "o": [
+    "He wanted to watch a theatre.",
+    "He wanted to spend some time at a shop.",
+    "He wanted to get some food and clothing.",
+    "He wanted to become invisible"
+   ],
+   "a": 2,
+   "e": "Griffin thand se kaanp raha tha aur use khana aur kapde chahiye the. OR wale part ka answer (c)."
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Passage: \"The house - the only one in the entire valley - sat on the crest of a low hill. From this height one could see the river and the field of ripe corn dotted with the flowers that always promised a good harvest. The only thing the earth needed was a downpour or at least a shower. Throughout the morning Lencho - who knew his fields intimately - had done nothing else but see the sky towards the north-east.\"\n\nChoose the correct antonym for the word 'crest' given in the passage.",
+   "o": [
+    "summit",
+    "ridge",
+    "top",
+    "bottom"
+   ],
+   "a": 3,
+   "e": "Crest = chotti; antonym bottom."
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Passage: \"The house - the only one in the entire valley - sat on the crest of a low hill. From this height one could see the river and the field of ripe corn dotted with the flowers that always promised a good harvest. The only thing the earth needed was a downpour or at least a shower. Throughout the morning Lencho - who knew his fields intimately - had done nothing else but see the sky towards the north-east.\"\n\nWhat did Lencho do throughout the morning?",
+   "o": [
+    "Watched the river",
+    "Watched the sky",
+    "Watched the field",
+    "Watched the valley"
+   ],
+   "a": 1,
+   "e": "Passage ke anusar wo poori subah aasmaan (sky) dekhta raha."
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Passage: Rabindranath Tagore was born in 1861, into one of the foremost families of Bengal. He was the fourteenth child of Debendranath Tagore, who headed the Brahmo Samaj. The family house at Jorasanko in Calcutta was a hive of cultural and intellectual activity. Tagore was educated by private tutors and he first visited Europe in 1878. He started writing at an early age, and his talent was recognised by Bankimchandra Chatterjee, the leading writer of the day. In the 1890s Tagore lived mainly in rural East Bengal, managing family estates. In the early 1900s he was involved in the Swadeshi campaign against the British but he withdrew from it when the movement turned violent. In 1912 he came to England with Gitanjali, an English translation of some of his religious lyrics. It was acclaimed by W.B Yeats and later published by Macmillan, leading directly to his winning the Nobel Prize for Literature in 1913.\n\nArrange the following events from Rabindranath Tagore's life chronologically. (i) He was awarded the Nobel Prize for Literature. (ii) He was born as the fourteenth child of Debendranath Tagore. (iii) He came to England. (iv) He first visited Europe in 1878.",
+   "o": [
+    "(ii), (iv), (iii), (i)",
+    "(iv), (iii), (ii), (i)",
+    "(i), (iii), (ii), (iv)",
+    "(ii), (iii), (iv), (i)"
+   ],
+   "a": 0,
+   "e": "Janm 1861, Europe 1878, England 1912, Nobel 1913."
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Passage: Rabindranath Tagore was born in 1861, into one of the foremost families of Bengal. He was the fourteenth child of Debendranath Tagore, who headed the Brahmo Samaj. The family house at Jorasanko in Calcutta was a hive of cultural and intellectual activity. Tagore was educated by private tutors and he first visited Europe in 1878. He started writing at an early age, and his talent was recognised by Bankimchandra Chatterjee, the leading writer of the day. In the 1890s Tagore lived mainly in rural East Bengal, managing family estates. In the early 1900s he was involved in the Swadeshi campaign against the British but he withdrew from it when the movement turned violent. In 1912 he came to England with Gitanjali, an English translation of some of his religious lyrics. It was acclaimed by W.B Yeats and later published by Macmillan, leading directly to his winning the Nobel Prize for Literature in 1913.\n\nWho was Rabindranath Tagore's contemporary writer in Bengal?",
+   "o": [
+    "Bankimchandra Chatterjee",
+    "Debendranath Tagore",
+    "Mahatma Gandhi",
+    "William Butler Yeats"
+   ],
+   "a": 0,
+   "e": "Passage mein Bankimchandra Chatterjee ko 'leading writer of the day' kaha gaya hai."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Passage: Rabindranath Tagore was born in 1861, into one of the foremost families of Bengal. He was the fourteenth child of Debendranath Tagore, who headed the Brahmo Samaj. The family house at Jorasanko in Calcutta was a hive of cultural and intellectual activity. Tagore was educated by private tutors and he first visited Europe in 1878. He started writing at an early age, and his talent was recognised by Bankimchandra Chatterjee, the leading writer of the day. In the 1890s Tagore lived mainly in rural East Bengal, managing family estates. In the early 1900s he was involved in the Swadeshi campaign against the British but he withdrew from it when the movement turned violent. In 1912 he came to England with Gitanjali, an English translation of some of his religious lyrics. It was acclaimed by W.B Yeats and later published by Macmillan, leading directly to his winning the Nobel Prize for Literature in 1913.\n\nWhy did Rabindranath Tagore withdraw from the Swadeshi movement?",
+   "o": [
+    "Because it had turned violent.",
+    "Because it hampered his writing activities.",
+    "Because he was not a military man.",
+    "Because he wanted to set up a university."
+   ],
+   "a": 0,
+   "e": "Passage: 'withdrew from it when the movement turned violent'."
+  },
+  {
+   "no": 46,
+   "marks": 2,
+   "type": "short",
+   "q": "Give a brief pen-picture of the tea garden as described in \"Tea from Assam\".",
+   "e": "Rajvir aur Pranjol ne train se Assam mein door tak phaile hare-bhare tea gardens dekhe. Chaaye ke paudhe seedhi, barabar qataron mein lage the aur lambe ped chhaya dete the. Mazdoor, khaaskar auratein, tokriyan peeth par latkaye patte tod rahi thi. Door pahaadiyan aur halka kohra tha, aur poora drishya shaant aur sundar tha."
+  },
+  {
+   "no": 47,
+   "marks": 2,
+   "type": "short",
+   "q": "\"I knew that the oppressor must be liberated just as surely as the oppressed.\" Why does Mandela say so in \"Long Walk to Freedom\"?",
+   "e": "Mandela ke anusar jo vyakti doosre ki azaadi cheenta hai wo khud nafrat aur sankeernta ka qaidi hota hai. Oppressor aur oppressed dono ko azaad hona zaroori hai, tabhi sachchi azaadi aur samanata aati hai. Isliye wo kehte hain ki dono ko mukt karna chahiye."
+  },
+  {
+   "no": 48,
+   "marks": 2,
+   "type": "short",
+   "q": "How does the author in \"Coorg\" bring out the unique martial status of the people of Coorg?",
+   "e": "Lekhak batate hain ki Coorg ke log yoddha jaati ke hain aur bina license ke hathiyar rakhne ka adhikar rakhte hain. Coorg regiment bharat ki sabse sammanit regiments mein hai aur Field Marshal Cariappa tatha General Thimayya yahin ke the. Ghar-ghar mein bahaduri ke kisse sunaye jaate hain."
+  },
+  {
+   "no": 49,
+   "marks": 2,
+   "type": "short",
+   "q": "\"These aren't raindrops falling from the sky, they are new coins. The big drops are ten cent pieces, and the little ones are free.\" Examine the irony that was awaiting Lencho as soon as the storm was over.",
+   "e": "Lencho ne samjha ki barish ki boondein sikke hain jo fasal ke liye khushi laayengi. Magar toofan ke saath ole aaye jisse poori fasal barbad ho gayi. Jise wo vardan samajh raha tha wahi tabahi nikli: yehi irony hai."
+  },
+  {
+   "no": 50,
+   "marks": 2,
+   "type": "short",
+   "q": "\"A dime or another ball is worthless\" - Explain. [Hint: The Ball Poem]",
+   "e": "Poet kehta hai ki paise ya doosri ball bachche ka dukh door nahi kar sakti, kyunki wo nuksan ka arth aur zimmedari seekh raha hai. Kho gayi cheez ki jagah koi nahi le sakta; use apne nuksan ko sweekar karna seekhna hai."
+  },
+  {
+   "no": 51,
+   "marks": 2,
+   "type": "short",
+   "q": "Do you consider Custard a brave dragon? Give reasons.",
+   "e": "Haan, Custard antatah bahadur nikla. Pehle wo darpok tha aur sab uska mazaak udate the. Lekin jab pirate aaya to usne bina darey uska muqabla kiya aur use khaa liya. Isse pata chalta hai ki wo zaroorat padne par bahadur tha."
+  },
+  {
+   "no": 52,
+   "marks": 2,
+   "type": "short",
+   "q": "How does Walt Whitman conclude in the poem 'Animals' that animals are superior to humans?",
+   "e": "Whitman kehte hain ki jaanwar shaant aur santusht rehte hain, apni halat par rote nahi, apne paapon ke liye pachhtate nahi, bhagwan ke liye nahi chillate, aur doosron par adhikar jatane ya dhan ke peeche bhagne ki hod mein nahi hote. Isliye wo manushya se behtar hain."
+  },
+  {
+   "no": 53,
+   "marks": 2,
+   "type": "short",
+   "q": "Why does Valli refuse to look out of the window on her way back?",
+   "e": "Wapsi mein Valli ne bahar nahi dekha kyunki bus ki sawari ka uska sapna poora ho chuka tha aur ab wo thaki hui thi aur gaon ke logon ke vyavahar se uska dil dukha tha. Wo bus mein baithe rehkar apni khushi sambhal rahi thi aur bahar ke drishya ko dekhna uske liye ab zaroori nahi tha. Official key se verify karo."
+  },
+  {
+   "no": 54,
+   "marks": 2,
+   "type": "short",
+   "q": "Passage: \"It was a new bus, its outside painted a gleaming white with some green stripes along the sides. Inside, the overhead bars shone like silver. Directly in front of Valli, above the windshield, there was a beautiful clock. The seats were soft and luxurious.\"\n\nDescribe the inside of the bus.",
+   "e": "Bus ke andar overhead bars chandi ki tarah chamak rahe the. Valli ke theek saamne windshield ke upar ek sundar ghadi lagi thi. Seats naram aur aaramdayak thi."
+  },
+  {
+   "no": 55,
+   "marks": 2,
+   "type": "short",
+   "q": "Passage: \"It was a new bus, its outside painted a gleaming white with some green stripes along the sides. Inside, the overhead bars shone like silver. Directly in front of Valli, above the windshield, there was a beautiful clock. The seats were soft and luxurious.\"\n\nGive the opposites of the words 'soft', 'beautiful'.",
+   "e": "soft - hard; beautiful - ugly."
+  },
+  {
+   "no": 56,
+   "marks": 4,
+   "type": "long",
+   "q": "How does Ausable overpower Max's plan by 'inventing the balcony' in \"The Midnight Visitor\"?\n\nOR\n\nProvide a pen picture of \"the charming lady\" in \"A Question of Trust\".",
+   "e": "Ausable ko pata tha ki Max uske kamre mein aakar secret papers lene aayega. Jab Max ne pistol dikhakar use dara diya, Ausable ne kaha ki Fowler ko 'balcony' ke raste kamre mein bheja jayega. Max ko bataya ki kamre mein balcony hai jahan se Fowler jaa sakta hai. Max ne dekha to balcony thi hi nahi (Ausable ne use gadh liya tha), usne use bhrama samajh kar balcony ki taraf dhyaan diya. Ausable ne turant balcony ki taraf se Max ko dhakka de diya. Isliye Max uske jhuthe plan mein phans kar parajit hua. (Mool kahani mein Ausable ne kaha 'Fowler is on the balcony' aur Max ne uski taraf dekha, tabhi Ausable ne use kaabu kar liya.)\n\nOR\n\nCharming lady ek sundar, vinamra mahila thi jo Shotover Grange ki malkin thi. Horace Danby ko usne safe kholne mein madad ka bahana banaya. Dekhne mein achchi aur milansaar thi, magar asal mein wo chor thi jo Horace ko chor banakar uske zariye jewellery nikalwana chahti thi. Usne Horace ko dhokhe se phansa diya aur khud jewellery leke chali gayi."
+  },
+  {
+   "no": 57,
+   "marks": 4,
+   "type": "long",
+   "q": "Narrate in your own words the incidents that occur in the village inn after Griffin's arrival. [Hint: The Midnight Visitor]\n\nOR\n\n\"They're about the only folks in the town that missed seeing you yesterday.\" Who is the speaker? Who is \"you\" in the given sentence? What impression do you have about the speaker from the incidents that involved the person mentioned as 'you'? [Hint: The Hack Driver]",
+   "e": "Note: first alternative mein 'Hint: The Midnight Visitor' diya hai, par Griffin ka sandarbh 'Footprints without Feet' ka hai. Official key se verify karo.\n\nGriffin gaon ke inn mein bandage aur chashme se chehra dhak kar aaya. Usne mez kamra liya aur mez par bahut sa saaman failaya. Malkin Mrs. Hall ko wo rahasyamay laga. Wo kamre mein band rehkar rasayanik prayog karta raha, kisi ko andar nahi aane deta tha. Kiraya na dene par jhagda hua, aur jab logon ne uske kamre ko dekhne ki koshish ki to usne bandage hatate hi kapde utaar diye aur adrishya ho gaya. Gaon waale daar gaye.\n\nOR\n\nSpeaker Mr. Lutkins ke ghar ke paas ka ek sthaniya Fresh (Hack Driver ka hackdriver) hai, aur 'you' wo naya vakeel (young lawyer, narrator) hai jo Lutkins ko summons dene aaya tha. Speaker ek mazakiya aur chalak vyakti lagta hai jo vakeel ko bewakoof banakar uska mazaak udata hai. Official key se verify karo."
+  },
+  {
+   "no": 58,
+   "marks": 5,
+   "type": "long",
+   "q": "Write an essay on any one of the following topics: (a) The Importance of Sports (b) Your favourite tourist destination (c) A visit to a place of historical interest\n\nOR\n\nWrite a story on the basis of the following outline. Give a suitable title. Seema came back from the office - saw the front door of her house was open - flowerpots in the verandah were lying scattered - her dog was barking from inside the house - .",
+   "e": "Model essay (a) The Importance of Sports: Sports health aur anushasan ka aadhar hain. Khelne se sharir majboot hota hai, dimag tez hota hai aur tanav kam hota hai. Team games se sahyog, netritva aur khel bhavna seekhte hain. Padhai ke saath khel vidyarthi ko santulit banata hai. Sarkar aur schools ko khel suvidhayein badhani chahiye. Isliye 'a sound mind in a sound body' ke liye sports zaroori hain.\n\nOR model story - Title: The Faithful Dog. Seema office se lauti to ghar ka darwaza khula tha aur verandah ke gamle bikhre pade the. Uska kutta andar se bhaunk raha tha. Seema dar gayi par himmat kar ke andar gayi. Usne dekha ki ek chor almari ke paas khada tha aur kutte ne use ghere rakha tha. Seema ne shor machaya, padosi aa gaye aur chor pakda gaya. Kutte ki wafadari se ghar bach gaya. Moral: Kutta insaan ka sabse wafadar dost hai.\n\n(Essay ko 150-200 shabdon mein likhein.)"
+  },
+  {
+   "no": 59,
+   "marks": 3,
+   "type": "long",
+   "q": "You are Arshad/Afreen. Write a report for your local English newspaper on the lack of open spaces and playgrounds in your city/town. Highlight the importance of such spaces for the people pointing out the duties and responsibilities of the civic authorities in this regard.\n\nOR\n\nYour school recently conducted a workshop on art and craft. Use the following information to write a report for your school bulletin. Date 15th August, 2024 Wednesday; Time: 9 am onwards; Place: School premises; Chief Guest: Noni Borpujari [Renowned painter/sculptor from Assam]; Events: Welcome speech by School Principal. A workshop was held involving the students in Do It Yourself (DIY) activities in various crafts.",
+   "e": "Model report 1: SHRINKING PLAYGROUNDS IN OUR TOWN - By Arshad, Staff Reporter. Our town is losing open spaces fast as buildings replace playgrounds. Children now play on roads, risking accidents, and elders have no parks for walks. Open spaces keep people healthy, reduce stress and bring community together. Civic authorities must protect existing grounds, set aside land in new colonies, maintain parks, and involve citizens in their upkeep. Prompt action will give our children a healthier future.\n\nOR model report 2: ART AND CRAFT WORKSHOP HELD - By School Correspondent, 15 August 2024. A workshop on art and craft was held on 15th August 2024, Wednesday, from 9 am in the school premises. Renowned painter and sculptor of Assam Noni Borpujari graced it as Chief Guest. The Principal gave the welcome speech. Students took part in Do It Yourself (DIY) activities in various crafts and enjoyed it. The Chief Guest praised their creativity and encouraged them to continue."
+  },
+  {
+   "no": 60,
+   "marks": 3,
+   "type": "long",
+   "q": "Translate the following into the language as per your MIL/IL subject. (a) The youth are the country's future. (b) The Earth revolves round the Sun. (c) Where are you going now?\n\nOR\n\nWrite a substance of the following: Early rising leads to health and happiness. The man who rises late can have little rest in course of the day. Anyone who lies on bed late is compelled to work till a late hour in the evening. He has to go without the evening exercise which is so necessary for his health. Inspite of all his effort his work will not produce as good results as that of the early riser. The reason for this is that he cannot take advantage of the refreshing hours of the morning. Some people say that the quiet hour of midnight is the best time for working. Several great thinkers say that they can write best only when they burn the midnight oil. Yet it is true to say that few men have a clear brain at midnight, when the body needs rest and sleep.",
+   "e": "Translation apni MIL/IL bhasha mein karna hai (language-dependent). Hindi example: (a) yuva desh ka bhavishya hain. (b) prithvi surya ke chaaron or ghoomti hai. (c) tum abhi kahan ja rahe ho?\n\nOR Substance (Title: Early Rising): Early rising gives health and happiness, while late risers get less rest, work late and miss evening exercise and the fresh morning hours, so their work is less effective. Though some prefer working at midnight, few can think clearly then, as the body needs sleep."
+  },
+  {
+   "no": 61,
+   "marks": 2,
+   "type": "short",
+   "q": "Use the correct form of the tense of the verbs given in the brackets. (i) The sun ________ in the east. (rise) (ii) When I met her, she ________ a book. (read)",
+   "e": "(i) rises (universal truth, simple present). (ii) was reading (past continuous, jab main mili wo book padh rahi thi)."
+  },
+  {
+   "no": 62,
+   "marks": 2,
+   "type": "short",
+   "q": "Do as directed for the following: (i) I often go to Mumbai. Mumbai is the commercial capital of India. (Join the sentences using a relative pronoun.) (ii) I went to the market to buy some fruit, but the shopkeeper said that there were no fresh fruits that day. (Rewrite the sentence using direct speech)",
+   "e": "(i) I often go to Mumbai, which is the commercial capital of India.\n(ii) I went to the market to buy some fruit, but the shopkeeper said, \"There are no fresh fruits today.\""
+  },
+  {
+   "no": 63,
+   "marks": 2,
+   "type": "short",
+   "q": "Rewrite the following as directed: (i) Man is mortal. [Make negative without changing the meaning] (ii) Well done! [Make an assertive sentence]",
+   "e": "(i) Man is not immortal. (ii) You have done well. (ya: I am pleased that you did it well.)"
+  }
+ ]
+}

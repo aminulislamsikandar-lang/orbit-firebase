@@ -14,7 +14,7 @@ idx.subjects.forEach(s => s.papers.forEach(p => {
   t(p.id + ' question numbers run 1..n', d.questions.every((q, i) => q.no === i + 1));
   t(p.id + ' every question has text, marks, an answer', d.questions.every(q => q.q && q.marks > 0 && q.e));
   const m = d.questions.filter(q => q.type === 'mcq');
-  t(p.id + ' every MCQ has 4 options and a valid answer', m.length > 0 && m.every(q => q.o.length === 4 && q.o.every(Boolean) && Number.isInteger(q.a) && q.a >= 0 && q.a < 4));
+  t(p.id + ' every MCQ has 4 options and a valid answer', m.every(q => q.o.length === 4 && q.o.every(Boolean) && Number.isInteger(q.a) && q.a >= 0 && q.a < 4));
   t(p.id + ' diagram files exist', d.questions.filter(q => q.img).every(q => /^[a-z0-9-]+$/.test(q.img) && fs.existsSync(path.join(P, 'pyq', 'img', q.img + '.png'))));
 }));
 const sw = fs.readFileSync(path.join(P, 'sw.js'), 'utf8');

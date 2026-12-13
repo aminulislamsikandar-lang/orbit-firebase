@@ -1,0 +1,718 @@
+{
+ "id": "ss-2024",
+ "subject": "Social Science",
+ "year": 2024,
+ "title": "SEBA HSLC Social Science 2024",
+ "code": "C4",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"The United Bengal is a big force, the partition will destroy this big unity.\" Whose quote was this?",
+   "o": [
+    "Secretary of State for India, Hebert Risley",
+    "Lord Curzon",
+    "William Ward",
+    "Lord William Bentinck"
+   ],
+   "a": 0,
+   "e": "Bengal partition (1905) ke time Risley ne kaha tha ki united Bengal ek badi shakti hai, partition se wo bikhar jayegi."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following decisions were announced in the Royal Proclamation of Delhi on 12th December, 1911?\n(i) Reunification of Bengal\n(ii) Shifting of the capital of India from Calcutta to Delhi\n(iii) The capital of Assam was again shifted to Shillong\n(iv) The administration of Assam came under the Chief Commissioner",
+   "o": [
+    "(i), (ii)",
+    "(iii), (iv)",
+    "(i), (ii), (iv)",
+    "(i), (ii), (iii), (iv)"
+   ],
+   "a": 3,
+   "e": "Delhi Durbar 1911 mein Bengal partition radd hua, capital Calcutta se Delhi gayi, aur Assam dobara Chief Commissioner ke under aaya jiski capital Shillong rahi. Isliye sabhi (i)-(iv). Textbook ke hisaab se D, par thoda ambiguous hai. Official key se verify karo."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In which country did Gandhi first apply the technique of 'Satyagraha'?",
+   "o": [
+    "India",
+    "South Africa",
+    "England",
+    "Egypt"
+   ],
+   "a": 1,
+   "e": "Gandhiji ne Satyagraha ka pehla prayog South Africa mein kiya (rang-bhed ke virodh mein)."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Give me blood and I shall give you freedom.\" This famous quote is attributed to which famous Indian leader?",
+   "o": [
+    "Mahatma Gandhi",
+    "Bal Gangadhar Tilak",
+    "Dadabhai Naoroji",
+    "Netaji Subhas Chandra Bose"
+   ],
+   "a": 3,
+   "e": "\"Tum mujhe khoon do, main tumhe azaadi dunga\" Netaji Subhas Chandra Bose ka naara tha (INA)."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "On which date was the 'Direct Action Day' observed?",
+   "o": [
+    "16th August, 1946",
+    "16th October, 1946",
+    "16th July, 1946",
+    "20th February, 1947"
+   ],
+   "a": 0,
+   "e": "Muslim League ne 16 August 1946 ko Direct Action Day manaya, Calcutta mein dange hue."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "When was slavery banned in Assam?",
+   "o": [
+    "In 1829",
+    "In 1843",
+    "In 1856",
+    "In 1870"
+   ],
+   "a": 1,
+   "e": "Assam mein dasa-pratha 1843 mein pratibandhit hui."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The peasant revolt which took place in the year 1861 is",
+   "o": [
+    "Peasant Revolt of Rangia",
+    "Peasant Revolt of Lachima",
+    "Peasant Revolt of Patharughat",
+    "Phulaguri Dhawa"
+   ],
+   "a": 3,
+   "e": "Phulaguri Dhawa 1861 mein hua. Rangia 1893, Lachima 1894, Patharughat 1894."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who led the revolt of the ethnic tribes of North Cachar in 1881?",
+   "o": [
+    "Veer Tikendrajit",
+    "Sambhudhan Phonglosa",
+    "Ukiang Nongbah",
+    "Raja Kulachandra"
+   ],
+   "a": 1,
+   "e": "1881 mein North Cachar ke Zeme Naga/Dimasa vidroh ka netritva Sambhudhan Phonglosa ne kiya."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Assam Chatra Sanmilan was formed in the year",
+   "o": [
+    "1916",
+    "1917",
+    "1918",
+    "1920"
+   ],
+   "a": 0,
+   "e": "Assam Chatra Sanmilan 1916 mein Nagaon mein bana."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Where was the first medical college of North-East India established?",
+   "o": [
+    "In Guwahati",
+    "In Silchar",
+    "In Jorhat",
+    "In Dibrugarh"
+   ],
+   "a": 3,
+   "e": "Assam Medical College, Dibrugarh (1947) NE India ka pehla medical college hai."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the litterateurs mentioned below are known as 'Trimurti' of Jonaki Age?\n(i) Gunabhiram Barua\n(ii) Hemchandra Goswami\n(iii) Lakshminath Bezbarua\n(iv) Chandra Kumar Agarwala",
+   "o": [
+    "(i), (ii), (iii)",
+    "(ii), (iii), (iv)",
+    "(i), (iii), (iv)",
+    "(i), (ii), (iv)"
+   ],
+   "a": 1,
+   "e": "Jonaki yug ke Trimurti: Chandra Kumar Agarwala, Lakshminath Bezbarua aur Hemchandra Goswami."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who wrote the 'Rajatarangini'?",
+   "o": [
+    "Kautilya",
+    "Aryabhatta",
+    "Kalhana",
+    "Patanjali"
+   ],
+   "a": 2,
+   "e": "Rajatarangini (Kashmir ka itihas) Kalhana ne likhi."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "To which ethnic group does the Khasi tribe of Meghalaya belong?",
+   "o": [
+    "The Negrito group",
+    "The Austric group",
+    "The Dravidian group",
+    "The Mongoloid group"
+   ],
+   "a": 1,
+   "e": "Khasi janjati Austric (Austro-Asiatic) samuh ki hai."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "'Chapchar Kut' is a traditional festival of which state?",
+   "o": [
+    "Manipur",
+    "Tripura",
+    "Mizoram",
+    "Meghalaya"
+   ],
+   "a": 2,
+   "e": "Chapchar Kut Mizoram ka vasant (bamboo kaatne ke baad ka) tyohaar hai."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who first introduced prose literature in Assamese?",
+   "o": [
+    "Bhattadeva",
+    "Sankardeva",
+    "Madhab Kandali",
+    "Ananta Kandali"
+   ],
+   "a": 0,
+   "e": "Bhattadeva ne Katha Bhagawat aur Katha Gita se Assamese gadya sahitya shuru kiya."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is non-renewable resource?",
+   "o": [
+    "Crop",
+    "Mineral oil",
+    "Water",
+    "Forest"
+   ],
+   "a": 1,
+   "e": "Mineral oil khatam hone wala (non-renewable) sansadhan hai; baaki renewable hain."
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is not included in tertiary occupation?",
+   "o": [
+    "Transport",
+    "Communication",
+    "Mineral resource collection",
+    "Tourism"
+   ],
+   "a": 2,
+   "e": "Khanij sansadhan ikatha karna primary activity hai; baaki service (tertiary) hain."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following animals is about to be extinct?",
+   "o": [
+    "One-horned Rhino",
+    "Gayal (Mithun)",
+    "Greater Adjutant Stork",
+    "Elephant"
+   ],
+   "a": 0,
+   "e": "Assam ka ek-singh wala gainda lupt-praay (endangered/vulnerable) jeev maana jaata hai. Greater Adjutant Stork bhi endangered hai, isliye thoda ambiguous. Official key se verify karo."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is not an example of greenhouse gas?",
+   "o": [
+    "Carbon dioxide",
+    "Methane",
+    "Nitrous oxide",
+    "Oxygen"
+   ],
+   "a": 3,
+   "e": "CO2, methane aur nitrous oxide greenhouse gas hain; oxygen nahi."
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "An example of local environmental problem is",
+   "o": [
+    "rise of sea level",
+    "flood problem of Brahmaputra Valley",
+    "limited land pollution caused by a small-scale industry",
+    "problem of desertification in North America continent"
+   ],
+   "a": 2,
+   "e": "Chhote udyog se hone wala seemit bhumi pradushan sthaniya samasya hai; baaki kshetriya/vaishvik hain."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which is the largest country in the world in terms of land area?",
+   "o": [
+    "Australia",
+    "Canada",
+    "Russia",
+    "China"
+   ],
+   "a": 2,
+   "e": "Kshetrafal mein Russia sabse bada desh hai."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which sea has separated the continents of Asia and Africa?",
+   "o": [
+    "Mediterranean Sea",
+    "Red Sea",
+    "Caspian Sea",
+    "Arabian Sea"
+   ],
+   "a": 1,
+   "e": "Red Sea (Lohit Sagar) Asia aur Africa ko alag karta hai."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "mcq",
+   "q": "'Cairo' is the capital of which country?",
+   "o": [
+    "Israel",
+    "Egypt",
+    "Japan",
+    "Ukraine"
+   ],
+   "a": 1,
+   "e": "Cairo Egypt ki rajdhani hai."
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "mcq",
+   "q": "As per the Census of India, 2011, what was the percentage of literacy rate in Assam?",
+   "o": [
+    "63.25%",
+    "72.19%",
+    "87.10%",
+    "85.90%"
+   ],
+   "a": 1,
+   "e": "2011 mein Assam ki saksharta dar 72.19% thi."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "mcq",
+   "q": "As per the 2011 Census report, the first class towns of Assam having the highest to gradually less population are",
+   "o": [
+    "Guwahati → Silchar → Dibrugarh → Jorhat",
+    "Guwahati → Silchar → Jorhat → Dibrugarh",
+    "Guwahati → Silchar → Dibrugarh → Nagaon",
+    "Guwahati → Dibrugarh → Silchar → Jorhat"
+   ],
+   "a": 2,
+   "e": "2011 census: Guwahati (~9.6 lakh), Silchar (~1.73 lakh), Dibrugarh (~1.54 lakh), Nagaon (~1.48 lakh), Jorhat (~1.26 lakh). Pehle chaar sheher C wala order dete hain. Options A bhi order mein sahi lagta hai par Nagaon chhoot jaata hai, isliye thoda ambiguous. Official key se verify karo."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The first, second and third largest tribes of Assam on the basis of population size are gradually",
+   "o": [
+    "The Mishings → The Bodos → The Karbis",
+    "The Bodos → The Mishings → The Karbis",
+    "The Karbis → The Mishings → The Bodos",
+    "The Bodos → The Karbis → The Mishings"
+   ],
+   "a": 1,
+   "e": "Assam mein janjatiyon ka kram: Bodo, Mishing, Karbi."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The longest National Highway in Assam is",
+   "o": [
+    "National Highway 31",
+    "National Highway 37",
+    "National Highway 52",
+    "National Highway 54"
+   ],
+   "a": 1,
+   "e": "Purane numbering mein NH-37 (Dhubri se Sadiya tak) Assam ka sabse lamba rajmarg hai."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which is the largest agro-based industry in Assam?",
+   "o": [
+    "Rubber industry",
+    "Silk industry",
+    "Paper industry",
+    "Tea industry"
+   ],
+   "a": 3,
+   "e": "Assam ka sabse bada krishi-aadharit udyog chai udyog hai."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following persons was member of the Drafting Committee of the Constitution of India?",
+   "o": [
+    "Dr. Rajendra Prasad",
+    "Dr. Sachchidananda Sinha",
+    "Syed Muhammad Sadulla",
+    "Gopinath Bordoloi"
+   ],
+   "a": 2,
+   "e": "Drafting Committee mein Dr. Ambedkar (chairman), N. Gopalaswami Ayyangar, A.K. Ayyar, K.M. Munshi, Syed Muhammad Saadulla, B.L. Mitter/N. Madhav Rao, D.P. Khaitan/T.T. Krishnamachari the."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Find out the feature(s) of the federal system of India from the alternatives given below:\n(i) Provision of separate constitution for the constituent states\n(ii) Dual citizenship",
+   "o": [
+    "Only (i) is correct",
+    "Only (ii) is correct",
+    "Both (i) and (ii) are correct",
+    "Both (i) and (ii) are incorrect"
+   ],
+   "a": 3,
+   "e": "India mein poore desh ke liye ek hi Samvidhan aur ek hi (single) naagrikta hai. Dono vishesh America jaise sangh mein hote hain, India mein nahi."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "mcq",
+   "q": "On which date is the 'UN Day' celebrated?",
+   "o": [
+    "24th August",
+    "24th October",
+    "21st June",
+    "5th September"
+   ],
+   "a": 1,
+   "e": "UN Charter 24 October 1945 ko lagu hua, isliye UN Day 24 October ko."
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "mcq",
+   "q": "How many member states are there in the UNO at present?",
+   "o": [
+    "183",
+    "193",
+    "200",
+    "173"
+   ],
+   "a": 1,
+   "e": "UN ke 193 sadasya desh hain."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who is the present Secretary General of the UNO?",
+   "o": [
+    "Trygve Halvdan Lie",
+    "Antonio Guterres",
+    "Kofi Annan",
+    "Ban Ki-moon"
+   ],
+   "a": 1,
+   "e": "Antonio Guterres (2017 se) UN ke Mahasachiv hain."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In perspective of International Organizations and their Headquarters, find out the variance.",
+   "o": [
+    "North Atlantic Treaty Organization (NATO) - Brussels",
+    "International Cricket Council - New Delhi",
+    "South Asian Association for Regional Cooperation (SAARC) - Kathmandu",
+    "United Nations Organization - New York"
+   ],
+   "a": 1,
+   "e": "ICC ka mukhyalaya Dubai mein hai, New Delhi mein nahi. Baaki jodiyan sahi hain."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "mcq",
+   "q": "On the recommendation of which one of the following organs of the UNO does the General Assembly appoint the Secretary General?",
+   "o": [
+    "International Court of Justice",
+    "Economic and Social Council",
+    "Trusteeship Council",
+    "Security Council"
+   ],
+   "a": 3,
+   "e": "Mahasabha Mahasachiv ko Suraksha Parishad ki sifarish par niyukt karti hai."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following alternatives are characteristics of money?\n(i) General acceptability\n(ii) Homogeneity\n(iii) Liquidity\n(iv) Stability of value",
+   "o": [
+    "(i), (ii), (iv)",
+    "(ii), (iii), (iv)",
+    "(i), (iii), (iv)",
+    "(i), (ii), (iii), (iv)"
+   ],
+   "a": 3,
+   "e": "Mudra ki visheshtayein: samanya svikaryata, ekroopta (homogeneity), taralta (liquidity), mulya ki sthirta, tikaupan, vahan-yogyata aadi. Chaaron sahi."
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify two primary functions of money from the alternatives given below:\n(i) Money is medium of exchange.\n(ii) Money acts as a standard of measurement of values of goods and services.\n(iii) Money acts as a standard of deferred payments.\n(iv) Money functions as the store of value.",
+   "o": [
+    "(i) and (ii)",
+    "(i) and (iii)",
+    "(iii) and (iv)",
+    "(ii) and (iv)"
+   ],
+   "a": 0,
+   "e": "Mudra ke primary (mukhya) karya: vinimay ka madhyam aur mulya ka mapak. Deferred payment aur store of value secondary/contingent karya hain."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The name of the Central Bank of India is",
+   "o": [
+    "State Bank of India",
+    "Bank of Hindustan",
+    "Reserve Bank of India",
+    "United Bank of India"
+   ],
+   "a": 2,
+   "e": "Bharat ka kendriya bank Reserve Bank of India (RBI) hai."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is not a function of commercial banks?",
+   "o": [
+    "The commercial bank mobilises savings.",
+    "The commercial banks offer loans.",
+    "The commercial banks can create credit money.",
+    "The commercial bank issues paper currency."
+   ],
+   "a": 3,
+   "e": "Kagzi mudra (note) RBI jaari karta hai, vanijyik bank nahi."
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Where is the Headquarters of NABARD situated?",
+   "o": [
+    "In Kolkata",
+    "In Mumbai",
+    "In Chennai",
+    "In New Delhi"
+   ],
+   "a": 1,
+   "e": "NABARD ka mukhyalaya Mumbai mein hai."
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The period covered by the First Five-Year Plan in India is",
+   "o": [
+    "1st April, 1951—31st March, 1956",
+    "1st April, 1950—31st March, 1955",
+    "1st April, 1956—31st March, 1961",
+    "1st April, 1961—31st March, 1966"
+   ],
+   "a": 0,
+   "e": "Pehli panchvarshik yojana 1951-52 se 1955-56 (1 April 1951 - 31 March 1956)."
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who is the Chairman of the NITI Aayog, which was formed in 2015?",
+   "o": [
+    "The President of India",
+    "The Prime Minister of India",
+    "The Governor of the Reserve Bank of India",
+    "The Vice-President of India"
+   ],
+   "a": 1,
+   "e": "NITI Aayog ke adhyaksh Pradhan Mantri hote hain."
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The act of lessening of the degree of state control in the economic system of a country is called",
+   "o": [
+    "Financial inclusion",
+    "Privatisation",
+    "Liberalisation",
+    "Globalisation"
+   ],
+   "a": 2,
+   "e": "Arthik vyavastha par sarkari niyantran kam karna udarikaran (liberalisation) hai."
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Privatisation means",
+   "o": [
+    "the policy of opening up of the government sector units to the private sector",
+    "the integration of the economy of a nation with the economies of the rest of the world",
+    "the lessening of the degree of state control in the economic system of a country",
+    "a process in which the benefits of economic growth and development are ensured to each and every section of people in the society"
+   ],
+   "a": 0,
+   "e": "Nijikaran ka arth sarkari kshetra ki ikaaiyon ko nijee kshetra ke liye kholna hai."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "mcq",
+   "q": "By dividing national income by the total population of a country, we get",
+   "o": [
+    "per capita income",
+    "Human Development Index",
+    "Life expectancy",
+    "Gross Domestic Product (GDP)"
+   ],
+   "a": 0,
+   "e": "Rashtriya aay / jansankhya = prati vyakti aay (per capita income)."
+  },
+  {
+   "no": 46,
+   "marks": 4,
+   "type": "short",
+   "q": "Briefly describe four contributions of Swadeshi Movement.",
+   "e": "1) Videshi vastuon ka bahishkar hua aur swadeshi (desi) udyog, mill, bank aur bima company ko badhava mila. 2) Rashtriya shiksha ko protsahan mila (National Council of Education, Bengal National College). 3) Rashtriya chetna aur ekta badhi, Congress mein garam dal ka uday hua (Lal-Bal-Pal). 4) Bhasha, sahitya, kala aur sangeet ko prerna mili (Tagore ke swadeshi geet, Amar Sonar Bangla). Is andolan ne aage ke Asahyog aur Civil Disobedience andolan ke liye bhoomi taiyar ki."
+  },
+  {
+   "no": 47,
+   "marks": 4,
+   "type": "long",
+   "q": "Give a brief description of Quit India Movement. Why is this movement called the August Revolution? (3+1=4)\nOR\nWhat were the main provisions of the Indian Independence Act, 1947?",
+   "e": "Quit India: Cripps Mission ki asafalta ke baad Congress ne 8 August 1942 ko Bombay (Gowalia Tank) mein 'Bharat Chhodo' prastav paas kiya. Gandhiji ne 'Do or Die' (Karo ya Maro) ka naara diya. 9 August ko bade netaa giraftar hue; janta ne hartal, juloos, railway/telegraph todna jaise karya kiye. Assam mein Kanaklata Barua jaise shahid hue. Sarkar ne bhaari daman kiya. August mein shuru hone ke karan ise August Kranti kehte hain.\nOR (Independence Act 1947): 1) 15 August 1947 ko Bharat aur Pakistan do swatantra dominion bane. 2) Dono ke liye alag Constituent Assembly; jab tak naya Samvidhan nahi, 1935 ke Act se kaam. 3) Riyasaton (princely states) ko Bharat ya Pakistan mein milne ya swatantra rehne ka vikalp mila; British paramountcy khatam. 4) Bengal aur Punjab ka batwara. 5) Dono dominion mein Governor-General ki niyukti; British Crown ka Secretary of State ka pad khatam."
+  },
+  {
+   "no": 48,
+   "marks": 4,
+   "type": "short",
+   "q": "Discuss the role of Maniram Dewan in the revolt of 1857-58 in Assam.",
+   "e": "Maniram Dewan (Maniram Dutta Barua) Assam ke pehle chaye-baagan malik the aur Ahom rajya ke purane Dewan. British ne Ahom rajya chheena aur unki jagir/zamin ki shikayat nahin suni, isliye wo naraz the. 1857 ke vidroh mein unhone Kandarpeswar Singha ko phir se Ahom raja banane ki yojana banayi aur Piyali Barua, Kamala Khan Gohain aadi ke saath gupt sandesh bheje. Yojana pakdi gayi; Maniram aur Piyali Barua ko giraftar kiya gaya aur February 1858 mein Jorhat mein phansi di gayi. Isse Assam mein British virodhi chetna badhi."
+  },
+  {
+   "no": 49,
+   "marks": 5,
+   "type": "long",
+   "q": "Discuss the role and activities of Asomiya Bhasa Unnati Sadhini Sabha.\nOR\nGive an account on the role of Assam in the Civil Disobedience Movement.",
+   "e": "Asomiya Bhasa Unnati Sadhini Sabha (1888, Kolkata) ki sthapna Assamese chhatron (Lakshminath Bezbarua, Hemchandra Goswami, Chandra Kumar Agarwala aadi) ne ki. Uddeshya: Assamese bhasha aur sahitya ka vikas. Karya: 'Jonaki' patrika ka prakashan (1889), Assamese bhasha ko pratishtha dilana, Assamese vyakaran/shabdkosh/granth ko badhava dena, sahitya sabha ka aayojan aur Assamese ko Bengali ki boli bataye jaane ke virodh mein tark dena. Isne Asomiya jaati aur bhasha ko navjaagran diya.\nOR (Assam in Civil Disobedience): 1930 mein Assam mein Gopinath Bordoloi, Tarun Ram Phukan aadi ke netritva mein namak satyagraha ki jagah Sylhet/Guwahati mein andolan hua. Videshi vastuon ka bahishkar, Sylhet se namak banana, 'Cheng' ('Mukti') Sangh, chhatron-mahilaon ki bhagidari, kar na dene (no-tax) ka abhiyan, sabhaon par lathi-charge, giraftariyan aur jail hui. Mahilayen bhi aage aayin (Kanaklata aadi). Is andolan se Assam mein rashtriya chetna mazboot hui."
+  },
+  {
+   "no": 50,
+   "marks": 3,
+   "type": "short",
+   "q": "Write briefly on the culture of Yoga in India.\nOR\nWrite briefly on the heritage of paintings in Assam.",
+   "e": "Yoga: Yoga ek prachin Bharatiya vidya hai jo sharir, man aur aatma ko jodti hai. Maharshi Patanjali ne 'Yoga Sutra' mein ashtanga yoga (yam, niyam, aasan, pranayam, pratyahar, dharana, dhyan, samadhi) bataya. Aasan, pranayam aur dhyan se swasthya, ekagrata aur shanti milti hai. Aaj 21 June ko vishwa Yoga Diwas manaya jaata hai.\nOR (Assam ki chitrakala): Assam ki chitrakala bahut purani hai. Hastividyarnava (haathi ka chitra-granth), Chitra Bhagawata, Sankardeva dwara Vrindavani Vastra ki kala, sanchi-pat (sanchipat) ki pandulipiyon mein chitra, Ahom kaal ke chitra aur mandir/satra ki deewar chitrakala prasiddh hain. Rang manuh/haital aur hingul se banaye jaate the."
+  },
+  {
+   "no": 51,
+   "marks": 4,
+   "type": "short",
+   "q": "What is meant by 'Resource'? Mention its main characteristics. (1+3=4)",
+   "e": "Resource (sansadhan): prakriti ya manav dwara nirmit koi bhi vastu jo manav ki avashyakta poori karne ke kaam aaye aur jo taknik se upyogi, arthik roop se vyavahaarik aur sanskritik roop se svikaarya ho. Visheshtayein: 1) Upyogita (utility). 2) Sansadhan sthir nahi hote, gyaan/taknik se badalte hain (kal-sapeksh). 3) Sansadhan sheeghra kam ho sakte hain, atah sanrakshan zaroori. 4) Alag-alag jagah par asamaan vitaran aur alag upyog."
+  },
+  {
+   "no": 52,
+   "marks": 4,
+   "type": "short",
+   "q": "What is meant by land pollution? Briefly describe the causes of land pollution. (1+3=4)",
+   "e": "Land pollution: mitti/bhumi mein hanikarak padarth milne se uski gunvatta ghat jana. Karan: 1) Udyogon ka kachra, ras (chemicals) aur vishaile apshisht. 2) Krishi mein ati rasayanik khaad aur keetnashak. 3) Plastic aur gharelu kachra ka fenkna. 4) Khanan aur vanon ki katai se mitti ka kataav aur kachra ka dher."
+  },
+  {
+   "no": 53,
+   "marks": 5,
+   "type": "long",
+   "q": "Describe how the condition of the earth was in the early days according to the Continental Drift Theory.\nOR\nDiscuss the physical characteristics of the continent of Asia.",
+   "e": "Wegener ke Continental Drift Siddhant (1912) ke anusaar karodon varsh pehle saari bhoomi ek vishal mahadweep Pangaea mein thi, jise Panthalassa mahasagar ghera tha. Pangaea ke do bhaag the: uttar mein Laurasia (Angara land) aur dakshin mein Gondwanaland, beech mein Tethys Sagar. Baad mein (Carboniferous se) Pangaea tootne laga aur bhaag dheere-dheere khiskne lage, jisse aaj ke mahadweep aur mahasagar bane. Praman: mahadweepon ke kinaron ka jigsaw-jaisa jodna, ek jaise jeevashm aur chattan.\nOR (Asia ki bhautik visheshtayein): Asia sabse bada mahadweep hai. Uttar mein Arctic, purv mein Prashant, dakshin mein Hind mahasagar. Pramukh bhaag: uttari maidan (Siberia), madhya ke parvat aur pathar (Himalaya, Pamir, Tibet ka pathar), dakshini pathar (Deccan, Arab), nadi ghatiyan (Yangtze, Ganga, Indus, Brahmaputra) aur dwip. Mount Everest sabse unchi chotee aur Dead Sea sabse nichla sthal hai."
+  },
+  {
+   "no": 54,
+   "marks": 5,
+   "type": "short",
+   "q": "Mention five major causes which are regarded as hindrance to the development of transport system of Assam.\nOR\nWhat are the causes responsible for degradation of the natural resources of Assam?",
+   "e": "Parivahan mein badha: 1) Har saal baadh aur bhu-sakhalan se sadak/rail ko nuksan. 2) Brahmaputra aur Barak ki chaudi nadiyon par pul ka abhav. 3) Pahadi aur jangli ilaake, kathin bhugol. 4) Poonji ki kami aur sadkon ka rakh-rakhav kam. 5) Bhaarat ke baaki hisse se sankari 'Siliguri corridor' se judaav, pada paas ke deshon se simit sambandh.\nOR (sansadhan avkshay): ati-ghanatva se jangalon ki katai, khanan, baadh se mitti ka kataav, jansankhya vriddhi, avaidh vyapaar, vanya jeevon ka shikar, rasayanik khaad ka ati prayog aur pradushan."
+  },
+  {
+   "no": 55,
+   "marks": 4,
+   "type": "long",
+   "q": "Draw a sketch map of Assam and locate therein any two of the following with names. (2+2=4)\n(a) Software Technology Park\n(b) A national park\n(c) The least populous district in Assam as per the Census of India, 2011\nOR\n(For Blind Candidates Only) Briefly discuss the causes of the growth of population in Assam.",
+   "e": "Map answer: Assam ka rekha-chitra banakar koi do dikhao: (a) Software Technology Park: Guwahati (Kamrup Metro). (b) National park: Kaziranga (Golaghat/Nagaon/Sonitpur) ya Manas, Nameri, Orang, Dibru-Saikhowa mein se koi ek. (c) Sabse kam jansankhya wala zila (Census 2011): Dima Hasao (Haflong).\nBlind candidates ke liye OR: Assam mein jansankhya vriddhi ke karan: uchch janm dar aur kam mrityu dar, bahar se (Bangladesh, Nepal, anya rajya) aaye pravasi, chai bagan mazdooron ka aagman, krishi ke liye upjau bhoomi, swasthya sevaon mein sudhar aur kuch samajik kaaran jaise shiksha ki kami."
+  },
+  {
+   "no": 56,
+   "marks": 3,
+   "type": "short",
+   "q": "What is meant by Federal State? In which country in the world was the federal system introduced first? (2+1=3)\nOR\nWrite three main differences between the parliamentary democratic system of India and that of England.",
+   "e": "Federal state: aisa rajya jahan shakti kendra aur ikaaiyon (rajyon) mein baant di jaati hai aur dono apne kshetra mein swatantra hote hain; likhit Samvidhan aur swatantra nyayapalika hoti hai. Sabse pehle United States of America (1787) mein sangh pranali shuru hui.\nOR (India vs England): 1) India mein likhit Samvidhan hai, England mein mukhya roop se anlikhit (parampara). 2) India mein Rashtrapati nirvachit hota hai, England mein raja/rani vanshanugat hote hain. 3) India mein sangh vyavastha aur nyayik samiksha hai, England mein Sansad sarvopari (unitary)."
+  }
+ ]
+}

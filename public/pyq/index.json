@@ -9,6 +9,12 @@
      "year": 2025,
      "title": "HSLC 2025",
      "count": 61
+    },
+    {
+     "id": "gm-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 38
     }
    ]
   },
@@ -21,6 +27,48 @@
      "year": 2025,
      "title": "HSLC 2025",
      "count": 64
+    }
+   ]
+  },
+  {
+   "id": "asm",
+   "name": "Assamese MIL",
+   "papers": [
+    {
+     "id": "asm-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 50
+    }
+   ]
+  },
+  {
+   "id": "en",
+   "name": "English",
+   "papers": [
+    {
+     "id": "en-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 63
+    },
+    {
+     "id": "en-2024",
+     "year": 2024,
+     "title": "HSLC 2024",
+     "count": 63
+    }
+   ]
+  },
+  {
+   "id": "ss",
+   "name": "Social Science",
+   "papers": [
+    {
+     "id": "ss-2024",
+     "year": 2024,
+     "title": "HSLC 2024",
+     "count": 56
     }
    ]
   }

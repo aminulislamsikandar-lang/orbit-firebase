@@ -1,0 +1,362 @@
+{
+ "id": "gm-2020",
+ "subject": "General Maths",
+ "year": 2020,
+ "title": "SEBA HSLC General Maths 2020",
+ "code": "C2 / B20-GM",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is an irrational number?",
+   "o": [
+    "0.142857142857142857...",
+    "22/7",
+    "π",
+    "√4/11"
+   ],
+   "a": 2,
+   "e": "0.142857... repeat hota hai (rational), 22/7 rational hai, √4/11 = 2/11 rational hai. π non-terminating non-repeating hai, isliye irrational."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Consider the following pairs of linear equations:\n(i) 2x − 3y = 8, 4x − 6y = 9\n(ii) 2x + 3y − 9 = 0, 4x + 6y − 18 = 0\nChoose the correct alternative:",
+   "o": [
+    "The pair in (i) has no solution, whereas the pair in (ii) has unique solution.",
+    "The pair in (i) has infinitely many solutions, whereas the pair in (ii) has no solution.",
+    "The pairs in (i) and (ii) have no solutions.",
+    "The pair in (i) has no solution, whereas the pair in (ii) has infinitely many solutions."
+   ],
+   "a": 3,
+   "e": "(i) mein a1/a2 = b1/b2 = 1/2 lekin c1/c2 = 8/9 ≠ 1/2, to koi solution nahi. (ii) mein 2/4 = 3/6 = −9/−18 = 1/2, to coincident lines, infinitely many solutions."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The product of the zeroes of 3x² + 11x − 2 is:",
+   "o": [
+    "2/3",
+    "−2/3",
+    "11/3",
+    "−11/3"
+   ],
+   "a": 1,
+   "e": "Zeroes ka product = c/a = −2/3."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The 26th term of the AP 0, −4, −8, −12, ... is:",
+   "o": [
+    "−96",
+    "−100",
+    "−104",
+    "−108"
+   ],
+   "a": 1,
+   "e": "a = 0, d = −4. a₂₆ = 0 + 25(−4) = −100."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Let ABC be a triangle such that AB = (x − 1) cm, AC = 2√x cm, BC = (x + 1) cm. Then:",
+   "o": [
+    "A = 90°",
+    "B = 90°",
+    "C = 90°",
+    "none of these"
+   ],
+   "a": 0,
+   "e": "AB² + AC² = (x−1)² + 4x = x² + 2x + 1 = (x+1)² = BC². Pythagoras ke ulte se angle A = 90°."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The point (x, y) is equidistant from the points (7, 1) and (3, 5). Then:",
+   "o": [
+    "x + y = 2",
+    "−x + y = 2",
+    "x − y = 2",
+    "−x − y = 2"
+   ],
+   "a": 2,
+   "e": "(x−7)² + (y−1)² = (x−3)² + (y−5)². Expand karke: −14x − 2y + 50 = −6x − 10y + 34 → −8x + 8y = −16 → x − y = 2."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "8 cosec²A − 8 cot²A = ?",
+   "o": [
+    "0",
+    "1",
+    "8",
+    "16"
+   ],
+   "a": 2,
+   "e": "cosec²A − cot²A = 1, to 8(1) = 8."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A tower stands vertically on the ground. From a point on the ground, which is 15 m away from the foot of the tower, the angle of elevation of the top of the tower is found to be 30°. The height of the tower is:",
+   "o": [
+    "5√3 m",
+    "15√3 m",
+    "15 m",
+    "5/√3 m"
+   ],
+   "a": 0,
+   "e": "h = 15 tan30° = 15/√3 = 5√3 m."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following statements is correct?",
+   "o": [
+    "All circles are congruent.",
+    "All squares are similar.",
+    "All isosceles triangles are similar.",
+    "All rectangles are congruent."
+   ],
+   "a": 1,
+   "e": "Sab squares ke angles 90° aur sides proportional hote hain, isliye similar. Circles alag radius ke ho sakte hain, isosceles triangles aur rectangles bhi alag shape ke ho sakte hain."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The degree measure of the angle at the centre of a circle is θ. The length of an arc of the sector is: (r is the radius of the circle)",
+   "o": [
+    "θπr/90",
+    "θπr/180",
+    "θπr/270",
+    "θπr/360"
+   ],
+   "a": 1,
+   "e": "Arc length = (θ/360) × 2πr = πrθ/180."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "2 cubes each of volume 64 cm³ are joined end to end. The surface area of the resulting cuboid is:",
+   "o": [
+    "48 cm²",
+    "64 cm²",
+    "80 cm²",
+    "160 cm²"
+   ],
+   "a": 3,
+   "e": "Cube ki side = 4 cm. Cuboid 8 × 4 × 4 hai. SA = 2(8·4 + 4·4 + 8·4) = 2(32 + 16 + 32) = 160 cm²."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The sum of the probabilities of all the elementary events of an experiment is:",
+   "o": [
+    "1",
+    "1.25",
+    "1.5",
+    "2"
+   ],
+   "a": 0,
+   "e": "Sabhi elementary events ki probabilities ka sum hamesha 1 hota hai."
+  },
+  {
+   "no": 13,
+   "marks": 2,
+   "type": "short",
+   "q": "Find the HCF and LCM of 6, 72, 120 using the prime factorisation method. Is the product of the numbers equal to the product of HCF and LCM?",
+   "e": "6 = 2 × 3; 72 = 2³ × 3²; 120 = 2³ × 3 × 5.\nHCF = 2 × 3 = 6. LCM = 2³ × 3² × 5 = 360.\nProduct of numbers = 6 × 72 × 120 = 51840. HCF × LCM = 6 × 360 = 2160. Dono barabar nahi hain (teen numbers ke liye ye rule lagu nahi hota, sirf do numbers ke liye hota hai)."
+  },
+  {
+   "no": 14,
+   "marks": 2,
+   "type": "short",
+   "q": "5 pencils and 7 pens together cost ₹50, whereas 7 pencils and 5 pens together cost ₹46. Find the cost of one pencil and that of one pen.",
+   "e": "Let pencil = ₹x, pen = ₹y. 5x + 7y = 50 aur 7x + 5y = 46.\nJodne par 12(x + y) = 96, x + y = 8. Ghatane par 2y − 2x = 4, y − x = 2.\nTo y = 5, x = 3. Ek pencil ₹3 aur ek pen ₹5."
+  },
+  {
+   "no": 15,
+   "marks": 2,
+   "type": "short",
+   "q": "How many two-digit numbers are divisible by 5?",
+   "e": "Numbers: 10, 15, ..., 95. AP mein a = 10, d = 5, l = 95. 95 = 10 + (n − 1)5 → n − 1 = 17 → n = 18. Answer 18."
+  },
+  {
+   "no": 16,
+   "marks": 2,
+   "type": "short",
+   "q": "Find the coordinates of the point which divides the line segment joining the points (4, −3) and (8, 5) in the ratio 3 : 1 internally.",
+   "e": "Section formula, m:n = 3:1. x = (3·8 + 1·4)/4 = 28/4 = 7. y = (3·5 + 1·(−3))/4 = 12/4 = 3. Point (7, 3)."
+  },
+  {
+   "no": 17,
+   "marks": 2,
+   "type": "short",
+   "q": "If sec A = 13/12, calculate sin A and cot A. (A is an acute angle.)",
+   "e": "sec A = 13/12 → hypotenuse 13, base 12, perpendicular = √(169 − 144) = 5.\nsin A = 5/13, cot A = 12/5."
+  },
+  {
+   "no": 18,
+   "marks": 2,
+   "type": "short",
+   "q": "Evaluate: (5cos²60° + 4sec²30° − tan²45°) / (sin²30° + sin²60°)",
+   "e": "Numerator = 5(1/4) + 4(4/3) − 1 = 5/4 + 16/3 − 1 = (15 + 64 − 12)/12 = 67/12.\nDenominator = 1/4 + 3/4 = 1.\nValue = 67/12."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "If sec 4A = cosec (A − 20°), find the value of A. (4A is an acute angle)",
+   "e": "cosec(A − 20°) = sec(90° − (A − 20°)) = sec(110° − A).\nTo sec 4A = sec(110° − A) → 4A = 110° − A → 5A = 110° → A = 22°."
+  },
+  {
+   "no": 20,
+   "marks": 2,
+   "type": "short",
+   "q": "Prove that (cosecθ − cotθ)² = (1 − cosθ)/(1 + cosθ)",
+   "e": "LHS = (1/sinθ − cosθ/sinθ)² = (1 − cosθ)²/sin²θ = (1 − cosθ)²/(1 − cos²θ) = (1 − cosθ)²/((1 − cosθ)(1 + cosθ)) = (1 − cosθ)/(1 + cosθ) = RHS."
+  },
+  {
+   "no": 21,
+   "marks": 2,
+   "type": "short",
+   "q": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting\n(i) a king of red colour\n(ii) a spade",
+   "e": "(i) Red king 2 hain (heart aur diamond). P = 2/52 = 1/26.\n(ii) Spade 13 hain. P = 13/52 = 1/4."
+  },
+  {
+   "no": 22,
+   "marks": 3,
+   "type": "long",
+   "q": "Prove that √7 is irrational.",
+   "e": "Maan lo √7 rational hai. To √7 = p/q, p, q coprime, q ≠ 0. Square: 7q² = p² → 7 divides p² → 7 divides p. Let p = 7m. Then 7q² = 49m² → q² = 7m² → 7 divides q. To p aur q dono mein 7 common factor hai, jo coprime hone ke khilaf hai. Isliye √7 irrational hai."
+  },
+  {
+   "no": 23,
+   "marks": 3,
+   "type": "long",
+   "q": "State the Division Algorithm for polynomials.\nDivide the polynomial p(x) by the polynomial g(x), and find the quotient and the remainder.\np(x) = x⁴ − 5x + 6, g(x) = 2 − x²",
+   "e": "Division algorithm: agar p(x) aur g(x) (g(x) ≠ 0) polynomials hain, to q(x) aur r(x) aise milte hain ki p(x) = g(x)·q(x) + r(x), jahan r(x) = 0 ya degree r(x) < degree g(x).\nDivision: g(x) = −x² + 2. x⁴ ÷ (−x²) = −x². −x²(−x² + 2) = x⁴ − 2x². Ghatane par 2x² − 5x + 6. Phir 2x² ÷ (−x²) = −2; −2(−x² + 2) = 2x² − 4. Ghatane par −5x + 10.\nQuotient = −x² − 2, Remainder = −5x + 10. Check: (2 − x²)(−x² − 2) + (−5x + 10) = x⁴ − 4 − 5x + 10 = x⁴ − 5x + 6."
+  },
+  {
+   "no": 24,
+   "marks": 3,
+   "type": "short",
+   "q": "A fraction becomes 9/11, if 2 is added to both the numerator and the denominator. If 3 is added to both the numerator and the denominator, it becomes 5/6. Find the fraction.",
+   "e": "Fraction = x/y. (x + 2)/(y + 2) = 9/11 → 11x − 9y = −4. (x + 3)/(y + 3) = 5/6 → 6x − 5y = −3.\n5×(1st) − 9×(2nd): 55x − 54x = −20 + 27 → x = 7. Phir 42 − 5y = −3 → y = 9.\nFraction = 7/9. Check: 9/11 aur 10/12 = 5/6."
+  },
+  {
+   "no": 25,
+   "marks": 3,
+   "type": "short",
+   "q": "Solve: 3x² − 2√6 x + 2 = 0",
+   "e": "D = (2√6)² − 4·3·2 = 24 − 24 = 0, to roots equal hain. x = 2√6/(2·3) = √6/3. Dono roots x = √6/3 (= √(2/3))."
+  },
+  {
+   "no": 26,
+   "marks": 3,
+   "type": "short",
+   "q": "Sum of the areas of two squares is 468 m². If the difference of their perimeters is 24 m, find the sides of the two squares.",
+   "e": "Sides x, y (x > y). x² + y² = 468, 4x − 4y = 24 → x = y + 6.\n(y + 6)² + y² = 468 → 2y² + 12y − 432 = 0 → y² + 6y − 216 = 0 → (y + 18)(y − 12) = 0 → y = 12.\nx = 18. Sides 18 m aur 12 m. Check: 324 + 144 = 468."
+  },
+  {
+   "no": 27,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the coordinates of a point A, where AB is a diameter of a circle whose centre is (2, −3) and B is (1, 4).",
+   "e": "Centre AB ka mid-point hai. (x + 1)/2 = 2 → x = 3. (y + 4)/2 = −3 → y = −10. A = (3, −10)."
+  },
+  {
+   "no": 28,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the sum of first 51 terms of an AP whose second and third terms are 14 and 18 respectively.",
+   "e": "d = 18 − 14 = 4, a = 14 − 4 = 10. S₅₁ = (51/2)[2·10 + 50·4] = (51/2)(220) = 51 × 110 = 5610."
+  },
+  {
+   "no": 29,
+   "marks": 3,
+   "type": "long",
+   "q": "D and E are points on the sides CA and CB respectively of a triangle ABC right angled at C. Prove that AE² + BD² = AB² + DE².",
+   "e": "Triangle ACE (right angle at C): AE² = AC² + CE². Triangle BCD: BD² = BC² + CD². Jodne par AE² + BD² = (AC² + BC²) + (CE² + CD²). Triangle ABC mein AC² + BC² = AB² aur triangle DCE mein CE² + CD² = DE². Isliye AE² + BD² = AB² + DE²."
+  },
+  {
+   "no": 30,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the area of the triangle formed by joining the middle points of the sides of the triangle whose vertices are (0, −1), (2, 1) and (0, 3).",
+   "e": "Mid-points: (1, 0), (1, 2), (0, 1). Area = ½|1(2 − 1) + 1(1 − 0) + 0(0 − 2)| = ½(1 + 1) = 1 sq unit.\nCheck: bade triangle ka area 4 hai, aur medial triangle uska 1/4 hota hai = 1."
+  },
+  {
+   "no": 31,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the area of the sector of a circle with radius 4 cm and angle 30°. Also, find the area of the corresponding major sector. (use π = 3.14)",
+   "e": "Minor sector = (30/360) × 3.14 × 16 = 3.14 × 16/12 = 4.19 cm² (approx).\nCircle area = 3.14 × 16 = 50.24 cm². Major sector = 50.24 − 4.19 = 46.05 cm² (approx)."
+  },
+  {
+   "no": 32,
+   "marks": 4,
+   "type": "long",
+   "q": "Solve the pair of equations by reducing them to a pair of linear equations.\n1/(3x + y) + 1/(3x − y) = 3/4\n1/(2(3x + y)) − 1/(2(3x − y)) = −1/8",
+   "e": "Let u = 1/(3x + y), v = 1/(3x − y). u + v = 3/4 aur (u − v)/2 = −1/8 → u − v = −1/4.\nJodne par 2u = 1/2 → u = 1/4, v = 1/2.\n3x + y = 4 aur 3x − y = 2. Jodne par 6x = 6 → x = 1, y = 1."
+  },
+  {
+   "no": 33,
+   "marks": 4,
+   "type": "long",
+   "q": "If the areas of two similar triangles are equal, prove that they are congruent.",
+   "e": "Let ΔABC ~ ΔPQR. Area ratio = (AB/PQ)² = (BC/QR)² = (CA/RP)². Areas equal hain, to ratio 1, isliye AB/PQ = BC/QR = CA/RP = 1, yaani AB = PQ, BC = QR, CA = RP. SSS se ΔABC ≅ ΔPQR."
+  },
+  {
+   "no": 34,
+   "marks": 4,
+   "type": "short",
+   "q": "The shadow of a tower standing on a level ground is found to be 40 m longer when the Sun's altitude is 30° than when it is 60°. Find the height of the tower. (Take √3 = 1.732)",
+   "e": "Height h. Shadow at 60° = h/√3, at 30° = h√3. h√3 − h/√3 = 40 → h(3 − 1)/√3 = 40 → h = 20√3 = 20 × 1.732 = 34.64 m."
+  },
+  {
+   "no": 35,
+   "marks": 4,
+   "type": "long",
+   "q": "If all the sides of a parallelogram touch a circle, show that the parallelogram is a rhombus.",
+   "e": "ABCD parallelogram ki sides circle ko touch karti hain. Ek external point se circle par tangents barabar hote hain: AP = AS, BP = BQ, CR = CQ, DR = DS. Jodne par AB + CD = AD + BC. Parallelogram mein AB = CD aur AD = BC, to 2AB = 2AD → AB = AD. Isliye adjacent sides barabar hain, to ABCD rhombus hai."
+  },
+  {
+   "no": 36,
+   "marks": 4,
+   "type": "long",
+   "q": "Construct a triangle similar to a given triangle ABC with its sides equal to 5/3 of the corresponding sides of the triangle ABC. (Write the steps of construction.)",
+   "e": "Steps: 1) Triangle ABC banao (koi bhi measurements). 2) B se ek acute angle par ray BX kheencho, BC ke neeche ki taraf. 3) BX par 5 equal points B₁, B₂, B₃, B₄, B₅ mark karo (BB₁ = B₁B₂ = ... barabar). 4) B₃ ko C se jodo. 5) B₅ se B₃C ke parallel line kheencho jo BC ko aage badhane par C' par mile. 6) C' se CA ke parallel line kheencho jo BA ko aage badhane par A' par mile. 7) A'BC' required triangle hai, jiski sides ABC ki corresponding sides ki 5/3 hain."
+  },
+  {
+   "no": 37,
+   "marks": 5,
+   "type": "long",
+   "q": "Find the area of the shaded region in the figure below, where a circular arc of radius 6 cm has been drawn with vertex O of an equilateral triangle OAB of side 12 cm as centre.\nOR\nA toy is in the form of a cone of radius 3.5 cm mounted on a hemisphere of same radius. The total height of the toy is 15.5 cm. Find the total surface area of the toy.",
+   "e": "Part 1: Shaded area = circle + triangle − sector (60°) jo triangle ke andar hai.\nCircle = (22/7)(36) = 792/7. Triangle = (√3/4)(144) = 36√3. Sector (60°) = (1/6)(792/7) = 132/7.\nArea = 792/7 + 36√3 − 132/7 = 660/7 + 36√3 ≈ 94.29 + 62.35 = 156.64 cm².\nOR: Cone ki height = 15.5 − 3.5 = 12 cm. Slant height l = √(12² + 3.5²) = √156.25 = 12.5 cm.\nTSA = curved area cone + hemisphere = πrl + 2πr² = π(3.5)(12.5 + 7) = (22/7)(3.5)(19.5) = 11 × 19.5 = 214.5 cm².",
+   "img": "gm-2020-q37"
+  },
+  {
+   "no": 38,
+   "marks": 5,
+   "type": "long",
+   "q": "The median of the following data is 525. Find the values of x and y, if the total frequency is 100.\nClass interval: 0-100, 100-200, 200-300, 300-400, 400-500, 500-600, 600-700, 700-800, 800-900, 900-1000\nFrequency: 2, 5, x, 12, 17, 20, y, 9, 7, 4",
+   "e": "Median 525, jo 500-600 class mein hai (median class). Cumulative frequency (500 se pehle) = 2 + 5 + x + 12 + 17 = 36 + x. l = 500, f = 20, h = 100, N/2 = 50.\n525 = 500 + ((50 − 36 − x)/20) × 100 → 25 = 5(14 − x) → 14 − x = 5 → x = 9.\nTotal: 76 + x + y = 100 → x + y = 24 → y = 15.\nAnswer x = 9, y = 15. Note: paper mein table ke header/frequency row mein extra columns (800-900, 900-1000 repeat, frequencies 7, 4) chhape hain, shayad misprint. Agar sab 12 frequencies lo to y = 4 aata hai. Official key se verify karo."
+  }
+ ]
+}
