@@ -26,7 +26,7 @@
     core: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>',
     extra: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'
   };
-  let tickDay = iso(new Date()), C = null, T = 'overview', K = 'core', scr = 'app', bd = 0, bdDay = '', msg = '';
+  let tickDay = iso(new Date()), C = null, T = 'day', PT = 'overview', K = 'core', scr = 'app', bd = 0, bdDay = '', msg = '';
   function load() {
     if (C && C.uid === uid()) return;
     let sv = null; try { sv = JSON.parse(localStorage.getItem(key()) || 'null'); } catch (e) {}
@@ -105,30 +105,34 @@
     if (t === 'day') return (+readLog()[today()] || 0) >= NB ? tickI : dotI;
     return (t === 'weekly' ? isSun : last) ? dotI : '';
   };
-  // Fixed bottom bars. Overview page: 4 icons (Day, Weekly, Monthly, Overview). Day / Weekly / Monthly pages: 2 icons (Core, Extra).
+  // Fixed bottom bars. Mission page: 3 icons (Day, Weekly, Monthly); Core / Extra is a switch under the title. Meri progress page: 4 icons (Day, Weekly, Monthly, Overview), view only.
   const BARSTY = 'position:fixed;left:50%;transform:translateX(-50%);bottom:var(--mbar,0px);width:100%;max-width:640px;box-sizing:border-box;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))';
   const bbtn = (att, name, label, cur, lk, bdg) => `<button ${att} ${cur ? 'aria-current="page"' : ''} aria-label="${label}${lk ? ' (locked)' : ''}" style="flex:1;background:none;border:0;position:relative;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:${cur ? 'var(--tx)' : 'var(--mut)'};${lk ? 'opacity:.5;' : ''}font-weight:${cur ? 700 : 400}"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[name]}</svg>${label}${lk ? '<span style="position:absolute;margin:-2px 0 0 22px">' + lockI.replace('width="18" height="18"', 'width="12" height="12"') + '</span>' : (bdg ? '<span style="position:absolute;top:4px;left:calc(50% + 8px)">' + bdg + '</span>' : '')}</button>`;
   const LBL = { day: 'Day', weekly: 'Weekly', monthly: 'Monthly', overview: 'Overview', core: 'Core', extra: 'Extra' };
-  const bar4 = cur => `<nav aria-label="Mission" style="${BARSTY}">${['day', 'weekly', 'monthly', 'overview'].map(t => (b => bbtn(`data-ms="tab" data-t="${t}" data-badge="${b ? (b === tickI ? 'tick' : 'dot') : ''}"`, t, LBL[t], cur === t, !C.made && (t === 'weekly' || t === 'monthly'), b))(t === 'overview' ? '' : badge(t))).join('')}</nav>`;
-  const bar2 = cur => `<nav aria-label="Core aur Extra" style="${BARSTY}">${['core', 'extra'].map(k => bbtn(`data-ms="sub" data-k="${k}"`, k, LBL[k], cur === k, false, '')).join('')}</nav>`;
+  const bar3 = cur => `<nav aria-label="Mission" style="${BARSTY}">${['day', 'weekly', 'monthly'].map(t => (b => bbtn(`data-ms="tab" data-t="${t}" data-badge="${b ? (b === tickI ? 'tick' : 'dot') : ''}"`, t, LBL[t], cur === t, !C.made && (t === 'weekly' || t === 'monthly'), b))(badge(t))).join('')}</nav>`;
+  const barP = cur => `<nav aria-label="Meri progress" style="${BARSTY}">${['day', 'weekly', 'monthly', 'overview'].map(t => bbtn(`data-ms="ptab" data-t="${t}"`, t, LBL[t], cur === t, false, '')).join('')}</nav>`;
+  const seg = cur => `<div role="group" aria-label="Core aur Extra" style="display:flex;gap:8px;margin:4px 0 12px">${['core', 'extra'].map(k => `<button data-ms="sub" data-k="${k}" ${cur === k ? 'aria-current="page"' : ''} style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;border-radius:999px;background:none;font-size:14px;color:${cur === k ? 'var(--tx)' : 'var(--mut)'};border:${cur === k ? '1.6px solid var(--tx)' : '1.2px solid var(--ln)'};font-weight:${cur === k ? 700 : 400}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${LBL[k]}</button>`).join('')}</div>`;
   const SPACER = '<div aria-hidden="true" style="height:76px"></div>';
   const backI = () => (typeof I !== 'undefined' && I && I.back) || '';
   // Extra = missions the student asks the AI to build (public/mextra.js); Core = the 3 blocks.
   const extraV = () => g.MEXTRA && typeof g.MEXTRA.viewHTML === 'function' ? g.MEXTRA.viewHTML(T) : '<div class="card"><b>Extra Mission</b><p class="mut" style="margin:6px 0 0">Extra Mission abhi load nahi hua. Page dobara kholo.</p></div>';
-  // ov = true: the Dashboard page (sidebar "Meri progress") always shows this hub's Overview
+  // ov = true: the Meri progress page (sidebar "Meri progress"): view only, 4 icons (Day, Weekly, Monthly, Overview). Day / Weekly / Monthly show Core and Extra progress; Overview is the full Dashboard.
+  function progressHTML() {
+    const D = g.DASH, X = g.MEXTRA;
+    const top = PT === 'overview' ? (D && D.viewHTML ? D.viewHTML() : '') : (D && D.scopeHTML ? D.scopeHTML(PT) : '');
+    const ex = PT === 'overview' ? (X && X.summaryHTML ? X.summaryHTML() : '') : (X && X.progressHTML ? `<div data-dash-extra>${X.progressHTML(PT)}</div>` : '');
+    return `<div data-mission data-progress>${top}${ex}${SPACER}${barP(PT)}</div>`;
+  }
+  // Mission page: no Overview. It opens on Day; Day / Weekly / Monthly each have Core and Extra.
   function viewHTML(ov) {
     load(); ensure();
     if (SS && SS.blk === 1) return aiHTML();   // the AI Test is on the Mission page itself, nothing else
-    if (ov || (scr !== 'maker' && T === 'overview')) {
-      const d = g.DASH && typeof g.DASH.viewHTML === 'function' ? g.DASH.viewHTML() : '';
-      const ex = g.MEXTRA && typeof g.MEXTRA.summaryHTML === 'function' ? g.MEXTRA.summaryHTML() : '';
-      return `<div data-mission>${d}${ex}${SPACER}${bar4('overview')}</div>`;
-    }
+    if (ov) return progressHTML();
+    if (!['day', 'weekly', 'monthly'].includes(T)) T = 'day';
     const P = plan(), ttl = scr === 'maker' ? 'Mission Maker' : { day: 'Day Mission', weekly: 'Weekly Mission', monthly: 'Monthly Mission' }[T];
     const core = scr === 'maker' ? makerV() : T === 'day' ? dayV(P) : T === 'weekly' ? weekV(P) : monthV(P);
     const body = scr !== 'maker' && K === 'extra' ? extraV() : core;
-    const back = scr !== 'maker' ? `<button class="back" data-ms="tab" data-t="overview">${backI()}<span>Overview</span></button>` : '';
-    return `<div data-mission>${back}<h1 style="font-size:26px;margin-top:14px">${ttl}</h1>${body}${SPACER}${scr === 'maker' ? (C.made ? bar4('') : '') : bar2(K)}</div>`;
+    return `<div data-mission><h1 style="font-size:26px;margin-top:14px">${ttl}</h1>${scr !== 'maker' ? seg(K) : ''}${body}${SPACER}${scr === 'maker' ? (C.made ? bar3('') : '') : bar3(T)}</div>`;
   }
   const redraw = () => { if (typeof g.draw === 'function') g.draw(); };
   // ---- Locked Mission session ----
@@ -297,10 +301,11 @@
       const b = e.target.closest && e.target.closest('[data-mission] [data-ms]'); if (!b) return;
       load(); const a = b.dataset.ms;
       if (a === 'tab') {
-        const t = b.dataset.t;
-        if (!C.made && t !== 'day' && t !== 'overview') { scr = 'maker'; msg = 'Pehle Mission banao.'; }
-        else { T = t; K = 'core'; scr = 'app'; msg = ''; if (t !== 'overview' && typeof VIEW !== 'undefined' && VIEW === 'dash' && typeof g.go === 'function') { hold = true; try { g.go('mission'); } finally { hold = false; } } }
+        const t = ['day', 'weekly', 'monthly'].includes(b.dataset.t) ? b.dataset.t : 'day';
+        if (!C.made && t !== 'day') { scr = 'maker'; msg = 'Pehle Mission banao.'; }
+        else { T = t; K = 'core'; scr = 'app'; msg = ''; }
       }
+      else if (a === 'ptab') { PT = ['day', 'weekly', 'monthly', 'overview'].includes(b.dataset.t) ? b.dataset.t : 'overview'; }
       else if (a === 'sub') { K = b.dataset.k === 'extra' ? 'extra' : 'core'; }
       else if (a === 'go') { sync(); }
       else if (a === 'blk') { const bi = +b.dataset.b; if (bi === 1) startAITest(); else startBlock(bi); }
@@ -325,5 +330,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'overview'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'day'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _ptab(t) { PT = t; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();
