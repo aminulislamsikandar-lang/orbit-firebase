@@ -7,9 +7,11 @@ let pass = 0, fail = 0;
 const t = (n, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + n + (extra ? '  ' + extra : '')); } };
 
 // ---- the pack, with no browser
-const win0 = {}; vm.runInNewContext(read('public/mboard-packs.js'), { window: win0 });
+const win0 = {}; vm.runInNewContext(read('tests/fixtures/mboard-test-pack.js'), { window: win0 });   // the sample pack (Ex 3.1 Q7) is a test fixture now, it is no longer shipped
 const P = win0.MBOARD_PACKS, pk = P['m10c3-a7'];
-t('a pack for Class 10 Maths Ex 3.1 Q7 (m10c3-a7) exists', !!pk && pk.id === 'm10c3-a7' && pk.steps.length === 5);
+const shipped = {}; vm.runInNewContext(read('public/mboard-packs.js'), { window: shipped });
+t('the shipped packs file loads and holds no pack for Ex 3.1 Q7 (removed on purpose)', !!shipped.MBOARD_PACKS && !shipped.MBOARD_PACKS['m10c3-a7']);
+t('the sample pack for Class 10 Maths Ex 3.1 Q7 (m10c3-a7) is valid', !!pk && pk.id === 'm10c3-a7' && pk.steps.length === 5);
 t('the question in the pack is the very text of the Maths course data', read('maths10.js').includes(pk.question));
 t('every pack step has a title, lines, drawing and a teaching note', Object.keys(P).every(k => P[k].steps.every(s => s.title && s.lines.length && s.note && Array.isArray(s.draw))));
 
@@ -34,6 +36,7 @@ t('the pack uses no emoji', !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(JSON
 const gl = { window: win0, globalThis: win0 }; win0.document = undefined;
 vm.runInNewContext(read('public/mboard.js'), Object.assign({}, gl, { window: win0 }));
 const MB = win0.MBOARD;
+win0.MBOARD_PACKS = { 'm10c3-a7': pk };   // packFor reads the packs at call time
 t('packFor finds the pack by id, also with a prefix, and null for others', MB.packFor('m10c3-a7') === pk && MB.packFor('xx-m10c3-a7') === pk && MB.packFor('m10c3-a8') === null && MB.packFor('') === null && MB.packFor(undefined) === null);
 const ends = MB._t.clipLine(pk.plane, eqOf.L1);
 t('a line is cut at the edge of the plane, both ends on the line and on the box', ends && ends.every(p => ok(eqOf.L1, p[0], p[1])) && ends.every(p => p[0] === -3 || p[0] === 6 || p[1] === -2 || p[1] === 7));
@@ -52,7 +55,7 @@ if (JSDOM) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="b"></div></body></html>', { runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window; w.eval(read('public/mboard-packs.js')); w.eval(read('public/mboard.js'));
   const B = w.MBOARD, root = w.document.getElementById('b'), q = s => root.querySelectorAll(s);
-  t('open builds the question, an empty plane and no steps yet', B.open(B.packFor('m10c3-a7'), root) && /x – y \+ 1 = 0/.test(root.textContent) && !!root.querySelector('svg') && q('.mb-step').length === 0 && q('.mb-line').length === 0 && B.state().shown === 0);
+  t('open builds the question, an empty plane and no steps yet', B.open(pk, root) && /x – y \+ 1 = 0/.test(root.textContent) && !!root.querySelector('svg') && q('.mb-step').length === 0 && q('.mb-line').length === 0 && B.state().shown === 0);
   t('the plane has grid lines, axes and tick numbers with a proper minus sign', q('.mb-grid').length > 10 && q('.mb-axis').length === 2 && /\u22123/.test(root.querySelector('svg').textContent) && /\u22122/.test(root.querySelector('svg').textContent));
   t('the board has no buttons, links or inputs: nothing for the student to tap', q('button, a, input, select, textarea').length === 0);
   let r = B.show(1);
@@ -75,7 +78,7 @@ if (JSDOM) {
   // reduced motion: no delays, no dash animation
   const d2 = new JSDOM('<!doctype html><body><div id="b"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true });
   d2.window.matchMedia = () => ({ matches: true }); d2.window.eval(read('public/mboard-packs.js')); d2.window.eval(read('public/mboard.js'));
-  const B2 = d2.window.MBOARD, r2 = d2.window.document.getElementById('b'); B2.open(B2.packFor('m10c3-a7'), r2); B2.show(1);
+  const B2 = d2.window.MBOARD, r2 = d2.window.document.getElementById('b'); B2.open(pk, r2); B2.show(1);
   t('with reduced motion the line is drawn at once and the polygon is shown at its final opacity', r2.querySelector('.mb-line').style.strokeDasharray === '' && !r2.querySelector('.mb-step').classList.contains('new'));
 }
 
