@@ -94,11 +94,16 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 #anim.hide{display:none}
 .app.animon .stage{flex-basis:30dvh;min-height:150px}
 /* Maths board mode (a question with a pack in mboard-packs.js): the robot gets small, the board gets the screen */
-.app.mathon .stage{flex:0 0 17dvh;min-height:116px;max-height:150px}
+.app.mathon{position:relative}
+/* the robot floats small in the top right corner of the board; its caption sits under it and wraps, so nothing is cropped */
+.app.mathon .stage{position:absolute;top:58px;right:8px;z-index:5;flex:none;width:84px;height:84px;min-height:0;max-height:none;pointer-events:none}
+.app.mathon #mboard{padding-top:4px}
+.app.mathon .mb-q{padding-right:104px;min-height:96px}
+.app.mathon #status{left:auto;right:0;transform:none;bottom:auto;top:100%;margin-top:2px;width:auto;max-width:150px;white-space:normal;overflow-wrap:anywhere;border-radius:12px}
 .app.mathon .pickers,.app.mathon #chat,.app.mathon #empty{display:none}
 #mboard{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
 #mboard.hide{display:none}
-.app.mathon #status{font-size:14px;padding:2px 12px}
+.app.mathon #status{font-size:13px;padding:3px 10px}
 #ascene{position:relative;width:min(100%,calc(26dvh*16/9));aspect-ratio:16/9;margin:0 auto;overflow:hidden;border-radius:14px;background:var(--soft)}
 #ascene>img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #ascene>img#abg{inset:0;width:100%;height:100%;transition:opacity .5s}
@@ -374,6 +379,7 @@ try{const j=JSON.parse(sessionStorage.getItem('orbit-espq')||'null');if(j&&j.tex
 // Maths board mode: this question has a ready-made solution pack -> big board, small robot; Esperto uses show_step instead of free-hand maths.
 const MB=window.MBOARD||null,MBP=(MB&&ESPQ&&ESPQ.qid)?MB.packFor(ESPQ.qid):null;
 if(MBP&&MB.open(MBP,$('mboard'))){$('mboard').classList.remove('hide');document.querySelector('.app').classList.add('mathon')}
+if(MBP&&/assames/i.test(MBP.medium||ESPQ.course||'')){$('selLang').value='Assamese'}
 function questionLines(){
   if(!ESPQ)return [];
   return [

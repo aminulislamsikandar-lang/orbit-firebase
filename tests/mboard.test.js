@@ -83,7 +83,7 @@ if (JSDOM) {
 const H = read('public/esperto.html'), IDX = read('public/index.html'), SW = read('public/sw.js');
 t('esperto.html loads the packs and the board after the animations and before the main script', H.indexOf('/esperto-anim.js') < H.indexOf('/mboard-packs.js') && H.indexOf('/mboard-packs.js') < H.indexOf('/mboard.js') && H.indexOf('/mboard.js') < H.indexOf('let ESPQ=null'));
 t('the board area is in the page, hidden until a pack is open', /<div id="mboard" class="hide"/.test(H));
-t('Maths mode makes the robot small and hides the chat list and the pickers', /\.app\.mathon \.stage\{flex:0 0 17dvh/.test(H) && /\.app\.mathon \.pickers,\.app\.mathon #chat/.test(H));
+t('Maths mode makes the robot small and hides the chat list and the pickers', /\.app\.mathon \.stage\{position:absolute/.test(H) && /\.app\.mathon \.pickers,\.app\.mathon #chat/.test(H));
 t('Esperto reads the question id and looks up a pack for it', /qid:String\(j\.qid\|\|''\)\.slice\(0,40\)/.test(H) && /MB\.packFor\(ESPQ\.qid\)/.test(H));
 t('in Maths mode the tools are only show_step, and the tool call moves the board', /const t=MBP\?\[MB\.tool\(\)\]:\[BOARD_TOOL\]/.test(H) && /fc\.name==='show_step'&&MBP\)res=MB\.show\(\(fc\.args\|\|\{\}\)\.n\)/.test(H));
 t('in Maths mode the start message points at the board, no greeting', /The question and its board are on the student screen/.test(H));

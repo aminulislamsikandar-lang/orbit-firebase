@@ -47,7 +47,7 @@
 .mb-q{background:var(--surface,#fff);border:1px solid var(--soft,#e8eaef);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.5;margin:0 0 8px}
 .mb-q b{display:block;color:var(--mbacc);font-size:12px;letter-spacing:.3px;margin-bottom:2px}
 .mb-fig{position:sticky;top:0;z-index:2;background:var(--bg,#f2f3f6);padding:2px 0 8px}
-.mb-fig svg{display:block;width:min(100%,calc(36dvh*var(--mbar,1)));margin:0 auto;background:var(--surface,#fff);border:1px solid var(--soft,#e8eaef);border-radius:14px;max-height:36dvh}
+.mb-fig svg{display:block;width:min(100%,calc(46dvh*var(--mbar,1)));margin:0 auto;background:var(--surface,#fff);border:1px solid var(--soft,#e8eaef);border-radius:14px;max-height:46dvh}
 .mb-grid{stroke:var(--soft,#e8eaef);stroke-width:1}
 .mb-axis{stroke:var(--muted,#7a8190);stroke-width:1.6}
 .mb-tick{fill:var(--muted,#7a8190);font-size:10px;font-family:system-ui,sans-serif}
