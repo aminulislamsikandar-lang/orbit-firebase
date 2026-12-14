@@ -1672,7 +1672,7 @@ function qChat(id){
 function qEsperto(id){
  const u=ui(id),o=qChatText(id),c=courseOfId(id);u.qm=false;
  if(!o||!o.text){draw();return}
- try{sessionStorage.setItem('orbit-espq',JSON.stringify({text:o.text.slice(0,1500),label:String(o.label).slice(0,20),course:c?cLabel(c):'',ts:Date.now()}))}catch(e){}
+ try{sessionStorage.setItem('orbit-espq',JSON.stringify({text:o.text.slice(0,1500),label:String(o.label).slice(0,20),course:c?cLabel(c):'',ts:Date.now(),qid:String(id).slice(0,40)}))}catch(e){}
  go('esperto');
 }
 async function qCopy(id){
