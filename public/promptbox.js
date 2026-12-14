@@ -1,9 +1,12 @@
 // public/promptbox.js - the prompt box fixed at the bottom of the app (Home, course pages, chapter pages).
-//   + button  : add a photo, a PDF or a text file (.txt .json .html .svg .md) to the question
+//   + button  : its menu adds a photo, a PDF or a text file (.txt .json .html .svg .md) to the question, or switches a mode on:
 //   Anime     : switched on, the next prompt becomes a short explainer video (the AI writes JSON scenes, drawn here as SVG)
+//   Dictionary: switched on, the next prompt is one word; the sheet shows its meaning (English, Assamese, Hindi), pronunciation and an example (/api/dictionary).
+//               Every looked-up word is kept on the phone, so the same word later costs no AI call and works offline. Not counted in the free daily limits.
+//   Only one mode is on at a time; a chip above the box names it (tap x to turn it off).
 //   typing    : questions of the student's own course that match are offered first (opens the real question card, no AI cost); Enter asks the AI
 // Self-contained: it adds its own element and style next to #app and never rewrites anything inside #app. It reads the page's globals
-// (USER, COURSE, VIEW, NAV, DATA, navTo, api) but changes none of them. Server: /api/ask and /api/anime (ask-routes.js).
+// (USER, COURSE, VIEW, NAV, DATA, navTo, api) but changes none of them. Server: /api/ask, /api/anime and /api/dictionary (ask-routes.js).
 // Everything is built with createElement / textContent / setAttribute (no innerHTML): an answer or a video from the AI can never become markup.
 (function (g) {
   'use strict';
@@ -39,7 +42,9 @@
     ok: [['path', { d: 'M5 13l4 4L19 7' }]],
     play: [['path', { d: 'M7 4.5l13 7.5-13 7.5z' }]],
     pause: [['path', { d: 'M8 5v14' }], ['path', { d: 'M16 5v14' }]],
-    re: [['path', { d: 'M21 12a9 9 0 1 1-3-6.7' }], ['path', { d: 'M21 4v5h-5' }]]
+    re: [['path', { d: 'M21 12a9 9 0 1 1-3-6.7' }], ['path', { d: 'M21 4v5h-5' }]],
+    book: [['path', { d: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20' }]],
+    speaker: [['path', { d: 'M11 5L6 9H2v6h4l5 4z' }], ['path', { d: 'M15.5 8.5a5 5 0 0 1 0 7' }], ['path', { d: 'M19 5a10 10 0 0 1 0 14' }]]
   };
   const icon = k => sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, ICONS[k].map(([t, a]) => sv(t, a)));
   // a button whose job is named by data-pbx (the click handler below reads it)
@@ -56,21 +61,27 @@
 .pbx-box{display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:7px 7px 7px 10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .pbx-box:focus-within{border-color:var(--mut)}
 .pbx-l{flex:none;display:flex;gap:6px;align-items:center}
-.pbx-plus,.pbx-anime{height:34px;min-width:34px;border:1px solid var(--ln);background:transparent;color:var(--mut);border-radius:17px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0}
-.pbx-plus:hover,.pbx-anime:hover,.pbx-plus[aria-expanded=true]{background:var(--hov);color:var(--tx)}
-.pbx-anime[aria-pressed=true]{padding:0 12px 0 9px;color:#16a34a;border-color:#16a34a;background:rgba(22,163,74,.12);font-weight:600;font-size:14px}
+.pbx-plus{height:34px;min-width:34px;border:1px solid var(--ln);background:transparent;color:var(--mut);border-radius:17px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0}
+.pbx-plus:hover,.pbx-plus[aria-expanded=true]{background:var(--hov);color:var(--tx)}
+.pbx-plus.on{color:#16a34a;border-color:#16a34a}
+.pbx-mode{display:flex;margin:0 0 6px}
+.pbx-mode[hidden]{display:none}
+.pbx-mchip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 10px;border-radius:99px;border:1px solid #16a34a;background:rgba(22,163,74,.12);color:#16a34a;font-size:13px;font-weight:600}
+.pbx-mchip svg{width:15px;height:15px}
+.pbx-mchip button{border:0;background:transparent;padding:0;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:inherit}
 .pbx-t{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--tx);font:inherit;resize:none;max-height:140px;min-height:26px;padding:4px 0;line-height:1.45}
 .pbx-send{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#16a34a;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .pbx-send svg{width:18px;height:18px;stroke-width:2.4}
 .pbx-send:disabled{background:var(--ans);color:var(--mut);cursor:default}
 :root[data-theme="dark"] .pbx-send:not(:disabled){background:#22b35e}
-:root[data-theme="dark"] .pbx-anime[aria-pressed=true]{color:#4ade80;border-color:#4ade80;background:rgba(74,222,128,.12)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pbx-send:not(:disabled){background:#22b35e}:root:not([data-theme="light"]) .pbx-anime[aria-pressed=true]{color:#4ade80;border-color:#4ade80;background:rgba(74,222,128,.12)}}
+:root[data-theme="dark"] .pbx-mchip,:root[data-theme="dark"] .pbx-plus.on{color:#4ade80;border-color:#4ade80}:root[data-theme="dark"] .pbx-mchip{background:rgba(74,222,128,.12)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pbx-send:not(:disabled){background:#22b35e}:root:not([data-theme="light"]) .pbx-mchip,:root:not([data-theme="light"]) .pbx-plus.on{color:#4ade80;border-color:#4ade80}:root:not([data-theme="light"]) .pbx-mchip{background:rgba(74,222,128,.12)}}
 .pbx-pop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:2}
-.pbx-menu{right:auto;width:min(250px,100%)}
+.pbx-menu{right:auto;width:min(290px,100%)}
 .pbx-row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:10px;padding:10px 12px;text-align:left;color:var(--tx)}
 .pbx-row:hover{background:var(--ans)}
 .pbx-row>svg{flex:none;stroke:var(--mut)}
+.pbx-row.on>svg:last-child{stroke:#16a34a}
 .pbx-row b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pbx-row small{display:block;color:var(--mut);font-size:13px}
 .pbx-rt{min-width:0;flex:1}
@@ -91,6 +102,10 @@
 .pbx-foot .pbx-x{margin:0}
 .pbx-think{display:flex;gap:12px;align-items:center;margin-top:8px;font-weight:600}
 .pbx-think canvas{flex:none;display:block;background:transparent}
+.pbx-dm{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mut)}
+.pbx-dm .pbx-x{margin:-6px -8px -6px 0}
+.pbx-dl{margin-top:10px}
+.pbx-dl small{display:block;color:var(--mut);font-size:12px;margin-bottom:1px}
 .pbx-err{color:#b3261e;margin-top:10px;font-size:14px}
 :root[data-theme="dark"] .pbx-err{color:#ff8a80}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pbx-err{color:#ff8a80}}
@@ -108,8 +123,8 @@ body.pbx-on #app{padding-bottom:120px}
   }
 
   // ------------------------------------------------------------------ state
-  const S = { anime: false, menu: false, text: '', att: [], busy: false, res: null, copied: false, hits: [], qctx: '', qlabel: '', qch: null };
-  let root, ta, sendB, sheetEl, popEl, filesEl, fimg, fdoc, vid = null, vp = { i: 0, on: true, t: 0 };
+  const S = { anime: false, dict: false, menu: false, text: '', att: [], busy: false, res: null, copied: false, hits: [], qctx: '', qlabel: '', qch: null };
+  let root, ta, sendB, sheetEl, popEl, filesEl, modeEl, fimg, fdoc, vid = null, vp = { i: 0, on: true, t: 0 };
 
   // Where the box is allowed: a logged-in student with a normal course, on the home / course / chapter pages. Never in kid mode or other screens.
   function allowed() {
@@ -171,6 +186,27 @@ body.pbx-on #app{padding-bottom:120px}
       q.classList.add('exhit'); setTimeout(() => q.classList.remove('exhit'), 1800);
     }, 80);
     return true;
+  }
+
+  // ------------------------------------------------------------------ dictionary (words kept on this phone)
+  const normWord = t => String(t == null ? '' : t).toLowerCase().replace(/[^\p{L}\p{M}' -]+/gu, '').replace(/\s+/g, ' ').trim();
+  // one word or a short phrase (4 words at most, letters only); '' when it is not
+  function validWord(t) {
+    const w = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+    return w && w.length <= 40 && w.split(' ').length <= 4 && /\p{L}/u.test(w) && !/[0-9@#$%^*=+|~_\/<>{}\[\]\\"`]/.test(w) ? w : '';
+  }
+  const dkey = () => 'orbit.dict.' + ((typeof USER !== 'undefined' && USER && USER.uid) || 'anon');
+  function dictAll() { try { const o = JSON.parse(g.localStorage.getItem(dkey()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+  function dictGet(k) {
+    const e = dictAll()[k];
+    return e && typeof e === 'object' && str(e.word, 60) && str(e.en, 220) ? { word: str(e.word, 60), pos: str(e.pos, 30), pron: str(e.pron, 60), en: str(e.en, 220), as: str(e.as, 220), hi: str(e.hi, 220), example: str(e.example, 260), note: str(e.note, 220) } : null;
+  }
+  function dictPut(k, e) {
+    try { const o = dictAll(); delete o[k]; o[k] = e; Object.keys(o).slice(0, Math.max(0, Object.keys(o).length - 300)).forEach(x => delete o[x]); g.localStorage.setItem(dkey(), JSON.stringify(o)); } catch (x) { /* storage full or blocked: the word still shows, it is just not kept */ }
+  }
+  function say(word) {
+    try { if (!word || !g.speechSynthesis || !g.SpeechSynthesisUtterance) return; const u = new g.SpeechSynthesisUtterance(String(word)); u.lang = 'en-IN'; g.speechSynthesis.cancel(); g.speechSynthesis.speak(u); } catch (e) { /* no voice on this phone */ }
   }
 
   // ------------------------------------------------------------------ attachments
@@ -272,12 +308,17 @@ body.pbx-on #app{padding-bottom:120px}
     if (!r) return;
     sheetEl.appendChild(el('div', { class: 'pbx-sh' }, [el('div', { class: 'pbx-qt', text: r.q }), btn('close', 'Band karo', 'pbx-x', [icon('close')])]));
     const left = (label, v) => typeof v === 'number' ? el('span', { text: label + v }) : null;
-    if (r.kind === 'loading') { sheetEl.appendChild(think(r.anime ? 'Video ban raha hai…' : 'Soch raha hoon…')); if (g.WARP) g.WARP.start(); }
+    if (r.kind === 'loading') { sheetEl.appendChild(think(r.anime ? 'Video ban raha hai…' : r.dict ? 'Matlab dhoondh raha hoon…' : 'Soch raha hoon…')); if (g.WARP) g.WARP.start(); }
     else if (r.kind === 'err') sheetEl.appendChild(el('div', { class: 'pbx-err', role: 'alert', text: r.err }));
     else if (r.kind === 'refuse') sheetEl.appendChild(el('div', { class: 'pbx-ans', text: r.message }));
     else if (r.kind === 'answer') {
       sheetEl.appendChild(fillText(el('div', { class: 'pbx-ans' }), r.answer));
       sheetEl.appendChild(el('div', { class: 'pbx-foot' }, [btn('copy', 'Answer copy karo', 'pbx-x', [icon(S.copied ? 'ok' : 'copy')]), left('Aaj ke free sawal bache: ', r.left)]));
+    } else if (r.kind === 'dict') {
+      const e = r.entry, dl = (label, text) => text ? el('div', { class: 'pbx-dl' }, [el('small', { text: label }), el('div', { text })]) : null;
+      sheetEl.appendChild(el('div', { class: 'pbx-ans' }, [
+        el('div', { class: 'pbx-dm' }, [el('span', { text: [e.pos, e.pron].filter(Boolean).join(' · ') }), (g.speechSynthesis && g.SpeechSynthesisUtterance) ? btn('say', 'Awaaz suno', 'pbx-x', [icon('speaker')]) : null]),
+        dl('English', e.en), dl('Assamese', e.as), dl('Hindi', e.hi), dl('Example', e.example), dl('Dhyan rakho', e.note)]));
     } else if (r.kind === 'video') {
       sheetEl.appendChild(el('div', { class: 'pbx-stage', id: 'pbx-stage' }));
       sheetEl.appendChild(el('div', { class: 'pbx-foot' }, [btn('vplay', 'Pause karo', 'pbx-x', [icon('pause')], { id: 'pbx-vplay' }), btn('vre', 'Shuru se chalao', 'pbx-x', [icon('re')]), left('Aaj ke free video bache: ', r.left)]));
@@ -303,9 +344,10 @@ body.pbx-on #app{padding-bottom:120px}
   function drawPop() {
     clear(popEl);
     if (S.menu) {
-      const m = el('div', { class: 'pbx-pop pbx-menu', role: 'menu' }, [row('pimg', 'img', 'Photo ya image', '', { role: 'menuitem' }), row('pdoc', 'file', 'PDF ya document', '', { role: 'menuitem' })]);
+      const mrow = (act, ic, title, sub, on) => btn(act, '', 'pbx-row' + (on ? ' on' : ''), [icon(ic), el('span', { class: 'pbx-rt' }, [el('b', { text: title }), el('small', { text: sub })]), on ? icon('ok') : null], { role: 'menuitemcheckbox', 'aria-checked': String(on) });
+      const m = el('div', { class: 'pbx-pop pbx-menu', role: 'menu' }, [row('pimg', 'img', 'Photo ya image', 'Sawal ke saath jodo', { role: 'menuitem' }), row('pdoc', 'file', 'PDF ya document', 'PDF ya text file jodo', { role: 'menuitem' }), mrow('anime', 'anime', 'Anime video', 'Agla sawal video banega', S.anime), mrow('dict', 'book', 'Dictionary', 'Ek shabd likho, matlab dekho', S.dict)]);
       popEl.appendChild(m);
-    } else if (!S.anime && S.hits.length) {
+    } else if (!S.anime && !S.dict && S.hits.length) {
       const l = el('div', { class: 'pbx-pop', role: 'listbox', 'aria-label': 'Milte hue sawal' });
       S.hits.forEach((e, i) => l.appendChild(row('hit', 'q', e.q.text, (e.ch.title || '') + (e.q.label ? ' · ' + String(e.q.label).replace(/\.$/, '') : ''), { role: 'option', 'data-i': i })));
       l.appendChild(el('div', { class: 'pbx-line' }));
@@ -314,24 +356,49 @@ body.pbx-on #app{padding-bottom:120px}
     }
     root.querySelector('.pbx-plus').setAttribute('aria-expanded', String(S.menu));
   }
-  function drawAnime() {
-    const b = root.querySelector('.pbx-anime'); b.setAttribute('aria-pressed', String(S.anime));
-    clear(b); b.appendChild(icon('anime')); if (S.anime) b.appendChild(el('span', { text: 'Anime' }));
+  // The chip above the box that names the mode that is on (Anime or Dictionary); tap x to turn it off.
+  function drawMode() {
+    const name = S.anime ? 'Anime video mode' : S.dict ? 'Dictionary mode' : '';
+    clear(modeEl); modeEl.hidden = !name;
+    if (name) modeEl.appendChild(el('span', { class: 'pbx-mchip' }, [icon(S.anime ? 'anime' : 'book'), el('span', { text: name }), btn('modeoff', name + ' band karo', '', [icon('close')])]));
+    root.querySelector('.pbx-plus').classList.toggle('on', !!name);
+  }
+  function setMode(m) {
+    if (m === 'anime') { S.anime = !S.anime; if (S.anime) S.dict = false; } else { S.dict = !S.dict; if (S.dict) S.anime = false; }
+    S.menu = false; drawPop(); drawMode(); setText(S.text); ta.focus();
   }
   function grow() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; }
   function setText(v) {
     S.text = v; if (ta.value !== v) ta.value = v;
     sendB.disabled = S.busy || (v.trim().length < 2 && !S.att.length);
     grow();
-    S.hits = (!S.anime && v.trim().length >= 3) ? search(v) : [];
+    S.hits = (!S.anime && !S.dict && v.trim().length >= 3) ? search(v) : [];
     if (!S.menu) drawPop();
   }
 
   // ------------------------------------------------------------------ asking
   const msg = e => (typeof g.errMsg === 'function' ? g.errMsg(e) : (e && e.message) || 'Kuch gadbad hui. Dobara try karo.');
+  // Dictionary mode: a word seen before comes from this phone (no AI call); a new word asks /api/dictionary and is kept.
+  async function lookup(text) {
+    const w = validWord(text);
+    if (!w) { S.res = { kind: 'err', q: '', err: 'Ek shabd ya chhota phrase likho (4 shabd tak, sirf akshar).' }; drawSheet(); return; }
+    if (S.att.length) { S.res = { kind: 'err', q: '', err: 'Dictionary mein photo ya file nahi chalti. Pehle use hata do.' }; drawSheet(); return; }
+    const k = normWord(w), hit = dictGet(k);
+    S.menu = false; S.hits = []; drawPop(); setText('');
+    if (hit) { S.res = { kind: 'dict', q: hit.word, entry: hit }; drawSheet(); return; }
+    S.busy = true; S.res = { kind: 'loading', q: w, dict: true }; drawSheet(); setText('');
+    try {
+      const r = await g.api('/api/dictionary', { text: w });
+      if (r.refuse) S.res = { kind: 'refuse', q: w, message: r.message || 'Ye shabd dictionary mein nahi mila.' };
+      else if (r.entry && r.entry.word) { dictPut(k, r.entry); S.res = { kind: 'dict', q: r.entry.word, entry: r.entry }; }
+      else S.res = { kind: 'err', q: w, err: 'Matlab nahi mila. Dobara try karo.' };
+    } catch (e) { S.res = { kind: 'err', q: w, err: msg(e) }; }
+    S.busy = false; drawSheet(); setText(S.text);
+  }
   async function send() {
     const text = S.text.trim();
     if (S.busy || (text.length < 2 && !S.att.length)) return;
+    if (S.dict) return lookup(text);
     const anime = S.anime, att = S.att.slice();
     if (anime && text.length < 2) { S.res = { kind: 'err', q: '', err: 'Video ka topic likho.' }; drawSheet(); return; }
     S.busy = true; S.menu = false; S.hits = []; S.res = { kind: 'loading', q: text || att.map(a => a.name).join(', '), anime }; drawPop(); drawSheet();
@@ -364,9 +431,9 @@ body.pbx-on #app{padding-bottom:120px}
     fimg = el('input', { type: 'file', id: 'pbx-fimg', accept: 'image/*', multiple: true, hidden: true });
     fdoc = el('input', { type: 'file', id: 'pbx-fdoc', accept: '.pdf,.txt,.md,.json,.html,.htm,.svg,.csv,application/pdf,text/plain', multiple: true, hidden: true });
     const plus = btn('plus', 'Photo ya document jodo', 'pbx-plus', [icon('plus')], { 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
-    const anime = btn('anime', 'Anime video mode', 'pbx-anime', [icon('anime')], { 'aria-pressed': 'false' });
-    root = el('div', { class: 'pbx', id: 'pbx', hidden: true }, [el('div', { class: 'pbx-in' }, [sheetEl, popEl, filesEl,
-      el('div', { class: 'pbx-box' }, [el('div', { class: 'pbx-l' }, [plus, anime]), ta, sendB]), fimg, fdoc])]);
+    modeEl = el('div', { class: 'pbx-mode', hidden: true });
+    root = el('div', { class: 'pbx', id: 'pbx', hidden: true }, [el('div', { class: 'pbx-in' }, [sheetEl, popEl, modeEl, filesEl,
+      el('div', { class: 'pbx-box' }, [el('div', { class: 'pbx-l' }, [plus]), ta, sendB]), fimg, fdoc])]);
     doc.body.appendChild(root);
     ta.addEventListener('input', () => setText(ta.value));
     ta.addEventListener('keydown', e => {
@@ -381,7 +448,10 @@ body.pbx-on #app{padding-bottom:120px}
       else if (a === 'plus') { S.menu = !S.menu; drawPop(); }
       else if (a === 'pimg') { S.menu = false; drawPop(); fimg.click(); }
       else if (a === 'pdoc') { S.menu = false; drawPop(); fdoc.click(); }
-      else if (a === 'anime') { S.anime = !S.anime; drawAnime(); setText(S.text); ta.focus(); }
+      else if (a === 'anime') setMode('anime');
+      else if (a === 'dict') setMode('dict');
+      else if (a === 'modeoff') { S.anime = false; S.dict = false; drawMode(); setText(S.text); ta.focus(); }
+      else if (a === 'say') say(S.res && S.res.entry && S.res.entry.word);
       else if (a === 'rmf') { S.att.splice(+b.dataset.i, 1); drawFiles(); setText(S.text); }
       else if (a === 'hit') { const h = S.hits[+b.dataset.i]; if (h) openQuestion(h); }
       else if (a === 'askai') send();
@@ -395,7 +465,7 @@ body.pbx-on #app{padding-bottom:120px}
       else if (a === 'vre') { vp.i = 0; vp.on = true; drawStage(); tick(); }
     });
     doc.addEventListener('click', e => { if (S.menu && !e.target.closest('.pbx-menu,.pbx-plus')) { S.menu = false; drawPop(); } });
-    drawAnime(); drawFiles();
+    drawMode(); drawFiles();
     const vv = g.visualViewport;   // the phone keyboard covers a fixed box unless it is lifted by the keyboard's height
     if (vv) { const lift = () => root.style.setProperty('--pbx-kb', Math.max(0, g.innerHeight - vv.height - vv.offsetTop) + 'px'); vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); }
   }
@@ -414,5 +484,5 @@ body.pbx-on #app{padding-bottom:120px}
     g.addEventListener('popstate', () => g.setTimeout(sync, 0));
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
-  g.PROMPTBOX = { sync, search, attachQuestion, state: S, _t: { allowed, context } };
+  g.PROMPTBOX = { sync, search, attachQuestion, state: S, _t: { allowed, context, validWord, normWord } };
 })(window);

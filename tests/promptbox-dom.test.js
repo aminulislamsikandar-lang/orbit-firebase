@@ -42,7 +42,7 @@ async function boot() {
 
   t('index.html loads promptbox.js (after the other scripts, before the cloud module)', /<script src="\/promptbox\.js"><\/script>/.test(rawHtml) && rawHtml.indexOf('/promptbox.js') < rawHtml.indexOf("import('/cloud.js')"));
   t('the box is on the page for a logged-in student with a course, outside #app', !!box() && !box().hidden && box().parentElement === d.body && !d.getElementById('app').contains(box()));
-  t('buttons on the left: plus and Anime; send on the right; the box is empty with no instruction text', !!d.querySelector('.pbx-plus') && !!d.querySelector('.pbx-anime') && !!d.querySelector('.pbx-send') && ta().getAttribute('placeholder') == null && ta().value === '');
+  t('on the left only the plus button (Anime and Dictionary live in its menu); send on the right; the box is empty with no instruction text', !!d.querySelector('.pbx-plus') && !d.querySelector('.pbx-anime') && d.querySelectorAll('.pbx-l button').length === 1 && !!d.querySelector('.pbx-send') && ta().getAttribute('placeholder') == null && ta().value === '');
   t('send is off while the box is empty', d.querySelector('.pbx-send').disabled === true);
   t('the page leaves room under its content for the box', d.body.classList.contains('pbx-on'));
 
@@ -61,15 +61,22 @@ async function boot() {
 
   // plus menu and Anime
   click(d.querySelector('.pbx-plus')); await tick();
-  t('plus opens a menu: photo, and PDF or document', d.querySelectorAll('.pbx-menu .pbx-row').length === 2 && d.querySelector('.pbx-plus').getAttribute('aria-expanded') === 'true');
+  t('plus opens a menu: photo, PDF or document, Anime video, Dictionary', [...d.querySelectorAll('.pbx-menu .pbx-row')].map(r => r.dataset.pbx).join() === 'pimg,pdoc,anime,dict' && d.querySelector('.pbx-plus').getAttribute('aria-expanded') === 'true');
   click(d.body); await tick();
   t('clicking elsewhere closes the menu', !d.querySelector('.pbx-menu'));
-  const an = d.querySelector('.pbx-anime');
-  t('Anime is off at first', an.getAttribute('aria-pressed') === 'false' && !an.textContent.trim());
-  click(an); await tick();
-  t('tapping Anime turns it on and shows its name', an.getAttribute('aria-pressed') === 'true' && /Anime/.test(an.textContent));
-  click(an); await tick();
-  t('tapping again turns it off', an.getAttribute('aria-pressed') === 'false');
+  const mode = act => { if (!d.querySelector('.pbx-menu')) click(d.querySelector('.pbx-plus')); click(d.querySelector('.pbx-menu [data-pbx=' + act + ']')); };
+  const chip = () => d.querySelector('.pbx-mode');
+  t('no mode is on at first: no chip above the box', chip().hidden === true && !chip().textContent.trim());
+  mode('anime'); await tick();
+  t('choosing Anime in the menu closes the menu, turns it on and shows the chip', !d.querySelector('.pbx-menu') && /Anime video mode/.test(chip().textContent) && !chip().hidden && d.querySelector('.pbx-plus').classList.contains('on'));
+  click(d.querySelector('.pbx-plus')); await tick();
+  t('the menu shows Anime as ticked', d.querySelector('.pbx-menu [data-pbx=anime]').getAttribute('aria-checked') === 'true' && d.querySelector('.pbx-menu [data-pbx=dict]').getAttribute('aria-checked') === 'false');
+  click(d.querySelector('.pbx-menu [data-pbx=dict]')); await tick();
+  t('turning Dictionary on turns Anime off (one mode at a time)', /Dictionary mode/.test(chip().textContent) && !/Anime/.test(chip().textContent) && w.PROMPTBOX.state.dict === true && w.PROMPTBOX.state.anime === false);
+  click(chip().querySelector('[data-pbx=modeoff]')); await tick();
+  t('the x on the chip turns the mode off', chip().hidden === true && w.PROMPTBOX.state.dict === false && !d.querySelector('.pbx-plus').classList.contains('on'));
+  mode('anime'); await tick(); mode('anime'); await tick();
+  t('choosing the same mode again turns it off', chip().hidden === true && w.PROMPTBOX.state.anime === false);
 
   // search in the student's own course
   const pick = w.eval(`(function(){const STOPW=['what','why','how','the','and'];for(const c of DATA.courses)for(const ch of c.chapters){if(isLocked(ch))continue;for(const s of (ch.sections||[]))for(const q of (s.questions||[])){const ws=(q.text.toLowerCase().match(/[a-z]{6,}/g)||[]);if(ws.length)return {id:q.id,word:ws[0],text:q.text,chNo:ch.no,sub:c.subject}}}return null})()`);
@@ -98,21 +105,21 @@ async function boot() {
   click(sheet().querySelector('[data-pbx=close]')); await tick();
   t('the answer sheet closes', sheet().hidden === true);
 
-  type('solar system'); click(d.querySelector('.pbx-anime')); await tick();
+  type('solar system'); mode('anime'); await tick();
   t('with Anime on, the match list is not shown', !d.querySelector('.pbx-pop'));
   click(d.querySelector('.pbx-send')); await tick(); await tick();
   t('Anime sends the prompt to /api/anime', calls[calls.length - 1].p === '/api/anime' && calls[calls.length - 1].b.text === 'solar system');
   t('the video shows in the sheet as an SVG scene, with play / restart and no JSON / HTML / SVG tabs', !!d.querySelector('#pbx-stage svg') && /Solar/.test(d.querySelector('#pbx-stage').innerHTML) && !!d.getElementById('pbx-vplay') && !/JSON|HTML tab/.test(sheet().textContent));
   t('text from the AI is escaped, never markup', !d.querySelector('#pbx-stage system') && /Solar &lt;system&gt;/.test(d.querySelector('#pbx-stage').innerHTML));
   t('an orbit item animates and appears with a fade', /animateMotion/.test(d.querySelector('#pbx-stage').innerHTML) && /<animate attributeName="opacity"/.test(d.querySelector('#pbx-stage').innerHTML));
-  t('Anime stays on for the next prompt', d.querySelector('.pbx-anime').getAttribute('aria-pressed') === 'true');
+  t('Anime stays on for the next prompt', /Anime video mode/.test(chip().textContent) && w.PROMPTBOX.state.anime === true);
   click(d.getElementById('pbx-vplay')); await tick();
   t('pause shows the play icon', /M7 4\.5l13 7\.5-13 7\.5z/.test(d.getElementById('pbx-vplay').innerHTML));
   click(d.getElementById('pbx-vplay')); await tick();
   click(sheet().querySelector('[data-pbx=close]'));
 
   // errors from the server (limits, refusals) are shown as they come
-  click(d.querySelector('.pbx-anime')); await tick();
+  mode('anime'); await tick();
   w.api = async () => { const e = new Error('Aaj ki AI limit khatam. Kal aana.'); e.code = 'limit_reached'; throw e; };
   type('what is a mole'); key('Enter'); await tick(); await tick();
   t('a used-up limit shows the friendly message in the sheet', /Aaj ki AI limit khatam/.test(sheet().textContent) && !!sheet().querySelector('.pbx-err'));
@@ -141,6 +148,45 @@ async function boot() {
   t('at most 2 files per question', d.querySelectorAll('.pbx-chip').length === 2);
   click(d.querySelector('.pbx-chip button')); await tick();
   t('removing a chip works', d.querySelectorAll('.pbx-chip').length === 1);
+
+  // Dictionary mode
+  {
+    const dcalls = [], ENTRY = { word: 'photosynthesis', pos: 'noun', pron: 'foh-toh-SIN-thuh-sis', en: 'How plants make food using sunlight.', as: 'সালোক সংশ্লেষণ', hi: 'प्रकाश संश्लेषण', example: 'Photosynthesis happens in leaves.', note: '' };
+    w.api = async (p, b) => { dcalls.push({ p, b }); return b.text === 'qwxzv' ? { refuse: true, message: 'Ye shabd dictionary mein nahi mila.' } : { entry: ENTRY }; };
+    click(sheet().querySelector('[data-pbx=close]')); await tick();
+    mode('dict'); await tick();
+    t('Dictionary on: chip shows, and it is the only mode', /Dictionary mode/.test(chip().textContent) && w.PROMPTBOX.state.anime === false);
+    type(pick.word); await tick();
+    t('in Dictionary mode the question matches are not offered', !d.querySelector('.pbx-pop'));
+    type('gravity'); key('Enter'); await tick();
+    t('an attached photo or file in Dictionary mode is refused with a message, no AI call', dcalls.length === 0 && /photo ya file nahi chalti/.test(sheet().textContent));
+    while (d.querySelector('.pbx-chip button')) { click(d.querySelector('.pbx-chip button')); await tick(); }
+    click(sheet().querySelector('[data-pbx=close]')); await tick();
+    type('photosynthesis'); key('Enter'); await tick(); await tick();
+    t('Enter sends the word to /api/dictionary', dcalls.length === 1 && dcalls[0].p === '/api/dictionary' && dcalls[0].b.text === 'photosynthesis', JSON.stringify(dcalls));
+    const txt = sheet().textContent;
+    t('the sheet shows the word, pronunciation, meaning in English, Assamese and Hindi, and an example', !sheet().hidden && /photosynthesis/.test(sheet().querySelector('.pbx-qt').textContent) && /foh-toh-SIN-thuh-sis/.test(txt) && /How plants make food/.test(txt) && /সালোক সংশ্লেষণ/.test(txt) && /प्रकाश संश्लेषण/.test(txt) && /Photosynthesis happens in leaves/.test(txt) && /English/.test(txt) && /Assamese/.test(txt) && /Hindi/.test(txt));
+    t('no "free uses left" counter on a dictionary answer (it is not limited)', !/bache/.test(txt));
+    t('the word is kept on the phone', /photosynthesis/.test(w.localStorage.getItem('orbit.dict.u1') || ''));
+    t('Dictionary stays on for the next word and the box is empty', /Dictionary mode/.test(chip().textContent) && ta().value === '');
+    const spoken = []; w.speechSynthesis = { cancel() {}, speak(u) { spoken.push(u); } }; w.SpeechSynthesisUtterance = function (x) { this.text = x; };
+    type('Photosynthesis '); key('Enter'); await tick(); await tick();
+    t('a word looked up before comes from the phone: no second AI call', dcalls.length === 1 && /How plants make food/.test(sheet().textContent));
+    const sayB = sheet().querySelector('[data-pbx=say]');
+    t('a speaker button is there when the phone can speak', !!sayB);
+    click(sayB); await tick();
+    t('the speaker says the word in English', spoken.length === 1 && spoken[0].text === 'photosynthesis' && spoken[0].lang === 'en-IN');
+    type('qwxzv'); key('Enter'); await tick(); await tick();
+    t('a word the server does not know shows its message', dcalls.length === 2 && /dictionary mein nahi mila/.test(sheet().textContent));
+    type('what is photosynthesis in plants today'); key('Enter'); await tick();
+    t('a sentence is refused on the page with no AI call', dcalls.length === 2 && /Ek shabd ya chhota phrase/.test(sheet().textContent));
+    w.api = async () => { throw new Error('Net nahi hai.'); };
+    type('gravity'); key('Enter'); await tick(); await tick();
+    t('a network error shows in the sheet and the box can be used again', /Net nahi hai/.test(sheet().textContent) && w.PROMPTBOX.state.busy === false);
+    click(chip().querySelector('[data-pbx=modeoff]')); await tick();
+    t('turning Dictionary off brings back normal asking', chip().hidden === true && w.PROMPTBOX.state.dict === false);
+    click(sheet().querySelector('[data-pbx=close]')); await tick();
+  }
 
   // the page itself is untouched
   const exp = ['draw', 'api', 'navTo'];
