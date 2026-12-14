@@ -439,6 +439,14 @@ function setStatus(t){$('status').textContent=t}
 // What the child sees (Assamese). Colours: connecting orange, thinking yellow, listening GREEN (child's turn), speaking blue, muted grey.
 const TXT={idle:'মাইক টিপা আৰু Esperto ৰ লগত কথা পাতা',connecting:'অলপ ৰ\'বা…',listening:'এতিয়া ক\'বা!',thinking:'মই ভাবি আছোঁ…',speaking:'শুনা…',muted:'মাইক বন্ধ আছে',
   nudge:'ক\'বা, মই শুনি আছোঁ',slow:'ইণ্টাৰনেট লেহেমীয়া। অলপ ৰ\'বা বা আকৌ টিপা।'};
+let noiseFloor=0.004,gateHold=0,gatePre=[];
+function gateQuiet(rms){
+  const thr=Math.max(0.018,noiseFloor*4),voice=rms>=thr;
+  if(voice){gateHold=12}else{noiseFloor=noiseFloor*0.95+Math.min(rms,0.03)*0.05;if(gateHold>0)gateHold--}
+  const send=voice||gateHold>0,pre=voice&&gatePre.length?gatePre.splice(0):null;
+  if(send&&!pre)gatePre.length=0;
+  return{send,pre};
+}
 const WAIT_MS=2500,NUDGE_MS=10000,BARGE_RMS=0.12;   // BARGE_RMS: mic level needed to interrupt Esperto while it talks (raise it if Esperto still cuts itself off, lower it if the child cannot interrupt)
    // green stays through short pauses; yellow only if the child finished and Esperto is slow; nudge after 10 s of silence
 
@@ -497,9 +505,14 @@ async function startSession(){
       // coming back through the speaker reached Google as 'the child is speaking' and cut Esperto off (the greeting often vanished).
       const talking=!!outCtx&&outCtx.currentTime<nextStart+0.4;
       const gate=(awaitGreeting&&performance.now()-greetAt<9000)?1:(talking?BARGE_RMS:0);   // greeting: nothing goes to Google, but never longer than 9 s
-      if(connected&&!muted&&ws&&ws.readyState===1&&rms>=gate){
+      // Noise gate (when Esperto is not talking): silence and room hiss are not sent, so Google cannot mistake them for a voice.
+      // The noise floor is learned from quiet chunks; a chunk counts as voice when it is clearly above it. The last 2 quiet chunks before a word
+      // are kept (so the first syllable is not lost) and 1.2 s of quiet is still sent after a word (so Google hears the end of the turn).
+      const q=gateQuiet(rms);
+      if(connected&&!muted&&ws&&ws.readyState===1&&rms>=gate&&(gate>0||q.send)){
+        (q.pre||[]).forEach(x=>ws.send(JSON.stringify({realtimeInput:{audio:{data:bytesToB64(new Uint8Array(x)),mimeType:'audio/pcm;rate=16000'}}})));
         ws.send(JSON.stringify({realtimeInput:{audio:{data:bytesToB64(new Uint8Array(pcm)),mimeType:'audio/pcm;rate=16000'}}}));
-      }
+      }else{gatePre.push(pcm);if(gatePre.length>2)gatePre.shift()}
     };
   }catch(e){fail('Audio setup failed: '+e.message);return}
 
