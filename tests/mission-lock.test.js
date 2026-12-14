@@ -161,7 +161,7 @@ const day = M => (M._tab('day'), M.viewHTML());
 // wiring
 t('go() and Back are guarded by Mission', /function go\(v\)\{\n if\(kidOn\(\)\)return;[^\n]*\n if\(window\.MISSION&&MISSION\.guard&&!MISSION\.guard\(v\)\)return;/.test(H) && /MISSION\.guard\(\(e\.state&&e\.state\.view\)\|\|'home'\)/.test(H));
 t('the phone tells which chapters have notes (ready) so Mission can pick one', /ready:!ch\.locked&&\(ch\.sections\|\|\[\]\)\.some\(s=>\(s\.questions\|\|\[\]\)\.length>0\)/.test(H));
-t('service worker cache version bumped', /orbit-shell-v17[7-9]/.test(SW));
+t('service worker cache version bumped', /orbit-shell-v180/.test(SW));
 t('no innerHTML in the Mission script', !/innerHTML/.test(ms));
 t('the AI Test no longer opens the Mock test', !/g\.go\('mock'\)/.test(ms) && !/setSecs/.test(ms));
 console.log(p + ' passed, ' + f + ' failed');

@@ -1,0 +1,298 @@
+{
+ "id": "ss-2018",
+ "subject": "Social Science",
+ "year": 2018,
+ "title": "SEBA HSLC Social Science 2018",
+ "code": "C4",
+ "minutes": 180,
+ "marks": 100,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "During the course of which movement did Gandhi give the slogan 'Do or Die'?",
+   "o": [
+    "The Civil Disobedience Movement",
+    "The Non-Cooperation Movement",
+    "The Quit India Movement",
+    "The Khilafat Movement"
+   ],
+   "a": 2,
+   "e": "1942 ke Quit India Movement (Bharat Chhodo Andolan) mein Gandhiji ne 'Do or Die' (Karo ya Maro) ka naara diya."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who was hanged along with Maniram Dewan?",
+   "o": [
+    "Jeuram Duliya Barua",
+    "Piyali Barua",
+    "Gomadhar Kanwar",
+    "Dutiram Barua"
+   ],
+   "a": 1,
+   "e": "1858 mein Maniram Dewan ke saath Piyali Barua ko Jorhat mein phansi di gayi (1857 ke vidroh mein bhumika ke liye)."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Where was the first session of the Assam Association held in 1905?",
+   "o": [
+    "In Sibsagar",
+    "In Jorhat",
+    "In Dibrugarh",
+    "In Golaghat"
+   ],
+   "a": 1,
+   "e": "Assam Association ka pehla adhiveshan 1905 mein Jorhat mein hua tha (sthapana 1903 mein Sibsagar mein). Official key se verify karo."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The preparation of molasses (Gur) from sugarcane is one of the contributions to Indian culture and civilization of the—",
+   "o": [
+    "Austrics",
+    "Negroes",
+    "Dravids",
+    "Mongoloids"
+   ],
+   "a": 0,
+   "e": "Ganne se gur banane ki kala Austric (Nishad) logon ka yogdan mani jaati hai."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is man-made resource?",
+   "o": [
+    "Forest",
+    "Irrigation",
+    "Rivers",
+    "Mineral oil"
+   ],
+   "a": 1,
+   "e": "Jungle, nadiyan aur khanij tel prakritik sansadhan hain. Sinchai (irrigation) insaan ka banaya hua sansadhan hai."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Acid rain generally occurs in",
+   "o": [
+    "polar regions",
+    "forest areas",
+    "industrial areas",
+    "grassland areas"
+   ],
+   "a": 2,
+   "e": "Udyogon aur vahanon se SO2 aur NO2 nikalti hain jo paani se milkar acid banti hain, isliye acid rain mukhya roop se industrial areas mein hoti hai."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Physically the continent of Europe is separated from Asia by the",
+   "o": [
+    "Karakoram Mountain Range and the Black Sea",
+    "Himalayan Mountain Range and the Amur River",
+    "Ural Mountain Range and the Ural River",
+    "Rocky Mountain Range and the Lena River"
+   ],
+   "a": 2,
+   "e": "Europe aur Asia ko Ural parvatmala aur Ural nadi (saath mein Caspian Sea, Black Sea) alag karti hain."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "At present, the total number of National Parks including Kaziranga in Assam is",
+   "o": [
+    "10",
+    "5",
+    "20",
+    "6"
+   ],
+   "a": 1,
+   "e": "2018 ke samay Assam mein 5 rashtriya udyan the: Kaziranga, Manas, Nameri, Orang aur Dibru-Saikhowa. (Baad mein aur jude.) Official key se verify karo."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who presided over the first sitting of the Constituent Assembly of India?",
+   "o": [
+    "Dr. B. R. Ambedkar",
+    "N. Gopalaswami",
+    "Dr. Sacchidananda Sinha",
+    "Syed Mohammed Sadulla"
+   ],
+   "a": 2,
+   "e": "9 December 1946 ki pehli baithak ke asthayi adhyaksh Dr. Sachchidananda Sinha (sabse varishth sadasya) the. Baad mein Dr. Rajendra Prasad sthayi adhyaksh bane."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following Central Banks is the world's oldest Central Bank?",
+   "o": [
+    "Bank of Hindustan",
+    "Risk Bank of Sweden",
+    "Reserve Bank of India",
+    "Bank of Venice"
+   ],
+   "a": 1,
+   "e": "Sweden ka Riksbank (1668) duniya ka sabse purana central bank hai."
+  },
+  {
+   "no": 11,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the two terms of the Gandhi-Irwin Pact of 1931.",
+   "e": "Gandhi-Irwin Pact (5 March 1931) ki do shartein: (1) Sarkar hinsa ke aaropi ko chhodkar sabhi rajnitik qaidiyon ko reeha karegi. (2) Congress Civil Disobedience Movement wapas legi aur Dusre Round Table Conference mein bhaag legi. (Namak banane ki chhoot bhi di gayi.)"
+  },
+  {
+   "no": 12,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the names of two small pictorial books written in 'Sanchipat' in Assam.",
+   "e": "Sanchipat mein likhi do chhoti chitrayukt pustakein: Hastividyarnava (haathi ki vidya) aur Chitra Bhagavata. (Gita Govinda bhi ek udaharan hai.)"
+  },
+  {
+   "no": 13,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the names of two architectural set-up of India which are declared as World Heritage Site by the UNESCO.\nOR\nWrite the names of two scientists in ancient India.",
+   "e": "Taj Mahal aur Qutub Minar (ya Ajanta-Ellora, Sanchi Stupa, Red Fort). OR: Aryabhatta aur Charaka (ya Susruta, Varahamihira, Brahmagupta)."
+  },
+  {
+   "no": 14,
+   "marks": 3,
+   "type": "short",
+   "q": "Write briefly how the national industries of Bengal developed during Swadeshi Movement.\nOR\nBriefly describe the role of women in Swadeshi Movement.",
+   "e": "Swadeshi andolan mein videshi saman ka bahishkar hua aur desi udyog bane: Bengal Chemical, kapda mills, sabun, mitti ke bartan, tanti (hathkargha), bima aur bank, Bengal National College. Desi vastuon ki maang badhi. OR: Mahilaon ne videshi kapde ka bahishkar kiya, juloos aur sabhaon mein bhaag liya, charkha chalaya, Rakhi Bandhan jaise utsavon se ekta dikhayi aur andolan ke liye dhan juta kiya."
+  },
+  {
+   "no": 15,
+   "marks": 3,
+   "type": "short",
+   "q": "What were the First Point of the Four-Point Programme on Partition of Bengal declared by Lord Curzon?",
+   "e": "Curzon ke chaar-sutriya karyakram ka pehla sutra: Chittagong aur Dhaka tatha Mymensingh ke zile Bengal se kaatkar Assam mein milana, jisse Eastern Bengal and Assam naam ka naya praant banega. Official key se verify karo."
+  },
+  {
+   "no": 16,
+   "marks": 3,
+   "type": "short",
+   "q": "Give a brief account of the role of Maniram Dewan in the Revolt of 1857.\nOR\nWrite a brief note on the Peasants' Revolt of Rangia.",
+   "e": "Maniram Dewan ne Kandarpeswar Singha ko Ahom gaddi par wapas lane ki yojana banayi, Piyali Barua ke saath angrezon ke khilaf saazish rachi aur 1858 mein Jorhat mein phansi paye. OR: 1893-94 mein Rangia (Kamrup) ke kisanon ne badhe hue lagaan ke virodh mein sabha ki, lagaan dena roka; Phulguri jaisi jagah par police firing hui aur kai kisan mare gaye."
+  },
+  {
+   "no": 17,
+   "marks": 3,
+   "type": "short",
+   "q": "What are the three main styles of Indian sculptures?\nOR\nWhat are the main divisions made for the ancient Indian architectural set-up?",
+   "e": "Murtikala ki teen shailiyan: Gandhar, Mathura aur Amaravati. OR: Pracheen sthapatya: stupa, vihar aur chaitya (gufa mandir), mandir, mahal aur kile. Official key se verify karo."
+  },
+  {
+   "no": 18,
+   "marks": 4,
+   "type": "short",
+   "q": "Give an account of the Jorhat Sarbojanik Sabha.\nOR\nGive an account of the activities and influence of the 'Quit India Movement' in Assam.",
+   "e": "Jorhat Sarbojanik Sabha 1884 mein Jorhat mein bani, pehle sangathan mein se ek. Iska uddeshya janta ki samasyayen sarkar tak pahunchana, Assam ke hit ki baat rakhna aur rajnitik jagrukta badhana tha. Iske sansthapak Dr. Gangaram Barua jaise netaon mein the. OR: Assam mein 1942 mein Gopinath Bordoloi, Kanaklata Barua (Gohpur mein shahid), Mukunda Kakoti aadi ne netritva kiya; hartal, juloos, thana gherao hue, railway aur sanchar line todi gayi aur kai jaanein gayin. Isse swatantrata ki bhavna badhi."
+  },
+  {
+   "no": 19,
+   "marks": 4,
+   "type": "short",
+   "q": "Write about the causes of the pitiable condition of the peasants and the people who were engaged in cottage industries during the British rule in Assam.",
+   "e": "Kaaran: ooncha lagaan, zamindari shoshan, afeem ki lat, videshi sasta saman aane se kutir udyog ka patan, kheti ki purani vidhi, baadh/akaal aur sahukaron ka karz, tathaa angrezon ki arthik neetiyan."
+  },
+  {
+   "no": 20,
+   "marks": 5,
+   "type": "long",
+   "q": "What were the main causes of the Civil Disobedience Movement? Discuss how Gandhi started this movement. (2+3=5)\nOR\nOn what circumstances did Mahatma Gandhi start the Non-Violence Movement? What were its agenda? Why did Gandhi stop this movement? (2+2+1=5)",
+   "e": "Kaaran: Simon Commission ka virodh, Nehru Report ki asafalta, Purna Swaraj ka prastav (1929, Lahore), arthik mandi, Gandhi ki 11 mang aur Viceroy ka unhe na manana. Shuruat: 12 March 1930 ko Sabarmati se Dandi march (240 mile), 6 April ko Dandi mein namak kanoon todkar andolan shuru. OR (Asahyog/Non-Cooperation): Jallianwala Bagh, Rowlatt Act aur Khilafat ke gussay mein 1920-22; karyakram: videshi saman, school-college, adalaton aur upadhiyon ka tyag, charkha. Chauri-Chaura (Feb 1922) mein hinsa hone par Gandhi ne andolan wapas liya."
+  },
+  {
+   "no": 21,
+   "marks": 5,
+   "type": "long",
+   "q": "Give a brief description about the educational institutions established in Assam under the leadership of Bordoloi Ministry.",
+   "e": "Bordoloi mantrimandal (1946-50) mein Gauhati University (1948), Assam Medical College (Dibrugarh, 1947), Assam Engineering College, Veterinary College, Cotton College ka vistar, Assam Agricultural aur Law institutions tatha kai school-college khule. Official key se verify karo."
+  },
+  {
+   "no": 22,
+   "marks": 2,
+   "type": "short",
+   "q": "What is meant by resource? Mention any one of its main characteristics.\nOR\nWhat is the difference between renewable and non-renewable resources?",
+   "e": "Sansadhan: prakriti ki wo har cheez jo insaan ke upyog mein aati hai aur jise aarthik mulya hai. Visheshta: sansadhan upyogi hote hain ya unka mulya badalta hai. OR: Renewable (hawa, dhoop, jal) dobara mil jaate hain; non-renewable (koyla, petrol) khatam ho jaate hain aur banne mein lakhon saal lagte hain."
+  },
+  {
+   "no": 23,
+   "marks": 2,
+   "type": "short",
+   "q": "Which is the world's largest desert and where is it located?",
+   "e": "Duniya ka sabse bada (garam) registan Sahara hai, jo Uttari Africa mein sthit hai. (Sabse bada registan Antarctica bhi kaha jata hai, par Sahara hi pramukh uttar hai.)"
+  },
+  {
+   "no": 24,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the names of two countries of Europe located in the Mediterranean region.",
+   "e": "Italy aur Spain (ya Greece, France)."
+  },
+  {
+   "no": 25,
+   "marks": 3,
+   "type": "short",
+   "q": "What is global warming? Write how to control global warming. (1+2=3)\nOR\nMention three major causes of environmental change.",
+   "e": "Global warming: greenhouse gas badhne se dharti ke ausat taapman mein vriddhi. Roktham: ped lagana, jeevashm eendhan kam karna, saur/pavan oorja apnana, CFC kam karna. OR: Aabadi vriddhi, udyog aur vahan pradushan, jungle ki katai (aur shaharikaran)."
+  },
+  {
+   "no": 26,
+   "marks": 4,
+   "type": "long",
+   "q": "Discuss briefly the relation among the four major components of the earth's environment.",
+   "e": "Prithvi ke chaar mandal: sthalmandal (lithosphere), jalmandal (hydrosphere), vayumandal (atmosphere) aur jaivmandal (biosphere). Ye aapas mein judey hain: jalmandal se vaashp vayumandal mein jaati hai; vayumandal barish deta hai jo sthalmandal ko kaatkar mitti banata hai; mitti aur paani se jaivmandal (paudhe, jeev) jeevit rehta hai aur badle mein vayu aur mitti ko prabhavit karta hai."
+  },
+  {
+   "no": 27,
+   "marks": 4,
+   "type": "long",
+   "q": "Write in brief about the organizations associated with resource conservation and their role.",
+   "e": "Pramukh sanstha: IUCN, WWF, UNEP, Ministry of Environment, Forests (India), Wildlife Institute. Bhumika: jaiv-vividhta ka sanrakshan, sansadhan ka sahi upyog, jagrukta aur niyam/neeti banana, lupt hote jeevon ki raksha."
+  },
+  {
+   "no": 28,
+   "marks": 4,
+   "type": "short",
+   "q": "Give four reasons why industrial development is still very slow in Assam.\nOR\nMention any four problems of tourism in Assam.",
+   "e": "Kaaran: kachche maal ka sahi upyog na hona, poonji aur bijli ki kami, kharab parivahan (sadak, rail), kushal shramik/prashikshan ki kami, sthaniya bazar ka chhota hona. OR: Kharab sadak/parivahan, aavas aur suvidha ki kami, suraksha aur ugrawad ka dar, prachar-prasar ki kami."
+  },
+  {
+   "no": 29,
+   "marks": 5,
+   "type": "long",
+   "q": "Describe briefly the continental drift theory.",
+   "e": "Alfred Wegener (1912) ke anusar pehle ek hi mahadvip Pangaea tha jo Panthalassa se ghira tha. Baad mein ye Laurasia aur Gondwanaland mein tuta, phir dheere-dheere khiskakar aaj ke mahadvipon mein bata. Praman: mahadvipon ke tat ka mel (Africa-S. America), ek jaise fossil, chattanon ki samanta aur jalvayu ke chinh."
+  },
+  {
+   "no": 30,
+   "marks": 5,
+   "type": "long",
+   "q": "Mention the different streams of human migration into Assam sequentially since the ancient times to the present.\nOR\nDiscuss briefly the causes responsible for variation in the distribution of population in Assam with suitable examples.",
+   "e": "Kramshah pravah: Austric, Dravid, Mongoloid, Aryan (Indo-Aryan), Tai (Ahom), Muslim, aur angrezi kaal mein chai bagan ke majdoor aur Bengal/Bihar se aaye log. OR: Janasankhya vitaran par bhaugolik sthiti (maidan ghane, pahadi kam), mitti ki upjaau shakti, jalvayu, udyog aur shahar (Guwahati), parivahan ka prabhav padta hai."
+  },
+  {
+   "no": 31,
+   "marks": 5,
+   "type": "long",
+   "q": "Draw a sketch map of Assam and locate the following with name: (2+3=5)\n(a) A Coalfield\n(b) An Integrated Infrastructural Development Centre\n(c) A Medical College",
+   "e": "Assam ka khaka banao aur nam sahit dikhao: (a) Coalfield: Makum (Tinsukia), (b) IIDC: Chaygaon (Kamrup) ya Matia (Goalpara), (c) Medical College: Guwahati (GMCH), Dibrugarh (AMCH), Jorhat ya Silchar. Official key se verify karo. Note: pariksha ke aakhri panne (16-19) scan mein nahi hain."
+  }
+ ]
+}

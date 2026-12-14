@@ -9,6 +9,156 @@
      "year": 2025,
      "title": "HSLC 2025",
      "count": 61
+    },
+    {
+     "id": "gm-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 38
+    },
+    {
+     "id": "gm-2019",
+     "year": 2019,
+     "title": "HSLC 2019",
+     "count": 38
+    },
+    {
+     "id": "gm-2018",
+     "year": 2018,
+     "title": "HSLC 2018",
+     "count": 34
+    }
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "General Science",
+   "papers": [
+    {
+     "id": "gs-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 64
+    },
+    {
+     "id": "gs-2021",
+     "year": 2021,
+     "title": "HSLC 2021",
+     "count": 41
+    },
+    {
+     "id": "gs-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 40
+    }
+   ]
+  },
+  {
+   "id": "en",
+   "name": "English",
+   "papers": [
+    {
+     "id": "en-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 63
+    },
+    {
+     "id": "en-2024",
+     "year": 2024,
+     "title": "HSLC 2024",
+     "count": 63
+    },
+    {
+     "id": "en-2023",
+     "year": 2023,
+     "title": "HSLC 2023",
+     "count": 62
+    },
+    {
+     "id": "en-2021",
+     "year": 2021,
+     "title": "HSLC 2021",
+     "count": 33
+    },
+    {
+     "id": "en-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 31
+    },
+    {
+     "id": "en-2019",
+     "year": 2019,
+     "title": "HSLC 2019",
+     "count": 31
+    },
+    {
+     "id": "en-2018",
+     "year": 2018,
+     "title": "HSLC 2018",
+     "count": 29
+    }
+   ]
+  },
+  {
+   "id": "ss",
+   "name": "Social Science",
+   "papers": [
+    {
+     "id": "ss-2024",
+     "year": 2024,
+     "title": "HSLC 2024",
+     "count": 56
+    },
+    {
+     "id": "ss-2023",
+     "year": 2023,
+     "title": "HSLC 2023",
+     "count": 56
+    },
+    {
+     "id": "ss-2021",
+     "year": 2021,
+     "title": "HSLC 2021",
+     "count": 35
+    },
+    {
+     "id": "ss-2020",
+     "year": 2020,
+     "title": "HSLC 2020",
+     "count": 35
+    },
+    {
+     "id": "ss-2019",
+     "year": 2019,
+     "title": "HSLC 2019 (scan adhura)",
+     "count": 26
+    },
+    {
+     "id": "ss-2018",
+     "year": 2018,
+     "title": "HSLC 2018 (scan adhura)",
+     "count": 31
+    }
+   ]
+  },
+  {
+   "id": "asm",
+   "name": "Assamese MIL",
+   "papers": [
+    {
+     "id": "asm-2025",
+     "year": 2025,
+     "title": "HSLC 2025",
+     "count": 35
+    },
+    {
+     "id": "asm-2021",
+     "year": 2021,
+     "title": "HSLC 2021",
+     "count": 33
     }
    ]
   }

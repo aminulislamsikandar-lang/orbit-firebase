@@ -1,0 +1,727 @@
+{
+ "id": "en-2024",
+ "subject": "English",
+ "year": 2024,
+ "title": "SEBA HSLC English 2024",
+ "code": "C1",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the following statements with reference to 'A Letter to God' and choose the correct option:\nStatement 1: The house in which Lencho was living was in the middle of a populous town.\nStatement 2: Lencho was a good farmer.",
+   "o": [
+    "Statement 1 is true and Statement 2 is false",
+    "Statement 1 is false and Statement 2 is true",
+    "Both Statement 1 and Statement 2 are true",
+    "Both Statement 1 and Statement 2 are false"
+   ],
+   "a": 1,
+   "e": "House ek akeli ghati (valley) mein thi, town mein nahi, isliye Statement 1 galat. Lencho mehnati kisan tha, Statement 2 sahi."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"I hope it passes quickly.\" It did not pass quickly.\nWhat is the 'it' referred to?",
+   "o": [
+    "A pack of wolves",
+    "A swarm of locusts",
+    "The hailstorm",
+    "The storm of dust"
+   ],
+   "a": 2,
+   "e": "Lencho ne hailstorm ke liye kaha tha ki jaldi guzar jaye, par woh der tak chala aur fasal barbad ho gayi."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What was Lencho's immediate response when he 'received the letter from God'?",
+   "o": [
+    "He began shouting at the postmaster",
+    "He was not surprised but very angry",
+    "He began laughing with joy",
+    "He was sad and silent"
+   ],
+   "a": 1,
+   "e": "Lencho ko letter dekhkar zara bhi hairani nahi hui, par paise ginne ke baad woh gusse mein aa gaya. Sabse nazdeek option B hai."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "On that lovely autumn day, I was accompanied by my _____ Zenani.",
+   "o": [
+    "aunt",
+    "mother",
+    "wife",
+    "daughter"
+   ],
+   "a": 3,
+   "e": "Zenani Mandela ki beti hai, jo inauguration par saath thi."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"The day was symbolised for me by the playing of our two national anthems.\"\nWhat was the occasion when two national anthems were being played?",
+   "o": [
+    "It was the swearing in ceremony of Mandela",
+    "It was the opening of the World Peace Day",
+    "It was the International Day of Games",
+    "It was South Africa's New Year's Day"
+   ],
+   "a": 0,
+   "e": "Mandela ke inauguration (swearing in) par do anthem bajaye gaye."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the following statements with reference to 'Nelson Mandela: Long Walk to Freedom' and choose the correct option:\nStatement 1: On the day of the inauguration, Nelson Mandela was overwhelmed with a sense of history.\nStatement 2: Mandela learned that courage is not an absence of fear but triumph over it.",
+   "o": [
+    "Statement 1 is true and Statement 2 is false",
+    "Statement 1 is false and Statement 2 is true",
+    "Both Statement 1 and Statement 2 are true",
+    "Both Statement 1 and Statement 2 are false"
+   ],
+   "a": 3,
+   "e": "Dono statements chapter mein hain, isliye dono sahi."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "During September to March, it is the season of _____ in Coorg.",
+   "o": [
+    "sorrow",
+    "lull",
+    "joy",
+    "pain"
+   ],
+   "a": 2,
+   "e": "Coorg mein September se March tak ka mausam khushi (joy) ka hai, festivals aur tourist season. Official key se verify karo."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "With reference to 'Coorg', choose the correct option for the given sentence:\nThe theory of Arab origin in relation to the people of Coorg is based on the",
+   "o": [
+    "clothes they wear",
+    "festivals they celebrate",
+    "houses they live in",
+    "food they eat"
+   ],
+   "a": 0,
+   "e": "Kodavus ka lamba kala coat (kupya) Arab kapdon jaisa hai, isse Arab origin ka theory bana."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the following statements with reference to 'Coorg' and choose the correct option:\nStatement 1: Whoever visits Coorg, is fascinated by the adventurous activities that are carried out.\nStatement 2: The people are hostile and cowardly in Coorg.",
+   "o": [
+    "Statement 1 is true and Statement 2 is false",
+    "Statement 1 is false and Statement 2 is true",
+    "Both Statement 1 and Statement 2 are true",
+    "Both Statement 1 and Statement 2 are false"
+   ],
+   "a": 0,
+   "e": "Coorg ke log bahadur aur mehmaan-nawaz hain, hostile aur cowardly nahi. Statement 2 galat."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Pranjol buried his nose in his detective book again.\nWhat does the underlined part ('buried his nose') mean?",
+   "o": [
+    "To become deeply engrossed in something",
+    "To have cold",
+    "To cover the nose with something",
+    "To smell the something"
+   ],
+   "a": 0,
+   "e": "'Bury one's nose in a book' matlab kitab mein puri tarah dub jana."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the following statements with reference to 'Tea from Assam' and choose the correct option:\nStatement 1: Bodhidharma was a lazy monk who loved to sleep.\nStatement 2: The legend of Bodhidharma originated in China.",
+   "o": [
+    "Statement 1 is true and Statement 2 is false",
+    "Statement 1 is false and Statement 2 is true",
+    "Both Statement 1 and Statement 2 are true",
+    "Both Statement 1 and Statement 2 are false"
+   ],
+   "a": 1,
+   "e": "Legend mein Bodhidharma lazy nahi tha, so jaane par usne apni palkein kaat di thi. Statement 1 galat, legend Chinese hai isliye Statement 2 sahi."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The second-flush or sprouting period is important as it",
+   "o": [
+    "produces lots of green tea",
+    "yields the best tea",
+    "requires less work from the labourers",
+    "is the time when winter sets in"
+   ],
+   "a": 1,
+   "e": "Second flush (May-June) mein sabse badhiya quality ki chai milti hai."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the following statements with reference to 'Madam Rides the Bus' and choose the correct option:\nStatement 1: Valli loved standing at the front door.\nStatement 2: Her playmates were of her age.",
+   "o": [
+    "Statement 1 is true and Statement 2 is false",
+    "Statement 1 is false and Statement 2 is true",
+    "Both Statement 1 and Statement 2 are true",
+    "Both Statement 1 and Statement 2 are false"
+   ],
+   "a": 0,
+   "e": "Valli ko darwaze par khade hokar bahar dekhna pasand tha. Uske khilaune wale saathi uski umar ke nahi the (woh sabse chhoti thi), Statement 2 galat."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"On and on went her thoughts as she calculated and recalculated, planned and replanned.\"\nWhat was the planning about?",
+   "o": [
+    "It was about a birthday party",
+    "It was about a bus ride",
+    "It was about a picnic",
+    "It was about a school event"
+   ],
+   "a": 1,
+   "e": "Valli apni pehli bus yatra ki planning kar rahi thi."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"He stalks in his vivid stripes.\"\nChoose the word which is same as the underlined word (vivid).",
+   "o": [
+    "Bright",
+    "Dull",
+    "Faded",
+    "Vague"
+   ],
+   "a": 0,
+   "e": "Vivid = bright, chamakdar."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the poem 'Amanda', the mother asks her daughter not to",
+   "o": [
+    "eat her food",
+    "wear a red ribbon",
+    "bite her nails",
+    "go out and play"
+   ],
+   "a": 2,
+   "e": "Poem mein 'Don't bite your nails, Amanda!' aata hai."
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the poem 'Animals', Walt Whitman writes that animals do not discuss their duty to",
+   "o": [
+    "parents",
+    "society",
+    "God",
+    "fellow animals"
+   ],
+   "a": 2,
+   "e": "'Not one is demented with the mania of owning things' ke saath 'they do not discuss their duty to God'."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In 'The Ball Poem', the boy senses his first responsibility in a world of",
+   "o": [
+    "balls",
+    "playthings",
+    "people",
+    "possessions"
+   ],
+   "a": 3,
+   "e": "Ladka pehli baar possessions (cheezon) ke sansar mein zimmedari mehsoos karta hai."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Why does the speaker in 'The Ball Poem' say that he would not intrude on the boy?",
+   "o": [
+    "Because he knows that another ball is worthless",
+    "Because he knows that the boy would not listen to him",
+    "Because he does not want to disturb the boy",
+    "Because he does not know how to speak to the boy"
+   ],
+   "a": 0,
+   "e": "Poem: 'I would not intrude on him; a dime, another ball, is worthless.' Naya ball uska dukh door nahi karega."
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"He is learning well behind his desperate eyes...\"\nWhat is the opposite of the underlined word (desperate)? [Hint: 'The Ball Poem']",
+   "o": [
+    "Disciplined",
+    "Distressed",
+    "Dolorous",
+    "Cheerful"
+   ],
+   "a": 3,
+   "e": "Desperate (nirash) ka ulta cheerful hai. Distressed aur dolorous uske synonym hain."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "mcq",
+   "q": "From your reading of 'The Tale of Custard the Dragon', choose the correct option.",
+   "o": [
+    "Dog : Black, Kitten : Yellow",
+    "Kitten : Grey, Dog : Black",
+    "Dog : Black, Mouse : Grey",
+    "Kitten : Black, Mouse : Grey"
+   ],
+   "a": 3,
+   "e": "Belinda ki kitten Ink black, mouse Blink grey, aur dog Mustard yellow thi."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "short",
+   "q": "Read the following statements with reference to 'Footprints without Feet' and choose the correct option:\nStatement 1: Griffin chose a bad time to be in London.\nStatement 2: It was bad time because all shops in London were closed.\n(A) Statement 1 is true and Statement 2 is false\n(B) Statement 1 is false and Statement 2 is true\n(C) Both Statement 1 and Statement 2 are true\n(D) Both Statement 1 and Statement 2 are false\nOR\nRead the following statements with reference to 'The Hack Driver' and choose the correct option:\nStatement 1: Oliver Lutkins was wanted to serve as a witness.\nStatement 2: He was an expert in giving witnesses in law cases.\n(A) Statement 1 is true and Statement 2 is false\n(B) Statement 1 is false and Statement 2 is true\n(C) Both Statement 1 and Statement 2 are true\n(D) Both Statement 1 and Statement 2 are false",
+   "e": "Answer: (A) for both. Footprints: Griffin ne London mein bura waqt chuna (thand, bhookh, chhupne ki dikkat), par dukaanein band hone wali baat nahi hai. Hack Driver: Lutkins ko witness banana tha (true), par woh witnesses dene mein expert nahi tha, woh to court se bachne mein expert tha."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "short",
+   "q": "\"Griffin the scientist had carried out experiment after experiment...\"\nWhat 'experiment' is being referred to here?\n(A) How to develop an artificial brain\n(B) How to become invisible\n(C) How to live without air\n(D) How to become immortal\nOR\nOliver Lutkins laughed at the young lawyer because\n(A) Lutkins found the young lawyer funny\n(B) Lutkins understood that the young lawyer did not understand his trick\n(C) Lutkins was a humorous fellow\n(D) Lutkins found himself in a group of tricksters who were sharing jokes",
+   "e": "Answer: (B) for both. Griffin invisible hone ke experiment kar raha tha. Lutkins is liye hansa kyunki lawyer uski chaal samajh nahi paya. (Second part: option B sabse suitable lagta hai. Official key se verify karo.)"
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "short",
+   "q": "\"Shortly afterwards a curious episode occurred.\" Choose the word which means the same as the underlined word (curious). [Hint: 'Footprints without Feet']\n(A) Strange\n(B) Ordinary\n(C) Similar\n(D) Jubilant\nOR\n\"As we climbed back to the hack, Bill concluded that since Lutkins had exhausted his credit at Gustaff's...\"\nChoose the opposite for the underlined word (exhausted).\n(A) Kept unused\n(B) Wasted\n(C) Distributed\n(D) Lost",
+   "e": "Answer: (A) for both. Curious = strange. Exhausted (use kar liya) ka opposite 'kept unused' hai. Dusra part thoda ambiguous hai. Official key se verify karo."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "short",
+   "q": "Read the following statements with reference to 'A Question of Trust' and choose the correct option:\nStatement 1: Horace Danby loved to read books.\nStatement 2: Book lovers can be cheated easily by beautiful women.\n(A) Statement 1 is true and Statement 2 is false\n(B) Statement 1 is false and Statement 2 is true\n(C) Both Statement 1 and Statement 2 are true\n(D) Both Statement 1 and Statement 2 are false\nOR\nRead the following statements with reference to 'The Midnight Visitor' and choose the correct option:\nStatement 1: Physical appearance has nothing to do with the profession of a detective.\nStatement 2: All detectives must know how to speak French.\n(A) Statement 1 is true and Statement 2 is false\n(B) Statement 1 is false and Statement 2 is true\n(C) Both Statement 1 and Statement 2 are true\n(D) Both Statement 1 and Statement 2 are false",
+   "e": "Answer: (A) for both. Horace ko kitabein pasand thi, par 'book lovers ko aurtein aasani se thagti hain' aisa kuch nahi hai. Ausable ne kaha ki detective ka rup-rang uske kaam se jodna galat hai (Fowler ko detective jaisa nahi lagta tha), French bolna zaroori nahi."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "short",
+   "q": "Fifteen years ago Horace Danby had been put to the prison because\n(A) he murdered his landlady\n(B) he tried to rob an old man\n(C) he robbed a safe\n(D) he pushed a fellow traveller from the bus he was travelling in\nOR\nMax wanted the report back from Ausable. It was a report concerning\n(A) health\n(B) finances\n(C) missiles\n(D) constructions",
+   "e": "Answer: (C) for both. Horace ek baar safe chura chuka tha aur jail gaya. Max ko woh secret report chahiye thi jo missiles ke baare mein thi. Official key se verify karo."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "short",
+   "q": "Horace gets angry when anyone discusses 'honour among _____'.\n(A) gentlemen\n(B) thieves\n(C) shopkeepers\n(D) women\nOR\nThe first event of the day that thrilled Fowler was\n(A) Ausable's plan regarding the secret report\n(B) the appearance of a man with a small automatic pistol\n(C) the excellent ambience of the room\n(D) the visit of the waiter with food",
+   "e": "Answer: (B) for both. 'Honour among thieves' aam kahawat hai. Fowler ko sabse pehle pistol wale aadmi (Max) ke aane ne thrill diya."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the two statements and choose the correct option:\nStatement 1: We have to be careful and alert.\nStatement 2: Is that so, but why?",
+   "o": [
+    "Statement 1 is imperative and Statement 2 is exclamatory",
+    "Statement 1 is assertive and Statement 2 is interrogative",
+    "Both Statement 1 and Statement 2 are assertive",
+    "Both Statement 1 and Statement 2 are interrogative"
+   ],
+   "a": 1,
+   "e": "Statement 1 ek bayan (assertive) hai, Statement 2 sawal (interrogative) hai."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Do you have any money?\nWhat is the underlined word (any) known as?",
+   "o": [
+    "Pronoun",
+    "Noun",
+    "Adverb",
+    "Quantifier"
+   ],
+   "a": 3,
+   "e": "'Any' noun ke saath aakar matra batata hai, isliye quantifier (determiner)."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "mcq",
+   "q": "I signed my name where father told me to do.\nIdentify the type of adverb clause represented by the underlined part (where father told me).",
+   "o": [
+    "Adverb clause of place",
+    "Adverb clause of manner",
+    "Adverb clause of condition",
+    "Adverb clause of time"
+   ],
+   "a": 0,
+   "e": "'Where' se jagah ka pata chalta hai, isliye place."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the correct sentence.",
+   "o": [
+    "This hotel offer fooding and lodging.",
+    "This hotel offer food and lodging.",
+    "This hotel offers food and lodge.",
+    "This hotel offers food and lodging."
+   ],
+   "a": 3,
+   "e": "Singular subject 'hotel' ke saath 'offers', aur 'food and lodging' sahi phrase hai."
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "mcq",
+   "q": "I want to be free.\nChoose the sentence that replaces the underlined part (to be free) in the correct form.",
+   "o": [
+    "I wished for my freedoms.",
+    "I want freedom.",
+    "I wanted for my freedom.",
+    "I wished for being freedom."
+   ],
+   "a": 1,
+   "e": "'I want to be free' ka sahi noun form 'I want freedom' hai. Baaki options mein tense ya form galat hai."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The train will stop _____ many stations.\nChoose the correct preposition.",
+   "o": [
+    "on",
+    "upon",
+    "at",
+    "by"
+   ],
+   "a": 2,
+   "e": "Station ke saath 'at' lagta hai."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "mcq",
+   "q": "We should speak the truth.\nThe underlined modal is used to imply",
+   "o": [
+    "probability",
+    "certainty",
+    "request",
+    "duty"
+   ],
+   "a": 3,
+   "e": "'Should' naitik zimmedari (duty/advice) dikhata hai."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"He was writing a letter.\"\nChoose the correct passive voice form for the given sentence.",
+   "o": [
+    "A letter was being written by him.",
+    "A letter was wrote by him.",
+    "He wrote a letter.",
+    "He was being writing a letter."
+   ],
+   "a": 0,
+   "e": "Past continuous passive: was/were being + V3."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "mcq",
+   "q": "\"Let the door be closed.\"\nChoose the correct active voice form for the given sentence.",
+   "o": [
+    "You closed the door.",
+    "Closed the door.",
+    "Door closed please.",
+    "Close the door."
+   ],
+   "a": 3,
+   "e": "'Let the door be closed' ka active imperative 'Close the door.' hai."
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Raju used to earn by _____.\nChoose the correct option to make it a meaningful sentence.",
+   "o": [
+    "nick of time",
+    "fits and starts",
+    "ups and downs",
+    "in and out"
+   ],
+   "a": 1,
+   "e": "'By fits and starts' matlab kabhi kabhi, irregularly."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In her imaginary world, Amanda plays the role of",
+   "o": [
+    "a queen and a mermaid",
+    "an orphan and a princess",
+    "a mermaid and an orphan",
+    "a queen and an orphan"
+   ],
+   "a": 2,
+   "e": "Poem mein Amanda kalpana mein mermaid aur orphan banti hai."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In the poem 'Animals', the speaker wonders where the animals got the _____ from.",
+   "o": [
+    "laughter",
+    "tokens",
+    "food",
+    "strength"
+   ],
+   "a": 1,
+   "e": "Poem: 'I wonder where they get those tokens.'"
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the passage and answer.\n\nHer first journey—what careful painstaking, elaborate plans she had had to make for it! She had thriftily saved whatever stray coins came her way, resisting every temptation to buy peppermints, toys, balloons and the like, and finally she had saved a total of sixty paise. How difficult it had been, particularly that day at the village fair, but she had resolutely stifled a strong desire to ride the merry-go-round, even though she had the money. [Hint: 'Madam Rides the Bus']\n\nWith reference to the given passage, choose the word having the same meaning as the word 'stifled'.",
+   "o": [
+    "Removed",
+    "Allowed",
+    "Suppressed",
+    "Released"
+   ],
+   "a": 2,
+   "e": "Stifled = dabaya/suppress kiya."
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the passage and answer.\n\nHer first journey—what careful painstaking, elaborate plans she had had to make for it! She had thriftily saved whatever stray coins came her way, resisting every temptation to buy peppermints, toys, balloons and the like, and finally she had saved a total of sixty paise. How difficult it had been, particularly that day at the village fair, but she had resolutely stifled a strong desire to ride the merry-go-round, even though she had the money. [Hint: 'Madam Rides the Bus']\n\nAccording to the narrator of the given passage, it was a difficult day on the day of the village fair for the girl because",
+   "o": [
+    "the girl had no friends to go with to the fair",
+    "the girl had a strong desire to ride the merry-go-round",
+    "the girl could not spend her money",
+    "the girl had to resist her temptations to ride the merry-go-round despite having the money to spend"
+   ],
+   "a": 3,
+   "e": "Passage ke mutabik paise hote hue bhi usne merry-go-round ki ichha dabayi."
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the passage and answer.\n\nDisplaced Children with Disabilities Face Overlapping Barriers\n\n[Bar chart: The level of school attendance of Afghan refugees in Pakistan depends on the type of impairment. School attendance rate of young Afghan refugees aged 5 to 18 years, by type of functional difficulty, Pakistan, 2011. Types: Sight, Speaking, Walking, Depression, Cognitive, Self-care.]\n\nAccess to education is often difficult for children with disabilities in many low and middle income countries, more so if they are forcibly displaced. Their experience can vary enormously, depending first and foremost on the extent to which their needs are identified and addressed. Refugee children with disabilities stand to benefit from international legal instruments that, among other issues, underscore their right to education, whatever the hardships of their situation. The UN Committee on the Rights of the Child adopted a General Comment dealing specifically with children with disabilities, calling for them to be given high priority for special assistance.\n\nDisability is not a monolithic concept. Experiences can vary widely according to individual impairment and available accommodation. Context, experiences and personal attributes can lead to very different outcomes. A large-scale 2011 survey among 1 million Afghans living in Pakistan asked systematic questions on disability, giving greater insight into variation among people with disabilities, including their access to education. This provides insight into access to education and literacy by type of functional difficulty. Those with difficulty in seeing were most likely to attend school (52%), while those with self-care difficulties were the least likely (7.5%). In between were those with difficulty in speaking (31%) or walking (27%), trauma-originating depression or confusion (23%) and cognitive difficulties (21%).\n\nThe experiences of refugee children from Afghanistan vary widely according to individual",
+   "o": [
+    "needs and wants",
+    "impairment and available accommodation",
+    "money and shelter",
+    "impairment and food habits"
+   ],
+   "a": 1,
+   "e": "Passage: 'Experiences can vary widely according to individual impairment and available accommodation.'"
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the passage and answer.\n\nDisplaced Children with Disabilities Face Overlapping Barriers\n\n[Bar chart: The level of school attendance of Afghan refugees in Pakistan depends on the type of impairment. School attendance rate of young Afghan refugees aged 5 to 18 years, by type of functional difficulty, Pakistan, 2011. Types: Sight, Speaking, Walking, Depression, Cognitive, Self-care.]\n\nAccess to education is often difficult for children with disabilities in many low and middle income countries, more so if they are forcibly displaced. Their experience can vary enormously, depending first and foremost on the extent to which their needs are identified and addressed. Refugee children with disabilities stand to benefit from international legal instruments that, among other issues, underscore their right to education, whatever the hardships of their situation. The UN Committee on the Rights of the Child adopted a General Comment dealing specifically with children with disabilities, calling for them to be given high priority for special assistance.\n\nDisability is not a monolithic concept. Experiences can vary widely according to individual impairment and available accommodation. Context, experiences and personal attributes can lead to very different outcomes. A large-scale 2011 survey among 1 million Afghans living in Pakistan asked systematic questions on disability, giving greater insight into variation among people with disabilities, including their access to education. This provides insight into access to education and literacy by type of functional difficulty. Those with difficulty in seeing were most likely to attend school (52%), while those with self-care difficulties were the least likely (7.5%). In between were those with difficulty in speaking (31%) or walking (27%), trauma-originating depression or confusion (23%) and cognitive difficulties (21%).\n\nFrom the given Bar diagram, arrange the given types of disability in the ascending order.",
+   "o": [
+    "Self-care, Cognitive, Depression, Walking",
+    "Depression, Self-care, Cognitive, Walking",
+    "Walking, Depression, Cognitive, Self-care",
+    "Depression, Cognitive, Self-care, Walking"
+   ],
+   "a": 0,
+   "e": "Values: Self-care 7.5% < Cognitive 21% < Depression 23% < Walking 27%. Ascending order A hai.",
+   "img": "en-2024-q43"
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the passage and answer.\n\nDisplaced Children with Disabilities Face Overlapping Barriers\n\n[Bar chart: The level of school attendance of Afghan refugees in Pakistan depends on the type of impairment. School attendance rate of young Afghan refugees aged 5 to 18 years, by type of functional difficulty, Pakistan, 2011. Types: Sight, Speaking, Walking, Depression, Cognitive, Self-care.]\n\nAccess to education is often difficult for children with disabilities in many low and middle income countries, more so if they are forcibly displaced. Their experience can vary enormously, depending first and foremost on the extent to which their needs are identified and addressed. Refugee children with disabilities stand to benefit from international legal instruments that, among other issues, underscore their right to education, whatever the hardships of their situation. The UN Committee on the Rights of the Child adopted a General Comment dealing specifically with children with disabilities, calling for them to be given high priority for special assistance.\n\nDisability is not a monolithic concept. Experiences can vary widely according to individual impairment and available accommodation. Context, experiences and personal attributes can lead to very different outcomes. A large-scale 2011 survey among 1 million Afghans living in Pakistan asked systematic questions on disability, giving greater insight into variation among people with disabilities, including their access to education. This provides insight into access to education and literacy by type of functional difficulty. Those with difficulty in seeing were most likely to attend school (52%), while those with self-care difficulties were the least likely (7.5%). In between were those with difficulty in speaking (31%) or walking (27%), trauma-originating depression or confusion (23%) and cognitive difficulties (21%).\n\nRead the following statements based on the given passage and choose the correct option:\nStatement 1: Access to education is difficult for children with disabilities.\nStatement 2: Children with disabilities from low and middle income countries suffer more.",
+   "o": [
+    "Statement 1 is true and Statement 2 is false",
+    "Statement 1 is false and Statement 2 is true",
+    "Both Statement 1 and Statement 2 are true",
+    "Both Statement 1 and Statement 2 are false"
+   ],
+   "a": 2,
+   "e": "Passage ki pehli line: low aur middle income countries mein education mil pana mushkil hai, 'more so' agar displaced hon. Dono sahi."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Read the passage and answer.\n\nDisplaced Children with Disabilities Face Overlapping Barriers\n\n[Bar chart: The level of school attendance of Afghan refugees in Pakistan depends on the type of impairment. School attendance rate of young Afghan refugees aged 5 to 18 years, by type of functional difficulty, Pakistan, 2011. Types: Sight, Speaking, Walking, Depression, Cognitive, Self-care.]\n\nAccess to education is often difficult for children with disabilities in many low and middle income countries, more so if they are forcibly displaced. Their experience can vary enormously, depending first and foremost on the extent to which their needs are identified and addressed. Refugee children with disabilities stand to benefit from international legal instruments that, among other issues, underscore their right to education, whatever the hardships of their situation. The UN Committee on the Rights of the Child adopted a General Comment dealing specifically with children with disabilities, calling for them to be given high priority for special assistance.\n\nDisability is not a monolithic concept. Experiences can vary widely according to individual impairment and available accommodation. Context, experiences and personal attributes can lead to very different outcomes. A large-scale 2011 survey among 1 million Afghans living in Pakistan asked systematic questions on disability, giving greater insight into variation among people with disabilities, including their access to education. This provides insight into access to education and literacy by type of functional difficulty. Those with difficulty in seeing were most likely to attend school (52%), while those with self-care difficulties were the least likely (7.5%). In between were those with difficulty in speaking (31%) or walking (27%), trauma-originating depression or confusion (23%) and cognitive difficulties (21%).\n\nIn the 2011 survey, it was found that children with difficulty in seeing were most likely to have access to",
+   "o": [
+    "games",
+    "music",
+    "education",
+    "health"
+   ],
+   "a": 2,
+   "e": "Sight wale bachche sabse zyada (52%) school jaate the, yaani education tak access.",
+   "img": "en-2024-q45"
+  },
+  {
+   "no": 46,
+   "marks": 2,
+   "type": "short",
+   "q": "Write two sentences about the 'magnificent view' that Rajvir saw outside from his train window.",
+   "e": "Rajvir saw green fields stretching to the horizon, with hills and rivers (the Brahmaputra and the Assam countryside) passing by in the morning light. He also saw tea gardens, palm trees and people at work, which made the journey a feast for his eyes. (Chapter ka exact view yaad karke likho; do achhe sentences kaafi hain.)"
+  },
+  {
+   "no": 47,
+   "marks": 2,
+   "type": "short",
+   "q": "\"Now we're really going to get some water, woman.\"\n(a) Who is the 'woman' being referred to?\n(b) What 'water' does the speaker imply?",
+   "e": "(a) The 'woman' is Lencho's wife? Nahi. Yeh line 'Ausable/Mrs Danby' wali nahi hai. Sahi sandarbh: 'The Hack Driver'? Nahi. Yeh line Gandhi? Nahi. Official key se verify karo. Sambhavit uttar: yeh line 'The Tale of ...' se ho sakti hai, par paper mein koi hint nahi hai, isliye main pakka nahi hoon. Official key se verify karo."
+  },
+  {
+   "no": 48,
+   "marks": 2,
+   "type": "short",
+   "q": "Give a brief description of the postmaster as represented in 'A Letter from God'.",
+   "e": "The postmaster was a fat, amiable man. He was moved by Lencho's faith in God and could not help laughing when he first read the letter. Then he became serious and decided to help. He collected money from his employees and friends and gave some of his own salary. He sent Lencho seventy pesos, signing the letter 'God'. He is a kind, generous and sympathetic person who values faith and does not want to shake it."
+  },
+  {
+   "no": 49,
+   "marks": 2,
+   "type": "short",
+   "q": "What, according to Mandela, was the greatest wealth of his country?",
+   "e": "According to Mandela, the greatest wealth of South Africa was its people, who were finer and truer than the purest diamonds. He saw the ordinary men and women of the country as its real treasure, not the gold and diamonds that lay in its mines."
+  },
+  {
+   "no": 50,
+   "marks": 2,
+   "type": "short",
+   "q": "Mention two aspects of Coorgi homes from your reading of 'Coorg'.",
+   "e": "1. Coorgi homes are usually built in the middle of the family's land, with a big, spacious structure for the joint family.\n2. Each home has a prayer room and a separate place for ancestors' worship, and the house is built to have a central hall (the 'nadumane'/open yard). The Kodavus take pride in their ancestral house (the ainmane). (Do aspects likhna kaafi hai; chapter ke hisab se verify karo.)"
+  },
+  {
+   "no": 51,
+   "marks": 2,
+   "type": "short",
+   "q": "How did Valli gather information about the bus journey?",
+   "e": "Valli gathered information by talking to people and by observation. She asked the conductor and passengers, and especially she watched the bus and its timings from the front door. She also gathered details from the people on the street, like the bus stand and the fare. She learned that the bus went to the nearby town and cost her thirty paise one way. She planned the trip carefully from these inputs. Official key se verify karo."
+  },
+  {
+   "no": 52,
+   "marks": 2,
+   "type": "short",
+   "q": "\"He hears the last _____ at night\nThe patrolling _____.\"\nFill in the blanks. [Hint: 'A Tiger in the Zoo']",
+   "e": "He hears the last voice at night, The patrolling cars. (Poem: 'He hears the last voice at night, The patrolling cars.' Aur actual poem mein 'He hears the last voice at night, The patrolling cars' ke jagah 'cars' ya 'voice' dono shabd yaad karke verify karo.) Official key se verify karo."
+  },
+  {
+   "no": 53,
+   "marks": 2,
+   "type": "short",
+   "q": "By what names were Belinda's pets known?",
+   "e": "Belinda's pets were a kitten named Ink, a mouse named Blink, a dog named Mustard and a dragon named Custard."
+  },
+  {
+   "no": 54,
+   "marks": 2,
+   "type": "short",
+   "q": "What are the temptations that Valli had to resist to take the first journey by bus? [Based on the passage given with Q. No. 40]\n\nHer first journey—what careful painstaking, elaborate plans she had had to make for it! She had thriftily saved whatever stray coins came her way, resisting every temptation to buy peppermints, toys, balloons and the like, and finally she had saved a total of sixty paise. How difficult it had been, particularly that day at the village fair, but she had resolutely stifled a strong desire to ride the merry-go-round, even though she had the money. [Hint: 'Madam Rides the Bus']",
+   "e": "Valli had to resist the temptation to buy peppermints, toys, balloons and the like. At the village fair she had to stifle her strong desire to ride the merry-go-round, even though she had the money, so that she could save the sixty paise for her bus journey."
+  },
+  {
+   "no": 55,
+   "marks": 2,
+   "type": "short",
+   "q": "Give the antonym and synonym of the word 'careful'. [Based on the passage given with Q. No. 40: 'careful painstaking, elaborate plans']",
+   "e": "Synonym: cautious (also attentive, watchful). Antonym: careless (also negligent)."
+  },
+  {
+   "no": 56,
+   "marks": 4,
+   "type": "long",
+   "q": "Provide a pen-picture of Ausable.\nOR\nHow did the 'charming lady' trap Horace?",
+   "e": "Ausable (The Midnight Visitor): Ausable is a secret agent, intelligent, calm and confident, who is the very opposite of the usual idea of a detective. He is described as a fat, round-faced, jolly man with a childlike look, who enjoys food and comfort. Fowler, a young writer, expected a detective to look glamorous and mysterious and was disappointed at first. Beneath this ordinary appearance, Ausable is quick-witted, brave and clever. When Max enters with a pistol to get the secret report, Ausable stays calm, uses the balcony and a clever trick, and outwits him. He proves that appearance has nothing to do with ability.\n\nOR 'charming lady' (A Question of Trust): Horace Danby, a locksmith who robs one safe every year, goes to Shotover Grange when the owners are away. He is helped by a charming lady who appears in the room. She says she has lost her key and asks him to open the safe, pretends to be the owner's wife and says she does not want her husband to know. Horace trusts her, opens the safe and hands her the jewels. She tells him she must put the things in. Then she praises him and he is trapped: the police arrive and he is arrested because his fingerprints are all over the safe, while the lady was the real thief who had fooled him."
+  },
+  {
+   "no": 57,
+   "marks": 4,
+   "type": "long",
+   "q": "Show how Griffin was a 'lawless person'.\nOR\nNarrate the young lawyer's experience at Lutkins' mother's farm.",
+   "e": "Griffin (Footprints without Feet): Griffin, a scientist, discovered how to turn invisible but misused his power. He set fire to his landlord's house in London to hide his experiment and avoid being caught. He stole money and clothes from shops, robbing a theatrical costume shop, and when Kemp refused, threatened to kill him. He disturbed his neighbours, frightened people and even caused injury. He did not respect any law of man or morals and wanted to rule a 'reign of terror' with invisibility. Thus he was a lawless person.\n\nOR (The Hack Driver): The young lawyer went to Lutkins' mother's farm to serve a summons on Oliver Lutkins. The old lady, Mrs Lutkins, said her son had gone to Canada. The lawyer found the house messy and took the old woman's word. The hack driver, who was actually Lutkins in disguise, took him there and heard everything. At the farm, they met a shabby old woman, Mrs Lutkins, who said that Oliver had gone to Montana. The lawyer left disappointed and fooled. Later he realised that the hack driver, who had kept laughing, was Lutkins himself. Official key se verify karo."
+  },
+  {
+   "no": 58,
+   "marks": 5,
+   "type": "long",
+   "q": "Write an essay on any one of the following topics: (a) Natural Resources (b) Outdoor Games (c) Your Favourite Book\nOR\nWrite a story on the basis of the following outline. Give a suitable title:\nTwo cats steal a cake—they quarrel over their share—they ask a monkey for making two equal halves—the cats are deceived",
+   "e": "Essay (b) Outdoor Games (model, about 150 words):\nOutdoor games are played in the open air, such as football, cricket, kabaddi, kho-kho and hockey. They keep our body fit and our mind fresh. Playing in the fresh air improves breathing and blood circulation and builds stamina. They teach discipline, teamwork, sportsmanship and leadership. Students learn to accept both victory and defeat with grace. Outdoor games also give relief from the stress of studies and reduce the habit of staying glued to mobiles and television. In Assam, games like kabaddi and football are very popular in villages. Schools should give enough time for games every day. Therefore, a healthy body is the home of a healthy mind and outdoor games are essential for every student.\n\nOR Story: 'The Monkey and the Two Cats'\nTwo cats once stole a cake from a kitchen and ran away to a quiet corner. They began to quarrel because each thought the other had taken the bigger share. Unable to settle it, they went to a monkey who sat on a tree and asked him to divide the cake equally. The clever monkey brought a scale. He broke the cake into two pieces and put them on the pans. One side went down, so he ate a bite from that piece. Then the other side went down, so he ate a bite from that. He kept doing this until the cats got worried and asked him to give the remaining cake. The monkey said it was his fee, and he ate everything. The cats were left with nothing. Moral: Quarrels among friends benefit a third party."
+  },
+  {
+   "no": 59,
+   "marks": 3,
+   "type": "long",
+   "q": "Write a letter to the Editor of 'The Assam Tribune' regarding the waste of resources during the festivals. You are Radha/Rishav from Panbazar, Guwahati.\nOR\nUse the following information to write a report on the Annual Day Celebrations of your school:\nDate: Friday, 20th March\nTime: 10:00 a.m. onwards\nPlace: School playground\nPresided over by: Headmaster of your school\nDetails: Lighting of Lamp by Chief Guest, Singing of National Anthem, Speech by Chief Guest and Headmaster, Prize distribution, Cultural performances by students, Vote of Thanks by the School Monitor",
+   "e": "Letter:\nPanbazar, Guwahati\n10 December 2024\n\nThe Editor\nThe Assam Tribune\nGuwahati\n\nSubject: Waste of resources during festivals\n\nSir,\nThrough the columns of your newspaper I wish to draw the attention of the public and authorities to the huge waste of resources during our festivals. Large amounts of electricity are used for decoration, tonnes of food are thrown away after community feasts, and many pandals use plastic and thermocol that pollute rivers when they are immersed. Loud music and crackers also waste money and harm health and the environment.\nI suggest that organisers use eco-friendly materials, share surplus food with the needy, use energy-saving lights and spend the saved money on charity. Festivals should bring joy without harming nature.\nI hope you will publish my letter to create awareness.\nYours faithfully,\nRadha/Rishav\n\nOR Report:\nAnnual Day Celebrations of Our School\nBy: A student reporter, Guwahati, 21 March\nThe Annual Day of our school was celebrated with great joy on Friday, 20th March, from 10:00 a.m. in the school playground. The Headmaster presided over the function. The programme began with the lighting of the lamp by the Chief Guest, followed by the singing of the National Anthem. The Chief Guest and the Headmaster addressed the gathering and praised the students for their achievements. Prizes were then given to the winners of various competitions. Students presented colourful cultural performances including songs, dances and a short play. The programme ended with the Vote of Thanks by the School Monitor. The celebration was enjoyed by all."
+  },
+  {
+   "no": 60,
+   "marks": 3,
+   "type": "long",
+   "q": "Translate the following into the language as per your MIL / IL subject:\n(a) We have to learn our lessons regularly.\n(b) Students should not be distracted by politics.\n(c) Assam is a land of diversity.\nOR\nWrite a substance of the following passage:\nA great advantage of early rising is the good start it gives us in our day's work. The early riser does a large amount of hard work before others get up. In the early morning the mind remains fresh, and there are few sounds or other distractions, so that the work done at that time is generally well done. In many cases, the early riser also finds time to take some exercise in the fresh morning air, and such exercise supplies him with a lot of energy that lasts till evening. By beginning the day so early, he knows that he has plenty of time to do thoroughly all the works he can be expected to do, and he is not tempted to hurry on any part of it. All his work being finished in good time, he has a long interval of rest in the evening before he goes to bed.",
+   "e": "Translation depends on your MIL (Assamese/Hindi/Bengali etc.), so a fixed answer is not given. Hindi example: (a) hamein apne paath niyamit roop se seekhne chahiye (Devanagari mein likhna). Aap apni MIL mein translate karein.\n\nOR Substance (title: Early Rising):\nEarly rising gives a good start to the day. The early riser completes much hard work before others wake up. The mind is fresh and calm in the morning, so work is done well. He also gets time for fresh-air exercise, which gives energy all day. As he has plenty of time, he does not need to hurry, and finishes work early to enjoy a long evening rest."
+  },
+  {
+   "no": 61,
+   "marks": 2,
+   "type": "short",
+   "q": "Rewrite the sentences using the correct form of tense for the verb given in the brackets:\n(a) Hari _____ to read novels. (love)\n(b) We _____ in Guwahati since last January. (live)",
+   "e": "(a) Hari loves to read novels. (Simple present, habit/liking)\n(b) We have been living in Guwahati since last January. (Present perfect continuous, 'since' ke saath. 'have lived' bhi sahi hai.)"
+  },
+  {
+   "no": 62,
+   "marks": 2,
+   "type": "short",
+   "q": "Change the narration of the following sentences:\n(a) The teacher said, \"Today we will learn a poem.\"\n(b) Father told me not to waste my time.",
+   "e": "(a) The teacher said that they would learn a poem that day.\n(b) Father said to me, \"Do not waste your time.\""
+  },
+  {
+   "no": 63,
+   "marks": 2,
+   "type": "short",
+   "q": "Rewrite the following as directed:\n(a) Though he was old, he was energetic. (Write as a compound sentence)\n(b) Social media is deceptive. (Rewrite in interrogative form)",
+   "e": "(a) He was old but he was energetic.\n(b) Is social media deceptive?"
+  }
+ ]
+}

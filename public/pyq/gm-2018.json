@@ -1,0 +1,334 @@
+{
+ "id": "gm-2018",
+ "subject": "General Maths",
+ "year": 2018,
+ "title": "SEBA HSLC General Maths 2018",
+ "code": "B18-GM / C2",
+ "minutes": 180,
+ "marks": 80,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The number of decimal places after which the decimal expansion of the rational number 14588/625 will terminate is",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 2,
+   "e": "625 = 5⁴, isliye denominator 2^0 × 5⁴ hai. Decimal 4 places ke baad terminate hoga (max(0,4) = 4)."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is a rational number?",
+   "o": [
+    "√2/√3",
+    "√2/π",
+    "√5/√6",
+    "√3/√27"
+   ],
+   "a": 3,
+   "e": "√3/√27 = √(3/27) = √(1/9) = 1/3, jo rational hai. Baaki teeno irrational hain."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The product of the zeros of 4u² + 8u is",
+   "o": [
+    "4",
+    "8",
+    "32",
+    "0"
+   ],
+   "a": 3,
+   "e": "Zeros ka product = c/a = 0/4 = 0. (Check: 4u(u+2)=0 → u=0, −2; product 0.)"
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Under what condition will ax² + 5x + 7 = 0 be a quadratic equation?",
+   "o": [
+    "a > 0",
+    "a < 0",
+    "a = 0",
+    "a ≠ 0"
+   ],
+   "a": 3,
+   "e": "Quadratic equation ke liye x² ka coefficient zero nahi hona chahiye, yaani a ≠ 0."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In ΔABC, ∠A = 90°, AB = 3 cm, BC = 5 cm and AD ⊥ BC. Then the length of AD is",
+   "o": [
+    "5/2",
+    "12/5",
+    "5/12",
+    "√39/2"
+   ],
+   "a": 1,
+   "e": "BC hypotenuse hai, AC = √(25−9) = 4 cm. Area se: ½·AB·AC = ½·BC·AD → 3×4 = 5×AD → AD = 12/5 cm."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The distance between the points (1, 0) and (0, 1) is",
+   "o": [
+    "2",
+    "√2",
+    "1",
+    "0"
+   ],
+   "a": 1,
+   "e": "Distance = √[(1−0)² + (0−1)²] = √(1+1) = √2."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The angle of elevation of the top of a tower from a point on the ground, which is 30 m away from the foot of the tower, is 45°. The height of the tower is",
+   "o": [
+    "30 m",
+    "15 m",
+    "10 m",
+    "60 m"
+   ],
+   "a": 0,
+   "e": "tan45° = height/30 → height = 30 × 1 = 30 m."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the circumference of a circle is 22 cm, then the area of a quadrant of the circle is",
+   "o": [
+    "77/8 cm²",
+    "77 cm²",
+    "77/2 cm²",
+    "77/4 cm²"
+   ],
+   "a": 0,
+   "e": "2πr = 22 → r = 7/2 cm. Circle ka area = (22/7)(49/4) = 77/2. Quadrant = ¼ × 77/2 = 77/8 cm²."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The wickets taken by a bowler in 8 cricket matches are as follows: 3, 2, 0, 1, 6, 2, 1, 2. The mode of the data is",
+   "o": [
+    "3",
+    "6",
+    "2",
+    "1"
+   ],
+   "a": 2,
+   "e": "2 teen baar aaya hai (sabse zyada frequency), isliye mode = 2."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The probability of an event 'E' + the probability of the event 'not E' is",
+   "o": [
+    "2",
+    "1",
+    "0",
+    "0.1"
+   ],
+   "a": 1,
+   "e": "P(E) + P(not E) = 1 hota hai, kyunki dono milkar poora sample space banate hain."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The value of 9 sec²60° − 9 tan²60° is",
+   "o": [
+    "9/2",
+    "3",
+    "18",
+    "9"
+   ],
+   "a": 3,
+   "e": "9(sec²60° − tan²60°) = 9 × 1 = 9, kyunki sec²θ − tan²θ = 1. (Direct: 9×4 − 9×3 = 9.)"
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Two cubes each of volume 64 cm³ are joined end to end. Then the surface area of the resulting cuboid is",
+   "o": [
+    "128 cm²",
+    "176 cm²",
+    "160 cm²",
+    "192 cm²"
+   ],
+   "a": 2,
+   "e": "Cube ki side = 4 cm. Cuboid: l = 8, b = 4, h = 4. SA = 2(lb+bh+hl) = 2(32+16+32) = 160 cm²."
+  },
+  {
+   "no": 13,
+   "marks": 2,
+   "type": "short",
+   "q": "Prove that 3√2 is irrational.",
+   "e": "Maan lo 3√2 rational hai, to 3√2 = p/q (p, q coprime, q ≠ 0). Tab √2 = p/(3q), jo rational hoga. Lekin √2 irrational hai, ye contradiction hai. Isliye 3√2 irrational hai."
+  },
+  {
+   "no": 14,
+   "marks": 2,
+   "type": "short",
+   "q": "Find the 10th term of the following arithmetic progression: 2, 7, 12, ...",
+   "e": "a = 2, d = 5. a₁₀ = a + 9d = 2 + 9×5 = 47."
+  },
+  {
+   "no": 15,
+   "marks": 2,
+   "type": "short",
+   "q": "Find the ratio in which the line segment joining the points (−3, 10) and (6, −8) is divided by (−1, 6).",
+   "e": "Maan lo ratio m : n hai. x se: (6m − 3n)/(m+n) = −1 → 7m = 2n → m : n = 2 : 7. Check y: (−8×2 + 10×7)/9 = 54/9 = 6 ✓. Ratio 2 : 7."
+  },
+  {
+   "no": 16,
+   "marks": 2,
+   "type": "short",
+   "q": "Show that cos38° cos52° − sin38° sin52° = 0",
+   "e": "cos38° = sin(90°−38°) = sin52° aur sin38° = cos52°. To expression = sin52° cos52° − cos52° sin52° = 0."
+  },
+  {
+   "no": 17,
+   "marks": 2,
+   "type": "short",
+   "q": "In ΔABC, ∠B = 90° and tan A = 1. Then show that 2 sin A cos A = 1.",
+   "e": "tan A = 1 → A = 45°. 2 sin45° cos45° = 2 × (1/√2) × (1/√2) = 2 × ½ = 1. Proved."
+  },
+  {
+   "no": 18,
+   "marks": 2,
+   "type": "short",
+   "q": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting a spade.",
+   "e": "Total cards = 52, spades = 13. P = 13/52 = 1/4."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "Prove that (cot A − cos A)/(cot A + cos A) = (cosec A − 1)/(cosec A + 1)",
+   "e": "LHS: cot A = cos A/sin A. Numerator aur denominator dono me cos A common lo: cos A(1/sin A − 1) / cos A(1/sin A + 1) = (cosec A − 1)/(cosec A + 1) = RHS. Proved."
+  },
+  {
+   "no": 20,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the zeros of the quadratic polynomial x² + 7x + 10 and verify the relationship between the zeros and the coefficients.\nOR\nDivide 2x² + 3x + 1 by x + 2.",
+   "e": "x² + 7x + 10 = (x+2)(x+5), isliye zeros −2 aur −5. Sum = −7 = −b/a = −7/1 ✓. Product = 10 = c/a = 10/1 ✓.\nOR: 2x² + 3x + 1 ÷ (x+2): quotient 2x − 1, remainder 3. (2x² + 4x subtract → −x + 1; −x − 2 subtract → 3.)"
+  },
+  {
+   "no": 21,
+   "marks": 3,
+   "type": "short",
+   "q": "For which values of a and b does the following pair of linear equations have an infinite number of solutions?\n2x + 3y = 7\n(a − b)x + (a + b)y = 3a + b − 2",
+   "e": "Infinite solutions ke liye 2/(a−b) = 3/(a+b) = 7/(3a+b−2). Pehle do se: 2(a+b) = 3(a−b) → a = 5b. Doosre aur teesre se: 3(3a+b−2) = 7(a+b) → 2a − 4b = 6 → a − 2b = 3. a = 5b rakho: 3b = 3 → b = 1, a = 5. Check: 2/4 = 3/6 = 7/14 = ½ ✓."
+  },
+  {
+   "no": 22,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the roots of the following quadratic equation: 2x² − 2√2 x + 1 = 0",
+   "e": "2x² − 2√2x + 1 = (√2x)² − 2(√2x)(1) + 1² = (√2x − 1)² = 0. Isliye x = 1/√2 (= √2/2), dono roots equal hain."
+  },
+  {
+   "no": 23,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the value of k for the following quadratic equation, so that it has two equal roots: 2x² + kx + 3 = 0",
+   "e": "Equal roots ke liye D = 0: k² − 4(2)(3) = 0 → k² = 24 → k = ±2√6."
+  },
+  {
+   "no": 24,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the sum of the first 24 terms of the list of numbers whose nth term is given by aₙ = 3 + 2n.",
+   "e": "a₁ = 5, a₂₄ = 3 + 48 = 51, d = 2. S₂₄ = (24/2)(5 + 51) = 12 × 56 = 672."
+  },
+  {
+   "no": 25,
+   "marks": 3,
+   "type": "short",
+   "q": "If the line segment XY is parallel to side AC of ΔABC and it divides the triangle in two parts of equal areas, then find XB/AB.",
+   "e": "XY ∥ AC, to ΔBXY ~ ΔBAC. Area ratio = (XB/AB)². Kyunki ΔBXY ka area ΔABC ka aadha hai: (XB/AB)² = ½ → XB/AB = 1/√2 = √2/2."
+  },
+  {
+   "no": 26,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the value of k if the points A(2, 3), B(4, k) and C(6, −3) are collinear.",
+   "e": "Collinear hone par triangle ka area 0 hoga: 2(k+3) + 4(−3−3) + 6(3−k) = 0 → 2k + 6 − 24 + 18 − 6k = 0 → −4k = 0 → k = 0. (Check: slope AB = −3/2 = slope BC.)"
+  },
+  {
+   "no": 27,
+   "marks": 3,
+   "type": "short",
+   "q": "Find the area of the shaded region in the given figure, where ABCD is a square of side 14 cm.",
+   "e": "Square me 4 barabar circle hain, har ek ka diameter 14/2 = 7 cm, r = 3.5 cm. 4 circles ka area = 4 × (22/7) × 3.5 × 3.5 = 154 cm². Square ka area = 14² = 196 cm². Shaded area = 196 − 154 = 42 cm².",
+   "img": "gm-2018-q27"
+  },
+  {
+   "no": 28,
+   "marks": 4,
+   "type": "short",
+   "q": "Solve the following pair of equations by reducing them to a pair of linear equations:\n10/(x+y) + 2/(x−y) = 4;  15/(x+y) − 5/(x−y) = −2",
+   "e": "Maan lo 1/(x+y) = p, 1/(x−y) = q. To 10p + 2q = 4 aur 15p − 5q = −2. Pehli ko 5 se aur doosri ko 2 se multiply karke jodo: 50p + 10q = 20, 30p − 10q = −4 → 80p = 16 → p = 1/5. Tab q = (4 − 2)/2 = 1. Isliye x + y = 5 aur x − y = 1 → x = 3, y = 2."
+  },
+  {
+   "no": 29,
+   "marks": 4,
+   "type": "long",
+   "q": "ABC is an equilateral triangle and D is a point on side BC such that BD = ⅓ BC. Prove that 9AD² = 7AB².",
+   "e": "(Page 14 scan me blank hai; sawaal page 15 ke Assamese/Hindi version se liya gaya hai.) Maan lo side = a. A se BC par AE ⊥ BC kheecho; E midpoint hai, BE = a/2, AE² = a² − a²/4 = 3a²/4. BD = a/3, isliye DE = BE − BD = a/2 − a/3 = a/6. ΔAED me AD² = AE² + DE² = 3a²/4 + a²/36 = (27a² + a²)/36 = 28a²/36 = 7a²/9. Isliye 9AD² = 7a² = 7AB². Proved."
+  },
+  {
+   "no": 30,
+   "marks": 4,
+   "type": "long",
+   "q": "From a point on a bridge across a river, the angles of depression of the banks on opposite sides of the river are 30° and 45° respectively. If the bridge is at a height of 3 m from the bank, find the width of the river.",
+   "e": "Bridge ka point P, bank se height 3 m. Dono banks A aur B, neeche foot of perpendicular O. 45° wale bank tak: OA = 3/tan45° = 3 m. 30° wale bank tak: OB = 3/tan30° = 3√3 m. Width = 3 + 3√3 = 3(1 + √3) m ≈ 8.2 m."
+  },
+  {
+   "no": 31,
+   "marks": 4,
+   "type": "long",
+   "q": "From an external point T, two tangents TP and TQ are drawn to a circle having its centre at O. Prove that ∠PTQ = 2∠OPQ.",
+   "e": "Maan lo ∠OPQ = θ. Tangent radius par perpendicular hota hai, isliye ∠OPT = 90°, to ∠TPQ = 90° − θ. External point se tangents barabar hote hain: TP = TQ, isliye ∠TQP = ∠TPQ = 90° − θ. ΔTPQ me ∠PTQ = 180° − 2(90° − θ) = 2θ = 2∠OPQ. Proved."
+  },
+  {
+   "no": 32,
+   "marks": 4,
+   "type": "long",
+   "q": "Construct a triangle similar to a given triangle ABC with its sides equal to 3/4 of the corresponding sides of the triangle ABC. (Write the steps of construction.)",
+   "e": "Steps: 1) Koi bhi triangle ABC banao (given measurements se). 2) B se ek acute angle par ray BX kheecho, BC ke neeche. 3) BX par compass se 4 barabar doori ke points B₁, B₂, B₃, B₄ lo (m = 3, n = 4 me bada 4). 4) B₄ ko C se jodo. 5) B₃ se B₄C ke parallel line kheecho jo BC ko C' par mile. 6) C' se CA ke parallel line kheecho jo BA ko A' par mile. 7) ΔA'BC' required triangle hai, jiski sides ΔABC ki corresponding sides ki 3/4 hain. Justification: BC'/BC = BB₃/BB₄ = 3/4 aur ΔA'BC' ~ ΔABC (Thales)."
+  },
+  {
+   "no": 33,
+   "marks": 5,
+   "type": "long",
+   "q": "A hemispherical tank full of water is emptied by a pipe at the rate of 3 4/7 litres per second. How much time will it take to empty half the tank, if it is 3 m in diameter?\nOR\nHow many silver coins, 1.75 cm in diameter and of thickness 2 mm, must be melted to form a cuboid of dimensions 5.5 cm × 10 cm × 3.5 cm?",
+   "e": "r = 1.5 m. Tank ka volume = ⅔πr³ = ⅔ × 22/7 × (27/8) = 99/14 m³ = 7071.43 litres (1 m³ = 1000 L). Aadha = 99/28 m³ = 24750/7 L. Rate = 25/7 L/s. Time = (24750/7) ÷ (25/7) = 990 seconds = 16.5 minutes (16 min 30 s).\nOR: Coin: r = 0.875 cm, h = 0.2 cm; volume = (22/7)(0.875)²(0.2) = 0.48125 cm³. Cuboid = 5.5 × 10 × 3.5 = 192.5 cm³. Coins = 192.5 / 0.48125 = 400."
+  },
+  {
+   "no": 34,
+   "marks": 5,
+   "type": "long",
+   "q": "The following table shows the ages of the patients admitted in a hospital during a year. Find the mode and mean of the given data. Compare and interpret the two measures of central tendency:\nAge (in years): 5–15, 15–25, 25–35, 35–45, 45–55, 55–65\nNumber of patients: 6, 11, 21, 23, 14, 5",
+   "e": "Total patients = 80. Mode: modal class 35–45 (f₁ = 23, f₀ = 21, f₂ = 14, l = 35, h = 10). Mode = 35 + (23−21)/(46−21−14) × 10 = 35 + 20/11 ≈ 36.8 years.\nMean (step deviation, a = 40, h = 10): u = −3, −2, −1, 0, 1, 2; Σfu = −18 − 22 − 21 + 0 + 14 + 10 = −37. Mean = 40 + (−37/80) × 10 = 40 − 4.625 ≈ 35.4 years (35.37).\nInterpretation: Sabse zyada patients 36.8 saal ke aas-paas ke hain (mode), aur patients ki average umar lagbhag 35.4 saal hai (mean). Dono paas-paas hain, matlab zyadatar patients 35-37 saal ki umar ke hain."
+  }
+ ]
+}

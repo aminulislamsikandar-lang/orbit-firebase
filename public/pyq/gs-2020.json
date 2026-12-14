@@ -1,0 +1,361 @@
+{
+ "id": "gs-2020",
+ "subject": "General Science",
+ "year": 2020,
+ "title": "SEBA HSLC General Science 2020",
+ "code": "C3",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "10 mL of a solution of NaOH is found to be completely neutralised by 8 mL of a given solution of HCl. If we take 20 mL of the same solution of NaOH, the amount of HCl solution (the same solution as before) required to neutralise it will be :",
+   "o": [
+    "4 mL",
+    "8 mL",
+    "16 mL",
+    "12 mL"
+   ],
+   "a": 2,
+   "e": "10 mL NaOH ko 8 mL HCl chahiye, to 20 mL NaOH ko double yani 16 mL HCl chahiye."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following methods is suitable for preventing an iron frying pan from rusting ?",
+   "o": [
+    "Applying grease",
+    "Applying paint",
+    "Applying a coating of Zinc",
+    "All of the above"
+   ],
+   "a": 3,
+   "e": "Grease, paint aur zinc ki parat (galvanisation) teeno iron ko hawa aur nami se bachate hain, isliye sabhi. Kaafi log yahan (iii) bhi sochte hain, to Official key se verify karo."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "An atom has electronic configuration 2, 8, 7. To which of the following elements would it be chemically similar ? (Atomic numbers are given in parentheses)",
+   "o": [
+    "N (7)",
+    "F (9)",
+    "P (15)",
+    "Ar (18)"
+   ],
+   "a": 1,
+   "e": "2,8,7 wala atom Cl (Z=17) hai, group 17 ka halogen. F (9) = 2,7 bhi group 17 mein hai, isliye similar."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Anaerobic respiration takes place in :",
+   "o": [
+    "Mitochondria",
+    "Chloroplasts",
+    "Nucleus",
+    "Cytoplasm"
+   ],
+   "a": 3,
+   "e": "Bina oxygen wala shwasan (glycolysis/fermentation) cytoplasm mein hota hai."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following disease is caused due to the insufficient secretion of thyroxin hormone ?",
+   "o": [
+    "Beriberi",
+    "Goiter",
+    "Diabetes",
+    "Dwarfism"
+   ],
+   "a": 1,
+   "e": "Thyroxin kam banne se (iodine ki kami se) goitre hota hai."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "If a cross is made between the plants having TT (tall) and tt (dwarf) genetic composition, which type of plants we will obtain in the next generation ?",
+   "o": [
+    "Tall (TT) and dwarf (tt) both",
+    "Only tall",
+    "Only dwarf",
+    "None of the above"
+   ],
+   "a": 1,
+   "e": "TT x tt se F1 mein sab Tt aate hain, aur T dominant hai, isliye sab plants tall."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following lenses would you prefer to use while reading very small letters ?",
+   "o": [
+    "A convex lens of focal length 50 cm",
+    "A convex lens of focal length 5 cm",
+    "A concave lens of focal length 50 cm",
+    "A concave lens of focal length 5 cm"
+   ],
+   "a": 1,
+   "e": "Magnifier ke liye convex lens chahiye aur kam focal length (5 cm) se zyada magnification milta hai."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The change of focal length of an eye-lens is caused by the action of the ________.",
+   "o": [
+    "Pupil",
+    "Retina",
+    "Ciliary muscles",
+    "Iris"
+   ],
+   "a": 2,
+   "e": "Ciliary muscles lens ki curvature badalti hain, isse focal length badalti hai (accommodation)."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following terms does not represent electrical power in a circuit ?",
+   "o": [
+    "IR²",
+    "I²R",
+    "V²/R",
+    "VI"
+   ],
+   "a": 0,
+   "e": "Power = VI = I²R = V²/R hota hai. IR² in teeno mein nahi hai, to wahi galat hai."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following constitute a food chain ?",
+   "o": [
+    "Grass, fish and goat",
+    "Goat, cow and elephant",
+    "Grass, goat and human",
+    "Grass, wheat and mango"
+   ],
+   "a": 2,
+   "e": "Food chain mein producer se consumer tak ek line hoti hai: ghaas to bakri to insaan."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "short",
+   "q": "Calcium oxide reacts vigorously with water to produce slaked lime (Calcium hydroxide). Write the chemical equation of this reaction and mention the type of this chemical reaction.",
+   "e": "CaO + H₂O → Ca(OH)₂ + heat. Yeh combination reaction hai (aur exothermic bhi)."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "short",
+   "q": "Define allotrope of an element with examples.",
+   "e": "Ek hi element ke alag-alag roop jinke chemical gun same par physical gun alag hote hain, allotrope kehlate hain. Jaise carbon ke allotrope: diamond, graphite, fullerene."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "short",
+   "q": "What is Catenation ?",
+   "e": "Carbon ka apne hi atoms se judkar lambi chain, branched chain ya ring banane ka gun catenation kehlata hai."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "short",
+   "q": "Why are traits acquired during the life time of an individual not inherited ?",
+   "e": "Acquired traits sirf body (somatic) cells mein aate hain, germ cells ke DNA mein koi badlav nahi hota, isliye ye agli peedhi mein nahi jate."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "short",
+   "q": "Why do Stars twinkle ?",
+   "e": "Tare door hone se point source hain. Unki roshni atmosphere ki alag-alag refractive index wali parton se baar-baar mud-ti hai (atmospheric refraction), isliye unki apparent position aur chamak badalti rehti hai, aur wo timtimate lagte hain."
+  },
+  {
+   "no": 16,
+   "marks": 2,
+   "type": "short",
+   "q": "Translate the following statements into chemical equations and then balance them.\n(i) Hydrogen sulphide gas burns in air to give water and sulphur dioxide.\n(ii) Potassium metal reacts with water to give potassium hydroxide and hydrogen gas.",
+   "e": "(i) 2H₂S + 3O₂ → 2H₂O + 2SO₂\n(ii) 2K + 2H₂O → 2KOH + H₂"
+  },
+  {
+   "no": 17,
+   "marks": 2,
+   "type": "short",
+   "q": "You have two solutions, A and B. The pH of solution A is 6 and pH of solution B is 8. Which solution has more hydrogen ion concentration ? Which of these is acidic and which one is basic ?",
+   "e": "pH jitna kam, H⁺ utna zyada. Solution A (pH 6) mein H⁺ zyada hai aur wo acidic hai. Solution B (pH 8) basic hai."
+  },
+  {
+   "no": 18,
+   "marks": 2,
+   "type": "long",
+   "q": "Draw a cross section of a leaf and label it properly.\nOR\nName the green dots contained by the leaves. What function do they perform ?",
+   "e": "Diagram: upper epidermis, palisade mesophyll, spongy mesophyll, vascular bundle (xylem, phloem), lower epidermis, stomata with guard cells, cuticle labelled karo.\nOR: Green dots chloroplasts hain (chlorophyll wale). Ye photosynthesis karte hain, yani sunlight se CO₂ aur paani se glucose banate hain."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "How does muscle cells change their shape ?\nOR\nWhat is the importance of iodine in our body ?",
+   "e": "Muscle cells mein special proteins hote hain. Nerve signal aane par ye proteins apni shape badalte hain, cell chhota (contract) ho jata hai.\nOR: Iodine thyroid gland ko thyroxin banane ke liye chahiye, jo carbohydrate, protein aur fat ke metabolism ko control karta hai. Iski kami se goitre hota hai."
+  },
+  {
+   "no": 20,
+   "marks": 2,
+   "type": "short",
+   "q": "How reproduction through spores is beneficial for an organism ?\nOR\nHow does Spirogyra reproduce ?",
+   "e": "Spores bahut zyada aur halke hote hain, hawa se door tak phail jate hain, aur unki moti wall unhe garmi, sukhe jaise kharab halat mein bacha leti hai. Anukool mausam mein ugkar naya jeev bana dete hain.\nOR: Spirogyra mainly fragmentation se reproduce karta hai (filament tootkar chhote tukde, har tukda naya filament). Sexual reproduction conjugation se bhi hota hai."
+  },
+  {
+   "no": 21,
+   "marks": 2,
+   "type": "long",
+   "q": "Draw the ray-diagram when an object is placed at twice the focal length of a Convex Lens.\nOR\nDefine power of a lens. What is its S.I. unit ?",
+   "e": "Diagram: object 2F₁ par, image 2F₂ par; image real, inverted aur object ke size ka. Principal axis, F₁, F₂, 2F₁, 2F₂, optical centre aur do rays (axis ke parallel wali jo F₂ se guzre, aur centre se seedhi) banao.\nOR: Lens ki power uski focal length (metre mein) ka reciprocal hoti hai, P = 1/f. S.I. unit dioptre (D) hai."
+  },
+  {
+   "no": 22,
+   "marks": 2,
+   "type": "short",
+   "q": "A current of 0.6 A is drawn by a filament of an electric bulb for 5 minutes. Find the amount of electric charge that flows through the circuit.\nOR\nHow electrical charges flow inside a wire. Explain.",
+   "e": "Q = I × t = 0.6 × (5 × 60) = 0.6 × 300 = 180 C.\nOR: Wire mein free electrons hote hain. Battery se potential difference lagne par electrons negative terminal se positive ki taraf behte hain. Conventional current ki direction electrons ke ulti maani jati hai."
+  },
+  {
+   "no": 23,
+   "marks": 2,
+   "type": "short",
+   "q": "How can you help in reducing the problem of waste disposal ?",
+   "e": "5R apnao: Refuse (plastic na lo), Reduce (kam use), Reuse (dobara kaam mein lo), Recycle (kachra alag karo) aur Repair. Kapde ke thaile use karo, biodegradable kachre se compost banao, kachra alag-alag dabbon mein dalo."
+  },
+  {
+   "no": 24,
+   "marks": 2,
+   "type": "short",
+   "q": "State two problems caused by non-biodegradable wastes what we generate.",
+   "e": "1) Ye sadte nahi, isliye zameen aur paani ko lambe samay tak pradushit karte hain, drains jam hote hain. 2) Food chain mein pahunchkar biomagnification karte hain, jisse jeevon mein harmful chemicals jama hote hain."
+  },
+  {
+   "no": 25,
+   "marks": 2,
+   "type": "short",
+   "q": "What is the role of the split rings in an electric motor ?",
+   "e": "Split rings (commutator) har aadhe chakkar ke baad coil mein current ki direction ulat dete hain, jisse coil par torque ek hi direction mein rehta hai aur coil lagatar ghoomti rehti hai."
+  },
+  {
+   "no": 26,
+   "marks": 3,
+   "type": "short",
+   "q": "Take a small amount of copper oxide in a beaker. Add dilute hydrochloric acid slowly while stirring and answer the following.\n(i) What is the colour of the solution ?\n(ii) What has happened to the copper oxide ?\n(iii) Write the balanced chemical equation for the above reaction.\nOR\nWhat is brine ? What is the product formed when electricity is passed through this brine ? Write the balanced chemical equation for the above reaction.",
+   "e": "(i) Solution ka rang neela-hara (blue-green) hota hai (CuCl₂).\n(ii) Basic oxide CuO acid mein ghul gaya.\n(iii) CuO + 2HCl → CuCl₂ + H₂O\nOR: Brine sodium chloride ka gaadha jalyi vilayan hai. Electrolysis se NaOH, Cl₂ gas aur H₂ gas bante hain: 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂."
+  },
+  {
+   "no": 27,
+   "marks": 3,
+   "type": "short",
+   "q": "(a) A solution of a substance 'X' is used for white washing.\n(i) Name the substance 'X' and write its formula.\n(ii) Write the reaction of the substance 'X' named in (i) above with water.\n(b) Identify the substance that is oxidised and the substance that is reduced in the following reaction.\nCuO(s) + H₂(g) → Cu(s) + H₂O(l)\nOR\n(a) A shiny brown coloured element 'X' on heating in air becomes black in colour. Name the element 'X' and the black coloured compound formed.\n(b) Why do we apply paint on iron articles ?",
+   "e": "(a)(i) X = calcium oxide (quicklime), CaO.\n(ii) CaO + H₂O → Ca(OH)₂ + heat.\n(b) H₂ oxidise hota hai (oxygen leta hai), CuO reduce hota hai (oxygen khota hai).\nOR: (a) X = copper (Cu); kala compound copper(II) oxide CuO: 2Cu + O₂ → 2CuO.\n(b) Paint iron ko hawa aur nami se bachata hai, isliye zang (rusting) nahi lagti."
+  },
+  {
+   "no": 28,
+   "marks": 3,
+   "type": "short",
+   "q": "State Modern Periodic Law. How could the Modern Periodic Table remove various anomalies of Mendeleev's Periodic Table ?\nOR\nWhat is Newlands' Law of Octaves ? What were the limitations of Newlands' Law of Octaves ?",
+   "e": "Modern periodic law: elements ke gun unke atomic number ke periodic function hote hain.\nModern table atomic number par bana hai, isliye: isotopes ek hi jagah aate hain; Co (27) aur Ni (28) ka order sahi ho gaya; hydrogen ki position alag se saaf hui; aur atomic mass ke badhte order ki galtiyan khatam hui.\nOR: Newlands: elements ko atomic mass ke badhte order mein rakhne par har 8ve element ke gun pehle jaise hote hain (music ke octave jaisa).\nLimitations: sirf calcium tak chala; naye elements ke liye jagah nahi thi (sirf 56 elements maane); alag gun wale elements ek saath rakhne pade (jaise Co, Ni halogens ke saath); noble gases baad mein mili to model toot gaya."
+  },
+  {
+   "no": 29,
+   "marks": 3,
+   "type": "short",
+   "q": "What is Pollination ? Is there any difference between pollination and fertilization ? How does self-pollination differ from cross pollination ?\nOR\nHow does menstruation occur ?",
+   "e": "Pollination: pollen grains ka anther se stigma tak pahunchna. Haan, fark hai: fertilization mein male aur female gamete ka milan hota hai (zygote banta hai), jabki pollination sirf pollen ka transfer hai. Self-pollination mein pollen usi phool ya usi paudhe ke stigma par jata hai, cross-pollination mein dusre paudhe ke phool par.\nOR: Agar ovum fertilise nahi hota to uterus ki moti ban chuki andar ki parat (jo embryo ke liye thi) toot jati hai aur khoon aur mucus ke saath yoni se bahar nikalti hai. Ye lagbhag 2-8 din chalta hai, aur chakra lagbhag har mahine repeat hota hai."
+  },
+  {
+   "no": 30,
+   "marks": 3,
+   "type": "short",
+   "q": "What factors could lead to the rise of a new species ? Explain.\nOR\nWhat do you understand by geographical isolation ? Will this be a major factor in the speciation of a self pollinating plant species ? Why or why not ?",
+   "e": "Naya species banne ke karan: genetic drift (chance se gene frequency badalna), natural selection, DNA mein variation/mutation, aur geographical isolation (population alag ho jana, gene flow ruk jana). Bahut peediyon mein itna fark aa jata hai ki wo interbreed nahi kar paate.\nOR: Geographical isolation matlab pahad, nadi, samudra jaise barrier se population ka alag ho jana. Self-pollinating plants mein vaise bhi har paudha khud se pollinate hota hai, population ke beech gene flow hota hi nahi, isliye geographical barrier unke speciation ka major factor nahi hoga."
+  },
+  {
+   "no": 31,
+   "marks": 3,
+   "type": "short",
+   "q": "Name the parts of the human brain. State the activities that are controlled by the cerebellum.\nOR\nWhat is auxin ? How does it aid in the growth of a plant ?",
+   "e": "Brain ke hisse: forebrain (cerebrum), midbrain, hindbrain (cerebellum, pons, medulla). Cerebellum body ka balance, posture aur voluntary movements ka precision (jaise pencil uthana, cycle chalana) control karta hai.\nOR: Auxin ek plant growth hormone hai jo shoot tip par banta hai. Ye cell elongation badhata hai; roshni se door wali taraf zyada jama hokar us taraf ke cells lambe karta hai, isse paudha roshni ki taraf jhukta hai."
+  },
+  {
+   "no": 32,
+   "marks": 3,
+   "type": "long",
+   "q": "What do you mean by Dispersion of white light ? Draw the ray diagram to show the dispersion of white light when passes through a prism.\nOR\nWhat is Presbyopia ? Draw the ray diagram to show how Myopia is corrected.",
+   "e": "Safed roshni ka prism se guzarkar saat rangon (VIBGYOR) mein bat jana dispersion hai. Diagram: prism, incident white ray, aur nikalti VIBGYOR kirnen (violet sabse zyada, red sabse kam jhuka hua), screen par spectrum.\nOR: Presbyopia: umar ke saath ciliary muscles kamzor hone se paas ki cheezein saaf na dikhna. Myopia correction: concave lens lagane par kirnen thoda failkar retina par hi focus hoti hain; diagram mein lens aur retina par image dikhao."
+  },
+  {
+   "no": 33,
+   "marks": 3,
+   "type": "short",
+   "q": "Write the S.I. unit of resistivity. An electric motor takes 5 A from a 220 V source. Determine the power of the motor and energy consumed in 2 hours.\nOR\nWhat determines the rate at which energy is delivered by a current ? An electric heater of resistance 8 Ω draws 15 A from the service mains 2 hours. Calculate the rate at which heat is developed in the heater.",
+   "e": "Resistivity ka SI unit ohm-metre (Ω m).\nP = VI = 220 × 5 = 1100 W. Energy = P × t = 1100 W × 2 h = 2200 Wh = 2.2 kWh (= 7.92 × 10⁶ J).\nOR: Rate of energy delivery ko power determine karti hai. P = I²R = 15² × 8 = 225 × 8 = 1800 W (1800 J/s)."
+  },
+  {
+   "no": 34,
+   "marks": 3,
+   "type": "long",
+   "q": "Explain the main principle of an electric generator by drawing a labelled diagram.",
+   "e": "Principle: electromagnetic induction. Jab coil ko magnetic field mein ghumaya jata hai to coil se guzarne wale flux mein badlav hota hai aur coil mein induced current banta hai. Diagram: magnet ke N-S pole, rectangular coil ABCD, axle, do slip rings, do carbon brushes aur galvanometer/external circuit labelled karo. Ye AC generator hai."
+  },
+  {
+   "no": 35,
+   "marks": 3,
+   "type": "short",
+   "q": "Can any sources of energy be pollution free ? Why and why not ? State two limitations of the energy that can be obtained from the Oceans.",
+   "e": "Koi bhi source poori tarah pollution free nahi hota: solar panel banane mein, dam banane mein ya wind turbine ke nirman mein pradushan/ paryavaran par asar hota hai. Zyada se zyada kuch sources kam pollution wale hote hain.\nOcean energy ki limitations: tidal energy ke liye dam bandhne layak sankari jagah chahiye, kam jagah milti hain; wave energy ke liye bahut tez lehron wali jagah chahiye aur ocean thermal energy (OTEC) ke liye 20 degree se zyada temperature difference chahiye, aur sab mehenga hai."
+  },
+  {
+   "no": 36,
+   "marks": 5,
+   "type": "long",
+   "q": "(a) Name two metallic oxides which dissolve in water.\n(b) What chemical process is used for obtaining a metal from its oxide ? Explain with examples.\n(c) You must have seen tarnished copper vessels being cleaned with lemon or tamarind juice. Explain why these sour substances are effective in cleaning the vessels.\nOR\n(a) Identify the most reactive and least reactive metals among the following : Al, K, Cu, Au.\n(b) Define the following terms with examples. (i) Mineral (ii) Ore\n(c) Explain electrolytic refining used for refining of metals.",
+   "e": "(a) Na₂O aur K₂O (CaO bhi).\n(b) Reduction. Kam reactive metals ke oxide ko carbon se garam karte hain: ZnO + C → Zn + CO. Zyada reactive metals ke liye electrolysis ya Al se displacement: Fe₂O₃ + 2Al → 2Fe + Al₂O₃.\n(c) Copper par hawa se basic copper carbonate ki parat banti hai. Nimbu/imli mein citric/tartaric acid hota hai jo us basic parat ko ghula dete hain, isliye bartan chamak jata hai.\nOR: (a) Most reactive K, least reactive Au.\n(b) Mineral: dharti mein prakritik roop se milne wale metal ke compounds (jaise bauxite). Ore: wo mineral jisse metal laabh se nikala ja sake (jaise Al ke liye bauxite).\n(c) Impure metal anode, shuddh metal patli patti cathode, electrolyte us metal ka salt (copper ke liye acidified CuSO₄). Current se anode ka metal ghulkar cathode par jama hota hai aur ashuddhiyan anode mud (anode mud) ke roop mein neeche baith jati hain."
+  },
+  {
+   "no": 37,
+   "marks": 5,
+   "type": "long",
+   "q": "(a) Draw the structures of the isomers for butane (C₄H₁₀).\n(b) What is substitution reaction ? Explain with example.\n(c) How would you distinguish experimentally between an alcohol and carboxylic acid ?\nOR\n(a) Draw the structures of the isomers for bromobutane.\n(b) How does ethanoic acid react with carbonates and hydrogen carbonates ? Write the chemical reactions.\n(c) Explain the mechanism of the cleaning action of soap.",
+   "e": "(a) Do isomers: n-butane CH₃-CH₂-CH₂-CH₃ aur isobutane (2-methylpropane) (CH₃)₂CH-CH₃ (structure banani hai).\n(b) Jisme saturated hydrocarbon ka koi H kisi aur atom/group se badal jata hai: CH₄ + Cl₂ → CH₃Cl + HCl (sunlight mein).\n(c) Dono mein sodium carbonate/bicarbonate daalo. Carboxylic acid se CO₂ ke bulbule (effervescence) niklenge; alcohol se kuch nahi.\nOR: (a) Bromobutane ke 4 isomers: 1-bromobutane, 2-bromobutane, 1-bromo-2-methylpropane, 2-bromo-2-methylpropane.\n(b) 2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂; CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂.\n(c) Soap ke molecule ka ek sira hydrophilic (ionic), dusra hydrophobic (hydrocarbon) hota hai. Hydrophobic sira gande/tel ko pakadta hai, hydrophilic sira paani mein rehta hai, aur micelle banta hai jo paani se dhul jata hai, saath mein mail bhi."
+  },
+  {
+   "no": 38,
+   "marks": 5,
+   "type": "long",
+   "q": "What is 'Biological catalysts' ? Name two such catalysts. Discuss the roles they play in our body. What is the function of the hydrochloric acid released by the gastric glands into the stomach ?\nOR\nHow is food transported in plants ? What are the differences between the transport of materials in xylem and phloem ?",
+   "e": "Biological catalysts enzymes hain jo reaction ki speed badhate hain. Jaise amylase (starch ko sugar) aur pepsin (protein ko peptides). Body mein digestion aur metabolism ko tez aur controlled banate hain. Stomach ka HCl acidic medium banata hai jisme pepsin kaam karta hai, aur bacteria ko maarta hai.\nOR: Plants mein khana (sucrose) phloem se translocation dwara patton se baaki ang tak jata hai, ATP energy se. Xylem: paani aur minerals, jadon se patton ki taraf, sirf upar ki taraf, dead cells, transpiration pull. Phloem: bhojan, upar-niche dono taraf, living cells, ATP chahiye."
+  },
+  {
+   "no": 39,
+   "marks": 5,
+   "type": "long",
+   "q": "An object of size 70 mm is placed at 27 cm in front of a concave mirror of focal length 18 cm. At what distance from the mirror should a screen be placed, so that a sharp focussed image can be obtained ? Find the size and nature of the image.\nOR\nA concave lens has focal length of 15 cm. At what distance should the object from the lens be placed so that it forms an image at 10 cm from the lens ? Also find the magnification produced by the lens. What is the nature of the image ?",
+   "e": "u = -27 cm, f = -18 cm. 1/v = 1/f - 1/u = -1/18 + 1/27 = -1/54, to v = -54 cm. Screen mirror ke saamne 54 cm par.\nm = -v/u = -(-54)/(-27) = -2. Image size = -2 × 70 = -140 mm (14 cm). Image real, inverted aur bada (enlarged).\nOR: f = -15 cm, v = -10 cm. 1/u = 1/v - 1/f = -1/10 + 1/15 = -1/30, to u = -30 cm. m = v/u = (-10)/(-30) = +1/3. Image virtual, seedha (erect) aur chhota (diminished)."
+  },
+  {
+   "no": 40,
+   "marks": 5,
+   "type": "long",
+   "q": "Give two examples of Fossil fuel. How can you as an individual contribute to the management of : (a) Forests and Wildlife (b) Water Resources\nOR\nWhat do you mean by water harvesting ? Compare the traditional systems of water harvesting between hilly areas and plains.",
+   "e": "Fossil fuel: coal aur petroleum. (a) Ped na kaate, paudhe lagaye, shikar aur wildlife products ka virodh kare, sanrakshan mein madad kare. (b) Paani ki barbaadi roke, tap band rakhe, rainwater harvesting kare, leak theek karaye.\nOR: Water harvesting: barish ke paani ko roka aur jama karna taki zameen mein ghus kar groundwater badhe. Pahadi ilakon mein: guls/kuls (Himachal), zing (Ladakh), bamboo drip. Maidani ilakon mein: bundhis, johad, khadin, ponds, tankas (Rajasthan)."
+  }
+ ]
+}

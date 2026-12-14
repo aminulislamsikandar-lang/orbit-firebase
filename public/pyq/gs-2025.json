@@ -1,0 +1,776 @@
+{
+ "id": "gs-2025",
+ "subject": "General Science",
+ "year": 2025,
+ "title": "SEBA HSLC General Science 2025",
+ "code": "B25-GS",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Electrical appliances that have metal body are generally connected to the earthing wire. What is the reason to earth the wire?",
+   "o": [
+    "To prevent the excess of current",
+    "To prevent the leakage of current",
+    "To prevent the extra current to the appliances",
+    "To prevent high resistance to the appliances"
+   ],
+   "a": 1,
+   "e": "Earthing wire body mein leak hui current ko zameen mein bhej deta hai, jisse jhatka (shock) nahi lagta."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The device used for producing electric current is called",
+   "o": [
+    "motor",
+    "ammeter",
+    "galvanometer",
+    "generator"
+   ],
+   "a": 3,
+   "e": "Generator mechanical energy ko electrical energy mein badalta hai. Motor ulta karta hai."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The refractive indices of four mediums P, Q, R, S are 1.23, 1.5, 1.25 and 2 respectively. Through which medium, the speed of light is maximum?",
+   "o": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "a": 0,
+   "e": "Speed = c/n. Jis medium ka refractive index sabse kam ho, wahan light sabse tez chalti hai. P ka n = 1.23 sabse kam hai."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which option justifies that the sun appears red at sunrise and sunset?",
+   "o": [
+    "Red colour is scattered highest by the atmosphere",
+    "The distance between the sun and the earth reduces",
+    "Red colour has high wavelength, so it travels longer distance",
+    "The white light disperses into seven colours, only red enters the atmosphere"
+   ],
+   "a": 2,
+   "e": "Subah-shaam sooraj ki roshni ko zyada hawa se guzarna padta hai. Neela rang bikhar jata hai, lal rang ki wavelength zyada hone se wo kam bikharta hai aur door tak pahunchta hai."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which group of the following waste materials can be classified as non-biodegradable?",
+   "o": [
+    "Plant waste, used tea bags",
+    "Polythene bags, plastic toys",
+    "Used tea bags, paper straw",
+    "Old clothes, broken footwear"
+   ],
+   "a": 1,
+   "e": "Plastic ko bacteria tod nahi paate, isliye polythene aur plastic toys non-biodegradable hain."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following processes explains the extraction of the sun's energy to generate energy to light a bulb?",
+   "o": [
+    "Conversion of electric energy into solar energy",
+    "Conversion of solar energy into electric energy",
+    "Conversion of solar energy into kinetic energy",
+    "Conversion of kinetic energy into solar energy"
+   ],
+   "a": 1,
+   "e": "Solar cell sooraj ki energy ko electric energy mein badalta hai, jisse bulb jalta hai."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A concave lens has a focal length of 20 cm. What is the power of the lens?",
+   "o": [
+    "−5 dioptre",
+    "−0.05 dioptre",
+    "+0.05 dioptre",
+    "+5 dioptre"
+   ],
+   "a": 0,
+   "e": "Concave lens ka f negative: f = −20 cm = −0.2 m. P = 1/f = −5 D."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "An electric bulb is connected to a 200 V generator. The current is 0.4 A. What is the power of the bulb?",
+   "o": [
+    "100 W",
+    "90 W",
+    "80 W",
+    "110 W"
+   ],
+   "a": 2,
+   "e": "P = V × I = 200 × 0.4 = 80 W."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Find the correct statement from the following.",
+   "o": [
+    "Ozone is not considered as poisonous and deadly gas.",
+    "Ozone molecule is formed of three atoms of oxygen.",
+    "Ozone is the cause of skin cancer.",
+    "Oxygen and ozone both are used in respiration."
+   ],
+   "a": 1,
+   "e": "Ozone (O₃) mein oxygen ke 3 atoms hote hain. Ozone zehreeli gas hai, skin cancer ka karan UV kirnen hain (ozone unse bachata hai), aur saans sirf oxygen se li jaati hai."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is not based on solar energy?",
+   "o": [
+    "Wind energy",
+    "Nuclear energy",
+    "Geothermal energy",
+    "Biogas"
+   ],
+   "a": 1,
+   "e": "Nuclear energy uranium ke parmanu ke vikhandan se milti hai, sooraj se nahi. Hawa, biogas sab indirectly solar energy par chalte hain."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following explains the use of dams?",
+   "o": [
+    "To replenish underground water resources",
+    "To provide irrigation and generate electricity",
+    "To provide steady supply of water in hilly regions",
+    "To provide water for conservation of forests"
+   ],
+   "a": 1,
+   "e": "Baandh paani rokkar sinchai ke liye deta hai aur turbine ghumakar bijli banata hai."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A metal rod PQ is placed in the magnetic field. The ends of the rod are connected with a battery using wires. Where will the rod move?",
+   "o": [
+    "Upward",
+    "Downward",
+    "Into the field",
+    "Out of the field"
+   ],
+   "a": 2,
+   "e": "Fleming ke left-hand rule se: magnetic field upar ki taraf, current rod mein Q se P ki taraf (battery ke + terminal se). Force dono ke perpendicular, yani page ke andar (into the field). Battery ki polarity figure se padhi gayi hai, isliye official key se verify karo.",
+   "img": "gs25-q12"
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The magnetic field lines of solenoid are similar to the magnetic field lines of bar magnet. Which diagram correctly shows the solenoid as a bar magnet?",
+   "o": [
+    "Diagram (a)",
+    "Diagram (b)",
+    "Diagram (c)",
+    "Diagram (d)"
+   ],
+   "a": 2,
+   "e": "Solenoid ke bahar field lines bar magnet ki tarah N se S ki taraf mudti hain aur andar S se N ki taraf seedhi chalti hain. Diagram (c) mein lines bar magnet jaisi gol ghoomti hain aur N/S sahi hain. Official key se verify karo.",
+   "img": "gs25-q13"
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following terms does not represent electrical power in a circuit?",
+   "o": [
+    "I²R",
+    "V²/R",
+    "VI",
+    "IR²"
+   ],
+   "a": 3,
+   "e": "Power = VI = I²R = V²/R. IR² in dono mein se nahi aata."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The breakdown of pyruvate to give carbon dioxide, water and energy takes place in",
+   "o": [
+    "cytoplasm",
+    "mitochondria",
+    "chloroplast",
+    "nucleus"
+   ],
+   "a": 1,
+   "e": "Aerobic respiration mein pyruvate ka poora vikhandan mitochondria mein hota hai."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is a plant hormone?",
+   "o": [
+    "Insulin",
+    "Cytokinin",
+    "Thyroxin",
+    "Oestrogen"
+   ],
+   "a": 1,
+   "e": "Cytokinin paudhon ka hormone hai (cell division badhata hai). Baaki teen jaanwaron ke hormone hain."
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Asexual reproduction takes place through budding in",
+   "o": [
+    "yeast",
+    "amoeba",
+    "leishmania",
+    "plasmodium"
+   ],
+   "a": 0,
+   "e": "Yeast mein budding hoti hai. Amoeba binary fission se, leishmania aur plasmodium se bhi alag tareeke se."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The examples of homologous organ are",
+   "o": [
+    "potato and runners grass",
+    "our arm and a dog's foreleg",
+    "our teeth and an elephant's tusk",
+    "All of the above"
+   ],
+   "a": 3,
+   "e": "Homologous organ ki banawat ek jaisi hoti hai, kaam alag ho sakta hai. Aalu aur ghaas ka runner (dono badle hue stem), haath aur kutte ka agla pair, dant aur haathi ka dant sab homologous hain. Official key se verify karo."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In evolutionary terms, we have more in common with",
+   "o": [
+    "a Chinese schoolboy",
+    "a spider",
+    "a chimpanzee",
+    "a bacterium"
+   ],
+   "a": 0,
+   "e": "Insaan ek hi species hain, isliye ek Chinese schoolboy se humara sabse zyada common hai. (Official key: verify karo.)"
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The kidneys in human beings are a part of the system for",
+   "o": [
+    "excretion",
+    "transportation",
+    "nutrition",
+    "respiration"
+   ],
+   "a": 0,
+   "e": "Kidney khoon se waste chhankar peshab banati hai, yani excretion."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Our genetic footprints can be traced back to our",
+   "o": [
+    "Asian roots",
+    "African roots",
+    "European roots",
+    "American roots"
+   ],
+   "a": 1,
+   "e": "Aadhunik manav (Homo sapiens) ki shuruat Africa mein hui, isliye genetic footprints African roots tak jaate hain."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What happens when the egg is not fertilized?",
+   "o": [
+    "Dies immediately",
+    "Lives for about one day",
+    "Lives for about one week",
+    "All of the above"
+   ],
+   "a": 1,
+   "e": "Nishechit na hone par ovum lagbhag ek din jeeta hai."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In human beings, the normal systolic pressure is about",
+   "o": [
+    "120 mm of Hg",
+    "100 mm of Hg",
+    "90 mm of Hg",
+    "105 mm of Hg"
+   ],
+   "a": 0,
+   "e": "Normal blood pressure 120/80 mm Hg hota hai. Upar wali value systolic hai."
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The wings of a bat and the wings of a bird are",
+   "o": [
+    "homologous organs",
+    "analogous organs",
+    "invertebrate",
+    "hormone"
+   ],
+   "a": 1,
+   "e": "Kaam same (udna) hai par banawat alag hai, isliye ye analogous organs hain."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In evolutionary terms, which among the following has better body design?",
+   "o": [
+    "Bacteria",
+    "Spider",
+    "Fish",
+    "Chimpanzee"
+   ],
+   "a": 3,
+   "e": "Chimpanzee sabse jatil aur vikasit sharir wala hai."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Flowers of hibiscus, mustard, etc., contain both stamens and carpels. Therefore, they are",
+   "o": [
+    "unisexual",
+    "bisexual",
+    "grafting",
+    "fragmentation"
+   ],
+   "a": 1,
+   "e": "Jis phool mein nar (stamen) aur maada (carpel) dono ang hon wo bisexual hota hai."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. The above reaction is an example of which type of reaction?",
+   "o": [
+    "Displacement reaction",
+    "Combination reaction",
+    "Decomposition reaction",
+    "Double displacement reaction"
+   ],
+   "a": 0,
+   "e": "Al ne Fe₂O₃ se Fe ko hata diya (jagah li), isliye displacement reaction hai."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following compounds is used in soda-acid fire extinguisher?",
+   "o": [
+    "NH₄Cl",
+    "Na₂CO₃",
+    "NaCl",
+    "NaHCO₃"
+   ],
+   "a": 3,
+   "e": "Soda-acid extinguisher mein sodium hydrogencarbonate (baking soda) aur sulphuric acid milte hain, jisse CO₂ banti hai."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Chemical reaction is not involved in",
+   "o": [
+    "burning of candle",
+    "melting of candle",
+    "digestion of food",
+    "respiration"
+   ],
+   "a": 1,
+   "e": "Mombatti ka pighalna physical change hai. Jalna, pachan aur saans chemical changes hain."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The pH of a neutral solution is",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "a": 2,
+   "e": "Neutral solution ka pH 7 hota hai."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "mcq",
+   "q": "When dilute sulphuric acid is added to a solid X, a gas Y is formed along with the formation of salt of the solid. What could be X and Y?",
+   "o": [
+    "X: hydrochloric acid; Y: hydrogen",
+    "X: sodium hydroxide; Y: hydrogen",
+    "X: hydrochloric acid; Y: carbon dioxide",
+    "X: sodium hydroxide; Y: carbon dioxide"
+   ],
+   "a": 3,
+   "e": "Sawaal mein option aur wording theek se nahi hain: asli jawab sodium carbonate jaisa solid hona chahiye (acid + carbonate → salt + CO₂). Diye hue options mein (d) hi 'solid + CO₂' wala hai. Official key se verify karo."
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "mcq",
+   "q": "How is sodium carbonate obtained from baking soda?",
+   "o": [
+    "By heating baking soda",
+    "By adding water to baking soda",
+    "By reacting baking soda with acid",
+    "By reacting baking soda with base"
+   ],
+   "a": 0,
+   "e": "2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ (garam karne par)."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "mcq",
+   "q": "4Fe(s) + 3O₂(g) → ? Which option shows the compound formed during the above reaction?",
+   "o": [
+    "4FeO₃(s)",
+    "12FeO(s)",
+    "3Fe₄O₂(s)",
+    "2Fe₂O₃(s)"
+   ],
+   "a": 3,
+   "e": "Balanced equation: 4Fe + 3O₂ → 2Fe₂O₃ (zang)."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Nettle is a herbaceous plant that grows in the wild. Its leaves have stinging hairs which cause painful stings when touched accidentally. This is due to the secretion of",
+   "o": [
+    "hydrochloric acid",
+    "methanoic acid",
+    "lactic acid",
+    "citric acid"
+   ],
+   "a": 1,
+   "e": "Nettle ke dank wale baalon se methanoic (formic) acid nikalta hai, jisse jalan hoti hai."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Food cans are coated with tin and not with zinc because",
+   "o": [
+    "zinc is more reactive than tin",
+    "zinc is less reactive than tin",
+    "zinc is costlier than tin",
+    "zinc has a higher melting point than tin"
+   ],
+   "a": 0,
+   "e": "Zinc, tin se zyada reactive hai aur khane ke acid se react kar sakta hai. Tin kam reactive hone se surakshit hai."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "mcq",
+   "q": "24 carat pure gold is very soft. Therefore, it is not suitable for making jewellery. To make it harder (22 carat gold), it is alloyed with 2 parts of",
+   "o": [
+    "silver or copper",
+    "copper or tin",
+    "silver or zinc",
+    "copper or aluminium"
+   ],
+   "a": 0,
+   "e": "22 carat sone mein 2 hissa chandi ya taamba milaya jata hai, jisse wo sakht ho jata hai."
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Non-metals do not displace hydrogen from dilute acids. They react with hydrogen to form",
+   "o": [
+    "oxides",
+    "hydrides",
+    "carbonates",
+    "water"
+   ],
+   "a": 1,
+   "e": "Non-metal hydrogen se milkar hydride banate hain, jaise HCl, H₂S, NH₃."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "mcq",
+   "q": "While cooking if the bottom of the vessel is getting blackened on the outside, it means that",
+   "o": [
+    "the fuel is wet",
+    "the food is not cooked completely",
+    "the fuel is not burned completely",
+    "the fuel is burned completely"
+   ],
+   "a": 2,
+   "e": "Adhoora jalne se kalikh (soot) bante hai jo bartan ki tali par jam jati hai."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "mcq",
+   "q": "By considering their position in the periodic table, which one of the following elements would you expect to have maximum metallic characteristic?",
+   "o": [
+    "Ga",
+    "Ge",
+    "As",
+    "Se"
+   ],
+   "a": 0,
+   "e": "Ek period mein left se right jaane par metallic character ghatta hai. Ga (group 13) sabse left mein hai."
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Boron is a non-metal and is placed under group 13 and period 2 of the periodic table. How can boron form bonds with other elements?",
+   "o": [
+    "By sharing 5 electrons",
+    "By sharing 3 electrons",
+    "By sharing 2 electrons",
+    "By sharing 1 electron"
+   ],
+   "a": 1,
+   "e": "Boron ke valence shell mein 3 electron hain, wo 3 electron share karke bond banata hai."
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the trend of valency along the periods in the modern periodic table?",
+   "o": [
+    "It increases from left to right",
+    "It decreases from right to left",
+    "It increases and then decreases",
+    "It decreases and then increases"
+   ],
+   "a": 2,
+   "e": "Ek period mein valency 1 se 4 tak badhti hai, phir 4 se 0 tak ghatti hai."
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A student conducts an activity using a concave mirror with focal length of 10 cm. He places an object 15 cm from the mirror. Where is the image likely to form?",
+   "o": [
+    "At 6 cm behind the mirror",
+    "At 30 cm behind the mirror",
+    "At 6 cm in front of the mirror",
+    "At 30 cm in front of the mirror"
+   ],
+   "a": 3,
+   "e": "f = −10, u = −15. 1/v = 1/f − 1/u = −1/10 + 1/15 = −1/30, to v = −30 cm. Negative yani mirror ke samne 30 cm."
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the defect of vision of a person went for a medical checkup and found that the curvature of his eye lens is increasing.",
+   "o": [
+    "Myopia",
+    "Cataract",
+    "Presbyopia",
+    "Hypermetropia"
+   ],
+   "a": 0,
+   "e": "Lens ki curvature badhne se focal length ghat jati hai aur door ki cheezen dhundhli dikhti hain. Ye myopia hai."
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "mcq",
+   "q": "A person cannot see objects clearly kept beyond 2 m. This defect can be corrected by using a lens of power",
+   "o": [
+    "−0.5 D",
+    "+0.5 D",
+    "−0.2 D",
+    "+0.2 D"
+   ],
+   "a": 0,
+   "e": "Ye myopia hai. Concave lens chahiye jiski f = −2 m. P = 1/f = −0.5 D."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Studying Ohm's law (V = IR), a student prepared the following table: V (volt) = 0.4, 0.8, 1.2, Y and I (ampere) = 0.1, 0.2, X, 0.5. The respective value of X and Y will be",
+   "o": [
+    "0.3 and 2",
+    "0.1 and 0.4",
+    "0.3 and 1.6",
+    "0.4 and 1.8"
+   ],
+   "a": 0,
+   "e": "R = V/I = 0.4/0.1 = 4 Ω. X = 1.2/4 = 0.3 A. Y = 0.5 × 4 = 2 V."
+  },
+  {
+   "no": 46,
+   "marks": 2,
+   "type": "short",
+   "q": "Identify the substances that are oxidized and the substances that are reduced in the following reactions:\n(a) 4Na(s) + O₂(g) → 2Na₂O(s)\n(b) CuO(s) + H₂(g) → Cu(s) + H₂O(l)",
+   "e": "(a) Na oxidise hua (oxygen mila), O₂ reduce hua.\n(b) H₂ oxidise hua (oxygen mila), CuO reduce hua (oxygen gaya)."
+  },
+  {
+   "no": 47,
+   "marks": 3,
+   "type": "short",
+   "q": "Balance the following chemical equations:\n(a) BaCl₂ + H₂SO₄ → BaSO₄ + HCl\n(b) NaCl + AgNO₃ → AgCl + NaNO₃\n(c) HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + H₂O",
+   "e": "(a) BaCl₂ + H₂SO₄ → BaSO₄ + 2HCl\n(b) NaCl + AgNO₃ → AgCl + NaNO₃ (pehle se balanced hai)\n(c) 2HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O"
+  },
+  {
+   "no": 48,
+   "marks": 2,
+   "type": "short",
+   "q": "How is the concentration of (a) hydronium ions (H₃O⁺) affected when a solution of an acid is diluted and (b) hydroxide ions (OH⁻) affected when excess base is dissolved in a solution of sodium hydroxide?",
+   "e": "(a) Acid ko dilute karne par pani badhta hai, isliye H₃O⁺ ki concentration (per unit volume) kam ho jati hai.\n(b) Sodium hydroxide ke solution mein zyada base ghulne par OH⁻ ions ki concentration badh jati hai."
+  },
+  {
+   "no": 49,
+   "marks": 2,
+   "type": "short",
+   "q": "Fresh milk has a pH of 6. How do you think that the pH will change as it turns into curd? Explain.",
+   "e": "pH kam ho jayega (6 se neeche). Doodh dahi banne par usme lactic acid banta hai. Acid ki matra badhne se medium zyada acidic ho jata hai, isliye pH ghatta hai."
+  },
+  {
+   "no": 50,
+   "marks": 3,
+   "type": "short",
+   "q": "What is a neutralization reaction? Give two examples.",
+   "e": "Acid aur base ke beech wali reaction jisme salt aur pani banta hai, use neutralization reaction kehte hain.\nExample 1: HCl + NaOH → NaCl + H₂O\nExample 2: H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O"
+  },
+  {
+   "no": 51,
+   "marks": 2,
+   "type": "short",
+   "q": "Show the formation of Na₂O and MgO by the transfer of electrons.",
+   "e": "Na₂O: Na (2,8,1) apna 1 electron deta hai aur Na⁺ (2,8) banta hai. O (2,6) 2 electron leta hai aur O²⁻ (2,8) banta hai. 2 Na⁺ aur 1 O²⁻ ke beech ionic bond: Na₂O.\nMgO: Mg (2,8,2) apne 2 electron deta hai aur Mg²⁺ (2,8) banta hai. O (2,6) 2 electron leta hai aur O²⁻ (2,8) banta hai. Mg²⁺ aur O²⁻ ke beech ionic bond: MgO."
+  },
+  {
+   "no": 52,
+   "marks": 2,
+   "type": "short",
+   "q": "What is meant by power of accommodation of the eye?",
+   "e": "Aankh ke lens ki apni focal length badalkar door aur paas, dono ki cheezen saaf dekhne ki kshamta ko power of accommodation kehte hain. Ye ciliary muscles lens ki curvature badal kar karti hain."
+  },
+  {
+   "no": 53,
+   "marks": 2,
+   "type": "short",
+   "q": "Name two sources of direct current.",
+   "e": "1. Cell ya battery.\n2. DC generator (ya solar cell)."
+  },
+  {
+   "no": 54,
+   "marks": 2,
+   "type": "short",
+   "q": "Name two energy sources that you would consider to be renewable. Give one reason for your choice.",
+   "e": "Do renewable sources: solar energy aur wind energy (hawa).\nKaaran: Ye prakriti mein baar baar milte rehte hain aur khatam nahi hote."
+  },
+  {
+   "no": 55,
+   "marks": 2,
+   "type": "short",
+   "q": "A student has difficulty in reading the blackboard while sitting in the last row. What could be the defect the student is suffering from? How can it be corrected?",
+   "e": "Defect: Myopia (nikat-drishti dosh). Door ki cheezen saaf nahi dikhti kyunki image retina ke aage ban jati hai.\nSanshodhan: Uchit power ka concave (diverging) lens wala chashma lagakar."
+  },
+  {
+   "no": 56,
+   "marks": 2,
+   "type": "short",
+   "q": "The potential difference between the terminals of an electric heater is 60 V, when it draws a current of 4 A from the source. What current will the heater draw if the potential difference is increased to 120 V?",
+   "e": "R = V/I = 60/4 = 15 Ω (resistance same rehta hai).\nNaya current I = V/R = 120/15 = 8 A."
+  },
+  {
+   "no": 57,
+   "marks": 3,
+   "type": "long",
+   "q": "(a) Explain why the sun appears reddish early in the morning. (1½)\n(b) Draw the ray diagram to show the dispersion of white light by a glass prism. (1½)",
+   "e": "(a) Subah sooraj kshitij ke paas hota hai, to uski roshni ko hawa ki zyada moti parat se guzarna padta hai. Neele aur chhoti wavelength ke rang bikhar jate hain. Lal rang (badi wavelength) kam bikharta hai, isliye sooraj lal dikhta hai.\n(b) Diagram: ek triangular glass prism lo. Safed roshni ki kiran ek side par tirchi girti hai. Prism ke andar wo jhukti (refract) hai, aur doosri side se nikalte waqt phir jhukti hai. Screen par saat rang VIBGYOR ke krama mein dikhte hain: Violet sabse zyada jhukta hai (neeche), Red sabse kam (upar)."
+  },
+  {
+   "no": 58,
+   "marks": 3,
+   "type": "long",
+   "q": "Several electric bulbs, designed to be used on a 220 V electric supply line, are rated 10 W. How many bulbs can be connected in parallel with each other across the two wires of 220 V line if the maximum allowable current is 5 A?\nOR\nExplain: (a) Why is tungsten used almost exclusively for filament of electric lamps? (b) Why are copper and aluminium wires usually employed for electricity transmission?",
+   "e": "Pehla sawaal: Ek bulb ka current I = P/V = 10/220 = 1/22 A.\nParallel mein currents jud jate hain. Bulbs ki sankhya n = 5 ÷ (1/22) = 5 × 22 = 110.\nYani adhikatam 110 bulbs jod sakte hain.\n\nOR:\n(a) Tungsten ka melting point bahut zyada (lagbhag 3380 °C) hai aur resistivity badi hai. Wo bahut garam hokar chamakta hai par pighalta nahi, aur lamp ke andar nishkriya gas hone se jalta nahi.\n(b) Copper aur aluminium ki resistivity bahut kam hai, to ye bijli ke achhe conductor hain. Inme garmi se energy ki haani kam hoti hai aur ye lambe taar ke roop mein kheenche ja sakte hain."
+  },
+  {
+   "no": 59,
+   "marks": 3,
+   "type": "long",
+   "q": "Why should we conserve forests and wildlife? Give three reasons.\nOR\nExplain sustainable development to conserve natural resources.",
+   "e": "Teen kaaran:\n1. Forests se oxygen, baarish aur mitti ka sanrakshan milta hai.\n2. Wildlife se jaiv-vividhta (biodiversity) bani rehti hai aur paristhitik santulan rehta hai.\n3. Forests se lakdi, dawaiyan, bhojan jaise sansadhan milte hain jin par logon ki aajeevika nirbhar hai.\n\nOR: Sustainable development ka matlab hai aisi vikas jo aaj ki zaroorat poori kare par aane wali peedhiyon ke liye sansadhan bacha kar rakhe. Iske liye sansadhanon ka vivekpoorn upyog, recycling, renewable energy aur paryavaran ki suraksha zaroori hai."
+  },
+  {
+   "no": 60,
+   "marks": 2,
+   "type": "long",
+   "q": "What is biological catalyst? Which enzyme is contained by the saliva secreted by the salivary gland of humans?\nOR\nGive the differences between blood and lymph.",
+   "e": "Biological catalyst wo protein hai jo jeev ki rasayanik kriyaon ki gati badhata hai aur khud nahi badalta. Ise enzyme kehte hain.\nLaar (saliva) mein salivary amylase enzyme hota hai, jo starch ko sharkara (maltose) mein todta hai.\n\nOR (blood aur lymph mein antar):\n- Blood laal hota hai (haemoglobin ke karan), lymph rangheen ya halka peela.\n- Blood mein RBC, WBC aur platelets hote hain, lymph mein sirf WBC (lymphocytes).\n- Blood mein protein zyada, lymph mein kam.\n- Blood nalikaon mein sidhe behta hai, lymph mein oxygen aur poshak kam hote hain."
+  },
+  {
+   "no": 61,
+   "marks": 2,
+   "type": "long",
+   "q": "Name two growth promoting hormones in plants and state their specific functions.\nOR\nDefine a reflex arc.",
+   "e": "Auxin: paudhe ke tane aur jadh mein cell elongation (lambai badhana) karta hai.\nGibberellin: tane ki lambai badhata hai, beej ke ankuran mein madad karta hai. (Cytokinin cell division badhata hai.)\n\nOR: Reflex arc wo marg hai jisse hokar kisi uddipan se hui pratikriya (reflex action) sanchalit hoti hai. Ye is tarah chalta hai: receptor → sensory nerve → spinal cord → motor nerve → effector (muscle)."
+  },
+  {
+   "no": 62,
+   "marks": 2,
+   "type": "long",
+   "q": "What happens when adrenaline is secreted into our blood?\nOR\nWhy are some of the patients of diabetes treated by giving insulin injections?",
+   "e": "Adrenaline emergency ke samay (dar, gussa) nikalta hai. Dil ki dhadkan aur saans ki gati badhti hai, rakt chaap badhta hai, aur muscles ko zyada oxygen-glucose milta hai, jisse sharir ladne ya bhaagne ke liye taiyaar ho jata hai.\n\nOR: Diabetes mein pancreas poora insulin nahi banata, isliye khoon mein sugar ka star bada rehta hai. Insulin khoon ki sugar ko kam karta hai. Isliye bahar se insulin ka injection diya jata hai."
+  },
+  {
+   "no": 63,
+   "marks": 3,
+   "type": "long",
+   "q": "What is transpiration? How does it help in the absorption and upward movement of water, minerals, etc., from the root to the leaves of a plant?\nOR\nDraw a neat labelled diagram of the longitudinal section of the human heart and show the path of the flow of blood through it with the arrow marks. Mention the role of the valves present in the system.",
+   "e": "Transpiration: paudhon ki pattiyon ke stomata se paani ka vaashp ban kar nikalna.\nYe pani ka khichav (suction) paida karta hai. Pattiyon se paani nikalne par jadh se xylem ke raste paani upar kheencha jata hai, aur usme ghule khanij bhi upar jate hain. Isse jadh dobara paani aur khanij sokhti rehti hai. Garmi mein ye paudhe ko thanda rakhta hai.\n\nOR (heart): Diagram ko NCERT book se dekh kar apni copy mein banao: right atrium, right ventricle, left atrium, left ventricle, vena cava, pulmonary artery, pulmonary vein, aorta aur valves ko label karo.\nBlood ka marg: sharir → vena cava → right atrium → right ventricle → pulmonary artery → fefde → pulmonary vein → left atrium → left ventricle → aorta → sharir.\nValves ka kaam: blood ko ek hi disha mein bahne dena aur wapas bahne se rokna."
+  },
+  {
+   "no": 64,
+   "marks": 3,
+   "type": "long",
+   "q": "What are sporangia? Are they involved in the reproduction of any organisms? What do they contain that eventually can develop into a new individual?\nOR\nWhat is variation? How does sexual reproduction give rise to more viable variations than asexual reproduction? Why is it beneficial to the species but not necessarily for the individual?",
+   "e": "Sporangia wo thailiyan hain jisme spores bante hain. Ye Rhizopus (bread mould) jaise jeevon ke prajanan mein shamil hain. Sporangia mein spores hote hain, jo anukool paristhiti mein ankurit hokar naya jeev bana dete hain.\n\nOR: Variation matlab ek hi species ke jeevon ke beech chhote-chhote antar. Asexual reproduction mein DNA ki copy lagbhag ek jaisi hoti hai, to variation kam hota hai. Sexual reproduction mein do alag parents ke DNA milte hain (crossing over aur gamete ka milan), to naye aur zyada variations bante hain. Prakritik paristhiti badalne par kuch variations species ko bachaye rakhte hain, isliye species ko faayda hota hai. Par har individual ko faayda nahi hota, kyunki kuch variations nuksaandayak bhi ho sakte hain."
+  }
+ ]
+}

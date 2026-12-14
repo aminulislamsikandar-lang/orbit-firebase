@@ -1,0 +1,249 @@
+{
+ "id": "ss-2019",
+ "subject": "Social Science",
+ "year": 2019,
+ "title": "SEBA HSLC Social Science 2019",
+ "code": "B19-SS / C4",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The British Prime Minister who announced the Communal Award in 1932 was—",
+   "o": [
+    "Clement Attlee",
+    "Winston Churchill",
+    "Ramsay MacDonald",
+    "Theresa May"
+   ],
+   "a": 2,
+   "e": "Communal Award 1932 mein Ramsay MacDonald ne announce kiya tha (Ramsay MacDonald Award)."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In which of the following years, the British stopped slavery in Assam?",
+   "o": [
+    "1843",
+    "1857",
+    "1860",
+    "1863"
+   ],
+   "a": 0,
+   "e": "Assam mein dass-pratha 1843 mein band ki gayi."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who among the following was the first Editor of Jonaki?",
+   "o": [
+    "Hemchandra Barua",
+    "Hemchandra Goswami",
+    "Lakshminath Bezbaruah",
+    "Chandra Kumar Agarwala"
+   ],
+   "a": 3,
+   "e": "Jonaki (1889) ke pehle sampadak Chandra Kumar Agarwala the."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following Indian classical dance forms is of Andhra Pradesh?",
+   "o": [
+    "Kathakali",
+    "Kuchipudi",
+    "Bharatnatyam",
+    "Odissi"
+   ],
+   "a": 1,
+   "e": "Kuchipudi Andhra Pradesh ka classical dance hai. Kathakali Kerala, Bharatnatyam Tamil Nadu, Odissi Odisha ka hai."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which one of the following is a non-renewable resource?",
+   "o": [
+    "Water",
+    "Plant",
+    "Natural gas",
+    "Sunshine"
+   ],
+   "a": 2,
+   "e": "Natural gas ek fossil fuel hai, ek baar khatam hone par dobara nahi banti, isliye non-renewable."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Among all the greenhouse gases, which one of the following is responsible for global warming?",
+   "o": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Argon"
+   ],
+   "a": 1,
+   "e": "Carbon dioxide (CO₂) global warming ki sabse badi zimmedar greenhouse gas hai."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The longest mountain range in the world is—",
+   "o": [
+    "the Himalayan Mountain Range",
+    "the Andes Folded Mountain Range",
+    "the Rocky Mountain Range",
+    "the Ural Mountain Range"
+   ],
+   "a": 1,
+   "e": "Andes (South America) lagbhag 7000 km lambi, duniya ki sabse lambi parvat shrinkhla hai."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who among the following persons was not the member of the Drafting Committee of the Constitution of India?",
+   "o": [
+    "N. Gopalaswami Ayyangar",
+    "K. M. Munshi",
+    "Jawaharlal Nehru",
+    "D. P. Khaitan"
+   ],
+   "a": 2,
+   "e": "Drafting Committee (Ambedkar chairman) mein Ayyangar, Munshi, D. P. Khaitan the; Nehru member nahi the."
+  },
+  {
+   "no": 9,
+   "marks": 2,
+   "type": "short",
+   "q": "When did Gandhiji start his Salt March from Sabarmati Ashram to the seacoast of Dandi? What is the distance between Sabarmati Ashram and the seacoast of Dandi?",
+   "e": "Gandhiji ne Salt March 12 March 1930 ko Sabarmati Ashram se shuru kiya. Sabarmati Ashram aur Dandi ke beech ki doori lagbhag 240 miles (lagbhag 385 km) hai. Dandi mein 6 April 1930 ko namak kanoon toda gaya."
+  },
+  {
+   "no": 10,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the names of the President and the General Secretary of Assam Association who were formally elected in the First Session of the Association.",
+   "e": "Assam Association ka pehla adhiveshan 1903 mein Sibsagar mein hua. Pehle adhiveshan mein Rai Bahadur Radhanath Chaliha president aur Manik Chandra Baruah general secretary chune gaye (yaad se likha hai, naam confirm nahi). Official key se verify karo."
+  },
+  {
+   "no": 11,
+   "marks": 2,
+   "type": "short",
+   "q": "Write the names of two divisions of Ojapali and give examples.",
+   "e": "Ojapali ke do bhag hain: (1) Sukananni (Suknanni) Ojapali, jisme Manasa/Padma Puran ki kathayen gayi jati hain (Padma Puran, Marai-gowa). (2) Biyah-gowa Ojapali, jisme Mahabharat, Ramayan aadi ki kathayen vyakhya ke saath gayi jati hain, jaise Vyah-gowa Oja Mahabharat path. Examples ke liye textbook se verify karo. Official key se verify karo."
+  },
+  {
+   "no": 12,
+   "marks": 3,
+   "type": "long",
+   "q": "What were the anti-movement measures taken by the British to dominate Swadeshi Movement? Did the British get support from the leaders of the movement?\nOR\nWhat were the initial programmes of the Swadeshi Movement? Mention briefly about each of the programmes.",
+   "e": "Anti-movement measures: Carlyle Circular (students ke andolan mein bhag lene par rok), swadeshi sabhaon/julooson par pabandi, Seditious Meetings Act, neta aur karyakartaon ki giraftari aur saza, press par ankush, andolankari students ko school se nikalna. Support: andolan ke netaon se nahi mila; Nawab Salimullah jaise kuch Muslim neta aur Muslim League (1906) ka support zaroor mila, jisse hindu-muslim vibhajan badha.\nOR (initial programmes): (1) Videshi vastuon ka bahishkar, (2) Swadeshi vastuon ka upyog, (3) Rashtriya shiksha (National Council of Education), (4) Videshi kapde jalana, (5) Rakhi bandhan, shok divas jaise andolan. Official key se verify karo."
+  },
+  {
+   "no": 13,
+   "marks": 3,
+   "type": "short",
+   "q": "Discuss three contributions of Swadeshi Movement.",
+   "e": "(1) Rashtriya chetna aur ekta badhi, andolan jan-jan tak pahuncha. (2) Swadeshi udyog (kapde ke mill, bank, sabun) ko badhava mila. (3) Rashtriya shiksha, sahitya aur kala ko protsahan mila. Saath hi nirbhay netritva aur Garam dal ka uday hua."
+  },
+  {
+   "no": 14,
+   "marks": 3,
+   "type": "long",
+   "q": "Discuss in brief the causes of the Revolt of 1857-58 in India and its impact on Assam.",
+   "e": "Karan: Doctrine of Lapse aur Subsidiary Alliance, aarthik shoshan, dharmik hastakshep, sainikon mein asantosh, chikni cartridge (gai/suar ki charbi). Assam par prabhav: Maniram Dewan aur Piyali Barphukan ne Kandarpeshwar Singha ko gaddi par baithane ki yojana banayi, par pakde gaye aur 1858 mein phansi di gayi; Assam mein bhi angrezo ke khilaf janmat jaga, Sibsagar/Golaghat mein sainik chhavni mein halchal rahi."
+  },
+  {
+   "no": 15,
+   "marks": 3,
+   "type": "long",
+   "q": "Briefly discuss the importance of the Revolt of 1857 in Assam.\nOR\nDiscuss the importance of Phulaguri Dhawa in history.",
+   "e": "Revolt 1857 ka mahatva: Maniram Dewan, Piyali Barphukan jaise veer shaheed hue; Assam ke logo mein azadi ki bhavna jagi; angrezi shasan ke virodh ki neev padi aur yeh aage ke andolanon ka prerna srot bana.\nOR Phulaguri Dhawa (1861, Nagaon): kisano ne afeem par rok aur naye kar badhne ke virodh mein Rupsing Gaonburha ke netritva mein sabha ki; Lt. Singer ki maut hui. Yeh Assam ka pehla kisan vidroh tha aur baad ke raiyat andolan ki prerna bana. Official key se verify karo."
+  },
+  {
+   "no": 16,
+   "marks": 4,
+   "type": "long",
+   "q": "What do you understand by the term 'Satyagraha'? Briefly write about the three local disputes where Gandhiji first applied the technique of Satyagraha in India.",
+   "e": "Satyagraha ka matlab hai satya par atal rehkar ahinsak tarike se anyay ka virodh karna. Gandhiji ne India mein pehli baar: (1) Champaran (1917), Bihar mein neel ki jabardasti kheti ke khilaf; (2) Ahmedabad mill mazdoor (1918), majdoori badhwane ke liye; (3) Kheda (1918), Gujarat mein fasal kharab hone par lagaan maafi ke liye Satyagraha kiya."
+  },
+  {
+   "no": 17,
+   "marks": 4,
+   "type": "long",
+   "q": "Write briefly on the heritage of paintings in Assam.",
+   "e": "Assam ki chitrakala bahut purani hai. Sanchipat par likhi pandulipiyon mein chitra mile hain. Pramukh udaharan: Chitra Bhagavata (Shankardev ke samay ki), Hastividyarnava (hathiyo ka chitrit granth, Ahom kaal, 18vi sadi), Gita Govinda ke chitra aur Ahom darbar ki chitrakala. Sattra aur manuscripts ne bhi chitrakala ko jinda rakha."
+  },
+  {
+   "no": 18,
+   "marks": 5,
+   "type": "long",
+   "q": "How were the Ryot Sabhas formed in different parts of Assam against the British?\nOR\nDiscuss in brief the role played by the people of Assam in the 'Quit India Movement'.",
+   "e": "Ryot Sabha: angrezi sarkar ke lagaan badhane ke khilaf 1893-94 mein Patharughat (Darrang), Rangia, Lakhimpur, Nagaon aadi jagah raiyat sabhaen bani; kisan gaon-gaon sabha karke lagaan na dene ka sankalp lete the. Patharughat mein goli chali aur kai kisan shaheed hue.\nOR Quit India: 1942 mein Assam mein hartal, juloos aur sabhaen hui; Kanaklata Barua (Gohpur) aur Mukunda Kakati shaheed hue; Gopinath Bordoloi, Kushal Konwar (phansi) jaise netaon ka yogdan raha; Assam ke logon ne sarkari daftar, rail aur sanchar sadhano par pratirodh kiya. Official key se verify karo."
+  },
+  {
+   "no": 19,
+   "marks": 2,
+   "type": "short",
+   "q": "Write in brief about the relationship between resource and science-technology.",
+   "e": "Resource aur vigyan-prauddyogiki ka gehra sambandh hai. Technology ke vikas se naye resources ka upyog sambhav hota hai (jaise parmanu urja, solar) aur pehle se maujud resources ka behtar upyog hota hai. Bina technology ke koi cheez resource nahi banti; vahi technology se paryavaran ko nuksan bhi hota hai."
+  },
+  {
+   "no": 20,
+   "marks": 2,
+   "type": "short",
+   "q": "Write in brief the main causes of desertification.",
+   "e": "Mukhya karan: ped-paudho ki katai (deforestation), atyadhik charai, jalvayu parivartan aur kam baarish, sinchai ka galat tarika, mitti ka katav aur atyadhik bhumi upyog, rete ki aandhiyan."
+  },
+  {
+   "no": 21,
+   "marks": 2,
+   "type": "short",
+   "q": "What is the name of the major mountain range of North America? In which part of the continent is it located?",
+   "e": "Uttar America ki pramukh parvat shrinkhla Rockies (Rocky Mountains) hai. Yeh mahadweep ke pashchimi bhag mein hai."
+  },
+  {
+   "no": 22,
+   "marks": 2,
+   "type": "short",
+   "q": "What are the principal aims of the Industrial and Investment Policy of Assam Government announced in 2014?\nOR\nMention the advantages of water transport system in Assam.",
+   "e": "2014 ki policy ke mukhya lakshya: rajya mein udyog aur nivesh ko badhava dena, rozgar ke avsar banana, rajya ke aarthik vikas ko tez karna, pichde kshetron ka vikas, paryavaran-anukool udyog.\nOR Jal parivahan ke labh: sasta, Brahmaputra aur Barak jaisi nadiyon se aasan pahunch, bhari samaan dhone mein upyogi, sadak ki bheed aur pradushan kam. Official key se verify karo."
+  },
+  {
+   "no": 23,
+   "marks": 3,
+   "type": "long",
+   "q": "What do you mean by pollution? State how soil is polluted.",
+   "e": "Pollution (pradushan) ka matlab hai hawa, paani ya mitti mein aisi cheezon ka mil jana jo jeevon ke liye hanikarak ho. Mitti pradushan ke karan: rasayanik khad aur keetnashak ka adhik upyog, factory ka kachra aur ganda paani, plastic aur kooda, ped katne se mitti ka katav, khanan."
+  },
+  {
+   "no": 24,
+   "marks": 3,
+   "type": "short",
+   "q": "Analyze briefly the causes responsible for growth of population in Assam.\nOR\nMention the major causes which are regarded as hindrance to the development of transport system of Assam.",
+   "e": "Jansankhya vriddhi ke karan: ucch janm dar aur kam mrityu dar, bahari logon ka aagman/pravas, anpadhta aur garibi, jaldi vivah, swasthya sevaon ka sudhar.\nOR Parivahan mein badha: baadh aur kataav, pahadi aur nadi ka bhugol, nadiyon par pul ki kami, paisa ki kami, sadak ki kharab dasha, rail ka kam vistar."
+  },
+  {
+   "no": 25,
+   "marks": 4,
+   "type": "long",
+   "q": "What is meant by conservation of resources? Discuss its need.",
+   "e": "Sansadhan sanrakshan ka matlab hai sansadhano ka sochi-samajhkar upyog karna taaki wo bhavishya ki peediyon ke liye bhi bache rahe. Zarurat: sansadhan seemit hain (khaaskar non-renewable), aabadi badh rahi hai, paryavaran santulan banaye rakhna, aarthik vikas ke liye lagataar aapoorti, aur bhavishya ki peedhiyon ke liye bachana."
+  },
+  {
+   "no": 26,
+   "marks": 4,
+   "type": "long",
+   "q": "Draw a sketch-map of Assam and locate therein the following with names:\n(a) An Oil Refinery\n(b) Export Promotion Industrial Park\n(Paper ka scan yahin tak hai; baki sub-parts print nahi hain.)",
+   "e": "Assam ka rough map banao. (a) Oil Refinery: Digboi (Tinsukia), Guwahati (Noonmati), Numaligarh (Golaghat), Bongaigaon mein se koi ek dikhao. (b) Export Promotion Industrial Park: Amingaon (Guwahati, Kamrup) mein. Naam likhna zaroori hai."
+  }
+ ]
+}
