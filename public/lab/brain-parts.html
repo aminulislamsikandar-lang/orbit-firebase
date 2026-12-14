@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Brain Parts 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="opts"></div><p class="cap" id="cap"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Brain Parts 3D', 'মগজুৰ অংশ (3D)'),
+    skull: N('Skull and backbone', 'কৰোটি আৰু মেৰুদণ্ড'), spin: N('Auto-sway', 'নিজে নিজে দুলক'),
+    skcap: N('The skull (cranium) protects the brain and the backbone protects the spinal cord.', 'কৰোটিয়ে মগজু আৰু মেৰুদণ্ডই স্নায়ুৰজ্জু সুৰক্ষিত কৰে।'),
+    cns: N('Brain + spinal cord = central nervous system', 'মগজু + স্নায়ুৰজ্জু = কেন্দ্ৰীয় স্নায়ুতন্ত্ৰ')
+  };
+  const PT = [
+    { k: 'fb', n: N('Fore-brain (cerebrum)', 'প্ৰমস্তিষ্ক'), col: 0xf3a6b8, info: [N('Thinking', 'চিন্তা'), N('Senses', 'ইন্দ্ৰিয়'), N('Hunger centre', 'ভোকৰ কেন্দ্ৰ')], c: N('The fore-brain (cerebrum) is the thinking part. It receives impulses from the senses, controls voluntary actions and has the hunger centre.', 'প্ৰমস্তিষ্ক হৈছে চিন্তা কৰা অংশ। ই ইন্দ্ৰিয়ৰ পৰা প্ৰেৰণা লয়, ঐচ্ছিক ক্ৰিয়া নিয়ন্ত্ৰণ কৰে আৰু ইয়াত ভোকৰ কেন্দ্ৰ আছে।'), lp: [0, 3.5] },
+    { k: 'mb', n: N('Mid-brain', 'মধ্য মস্তিষ্ক'), col: 0x9b59b6, info: [N('Involuntary actions', 'অনৈচ্ছিক ক্ৰিয়া')], c: N('The mid-brain, together with the hind-brain, controls many involuntary actions.', 'মধ্য মস্তিষ্কই পশ্চাৎ মস্তিষ্কৰ লগত বহুতো অনৈচ্ছিক ক্ৰিয়া নিয়ন্ত্ৰণ কৰে।'), lp: [2.1, -.3] },
+    { k: 'cb', n: N('Cerebellum (hind-brain)', 'চেৰিবেলাম (পশ্চাৎ মস্তিষ্ক)'), col: 0xe8914b, info: [N('Body balance', 'দেহৰ সমতা'), N('Accurate movements', 'সঠিক চলন')], c: N('The cerebellum keeps the body balanced and makes voluntary actions accurate, like walking in a straight line or picking up a pencil.', 'চেৰিবেলামে দেহৰ সমতা ৰাখে আৰু ঐচ্ছিক ক্ৰিয়া সঠিক কৰে, যেনে পোনে পোনে খোজ কঢ়া বা পেঞ্চিল তোলা।'), lp: [2.2, -1.55] },
+    { k: 'pn', n: N('Pons (hind-brain)', 'পনচ (পশ্চাৎ মস্তিষ্ক)'), col: 0x20c997, info: [N('Links brain parts', 'মগজুৰ অংশ সংযোগ'), N('Helps breathing', 'শ্বাসত সহায়')], c: N('The pons links parts of the brain and helps control breathing.', 'পনচে মগজুৰ বিভিন্ন অংশ সংযোগ কৰে আৰু শ্বাস-প্ৰশ্বাস নিয়ন্ত্ৰণত সহায় কৰে।'), lp: [-2.0, -1.1] },
+    { k: 'md', n: N('Medulla (hind-brain)', 'মেডুলা (পশ্চাৎ মস্তিষ্ক)'), col: 0x4dabf7, info: [N('Blood pressure', 'তেজৰ চাপ'), N('Salivation', 'লাল নিঃসৰণ'), N('Vomiting', 'বমি')], c: N('The medulla controls involuntary actions like blood pressure, salivation and vomiting.', 'মেডুলাই তেজৰ চাপ, লাল নিঃসৰণ আৰু বমিৰ দৰে অনৈচ্ছিক ক্ৰিয়া নিয়ন্ত্ৰণ কৰে।'), lp: [-2.1, -2.1] }
+  ];
+  const S = { i: 0, skull: false, spin: !K.low };
+  let T = null, root = null, meshes = {}, sk = [], lab = {};
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .55, transparent: true, emissive: 0x000000 });
+  function bumpy(r) { const g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = Math.sin(x * 7.1 + 1) * Math.sin(y * 6.3) * Math.sin(z * 5.7 + 2); p.setXYZ(i, x * (1 + r * n), y * (1 + r * n), z * (1 + r * n)); } g.computeVertexNormals(); return g; }
+  function build() {
+    T.clear(); T.G.position.x = 0; meshes = {}; sk = []; lab = {}; root = new THREE.Group(); T.G.add(root);
+    const put = (k, m) => { root.add(m); meshes[k] = m; };
+    const cer = new THREE.Mesh(bumpy(.07), mt(PT[0].col)); cer.position.set(0, 1.2, 0); cer.scale.set(2.7, 1.6, 1.5); put('fb', cer);
+    const mb = new THREE.Mesh(new THREE.CylinderGeometry(.3, .26, .55, 20), mt(PT[1].col)); mb.position.set(.15, -.5, 0); put('mb', mb);
+    const cb = new THREE.Mesh(bumpy(.09), mt(PT[2].col)); cb.position.set(1.3, -.8, 0); cb.scale.set(1.15, .7, 1.0); put('cb', cb);
+    const pn = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), mt(PT[3].col)); pn.position.set(.25, -1.05, 0); pn.scale.set(.42, .36, .4); put('pn', pn);
+    const md = new THREE.Mesh(new THREE.CylinderGeometry(.28, .17, 1.0, 20), mt(PT[4].col)); md.position.set(.3, -1.85, 0); put('md', md);
+    const sc = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, 1.9, 16), mt(0xadb5bd)); sc.position.set(.3, -3.3, 0); root.add(sc); sc.material.opacity = .8;
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), new THREE.MeshBasicMaterial({ color: 0xced4da, transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false })); skull.position.set(0, 1.15, 0); skull.scale.set(3.05, 2.1, 1.85); root.add(skull); sk.push(skull);
+    for (let i = 0; i < 6; i++) { const v = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .2, 14), new THREE.MeshBasicMaterial({ color: 0xced4da, transparent: true, opacity: .35 })); v.position.set(.3, -2.55 - i * .3, 0); root.add(v); sk.push(v); }
+    PT.forEach((a, i) => { const l = label(t(a.n).replace(/ \(.*\)/, ''), 2.3); l.position.set(a.lp[0], a.lp[1], 1.5); root.add(l); lab[i] = l; });
+    const cl = label(t(TX.cns), 5.2); cl.position.set(0, -4.5, 1.4); root.add(cl);
+    sel();
+  }
+  function sel() {
+    PT.forEach((a, i) => { const m = meshes[a.k], on = i === S.i; m.material.opacity = on ? 1 : .35; m.material.emissive.setHex(on ? 0x331122 : 0x000000); lab[i].visible = on; });
+    sk.forEach(m => { m.visible = S.skull; });
+    const a = PT[S.i];
+    $('cnts').innerHTML = a.info.map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    $('cap').textContent = t(a.c) + (S.skull ? ' ' + t(TX.skcap) : '');
+    $('sub').innerHTML = K.chips(PT.map((x, i) => [i, esc(t(x.n).replace(/ \(.*\)/, ''))]), S.i, 'k');
+    $('opts').innerHTML = '<button class="chip" data-o="skull" aria-pressed="' + S.skull + '">' + esc(t(TX.skull)) + '</button><button class="chip" data-o="spin" aria-pressed="' + S.spin + '">' + esc(t(TX.spin)) + '</button>';
+  }
+  T = K.three($('cv'), { vw: 7, vh: 9.6, onfit: () => { if (T && !root) build(); }, frame(now) { if (root) root.rotation.y = S.spin ? .5 * Math.sin(now / 2000) : root.rotation.y; } });
+  $('sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.i = +b.dataset.k; sel(); } });
+  $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o === 'skull') S.skull = !S.skull; else { S.spin = !S.spin; if (!S.spin) root.rotation.y = 0; } sel(); });
+  T.fit();
+})();
+</script>
+</body></html>

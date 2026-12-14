@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Neuron and Synapse 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Neuron and Synapse 3D', 'নিউৰণ আৰু চাইনেপ্ছ (3D)'),
+    st: [N('Impulse', 'প্ৰেৰণা'), N('Release', 'মুক্তি'), N('Across the gap', 'ফাঁকৰ মাজেৰে'), N('Next neuron', 'পৰৱৰ্তী নিউৰণ')],
+    caps: [N('An electrical impulse travels along the neuron: dendrite → cell body → axon.', 'বৈদ্যুতিক প্ৰেৰণাই নিউৰণৰ মাজেৰে যায়: ডেণ্ড্ৰাইট → কোষদেহ → এক্সন।'),
+      N('At the end of the axon, the electrical impulse makes the neuron release some chemicals.', 'এক্সনৰ শেষ প্ৰান্তত বৈদ্যুতিক প্ৰেৰণাই কিছুমান ৰাসায়নিক পদাৰ্থ মুক্ত কৰে।'),
+      N('The chemicals cross the gap of the synapse.', 'ৰাসায়নিক পদাৰ্থবোৰ চাইনেপ্ছৰ ফাঁকৰ মাজেদি যায়।'),
+      N('They start a similar electrical impulse in the dendrite of the next neuron, and it moves on.', 'ইয়ে পৰৱৰ্তী নিউৰণৰ ডেণ্ড্ৰাইটত একেধৰণৰ বৈদ্যুতিক প্ৰেৰণা আৰম্ভ কৰে আৰু ই আগবাঢ়ে।')],
+    kind: [N('Electrical signal', 'বৈদ্যুতিক প্ৰেৰণা'), N('Chemical signal', 'ৰাসায়নিক বাৰ্তা')],
+    nm: [[N('Dendrite', 'ডেণ্ড্ৰাইট'), 1.7, 4.2, 1.9], [N('Cell body', 'কোষদেহ'), 1.6, 3.2, 1.9], [N('Axon', 'এক্সন'), 1.0, 1.8, 1.7], [N('Axon end', 'স্নায়ু প্ৰান্ত'), 1.7, .35, 1.9], [N('Synapse (gap)', 'চাইনেপ্ছ (ফাঁক)'), 2.0, -.45, 2.3], [N('Next neuron', 'পৰৱৰ্তী নিউৰণ'), 1.9, -3.2, 2.2]]
+  };
+  const TS = [0, .36, .5, .68];
+  const V = (x, y) => new THREE.Vector3(x, y, 0);
+  const P1 = [V(-.9, 4.2), V(-.5, 3.7), V(0, 3.2), V(0, 2.8), V(0, .55)], P2 = [V(0, -.85), V(0, -2.7), V(0, -3.1), V(0, -4.4)];
+  const REC = [-.9, -.55, -.2, .2, .55, .9];
+  let T = null, p = 0, rt = null;
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const mt = (col, op) => new THREE.MeshStandardMaterial({ color: col, roughness: .5, transparent: true, opacity: op === undefined ? .95 : op, emissive: 0x000000 });
+  function tube(pts, r, m) { const k = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 8), m); T.G.add(k); return k; }
+  function build() {
+    T.clear(); T.G.position.x = -.5; rt = { glow: [], parts: [], rec: [], ves: [] };
+    const nm = mt(0x5b84e8), nm2 = mt(0xe8914b);
+    // neuron 1
+    [[-1.1, 4.4], [-.45, 4.6], [.5, 4.6], [1.0, 4.3]].forEach(a => rt.glow.push(tube([V(0, 3.4), V(a[0] * .5, 3.9), V(a[0], a[1])], .05, nm)));
+    rt.glow.push(tube([V(0, 2.9), V(0, .55)], .075, nm));
+    const s1 = new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 18), nm); s1.position.set(0, 3.2, 0); T.G.add(s1); rt.glow.push(s1);
+    const n1 = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 12), mt(0x2b4a9e)); n1.position.set(0, 3.2, .25); T.G.add(n1);
+    [-.5, 0, .5].forEach(x => { rt.glow.push(tube([V(0, .55), V(x * .6, .3), V(x, .05)], .05, nm)); const b = new THREE.Mesh(new THREE.SphereGeometry(.14, 14, 10), nm); b.position.set(x, .02, 0); T.G.add(b); rt.glow.push(b);
+      for (let k = 0; k < 2; k++) { const v = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), new THREE.MeshBasicMaterial({ color: 0x40c057 })); v.position.set(x + (k ? .05 : -.05), .1, .1); T.G.add(v); rt.ves.push(v); } });
+    // neuron 2
+    REC.forEach(x => { rt.glow.push(tube([V(x, -.85), V(x * .6, -1.7), V(0, -2.8)], .045, nm2)); const r = new THREE.Mesh(new THREE.SphereGeometry(.075, 10, 8), mt(0xffd43b, 1)); r.position.set(x, -.8, 0); T.G.add(r); rt.rec.push(r); });
+    const s2 = new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 18), nm2); s2.position.set(0, -3.1, 0); T.G.add(s2); rt.glow.push(s2);
+    const n2 = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 12), mt(0x9a4a12)); n2.position.set(0, -3.1, .25); T.G.add(n2);
+    rt.glow.push(tube([V(0, -3.4), V(0, -4.5)], .075, nm2));
+    // glow groups by neuron for the trailing light
+    rt.g1 = rt.glow.slice(0, 4 + 1 + 1 + 3 * 2); rt.g2 = rt.glow.slice(rt.g1.length);
+    TX.nm.forEach(a => { const l = label(t(a[0]), a[3]); l.position.set(a[1], a[2], .6); T.G.add(l); });
+    const gap = new THREE.Mesh(new THREE.BoxGeometry(2.6, .7, .3), new THREE.MeshBasicMaterial({ color: 0xd0ebff, transparent: true, opacity: .25 })); gap.position.set(0, -.4, -.2); T.G.add(gap);
+    rt.c1 = new THREE.CatmullRomCurve3(P1); rt.c2 = new THREE.CatmullRomCurve3(P2);
+    rt.pulse = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.2, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff3a3 })); m.visible = false; T.G.add(m); return m; });
+    for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x40c057 })); m.visible = false; T.G.add(m); rt.parts.push({ m, bx: [-.5, 0, .5][i % 3], rx: REC[i % 6], t0: .38 + i * .008, j: (i * .37) % 1 }); }
+    $('sub').innerHTML = K.chips(TX.st.map((x, i) => [i, esc(t(x))]), -1, 's'); pose();
+  }
+  function pose() {
+    if (!rt) return;
+    const a1 = sm(p / .34), a2 = sm((p - .7) / .28);
+    rt.pulse[0].visible = p > 0 && p < .35; if (rt.pulse[0].visible) rt.pulse[0].position.copy(rt.c1.getPoint(Math.min(.999, p / .34)));
+    rt.pulse[1].visible = p > .7 && p < 1; if (rt.pulse[1].visible) rt.pulse[1].position.copy(rt.c2.getPoint(Math.min(.999, (p - .7) / .28)));
+    rt.g1.forEach(m => m.material.emissive.setHex(p > 0 && p < .55 ? 0x1a2a66 : 0x000000)); rt.g2.forEach(m => m.material.emissive.setHex(p > .7 ? 0x663300 : 0x000000));
+    rt.ves.forEach(v => { v.visible = p < .38; });
+    rt.parts.forEach(o => {
+      const f = Math.max(0, Math.min(1, (p - o.t0) / .16)); o.m.visible = f > 0;
+      o.m.position.set(o.bx + (o.rx - o.bx) * sm(f) + .05 * Math.sin(f * 9 + o.j * 6), .02 - (.02 + .74) * sm(f), .1);
+    });
+    rt.rec.forEach(r => { r.material.color.setHex(p > .62 ? 0x40c057 : 0xffd43b); });
+    const ph = p >= TS[3] ? 3 : p >= TS[2] ? 2 : p >= TS[1] ? 1 : 0, chem = p >= .36 && p < .7;
+    $('cap').textContent = t(TX.caps[ph]);
+    $('cnts').innerHTML = '<span class="ct ' + (chem ? 'bad' : 'ok') + '">' + esc(t(TX.kind[chem ? 1 : 0])) + '</span>';
+    document.querySelectorAll('#sub button').forEach((b, i) => b.setAttribute('aria-pressed', i === ph));
+  }
+  const P = K.player({ button: 'play', dur: 12, set(v) { p = v; pose(); } });
+  T = K.three($('cv'), { vw: 6.6, vh: 9.8, onfit: () => { if (T && !rt) build(); }, frame(now) { T.G.rotation.y = K.low ? 0 : .22 * Math.sin(now / 2400); } });
+  $('sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { P.stop(); P.set(TS[+b.dataset.s] + .01); } });
+  T.fit(); P.set(0); P.label();
+})();
+</script>
+</body></html>

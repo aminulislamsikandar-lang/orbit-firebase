@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ozone Layer and CFCs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+
+  const TX = {
+    title: N('Virtual Lab: Ozone Layer and CFCs', 'ভাৰ্চুৱেল লেব: ওজন স্তৰ আৰু CFC'),
+    names: [N('UV splits O₂', 'UV য়ে O₂ ভাঙে'), N('O₃ forms', 'O₃ গঠন'), N('Shield', 'ঢাল'), N('CFCs', 'CFC'), N('Damage', 'ক্ষতি')],
+    act: [N('Let UV hit oxygen', 'UV ক অক্সিজেনত পৰিবলৈ দিয়া'), N('Let the atoms join O₂', 'পৰমাণুবোৰক O₂ ৰ লগত লগ লাগিবলৈ দিয়া'), N('See the ozone shield', 'ওজন ঢাল চোৱা'), N('Release CFCs', 'CFC এৰি দিয়া'), N('Start again', 'আকৌ আৰম্ভ কৰা')],
+    m: [N('In the upper atmosphere, ultraviolet (UV) radiation from the Sun splits an oxygen molecule O₂ into two oxygen atoms.', 'ঊৰ্ধ্ব বায়ুমণ্ডলত সূৰ্যৰ অতিবেঙুনীয়া (UV) বিকিৰণে অক্সিজেন অণু O₂ ক দুটা অক্সিজেন পৰমাণুত ভাঙে।'), N('Each free oxygen atom joins an oxygen molecule: O + O₂ → O₃. O₃ is ozone, made of three oxygen atoms.', 'প্ৰতিটো মুক্ত অক্সিজেন পৰমাণু অক্সিজেন অণুৰ লগত লগ লাগে: O + O₂ → O₃। O₃ হৈছে ওজন, তিনিটা অক্সিজেন পৰমাণুৰে গঠিত।'), N('Ozone forms a shield that absorbs most of the harmful UV radiation. UV can cause skin cancer in humans, so the ozone layer protects life on Earth.', 'ওজনে এটা ঢাল গঠন কৰে যিয়ে ক্ষতিকাৰক UV বিকিৰণৰ বেছিভাগ শোষণ কৰে। UV য়ে মানুহৰ ছালৰ কেন্সাৰ কৰিব পাৰে, গতিকে ওজন স্তৰে পৃথিৱীৰ জীৱনক সুৰক্ষা দিয়ে।'), N('Chlorofluorocarbons (CFCs) from refrigerators and fire extinguishers rise to the upper atmosphere. UV frees chlorine atoms from them.', 'ৰেফ্ৰিজাৰেটৰ আৰু অগ্নিনিৰ্বাপকৰ ক্লৰ’ফ্লুৰ’কাৰ্বন (CFC) ঊৰ্ধ্ব বায়ুমণ্ডললৈ উঠে। UV য়ে সিহঁতৰ পৰা ক্ল’ৰিন পৰমাণু মুক্ত কৰে।')],
+    res: N('Chlorine atoms break ozone molecules apart, so the ozone layer becomes thinner and more UV reaches the Earth, harming living things. In 1987 UNEP agreed to freeze CFC production at the 1986 level.', 'ক্ল’ৰিন পৰমাণুৱে ওজন অণুক ভাঙে, গতিকে ওজন স্তৰ পাতল হয় আৰু বেছি UV পৃথিৱীত পৰি জীৱৰ ক্ষতি কৰে। ১৯৮৭ চনত UNEP য়ে CFC উৎপাদন ১৯৮৬ চনৰ পৰিমাণতে স্থিৰ কৰিবলৈ সন্মত হৈছিল।'),
+    ozc: N('Ozone', 'ওজন'), uv: N('UV reaching Earth', 'পৃথিৱীত পৰা UV'), low: N('low', 'কম'), high: N('high', 'বেছি'), ear: N('Earth', 'পৃথিৱী'), sun: N('Sun', 'সূৰ্য'), cfc: 'CFC', cl: 'Cl'
+  };
+  let step = 0, to = [];
+  $('app').innerHTML = `<style>@keyframes uv{from{transform:translateY(-14px);opacity:0}to{transform:translateY(0);opacity:1}}.uv{animation:uv 1.2s infinite}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p><button class="btn" id="act" style="width:100%"></button>`;
+  const O = (g, x, y, c) => { g.appendChild(E('circle', { cx: x, cy: y, r: 7, fill: c || '#e03131', stroke: '#00000033' })); };
+  const O2 = (g, x, y) => { O(g, x - 6, y); O(g, x + 6, y); }; const O3 = (g, x, y) => { O(g, x - 9, y + 4); O(g, x + 9, y + 4); O(g, x, y - 7, '#7048e8'); };
+  function uvRay(g, x, y1, y2, hit) { ln(g, x, y1, x, y2, '#9c36b5', 2.4); g.appendChild(E('path', { d: `M${x - 4} ${y2 - 6}L${x} ${y2}L${x + 4} ${y2 - 6}`, fill: 'none', stroke: '#9c36b5', 'stroke-width': 2.4 })); }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; tx(g, '☀️ ' + t(TX.sun), 40, 28, { style: 'font-size:14px' });
+    g.appendChild(E('rect', { x: 0, y: 232, width: 400, height: 38, fill: '#8ce99a' })); tx(g, '🌍 ' + t(TX.ear) + ' 🌳 🐄 🧑', 200, 256, { style: 'font-size:13px' });
+    g.appendChild(E('rect', { x: 0, y: 100, width: 400, height: 56, fill: step >= 4 ? '#e9d8fd55' : '#d0bfff77' })); if (step === 2 || step >= 3) tx(g, 'O₃ ' + t(TX.ozc), 370, 96, { style: 'font-size:10px;fill:#7048e8;font-weight:700', 'text-anchor': 'end' });
+    let oz = step <= 2 ? 100 : step === 3 ? 100 : 55, uvE = step <= 1 ? 0 : step <= 3 ? 8 : 60;
+    if (step === 0) { uvRay(g, 120, 50, 96); O2(g, 120, 120); [[200, 120], [280, 120]].forEach(a => { O2(g, a[0], a[1]); }); O(g, 200, 160); O(g, 218, 160); tx(g, 'O₂ → O + O', 200, 200, { style: 'font-size:13px;font-weight:700' }); uvRay(g, 200, 50, 108); }
+    if (step === 1) { O(g, 140, 120); O2(g, 190, 120); tx(g, '+', 165, 124, { style: 'font-size:16px' }); tx(g, '→', 230, 124, { style: 'font-size:18px' }); O3(g, 285, 120); tx(g, 'O + O₂ → O₃', 215, 200, { style: 'font-size:13px;font-weight:700' }); }
+    if (step === 2) { for (let i = 0; i < 6; i++) { O3(g, 50 + i * 60, 128); } for (let i = 0; i < 7; i++) { uvRay(g, 30 + i * 55, 40, 100); } tx(g, '✖ UV', 200, 190, { style: 'font-size:12px;fill:#9c36b5;font-weight:700' }); }
+    if (step === 3) { for (let i = 0; i < 6; i++) O3(g, 50 + i * 60, 128); for (let i = 0; i < 3; i++) { g.appendChild(E('rect', { x: 100 + i * 90, y: 190 - i * 20, width: 30, height: 18, rx: 4, fill: '#ffd43b', stroke: '#f08c00' })); tx(g, 'CFC', 115 + i * 90, 203 - i * 20, { style: 'font-size:9px;font-weight:700' }); ln(g, 115 + i * 90, 188 - i * 20, 115 + i * 90, 160, '#f08c00', 2, true); } }
+    if (step === 4) { for (let i = 0; i < 6; i++) { if (i % 2) { g.appendChild(E('circle', { cx: 50 + i * 60, cy: 128, r: 9, fill: '#2f9e44' })); tx(g, 'Cl', 50 + i * 60, 132, { style: 'font-size:9px;font-weight:700;fill:#fff' }); } else O3(g, 50 + i * 60, 128); } for (let i = 0; i < 7; i++) { uvRay(g, 30 + i * 55, 40, i % 2 ? 224 : 100); } tx(g, '⚠ UV', 200, 200, { style: 'font-size:13px;fill:#e03131;font-weight:700' }); }
+    K.steps(TX.names, step); $('msg').textContent = step === 4 ? t(TX.res) : t(TX.m[step]); $('act').textContent = t(TX.act[step]);
+    $('cnts').innerHTML = step >= 2 ? `<span class="ct ${oz < 100 ? 'bad' : 'ok'}">${esc(t(TX.ozc))} ${oz}%</span><span class="ct ${uvE > 20 ? 'bad' : 'ok'}">${esc(t(TX.uv))}: ${esc(t(uvE > 20 ? TX.high : TX.low))}</span>` : '';
+  }
+  $('act').onclick = () => { step = step >= 4 ? 0 : step + 1; render(); };
+  render();
+})();
+</script></body></html>

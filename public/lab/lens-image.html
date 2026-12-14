@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Lenses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const arrow = (g, x, y0, y1, c, dash) => { const e = E('g', {}); ln(e, x, y0, x, y1, c, 3, dash); const d = y1 < y0 ? 1 : -1; e.appendChild(E('path', { d: `M${x - 5} ${y1 + d * 9}L${x} ${y1}L${x + 5} ${y1 + d * 9}`, fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round' })); g.appendChild(e); };
+  const f2 = v => (Math.round(v * 100) / 100).toString();
+
+  const TX = {
+    title: N('Virtual Lab: Image Formation by Lenses', 'ভাৰ্চুৱেল লেব: লেন্সৰ প্ৰতিবিম্ব'),
+    tabs: [N('Convex lens', 'উত্তল লেন্স'), N('Concave lens', 'অৱতল লেন্স')],
+    u: N('Object distance u', 'বস্তুৰ দূৰত্ব u'), real: N('real', 'বাস্তৱ'), virt: N('virtual', 'অবাস্তৱ'), inv: N('inverted', 'উলোটা'), ere: N('erect', 'পোন'), big: N('enlarged', 'বিবৰ্ধিত'), same: N('same size', 'একে আকাৰ'), small: N('diminished', 'সৰু'),
+    inf: N('Image at infinity (highly enlarged)', 'প্ৰতিবিম্ব অসীমত (অতি বিবৰ্ধিত)'), far: N('Image is out of the picture (very far)', 'প্ৰতিবিম্ব চিত্ৰৰ বাহিৰত (বহুত দূৰ)'),
+    pos: { b2: N('beyond 2F2', '2F₂ ৰ সিপাৰে'), at2: N('at 2F2', '2F₂ ত'), mid: N('between F2 and 2F2', 'F₂ আৰু 2F₂ ৰ মাজত'), same: N('on the same side as the object', 'বস্তুৰ একে ফালে'), cc: N('between F1 and O, same side as the object', 'F₁ আৰু O ৰ মাজত, বস্তুৰ একে ফালে') },
+    use: [N('A convex lens converges light. Used in magnifying glasses, cameras and the eye. Power P = 1/f (dioptre).', 'উত্তল লেন্সে পোহৰ কেন্দ্ৰীভূত কৰে। বিবৰ্ধক কাঁচ, কেমেৰা আৰু চকুত ব্যৱহাৰ হয়। ক্ষমতা P = 1/f (ডাইঅপ্টাৰ)।'), N('A concave lens diverges light and always gives a virtual, erect, diminished image. Power is negative.', 'অৱতল লেন্সে পোহৰ বিস্তাৰিত কৰে আৰু সদায় অবাস্তৱ, পোন, সৰু প্ৰতিবিম্ব দিয়ে। ক্ষমতা ঋণাত্মক।')]
+  };
+  let tab = 0, u = 30;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div style="padding:4px 8px"><label style="font-size:13px">${esc(t(TX.u))} = <b id="uv"></b> cm</label><input id="sl" type="range" min="4" max="60" step="1" value="30" style="width:100%"></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const conv = tab === 0, fc = conv ? 12 : -12, k = 3, Ox = 200, Y = 135, uc = -u, ho = 34;
+    ln(g, 4, Y, 396, Y, 'currentColor', 1.2); g.lastChild.setAttribute('stroke-opacity', .5);
+    // lens
+    g.appendChild(E('path', { d: conv ? `M${Ox} ${Y - 74}Q${Ox + 16} ${Y} ${Ox} ${Y + 74}Q${Ox - 16} ${Y} ${Ox} ${Y - 74}Z` : `M${Ox - 9} ${Y - 74}Q${Ox + 3} ${Y} ${Ox - 9} ${Y + 74}L${Ox + 9} ${Y + 74}Q${Ox - 3} ${Y} ${Ox + 9} ${Y - 74}Z`, fill: '#a5d8ff', 'fill-opacity': .55, stroke: '#1c7ed6', 'stroke-width': 2 }));
+    const F1 = Ox - Math.abs(fc) * k, F2 = Ox + Math.abs(fc) * k;
+    [['O', Ox], ['F₁', F1], ['F₂', F2]].concat(conv ? [['2F₁', Ox - 2 * 12 * k], ['2F₂', Ox + 2 * 12 * k]] : []).forEach(a => { ln(g, a[1], Y - 4, a[1], Y + 4, 'currentColor', 1.5); tx(g, a[0], a[1], Y + 17, { style: 'font-size:10px;font-weight:700' }); });
+    const xo = Ox + uc * k, yt = Y - ho; arrow(g, xo, Y, yt, '#e03131'); tx(g, 'O', xo, Y + 30, { style: 'font-size:11px;fill:#e03131;font-weight:700' });
+    const near = conv && Math.abs(u - 12) < .6; let txt = '';
+    const dn = 1 / fc - 1 / uc, vc = 1 / (1 / fc + 1 / uc), m = vc / uc; // lens formula 1/v - 1/u = 1/f
+    if (!near) {
+      const xi = Ox + vc * k, yi = Y - m * ho, real = vc > 0;
+      const inView = xi > 4 && xi < 396 && Math.abs(yi - Y) < 130; if (inView) { arrow(g, xi, Y, yi, '#1c7ed6', real ? '' : '4 3'); tx(g, 'I', xi, Y + 30, { style: 'font-size:11px;fill:#1c7ed6;font-weight:700' }); }
+      const I = { x: xi, y: yi }, H = [[Ox, yt], [Ox, yt + (Y - yt) * ((Ox - xo) / (Ox - xo)) * 0 + (Y - yt) * ((Ox - xo) / (Ox - xo)) * 0]]; ln(g, xo, yt, Ox, yt, '#f08c00', 1.6);
+      // ray 2: through the optical centre (straight)
+      const slope = (Y - yt) / (Ox - xo);
+      ln(g, xo, yt, Ox + 150, yt + slope * 150, '#7048e8', 1.6);
+      if (real) ln(g, Ox, yt, I.x, I.y, '#f08c00', 1.6); else { const dx = Ox - I.x, dy = yt - I.y, L = Math.hypot(dx, dy) || 1; ln(g, Ox, yt, Ox + dx / L * 190, yt + dy / L * 190, '#f08c00', 1.6); ln(g, Ox, yt, I.x, I.y, '#f08c00', 1.4, true); ln(g, Ox, Y - (Y - yt) * 0, I.x, I.y, '#7048e8', 0); g.lastChild.remove(); if (inView) ln(g, Ox, Y + slope * 0, I.x, I.y, '#7048e8', 1.4, true); }
+      const mm = Math.abs(m), vtxt = real ? TX.real : TX.virt, itxt = m < 0 ? TX.inv : TX.ere, sz = Math.abs(mm - 1) < .04 ? TX.same : mm > 1 ? TX.big : TX.small;
+      let pos; if (!conv) pos = TX.pos.cc; else if (u < 12) pos = TX.pos.same; else if (u > 24.6) pos = TX.pos.mid; else if (Math.abs(u - 24) <= .6) pos = TX.pos.at2; else pos = TX.pos.b2;
+      txt = `<span class="ct ok">v = ${f2(vc)} cm</span><span class="ct ok">m = ${f2(m)}</span><span class="ct ok">${esc(t(vtxt))}, ${esc(t(itxt))}, ${esc(t(sz))}</span><span class="ct ok">${esc(t(pos))}</span>` + (inView ? '' : `<span class="ct bad">${esc(t(TX.far))}</span>`);
+    } else { ln(g, xo, yt, Ox, yt, '#f08c00', 1.6); ln(g, Ox, yt, 396, yt, '#f08c00', 1.6); txt = `<span class="ct ok">${esc(t(TX.inf))}</span>`; }
+    $('cnts').innerHTML = txt + `<span class="ct ok">f = ${fc > 0 ? '+' : ''}${fc} cm, P = ${f2(100 / fc)} D</span>`;
+    $('uv').textContent = u; $('msg').textContent = t(TX.use[tab]); $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  $('sl').oninput = e => { u = +e.target.value; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.t !== tab) { tab = +b.dataset.t; render(); } });
+  render();
+})();
+</script></body></html>

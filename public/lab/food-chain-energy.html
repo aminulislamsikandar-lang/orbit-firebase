@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Food Chain and Energy Flow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+
+  const CH = [[['🌱', N('Grass', 'ঘাঁহ')], ['🦌', N('Deer', 'হৰিণ')], ['🦁', N('Lion', 'সিংহ')]], [['🌱', N('Grass', 'ঘাঁহ')], ['🦗', N('Grasshopper', 'ফড়িং')], ['🐸', N('Frog', 'ভেকুলী')], ['🐍', N('Snake', 'সাপ')]]];
+  const LV = [N('Producer', 'উৎপাদক'), N('Primary consumer', 'প্ৰাথমিক ভক্ষক'), N('Secondary consumer', 'দ্বিতীয় ভক্ষক'), N('Tertiary consumer', 'তৃতীয় ভক্ষক')];
+  const TX = {
+    title: N('Food Chain, Energy Flow and Biological Magnification', 'খাদ্য শৃংখল, শক্তি প্ৰৱাহ আৰু জৈৱিক বিবৰ্ধন'),
+    tabs: [N('10% energy law', '১০% শক্তি নিয়ম'), N('Biological magnification', 'জৈৱিক বিবৰ্ধন'), N('Remove a level', 'এটা স্তৰ আঁতৰাওক')],
+    e0: N('Energy captured by producers', 'উৎপাদকে ধৰা শক্তি'), heat: N('lost as heat (about 90%)', 'তাপ হিচাপে নষ্ট (প্ৰায় ৯০%)'), pass: N('passed on (about 10%)', 'পৰৱৰ্তী স্তৰলৈ (প্ৰায় ১০%)'), conc: N('Pesticide concentration (illustrative units)', 'কীটনাশকৰ ঘনত্ব (উদাহৰণস্বৰূপ একক)'),
+    ms: [N('Only about 10% of the energy of one trophic level passes to the next; the rest is lost as heat during respiration and other activities. So food chains have only 3–4 trophic levels, and energy flows in one direction only.', 'এটা পুষ্টিস্তৰৰ শক্তিৰ মাত্ৰ প্ৰায় ১০% পৰৱৰ্তী স্তৰলৈ যায়; বাকী শ্বসন আদি কামত তাপ হিচাপে নষ্ট হয়। গতিকে খাদ্য শৃংখলত মাত্ৰ ৩–৪টা পুষ্টিস্তৰ থাকে আৰু শক্তি এটা দিশতহে বয়।'), N('Pesticides sprayed on crops are not broken down. They enter the food chain and their concentration increases at each higher trophic level (biological magnification). Human beings are at the top, so the largest amount collects in our bodies.', 'শস্যত ছটিওৱা কীটনাশক ভাঙি নাযায়। ই খাদ্য শৃংখলত সোমায় আৰু প্ৰতিটো ওপৰৰ পুষ্টিস্তৰত ইয়াৰ ঘনত্ব বাঢ়ে (জৈৱিক বিবৰ্ধন)। মানুহ সকলোতকৈ ওপৰত, গতিকে আমাৰ শৰীৰত আটাইতকৈ বেছি জমা হয়।'), N('Remove one trophic level and see: the level below increases greatly and the level above starves. No trophic level can be removed without harming the ecosystem, and producers cannot be removed at all.', 'এটা পুষ্টিস্তৰ আঁতৰালে চাওক: তলৰ স্তৰ বহুত বাঢ়ে আৰু ওপৰৰ স্তৰ ভোকত থাকে। কোনো পুষ্টিস্তৰ আঁতৰাব নোৱাৰি, আৰু উৎপাদক একেবাৰেই আঁতৰাব নোৱাৰি।')],
+    up: N('increases greatly', 'বহুত বাঢ়ে'), dn: N('starves', 'ভোকত থাকে'), rm: N('Remove', 'আঁতৰাওক'), none: N('(No effect shown for the top level: the levels below increase.)', '(ওপৰৰ স্তৰ আঁতৰালে তলৰ স্তৰবোৰ বাঢ়ে।)')
+  };
+  let tab = 0, ci = 1, E0 = 10000, rem = -1;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div><div class="chips" id="cc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div id="slw" style="padding:2px 8px"><label style="font-size:13px">${esc(t(TX.e0))} = <b id="sv"></b> J</label><input id="sl" type="range" min="1000" max="20000" step="1000" style="width:100%"></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const ch = CH[ci], n = ch.length, bh = 40, y0 = 236, cx = 150; $('slw').style.display = tab === 0 ? '' : 'none'; $('sl').value = E0; $('sv').textContent = E0; let cn = '';
+    ch.forEach((o, i) => {
+      const y = y0 - i * (bh + 8), val = E0 * Math.pow(.1, i), conc = Math.pow(10, i), w = tab === 1 ? 40 + 40 * i + 20 : 50 + 210 * Math.pow(Math.pow(.1, i), .3), gone = rem === i;
+      g.appendChild(E('rect', { x: cx - w / 2, y: y - bh, width: w, height: bh, rx: 8, fill: tab === 1 ? '#ffd8a8' : '#b2f2bb', stroke: tab === 1 ? '#f08c00' : '#2f9e44', 'stroke-width': 2, 'fill-opacity': gone ? .15 : 1 }));
+      tx(g, o[0], cx - w / 2 + 20, y - 12, { style: 'font-size:22px;' + (gone ? 'opacity:.25' : '') }); tx(g, t(o[1]), cx + 8, y - 22, { style: 'font-size:11px;font-weight:700' });
+      tx(g, tab === 1 ? f2(conc, 0) + ' ×' : f2(val, 0) + ' J', cx + 8, y - 8, { style: 'font-size:11px;fill:' + (tab === 1 ? '#b45309' : '#1c7ed6') + ';font-weight:700' });
+      tx(g, t(LV[i]), 396, y - 14, { 'text-anchor': 'end', style: 'font-size:9px;fill:var(--mut)' });
+      if (tab === 0 && i < n - 1) { ln(g, cx + w / 2 - 4, y - bh, 330, y - bh - 8, '#e03131', 1.4, true); tx(g, '90% ' + '🔥', 358, y - bh - 4, { style: 'font-size:10px;fill:#e03131' }); }
+      if (tab === 2 && rem >= 0) { if (i === rem - 1) { tx(g, '▲ ' + t(TX.up), 340, y - 24, { style: 'font-size:10px;fill:#e03131;font-weight:700' }); } if (i === rem + 1 && i < n) tx(g, '▼ ' + t(TX.dn), 340, y - 24, { style: 'font-size:10px;fill:#e03131;font-weight:700' }); if (gone) { ln(g, cx - w / 2, y - bh, cx + w / 2, y, '#e03131', 4); ln(g, cx - w / 2, y, cx + w / 2, y - bh, '#e03131', 4); } }
+    });
+    tx(g, '☀️', 360, 40, { style: 'font-size:30px' }); ln(g, 336, 48, cx + 80, y0 - (n - 1) * (bh + 8) + 0 - bh - 6 + (bh + 6) * 0 + 240 - 240 + (n === 3 ? 0 : 0) + 0 + 200 - 200 + 200 - 200 + 40 - 40 + 100 - 100 + (236 - 236), '#f08c00', 0); g.lastChild.remove();
+    if (tab === 0) cn = `<span class="ct ok">${esc(t(TX.heat))}</span><span class="ct ok">${esc(t(TX.pass))}</span>`; else if (tab === 1) cn = `<span class="ct ok">${esc(t(TX.conc))}</span>`;
+    $('cnts').innerHTML = cn; $('msg').textContent = t(TX.ms[tab]); $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+    $('cc').innerHTML = K.chips(CH.map((c, i) => [i, c.map(o => o[0]).join('→')]), ci, 'c') + (tab === 2 ? CH[ci].map((o, i) => `<button class="chip" data-x="${i}" aria-pressed="${rem === i}">${esc(t(TX.rm))} ${o[0]}</button>`).join('') : '');
+  }
+  $('sl').oninput = e => { E0 = +e.target.value; render(); };
+  $('app').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.t !== undefined) { tab = +d.t; rem = -1; } else if (d.c !== undefined) { ci = +d.c; rem = -1; } else if (d.x !== undefined) rem = rem === +d.x ? -1 : +d.x; render(); });
+  render();
+})();
+</script></body></html>

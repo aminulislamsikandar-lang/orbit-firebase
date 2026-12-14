@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Reduce Reuse Recycle Game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = { title: N('Game: Reduce, Reuse or Recycle?', 'খেল: হ্ৰাস, পুনৰ্ব্যৱহাৰ নে পুনৰ্চক্ৰণ?'), opts: [N('Reduce', 'হ্ৰাস'), N('Reuse', 'পুনৰ্ব্যৱহাৰ'), N('Recycle', 'পুনৰ্চক্ৰণ')], q: N('What is the best of the 3 R’s?', '৩ R ৰ ভিতৰত আটাইতকৈ ভাল কোনটো?'), score: N('Score', 'নম্বৰ'), next: N('Next', 'পিছৰটো'), again: N('Play again', 'আকৌ খেলক'), done: N('Reduce means use less. Reuse means use again without changing the item, and it is better than recycling because no energy is used. Recycle means collecting waste (segregated first) and making new things from it.', 'হ্ৰাস মানে কম ব্যৱহাৰ। পুনৰ্ব্যৱহাৰ মানে বস্তুটো নসলাকৈ আকৌ ব্যৱহাৰ, আৰু ই পুনৰ্চক্ৰণতকৈ ভাল কাৰণ শক্তি খৰচ নহয়। পুনৰ্চক্ৰণ মানে আৱৰ্জনা (প্ৰথমে পৃথক কৰি) গোটাই তাৰ পৰা নতুন বস্তু বনোৱা।') };
+  const IT = [{ e: '🚰', n: N('Leaking tap', 'টোপ টোপ পানী পৰা কল'), a: 0, r: N('Repair the tap and stop wasting water: Reduce.', 'কলটো মেৰামতি কৰি পানী অপচয় বন্ধ কৰক: হ্ৰাস।') },
+    { e: '💡', n: N('Lights on in an empty room', 'খালী কোঠাত জ্বলি থকা লাইট'), a: 0, r: N('Switch them off to use less electricity: Reduce.', 'কম বিদ্যুৎ ব্যৱহাৰৰ বাবে অফ কৰক: হ্ৰাস।') },
+    { e: '✉️', n: N('Old envelopes', 'পুৰণি লিফাফা'), a: 1, r: N('Use them again as they are: Reuse.', 'যিদৰে আছে তেনেকৈয়ে আকৌ ব্যৱহাৰ কৰক: পুনৰ্ব্যৱহাৰ।') },
+    { e: '🫙', n: N('Empty jam or pickle jar', 'খালী জেম বা আচাৰৰ বটল'), a: 1, r: N('Store things in it: Reuse (no energy is used).', 'ইয়াত বস্তু জমা কৰক: পুনৰ্ব্যৱহাৰ (শক্তি খৰচ নহয়)।') },
+    { e: '🍶', n: N('Plastic bottles', 'প্লাষ্টিকৰ বটল'), a: 2, r: N('Collect them (after segregating) so new things can be made: Recycle.', '(পৃথক কৰি) গোটাওক যাতে নতুন বস্তু বনাব পাৰি: পুনৰ্চক্ৰণ।') },
+    { e: '📰', n: N('Old newspapers', 'পুৰণি বাতৰি কাকত'), a: 2, r: N('Paper can be made into new paper: Recycle.', 'কাকতৰ পৰা নতুন কাকত বনাব পাৰি: পুনৰ্চক্ৰণ।') },
+    { e: '🍽️', n: N('Food left on the plate', 'প্লেটত বাকী থকা খাদ্য'), a: 0, r: N('Take only what you need and do not waste food: Reduce.', 'প্ৰয়োজন মতে লওক, খাদ্য অপচয় নকৰিব: হ্ৰাস।') },
+    { e: '🥫', n: N('Metal cans', 'ধাতুৰ টিন'), a: 2, r: N('Metals can be melted and made into new items: Recycle.', 'ধাতু গলাই নতুন বস্তু বনাব পাৰি: পুনৰ্চক্ৰণ।') },
+    { e: '👕', n: N('Clothes that still fit a younger child', 'সৰু শিশুৰ বাবে মিলা কাপোৰ'), a: 1, r: N('Pass them on to be used again: Reuse.', 'আনক দি আকৌ ব্যৱহাৰ কৰিবলৈ দিয়ক: পুনৰ্ব্যৱহাৰ।') },
+    { e: '🛍️', n: N('Plastic carry bag every time you shop', 'প্ৰতিবাৰ বজাৰত প্লাষ্টিকৰ বেগ'), a: 0, r: N('Carry a cloth or jute bag instead: Reduce.', 'তাৰ সলনি কাপোৰ বা জুটৰ বেগ লওক: হ্ৰাস।') }];
+  let i = 0, score = 0, ans = null, order = [];
+  const seedr = (() => { let s = 5; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
+  const shuffle = () => { order = IT.map((x, k) => k); for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(seedr() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; } };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view" style="display:flex;align-items:center;justify-content:center;min-height:150px"><div id="card" style="text-align:center"></div></div>
+<div class="chips" id="btns"></div><div class="chips" id="cnts"></div><p class="msg" id="msg"></p><button class="btn" id="nx" style="width:100%;display:none"></button>`;
+  function render() {
+    const n = IT.length;
+    if (i >= n) { $('card').innerHTML = `<div style="font-size:46px">🏆</div><div style="font-size:20px;font-weight:700">${score} / ${n}</div>`; $('btns').innerHTML = ''; $('msg').textContent = t(TX.done); $('nx').style.display = ''; $('nx').textContent = t(TX.again); $('cnts').innerHTML = ''; $('stp').textContent = ''; return; }
+    const it = IT[order[i]]; $('stp').textContent = (i + 1) + ' / ' + n; $('dots').innerHTML = '';
+    $('card').innerHTML = `<div style="font-size:64px">${it.e}</div><div style="font-size:16px;font-weight:700;margin-top:4px">${esc(t(it.n))}</div>`;
+    $('btns').innerHTML = TX.opts.map((o, k) => `<button class="chip" data-k="${k}" style="${ans !== null ? (k === it.a ? 'background:#d3f9d8;border-color:#2f9e44' : k === ans ? 'background:#ffe3e3;border-color:#e03131' : '') : ''}">${esc(t(o))}</button>`).join('');
+    $('cnts').innerHTML = `<span class="ct ok">${esc(t(TX.score))}: ${score}</span>`; $('nx').style.display = ans === null ? 'none' : ''; $('nx').textContent = t(TX.next);
+    $('msg').textContent = ans === null ? t(TX.q) : (ans === it.a ? '✅ ' : '❌ ') + t(it.r);
+  }
+  $('btns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || ans !== null || i >= IT.length) return; ans = +b.dataset.k; if (ans === IT[order[i]].a) score++; render(); });
+  $('nx').onclick = () => { if (i >= IT.length) { i = 0; score = 0; ans = null; shuffle(); } else { i++; ans = null; } render(); };
+  shuffle(); render();
+})();
+</script></body></html>

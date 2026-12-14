@@ -57,7 +57,85 @@
     { t: '3d', ic: '⚗️', n: 'Hydrogenation 3D', d: 'Ethene me H₂ judta dekho: double bond khulta hai, ethane banta hai (Ni catalyst).', e: 'C₂H₄ + H₂ → C₂H₆', u: A + 'hydrogenation.html' },
     { t: 'lb', ic: '🍎', n: 'Esterification', d: 'Ethanol + ethanoic acid + H₂SO₄ ko garam karo, phir paani me daalkar meethi fal jaisi khushboo suno.', e: 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O', u: A + 'esterification.html' }
   ];
-  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4 };
+  // Chapter 5: Periodic Classification of Elements
+  const CH10_5 = [
+    { t: '3d', ic: '⚛️', n: 'Periodic Table Explorer 3D', d: 'Pehle 18 elements me se chuno: atom ke shells me electrons ghoomte dikhenge. Period, group aur valency padho.', e: 'Na: 2, 8, 1 → Period 3, Group 1', u: A + 'periodic-explorer.html' },
+    { t: '3d', ic: '🎼', n: "Triads and Octaves 3D", d: "Dobereiner ke triads (Li-Na-K) aur Newlands ke octaves: 8th element pehle jaisa. Kahan tak chalta hai?", e: 'Triad: middle mass ≈ mean · Octave: works up to Ca', u: A + 'triads-octaves.html' },
+    { t: '3d', ic: '❓', n: "Mendeleev's Gaps 3D", d: "Mendeleev ne khali jagah chhodi aur eka-boron, eka-aluminium, eka-silicon ki bhavishyavani ki. Reveal karke milao.", e: 'Eka-Al 68 → Ga 69.7', u: A + 'mendeleev-gaps.html' },
+    { t: '3d', ic: '📏', n: 'Periodic Trends 3D: Atomic Size', d: 'Period me atom chhota hota hai, group me neeche jaate bada. Gole ka size dekho.', e: 'Na 186 pm → Cl 99 pm', u: A + 'periodic-trends.html' },
+    { t: 'lb', ic: '🧫', n: 'Acidic or Basic Oxides?', d: 'Na₂O, MgO aur CO₂, SO₂ ko paani me ghol kar red/blue litmus se test karo. Metal oxide basic, non-metal oxide acidic.', e: 'Na₂O + H₂O → 2NaOH · SO₂ + H₂O → H₂SO₃', u: A + 'oxide-litmus.html' }
+  ];
+  // Chapter 6: Life Processes
+  const CH10_6 = [
+    { t: '3d', ic: '🫀', n: 'Human Heart 3D: Double Circulation', d: 'Hriday ke 4 chambers me blood ka safar dekho: body se right side, phir lungs, phir left side aur wapas body. Blue = oxygen kam, red = oxygen zyada.', e: '4 chambers · double circulation · BP 120/80', u: A + 'human-heart.html' },
+    { t: 'lb', ic: '🍃', n: 'Photosynthesis: Starch Test', d: 'Dhaki hui patti ko dhoop me aur andhere me rakho, phir boil, alcohol aur iodine se starch test karo.', e: 'Light ka hissa neela-kaala = starch', u: A + 'photosynthesis-starch.html' },
+    { t: '3d', ic: '🍽️', n: 'Digestive System 3D', d: 'Khana mouth se anus tak chalta dekho. Har jagah ke enzymes aur bile: amylase, HCl, pepsin, trypsin, lipase.', e: 'Mouth → stomach → small intestine → large intestine', u: A + 'digestive-system.html' },
+    { t: '3d', ic: '🔋', n: 'Respiration 3D: Three Pathways', d: 'Glucose se pyruvate, phir 3 raaste: oxygen ke saath (CO₂ + H₂O), yeast (ethanol + CO₂), muscle (lactic acid). Energy ka fark dekho.', e: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy', u: A + 'respiration.html' },
+    { t: '3d', ic: '🫘', n: 'Nephron 3D: How Urine Forms', d: 'Glomerulus me filtration, tubule me glucose-paani ka wapas absorb hona, aur bacha hua urine. 180 L se sirf 1–2 L.', e: '180 L filtered → 1–2 L urine', u: A + 'nephron.html' }
+  ];
+  // Chapter 7: Control and Coordination
+  const CH10_7 = [
+    { t: '3d', ic: '⚡', n: 'Reflex Arc 3D', d: 'Garam cheez se haath hatana: receptor se spinal cord tak aur muscle tak. Reflex aur voluntary action ka fark dekho.', e: 'Receptor → sensory → relay → motor → effector', u: A + 'reflex-arc.html' },
+    { t: '3d', ic: '🔬', n: 'Neuron and Synapse 3D', d: 'Neuron me bijli ka impulse dendrite se axon tak, phir synapse par chemical release hokar agle neuron me impulse.', e: 'Electrical in neuron · chemical at synapse', u: A + 'neuron-synapse.html' },
+    { t: '3d', ic: '🧠', n: 'Brain Parts 3D', d: 'Fore-brain, mid-brain, cerebellum, pons, medulla: har hisse ka kaam. Skull aur backbone ka protection bhi dekho.', e: 'Cerebrum thinking · cerebellum balance · medulla BP', u: A + 'brain-parts.html' },
+    { t: 'lb', ic: '🌱', n: 'Phototropism', d: 'Seedling ko ek taraf se roshni do: stem roshni ki taraf kyun jhukta hai? Auxin shaded side me.', e: 'Auxin → longer cells on the shaded side', u: A + 'phototropism.html' },
+    { t: '3d', ic: '🍬', n: 'Insulin and Feedback 3D', d: 'Khaane se blood sugar badhta hai, pancreas insulin deta hai, sugar girta hai. Insulin na ho to (diabetes) kya hota hai?', e: 'Feedback: sugar down → insulin down', u: A + 'insulin-feedback.html' }
+  ];
+  // Chapter 8: How do Organisms Reproduce?
+  const CH10_8 = [
+    { t: '3d', ic: '🧫', n: 'Asexual Reproduction 3D', d: 'Amoeba (fission), Plasmodium (multiple fission), Hydra (budding), Spirogyra (fragmentation): ek parent se naye jeev kaise bante hain.', e: 'One parent · offspring like the parent', u: A + 'asexual-reproduction.html' },
+    { t: '3d', ic: '🌸', n: 'Flower and Fertilisation 3D', d: 'Phool ke hisse, pollination, pollen tube, fertilisation aur ovule se seed, ovary se fruit banna.', e: 'Pollen → tube → egg → zygote → seed', u: A + 'flower-fertilisation.html' },
+    { t: 'lb', ic: '🌰', n: 'Seed Parts and Germination', d: 'Bheege chane ke seed ko kholo: cotyledon, plumule, radicle. Phir geeli aur sookhi kapaas par germination ka fark dekho.', e: 'Radicle → root · plumule → shoot', u: A + 'seed-germination.html' },
+    { t: '3d', ic: '🧬', n: 'Human Reproductive System 3D', d: 'Male aur female system ke hisse, sperm ka safar, egg ka release aur menstruation, phir fertilisation se implantation aur placenta tak.', e: 'Testes · ovary · oviduct · uterus · placenta', u: A + 'human-reproduction.html' },
+    { t: 'lb', ic: '🍞', n: 'Bread Mould (Rhizopus)', d: 'Geeli aur sookhi bread ko dhak kar rakho: kuch din baad hyphae aur kaale sporangia. Magnifier me spores dekho.', e: 'Spore formation · hyphae · sporangia', u: A + 'bread-mould.html' },
+    { t: 'lb', ic: '🥔', n: 'Vegetative Propagation', d: 'Bryophyllum ka patta, aloo ki aankhein aur stem cutting se bina beej ke naye paudhe ugte dekho.', e: 'Leaf · tuber · cutting → new plant', u: A + 'vegetative-propagation.html' }
+  ];
+  // Chapter 9: Heredity and Evolution
+  const CH10_9 = [
+    { t: 'lb', ic: '🫛', n: "Mendel's Pea Crosses", d: 'Lamba x chhota matar: F1 sab lambe, F2 me 3:1. Phir round-yellow x wrinkled-green ka 9:3:3:1 Punnett square bharo.', e: 'TT x tt → 3:1 · RrYy → 9:3:3:1', u: A + 'mendel-cross.html' },
+    { t: 'lb', ic: '👶', n: 'Sex Determination', d: 'XX aur XY: egg hamesha X, sperm X ya Y. Punnett square bharo aur 20 bachche banao: ladka-ladki lagbhag barabar.', e: 'Father’s sperm decides the sex', u: A + 'sex-determination.html' },
+    { t: 'lb', ic: '🪲', n: 'Natural Selection (Beetles)', d: 'Laal beetle, kauwe aur ek hara beetle: natural selection. Genetic drift aur acquired traits ka bhi fark dekho.', e: 'Selection · drift · acquired traits not inherited', u: A + 'natural-selection.html' },
+    { t: 'lb', ic: '🦴', n: 'Evolution: Organs and Fossils', d: 'Homologous aur analogous organs, aur rock layers me fossils: gehri layer purani.', e: 'Same plan ≠ same function', u: A + 'evolution-organs.html' }
+  ];
+  // Chapter 10: Light - Reflection and Refraction
+  const CH10_10 = [
+    { t: 'lb', ic: '🪞', n: 'Spherical Mirrors', d: 'Concave aur convex mirror: slider se object door-paas karo aur live ray diagram, v, m aur image ki nature dekho.', e: '1/v + 1/u = 1/f · m = −v/u', u: A + 'mirror-image.html' },
+    { t: 'lb', ic: '🔍', n: 'Lenses (Ray Diagrams)', d: 'Convex aur concave lens ka image: object ko hilao, 2F, F aur power P = 1/f dekho.', e: '1/v − 1/u = 1/f · m = v/u', u: A + 'lens-image.html' },
+    { t: 'lb', ic: '🔦', n: 'Refraction through a Glass Slab', d: 'Angle i badlo: r, Snell ka niyam, refractive index aur lateral shift. Water, glass aur diamond ko tulna karo.', e: 'n = sin i / sin r = c / v', u: A + 'refraction-slab.html' }
+  ];
+  // Chapter 11: The Human Eye and the Colourful World
+  const CH10_11 = [
+    { t: 'lb', ic: '👁️', n: 'Eye and Vision Defects', d: 'Normal eye, myopia aur hypermetropia: image retina ke aage ya peeche? Corrective lens lagakar theek karo.', e: 'Myopia → concave · hypermetropia → convex', u: A + 'eye-defects.html' },
+    { t: 'lb', ic: '🌈', n: 'Dispersion, Rainbow and Scattering', d: 'Prism se VIBGYOR, raindrop se rainbow, aur sunset me suraj laal kyun dikhta hai.', e: 'Red bends least · blue scatters most', u: A + 'dispersion-scattering.html' }
+  ];
+  // Chapter 12: Electricity
+  const CH10_12 = [
+    { t: 'lb', ic: '🔌', n: "Ohm's Law and Resistance", d: 'Cells badlo, readings lo aur V–I graph banao: slope se R. Phir wire ki lambai, motai aur material se resistance dekho.', e: 'V = IR · R = ρl/A', u: A + 'ohms-law.html' },
+    { t: 'lb', ic: '🔋', n: 'Series and Parallel Circuits', d: 'Resistors ko series ya parallel me jodo: equivalent resistance, current aur power turant dekho.', e: 'Rs = R1+R2+R3 · 1/Rp = Σ1/R', u: A + 'series-parallel.html' }
+  ];
+  // Chapter 13: Magnetic Effects of Electric Current
+  const CH10_13 = [
+    { t: 'lb', ic: '🧲', n: 'Magnetic Field Lines', d: 'Bar magnet, seedha tar aur solenoid ke field lines aur compass needles. Right-hand thumb rule dekho.', e: 'N → S outside the magnet', u: A + 'magnetic-field.html' },
+    { t: '3d', ic: '⚙️', n: 'Electric Motor and Generator 3D', d: 'Coil ghoomti dekho: motor me force arrows aur split ring, generator me induced current (AC ya DC) ka graph.', e: 'Fleming left-hand rule · electromagnetic induction', u: A + 'motor-generator.html' },
+    { t: 'lb', ic: '🏠', n: 'Domestic Circuit: Fuse and Earth', d: 'Appliances parallel me, fuse live wire me. Overload ya short circuit me fuse udta hai; earth wire shock se bachati hai.', e: 'I = P / V · fuse · earthing', u: A + 'house-wiring.html' }
+  ];
+  // Chapter 14: Sources of Energy
+  const CH10_14 = [
+    { t: 'lb', ic: '🏭', n: 'Power Plants and Energy Sources', d: 'Thermal, hydro, wind, solar cell aur bio-gas: energy chain, slider se output, aur fayde-nuksan.', e: 'Renewable vs non-renewable', u: A + 'power-plants.html' },
+    { t: '3d', ic: '☢️', n: 'Nuclear Fission 3D: Chain Reaction', d: 'Neutron se uranium toota, 3 naye neutron aur energy. Control rods ke saath reactor aur bina rods ke chain reaction.', e: 'n + U-235 → Ba + Kr + 3n + energy', u: A + 'nuclear-fission.html' }
+  ];
+  // Chapter 15: Our Environment
+  const CH10_15 = [
+    { t: 'lb', ic: '🦁', n: 'Food Chain, 10% Law and Biomagnification', d: 'Energy pyramid (har level par sirf 10%), kitnashak ka biological magnification, aur ek level hatane ka asar.', e: '10,000 J → 1,000 → 100 → 10', u: A + 'food-chain-energy.html' },
+    { t: 'lb', ic: '🛡️', n: 'Ozone Layer and CFCs', d: 'UV se O₃ banta hai, ozone ek dhaal hai, CFC ka chlorine usse todta hai: step-by-step.', e: 'O + O₂ → O₃ · Cl breaks O₃', u: A + 'ozone-layer.html' },
+    { t: 'lb', ic: '♻️', n: 'Biodegradable or Not? (Game)', d: 'Kachre ko biodegradable aur non-biodegradable me baanto, har jawab ka karan padho.', e: 'Segregate your waste', u: A + 'waste-sorter.html' }
+  ];
+  // Chapter 16: Management of Natural Resources
+  const CH10_16 = [
+    { t: 'lb', ic: '🌧️', n: 'Rainwater Harvesting', d: 'Chhat ka paani gaddhe me daalo: groundwater badhta hai, water table upar aata hai. Bina harvesting ke table girta hai.', e: 'Recharge the water table', u: A + 'rainwater-harvesting.html' },
+    { t: 'lb', ic: '♻️', n: 'Reduce, Reuse, Recycle (Game)', d: 'Har cheez ke liye sabse achha R chuno: Reduce, Reuse ya Recycle.', e: '3 R’s of waste management', u: A + 'three-rs-game.html' }
+  ];
+  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4, 'c10-science-as|5': CH10_5, 'c10-science|5': CH10_5, 'c10-science-as|6': CH10_6, 'c10-science|6': CH10_6, 'c10-science-as|7': CH10_7, 'c10-science|7': CH10_7, 'c10-science-as|8': CH10_8, 'c10-science|8': CH10_8, 'c10-science-as|9': CH10_9, 'c10-science|9': CH10_9, 'c10-science-as|10': CH10_10, 'c10-science|10': CH10_10, 'c10-science-as|11': CH10_11, 'c10-science|11': CH10_11, 'c10-science-as|12': CH10_12, 'c10-science|12': CH10_12, 'c10-science-as|13': CH10_13, 'c10-science|13': CH10_13, 'c10-science-as|14': CH10_14, 'c10-science|14': CH10_14, 'c10-science-as|15': CH10_15, 'c10-science|15': CH10_15, 'c10-science-as|16': CH10_16, 'c10-science|16': CH10_16 };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => { const u = g.orbitUser ? g.orbitUser() : null; return (u && u.uid) || ''; };

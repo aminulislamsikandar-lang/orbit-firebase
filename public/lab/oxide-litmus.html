@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Acidic or Basic Oxides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const OX = [
+    { f: 'Na₂O', n: N('Sodium oxide', 'ছডিয়াম অক্সাইড'), solid: true, base: true, eq: 'Na₂O + H₂O → 2NaOH', note: null },
+    { f: 'MgO', n: N('Magnesium oxide', 'মেগনেছিয়াম অক্সাইড'), solid: true, base: true, eq: 'MgO + H₂O → Mg(OH)₂', note: N('MgO dissolves only a little, so the colour change is faint.', 'MgO অলপহে দ্ৰৱীভূত হয়, গতিকে ৰং সলনি হোৱাটো পাতল।') },
+    { f: 'CO₂', n: N('Carbon dioxide', 'কাৰ্বন ডাই অক্সাইড'), solid: false, base: false, eq: 'CO₂ + H₂O ⇌ H₂CO₃', note: N('It is a weak acid, so the change is slow and light.', 'ই দুৰ্বল এছিড, গতিকে সলনিটো লাহে লাহে আৰু পাতল।') },
+    { f: 'SO₂', n: N('Sulphur dioxide', 'ছালফাৰ ডাই অক্সাইড'), solid: false, base: false, eq: 'SO₂ + H₂O → H₂SO₃', note: null }
+  ];
+  const TX = {
+    title: N('Virtual Lab: Acidic or Basic Oxides?', 'ভাৰ্চুৱেল লেব: অম্লীয় নে ক্ষাৰীয় অক্সাইড?'),
+    names: [N('Water', 'পানী'), N('Oxide', 'অক্সাইড'), N('Litmus', 'লিটমাছ'), N('Result', 'ফল')],
+    act: [N('Pour water in the tube', 'নলীত পানী ঢালা'), N('Add the oxide and shake', 'অক্সাইড দি জোকাৰা'), N('Dip red and blue litmus', 'ৰঙা আৰু নীলা লিটমাছ ডুবোৱা'), N('Test the next oxide', 'পিছৰ অক্সাইড পৰীক্ষা কৰা')],
+    m0: N('Choose an oxide above, then pour water into the test tube.', 'ওপৰৰ পৰা এটা অক্সাইড বাছি পৰীক্ষা নলীত পানী ঢালা।'),
+    m1: N('Now add the oxide: powder for a metal oxide, gas bubbled in for a non-metal oxide. Then shake.', 'এতিয়া অক্সাইডটো দিয়া: ধাতুৰ অক্সাইডৰ বাবে গুড়ি, অধাতুৰ অক্সাইডৰ বাবে গেছ বুদ্‌বুদ কৰি। তাৰ পাছত জোকাৰা।'),
+    m2: N('Dip a strip of red litmus and a strip of blue litmus into the solution.', 'ৰঙা আৰু নীলা লিটমাছ কাগজৰ এটা এটা টুকুৰা দ্ৰৱত ডুবোৱা।'),
+    base: N('Red litmus turned blue and blue litmus stayed blue: the solution is basic. Metal oxides are basic.', 'ৰঙা লিটমাছ নীলা হ’ল আৰু নীলা লিটমাছ নীলাই থাকিল: দ্ৰৱটো ক্ষাৰীয়। ধাতুৰ অক্সাইড ক্ষাৰীয়।'),
+    acid: N('Blue litmus turned red and red litmus stayed red: the solution is acidic. Non-metal oxides are acidic.', 'নীলা লিটমাছ ৰঙা হ’ল আৰু ৰঙা লিটমাছ ৰঙাই থাকিল: দ্ৰৱটো অম্লীয়। অধাতুৰ অক্সাইড অম্লীয়।'),
+    red: N('Red litmus', 'ৰঙা লিটমাছ'), blue: N('Blue litmus', 'নীলা লিটমাছ'), gas: N('gas', 'গেছ'), water: N('Water', 'পানী'),
+    safe: N('Safety: this is a teacher demonstration. Na₂O reacts violently with water and SO₂ is a toxic, pungent gas, so use a fume cupboard and wear goggles.', 'সুৰক্ষা: এইটো শিক্ষকে দেখুৱাব লগা পৰীক্ষা। Na₂O য়ে পানীৰ লগত তীব্ৰভাৱে বিক্ৰিয়া কৰে আৰু SO₂ বিষাক্ত, কটু গেছ, গতিকে ফিউম কাপব’ৰ্ড ব্যৱহাৰ কৰক আৰু চছমা পিন্ধক।')
+  };
+  let step = 0, o = 0, to = [];
+  const BL = '#3b5bdb', RD = '#e03131', BLF = '#7c96ee';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="oc"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cT"><path d="M172 50V196a28 28 0 0 0 56 0V50Z"/></clipPath></defs>
+<line x1="0" y1="246" x2="400" y2="246" stroke="var(--ln)" stroke-width="2"/>
+<g id="gas" style="opacity:0;transition:opacity .4s"><path d="M310 36V200H200V190" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="4" stroke-linejoin="round"/><text x="318" y="60" style="fill:var(--mut);font-size:12px" id="gl"></text></g>
+<g clip-path="url(#cT)"><rect id="liq" x="160" y="110" width="80" height="150" fill="#8fbdf0" fill-opacity=".4" style="transform:translateY(150px);transition:transform 1.2s"/><g id="bub"></g></g>
+<path d="M172 50V196a28 28 0 0 0 56 0V50" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="ls" style="transform:translateY(-90px);transition:transform .9s;opacity:0">
+<rect x="181" y="60" width="12" height="52" fill="#e03131"/><rect id="rW" x="181" y="110" width="12" height="28" fill="${RD}" style="transition:fill 1.6s"/>
+<rect x="207" y="60" width="12" height="52" fill="#3b5bdb"/><rect id="bW" x="207" y="110" width="12" height="28" fill="${BL}" style="transition:fill 1.6s"/></g>
+<text id="lr" x="170" y="40" text-anchor="end" style="fill:var(--mut);font-size:11px;opacity:0">${esc(t(TX.red))}</text><text id="lb" x="230" y="40" style="fill:var(--mut);font-size:11px;opacity:0">${esc(t(TX.blue))}</text>
+<g id="pw"></g><text id="tl" x="200" y="262" text-anchor="middle" style="fill:var(--mut);font-size:12px;opacity:0;transition:opacity .5s"></text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  const X = () => OX[o];
+  function msg() {
+    if (step === 3) $('msg').innerHTML = '<b>' + esc(X().eq) + '</b>' + esc(t(X().base ? TX.base : TX.acid)) + (X().note ? ' ' + esc(t(X().note)) : '');
+    else $('msg').textContent = t([TX.m0, TX.m1, TX.m2][step]);
+  }
+  function ui() { K.steps(TX.names, step); msg(); $('act').textContent = t(TX.act[step]); $('oc').innerHTML = K.chips(OX.map((x, i) => [i, x.f]), o, 'o'); $('tl').textContent = t(X().n) + ' (' + X().f + ')'; $('gl').textContent = X().f + ' ' + t(TX.gas); }
+  function fill() { $('act').disabled = true; $('liq').style.transform = 'translateY(0)'; $('tl').style.opacity = 1; later(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function add() {
+    $('act').disabled = true;
+    if (X().solid) {
+      for (let k = 0; k < 10; k++) later(() => {
+        const c = svgEl('circle', { cx: 190 + Math.random() * 20, cy: 34, r: 2.4, fill: '#fff', stroke: 'rgba(128,128,128,.7)', 'stroke-width': .6 }); c.style.transition = 'cy .5s ease-in,opacity .4s'; $('pw').appendChild(c);
+        requestAnimationFrame(() => c.setAttribute('cy', 114)); setTimeout(() => { c.style.opacity = 0; setTimeout(() => c.remove(), 400); }, 520);
+      }, k * 110);
+      later(() => { $('act').disabled = false; step = 2; ui(); }, 2200);
+    } else {
+      $('gas').style.opacity = 1;
+      later(() => { const iv = setInterval(() => {
+        const c = svgEl('circle', { cx: 190 + Math.random() * 20, cy: 188, r: 2 + Math.random() * 2, fill: '#fff', 'fill-opacity': .8, stroke: 'rgba(110,110,110,.6)', 'stroke-width': .6 }); c.style.transition = 'cy 1s ease-out,opacity 1s'; $('bub').appendChild(c);
+        requestAnimationFrame(() => { c.setAttribute('cy', 114); c.style.opacity = .1; }); setTimeout(() => c.remove(), 1050);
+      }, 130); to.push(iv); }, 500);
+      later(() => { to.forEach(clearInterval); $('gas').style.opacity = 0; $('act').disabled = false; step = 2; ui(); }, 3300);
+    }
+  }
+  function dip() {
+    $('act').disabled = true; $('ls').style.opacity = 1; $('lr').style.opacity = 1; $('lb').style.opacity = 1; $('ls').style.transform = 'translateY(0)';
+    const faint = X().note && (X().f === 'MgO' || X().f === 'CO₂');
+    later(() => { if (X().base) { $('rW').style.fill = faint ? BLF : BL; } else { $('bW').style.fill = faint ? '#f08a8a' : RD; } }, 1000);
+    later(() => { $('act').disabled = false; step = 3; ui(); }, 2900);
+  }
+  function reset(n) {
+    to.forEach(c => { clearTimeout(c); clearInterval(c); }); to = []; o = n; step = 0;
+    $('liq').style.transform = 'translateY(150px)'; $('tl').style.opacity = 0; $('bub').innerHTML = ''; $('pw').innerHTML = ''; $('gas').style.opacity = 0;
+    $('ls').style.opacity = 0; $('ls').style.transform = 'translateY(-90px)'; $('lr').style.opacity = 0; $('lb').style.opacity = 0; $('rW').style.fill = RD; $('bW').style.fill = BL; $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => { if (step === 3) reset((o + 1) % OX.length); else [fill, add, dip][step](); };
+  $('oc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.o !== o) reset(+b.dataset.o); });
+  ui();
+})();
+</script></body></html>

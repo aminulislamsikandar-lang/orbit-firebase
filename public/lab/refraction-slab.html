@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Refraction through a Glass Slab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const arrow = (g, x, y0, y1, c, dash) => { const e = E('g', {}); ln(e, x, y0, x, y1, c, 3, dash); const d = y1 < y0 ? 1 : -1; e.appendChild(E('path', { d: `M${x - 5} ${y1 + d * 9}L${x} ${y1}L${x + 5} ${y1 + d * 9}`, fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round' })); g.appendChild(e); };
+  const f2 = v => (Math.round(v * 100) / 100).toString();
+
+  const TX = {
+    title: N('Virtual Lab: Refraction through a Glass Slab', 'ভাৰ্চুৱেল লেব: কাঁচৰ ফলিৰ মাজেৰে প্ৰতিসৰণ'),
+    med: [[N('Water', 'পানী'), 1.33], [N('Crown glass', 'ক্ৰাউন কাঁচ'), 1.52], [N('Diamond', 'হীৰা'), 2.42]],
+    ang: N('Angle of incidence i', 'আপতন কোণ i'), normal: N('Normal', 'অভিলম্ব'), air: N('Air', 'বায়ু'), slab: N('Slab', 'ফলি'), shift: N('lateral shift', 'পাৰ্শ্ব সৰণ'),
+    msg: N('Going from air (rarer) into the slab (denser) the ray bends towards the normal, and on leaving it bends away. The emergent ray is parallel to the incident ray but shifted sideways. n = sin i / sin r = c / v.', 'বায়ুৰ পৰা (লঘু) ফলিলৈ (ঘন) সোমাওঁতে ৰশ্মি অভিলম্বৰ ফালে হেলে আৰু ওলাওঁতে অভিলম্বৰ পৰা আঁতৰি যায়। নিৰ্গত ৰশ্মি আপতিত ৰশ্মিৰ সমান্তৰাল কিন্তু কাষলৈ সৰকি যায়। n = sin i / sin r = c / v।')
+  };
+  let mi = 1, ang = 40;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div style="padding:4px 8px"><label style="font-size:13px">${esc(t(TX.ang))} = <b id="av"></b>°</label><input id="sl" type="range" min="0" max="80" step="1" value="40" style="width:100%"></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const n = TX.med[mi][1], i = ang * Math.PI / 180, r = Math.asin(Math.sin(i) / n), hx = 170, yt = 95, yb = 175, th = yb - yt;
+    g.appendChild(E('rect', { x: 60, y: yt, width: 280, height: th, fill: '#a5d8ff', 'fill-opacity': .5, stroke: '#1c7ed6', 'stroke-width': 2 }));
+    tx(g, t(TX.air), 36, 70, { style: 'font-size:11px;fill:var(--mut)' }); tx(g, t(TX.slab) + ' (n = ' + n + ')', 270, 165, { style: 'font-size:11px;fill:#1c7ed6' }); tx(g, t(TX.air), 36, 225, { style: 'font-size:11px;fill:var(--mut)' });
+    ln(g, hx, 30, hx, 245, 'currentColor', 1, true); g.lastChild.setAttribute('stroke-opacity', .5); const hx2 = hx + th * Math.tan(r); ln(g, hx2, 30, hx2, 245, 'currentColor', 1, true); g.lastChild.setAttribute('stroke-opacity', .5); tx(g, t(TX.normal), hx - 22, 36, { style: 'font-size:10px;fill:var(--mut)' });
+    const L = 80, sx = hx - L * Math.sin(i), sy = yt - L * Math.cos(i), ex = hx2 + L * Math.sin(i), ey = yb + L * Math.cos(i);
+    ln(g, sx, sy, hx, yt, '#e03131', 2.4); ln(g, hx, yt, hx2, yb, '#e03131', 2.4); ln(g, hx2, yb, ex, ey, '#e03131', 2.4);
+    ln(g, hx, yt, hx + (th + L * Math.cos(i)) * Math.tan(i), yb + L * Math.cos(i), '#868e96', 1.4, true);
+    const shift = th * Math.sin(i - r) / Math.cos(r), cx = 340, v = 3e8 / n;
+    g.appendChild(E('path', { d: `M${hx} ${yt - 34}A34 34 0 0 0 ${hx - 34 * Math.sin(i)} ${yt - 34 * Math.cos(i)}`, fill: 'none', stroke: '#f08c00', 'stroke-width': 2 })); tx(g, 'i', hx - 14, yt - 38, { style: 'font-size:12px;fill:#f08c00;font-weight:700' });
+    g.appendChild(E('path', { d: `M${hx} ${yt + 30}A30 30 0 0 1 ${hx + 30 * Math.sin(r)} ${yt + 30 * Math.cos(r)}`, fill: 'none', stroke: '#2f9e44', 'stroke-width': 2 })); tx(g, 'r', hx + 14, yt + 46, { style: 'font-size:12px;fill:#2f9e44;font-weight:700' });
+    $('cnts').innerHTML = `<span class="ct ok">i = ${ang}°</span><span class="ct ok">r = ${f2(r * 180 / Math.PI)}°</span><span class="ct ok">sin i / sin r = ${f2(Math.sin(i) / Math.sin(r || 1e-9) || n)}</span><span class="ct ok">v = ${f2(v / 1e8)} × 10⁸ m/s</span><span class="ct ok">${esc(t(TX.shift))} = ${f2(shift / 4)} cm</span>`;
+    $('av').textContent = ang; $('msg').textContent = t(TX.msg); $('tc').innerHTML = K.chips(TX.med.map((x, j) => [j, t(x[0]) + ' ' + x[1]]), mi, 't');
+  }
+  $('sl').oninput = e => { ang = +e.target.value; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.t !== mi) { mi = +b.dataset.t; render(); } });
+  render();
+})();
+</script></body></html>

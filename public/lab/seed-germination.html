@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Seed Germination</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Seed Parts and Germination', 'ভাৰ্চুৱেল লেব: বীজৰ অংশ আৰু অংকুৰণ'),
+    names: [N('Soak', 'তিওৱা'), N('Peel', 'খোলা'), N('Open', 'খোলা'), N('Grow', 'বঢ়া')],
+    cond: { w: N('Moist cotton', 'তিতা কপাহ'), d: N('Dry cotton', 'শুকান কপাহ') },
+    act: [N('Soak the seeds overnight', 'বীজবোৰ ৰাতিটো তিয়াই থোৱা'), N('Remove the seed coat', 'বীজৰ খোলা আঁতৰোৱা'), N('Split the seed in two', 'বীজটো দুভাগ কৰা'), N('Put it on cotton and wait', 'কপাহত ৰাখি অপেক্ষা কৰা')],
+    again: { w: N('Try with dry cotton', 'শুকান কপাহেৰে চেষ্টা কৰা'), d: N('Try with moist cotton', 'তিতা কপাহেৰে চেষ্টা কৰা') },
+    m0: N('Take a few dry gram or pea seeds and choose the cotton condition above. Soak the seeds in water overnight.', 'কেইটামান শুকান বুট বা মটৰ বীজ লোৱা আৰু ওপৰৰ পৰা কপাহৰ অৱস্থা বাছা। বীজবোৰ ৰাতিটো পানীত তিয়াই থোৱা।'),
+    m1: N('The soaked seeds have swollen up. Take one and remove its seed coat.', 'তিয়াই থোৱা বীজবোৰ ফুলি উঠিছে। এটা লৈ ইয়াৰ খোলা আঁতৰোৱা।'),
+    m2: N('Gently split the seed into two halves.', 'বীজটো সাৱধানে দুভাগ কৰা।'),
+    m3: N('Inside: the cotyledons store food, the plumule is the future shoot and the radicle is the future root. Now put the seed on cotton and wait.', 'ভিতৰত: বীজপত্ৰই খাদ্য জমা কৰে, প্লুমিউল ভৱিষ্যতৰ কাণ্ড আৰু ৰেডিকল ভৱিষ্যতৰ মূল। এতিয়া বীজটো কপাহত ৰাখি অপেক্ষা কৰা।'),
+    res: { w: N('The embryo grew into a seedling: the radicle became the root and the plumule became the shoot. The cotyledons shrank as they gave food to the seedling.', 'ভ্ৰূণ গছজালি হৈ পৰিল: ৰেডিকল মূল আৰু প্লুমিউল কাণ্ড হ’ল। খাদ্য দিয়াৰ লগে লগে বীজপত্ৰ সৰু হ’ল।'), d: N('Without water the seed does not germinate. A seed needs suitable conditions (water, air and warmth) to grow into a seedling.', 'পানী নোহোৱাকৈ বীজ অংকুৰিত নহয়। বীজৰ গছজালি হ’বলৈ উপযুক্ত পৰিৱেশ (পানী, বায়ু আৰু উষ্ণতা) লাগে।') },
+    lb: { coat: N('Seed coat', 'বীজৰ খোলা'), cot: N('Cotyledon', 'বীজপত্ৰ'), plu: N('Plumule (future shoot)', 'প্লুমিউল (ভৱিষ্যতৰ কাণ্ড)'), rad: N('Radicle (future root)', 'ৰেডিকল (ভৱিষ্যতৰ মূল)'), water: N('Water', 'পানী'), day: N('Day', 'দিন'), none: N('No growth', 'বৃদ্ধি নাই') },
+    tip: N('Tip: use soaked gram or pea seeds and keep the cotton moist, not dripping wet.', 'পৰামৰ্শ: তিয়াই থোৱা বুট বা মটৰ বীজ ব্যৱহাৰ কৰা আৰু কপাহ তিতা ৰাখা, টোপ টোপকৈ পানী নেদিবা।')
+  };
+  let step = 0, c = 'w', raf = 0, to = [];
+  const ZB = 'transform-box:fill-box;transform-origin:center;';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="cc"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<line x1="0" y1="250" x2="400" y2="250" stroke="var(--ln)" stroke-width="2"/>
+<g id="gA"><path d="M140 80V210a10 10 0 0 0 10 10H250a10 10 0 0 0 10-10V80" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="3"/><rect id="wa" x="142" y="130" width="116" height="88" fill="#8fbdf0" fill-opacity=".38" style="transform:translateY(90px);transition:transform 1s"/>
+${[[172, 200], [200, 205], [228, 200], [200, 182]].map((s, i) => `<ellipse class="sd" cx="${s[0]}" cy="${s[1]}" rx="14" ry="10" fill="#c9a46b" stroke="#8a6a35" style="${ZB}transition:transform 2.4s"/>`).join('')}
+<text id="wl" x="200" y="244" text-anchor="middle" style="fill:var(--mut);font-size:11px;opacity:0;transition:opacity .5s">${esc(t(TX.lb.water))}</text></g>
+<g id="gB" style="opacity:0;transition:opacity .5s"><ellipse cx="200" cy="140" rx="58" ry="41" fill="#f2e3b8" stroke="#cdb98a"/><g id="coat" style="transition:transform 1.3s,opacity 1.3s"><ellipse cx="200" cy="140" rx="64" ry="45" fill="#c9a46b" stroke="#8a6a35" stroke-width="2"/><path d="M150 130Q170 120 190 128M210 155Q230 165 250 152M170 160Q185 150 200 158" fill="none" stroke="#8a6a35" stroke-opacity=".6"/><ellipse cx="256" cy="140" rx="5" ry="8" fill="#5a3b1d"/></g>
+<text x="200" y="210" text-anchor="middle" style="fill:var(--mut);font-size:11px" id="cl">${esc(t(TX.lb.coat))}</text></g>
+<g id="gC" style="opacity:0;transition:opacity .5s"><ellipse id="lc" cx="200" cy="150" rx="46" ry="40" fill="#f2e3b8" stroke="#cdb98a" style="transition:transform 1.4s"/><ellipse id="rc" cx="200" cy="150" rx="46" ry="40" fill="#f2e3b8" stroke="#cdb98a" style="transition:transform 1.4s"/>
+<g id="em" style="opacity:0;transition:opacity .8s .9s"><path d="M200 146V112Q207 104 214 110Q206 116 200 124" fill="#6abf69" stroke="#2f9e44"/><path d="M200 150V184" stroke="#f1e8c8" stroke-width="7" stroke-linecap="round"/></g>
+<g id="lbC" style="opacity:0;transition:opacity .6s 1.2s"><text x="238" y="88" style="fill:var(--mut);font-size:10px">${esc(t(TX.lb.plu))}</text><path d="M236 90L212 112" stroke="currentColor" stroke-opacity=".4"/><text x="238" y="214" style="fill:var(--mut);font-size:10px">${esc(t(TX.lb.rad))}</text><path d="M236 211L204 186" stroke="currentColor" stroke-opacity=".4"/><text x="20" y="152" style="fill:var(--mut);font-size:10px">${esc(t(TX.lb.cot))}</text><path d="M74 150L100 150" stroke="currentColor" stroke-opacity=".4"/></g></g>
+<g id="gD" style="opacity:0;transition:opacity .5s"><rect x="100" y="206" width="200" height="38" rx="16" fill="#f1f3f5" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+<g id="wd" fill="#8fbdf0">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${125 + i * 30}" cy="${222 + (i % 2) * 8}" r="3"/>`).join('')}</g>
+<path id="rt" d="" fill="none" stroke="#e9dfbf" stroke-width="5" stroke-linecap="round"/><path id="sh" d="" fill="none" stroke="#3f8f3a" stroke-width="5" stroke-linecap="round"/><g id="lf"><ellipse cx="-11" cy="0" rx="12" ry="6" fill="#4caf50" transform="rotate(-25)"/><ellipse cx="11" cy="0" rx="12" ry="6" fill="#4caf50" transform="rotate(25)"/></g>
+<ellipse id="c1" cx="188" cy="201" rx="26" ry="14" fill="#f2e3b8" stroke="#cdb98a"/><ellipse id="c2" cx="212" cy="201" rx="26" ry="14" fill="#f2e3b8" stroke="#cdb98a"/>
+<text id="dy" x="60" y="40" style="fill:var(--mut);font-size:12px"></text><text id="nn" x="200" y="120" text-anchor="middle" style="fill:#c92a2a;font-size:13px;font-weight:600;opacity:0">${esc(t(TX.lb.none))}</text></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.tip))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  const msg = () => { if (step === 4) $('msg').textContent = t(TX.res[c]); else $('msg').textContent = t([TX.m0, TX.m1, TX.m2, TX.m3][step]); };
+  function ui() { K.steps(TX.names, step); msg(); $('act').textContent = t(step === 4 ? TX.again[c] : TX.act[step]); $('cc').innerHTML = K.chips([['w', t(TX.cond.w)], ['d', t(TX.cond.d)]], c, 'c'); }
+  const show = id => { ['gA', 'gB', 'gC', 'gD'].forEach(k => { $(k).style.opacity = k === id ? 1 : 0; }); };
+  function draw(g) {
+    const x = 200, y0 = 204, L = 46 * g, S = 74 * g;
+    $('rt').setAttribute('d', g > 0 ? `M${x} ${y0} Q${x + 6} ${y0 + L * .5} ${x - 4} ${y0 + L} ` : '');
+    $('sh').setAttribute('d', g > 0 ? `M${x} ${y0 - 4} Q${x - 4} ${y0 - 4 - S * .5} ${x} ${y0 - 4 - S}` : '');
+    $('lf').setAttribute('transform', `translate(${x},${y0 - 4 - S}) scale(${g})`); $('lf').style.opacity = g > .05 ? 1 : 0;
+    const sh = 1 - .45 * g; $('c1').setAttribute('rx', 26 * sh); $('c2').setAttribute('rx', 26 * sh); $('c1').setAttribute('cx', 200 - 26 * sh); $('c2').setAttribute('cx', 200 + 26 * sh);
+  }
+  function soak() {
+    $('act').disabled = true; $('wa').style.transform = 'translateY(0)'; $('wl').style.opacity = 1; later(() => { document.querySelectorAll('.sd').forEach(e => { e.style.transform = 'scale(1.4)'; }); }, 1100);
+    later(() => { $('act').disabled = false; step = 1; ui(); }, 3700);
+  }
+  function peel() { $('act').disabled = true; show('gB'); later(() => { $('coat').style.transform = 'translate(-110px,-20px) rotate(-25deg)'; $('coat').style.opacity = 0; }, 700); later(() => { $('cl').style.opacity = 0; $('act').disabled = false; step = 2; ui(); }, 2300); }
+  function open() {
+    $('act').disabled = true; show('gC'); later(() => { $('lc').style.transform = 'translateX(-52px)'; $('rc').style.transform = 'translateX(52px)'; $('em').style.opacity = 1; $('lbC').style.opacity = 1; }, 500);
+    later(() => { $('act').disabled = false; step = 3; ui(); }, 3000);
+  }
+  function grow() {
+    $('act').disabled = true; show('gD'); draw(0); $('wd').style.opacity = c === 'w' ? 1 : 0; $('nn').style.opacity = 0;
+    const t0 = performance.now() + 600, D = 4500;
+    const tick = now => { const f = Math.max(0, Math.min(1, (now - t0) / D)), e = c === 'w' ? f * f * (3 - 2 * f) : 0; draw(e); $('dy').textContent = t(TX.lb.day) + ' ' + (1 + Math.floor(f * 4.99)); if (f < 1) raf = requestAnimationFrame(tick); else { if (c === 'd') $('nn').style.opacity = 1; $('act').disabled = false; step = 4; ui(); } };
+    raf = requestAnimationFrame(tick);
+  }
+  function reset(nc) {
+    cancelAnimationFrame(raf); to.forEach(clearTimeout); to = []; c = nc; step = 0; show('gA'); $('wa').style.transform = 'translateY(90px)'; $('wl').style.opacity = 0; document.querySelectorAll('.sd').forEach(e => { e.style.transform = 'none'; });
+    $('coat').style.transform = 'none'; $('coat').style.opacity = 1; $('cl').style.opacity = 1; $('lc').style.transform = 'none'; $('rc').style.transform = 'none'; $('em').style.opacity = 0; $('lbC').style.opacity = 0; $('nn').style.opacity = 0; draw(0); $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => { if (step === 4) reset(c === 'w' ? 'd' : 'w'); else [soak, peel, open, grow][step](); };
+  $('cc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.c !== c) reset(b.dataset.c); });
+  draw(0); ui();
+})();
+</script></body></html>

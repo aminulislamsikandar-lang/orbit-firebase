@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mendeleev Gaps 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="opts"></div>
+<p class="cap" id="cap"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = { title: N("Mendeleev's Gaps 3D", 'মেণ্ডেলিভৰ খালী ঠাই (3D)'), rev: N('Reveal the element', 'মৌলটো দেখুৱাওক'), hide: N('Hide it again', 'আকৌ লুকুৱাওক'), pred: N('Predicted', 'ভৱিষ্যদ্বাণী'), found: N('Found', 'আৱিষ্কাৰ'), sway: N('Auto-sway', 'নিজে নিজে দুলক') };
+  const C = [
+    { k: N('Eka-boron', 'একা-বৰন'), top: ['Ca', 40.1], bot: ['Ti', 47.9], pm: 44, po: 'Eb₂O₃', r: ['Sc', N('Scandium', 'স্কেণ্ডিয়াম'), 44.96, 'Sc₂O₃', 1879] },
+    { k: N('Eka-aluminium', 'একা-এলুমিনিয়াম'), top: ['Al', 27.0], bot: ['In', 114.8], pm: 68, po: 'Ea₂O₃', r: ['Ga', N('Gallium', 'গেলিয়াম'), 69.7, 'Ga₂O₃', 1875] },
+    { k: N('Eka-silicon', 'একা-ছিলিকন'), top: ['Si', 28.1], bot: ['Sn', 118.7], pm: 72, po: 'EsO₂', r: ['Ge', N('Germanium', 'জাৰ্মেনিয়াম'), 72.6, 'GeO₂', 1886] }
+  ];
+  const S = { c: 1, rev: false, sway: !K.low }; let T = null, root = null, real = null, rv = 0, qm = null;
+  $('ttl').textContent = t(TX.title);
+  function label(text, col, w) {
+    const c = document.createElement('canvas'); c.width = 400; c.height = 80; const x = c.getContext('2d');
+    x.font = 'bold 40px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 200, 42); x.fillStyle = col || '#15204a'; x.fillText(text, 200, 42);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w || 2.6, (w || 2.6) * .2, 1); return s;
+  }
+  function sq(text, col, sz) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d');
+    x.font = 'bold ' + (text.length > 1 ? 64 : 84) + 'px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(text, 64, 68);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(sz, sz, 1); return s;
+  }
+  const mat = col => new THREE.MeshStandardMaterial({ color: col, roughness: .45 });
+  function build() {
+    T.clear(); root = new THREE.Group(); T.G.add(root); const c = C[S.c], B = new THREE.BoxGeometry(1.1, 1.1, 1.1);
+    [[c.top, 1.7], [c.bot, -1.7]].forEach(([a, y]) => {
+      const m = new THREE.Mesh(B, mat(0x378ADD)); m.position.set(-1.3, y, 0); root.add(m);
+      const s = sq(a[0], '#ffffff', .9); s.position.set(-1.3, y, .7); root.add(s); const l = label('m = ' + a[1].toFixed(1), null, 2.2); l.position.set(1.4, y, 0); root.add(l);
+    });
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(B), new THREE.LineBasicMaterial({ color: 0x7a869a })); ed.position.set(-1.3, 0, 0); root.add(ed);
+    const q = sq('?', '#7a869a', .9); q.position.set(-1.3, 0, .7); root.add(q); qm = q;
+    const nl = label(t(c.k) + ' ≈ ' + c.pm, '#b42318', 2.9); nl.position.set(1.5, 0, 0); root.add(nl);
+    real = new THREE.Group(); real.position.set(-1.3, 0, 0); real.add(new THREE.Mesh(B, mat(0x639922))); const rl = sq(c.r[0], '#ffffff', .9); rl.position.z = .7; real.add(rl); root.add(real);
+    const fl = label(c.r[0] + ' ' + c.r[2].toFixed(1), '#27500A', 2.6); fl.position.set(1.5, -.55, 0); real.userData.fl = fl; root.add(fl);
+    $('tabs').innerHTML = K.chips(C.map((x, i) => [i, esc(t(x.k))]), S.c, 'k');
+    $('opts').innerHTML = '<button class="btn" data-o="rev">' + esc(t(S.rev ? TX.hide : TX.rev)) + '</button><button class="chip" data-o="sway" aria-pressed="' + S.sway + '">' + esc(t(TX.sway)) + '</button>';
+    info();
+  }
+  function info() {
+    const c = C[S.c], r = c.r;
+    $('cnts').innerHTML = '<span class="ct ok">' + esc(t(TX.pred)) + ': ' + c.pm + ' · ' + c.po + '</span>' + (S.rev ? '<span class="ct ok">' + esc(t(TX.found)) + ': ' + esc(t(r[1])) + ' ' + r[2] + ' · ' + r[3] + ' · ' + r[4] + '</span>' : '');
+    $('cap').textContent = t(S.rev
+      ? N('Mendeleev predicted this missing element correctly: the element found later matches its mass and oxide formula.', 'মেণ্ডেলিভে এই নথকা মৌলৰ ধৰ্ম সঠিকভাৱে ভৱিষ্যদ্বাণী কৰিছিল: পাছত আৱিষ্কাৰ হোৱা মৌলৰ ভৰ আৰু অক্সাইডৰ সূত্ৰ মিলি গ’ল।')
+      : N('Mendeleev left a gap for an element not yet discovered and predicted its properties.', 'মেণ্ডেলিভে আৱিষ্কাৰ নোহোৱা মৌলৰ বাবে খালী ঠাই এৰি ইয়াৰ ধৰ্ম ভৱিষ্যদ্বাণী কৰিছিল।'));
+  }
+  T = K.three($('cv'), {
+    vw: 6.2, vh: 6.2, onfit: () => { if (T && !root) build(); },
+    frame(now, dt) {
+      if (!root) return; rv += ((S.rev ? 1 : 0) - rv) * Math.min(1, dt * 6); real.scale.setScalar(Math.max(.001, rv)); real.userData.fl.visible = rv > .5; qm.visible = rv < .35;
+      root.rotation.y = S.sway ? .35 * Math.sin(now / 1800) : 0;
+    }
+  });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.c = +b.dataset.k; S.rev = false; rv = 0; build(); } });
+  $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o === 'rev') S.rev = !S.rev; else S.sway = !S.sway; build(); });
+  T.fit();
+})();
+</script>
+</body></html>

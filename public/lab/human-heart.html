@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Human Heart 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="opts"></div>
+<p class="cap" id="cap"></p><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Human Heart 3D: Double Circulation', 'মানুহৰ হৃদযন্ত্ৰ (3D): দ্বৈত সংবহন'),
+    tabs: [N('Both', 'দুয়োটা'), N('Oxygen-poor', 'অক্সিজেন-কম'), N('Oxygen-rich', 'অক্সিজেন-ভৰপূৰ')],
+    cap: [N('In one round the blood passes through the heart twice: right side → lungs (picks up O₂) → left side → body.', 'এক পাকত তেজ দুবাৰ হৃদযন্ত্ৰৰ মাজেৰে যায়: সোঁ ফাল → হাঁওফাঁও (O₂ লয়) → বাওঁ ফাল → দেহ।'),
+      N('Blue: oxygen-poor blood from the body enters the right atrium; the right ventricle pumps it to the lungs.', 'নীলা: দেহৰ পৰা অহা অক্সিজেন-কম তেজ সোঁ অলিন্দত সোমায়; সোঁ নিলয়ে ইয়াক হাঁওফাঁওলৈ পম্প কৰে।'),
+      N('Red: oxygen-rich blood from the lungs enters the left atrium; the left ventricle pumps it to the whole body.', 'ৰঙা: হাঁওফাঁওৰ পৰা অহা অক্সিজেন-ভৰপূৰ তেজ বাওঁ অলিন্দত সোমায়; বাওঁ নিলয়ে ইয়াক গোটেই দেহলৈ পম্প কৰে।')],
+    beat: N('Heartbeat', 'হৃদস্পন্দন'), spin: N('Auto-sway', 'নিজে নিজে দুলক'),
+    c4: N('4 chambers', '৪টা কোঠালি'), dc: N('Double circulation', 'দ্বৈত সংবহন'), bp: N('Normal BP ≈ 120/80 mm Hg', 'স্বাভাৱিক ৰক্তচাপ ≈ 120/80 mm Hg'),
+    leg: N('RA right atrium · RV right ventricle · LA left atrium · LV left ventricle', 'RA সোঁ অলিন্দ · RV সোঁ নিলয় · LA বাওঁ অলিন্দ · LV বাওঁ নিলয়'),
+    lungs: N('Lungs', 'হাঁওফাঁও'), body: N('Body', 'দেহ'), vc: N('Vena cava', 'মহাশিৰা'), ao: N('Aorta', 'মহাধমনী'), pa: N('Pulmonary artery', 'হাঁওফাঁও ধমনী'), pv: N('Pulmonary vein', 'হাঁওফাঁও শিৰা')
+  };
+  const S = { v: 0, beat: true, spin: !K.low };
+  let T = null, root = null, curve = null, parts = [], ch = {}, matB = null, matR = null;
+  $('ttl').textContent = t(TX.title);
+  const P = (x, y) => new THREE.Vector3(x, y, 0);
+  // 14 points: body, vena cava, RA, valve, RV, up, LUNGS (index 7), down, LA, valve, LV, aorta, down
+  const PTS = [P(0, -3.3), P(-1.9, -3.0), P(-2.0, -1.0), P(-.85, .85), P(-.85, .1), P(-.85, -.7), P(-.35, 1.9), P(0, 3.2), P(.35, 1.9), P(.85, .85), P(.85, .1), P(.85, -.7), P(2.0, -.2), P(1.9, -3.0)];
+  function label(text, sz, col) {
+    const c = document.createElement('canvas'); c.width = 360; c.height = 72; const x = c.getContext('2d');
+    x.font = 'bold ' + (text.length <= 3 ? 60 : 38) + 'px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 180, 38); x.fillStyle = col || '#15204a'; x.fillText(text, 180, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(sz, sz * .2, 1); return s;
+  }
+  function build() {
+    T.clear(); root = new THREE.Group(); T.G.add(root); parts = []; ch = {};
+    curve = new THREE.CatmullRomCurve3(PTS, true, 'catmullrom', .5);
+    const blue = new THREE.CatmullRomCurve3(PTS.slice(0, 8), false, 'catmullrom', .5), red = new THREE.CatmullRomCurve3(PTS.slice(7).concat([PTS[0]]), false, 'catmullrom', .5);
+    root.add(new THREE.Mesh(new THREE.TubeGeometry(blue, 80, .09, 8), new THREE.MeshStandardMaterial({ color: 0x2d5fd0, roughness: .5, transparent: true, opacity: .55 })));
+    root.add(new THREE.Mesh(new THREE.TubeGeometry(red, 80, .09, 8), new THREE.MeshStandardMaterial({ color: 0xc92a2a, roughness: .5, transparent: true, opacity: .55 })));
+    const chamber = (name, x, y, sx, sy, col) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), new THREE.MeshStandardMaterial({ color: col, roughness: .5, transparent: true, opacity: .45 })); m.position.set(x, y, 0); m.scale.set(sx, sy, .8); m.userData = { sx, sy, ven: name[1] === 'V' }; root.add(m); ch[name] = m;
+      const l = label(name, 1.2, '#15204a'); l.position.set(x, y, .6); root.add(l); };
+    chamber('RA', -.85, .85, 1.15, 1.0, 0x5b84e8); chamber('RV', -.85, -.7, 1.3, 1.6, 0x5b84e8); chamber('LA', .85, .85, 1.15, 1.0, 0xe56a6a); chamber('LV', .85, -.7, 1.45, 1.8, 0xe56a6a);
+    const sep = new THREE.Mesh(new THREE.BoxGeometry(.07, 2.8, .5), new THREE.MeshStandardMaterial({ color: 0x8a94a6 })); sep.position.set(0, -.15, 0); root.add(sep);
+    [[-.85, .1], [.85, .1]].forEach(v => { const r = new THREE.Mesh(new THREE.TorusGeometry(.28, .045, 8, 24), new THREE.MeshStandardMaterial({ color: 0x444b5a })); r.rotation.x = Math.PI / 2; r.position.set(v[0], v[1], 0); root.add(r); });
+    const lung = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), new THREE.MeshStandardMaterial({ color: 0xf3a6b8, roughness: .6, transparent: true, opacity: .75 })); lung.scale.set(3.6, 1.1, .8); lung.position.set(0, 3.25, -.2); root.add(lung);
+    const body = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: .6, transparent: true, opacity: .8 })); body.scale.set(4.4, .9, .8); body.position.set(0, -3.4, -.2); root.add(body);
+    [[TX.lungs, 0, 3.25, '#7a1f3d'], [TX.body, 0, -3.4, '#5a3a12'], [TX.vc, -2.45, -2.0, null], [TX.ao, 2.45, -1.8, null], [TX.pa, -1.85, 2.3, null], [TX.pv, 1.85, 2.3, null]].forEach(a => { const l = label(t(a[0]), a[0] === TX.lungs || a[0] === TX.body ? 1.9 : 2.3, a[3]); l.position.set(a[1], a[2], .7); root.add(l); });
+    matB = new THREE.MeshStandardMaterial({ color: 0x2d7ff9, emissive: 0x0b2a66, roughness: .3 }); matR = new THREE.MeshStandardMaterial({ color: 0xff4d4d, emissive: 0x6b0f0f, roughness: .3 });
+    const g = new THREE.SphereGeometry(.085, 10, 8), n = K.low ? 28 : 48;
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(g, matB); root.add(m); parts.push({ m, u: i / n }); }
+    root.rotation.x = .0; ui();
+  }
+  function ui() {
+    $('tabs').innerHTML = K.chips(TX.tabs.map((x, i) => [i, esc(t(x))]), S.v, 'v');
+    $('cnts').innerHTML = [TX.c4, TX.dc, TX.bp].map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    $('opts').innerHTML = '<button class="chip" data-o="beat" aria-pressed="' + S.beat + '">' + esc(t(TX.beat)) + '</button><button class="chip" data-o="spin" aria-pressed="' + S.spin + '">' + esc(t(TX.spin)) + '</button>';
+    $('cap').textContent = t(TX.cap[S.v]); $('leg').textContent = t(TX.leg);
+  }
+  T = K.three($('cv'), {
+    vw: 7.0, vh: 8.4, onfit: () => { if (T && !root) build(); },
+    frame(now, dt) {
+      if (!root) return; const tt = now / 1000, cyc = (tt % 1.1) / 1.1;
+      parts.forEach(p => {
+        p.u = (p.u + dt * .075) % 1; p.m.position.copy(curve.getPoint(p.u)); const oxy = p.u > .5; p.m.material = oxy ? matR : matB; p.m.visible = S.v === 0 || (S.v === 1 && !oxy) || (S.v === 2 && oxy);
+      });
+      const at = S.beat ? Math.max(0, Math.sin(cyc * Math.PI * 2)) : 0, ve = S.beat ? Math.max(0, Math.sin((cyc - .3) * Math.PI * 2)) * (cyc > .3 && cyc < .8 ? 1 : 0) : 0;
+      Object.keys(ch).forEach(k => { const c = ch[k], u = c.userData, f = 1 - .1 * (u.ven ? ve : (cyc < .3 ? at : 0)); c.scale.set(u.sx * f, u.sy * f, .8 * f); });
+      root.rotation.y = S.spin ? .3 * Math.sin(tt / 1.8) : 0;
+    }
+  });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.v = +b.dataset.v; ui(); } });
+  $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o === 'beat') S.beat = !S.beat; else S.spin = !S.spin; ui(); });
+  T.fit();
+})();
+</script>
+</body></html>

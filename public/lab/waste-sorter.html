@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Biodegradable Sorter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = { title: N('Game: Is it biodegradable?', 'খেল: ই জীৱ নিম্নিকৰণ নে?'), opts: [N('Biodegradable', 'জীৱ নিম্নিকৰণ'), N('Non-biodegradable', 'জীৱ অনিম্নিকৰণ')], q: N('Choose the right group.', 'সঠিক শ্ৰেণী বাছক।'), score: N('Score', 'নম্বৰ'), next: N('Next', 'পিছৰটো'), again: N('Play again', 'আকৌ খেলক'), done: N('Biodegradable waste is broken down by bacteria and other decomposers because their enzymes can act on it. Non-biodegradable waste stays in the environment for a long time and can enter the food chain. Segregate your waste!', 'জীৱ নিম্নিকৰণ আৱৰ্জনা বেক্টেৰিয়া আদি বিঘটকৰ এনজাইমে ভাঙে। জীৱ অনিম্নিকৰণ আৱৰ্জনা বহু দিন পৰিৱেশত থাকে আৰু খাদ্য শৃংখললৈ সোমাব পাৰে। আৱৰ্জনা পৃথক কৰক!') };
+  const IT = [{ e: '🍌', n: N('Banana peel', 'কলৰ বাকলি'), a: 0, r: N('Bacteria and decomposers break it down and return nutrients to the soil.', 'বেক্টেৰিয়া আৰু বিঘটকে ভাঙে আৰু মাটিলৈ পুষ্টি ঘূৰাই দিয়ে।') },
+    { e: '📄', n: N('Paper', 'কাগজ'), a: 0, r: N('Paper is made from plants, so decomposers can digest it.', 'কাগজ উদ্ভিদৰ পৰা হয়, গতিকে বিঘটকে ইয়াক হজম কৰিব পাৰে।') },
+    { e: '🛍️', n: N('Plastic bag', 'প্লাষ্টিকৰ বেগ'), a: 1, r: N('There is no enzyme to break down man-made plastic, so it stays for a very long time.', 'মানুহে বনোৱা প্লাষ্টিক ভাঙিব পৰা এনজাইম নাই, গতিকে বহু দিন থাকে।') },
+    { e: '🍾', n: N('Glass bottle', 'কাঁচৰ বটল'), a: 1, r: N('Glass is not broken down by biological processes.', 'কাঁচ জৈৱিক প্ৰক্ৰিয়াই ভাঙিব নোৱাৰে।') },
+    { e: '👕', n: N('Cotton cloth', 'কপাহী কাপোৰ'), a: 0, r: N('Cotton comes from plants and can be decomposed.', 'কপাহ উদ্ভিদৰ পৰা আহে আৰু ইয়াক বিঘটিত কৰিব পাৰি।') },
+    { e: '🥫', n: N('Aluminium can', 'এলুমিনিয়ামৰ টিন'), a: 1, r: N('Metals are not decomposed by bacteria.', 'ধাতু বেক্টেৰিয়াই বিঘটিত নকৰে।') },
+    { e: '💩', n: N('Cow dung', 'গোবৰ'), a: 0, r: N('Dung is organic waste and decomposers break it down (it can even make bio-gas).', 'গোবৰ জৈৱ আৱৰ্জনা আৰু বিঘটকে ভাঙে (ইয়াৰ পৰা জৈৱ গেছো হয়)।') },
+    { e: '🧵', n: N('Synthetic fibre (nylon)', 'কৃত্ৰিম তন্তু (নাইলন)'), a: 1, r: N('Synthetic fibres are man-made, so decomposers cannot break them down.', 'কৃত্ৰিম তন্তু মানুহে বনোৱা, গতিকে বিঘটকে ভাঙিব নোৱাৰে।') },
+    { e: '🍂', n: N('Dry leaves', 'শুকান পাত'), a: 0, r: N('Dead plants are decomposed by fungi and bacteria.', 'মৰা উদ্ভিদ ফাংগাছ আৰু বেক্টেৰিয়াই বিঘটিত কৰে।') },
+    { e: '🧴', n: N('Polythene sachet', 'পলিথিন পেকেট'), a: 1, r: N('Polythene is non-biodegradable and blocks drains and harms animals.', 'পলিথিন জীৱ অনিম্নিকৰণ; ই নলা বন্ধ কৰে আৰু জীৱ-জন্তুৰ ক্ষতি কৰে।') },
+    { e: '🧺', n: N('Jute bag', 'জুটৰ বেগ'), a: 0, r: N('Jute is a plant fibre and is biodegradable.', 'জুট উদ্ভিদৰ তন্তু আৰু জীৱ নিম্নিকৰণ।') },
+    { e: '👞', n: N('Leather shoe', 'छামৰ জোতা'), a: 0, r: N('Leather comes from animals and slowly decomposes.', 'ছাল প্ৰাণীৰ পৰা আহে আৰু লাহে লাহে বিঘটিত হয়।') }];
+  let i = 0, score = 0, ans = null, order = [];
+  const seedr = (() => { let s = 5; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
+  const shuffle = () => { order = IT.map((x, k) => k); for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(seedr() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; } };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view" style="display:flex;align-items:center;justify-content:center;min-height:150px"><div id="card" style="text-align:center"></div></div>
+<div class="chips" id="btns"></div><div class="chips" id="cnts"></div><p class="msg" id="msg"></p><button class="btn" id="nx" style="width:100%;display:none"></button>`;
+  function render() {
+    const n = IT.length;
+    if (i >= n) { $('card').innerHTML = `<div style="font-size:46px">🏆</div><div style="font-size:20px;font-weight:700">${score} / ${n}</div>`; $('btns').innerHTML = ''; $('msg').textContent = t(TX.done); $('nx').style.display = ''; $('nx').textContent = t(TX.again); $('cnts').innerHTML = ''; $('stp').textContent = ''; return; }
+    const it = IT[order[i]]; $('stp').textContent = (i + 1) + ' / ' + n; $('dots').innerHTML = '';
+    $('card').innerHTML = `<div style="font-size:64px">${it.e}</div><div style="font-size:16px;font-weight:700;margin-top:4px">${esc(t(it.n))}</div>`;
+    $('btns').innerHTML = TX.opts.map((o, k) => `<button class="chip" data-k="${k}" style="${ans !== null ? (k === it.a ? 'background:#d3f9d8;border-color:#2f9e44' : k === ans ? 'background:#ffe3e3;border-color:#e03131' : '') : ''}">${esc(t(o))}</button>`).join('');
+    $('cnts').innerHTML = `<span class="ct ok">${esc(t(TX.score))}: ${score}</span>`; $('nx').style.display = ans === null ? 'none' : ''; $('nx').textContent = t(TX.next);
+    $('msg').textContent = ans === null ? t(TX.q) : (ans === it.a ? '✅ ' : '❌ ') + t(it.r);
+  }
+  $('btns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || ans !== null || i >= IT.length) return; ans = +b.dataset.k; if (ans === IT[order[i]].a) score++; render(); });
+  $('nx').onclick = () => { if (i >= IT.length) { i = 0; score = 0; ans = null; shuffle(); } else { i++; ans = null; } render(); };
+  shuffle(); render();
+})();
+</script></body></html>

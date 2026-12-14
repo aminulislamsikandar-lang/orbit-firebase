@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Domestic Electric Circuit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+
+  const TX = {
+    title: N('Virtual Lab: Domestic Circuit, Fuse and Earth', 'ভাৰ্চুৱেল লেব: ঘৰুৱা বৈদ্যুতিক বৰ্তনী, ফিউজ আৰু আৰ্থ'),
+    app: [[N('Bulb 100 W', 'বাল্ব ১০০ W'), 100], [N('Iron 1000 W', 'ইস্ত্ৰী ১০০০ W'), 1000], [N('Geyser 2000 W', 'গিজাৰ ২০০০ W'), 2000]],
+    fuse: N('Fuse rating', 'ফিউজৰ ক্ষমতা'), sc: N('Short circuit', 'চুটি-সাৰ্কিট'), fl: N('Live wire touches the metal body', 'জীৱন্ত তাঁৰে ধাতব খোলাত লাগে'), earth: N('Earth wire connected', 'আৰ্থ তাঁৰ লগোৱা আছে'), rs: N('Reset', 'পুনৰ আৰম্ভ'),
+    live: N('Live (red)', 'জীৱন্ত (ৰঙা)'), neu: N('Neutral (black)', 'নিৰপেক্ষ (ক’লা)'), ear: N('Earth (green)', 'আৰ্থ (সেউজীয়া)'), v: N('220 V mains', '২২০ V মেইন'),
+    ok: N('Circuit working', 'বৰ্তনী কাম কৰি আছে'), blown: N('Fuse blown: circuit is off', 'ফিউজ পুৰি গ’ল: বৰ্তনী বন্ধ'), shock: N('Danger: a person touching the body gets an electric shock!', 'বিপদ: শৰীৰ চুলে মানুহে বিদ্যুতৰ জোকাৰণি পাব!'), safe: N('Safe: the earth wire carries the leakage current away and the fuse blows.', 'সুৰক্ষিত: আৰ্থ তাঁৰে ফুটা প্ৰবাহ মাটিলৈ লৈ যায় আৰু ফিউজ পুৰি যায়।'),
+    ms: N('Appliances are connected in parallel across the live and neutral wires. A fuse in the live wire melts and breaks the circuit when too much current flows (overloading or short-circuiting). The earth wire connects the metal body of an appliance to the ground to prevent shocks. Current I = P / V.', 'সঁজুলিবোৰ জীৱন্ত আৰু নিৰপেক্ষ তাঁৰৰ মাজত সমান্তৰালে লগোৱা হয়। বেছি প্ৰবাহ বলিলে (অতিভাৰ বা চুটি-সাৰ্কিট) জীৱন্ত তাঁৰৰ ফিউজ গলি বৰ্তনী ছিগাই দিয়ে। আৰ্থ তাঁৰে সঁজুলিৰ ধাতব খোলা মাটিৰ লগত সংযোগ কৰি জোকাৰণি ৰোধ কৰে। প্ৰবাহ I = P / V।')
+  };
+  let on = [true, false, false], rating = 5, sc = false, fault = false, earth = true;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div class="chips" id="ac"></div><div class="chips" id="fc"></div><div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = '';
+    let P = on.reduce((a, o, i) => a + (o ? TX.app[i][1] : 0), 0), I = P / 220, big = sc ? 100 : 0;
+    const total = I + big, blown = total > rating || (fault && earth);
+    const live = '#e03131', neu = '#222', ear = '#2f9e44', y0 = 50, yn = 80, ye = 110;
+    const w = (y, c) => ln(g, 30, y, 370, y, c, 3), pow = !blown ? 1 : 0;
+    tx(g, t(TX.v), 40, 22, { style: 'font-size:12px;font-weight:700', 'text-anchor': 'start' });
+    w(y0, blown ? '#adb5bd' : live); w(yn, neu); if (earth) w(ye, ear);
+    tx(g, t(TX.live), 372, y0 - 6, { style: 'font-size:9px;fill:#e03131', 'text-anchor': 'end' }); tx(g, t(TX.neu), 372, yn + 12, { style: 'font-size:9px', 'text-anchor': 'end' }); if (earth) tx(g, t(TX.ear), 372, ye + 12, { style: 'font-size:9px;fill:#2f9e44', 'text-anchor': 'end' });
+    // fuse in live wire
+    g.appendChild(E('rect', { x: 70, y: y0 - 8, width: 36, height: 16, rx: 3, fill: '#fff', stroke: 'currentColor', 'stroke-width': 2 })); if (blown) { ln(g, 76, y0 - 3, 82, y0 + 3, '#e03131', 2); ln(g, 100, y0 + 3, 94, y0 - 3, '#e03131', 2); } else ln(g, 74, y0, 102, y0, '#f08c00', 2.4); tx(g, rating + ' A', 88, y0 - 14, { style: 'font-size:10px;font-weight:700' });
+    // appliances in parallel
+    TX.app.forEach((a, i) => { const x = 150 + i * 80, lit = on[i] && !blown; ln(g, x, y0, x, 150, '#e03131', 2); ln(g, x, yn, x, 190, neu, 2); g.appendChild(E('circle', { cx: x, cy: 170, r: 22, fill: lit ? '#fff3bf' : '#f1f3f5', stroke: 'currentColor', 'stroke-width': 2 })); ln(g, x, 150, x, 148, '#e03131', 2); tx(g, ['💡', '🧺', '♨️'][i], x, 176, { style: 'font-size:20px;opacity:' + (on[i] ? 1 : .4) }); tx(g, t(a[0]), x, 214, { style: 'font-size:9px;font-weight:700' }); tx(g, on[i] ? f2(a[1] / 220, 2) + ' A' : '0 A', x, 227, { style: 'font-size:10px;fill:#e8590c' }); if (earth) { ln(g, x - 24, 170, x - 30, 170, ear, 2); ln(g, x - 30, 170, x - 30, ye, ear, 1.6); } });
+    if (sc) { ln(g, 120, y0, 120, yn, '#e03131', 4); tx(g, '⚡', 136, 68, { style: 'font-size:16px' }); }
+    if (fault) { ln(g, 230, 170, 244, 192, '#e03131', 2, true); tx(g, '⚡', 244, 192, { style: 'font-size:16px' }); }
+    let st = blown ? t(TX.blown) : t(TX.ok), cl = blown ? 'bad' : 'ok';
+    if (fault) { st = earth ? t(TX.safe) : t(TX.shock); cl = earth ? 'ok' : 'bad'; }
+    $('cnts').innerHTML = `<span class="ct ${cl}">${esc(st)}</span><span class="ct ok">P = ${P} W → I = ${f2(I, 2)} A${sc ? ' + ∞' : ''}</span>`;
+    $('ac').innerHTML = TX.app.map((a, i) => `<button class="chip" data-a="${i}" aria-pressed="${on[i]}">${esc(t(a[0]))}</button>`).join('') + `<button class="chip" data-s="1" aria-pressed="${sc}">${esc(t(TX.sc))}</button>`;
+    $('fc').innerHTML = [5, 15].map(r => `<button class="chip" data-f="${r}" aria-pressed="${rating === r}">${esc(t(TX.fuse))} ${r} A</button>`).join('') + `<button class="chip" data-e="1" aria-pressed="${earth}">${esc(t(TX.earth))}</button><button class="chip" data-x="1" aria-pressed="${fault}">${esc(t(TX.fl))}</button><button class="chip" data-z="1">${esc(t(TX.rs))}</button>`;
+    $('msg').textContent = t(TX.ms);
+  }
+  $('app').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.a !== undefined) on[+d.a] = !on[+d.a]; else if (d.s) sc = !sc; else if (d.f) rating = +d.f; else if (d.e) earth = !earth; else if (d.x) fault = !fault; else if (d.z) { on = [true, false, false]; sc = false; fault = false; earth = true; rating = 5; } render(); });
+  render();
+})();
+</script></body></html>

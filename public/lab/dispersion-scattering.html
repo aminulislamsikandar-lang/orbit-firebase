@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Dispersion, Rainbow and Scattering</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = v => (Math.round(v * 100) / 100).toString();
+
+  const TX = {
+    title: N('Virtual Lab: Dispersion, Rainbow and Scattering', 'ভাৰ্চুৱেল লেব: বিচ্ছুৰণ, ৰামধেনু আৰু বিক্ষেপণ'),
+    tabs: [N('Prism', 'প্ৰিজম'), N('Rainbow', 'ৰামধেনু'), N('Sky and Sun', 'আকাশ আৰু সূৰ্য')],
+    cap: [N('White light splits into seven colours (VIBGYOR) in a prism: different colours bend by different amounts. Red bends the least and violet the most.', 'প্ৰিজমত বগা পোহৰ সাতটা ৰঙত (VIBGYOR) ভাগ হয়: ভিন্ন ৰঙ ভিন্ন পৰিমাণে হেলে। ৰঙা সকলোতকৈ কম আৰু বেঙুনীয়া সকলোতকৈ বেছি হেলে।'),
+      N('A rainbow forms when sunlight is refracted and dispersed on entering a raindrop, reflected inside it, and refracted again as it leaves. The Sun must be behind the observer.', 'বৰষুণৰ টোপালত সোমাওঁতে সূৰ্যৰ পোহৰ প্ৰতিসৰিত আৰু বিচ্ছুৰিত হয়, ভিতৰত প্ৰতিফলিত হয় আৰু ওলাওঁতে আকৌ প্ৰতিসৰিত হয়, তেতিয়া ৰামধেনু হয়। সূৰ্য পৰ্যবেক্ষকৰ পিছফালে থাকিব লাগিব।'),
+      N('Air molecules scatter blue light much more than red (Rayleigh scattering). At noon the path through air is short, so the Sun looks white. At sunrise and sunset the path is long, most blue is scattered away and the Sun looks red. In space there is no air to scatter light, so the sky is dark.', 'বায়ুৰ অণুৱে নীলা পোহৰ ৰঙা পোহৰতকৈ বহু বেছি বিক্ষেপিত কৰে। দুপৰীয়া বায়ুমণ্ডলৰ মাজেৰে পথ চুটি, গতিকে সূৰ্য বগা দেখি। ভোৰ আৰু সন্ধিয়া পথ দীঘল, বেছিভাগ নীলা পোহৰ বিক্ষিপ্ত হৈ যায় আৰু সূৰ্য ৰঙা দেখি। মহাকাশত বায়ু নাই, গতিকে আকাশ ক’লা।')],
+    ang: N('Angle of incidence', 'আপতন কোণ'), elev: N('Sun’s height above the horizon', 'সূৰ্যৰ উচ্চতা'), space: N('No atmosphere (space)', 'বায়ুমণ্ডল নাই (মহাকাশ)'),
+    cols: ['Violet', 'Indigo', 'Blue', 'Green', 'Yellow', 'Orange', 'Red'], sunc: { noon: N('Sun looks white', 'সূৰ্য বগা দেখি'), set: N('Sun looks red', 'সূৰ্য ৰঙা দেখি'), blk: N('Sky is dark', 'আকাশ ক’লা') }, air: N('Atmosphere', 'বায়ুমণ্ডল'), earth: N('Earth', 'পৃথিৱী'), obs: N('Observer', 'পৰ্যবেক্ষক')
+  };
+  const COLS = ['#8b00ff', '#4b0082', '#0000ff', '#00a000', '#e6c800', '#ff8c00', '#ff0000'];
+  const NV = [1.532, 1.528, 1.523, 1.519, 1.517, 1.514, 1.513]; // crown glass (dispersion exaggerated for the picture)
+  const nx = i => 1.52 + (NV[i] - 1.52) * 4;
+  let tab = 0, a1 = 50, el = 60, space = false;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div id="slw" style="padding:4px 8px"><label style="font-size:13px"><span id="sll"></span> = <b id="slv"></b>°</label><input id="sl" type="range" min="10" max="80" step="1" value="50" style="width:100%"></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  // vector helpers
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1], add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k], nrm = a => { const l = Math.hypot(a[0], a[1]); return [a[0] / l, a[1] / l]; };
+  function refract(d, n, n1, n2) { let c = -dot(n, d); if (c < 0) { n = [-n[0], -n[1]]; c = -c; } const r = n1 / n2, k = 1 - r * r * (1 - c * c); if (k < 0) return null; return nrm(add([d[0] * r, d[1] * r], n, r * c - Math.sqrt(k))); }
+  function reflect(d, n) { const c = dot(d, n); return nrm([d[0] - 2 * c * n[0], d[1] - 2 * c * n[1]]); }
+  function segHit(p, d, a, b) { const e = [b[0] - a[0], b[1] - a[1]], den = d[0] * e[1] - d[1] * e[0]; if (Math.abs(den) < 1e-9) return null; const s = ((a[0] - p[0]) * e[1] - (a[1] - p[1]) * e[0]) / den; return s > 1e-6 ? [p[0] + d[0] * s, p[1] + d[1] * s] : null; }
+  function prism(g) {
+    const A = [200, 50], B = [120, 190], C = [280, 190]; g.appendChild(E('polygon', { points: [A, B, C].map(p => p.join(',')).join(' '), fill: '#a5d8ff', 'fill-opacity': .45, stroke: '#1c7ed6', 'stroke-width': 2 }));
+    const H = [(A[0] + B[0]) / 2 + 6, (A[1] + B[1]) / 2 + 10], nAB = nrm([-(B[1] - A[1]), B[0] - A[0]]), th = (a1 - 25) * Math.PI / 180 * 0 + (a1 - 90) * Math.PI / 180;
+    // incident direction: angle a1 measured from the normal of the face AB
+    const nOut = [-Math.abs(nAB[0]), -Math.abs(nAB[1]) * Math.sign(nAB[1]) * 1]; const faceN = nrm([-(A[1] - B[1]), (A[0] - B[0])]); let nn = faceN; if (nn[0] > 0) nn = [-nn[0], -nn[1]]; // outward (pointing left-up)
+    const inward = [-nn[0], -nn[1]], tang = [-inward[1], inward[0]], ai = a1 * Math.PI / 180; const d0 = nrm(add([inward[0] * Math.cos(ai), inward[1] * Math.cos(ai)], tang, -Math.sin(ai))), S = add(H, d0, -120);
+    ln(g, S[0], S[1], H[0], H[1], '#222', 3);
+    const AC = [A, C]; let n2 = nrm([-(C[1] - A[1]), C[0] - A[0]]); if (n2[0] < 0) n2 = [-n2[0], -n2[1]];
+    for (let i = 0; i < 7; i++) {
+      const d1 = refract(d0, nn, 1, nx(i)); if (!d1) continue; const P = segHit(H, d1, A, C); if (!P) continue; { const ac = [C[0] - A[0], C[1] - A[1]], uu = ((P[0] - A[0]) * ac[0] + (P[1] - A[1]) * ac[1]) / (ac[0] * ac[0] + ac[1] * ac[1]); if (uu < 0 || uu > 1) continue; } ln(g, H[0], H[1], P[0], P[1], COLS[i], 1.6);
+      const d2 = refract(d1, n2, nx(i), 1); if (!d2) continue; ln(g, P[0], P[1], P[0] + d2[0] * 190, P[1] + d2[1] * 190, COLS[i], 2.4);
+    }
+    $('cnts').innerHTML = TX.cols.map((c, i) => `<span class="ct ok" style="border-color:${COLS[i]}">● ${c}</span>`).join('');
+  }
+  function rain(g) {
+    const cx = 200, cy = 135, R = 75; g.appendChild(E('circle', { cx, cy, r: R, fill: '#d0ebff', 'fill-opacity': .5, stroke: '#1c7ed6', 'stroke-width': 2 }));
+    const i = Math.min(80, a1) * Math.PI / 180, P1 = [cx - R * Math.cos(i), cy - R * Math.sin(i)], S = [P1[0] - 140, P1[1]]; ln(g, S[0], S[1], P1[0], P1[1], '#222', 3);
+    const nrmAt = p => nrm([p[0] - cx, p[1] - cy]); const circ = (p, d) => { const f = [p[0] - cx, p[1] - cy], b = dot(f, d), c = dot(f, f) - R * R, k = -b + Math.sqrt(b * b - c); return [p[0] + d[0] * k, p[1] + d[1] * k]; };
+    [0, 6].forEach(ci => { const n = 1.331 + (ci ? 12 * 0.002 : 0) * 1; const nn = 1.33 + (ci ? .06 : 0); const d1 = refract([1, 0], nrmAt(P1), 1, nn); if (!d1) return; const P2 = circ(P1, d1); const d2 = reflect(d1, nrmAt(P2)); const P3 = circ(P2, d2); const d3 = refract(d2, nrmAt(P3), nn, 1); const col = ci ? COLS[0] : COLS[6]; ln(g, P1[0], P1[1], P2[0], P2[1], col, 1.8); ln(g, P2[0], P2[1], P3[0], P3[1], col, 1.8); if (d3) ln(g, P3[0], P3[1], P3[0] + d3[0] * 130, P3[1] + d3[1] * 130, col, 2.6); });
+    tx(g, 'Sun', 40, 60, { style: 'font-size:11px;fill:var(--mut)' }); $('cnts').innerHTML = `<span class="ct ok" style="border-color:${COLS[6]}">● ${'Red'}</span><span class="ct ok" style="border-color:${COLS[0]}">● ${'Violet'}</span>`;
+  }
+  function sky(g) {
+    const e = el * Math.PI / 180, path = space ? 1 : 1 / Math.max(.06, Math.sin(e)), a = .045, T = [Math.exp(-a * 1 * path), Math.exp(-a * 2.62 * path), Math.exp(-a * 5.85 * path)];
+    const sun = space ? '#ffffff' : `rgb(${Math.round(255 * Math.min(1, T[0] * 1.0))},${Math.round(255 * Math.min(1, T[1] * 1.1))},${Math.round(255 * T[2] * 1.2 > 255 ? 255 : 255 * T[2] * 1.2)})`;
+    const bright = Math.max(.15, Math.sin(e)), skyc = space ? '#05060f' : `rgb(${Math.round(40 + 215 * (1 - Math.sin(e)) ** 2 * .9 + 30 * bright)},${Math.round(110 * bright + 60 * (1 - Math.sin(e)) ** 2)},${Math.round(230 * bright + 25)})`;
+    g.appendChild(E('rect', { x: 0, y: 0, width: 400, height: 215, fill: skyc })); g.appendChild(E('rect', { x: 0, y: 215, width: 400, height: 55, fill: '#37474f' })); const sx = 70 + (90 - el) * 3.4, sy = 215 - 175 * Math.sin(e); g.appendChild(E('circle', { cx: sx, cy: Math.min(205, sy), r: 20, fill: sun, stroke: '#ffffff55', 'stroke-width': 4 }));
+    if (!space) { tx(g, t(TX.air), 200, 30, { style: 'font-size:11px;fill:#ffffffcc' }); ln(g, 340, 215, sx, Math.min(205, sy), '#ffffff66', 1.5, true); } g.appendChild(E('circle', { cx: 340, cy: 215, r: 5, fill: '#ffe066' })); tx(g, t(TX.obs), 340, 238, { style: 'font-size:10px;fill:#fff' });
+    $('cnts').innerHTML = `<span class="ct ok">${esc(t(space ? TX.sunc.blk : el < 15 ? TX.sunc.set : el > 50 ? TX.sunc.noon : TX.sunc.set))}</span><span class="ct ok">${space ? '' : esc(t(TX.air)) + ' ×' + f2(path)}</span>`;
+  }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; $('sll').textContent = t(tab === 2 ? TX.elev : TX.ang); const sl = $('sl'); $('slw').style.display = '';
+    if (tab === 0) { sl.min = 30; sl.max = 75; $('slv').textContent = a1; prism(g); } else if (tab === 1) { sl.min = 40; sl.max = 75; $('slv').textContent = a1; rain(g); } else { sl.min = 4; sl.max = 90; $('slv').textContent = el; sky(g); }
+    $('msg').textContent = t(TX.cap[tab]); $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't') + (tab === 2 ? `<button class="chip" data-s="1" aria-pressed="${space}">${esc(t(TX.space))}</button>` : '');
+  }
+  $('sl').oninput = e => { if (tab === 2) el = +e.target.value; else a1 = +e.target.value; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) space = !space; else { tab = +b.dataset.t; if (tab === 1) a1 = 59; if (tab === 0) a1 = 50; $('sl').value = tab === 2 ? el : a1; } render(); });
+  render();
+})();
+</script></body></html>

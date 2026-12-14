@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Reflex Arc 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Reflex Arc 3D', 'প্ৰতীপ ধনু (3D)'),
+    tabs: [N('Reflex action', 'প্ৰতীপ ক্ৰিয়া'), N('Voluntary action', 'ঐচ্ছিক ক্ৰিয়া')],
+    nm: { rec: N('Receptor', 'গ্ৰাহক'), sen: N('Sensory neuron', 'সংজ্ঞাবাহী নিউৰণ'), rel: N('Relay neuron', 'অন্তৰ্বৰ্তী নিউৰণ'), mot: N('Motor neuron', 'আজ্ঞাবাহী নিউৰণ'), eff: N('Effector muscle', 'কাৰ্যকৰী পেশী'), cord: N('Spinal cord', 'স্নায়ুৰজ্জু'), br: N('Brain', 'মগজু') },
+    chips: [[N('Receptor', 'গ্ৰাহক'), N('Sensory neuron', 'সংজ্ঞাবাহী'), N('Relay neuron', 'অন্তৰ্বৰ্তী'), N('Motor neuron', 'আজ্ঞাবাহী'), N('Effector', 'কাৰ্যকৰী পেশী'), N('Brain', 'মগজু')],
+      [N('Receptor', 'গ্ৰাহক'), N('Sensory neuron', 'সংজ্ঞাবাহী'), N('Brain thinks', 'মগজুৱে ভাবে'), N('Order down', 'আদেশ তললৈ'), N('Motor neuron', 'আজ্ঞাবাহী'), N('Effector', 'কাৰ্যকৰী পেশী')]],
+    caps: [[N('The receptor in the skin detects the heat.', 'ছালৰ গ্ৰাহকে গৰম অনুভৱ কৰে।'), N('The sensory neuron carries the impulse to the spinal cord.', 'সংজ্ঞাবাহী নিউৰণে প্ৰেৰণা স্নায়ুৰজ্জুলৈ লৈ যায়।'), N('In the spinal cord a relay neuron passes it on. The brain is not involved in this quick response.', 'স্নায়ুৰজ্জুত অন্তৰ্বৰ্তী নিউৰণে ইয়াক আগবঢ়ায়। এই খৰ সঁহাৰিত মগজু জড়িত নহয়।'), N('The motor neuron carries the order to the muscle.', 'আজ্ঞাবাহী নিউৰণে আদেশ পেশীলৈ লৈ যায়।'), N('The muscle (effector) contracts and the hand is pulled back.', 'কাৰ্যকৰী পেশী সংকুচিত হয় আৰু হাত আঁতৰি আহে।'), N('The message also reaches the brain, so we become aware of the pain.', 'বাৰ্তাটো মগজুলৈও যায়, গতিকে আমি বিষৰ বিষয়ে সচেতন হওঁ।')],
+      [N('The receptor in the skin feels the cup.', 'ছালৰ গ্ৰাহকে কাপটো অনুভৱ কৰে।'), N('The sensory neuron carries the impulse to the spinal cord.', 'সংজ্ঞাবাহী নিউৰণে প্ৰেৰণা স্নায়ুৰজ্জুলৈ লৈ যায়।'), N('It goes up to the brain, where you think and decide.', 'ইয়াৰ পৰা প্ৰেৰণা মগজুলৈ যায়, য’ত আমি চিন্তা কৰি সিদ্ধান্ত লওঁ।'), N('The brain sends the order down the spinal cord.', 'মগজুৱে আদেশ স্নায়ুৰজ্জুৰ মাজেৰে তললৈ পঠায়।'), N('The motor neuron carries the order to the muscle.', 'আজ্ঞাবাহী নিউৰণে আদেশ পেশীলৈ লৈ যায়।'), N('The muscle contracts and the hand moves. The cerebellum keeps the movement steady and accurate.', 'পেশী সংকুচিত হয় আৰু হাত লৰে। চেৰিবেলামে চলনৰ সমতা আৰু সঠিকতা ৰক্ষা কৰে।')]],
+    info: [[N('Controlled by the spinal cord', 'স্নায়ুৰজ্জুৱে নিয়ন্ত্ৰণ কৰে'), N('Fast and automatic', 'খৰ আৰু স্বয়ংক্ৰিয়')], [N('Controlled by the brain', 'মগজুৱে নিয়ন্ত্ৰণ কৰে'), N('Slower, with thinking', 'লাহে লাহে, চিন্তাসহ')]]
+  };
+  // time at which each of the 6 phases starts
+  const TS = [[0, .1, .35, .45, .7, .8], [0, .05, .25, .45, .65, .85]];
+  const V = (x, y) => new THREE.Vector3(x, y, 0);
+  const SEN = [V(-2.6, 2.95), V(-2.1, 2.0), V(-1.2, 1.35), V(-.5, .9)], REL = [V(-.5, .9), V(.5, .9)], MOT = [V(.5, .9), V(1.3, .2), V(2.0, -.9), V(2.4, -1.7)], UP = [V(0, .9), V(0, 3.3)], DN = [V(0, 3.3), V(0, .9)];
+  const SEG = [[// reflex
+    { pts: SEN, a: .1, b: .35, k: 'sen' }, { pts: REL, a: .35, b: .45, k: 'rel' }, { pts: MOT, a: .45, b: .7, k: 'mot' }, { pts: UP, a: .76, b: .95, k: 'up' }],
+  [{ pts: SEN, a: .05, b: .25, k: 'sen' }, { pts: UP, a: .25, b: .45, k: 'up' }, { pts: DN, a: .5, b: .65, k: 'dn' }, { pts: MOT, a: .65, b: .85, k: 'mot' }]];
+  const EFF = [.7, .85], BRN = [[.84, 1.01], [.4, .55]];
+  let tab = 0, T = null, p = 0, rt = {}, segs = [];
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const mt = (col, op) => new THREE.MeshStandardMaterial({ color: col, roughness: .5, transparent: true, opacity: op === undefined ? 1 : op, emissive: 0x000000 });
+  function build() {
+    T.clear(); T.G.position.x = .3; rt = {}; segs = [];
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 6.0, 20), mt(0xadb5bd, .55)); cord.position.set(0, .3, -.1); T.G.add(cord);
+    const br = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), mt(0xf3a6b8, .9)); br.position.set(0, 3.75, 0); br.scale.set(1.8, 1.0, .9); T.G.add(br); rt.br = br;
+    const fl = new THREE.Mesh(new THREE.ConeGeometry(.3, .8, 16), new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: .9 })); fl.position.set(-2.6, 2.2, 0); fl.visible = tab === 0; T.G.add(fl); rt.fl = fl;
+    const fg = new THREE.Group(); const fb = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .8, 16), mt(0xf2c9a0)); fb.rotation.z = Math.PI / 2; fb.position.x = -.4; fg.add(fb);
+    const rc = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), mt(0xe8590c)); fg.add(rc); fg.position.set(-2.6, 3.0, 0); T.G.add(fg); rt.fg = fg; rt.rc = rc;
+    const mu = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), mt(0xb23a48)); mu.position.set(2.55, -2.25, 0); mu.rotation.z = .5; mu.scale.set(.8, 1.6, .8); T.G.add(mu); rt.mu = mu;
+    const tubeOf = (pts, r, col) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, r, 8), mt(col, .85)); T.G.add(m); return m; };
+    rt.sen = tubeOf(SEN, .09, 0x3b82f6); rt.rel = tubeOf(REL, .09, 0x9b59b6); rt.mot = tubeOf(MOT, .09, 0xe8590c);
+    segs = SEG[tab].map(s => { const curve = new THREE.CatmullRomCurve3(s.pts), m = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff3a3 })); m.visible = false; T.G.add(m); return { s, curve, m }; });
+    [[TX.nm.rec, -2.1, 3.7, 1.9], [TX.nm.sen, -2.3, 1.6, 2.5], [TX.nm.rel, 0, .35, 2.5], [TX.nm.mot, 1.9, .2, 2.4], [TX.nm.eff, 2.2, -3.2, 2.2], [TX.nm.cord, 0, -2.6, 2.1], [TX.nm.br, 0, 4.55, 1.8]].forEach(a => { const l = label(t(a[0]), a[3]); l.position.set(a[1], a[2], .6); T.G.add(l); });
+    $('tabs').innerHTML = K.chips(TX.tabs.map((x, i) => [i, esc(t(x))]), tab, 'k');
+    $('sub').innerHTML = K.chips(TX.chips[tab].map((x, i) => [i, esc(t(x))]), -1, 's');
+    pose();
+  }
+  function pose() {
+    if (!rt.br) return;
+    const ts = TS[tab]; let ph = 0; ts.forEach((x, i) => { if (p >= x) ph = i; });
+    segs.forEach(o => { const s = o.s, on = p >= s.a && p <= s.b; o.m.visible = on; if (on) o.m.position.copy(o.curve.getPoint((p - s.a) / (s.b - s.a))); if (rt[s.k]) rt[s.k].material.emissive.setHex(p >= s.a ? 0x553300 : 0x000000); });
+    const hot = tab === 0 ? p < .12 : p < .06; rt.rc.material.color.setHex(hot ? 0xff2b2b : 0xe8590c);
+    const w = sm((p - EFF[tab]) / .1); rt.mu.scale.set(.8 * (1 - .25 * w), 1.6 * (1 - .3 * w), .8); rt.mu.material.emissive.setHex(w > .1 ? 0x661111 : 0);
+    rt.fg.position.set(-2.6 - .4 * w, 3.0 + 1.0 * w, 0);
+    const b = BRN[tab]; rt.br.material.emissive.setHex(p >= b[0] && p <= b[1] ? 0x884455 : 0x000000);
+    $('cap').textContent = t(TX.caps[tab][ph]); $('cnts').innerHTML = TX.info[tab].map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    document.querySelectorAll('#sub button').forEach((bn, i) => bn.setAttribute('aria-pressed', i === ph));
+  }
+  const P = K.player({ button: 'play', dur: 10, set(v) { p = v; pose(); } });
+  T = K.three($('cv'), { vw: 7.2, vh: 8.4, onfit: () => { if (T && !rt.br) build(); }, frame(now) { T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 2300); } });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = +b.dataset.k; P.stop(); build(); P.set(0); P.label(); } });
+  $('sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { P.stop(); P.set(Math.min(.999, TS[tab][+b.dataset.s] + .01)); } });
+  T.fit(); P.set(0); P.label();
+})();
+</script>
+</body></html>

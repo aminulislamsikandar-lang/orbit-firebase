@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Periodic Trends 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="opts"></div>
+<p class="cap" id="cap"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = { title: N('Periodic Trends 3D: Atomic Size', 'পৰ্যাবৃত্ত প্ৰৱণতা (3D): পৰমাণুৰ আকাৰ'), sway: N('Auto-sway', 'নিজে নিজে দুলক') };
+  const D = [
+    { k: N('Across period 2', 'পৰ্যায় ২ ত'), a: [['Li', 152], ['Be', 112], ['B', 85], ['C', 77], ['N', 75], ['O', 73], ['F', 72]], dir: 0 },
+    { k: N('Across period 3', 'পৰ্যায় ৩ ত'), a: [['Na', 186], ['Mg', 160], ['Al', 143], ['Si', 118], ['P', 110], ['S', 103], ['Cl', 99]], dir: 0 },
+    { k: N('Down group 1', 'বৰ্গ ১ ত তললৈ'), a: [['Li', 152], ['Na', 186], ['K', 227], ['Rb', 248], ['Cs', 265]], dir: 1 }
+  ];
+  const MET = ['Li', 'Be', 'Na', 'Mg', 'Al', 'K', 'Rb', 'Cs'], MTL = ['B', 'Si'];
+  const S = { d: 1, sway: !K.low }; let T = null, root = null;
+  $('ttl').textContent = t(TX.title);
+  function label(sym, val) {
+    const c = document.createElement('canvas'); c.width = 160; c.height = 110; const x = c.getContext('2d'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 7; x.strokeStyle = '#fff';
+    x.font = 'bold 48px sans-serif'; x.strokeText(sym, 80, 32); x.fillStyle = '#15204a'; x.fillText(sym, 80, 32); x.font = '36px sans-serif'; x.strokeText(String(val), 80, 82); x.fillStyle = '#5b667a'; x.fillText(String(val), 80, 82);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(.95, .65, 1); return s;
+  }
+  function build() {
+    T.clear(); root = new THREE.Group(); T.G.add(root); const d = D[S.d], n = d.a.length, sp = d.dir ? 1.5 : 1.08;
+    d.a.forEach((a, i) => {
+      const col = MET.indexOf(a[0]) >= 0 ? 0x378ADD : MTL.indexOf(a[0]) >= 0 ? 0xBA7517 : 0x639922, r = a[1] / 200 * .55, x = (i - (n - 1) / 2) * sp;
+      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), new THREE.MeshStandardMaterial({ color: col, roughness: .4 })); m.position.set(x, 0, 0); root.add(m);
+      const l = label(a[0], a[1]); l.position.set(x, -1.25, 0); root.add(l);
+    });
+    const mn = d.a.reduce((p, c) => c[1] < p[1] ? c : p), mx = d.a.reduce((p, c) => c[1] > p[1] ? c : p);
+    $('cnts').innerHTML = '<span class="ct ok">' + esc(t(N('Radius in pm (approx.)', 'ব্যাসাৰ্ধ pm ত (প্ৰায়)'))) + '</span><span class="ct ok">' + esc(t(N('Smallest', 'আটাইতকৈ সৰু'))) + ': ' + mn[0] + ' ' + mn[1] + '</span><span class="ct ok">' + esc(t(N('Largest', 'আটাইতকৈ ডাঙৰ'))) + ': ' + mx[0] + ' ' + mx[1] + '</span><span class="ct ok">' + esc(t(N('Metallic character', 'ধাতুধৰ্মিতা'))) + ': ' + (d.dir ? '↑' : '↓') + '</span>';
+    $('cap').textContent = t(d.dir ? N('Each step down adds a new shell, so the atom gets bigger.', 'প্ৰতিটো ধাপত নতুন এটা কক্ষ যোগ হয়, গতিকে পৰমাণু ডাঙৰ হয়।') : N('More protons pull the electrons in harder while the number of shells stays the same, so the atom gets smaller.', 'প্ৰটনৰ সংখ্যা বাঢ়ে আৰু কক্ষৰ সংখ্যা একে থাকে, গতিকে নিউক্লিয়াছে ইলেক্ট্ৰনবোৰ বেছিকৈ টানে আৰু পৰমাণু সৰু হয়।'));
+    $('tabs').innerHTML = K.chips(D.map((x, i) => [i, esc(t(x.k))]), S.d, 'k');
+    $('opts').innerHTML = '<button class="chip" data-o="sway" aria-pressed="' + S.sway + '">' + esc(t(TX.sway)) + '</button>';
+  }
+  T = K.three($('cv'), { vw: 7.8, vh: 3.2, onfit: () => { if (T && !root) build(); }, frame(now) { if (root) { root.rotation.y = S.sway ? .3 * Math.sin(now / 1900) : 0; } } });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.d = +b.dataset.k; build(); } });
+  $('opts').addEventListener('click', e => { if (e.target.closest('button')) { S.sway = !S.sway; build(); } });
+  T.fit();
+})();
+</script>
+</body></html>

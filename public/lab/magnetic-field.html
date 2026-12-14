@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Magnetic Field Lines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+
+  const TX = {
+    title: N('Virtual Lab: Magnetic Field Lines', 'ভাৰ্চুৱেল লেব: চুম্বকীয় ক্ষেত্ৰ ৰেখা'),
+    tabs: [N('Bar magnet', 'দণ্ড চুম্বক'), N('Straight wire', 'পোন তাঁৰ'), N('Solenoid', 'সলিনইড')],
+    ms: [N('Field lines come out of the north pole and go into the south pole outside the magnet (they are closed curves). They are closer where the field is stronger, they never cross each other, and a compass needle lines up along them.', 'চুম্বকৰ বাহিৰত ক্ষেত্ৰ ৰেখাবোৰ উত্তৰ মেৰুৰ পৰা ওলাই দক্ষিণ মেৰুত সোমায় (বন্ধ বক্ৰ)। ক্ষেত্ৰ শক্তিশালী ঠাইত ৰেখাবোৰ ওচৰা-উচৰি, ইহঁতে কেতিয়াও ইটোৱে সিটোক নেকাটে আৰু কম্পাছৰ কাঁড়ডালে ৰেখাৰ দিশত থাকে।'),
+      N('A straight current-carrying wire makes concentric circular field lines around it. The right-hand thumb rule: hold the wire in your right hand with the thumb along the current; the curled fingers show the field direction. The field is stronger near the wire and for larger current.', 'পোন বিদ্যুৎবাহী তাঁৰৰ চাৰিওফালে এককেন্দ্ৰীয় বৃত্তাকাৰ ক্ষেত্ৰ ৰেখা গঠন হয়। সোঁহাতৰ বুঢ়া আঙুলিৰ নিয়ম: তাঁৰডাল সোঁহাতত ধৰি বুঢ়া আঙুলি প্ৰবাহৰ দিশত ৰাখিলে বেঁকা আঙুলিবোৰে ক্ষেত্ৰৰ দিশ দেখুৱায়। তাঁৰৰ ওচৰত আৰু বেছি প্ৰবাহত ক্ষেত্ৰ বেছি শক্তিশালী।'),
+      N('A solenoid is a long coil of many turns. Its field is like that of a bar magnet: one end acts as north pole and the other as south pole. Inside, the field is strong, uniform and parallel. A soft iron core makes an electromagnet.', 'সলিনইড হৈছে বহুতো পাকৰ দীঘল কুণ্ডলী। ইয়াৰ ক্ষেত্ৰ দণ্ড চুম্বকৰ দৰে: এটা মূৰ উত্তৰ মেৰু আৰু আনটো দক্ষিণ মেৰু। ভিতৰত ক্ষেত্ৰ শক্তিশালী, সুষম আৰু সমান্তৰাল। নৰম লোহাৰ কোৰ থাকিলে বিদ্যুৎ চুম্বক হয়।')],
+    cur: N('Current', 'প্ৰবাহ'), dir: [N('Current into the page (×)', 'প্ৰবাহ কাগজৰ ভিতৰলৈ (×)'), N('Current out of the page (•)', 'প্ৰবাহ কাগজৰ বাহিৰলৈ (•)')], cmp: N('Compass needles', 'কম্পাছৰ কাঁড়'), turns: N('Turns', 'পাক'), rev: N('Reverse current', 'প্ৰবাহ উলোটাওক')
+  };
+  let tab = 0, I = 3, out = 0, turns = 6;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div id="ct" style="padding:2px 8px"></div><div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  const CX = 200, CY = 135;
+  function needle(g, x, y, ang) { const e = E('g', { transform: `translate(${x},${y}) rotate(${ang * 180 / Math.PI})` }); e.appendChild(E('polygon', { points: '10,0 -10,-4 -10,4', fill: '#e03131' })); e.appendChild(E('polygon', { points: '-10,0 10,-4 10,4', fill: '#339af0', 'fill-opacity': 0 })); e.appendChild(E('polygon', { points: '-10,-4 0,0 -10,4 -10,4', fill: '#339af0' })); e.appendChild(E('circle', { cx: 0, cy: 0, r: 2, fill: '#222' })); g.appendChild(e); }
+  const dip = (x, y) => { const r2 = x * x + y * y, r = Math.sqrt(r2), r5 = r2 * r2 * r; return [(2 * x * x - y * y) / r5, 3 * x * y / r5]; };
+  function dipole(g, mx, my, scale, nlines, bx0) {
+    // field lines r = C sin^2(theta), axis along x; north pole on the right
+    for (let k = 0; k < nlines; k++) for (const sg of [1, -1]) {
+      const C = (50 + k * 26) * scale; let d = '', first = true, ok = false, pts = [];
+      for (let a = 0.08; a < Math.PI - .08; a += .05) { const r = C * Math.sin(a) ** 2, x = r * Math.cos(a), y = sg * r * Math.sin(a); if (Math.abs(x) < bx0 && Math.abs(y) < 11) continue; pts.push([mx + x, my - y]); }
+      pts.forEach((p, i) => { d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }); if (pts.length < 3) continue;
+      g.appendChild(E('path', { d, fill: 'none', stroke: '#495057', 'stroke-width': 1.4, 'stroke-opacity': .85 }));
+      const m = pts[Math.floor(pts.length / 2)], m2 = pts[Math.floor(pts.length / 2) + 1] || m, ang = Math.atan2(m2[1] - m[1], m2[0] - m[0]) * 180 / Math.PI; g.appendChild(E('polygon', { points: '5,0 -4,-3.4 -4,3.4', fill: '#495057', transform: `translate(${m[0]},${m[1]}) rotate(${ang + 0})` }));
+    }
+  }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; let ct = '', cn = '';
+    if (tab === 0) {
+      dipole(g, CX, CY, 1.55, 4, 50); g.appendChild(E('rect', { x: CX - 50, y: CY - 11, width: 50, height: 22, fill: '#339af0', stroke: '#222' })); g.appendChild(E('rect', { x: CX, y: CY - 11, width: 50, height: 22, fill: '#e03131', stroke: '#222' })); tx(g, 'S', CX - 25, CY + 5, { style: 'font-size:13px;font-weight:700;fill:#fff' }); tx(g, 'N', CX + 25, CY + 5, { style: 'font-size:13px;font-weight:700;fill:#fff' });
+      [[-130, 60], [130, 60], [-140, -40], [140, -40], [0, -75], [0, 75], [-90, 0], [100, 0]].forEach(p => { const b = dip(p[0], -p[1]); needle(g, CX + p[0], CY + p[1], Math.atan2(-b[1], b[0])); });
+      ct = ''; 
+    } else if (tab === 1) {
+      const rads = [26, 46, 70, 98, 130].slice(0, 2 + Math.round(I)), sgn = out ? -1 : 1;
+      rads.forEach((r, i) => { g.appendChild(E('circle', { cx: CX, cy: CY, r, fill: 'none', stroke: '#495057', 'stroke-width': 1 + I / 3, 'stroke-opacity': .85 / (1 + i * .15) })); const a = -.7, x = CX + r * Math.cos(a), y = CY + r * Math.sin(a), dx = -Math.sin(a) * sgn, dy = Math.cos(a) * sgn; g.appendChild(E('polygon', { points: '6,0 -4,-4 -4,4', fill: '#495057', transform: `translate(${x},${y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})` })); });
+      g.appendChild(E('circle', { cx: CX, cy: CY, r: 12, fill: '#f1f3f5', stroke: '#222', 'stroke-width': 2 })); if (out) g.appendChild(E('circle', { cx: CX, cy: CY, r: 3.4, fill: '#222' })); else { ln(g, CX - 6, CY - 6, CX + 6, CY + 6, '#222', 2.4); ln(g, CX - 6, CY + 6, CX + 6, CY - 6, '#222', 2.4); }
+      [[0, -60], [60, 0], [0, 60], [-60, 0], [90, -90], [-90, 90]].forEach(p => { const ang = Math.atan2(p[1], p[0]) + Math.PI / 2 * sgn; needle(g, CX + p[0], CY + p[1], ang); });
+      ct = `<div class="chips">${K.chips([1, 2, 3].map(v => [v, TX.cur.en + ' ' + v]), I, 'i')}<button class="chip" data-r="1">${esc(t(TX.rev))}</button></div>`; cn = `<span class="ct ok">${esc(t(TX.dir[out]))}</span>`;
+    } else {
+      const w = 90, sgn = out ? -1 : 1; for (let i = 0; i < turns; i++) { const x = CX - w + i * (2 * w / (turns - 1)); g.appendChild(E('ellipse', { cx: x, cy: CY, rx: 9, ry: 30, fill: 'none', stroke: '#b87333', 'stroke-width': 3 })); }
+      ln(g, CX - w - 20, CY + 46, CX - w - 20, CY + 30, 'currentColor', 1.6); // lead
+      const lines = [-18, 0, 18]; lines.forEach(y => { ln(g, CX - w + 10, CY + y, CX + w - 10, CY + y, '#495057', 1.6); g.appendChild(E('polygon', { points: `${sgn * 6},0 ${-sgn * 4},-4 ${-sgn * 4},4`, fill: '#495057', transform: `translate(${CX},${CY + y})` })); });
+      dipole(g, CX, CY, 1.1 * (turns / 6), 3, w); const Nx = sgn > 0 ? CX + w + 16 : CX - w - 16, Sx = sgn > 0 ? CX - w - 16 : CX + w + 16; tx(g, 'N', Nx, CY + 4, { style: 'font-size:15px;font-weight:700;fill:#e03131' }); tx(g, 'S', Sx, CY + 4, { style: 'font-size:15px;font-weight:700;fill:#339af0' });
+      ct = `<div class="chips">${K.chips([3, 6, 9].map(v => [v, v + ' ' + t(TX.turns)]), turns, 'n')}<button class="chip" data-r="1">${esc(t(TX.rev))}</button></div>`; cn = `<span class="ct ok">${esc(t(TX.dir[out]))}</span>`;
+    }
+    $('ct').innerHTML = ct; $('cnts').innerHTML = cn; $('msg').textContent = t(TX.ms[tab]); $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  $('app').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.t !== undefined) tab = +d.t; else if (d.i !== undefined) I = +d.i; else if (d.r) out = 1 - out; else if (d.n !== undefined) turns = +d.n; render(); });
+  render();
+})();
+</script></body></html>

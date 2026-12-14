@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: The Human Eye and Vision Defects</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = v => (Math.round(v * 100) / 100).toString();
+
+  const TX = {
+    title: N('Virtual Lab: The Human Eye and Vision Defects', 'ভাৰ্চুৱেল লেব: মানুহৰ চকু আৰু দৃষ্টিদোষ'),
+    tabs: [N('Normal eye', 'সুস্থ চকু'), N('Myopia', 'নিকটদৃষ্টি (মায়’পিয়া)'), N('Hypermetropia', 'দূৰদৃষ্টি (হাইপাৰমেট্ৰ’পিয়া)')],
+    obj: [N('Distant object', 'দূৰৰ বস্তু'), N('Near object', 'ওচৰৰ বস্তু')], fix: N('Wear corrective lens', 'সংশোধক লেন্স পিন্ধক'),
+    parts: { cor: N('Cornea', 'কৰ্ণিয়া'), len: N('Eye lens', 'চকুৰ লেন্স'), ret: N('Retina', 'অক্ষিপট'), iris: N('Iris + pupil', 'আইৰিছ + কণীনিকা'), cil: N('Ciliary muscles', 'চিলিয়াৰি পেশী') },
+    ok: N('Sharp image on the retina: clear vision', 'অক্ষিপটত স্পষ্ট প্ৰতিবিম্ব: পৰিষ্কাৰ দৃষ্টি'), front: N('Image forms in front of the retina: blurred', 'প্ৰতিবিম্ব অক্ষিপটৰ আগত গঠন হয়: ঘোলা'), back: N('Image would form behind the retina: blurred', 'প্ৰতিবিম্ব অক্ষিপটৰ পিছত গঠন হ’বলৈ ধৰে: ঘোলা'),
+    cap: [N('A normal eye adjusts the lens: for distant objects the ciliary muscles relax and the lens becomes thinner; for near objects they contract and the lens becomes thicker (power of accommodation). The near point is about 25 cm and the far point is infinity.', 'সুস্থ চকুৱে লেন্স মিলাই লয়: দূৰৰ বস্তুৰ বাবে চিলিয়াৰি পেশী শিথিল হয় আৰু লেন্স পাতল হয়; ওচৰৰ বস্তুৰ বাবে পেশী সংকুচিত হয় আৰু লেন্স ডাঠ হয় (সমঞ্জন ক্ষমতা)। নিকটতম বিন্দু প্ৰায় ২৫ cm আৰু দূৰতম বিন্দু অসীম।'),
+      N('Myopia (near-sightedness): near objects are clear but distant ones are blurred, because the image forms in front of the retina (eye lens too curved or eyeball too long). A concave lens corrects it.', 'নিকটদৃষ্টি: ওচৰৰ বস্তু স্পষ্ট কিন্তু দূৰৰ বস্তু ঘোলা, কাৰণ প্ৰতিবিম্ব অক্ষিপটৰ আগত গঠন হয় (লেন্স বেছি বক্ৰ বা অক্ষিগোলক দীঘল)। অৱতল লেন্সেৰে সংশোধন হয়।'),
+      N('Hypermetropia (far-sightedness): distant objects are clear but near ones are blurred, because the image would form behind the retina (focal length too long or eyeball too small). A convex lens corrects it.', 'দূৰদৃষ্টি: দূৰৰ বস্তু স্পষ্ট কিন্তু ওচৰৰ বস্তু ঘোলা, কাৰণ প্ৰতিবিম্ব অক্ষিপটৰ পিছত গঠন হ’বলৈ ধৰে (ফোকাছ দূৰত্ব বেছি বা অক্ষিগোলক সৰু)। উত্তল লেন্সেৰে সংশোধন হয়।')],
+    lensn: [N('', ''), N('Concave (diverging) lens', 'অৱতল (অপসাৰী) লেন্স'), N('Convex (converging) lens', 'উত্তল (অভিসাৰী) লেন্স')]
+  };
+  let tab = 0, near = 0, fix = false;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div><div class="chips" id="oc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const Y = 130, Lx = 170, Rx = 310, tabi = tab;
+    // eyeball
+    g.appendChild(E('ellipse', { cx: 235, cy: Y, rx: 100, ry: 74, fill: '#fff5e6', stroke: '#c9a46b', 'stroke-width': 3 })); g.appendChild(E('path', { d: `M${Rx} ${Y - 62}Q${Rx + 24} ${Y} ${Rx} ${Y + 62}`, fill: 'none', stroke: '#e03131', 'stroke-width': 5 }));
+    g.appendChild(E('path', { d: `M${Lx - 14} ${Y - 40}Q${Lx - 38} ${Y} ${Lx - 14} ${Y + 40}`, fill: 'none', stroke: '#74c0fc', 'stroke-width': 5 }));
+    const thick = (tab === 0 && near) ? 16 : tab === 1 ? 17 : tab === 2 ? 9 : 9; // lens thickness
+    g.appendChild(E('ellipse', { cx: Lx + 14, cy: Y, rx: thick, ry: 34, fill: '#a5d8ff', 'fill-opacity': .7, stroke: '#1c7ed6', 'stroke-width': 2 }));
+    ln(g, Lx, Y - 44, Lx + 6, Y - 34, '#555', 4); ln(g, Lx, Y + 44, Lx + 6, Y + 34, '#555', 4);
+    [[TX.parts.cor, 112, 56], [TX.parts.len, 176, 40], [TX.parts.ret, 336, 82]].forEach(a => tx(g, t(a[0]), a[1], a[2], { style: 'font-size:10px;font-weight:600;fill:var(--mut)' }));
+    // where rays focus (distance from the lens plane, in px)
+    const farF = [140, 105, 140][tab] * 1, nearF = [140, 140, 185][tab];
+    let F = near ? nearF : farF; if (fix && tab === 1 && !near) F = 140; if (fix && tab === 2 && near) F = 140;
+    const fx = Lx + F, H = 28, objx = near ? 30 : 4;
+    // corrective lens in front of the eye
+    if (fix && tab > 0) { const cx = 112, cv = tab === 2; g.appendChild(E('path', { d: cv ? `M${cx} ${Y - 40}Q${cx + 14} ${Y} ${cx} ${Y + 40}Q${cx - 14} ${Y} ${cx} ${Y - 40}Z` : `M${cx - 8} ${Y - 40}Q${cx + 2} ${Y} ${cx - 8} ${Y + 40}L${cx + 8} ${Y + 40}Q${cx - 2} ${Y} ${cx + 8} ${Y - 40}Z`, fill: '#ffe066', 'fill-opacity': .6, stroke: '#f08c00', 'stroke-width': 2 })); tx(g, t(TX.lensn[tab]), cx, 36, { style: 'font-size:10px;font-weight:600;fill:#b45309' }); }
+    // rays: from a point source on the axis (near) or parallel (far)
+    const ys = [-26, -13, 0, 13, 26];
+    ys.forEach(yy => { const sx = near ? 54 : 4, sy = near ? Y : Y + yy; const hy = Y + yy; ln(g, sx, sy, Lx + 14, hy, '#f08c00', 1.4); ln(g, Lx + 14, hy, fx, Y, '#f08c00', 1.4); if (F > 140) ln(g, fx, Y, Rx + 14, Y + (Y - hy) * 0, '#f08c00', 0), g.lastChild.remove(); });
+    if (F > 150) ys.forEach(yy => { const hy = Y + yy, k = (Rx + 4 - (Lx + 14)) / (fx - (Lx + 14)); }); 
+    if (near) g.appendChild(E('circle', { cx: 54, cy: Y, r: 6, fill: '#e03131' })); else { tx(g, '→', 22, Y + 4, { style: 'font-size:18px;fill:var(--mut)' }); }
+    g.appendChild(E('circle', { cx: fx, cy: Y, r: 4, fill: '#1c7ed6' }));
+    const diff = fx - Rx, state = Math.abs(diff) < 6 ? 'ok' : diff < 0 ? 'front' : 'back';
+    $('cnts').innerHTML = `<span class="ct ${state === 'ok' ? 'ok' : 'bad'}">${esc(t(TX[state]))}</span>`;
+    $('msg').textContent = t(TX.cap[tab]);
+    $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't'); $('oc').innerHTML = K.chips(TX.obj.map((x, i) => [i, t(x)]), near, 'o') + (tab > 0 ? `<button class="chip" data-f="1" aria-pressed="${fix}">${esc(t(TX.fix))}</button>` : '');
+  }
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = +b.dataset.t; fix = false; if (tab === 1) near = 0; if (tab === 2) near = 1; render(); } });
+  $('oc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) fix = !fix; else near = +b.dataset.o; render(); });
+  near = 0; render();
+})();
+</script></body></html>

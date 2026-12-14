@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Sex Determination</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: How is the Sex of a Child Decided?', 'ভাৰ্চুৱেল লেব: সন্তানৰ লিংগ কেনেকৈ নিৰ্ধাৰিত হয়?'),
+    names: [N('Gametes', 'গেমেট'), N('Square', 'বৰ্গ'), N('One child', 'এটা সন্তান'), N('20 children', '২০টা সন্তান')],
+    act: [N('Make the gametes', 'গেমেট তৈয়াৰ কৰা'), N('Fill the Punnett square', 'পানেট বৰ্গ পূৰণ কৰা'), N('Fertilise: make one child', 'নিষেচন কৰি এটা সন্তান উৱলোৱা'), N('Make 20 children', '২০টা সন্তান উৱলোৱা')], again: N('Start again', 'আকৌ আৰম্ভ কৰা'),
+    m: [N('The mother has XX chromosomes and the father has XY. Humans have 23 pairs of chromosomes: 22 pairs of autosomes and 1 pair of sex chromosomes.', 'মাতৃৰ ক্ৰ’ম’জোম XX আৰু পিতৃৰ XY। মানুহৰ ২৩ যোৰ ক্ৰ’ম’জোম: ২২ যোৰ অটোজোম আৰু ১ যোৰ লিংগ ক্ৰ’ম’জোম।'),
+      N('Every egg carries an X. Half the sperm carry X and half carry Y. Put them on the sides of the square.', 'প্ৰতিটো ডিম্বাণুত X থাকে। আধা শুক্ৰাণুত X আৰু আধাত Y থাকে। সিহঁতক বৰ্গৰ কাষত ৰাখা।'),
+      N('Combine each egg with each sperm. Half the squares are XX (girl) and half are XY (boy).', 'প্ৰতিটো ডিম্বাণু প্ৰতিটো শুক্ৰাণুৰ লগত মিলাওক। আধা বৰ্গ XX (ছোৱালী) আৰু আধা XY (ল’ৰা)।'),
+      N('One sperm fertilises the egg by chance. Which sperm reaches the egg decides the sex.', 'এটা শুক্ৰাণুৱে সুযোগক্ৰমে ডিম্বাণু নিষিক্ত কৰে। কোনটো শুক্ৰাণুৱে ডিম্বাণু পায় সেইটোৱে লিংগ ঠিক কৰে।')],
+    res: N('The sex of a child is decided by the father’s sperm: an X sperm gives a girl (XX) and a Y sperm gives a boy (XY). Over many children, girls and boys come out in about equal numbers.', 'সন্তানৰ লিংগ পিতৃৰ শুক্ৰাণুৱে ঠিক কৰে: X শুক্ৰাণুৱে ছোৱালী (XX) আৰু Y শুক্ৰাণুৱে ল’ৰা (XY) দিয়ে। বহুতো সন্তানত ছোৱালী আৰু ল’ৰা প্ৰায় সমান সংখ্যাত হয়।'),
+    girl: N('Girl', 'ছোৱালী'), boy: N('Boy', 'ল’ৰা'), mom: N('Mother', 'মাতৃ'), dad: N('Father', 'পিতৃ'), egg: N('Eggs', 'ডিম্বাণু'), sp: N('Sperm', 'শুক্ৰাণু')
+  };
+  let step = 0, last = null, tally = null, seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  $('app').innerHTML = `<style>@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi .5s both}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><line x1="0" y1="252" x2="400" y2="252" stroke="var(--ln)" stroke-width="2"/><g id="sc"></g></svg></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p><button class="btn" id="act" style="width:100%"></button>`;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const chr = (g, x, y, k) => { const c = k === 'Y' ? '#228be6' : '#f783ac'; g.appendChild(E('rect', { x: x - 9, y: y - 9, width: 18, height: 18, rx: 4, fill: c, class: 'fi' })); tx(g, k, x, y + 5, { style: 'font-size:13px;font-weight:700;fill:#fff' }); };
+  const person = (g, x, y, girl, s) => { const c = girl ? '#f783ac' : '#339af0', e = E('g', { transform: `translate(${x},${y}) scale(${s || 1})`, class: 'fi' }); e.appendChild(E('circle', { cx: 0, cy: -26, r: 11, fill: c })); e.appendChild(girl ? E('path', { d: 'M-13 14L0 -12L13 14Z', fill: c }) : E('rect', { x: -9, y: -12, width: 18, height: 26, rx: 5, fill: c })); g.appendChild(e); };
+  function render() {
+    const g = $('sc'); g.innerHTML = '';
+    if (step < 4) {
+      person(g, 70, 60, true, 1); tx(g, t(TX.mom) + ' XX', 70, 82, { style: 'font-size:11px;fill:var(--mut)' }); chr(g, 52, 98, 'X'); chr(g, 88, 98, 'X');
+      person(g, 330, 60, false, 1); tx(g, t(TX.dad) + ' XY', 330, 82, { style: 'font-size:11px;fill:var(--mut)' }); chr(g, 312, 98, 'X'); chr(g, 348, 98, 'Y');
+    }
+    if (step >= 1 && step < 4) {
+      const x0 = 150, y0 = 120, c = 50; ['X', 'X'].forEach((k, i) => chr(g, x0 + c / 2 + c * i, y0 - 4 - 0, 'X'));
+      tx(g, t(TX.egg), x0 + c, y0 - 22, { style: 'font-size:10px;fill:var(--mut)' }); tx(g, t(TX.sp), x0 - 34, y0 - 2, { style: 'font-size:10px;fill:var(--mut)' });
+      ['X', 'Y'].forEach((k, i) => chr(g, x0 - 14 + 0, y0 + c / 2 + c * i + 10 - 12 + 12, k));
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+        const gt = i === 0 ? 'XX' : 'XY', cx = x0 + c * j, cy = y0 + 16 + c * i - 16 + 6, hit = last && last.i === i && last.j === j;
+        g.appendChild(E('rect', { x: cx, y: cy + 8, width: c, height: c, fill: step >= 2 ? (i === 0 ? '#ffe0ee' : '#d0ebff') : 'none', stroke: hit ? '#e8590c' : 'currentColor', 'stroke-opacity': hit ? 1 : .45, 'stroke-width': hit ? 4 : 2 }));
+        if (step >= 2) tx(g, gt, cx + c / 2, cy + c / 2 + 14, { style: 'font-size:18px;font-weight:700', class: 'fi' });
+        if (step >= 2) tx(g, t(i === 0 ? TX.girl : TX.boy), cx + c / 2, cy + c / 2 + 30, { style: 'font-size:10px;fill:var(--mut)' });
+      }
+    }
+    if (step >= 3 && step < 4 && last) { person(g, 330, 200, last.i === 0, 1.3); tx(g, t(last.i === 0 ? TX.girl : TX.boy) + ' (' + (last.i === 0 ? 'XX' : 'XY') + ')', 330, 236, { style: 'font-size:12px;font-weight:600' }); }
+    if (step === 4 && tally) {
+      const m = Math.max(tally.g, tally.b, 1), bh = v => 110 * v / Math.max(m, 12);
+      tx(g, '20', 200, 30, { style: 'font-size:12px;fill:var(--mut)' });
+      [[tally.g, 120, '#f783ac', TX.girl], [tally.b, 240, '#339af0', TX.boy]].forEach(a => { g.appendChild(E('rect', { x: a[1] - 30, y: 220 - bh(a[0]) * 1.3, width: 60, height: bh(a[0]) * 1.3, rx: 4, fill: a[2], class: 'fi' })); tx(g, a[0], a[1], 214 - bh(a[0]) * 1.3, { style: 'font-size:16px;font-weight:700' }); tx(g, t(a[3]), a[1], 242, { style: 'font-size:12px' }); });
+    }
+    K.steps(TX.names, Math.min(step, 3));
+    $('msg').textContent = step === 4 ? t(TX.res) : t(TX.m[step]);
+    $('act').textContent = step === 4 ? t(TX.again) : t(TX.act[step]);
+    $('cnts').innerHTML = step === 4 && tally ? '<span class="ct ok">' + esc(t(TX.girl)) + ' ' + tally.g + '</span><span class="ct ok">' + esc(t(TX.boy)) + ' ' + tally.b + '</span><span class="ct ok">≈ 1 : 1</span>' : '';
+  }
+  $('act').onclick = () => {
+    if (step === 2) last = { i: rnd() < .5 ? 0 : 1, j: rnd() < .5 ? 0 : 1 };
+    if (step === 3) { tally = { g: 0, b: 0 }; for (let k = 0; k < 20; k++) { if (rnd() < .5) tally.g++; else tally.b++; } }
+    step = step === 4 ? 0 : step + 1; if (step === 0) { last = null; tally = null; } render();
+  };
+  render();
+})();
+</script></body></html>

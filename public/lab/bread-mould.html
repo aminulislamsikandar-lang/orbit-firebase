@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Bread Mould</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Bread Mould (Rhizopus)', 'ভাৰ্চুৱেল লেব: পাউৰুটীৰ ফঙ্গাছ (ৰাইজোপাছ)'),
+    names: [N('Bread', 'পাউৰুটী'), N('Keep', 'ৰখা'), N('Days', 'দিন'), N('Look', 'চোৱা')],
+    cond: { m: N('Moist and warm', 'তিতা আৰু গৰম'), d: N('Dry', 'শুকান') },
+    act: [{ m: N('Moisten the bread slice', 'পাউৰুটীৰ টুকুৰা অলপ তিয়াওক'), d: N('Take a dry bread slice', 'এটুকুৰা শুকান পাউৰুটী লওক') }, N('Cover it and keep it aside', 'ঢাকি থওক'), N('Wait for a few days', 'কেইদিনমান অপেক্ষা কৰা'), N('Look through a magnifying glass', 'বিবৰ্ধক কাঁচেৰে চোৱা')],
+    again: { m: N('Try with dry bread', 'শুকান পাউৰুটীৰে চেষ্টা কৰা'), d: N('Try with moist bread', 'তিতা পাউৰুটীৰে চেষ্টা কৰা') },
+    m0: N('Take a slice of bread and choose the condition above. For the moist case, wet the slice a little.', 'এটুকুৰা পাউৰুটী লোৱা আৰু ওপৰৰ পৰা অৱস্থা বাছা। তিতা অৱস্থাত টুকুৰাটো অলপ তিয়াই লোৱা।'),
+    m1: { m: N('Cover the slice with a lid and keep it in a warm, dark place.', 'টুকুৰাটো ঢাকনিৰে ঢাকি গৰম, আন্ধাৰ ঠাইত থোৱা।'), d: N('Cover the slice with a lid and keep it in a cool, dry place.', 'টুকুৰাটো ঢাকনিৰে ঢাকি চেঁচা, শুকান ঠাইত থোৱা।') },
+    m2: N('Wait for a few days and watch the slice.', 'কেইদিনমান অপেক্ষা কৰি টুকুৰাটো লক্ষ্য কৰা।'),
+    m3: N('Now look at the slice through a magnifying glass.', 'এতিয়া বিবৰ্ধক কাঁচেৰে টুকুৰাটো চোৱা।'),
+    res: { m: N('Fuzzy threads (hyphae) have spread over the bread and tiny black dots (sporangia) have appeared. Each sporangium holds many spores. When it bursts, the spores float in the air and grow wherever they find a moist place: reproduction by spore formation.', 'পাউৰুটীত সূতাৰ দৰে হাইফা বিয়পি পৰিছে আৰু সৰু ক’লা বিন্দু (স্প’ৰেঞ্জিয়াম) ওলাইছে। প্ৰতিটো স্প’ৰেঞ্জিয়ামত বহুতো স্প’ৰ থাকে। ফাটিলে স্প’ৰবোৰ বতাহত উৰি গৈ যিকোনো তিতা ঠাইত গজে: স্প’ৰ গঠনৰ দ্বাৰা প্ৰজনন।'), d: N('Without moisture the spores cannot grow, so the dry bread stays clean. Spores have a thick protective wall and wait until conditions are suitable.', 'আৰ্দ্ৰতা নোহোৱাকৈ স্প’ৰ গজা নহয়, গতিকে শুকান পাউৰুটী পৰিষ্কাৰ থাকে। স্প’ৰৰ ডাঠ সুৰক্ষাকাৰী বেৰ থাকে আৰু উপযুক্ত পৰিৱেশলৈ অপেক্ষা কৰে।') },
+    lb: { hy: N('Hypha', 'হাইফা'), sp: N('Sporangium', 'স্প’ৰেঞ্জিয়াম'), spo: N('Spores', 'স্প’ৰ'), day: N('Day', 'দিন'), none: N('Nothing grows', 'একো নগজে'), lid: N('Lid', 'ঢাকনি') },
+    tip: N('Tip: do not open or smell the mouldy bread, spores can cause allergies. Throw it away safely.', 'পৰামৰ্শ: ফঙ্গাছ লগা পাউৰুটী নোখোলিবা বা গোন্ধ নল’বা, স্প’ৰে এলাৰ্জি কৰিব পাৰে। সুৰক্ষিতভাৱে পেলাই দিয়া।')
+  };
+  let step = 0, c = 'm', raf = 0, to = [];
+  const COL = [[170, 126], [214, 120], [238, 150], [182, 166], [212, 172], [160, 148]];
+  $('app').innerHTML = `<style>@keyframes spr{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}.spo{animation:spr 3s infinite;transform-box:fill-box}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="cc"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="ic"><circle cx="322" cy="110" r="64"/></clipPath><clipPath id="icx"/></defs>
+<line x1="0" y1="250" x2="400" y2="250" stroke="var(--ln)" stroke-width="2"/>
+<g id="br" transform="translate(-48 0)" style="opacity:0;transition:opacity .6s"><rect x="132" y="98" width="136" height="104" rx="22" fill="#f6e3b3" stroke="#b8873f" stroke-width="6"/><path id="dr" d="" fill="#8fbdf0" fill-opacity=".5"/><g id="mo"></g></g>
+<g id="jr" transform="translate(-48 0)" style="opacity:0;transition:opacity .6s"><path d="M110 208V120a90 90 0 0 1 180 0V208Z" fill="#8fbdf0" fill-opacity=".1" stroke="currentColor" stroke-opacity=".5" stroke-width="3"/><g id="dp" fill="#8fbdf0" fill-opacity=".75"></g><text x="200" y="40" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.lb.lid))}</text></g>
+<text id="dy" x="30" y="236" style="fill:var(--mut);font-size:12px;opacity:0"></text>
+<g id="ins" style="opacity:0;transition:opacity .6s"><circle cx="322" cy="110" r="66" fill="var(--bg,#fff)" stroke="currentColor" stroke-opacity=".5" stroke-width="3"/><path d="M370 158L394 182" stroke="currentColor" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+<g clip-path="url(#ic)"><g transform="translate(4 -30)"><rect x="250" y="168" width="140" height="40" fill="#f6e3b3"/><g id="iz"></g></g></g><g id="il"></g></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.tip))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  // hyphae radiating from each colony, grown by g (0..1)
+  const hy = [];
+  (function mk() {
+    const g = $('mo'); COL.forEach((p, k) => { for (let i = 0; i < 9; i++) { const a = i / 9 * 6.2832 + k, l = svgEl('line', { x1: p[0], y1: p[1], x2: p[0], y2: p[1], stroke: '#dedede', 'stroke-width': 1.6, 'stroke-linecap': 'round' }), d = svgEl('circle', { cx: p[0], cy: p[1], r: 0, fill: '#222' }); g.appendChild(l); g.appendChild(d); hy.push({ l, d, a, p, L: 20 + ((k * 7 + i * 3) % 9) }); } });
+  })();
+  function grow(f) { hy.forEach(o => { const L = o.L * f, x = o.p[0] + Math.cos(o.a) * L, y = o.p[1] + Math.sin(o.a) * L; o.l.setAttribute('x2', Math.max(132 + 3, Math.min(268 - 3, x))); o.l.setAttribute('y2', Math.max(98 + 3, Math.min(202 - 3, y))); o.d.setAttribute('cx', o.l.getAttribute('x2')); o.d.setAttribute('cy', o.l.getAttribute('y2')); o.d.setAttribute('r', f > .55 ? Math.min(2.6, (f - .55) * 8) : 0); }); }
+  function inset() {
+    const g = $('iz'); g.innerHTML = ''; $('il').innerHTML = '';
+    if (c === 'd') { const tx = svgEl('text', { x: 318, y: 150, 'text-anchor': 'middle', style: 'fill:var(--mut);font-size:12px' }); tx.textContent = t(TX.lb.none); g.appendChild(tx); return; }
+    [[262, 196, 378, 192], [262, 184, 378, 188], [270, 204, 372, 200]].forEach(a => g.appendChild(svgEl('line', { x1: a[0], y1: a[1], x2: a[2], y2: a[3], stroke: '#d9d9d9', 'stroke-width': 4, 'stroke-linecap': 'round' })));
+    [[290, 106], [318, 96], [346, 110]].forEach((h, i) => { g.appendChild(svgEl('line', { x1: h[0], y1: 192, x2: h[0], y2: h[1] + 10, stroke: '#cfcfcf', 'stroke-width': 3 })); g.appendChild(svgEl('circle', { cx: h[0], cy: h[1], r: 11, fill: '#222' })); });
+    for (let i = 0; i < 7; i++) { const s = svgEl('circle', { cx: 318, cy: 96, r: 2.6, fill: '#555', class: 'spo' }); s.style.setProperty('--dx', (-30 + i * 10) + 'px'); s.style.setProperty('--dy', (-34 - (i % 3) * 8) + 'px'); s.style.animationDelay = (i * .35) + 's'; g.appendChild(s); }
+    const il = $('il'); il.innerHTML = '';
+    [['sp', '● ', 200], ['hy', '— ', 214], ['spo', '· ', 228]].forEach(a => { const tx = svgEl('text', { x: 262, y: a[2] + 12, style: 'fill:#15204a;font-size:11px;font-weight:600' }); tx.textContent = a[1] + t(TX.lb[a[0]]); il.appendChild(tx); });
+  }
+  const msg = () => { if (step === 4) $('msg').textContent = t(TX.res[c]); else $('msg').textContent = t([TX.m0, TX.m1[c], TX.m2, TX.m3][step]); };
+  function ui() { K.steps(TX.names, step); msg(); $('act').textContent = t(step === 4 ? TX.again[c] : step === 0 ? TX.act[0][c] : TX.act[step]); $('cc').innerHTML = K.chips([['m', t(TX.cond.m)], ['d', t(TX.cond.d)]], c, 'c'); }
+  function bread() {
+    $('act').disabled = true; $('br').style.opacity = 1; if (c === 'm') $('dr').setAttribute('d', 'M140 110H260V196H140Z'); later(() => { $('act').disabled = false; step = 1; ui(); }, 900);
+  }
+  function keep() {
+    $('act').disabled = true; $('jr').style.opacity = 1; const g = $('dp'); g.innerHTML = ''; if (c === 'm') for (let i = 0; i < 12; i++) g.appendChild(svgEl('circle', { cx: 130 + ((i * 37) % 140), cy: 60 + ((i * 53) % 60), r: 2.4 }));
+    later(() => { $('act').disabled = false; step = 2; ui(); }, 1100);
+  }
+  function days() {
+    $('act').disabled = true; $('dy').style.opacity = 1; const t0 = performance.now(), D = 4800;
+    const tick = now => { const f = Math.min(1, (now - t0) / D); if (c === 'm') grow(f * f * (3 - 2 * f)); $('dy').textContent = t(TX.lb.day) + ' ' + (1 + Math.floor(f * 4.99)); if (f < 1) raf = requestAnimationFrame(tick); else { $('act').disabled = false; step = 3; ui(); } };
+    raf = requestAnimationFrame(tick);
+  }
+  function look() { $('act').disabled = true; inset(); $('ins').style.opacity = 1; later(() => { step = 4; ui(); $('act').disabled = false; }, 1800); }
+  function reset(nc) {
+    cancelAnimationFrame(raf); to.forEach(clearTimeout); to = []; c = nc; step = 0; ['br', 'jr', 'dy', 'ins'].forEach(i => { $(i).style.opacity = 0; }); $('dr').setAttribute('d', ''); grow(0); $('iz').innerHTML = ''; $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => { if (step === 4) reset(c === 'm' ? 'd' : 'm'); else [bread, keep, days, look][step](); };
+  $('cc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.c !== c) reset(b.dataset.c); });
+  grow(0); ui();
+})();
+</script></body></html>

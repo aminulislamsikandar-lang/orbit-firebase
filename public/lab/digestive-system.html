@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Digestive System 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = { title: N('Digestive System 3D', 'পাচনতন্ত্ৰ (3D)') };
+  const ST = [
+    { n: N('Mouth', 'মুখ'), i: [N('Salivary amylase: starch → sugar', 'লালটি এমাইলেজ: শ্বেতসাৰ → চেনি')], c: N('Teeth chew the food and saliva mixes in. Salivary amylase breaks starch into sugar.', 'দাঁতে খাদ্য চোবায় আৰু লালত মিহলি হয়। লালটি এমাইলেজে শ্বেতসাৰক চেনিলৈ ভাঙে।') },
+    { n: N('Food pipe', 'খাদ্যনলী'), i: [N('Peristalsis pushes food down', 'peristalsis য়ে খাদ্য তললৈ ঠেলে')], c: N('The food pipe pushes the food down to the stomach with wave-like movements (peristalsis).', 'খাদ্যনলীয়ে তৰংগৰ দৰে সংকোচন-প্ৰসাৰণেৰে (peristalsis) খাদ্য পাকস্থলীলৈ ঠেলি দিয়ে।') },
+    { n: N('Stomach', 'পাকস্থলী'), i: [N('HCl', 'HCl'), N('Pepsin', 'পেপছিন'), N('Mucus', 'শ্লেষ্মা')], c: N('The stomach adds HCl, pepsin and mucus. HCl makes the medium acidic, pepsin digests proteins and mucus protects the stomach wall.', 'পাকস্থলীত HCl, পেপছিন আৰু শ্লেষ্মা মিহলি হয়। HCl য়ে অম্লীয় পৰিবেশ কৰে, পেপছিনে প্ৰ’টিন পাচন কৰে আৰু শ্লেষ্মাই পাকস্থলীৰ বেৰ ৰক্ষা কৰে।') },
+    { n: N('Small intestine', 'ক্ষুদ্ৰান্ত্ৰ'), i: [N('Bile: fat → droplets', 'পিত্তৰস: চৰ্বি → টোপাল'), N('Trypsin, lipase', 'ট্ৰিপছিন, লাইপেজ'), N('Villi absorb', 'ভিলাইয়ে শোষণ')], c: N('Bile from the liver breaks fat into small droplets. Pancreatic trypsin and lipase digest proteins and fats; intestinal juice completes digestion. Villi absorb the digested food.', 'যকৃতৰ পিত্তৰসে চৰ্বিক সৰু টোপাললৈ ভাঙে। অগ্ন্যাশয়ৰ ট্ৰিপছিন আৰু লাইপেজে প্ৰ’টিন আৰু চৰ্বি পাচন কৰে; আন্ত্ৰিক ৰসে পাচন সম্পূৰ্ণ কৰে। ভিলাইয়ে পাচিত খাদ্য শোষণ কৰে।') },
+    { n: N('Large intestine', 'বৃহদান্ত্ৰ'), i: [N('Absorbs water', 'পানী শোষণ কৰে')], c: N('The large intestine absorbs water from the undigested food.', 'বৃহদান্ত্ৰই নপচা খাদ্যৰ পৰা পানী শোষণ কৰে।') },
+    { n: N('Anus', 'পায়ু'), i: [N('Waste leaves the body', 'বৰ্জ্য দেহৰ বাহিৰ হয়')], c: N('The waste (faeces) leaves the body through the anus.', 'বৰ্জ্য (মল) পায়ুৰে দেহৰ বাহিৰ হয়।') }
+  ];
+  const BND = [1.6, 3.8, 7, 15, 23.2, 24];
+  const stageOf = p => { const x = p * 24; for (let i = 0; i < BND.length; i++) if (x <= BND[i]) return i; return 5; };
+  const START = [0, 1.7, 4, 7.2, 15.2, 23.4].map(x => x / 24);
+  const P3 = (x, y) => new THREE.Vector3(x, y, 0);
+  const PTS = [P3(0, 3.75), P3(0, 3.1), P3(0, 2.3), P3(.05, 1.7), P3(.5, 1.2), P3(.45, .7), P3(0, .5), P3(-.4, .3), P3(-.95, -.4), P3(.95, -.65), P3(-.95, -.95), P3(.95, -1.2), P3(-.95, -1.5), P3(.95, -1.75), P3(0, -2.0),
+    P3(1.55, -2.0), P3(1.6, -.9), P3(1.4, -.05), P3(0, -.15), P3(-1.4, -.05), P3(-1.6, -.9), P3(-1.45, -2.0), P3(-.6, -2.6), P3(0, -3.0), P3(0, -3.5)];
+  let T = null, root = null, curve = null, bolus = null, grp = [[], [], [], [], [], []], tags = [], p = 0;
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 360; c.height = 72; const x = c.getContext('2d');
+    x.font = 'bold 40px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 180, 38); x.fillStyle = '#15204a'; x.fillText(text, 180, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * .2, 1); return s;
+  }
+  const mat = col => new THREE.MeshStandardMaterial({ color: col, roughness: .55, transparent: true });
+  function ell(col, x, y, sx, sy, rz) { const m = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 18), mat(col)); m.position.set(x, y, 0); m.scale.set(sx, sy, .7); m.rotation.z = rz || 0; return m; }
+  function tube(a, b, r, col) { return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(PTS.slice(a, b + 1)), 10 * (b - a), r, 10), mat(col)); }
+  function build() {
+    T.clear(); root = new THREE.Group(); T.G.add(root); grp = [[], [], [], [], [], []]; tags = [];
+    curve = new THREE.CatmullRomCurve3(PTS);
+    const add = (s, m) => { root.add(m); grp[s].push(m); };
+    add(0, ell(0xe8908f, 0, 3.75, .9, .8)); add(1, tube(1, 4, .13, 0xe0a79a));
+    add(2, ell(0xe58f7b, .35, .85, 1.35, 1.45, -.25)); add(2, tube(5, 7, .15, 0xe58f7b));
+    add(3, tube(7, 14, .13, 0xf0b27a)); add(3, ell(0x8b3a2e, -1.5, 1.4, 1.5, .9, .15)); add(3, ell(0x6bbf59, -.75, .85, .22, .3)); add(3, ell(0xd98aa0, .35, .08, 1.6, .3, .05));
+    add(4, tube(15, 22, .24, 0xb07a4f)); add(4, tube(22, 23, .22, 0xb07a4f)); add(5, tube(23, 24, .2, 0x9a6a44));
+    [[-.75, .85], [.35, .08]].forEach(a => root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([P3(a[0], a[1]), P3(-.4, .3)]), new THREE.LineBasicMaterial({ color: 0x6b7280 }))));
+    const lv = label(t(N('Liver', 'যকৃৎ')), 1.9); lv.position.set(-1.5, 1.4, .6); root.add(lv);
+    const pc = label(t(N('Pancreas', 'অগ্ন্যাশয়')), 2.1); pc.position.set(2.2, .08, .6); root.add(pc);
+    const pos = [[1.7, 3.75], [1.4, 2.3], [2.2, 1.55], [-2.2, -1.2], [2.1, -2.7], [1.5, -3.5]];
+    ST.forEach((s, i) => { const l = label(t(s.n), 2.5); l.position.set(pos[i][0], pos[i][1], .7); root.add(l); tags.push(l); });
+    bolus = new THREE.Mesh(new THREE.SphereGeometry(.2, 14, 10), new THREE.MeshBasicMaterial({ color: 0xf2c14e, depthTest: false })); bolus.renderOrder = 5; root.add(bolus);
+    $('tabs').innerHTML = K.chips(ST.map((s, i) => [i, esc(t(s.n))]), -1, 'k');
+    pose();
+  }
+  function pose() {
+    if (!root) return; const s = stageOf(p);
+    bolus.position.copy(curve.getPoint(Math.min(.9999, p))); bolus.scale.setScalar(s <= 1 ? 1.1 : s === 2 ? .95 : s === 3 ? .8 : .65); bolus.material.color.setHex(s <= 2 ? 0xf2c14e : s === 3 ? 0xd9a441 : 0x7a4b24);
+    grp.forEach((g, i) => g.forEach(m => { m.material.opacity = i === s ? 1 : .35; m.material.emissive.setHex(i === s ? 0x3a2200 : 0x000000); }));
+    tags.forEach((l, i) => { l.visible = i === s; });
+    $('cap').textContent = t(ST[s].c); $('cnts').innerHTML = ST[s].i.map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === s));
+  }
+  const P = K.player({ button: 'play', dur: 16, set(v) { p = v; pose(); } });
+  T = K.three($('cv'), { vw: 6.8, vh: 8.8, onfit: () => { if (T && !root) { build(); } }, frame(now) { if (root) root.rotation.y = K.low ? 0 : .28 * Math.sin(now / 2000); } });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { P.stop(); P.set(START[+b.dataset.k]); } });
+  T.fit(); P.set(0); P.label();
+})();
+</script>
+</body></html>

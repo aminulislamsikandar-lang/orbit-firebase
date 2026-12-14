@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Flower and Fertilisation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Flower and Fertilisation 3D', 'ফুল আৰু নিষেচন (3D)'),
+    st: [N('Parts', 'অংশ'), N('Pollination', 'পৰাগ-সংযোগ'), N('Pollen tube', 'পৰাগনলী'), N('Fertilisation', 'নিষেচন'), N('Seed and fruit', 'বীজ আৰু ফল')],
+    caps: [N('A flower has sepals, petals, stamens (male: anther + filament) and the pistil (female: stigma, style, ovary with ovules).', 'ফুলত বৃতি, দলমণ্ডল, পুংকেশৰ (পুৰুষ: পৰাগধানী + সূত্ৰ) আৰু গৰ্ভকেশৰ (স্ত্ৰী: গৰ্ভমুণ্ড, গৰ্ভদণ্ড, ডিম্বাশয়) থাকে।'),
+      N('Pollen moves from the anther to the stigma: pollination. Wind, water or animals can carry pollen from another flower (cross-pollination).', 'পৰাগ পৰাগধানীৰ পৰা গৰ্ভমুণ্ডলৈ যায়: পৰাগ-সংযোগ। বতাহ, পানী বা প্ৰাণীয়ে আন ফুলৰ পৰাগ কঢ়িয়াই আনিব পাৰে (পৰ-পৰাগ-সংযোগ)।'),
+      N('The pollen grain grows a pollen tube down through the style towards the ovule.', 'পৰাগ কণাই গৰ্ভদণ্ডৰ মাজেৰে বীজাণ্ডলৈ পৰাগনলী গঢ়ি তোলে।'),
+      N('The male gamete travels down the tube and fuses with the egg cell: fertilisation. This forms the zygote.', 'পুৰুষ গেমেটে নলীৰে নামি আহি ডিম্বাণুৰ লগত মিলি যায়: নিষেচন। ইয়াৰ ফলত জাইগোট হয়।'),
+      N('The zygote divides to form the embryo. The ovule becomes the seed and the ovary becomes the fruit; petals, sepals and other parts wither.', 'জাইগোট ভাগ হৈ ভ্ৰূণ হয়। বীজাণ্ড বীজ আৰু ডিম্বাশয় ফল হয়; পাহি, বৃতি আদি শুকাই যায়।')],
+    info: [[N('Male: stamen', 'পুৰুষ: পুংকেশৰ'), N('Female: pistil', 'স্ত্ৰী: গৰ্ভকেশৰ')], [N('Pollen: anther → stigma', 'পৰাগ: পৰাগধানী → গৰ্ভমুণ্ড')], [N('Pollen tube grows down', 'পৰাগনলী তললৈ বাঢ়ে')], [N('Male gamete + egg → zygote', 'পুৰুষ গেমেট + ডিম্বাণু → জাইগোট')], [N('Ovule → seed', 'বীজাণ্ড → বীজ'), N('Ovary → fruit', 'ডিম্বাশয় → ফল')]],
+    lb: { anther: N('Anther', 'পৰাগধানী'), fil: N('Filament', 'সূত্ৰ'), stig: N('Stigma', 'গৰ্ভমুণ্ড'), sty: N('Style', 'গৰ্ভদণ্ড'), ov: N('Ovary', 'ডিম্বাশয়'), ovu: N('Ovule', 'বীজাণ্ড'), pet: N('Petal', 'পাহি'), sep: N('Sepal', 'বৃতি'), pol: N('Pollen', 'পৰাগ'), tube: N('Pollen tube', 'পৰাগনলী'), egg: N('Egg cell', 'ডিম্বাণু'), mg: N('Male gamete', 'পুৰুষ গেমেট'), zy: N('Zygote', 'জাইগোট'), em: N('Embryo', 'ভ্ৰূণ'), seed: N('Seed', 'বীজ'), fruit: N('Fruit', 'ফল') }
+  };
+  const TS = [0, .1, .36, .6, .82];
+  const V = (x, y, z) => new THREE.Vector3(x, y, z || 0);
+  let T = null, p = 0, R = null, labs = [];
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: true, opacity: o === undefined ? 1 : o });
+  const ell = (c, x, y, z, sx, sy, sz, rx, rz, o) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.5, 20, 14), mt(c, o)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx || 0, 0, rz || 0); T.G.add(m); return m; };
+  const tube = (pts, r, c) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, r, 8), mt(c)); T.G.add(m); return m; };
+  function tag(stage, key, x, y, tx, ty) {
+    const l = label(t(TX.lb[key]), 1.9); l.position.set(x, y, 1.3); l.renderOrder = 3; T.G.add(l);
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(x + (tx > x ? .6 : -.6), y - .02, 1.2), V(tx, ty, 1.2)]), new THREE.LineBasicMaterial({ color: 0x5b667a, depthTest: false })); ln.renderOrder = 2; T.G.add(ln);
+    labs.push({ l, ln, stage });
+  }
+  function build() {
+    T.clear(); T.G.position.y = -.2; labs = []; R = { wither: [] };
+    const w = (m) => { R.wither.push({ m, sy: m.scale.y }); return m; };
+    // sepals + petals + receptacle + stem
+    R.rec = ell(0x6abf69, 0, -1.85, 0, .8, .6, .8);
+    [-1, 1].forEach(s => w(ell(0x4caf50, s * .7, -1.8, 0, .35, .95, .25, 0, s * -1.0)));
+    [[-1.15, -.1, 0, 0, .5], [1.15, -.1, 0, 0, -.5], [0, -.2, .95, -.45, 0], [0, -.2, -.95, .45, 0]].forEach(a => w(ell(0xf783ac, a[0], a[1], a[2], .55, 1.6, .25, a[3], a[4], .9)));
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 1.2, 10), mt(0x4caf50)); stem.position.set(0, -2.65, 0); T.G.add(stem);
+    // pistil
+    R.ov = ell(0x9ad27f, 0, -1.0, 0, 1.5, 1.9, 1.5, 0, 0, .65);
+    R.style = w(tube([V(0, -.55), V(0, 1.4)], .075, 0xb6e19b)); R.stig = w(ell(0xd4e157, 0, 1.5, 0, .5, .32, .5));
+    R.ovules = [[0, -.95, .15], [-.22, -1.2, .12], [.22, -1.2, .12]].map(a => { const o = new THREE.Mesh(new THREE.SphereGeometry(a[2], 14, 10), mt(0xffffff)); o.position.set(a[0], a[1], 0); T.G.add(o); return o; });
+    R.ov.material.depthWrite = false; R.ov.renderOrder = 1; R.ovules.forEach(o => { o.renderOrder = 2; });
+    R.egg = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), mt(0x7048e8)); R.egg.position.set(0, -.95, .02); T.G.add(R.egg); R.egg.renderOrder = 3;
+    R.emb = [[-.05, -.92], [.05, -.92], [-.05, -1.0], [.05, -1.0]].map(a => { const m = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), mt(0x2b8a3e)); m.position.set(a[0], a[1], .04); m.renderOrder = 3; m.visible = false; T.G.add(m); return m; });
+    // stamens
+    R.anth = [];
+    [-1, 1].forEach(s => { w(tube([V(s * .5, -1.3), V(s * .85, -.3), V(s * .95, .85)], .045, 0xe9d28a)); const a = w(ell(0xf59f00, s * .95, 1.0, 0, .34, .6, .34)); R.anth.push(a); });
+    // pollen
+    R.pol = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffc107 })); const s = i % 2 ? 1 : -1; m.userData = { s, a: V(s * (.95 + ((i * 7) % 5 - 2) * .04), 1.0 + ((i * 3) % 4 - 1.5) * .07), b: V(((i * 5) % 5 - 2) * .06, 1.55 + ((i * 3) % 3) * .03, 0), d: .1 + i * .014 }; T.G.add(m); R.pol.push(m); }
+    // pollen tube
+    const path = [V(0, 1.5), V(0, .5), V(0, -.2), V(.0, -.6), V(0, -.85)]; R.path = new THREE.CatmullRomCurve3(path);
+    R.tube = new THREE.Mesh(new THREE.TubeGeometry(R.path, 60, .035, 8), new THREE.MeshBasicMaterial({ color: 0xff8f00 })); R.tube.geometry.setDrawRange(0, 0); T.G.add(R.tube);
+    R.mg = new THREE.Mesh(new THREE.SphereGeometry(.075, 10, 8), new THREE.MeshBasicMaterial({ color: 0x1c7ed6 })); R.mg.visible = false; T.G.add(R.mg);
+    // labels
+    [['anther', 1.9, 1.25, 0, 1.0, 1.05], ['fil', 1.9, -.4, 0, .9, -.35], ['stig', -1.6, 1.7, 0, -.2, 1.52], ['sty', -1.5, .5, 0, -.05, .5], ['ov', -1.7, -1.15, 0, -.5, -1.25], ['ovu', 1.7, -1.55, 0, .2, -1.2], ['pet', -2.3, -.5, 0, -1.3, -.3], ['sep', 1.9, -2.1, 0, .9, -1.9], ['pol', 1.9, 1.7, 1, .95, 1.05], ['stig', -1.6, 1.7, 1, -.2, 1.52], ['tube', -1.5, .3, 2, -.04, .3], ['ovu', 1.6, -1.2, 2, .2, -1.0], ['egg', 1.6, -.6, 3, .05, -.93], ['mg', -1.5, .0, 3, -.04, 0], ['em', 1.6, -.6, 4, .0, -.95], ['seed', 1.8, -1.35, 4, .15, -1.0], ['fruit', -1.7, -1.1, 4, -.6, -1.3]].forEach(a => tag(a[3], a[0], a[1], a[2], a[4], a[5]));
+    $('sub').innerHTML = K.chips(TX.st.map((x, i) => [i, esc(t(x))]), -1, 's'); pose();
+  }
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  function pose() {
+    if (!R) return;
+    R.pol.forEach(m => { const u = m.userData, f = sm((p - u.d) / .2); const mid = V((u.a.x + u.b.x) / 2, 1.95, 0); const q = u.a.clone().multiplyScalar((1 - f) * (1 - f)).add(mid.clone().multiplyScalar(2 * f * (1 - f))).add(u.b.clone().multiplyScalar(f * f)); m.position.copy(q); m.visible = p < .82; });
+    const tp = clamp((p - .36) / .24); R.tube.geometry.setDrawRange(0, Math.floor(tp * 60) * 8 * 6);
+    const gp = clamp((p - .6) / .14); R.mg.visible = gp > 0 && gp < 1; if (R.mg.visible) R.mg.position.copy(R.path.getPoint(gp));
+    const fused = p >= .74, zyg = p >= .74 && p < .8, emb = p >= .8;
+    R.egg.visible = !emb; R.egg.material.color.setHex(fused ? 0x2b8a3e : 0x7048e8); R.egg.scale.setScalar(fused ? 1.7 : 1); R.emb.forEach(m => { m.visible = emb; });
+    const s = sm((p - .84) / .14), wi = sm((p - .82) / .16);
+    R.ov.scale.set(1.5 * (1 + .35 * s), 1.9 * (1 + .3 * s), 1.5 * (1 + .35 * s)); R.ov.material.color.setHex(s > .3 ? 0xf59f00 : 0x9ad27f);
+    R.ov.material.opacity = .65 - .3 * s; R.tube.visible = wi < .3; R.ovules[0].scale.setScalar(1 + .7 * s); R.ovules[0].material.color.setHex(s > .3 ? 0x8b5a2b : 0xffffff); R.ovules[1].scale.setScalar(Math.max(.001, 1 - s)); R.ovules[2].scale.setScalar(Math.max(.001, 1 - s));
+    R.wither.forEach(o => { o.m.material.opacity = (o.m.material.userData.o0 = o.m.material.userData.o0 || o.m.material.opacity) * (1 - wi); o.m.scale.y = o.sy * (1 - .35 * wi); o.m.visible = wi < .98; });
+    let ph = 0; TS.forEach((x, i) => { if (p >= x) ph = i; });
+    labs.forEach(o => { o.l.visible = o.ln.visible = o.stage === ph; });
+    $('cap').textContent = t(TX.caps[ph]); $('cnts').innerHTML = TX.info[ph].map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    document.querySelectorAll('#sub button').forEach((b, i) => b.setAttribute('aria-pressed', i === ph));
+  }
+  const P = K.player({ button: 'play', dur: 16, set(v) { p = v; pose(); } });
+  T = K.three($('cv'), { vw: 6.0, vh: 7.4, onfit: () => { if (T && !R) build(); }, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 2400); } });
+  $('sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { P.stop(); P.set(Math.min(.995, TS[+b.dataset.s] + .01)); } });
+  T.fit(); P.set(0); P.label();
+})();
+</script>
+</body></html>

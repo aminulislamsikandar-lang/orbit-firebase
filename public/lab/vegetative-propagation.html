@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Vegetative Propagation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const PL = [
+    { n: N('Bryophyllum leaf', 'ব্ৰায়’ফাইলাম পাত'), take: N('Take a Bryophyllum leaf', 'এখন ব্ৰায়’ফাইলাম পাত লোৱা'), put: N('Place it on moist soil', 'তিতা মাটিত ৰাখা'), res: N('Buds in the notches of the leaf grow into tiny new plants (plantlets) that can be planted separately.', 'পাতৰ খাঁজবোৰত থকা কলিবোৰ সৰু সৰু নতুন গছ (প্লেণ্টলেট) হিচাপে গজে, যিবোৰ বেলেগকৈ ৰোপণ কৰিব পাৰি।'), lbs: [N('Notches (buds)', 'খাঁজ (কলি)'), N('Plantlets', 'সৰু গছ')] },
+    { n: N('Potato', 'আলু'), take: N('Take a potato with eyes', 'চকু থকা এটা আলু লোৱা'), put: N('Place it on moist soil', 'তিতা মাটিত ৰাখা'), res: N('The buds (eyes) of the potato sprout into new shoots and roots, so each piece with an eye can grow into a new plant.', 'আলুৰ কলি (চকু)বোৰৰ পৰা নতুন কাণ্ড আৰু মূল গজে, গতিকে চকু থকা প্ৰতিটো টুকুৰাই নতুন গছ হ’ব পাৰে।'), lbs: [N('Eye (bud)', 'চকু (কলি)'), N('Shoot', 'কাণ্ড'), N('Root', 'মূল')] },
+    { n: N('Stem cutting', 'কাণ্ডৰ কটিং'), take: N('Cut a stem piece with a node', 'গাঁঠি থকা কাণ্ডৰ টুকুৰা কাটা'), put: N('Put it in a glass of water', 'পানীৰ গিলাছত থোৱা'), res: N('A stem cutting with a node grows roots in water or moist soil and then a new shoot. Rose, sugarcane and money plant are grown like this.', 'গাঁঠি থকা কাণ্ডৰ টুকুৰাই পানী বা তিতা মাটিত মূল গজায় আৰু নতুন কাণ্ড হয়। গোলাপ, কুঁহিয়াৰ আৰু মানি প্লাণ্ট এইদৰে লগোৱা হয়।'), lbs: [N('Node', 'গাঁঠি'), N('Roots', 'মূল'), N('New shoot', 'নতুন কাণ্ড')] }
+  ];
+  const TX = {
+    title: N('Virtual Lab: Vegetative Propagation', 'ভাৰ্চুৱেল লেব: কায়িক প্ৰজনন'),
+    names: [N('Take', 'লোৱা'), N('Place', 'ৰখা'), N('Wait', 'অপেক্ষা'), N('Result', 'ফল')],
+    wait: N('Wait for a few days', 'কেইদিনমান অপেক্ষা কৰা'), next: N('Try the next plant', 'পিছৰ গছ চেষ্টা কৰা'),
+    m0: N('Choose a plant above and take the part used for propagation.', 'ওপৰৰ পৰা এজোপা গছ বাছি প্ৰজননৰ বাবে ব্যৱহাৰ হোৱা অংশটো লোৱা।'),
+    m1: N('Put it in the right place and keep it moist.', 'ঠিক ঠাইত থৈ তিতা কৰি ৰাখা।'),
+    m2: N('Wait for a few days and watch what grows.', 'কেইদিনমান অপেক্ষা কৰি কি গজে লক্ষ্য কৰা।'),
+    info: [N('No seeds needed', 'বীজৰ প্ৰয়োজন নাই'), N('New plant is like the parent', 'নতুন গছ অভিভাৱকৰ দৰে')], day: N('Day', 'দিন'),
+    tip: N('Tip: keep the soil or water fresh and moist, and keep the plant in light shade while it takes root.', 'পৰামৰ্শ: মাটি বা পানী সতেজ আৰু তিতা ৰাখা, শিপা নধৰালৈকে গছজোপা পাতল ছাঁত ৰাখা।')
+  };
+  let step = 0, k = 0, raf = 0, to = [];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="pc"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}">
+<line x1="0" y1="250" x2="400" y2="250" stroke="var(--ln)" stroke-width="2"/>
+<g id="env"></g><g id="part" style="opacity:0;transition:opacity .6s"></g><g id="grow"></g><g id="lb"></g>
+<text id="dy" x="30" y="30" style="fill:var(--mut);font-size:12px;opacity:0"></text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.tip))}</p>`;
+  const later = (f, ms) => { to.push(setTimeout(f, ms)); };
+  const E = (n, a) => svgEl(n, a);
+  const leaf = (x, y, s, rot) => { const g = E('g', { transform: `translate(${x},${y}) rotate(${rot || 0}) scale(${Math.max(.001, s)})` }); g.appendChild(E('ellipse', { cx: -7, cy: 0, rx: 8, ry: 4, fill: '#4caf50', transform: 'rotate(-25)' })); g.appendChild(E('ellipse', { cx: 7, cy: 0, rx: 8, ry: 4, fill: '#4caf50', transform: 'rotate(25)' })); return g; };
+  function env(show) {
+    const g = $('env'); g.innerHTML = '';
+    if (k < 2) { g.appendChild(E('rect', { x: 70, y: 208, width: 260, height: 40, rx: 6, fill: '#7a4b24', 'fill-opacity': .85 })); for (let i = 0; i < 12; i++) g.appendChild(E('circle', { cx: 85 + (i * 47) % 235, cy: 220 + (i * 13) % 22, r: 2, fill: '#5a3a1d' })); }
+    else { g.appendChild(E('path', { d: 'M150 150H250L242 246H158Z', fill: '#8fbdf0', 'fill-opacity': .35, stroke: 'currentColor', 'stroke-opacity': .5, 'stroke-width': 3 })); g.appendChild(E('path', { d: 'M150 150H250', stroke: 'currentColor', 'stroke-opacity': .5, 'stroke-width': 3 })); }
+    g.style.opacity = show ? 1 : 0; g.style.transition = 'opacity .6s';
+  }
+  function partDraw() {
+    const g = $('part'); g.innerHTML = '';
+    if (k === 0) { g.appendChild(E('ellipse', { cx: 200, cy: 196, rx: 72, ry: 16, fill: '#4caf50', stroke: '#2f7d32', 'stroke-width': 2 })); [-52, -26, 0, 26, 52].forEach(x => g.appendChild(E('circle', { cx: 200 + x, cy: 181 + Math.abs(x) * .04, r: 3.2, fill: '#2f7d32' }))); }
+    else if (k === 1) { g.appendChild(E('ellipse', { cx: 200, cy: 198, rx: 54, ry: 30, fill: '#b88a50', stroke: '#8a6a35', 'stroke-width': 2 })); [[-26, -12], [10, -18], [30, 2], [-8, 6]].forEach(a => g.appendChild(E('circle', { cx: 200 + a[0], cy: 198 + a[1], r: 3.4, fill: '#5a3b1d' }))); }
+    else { g.appendChild(E('line', { x1: 200, y1: 80, x2: 200, y2: 232, stroke: '#7bb661', 'stroke-width': 7, 'stroke-linecap': 'round' })); [112, 196].forEach(y => g.appendChild(E('circle', { cx: 200, cy: y, r: 5.5, fill: '#4a8f3a' }))); }
+  }
+  function draw(f) {
+    const g = $('grow'); g.innerHTML = ''; if (f <= 0) return;
+    if (k === 0) [-52, -26, 0, 26, 52].forEach((x, i) => { const px = 200 + x, py = 181, h = (30 + (i % 2) * 8) * f; g.appendChild(E('line', { x1: px, y1: py, x2: px, y2: py - h, stroke: '#3f8f3a', 'stroke-width': 2.5, 'stroke-linecap': 'round' })); g.appendChild(leaf(px, py - h, f)); for (let r = -1; r <= 1; r += 2) g.appendChild(E('path', { d: `M${px} ${200} q${r * 4} ${10 * f} ${r * 9} ${18 * f}`, stroke: '#e9dfbf', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' })); });
+    else if (k === 1) { [[-26, -12], [10, -18], [30, 2]].forEach((a, i) => { const px = 200 + a[0], py = 198 + a[1], h = (46 + i * 8) * f; g.appendChild(E('path', { d: `M${px} ${py} q${i % 2 ? 8 : -8} ${-h * .5} 0 ${-h}`, stroke: '#3f8f3a', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' })); g.appendChild(leaf(px, py - h, f)); }); [-24, -4, 18, 36].forEach(x => g.appendChild(E('path', { d: `M${200 + x} 226 q${x < 0 ? -6 : 6} ${14 * f} ${x < 0 ? -10 : 10} ${26 * f}`, stroke: '#e9dfbf', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }))); }
+    else { const rf = Math.min(1, f * 1.6), sf = Math.max(0, (f - .5) / .5); [-1, 0, 1].forEach(r => g.appendChild(E('path', { d: `M200 196 q${r * 10} ${18 * rf} ${r * 22} ${34 * rf}`, stroke: '#e9dfbf', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }))); [-1, 1].forEach(r => g.appendChild(E('path', { d: `M200 112 q${r * 12} ${-8 * sf} ${r * 24} ${-6 * sf}`, stroke: '#3f8f3a', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }))); g.appendChild(leaf(200, 80 - 22 * sf, sf)); g.appendChild(E('line', { x1: 200, y1: 80, x2: 200, y2: 80 - 22 * sf, stroke: '#3f8f3a', 'stroke-width': 4, 'stroke-linecap': 'round' })); }
+  }
+  function labels(on) {
+    const g = $('lb'); g.innerHTML = ''; if (!on) return; const L = PL[k].lbs;
+    const pos = k === 0 ? [[28, 160, 150, 181], [300, 120, 252, 160]] : k === 1 ? [[28, 140, 172, 186], [300, 120, 236, 160], [300, 245, 238, 245]] : [[272, 120, 206, 112], [272, 232, 210, 220], [272, 70, 206, 70]];
+    L.forEach((l, i) => { const p = pos[i]; const tx = E('text', { x: p[0], y: p[1], style: 'fill:#15204a;font-size:11px;font-weight:600' }); tx.textContent = t(l); g.appendChild(tx); g.appendChild(E('line', { x1: p[0] < 200 ? p[0] + 70 : p[0] - 4, y1: p[1] - 4, x2: p[2], y2: p[3], stroke: 'currentColor', 'stroke-opacity': .4 })); });
+  }
+  const msg = () => { if (step === 3) $('msg').textContent = t(PL[k].res); else $('msg').textContent = t([TX.m0, TX.m1, TX.m2][step]); };
+  function ui() { K.steps(TX.names, step); msg(); $('act').textContent = t(step === 3 ? TX.next : [PL[k].take, PL[k].put, TX.wait][step]); $('pc').innerHTML = K.chips(PL.map((x, i) => [i, esc(t(x.n))]), k, 'k'); }
+  function take() { $('act').disabled = true; $('part').style.opacity = 1; later(() => { $('act').disabled = false; step = 1; ui(); }, 800); }
+  function put() { $('act').disabled = true; env(true); later(() => { $('act').disabled = false; step = 2; ui(); }, 900); }
+  function wait() {
+    $('act').disabled = true; $('dy').style.opacity = 1; const t0 = performance.now(), D = 4800;
+    const tick = now => { const f = Math.min(1, (now - t0) / D), e = f * f * (3 - 2 * f); draw(e); $('dy').textContent = t(TX.day) + ' ' + (1 + Math.floor(f * 6.99)); if (f < 1) raf = requestAnimationFrame(tick); else { labels(true); $('act').disabled = false; step = 3; ui(); } };
+    raf = requestAnimationFrame(tick);
+  }
+  function reset(nk) {
+    cancelAnimationFrame(raf); to.forEach(clearTimeout); to = []; k = nk; step = 0; $('env').innerHTML = ''; $('part').style.opacity = 0; $('grow').innerHTML = ''; $('lb').innerHTML = ''; $('dy').style.opacity = 0; partDraw(); $('act').disabled = false; ui();
+  }
+  $('act').onclick = () => { if (step === 3) reset((k + 1) % 3); else [take, put, wait][step](); };
+  $('pc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.k !== k) reset(+b.dataset.k); });
+  partDraw(); ui();
+})();
+</script></body></html>

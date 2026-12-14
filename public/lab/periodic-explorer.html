@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Periodic Table Explorer 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div id="pt" style="display:grid;grid-template-columns:20px repeat(8,minmax(0,1fr));gap:4px;margin:4px 0"></div>
+<div class="mut" id="kl" style="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="opts"></div>
+<p class="cap" id="cap"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const E = ['H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'];
+  const NM = [N('Hydrogen', 'হাইড্ৰ’জেন'), N('Helium', 'হিলিয়াম'), N('Lithium', 'লিথিয়াম'), N('Beryllium', 'বেৰিলিয়াম'), N('Boron', 'বৰন'), N('Carbon', 'কাৰ্বন'), N('Nitrogen', 'নাইট্ৰ’জেন'), N('Oxygen', 'অক্সিজেন'), N('Fluorine', 'ফ্লুৰিন'),
+    N('Neon', 'নিঅন'), N('Sodium', 'ছডিয়াম'), N('Magnesium', 'মেগনেছিয়াম'), N('Aluminium', 'এলুমিনিয়াম'), N('Silicon', 'ছিলিকন'), N('Phosphorus', 'ফছফৰাছ'), N('Sulphur', 'ছালফাৰ'), N('Chlorine', 'ক্ল’ৰিন'), N('Argon', 'আৰ্গন')];
+  const TX = {
+    title: N('Periodic Table Explorer 3D', 'পৰ্যাবৃত্ত তালিকা (3D)'),
+    zl: N('Atomic number', 'পাৰমাণৱিক সংখ্যা'), cl: N('Electrons in shells', 'ইলেক্ট্ৰনীয় বিন্যাস'), pl: N('Period', 'পৰ্যায়'), gl: N('Group', 'বৰ্গ'), vl: N('Valence e⁻', 'যোজক e⁻'), yl: N('Valency', 'যোজ্যতা'),
+    kinds: [N('Metal', 'ধাতু'), N('Metalloid', 'অৰ্ধধাতু'), N('Non-metal', 'অধাতু'), N('Noble gas', 'সম্ভ্ৰান্ত গেছ')],
+    add: N('+ Electron', '+ ইলেক্ট্ৰন'), rem: N('− Electron', '− ইলেক্ট্ৰন'), spin: N('Auto-spin', 'নিজে নিজে ঘূৰক')
+  };
+  const KC = ['#378ADD', '#BA7517', '#639922', '#7F77DD'], GR = ['1', '2', '13', '14', '15', '16', '17', '18'];
+  const kind = z => [3, 4, 11, 12, 13].indexOf(z) >= 0 ? 0 : [5, 14].indexOf(z) >= 0 ? 1 : [2, 10, 18].indexOf(z) >= 0 ? 3 : 2;
+  const cfg = z => { let e = z; const a = []; [2, 8, 8].forEach(c => { const n = Math.min(e, c); if (n > 0) a.push(n); e -= n; }); return a; };
+  const pos = {}; pos[1] = [1, 1]; pos[2] = [1, 8]; for (let z = 3; z <= 10; z++) pos[z] = [2, z - 2]; for (let z = 11; z <= 18; z++) pos[z] = [3, z - 10];
+  const S = { z: 11, spin: !K.low, rx: 0.9 };
+  let T = null, root = null, el = [], dragging = false;
+  $('ttl').textContent = t(TX.title);
+
+  function grid() {
+    let h = '<span></span>' + GR.map(g => '<span class="mut" style="text-align:center;font-size:11px">' + g + '</span>').join('');
+    for (let r = 1; r <= 3; r++) {
+      h += '<span class="mut" style="font-size:11px;display:flex;align-items:center;justify-content:center">' + r + '</span>';
+      for (let c = 1; c <= 8; c++) {
+        let z = 0; for (const k in pos) if (pos[k][0] === r && pos[k][1] === c) z = +k;
+        h += z ? '<button class="chip" data-z="' + z + '" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0;min-width:0;line-height:1.1;border-left:3px solid ' + KC[kind(z)] + '"><small style="display:block;font-size:10px;opacity:.7">' + z + '</small>' + E[z - 1] + '</button>' : '<span></span>';
+      }
+    }
+    $('pt').innerHTML = h;
+    $('kl').innerHTML = TX.kinds.map((k, i) => '<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + KC[i] + ';vertical-align:-1px"></span> ' + esc(t(k)) + '</span>').join('');
+  }
+  function info() {
+    const z = S.z, c = cfg(z), p = c.length, full = z === 2 || c[p - 1] === 8, v = z === 2 ? 2 : c[p - 1];
+    const grp = z === 1 ? 1 : z === 2 ? 18 : (v <= 2 ? v : 10 + v), val = full ? 0 : (v <= 4 ? v : 8 - v);
+    document.querySelectorAll('#pt button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.z === z));
+    const ct = (l, x) => '<span class="ct ok">' + esc(t(l)) + ': ' + x + '</span>';
+    $('cnts').innerHTML = ct(NM[z - 1], E[z - 1]) + ct(TX.zl, z) + ct(TX.cl, c.join(', ')) + ct(TX.pl, p) + ct(TX.gl, grp) + ct(TX.vl, v) + ct(TX.yl, val);
+    const en = E[z - 1] + ': ' + z + ' electrons fill the shells as ' + c.join(', ') + '. ' + p + ' shell(s) → Period ' + p + '. ' + v + ' valence electron(s) → Group ' + grp + ', valency ' + val + '.';
+    const as = E[z - 1] + ': ' + z + 'টা ইলেক্ট্ৰন কক্ষত ' + c.join(', ') + ' হিচাপে থাকে। ' + p + 'টা কক্ষ → পৰ্যায় ' + p + '। ' + v + 'টা যোজক ইলেক্ট্ৰন → বৰ্গ ' + grp + ', যোজ্যতা ' + val + '।';
+    $('cap').textContent = t(N(en, as));
+    $('opts').innerHTML = '<button class="chip" data-o="rem">' + esc(t(TX.rem)) + '</button><button class="chip" data-o="add">' + esc(t(TX.add)) + '</button><button class="chip" data-o="spin" aria-pressed="' + S.spin + '">' + esc(t(TX.spin)) + '</button>';
+  }
+  const R = [.95, 1.7, 2.45];
+  function build() {
+    T.clear(); el = []; root = new THREE.Group(); T.G.add(root);
+    const c = cfg(S.z), nuc = new THREE.Mesh(new THREE.SphereGeometry(.36, 24, 18), new THREE.MeshStandardMaterial({ color: 0xd9534f, roughness: .4 })); root.add(nuc);
+    const eg = new THREE.SphereGeometry(.13, 14, 10), inner = new THREE.MeshStandardMaterial({ color: 0x8a94a6, roughness: .4 }), outer = new THREE.MeshStandardMaterial({ color: 0x2d7ff9, roughness: .3 });
+    c.forEach((n, i) => {
+      const pts = []; for (let k = 0; k <= 64; k++) pts.push(new THREE.Vector3(R[i] * Math.cos(k / 64 * 6.2832), R[i] * Math.sin(k / 64 * 6.2832), 0));
+      root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x9aa3b2 })));
+      for (let k = 0; k < n; k++) {
+        const last = i === c.length - 1 && k === n - 1, m = new THREE.Mesh(eg, i === c.length - 1 ? outer : inner); if (last) m.scale.setScalar(1.5);
+        m.userData = { r: R[i], a: 6.2832 * k / n + i * .6, w: [1.1, .75, .55][i] }; root.add(m); el.push(m);
+      }
+    });
+    root.rotation.x = S.rx;
+  }
+  T = K.three($('cv'), {
+    vw: 6.6, vh: 5.6,
+    onfit: () => { if (T && !root) { build(); info(); } },
+    frame(now, dt) {
+      if (!root) return;
+      el.forEach(m => { const u = m.userData; u.a += dt * u.w; m.position.set(u.r * Math.cos(u.a), u.r * Math.sin(u.a), 0); });
+      if (S.spin && !dragging) root.rotation.y = .5 * Math.sin(now / 2200);
+    }
+  });
+  const cv = $('cv'); let lx = 0, ly = 0; cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } });
+  cv.addEventListener('pointermove', e => { if (!dragging || !root) return; root.rotation.y += (e.clientX - lx) * .012; root.rotation.x += (e.clientY - ly) * .012; lx = e.clientX; ly = e.clientY; S.rx = root.rotation.x; });
+  const up = () => { dragging = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const set = z => { S.z = Math.max(1, Math.min(18, z)); build(); info(); };
+  $('pt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.z); });
+  $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const o = b.dataset.o; if (o === 'add') set(S.z + 1); else if (o === 'rem') set(S.z - 1); else { S.spin = !S.spin; info(); } });
+  grid(); T.fit();
+})();
+</script>
+</body></html>

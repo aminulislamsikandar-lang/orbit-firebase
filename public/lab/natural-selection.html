@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Natural Selection</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Beetles, Crows and Evolution', 'ভাৰ্চুৱেল লেব: গোবৰুৱা পোক, কাউৰী আৰু ক্ৰমবিকাশ'),
+    tabs: [N('Natural selection', 'প্ৰাকৃতিক নিৰ্বাচন'), N('Genetic drift', 'জিনীয় প্ৰৱাহ'), N('Acquired traits', 'অৰ্জিত বৈশিষ্ট্য')],
+    eat: N('Crows eat the beetles they can see', 'কাউৰীয়ে দেখা পোৱা পোকবোৰ খায়'), mult: N('Survivors have babies', 'বাকী থকাবোৰে বাচ্চা জন্ম দিয়ে'), again: N('Start again', 'আকৌ আৰম্ভ কৰা'),
+    ns0: N('A population of red beetles lives on green bushes. By chance, one beetle is born green. Crows can easily see red beetles on green leaves.', 'সেউজীয়া জোপোহাত ৰঙা গোবৰুৱা পোকৰ এটা জনসংখ্যা আছে। সুযোগক্ৰমে এটা পোক সেউজীয়া হৈ জন্মিল। সেউজীয়া পাতত ৰঙা পোক কাউৰীয়ে সহজে দেখা পায়।'),
+    ns1: N('Crows eat many red beetles but rarely see the green ones.', 'কাউৰীয়ে বহুতো ৰঙা পোক খায় কিন্তু সেউজীয়াবোৰ কমকৈ দেখা পায়।'),
+    ns2: N('The survivors reproduce, and their babies have the same colour as their parents. The green share has grown.', 'বাকী থকাবোৰে বংশবৃদ্ধি কৰে আৰু বাচ্চাবোৰৰ ৰং পিতৃ-মাতৃৰ দৰেই। সেউজীয়াৰ অনুপাত বাঢ়িল।'),
+    nsr: N('After a few generations most beetles are green. The variation that helps survival was naturally selected.', 'কেইটামান পুৰুষৰ পাছত অধিকাংশ পোক সেউজীয়া হ’ল। জীয়াই থাকিবলৈ সহায় কৰা পৰিৱৰ্তনটো প্ৰাকৃতিকভাৱে নিৰ্বাচিত হ’ল।'),
+    st: [N('Red beetles and one blue beetle (a chance variation) live on the bushes. The blue colour gives no advantage.', 'ৰঙা পোকবোৰৰ লগতে এটা নীলা পোক (সুযোগজনিত পৰিৱৰ্তন) জোপোহাত থাকে। নীলা ৰঙে কোনো সুবিধা নিদিয়ে।'), N('An elephant steps on the bushes and kills most beetles. The survivors are mostly blue, by pure chance.', 'এটা হাতীয়ে জোপোহাত খোজ দি বেছিভাগ পোক মাৰি পেলায়। বাকী থকাবোৰ নিছক সুযোগত বেছিভাগ নীলা।'), N('The survivors reproduce.', 'বাকী থকাবোৰে বংশবৃদ্ধি কৰে।')],
+    str: N('Now most beetles are blue, but not because blue is better. An accidental change in gene frequency in a small population is genetic drift.', 'এতিয়া বেছিভাগ পোক নীলা, কিন্তু নীলা ভাল বাবে নহয়। সৰু জনসংখ্যাত জীনৰ অনুপাতৰ আকস্মিক সলনিয়েই জিনীয় প্ৰৱাহ।'),
+    ac: [N('A population of beetles feeds well and has normal weight. Each beetle’s DNA has a gene for body weight.', 'গোবৰুৱা পোকৰ জনসংখ্যাই ভালদৰে খাদ্য পাই স্বাভাৱিক ওজন বজাই ৰাখে। প্ৰতিটো পোকৰ DNA ত ওজনৰ বাবে এটা জীন থাকে।'), N('The bushes get diseased, so the beetles get poor food and become light. Their weight gene (DNA) does not change.', 'জোপোহাত ৰোগ লাগে, গতিকে পোকবোৰে বেয়া খাদ্য পাই পাতল হৈ পৰে। সিহঁতৰ ওজনৰ জীন (DNA) সলনি নহয়।'), N('Food recovers. The babies are born with normal weight again.', 'খাদ্য ঘূৰি আহে। বাচ্চাবোৰ আকৌ স্বাভাৱিক ওজনৰ হৈ জন্মে।')],
+    acr: N('A trait gained in a lifetime (low weight) does not change the DNA of the germ cells, so it is not passed to the next generation. Only germ-cell changes are inherited.', 'জীৱনকালত লাভ কৰা বৈশিষ্ট্য (কম ওজন)ই জনন কোষৰ DNA সলনি নকৰে, গতিকে ই পৰৱৰ্তী প্ৰজন্মলৈ নাযায়। কেৱল জনন কোষৰ পৰিৱৰ্তনহে উত্তৰাধিকাৰ সূত্ৰে পোৱা যায়।'),
+    lg: { r: N('red', 'ৰঙা'), g: N('green', 'সেউজীয়া'), b: N('blue', 'নীলা'), gen: N('Generation', 'প্ৰজন্ম'), pct: N('green beetles', 'সেউজীয়া পোক'), dna: N('DNA: weight gene unchanged', 'DNA: ওজনৰ জীন অপৰিৱৰ্তিত'), crow: N('Crow', 'কাউৰী'), ele: N('Elephant', 'হাতী') }
+  };
+  let tab = 0, step = 0, S = null;
+  $('app').innerHTML = `<style>@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi .5s both}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p><button class="btn" id="act" style="width:100%"></button>`;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const COL = { r: '#e03131', g: '#40c057', b: '#339af0' };
+  function bush(g) { g.appendChild(E('ellipse', { cx: 200, cy: 118, rx: 170, ry: 78, fill: '#cfe8c4', stroke: '#8fc47e', 'stroke-width': 2 })); for (let i = 0; i < 14; i++) g.appendChild(E('ellipse', { cx: 60 + (i * 53) % 280, cy: 70 + (i * 37) % 100, rx: 14, ry: 7, fill: '#9ad27f', 'fill-opacity': .6, transform: `rotate(${(i * 41) % 90 - 45} ${60 + (i * 53) % 280} ${70 + (i * 37) % 100})` })); }
+  function beetle(g, i, col, s) { const x = 82 + (i % 9) * 29, y = 78 + Math.floor(i / 9) * 26, e = E('g', { transform: `translate(${x},${y}) scale(${s || 1})`, class: 'fi' }); e.appendChild(E('ellipse', { cx: 0, cy: 0, rx: 9, ry: 6, fill: COL[col], stroke: '#00000044' })); e.appendChild(E('line', { x1: 0, y1: -6, x2: 0, y2: 6, stroke: '#00000044' })); e.appendChild(E('circle', { cx: 10, cy: 0, r: 3, fill: '#222' })); g.appendChild(e); }
+  function crow(g, x, y) { const e = E('g', { transform: `translate(${x},${y})`, class: 'fi' }); e.appendChild(E('ellipse', { cx: 0, cy: 0, rx: 22, ry: 12, fill: '#222' })); e.appendChild(E('circle', { cx: -22, cy: -8, r: 8, fill: '#222' })); e.appendChild(E('path', { d: 'M-30 -8L-42 -5L-30 -3Z', fill: '#f08c00' })); e.appendChild(E('path', { d: 'M20 0L38 6L20 8Z', fill: '#222' })); g.appendChild(e); tx(g, t(TX.lg.crow), x, y + 26, { style: 'font-size:10px;fill:var(--mut)' }); }
+  function chart(g, hist) { const x0 = 90, y0 = 262, w = 30, mh = 36; tx(g, t(TX.lg.pct) + ' %', 50, 230, { style: 'font-size:9px;fill:var(--mut)' }); hist.forEach((v, i) => { const h = mh * v / 100; g.appendChild(E('rect', { x: x0 + i * (w + 8), y: y0 - h, width: w, height: Math.max(1, h), fill: COL.g, rx: 2 })); tx(g, Math.round(v) + '', x0 + i * (w + 8) + w / 2, y0 - h - 3, { style: 'font-size:9px' }); }); }
+  function list(r, g2, b2) { const a = []; for (let i = 0; i < r; i++) a.push('r'); for (let i = 0; i < g2; i++) a.push('g'); for (let i = 0; i < b2; i++) a.push('b'); return a.slice(0, 36); }
+  function init() { step = 0; if (tab === 0) S = { r: 19, g: 1, gen: 0, hist: [5], phase: 'eat' }; else if (tab === 1) S = { r: 20, b: 1 }; else S = { w: 1 }; }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; let msg = '', act = '', cn = '';
+    if (tab === 0) {
+      bush(g); list(S.r, S.g, 0).forEach((c, i) => beetle(g, i, c)); chart(g, S.hist);
+      if (S.phase === 'mult' && S.gen >= 0 && S.justAte) crow(g, 345, 40);
+      const done = S.gen >= 4 && S.phase === 'eat'; act = done ? t(TX.again) : t(S.phase === 'eat' ? TX.eat : TX.mult);
+      msg = done ? t(TX.nsr) : S.gen === 0 && S.phase === 'eat' ? t(TX.ns0) : S.phase === 'mult' ? t(TX.ns1) : t(TX.ns2);
+      cn = `<span class="ct ok">${esc(t(TX.lg.gen))} ${S.gen}</span><span class="ct ok">${esc(t(TX.lg.r))} ${S.r}</span><span class="ct ok">${esc(t(TX.lg.g))} ${S.g}</span>`;
+    } else if (tab === 1) {
+      bush(g); list(S.r, 0, S.b).forEach((c, i) => beetle(g, i, c)); if (step === 1) { g.appendChild(E('ellipse', { cx: 330, cy: 215, rx: 40, ry: 22, fill: '#868e96', class: 'fi' })); tx(g, t(TX.lg.ele), 330, 250, { style: 'font-size:10px;fill:var(--mut)' }); }
+      msg = step === 0 ? t(TX.st[0]) : step === 1 ? t(TX.st[1]) : step === 2 ? t(TX.st[2]) : t(TX.str); act = step >= 3 ? t(TX.again) : step === 0 ? t(TX.lg.ele) + ' →' : t(TX.mult);
+      cn = `<span class="ct ok">${esc(t(TX.lg.r))} ${S.r}</span><span class="ct ok">${esc(t(TX.lg.b))} ${S.b}</span>`;
+    } else {
+      bush(g); const sc = step === 1 ? .6 : 1; for (let i = 0; i < 18; i++) beetle(g, i, 'r', sc * (step === 1 && i > 12 ? 1 : 1)); g.appendChild(E('rect', { x: 130, y: 208, width: 140, height: 34, rx: 8, fill: '#e7f5ff', stroke: '#74c0fc', class: 'fi' })); tx(g, '🧬 ' + t(TX.lg.dna), 200, 230, { style: 'font-size:12px;font-weight:600' });
+      msg = step === 0 ? t(TX.ac[0]) : step === 1 ? t(TX.ac[1]) : step === 2 ? t(TX.ac[2]) : t(TX.acr); act = step >= 3 ? t(TX.again) : step === 0 ? t(TX.ac[1]).split('.')[0] : t(TX.ac[2]).split('.')[0]; if (step === 3) { for (let i = 0; i < 6; i++) beetle(g, i + 12, 'r', 1); }
+    }
+    $('msg').textContent = msg; $('act').textContent = act; $('cnts').innerHTML = cn; $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  function go() {
+    if (tab === 0) {
+      if (S.gen >= 4 && S.phase === 'eat') { init(); return render(); }
+      if (S.phase === 'eat') { S.r = Math.round(S.r * .35); S.g = Math.round(S.g * .9); S.phase = 'mult'; S.justAte = true; }
+      else { let r = S.r * 3, g = S.g * 3; if (r + g > 36) { const k = 36 / (r + g); r = Math.round(r * k); g = Math.round(g * k); } S.r = r; S.g = g; S.gen++; S.phase = 'eat'; S.justAte = false; S.hist.push(100 * S.g / (S.r + S.g)); }
+    } else if (tab === 1) {
+      if (step >= 2) { init(); return render(); }
+      if (step === 0) { S.r = 2; S.b = 3; } else if (step === 1) { S.r = 6; S.b = 30; }
+      step++; if (step === 2) step = 2; if (step === 2) { /* survivors reproduce */ } 
+    } else { if (step >= 3) { init(); return render(); } step++; }
+    render();
+  }
+  $('act').onclick = () => { if (tab === 1 && step === 1) { step = 2; S.r = 6; S.b = 30; render(); return; } if (tab === 1 && step === 2) { step = 3; render(); return; } go(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.t !== tab) { tab = +b.dataset.t; init(); render(); } });
+  init(); render();
+})();
+</script></body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Mendel's Pea Crosses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N("Virtual Lab: Mendel's Pea Crosses", 'ভাৰ্চুৱেল লেব: মেণ্ডেলৰ মটৰ সংকৰণ'),
+    tabs: [N('Monohybrid cross', 'একসংকৰ ক্ৰছ'), N('Dihybrid cross', 'দ্বিসংকৰ ক্ৰছ')],
+    names: [N('Parents', 'অভিভাৱক'), N('F1', 'F1'), N('Gametes', 'গেমেট'), N('F2', 'F2'), N('Ratio', 'অনুপাত')],
+    act: [N('Cross the parents', 'অভিভাৱক দুজনক সংকৰ কৰা'), N('Let the F1 plants self-pollinate', 'F1 গছবোৰক স্ব-পৰাগ-সংযোগ কৰিবলৈ দিয়া'), N('Fill in the squares', 'বৰ্গবোৰ পূৰণ কৰা'), N('Show the plants', 'ফল দেখুৱাওক')],
+    again: { m: N('Try the dihybrid cross', 'দ্বিসংকৰ ক্ৰছ চেষ্টা কৰা'), d: N('Try the monohybrid cross', 'একসংকৰ ক্ৰছ চেষ্টা কৰা') },
+    m: [N('Take a pure tall pea plant (TT) and a pure dwarf pea plant (tt). Each parent gives one gamete: T or t.', 'বিশুদ্ধ ওখ মটৰ গছ (TT) আৰু বিশুদ্ধ চুটি গছ (tt) লোৱা। প্ৰতিজন অভিভাৱকে এটা গেমেট দিয়ে: T বা t।'),
+      N('All F1 plants are tall (Tt). Tallness is dominant and dwarfness is recessive. Now let the F1 plants self-pollinate.', 'F1 ৰ সকলো গছ ওখ (Tt)। ওখ হোৱা প্ৰভাৱী আৰু চুটি হোৱা প্ৰচ্ছন্ন। এতিয়া F1 গছবোৰক স্ব-পৰাগ-সংযোগ কৰিবলৈ দিয়া।'),
+      N('Each F1 plant makes two kinds of gametes: T and t. Put them on the sides of the Punnett square.', 'প্ৰতিজোপা F1 গছে দুবিধ গেমেট তৈয়াৰ কৰে: T আৰু t। সিহঁতক পানেট বৰ্গৰ কাষত ৰাখা।'),
+      N('Combine the gametes in each square to get the F2 genotypes.', 'প্ৰতিটো বৰ্গত গেমেট মিলাই F2 ৰ জিনোটাইপ উলিওৱা।')],
+    d: [N('Take round yellow seeds (RRYY) and wrinkled green seeds (rryy).', 'গোল হালধীয়া বীজ (RRYY) আৰু কোচ খোৱা সেউজীয়া বীজ (rryy) লোৱা।'),
+      N('All F1 seeds are round and yellow (RrYy): round and yellow are dominant. Now let the F1 plants self-pollinate.', 'F1 ৰ সকলো বীজ গোল আৰু হালধীয়া (RrYy): গোল আৰু হালধীয়া প্ৰভাৱী। এতিয়া F1 গছবোৰক স্ব-পৰাগ-সংযোগ কৰিবলৈ দিয়া।'),
+      N('Each F1 plant makes four kinds of gametes: RY, Ry, rY and ry. Put them on the sides of the square.', 'প্ৰতিজোপা F1 গছে চাৰিবিধ গেমেট তৈয়াৰ কৰে: RY, Ry, rY আৰু ry। বৰ্গৰ কাষত ৰাখা।'),
+      N('Combine the gametes to fill all 16 squares.', 'সকলো ১৬টা বৰ্গ পূৰণ কৰিবলৈ গেমেটবোৰ মিলাই লোৱা।')],
+    res: { m: N('F2 has 3 tall : 1 dwarf plants (genotypes TT : Tt : tt = 1 : 2 : 1). The dwarf trait that vanished in F1 reappears in F2, so it is recessive.', 'F2 ত ৩ ওখ : ১ চুটি গছ (জিনোটাইপ TT : Tt : tt = ১ : ২ : ১)। F1 ত নোহোৱা হোৱা চুটি বৈশিষ্ট্য F2 ত আকৌ ওলাল, গতিকে ই প্ৰচ্ছন্ন।'), d: N('F2 shows round yellow : round green : wrinkled yellow : wrinkled green in the ratio 9 : 3 : 3 : 1. The new combinations (round green, wrinkled yellow) show that seed shape and colour are inherited independently.', 'F2 ত গোল হালধীয়া : গোল সেউজীয়া : কোচ খোৱা হালধীয়া : কোচ খোৱা সেউজীয়া = ৯ : ৩ : ৩ : ১। নতুন সংমিশ্ৰণবোৰে (গোল সেউজীয়া, কোচ খোৱা হালধীয়া) দেখুৱায় যে বীজৰ আকাৰ আৰু ৰং স্বতন্ত্ৰভাৱে উত্তৰাধিকাৰসূত্ৰে পোৱা যায়।') },
+    lg: { tall: N('Tall', 'ওখ'), dwarf: N('Dwarf', 'চুটি'), ry: N('round yellow', 'গোল হালধীয়া'), rg: N('round green', 'গোল সেউজীয়া'), wy: N('wrinkled yellow', 'কোচ খোৱা হালধীয়া'), wg: N('wrinkled green', 'কোচ খোৱা সেউজীয়া'), key: N('T = tall (dominant), t = dwarf (recessive)', 'T = ওখ (প্ৰভাৱী), t = চুটি (প্ৰচ্ছন্ন)'), keyd: N('R = round, r = wrinkled, Y = yellow, y = green (R and Y dominant)', 'R = গোল, r = কোচ খোৱা, Y = হালধীয়া, y = সেউজীয়া (R আৰু Y প্ৰভাৱী)') }
+  };
+  let step = 0, tab = 'm', to = [];
+  $('app').innerHTML = `<style>@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi .5s both}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><line x1="0" y1="250" x2="400" y2="250" stroke="var(--ln)" stroke-width="2"/><g id="sc"></g></svg></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button><p class="safe" id="key"></p>`;
+  const E = (n, a) => svgEl(n, a);
+  const txt = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  function plant(g, x, yb, h, sc, col) {
+    const p = E('g', { transform: `translate(${x},${yb}) scale(${sc})`, class: 'fi' }); p.appendChild(E('line', { x1: 0, y1: 0, x2: 0, y2: -h, stroke: col || '#3f8f3a', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+    for (let i = 1; i <= 3; i++) { const y = -h * i / 4; p.appendChild(E('ellipse', { cx: -10, cy: y, rx: 10, ry: 4.5, fill: '#4caf50', transform: `rotate(-25 -10 ${y})` })); p.appendChild(E('ellipse', { cx: 10, cy: y - 8, rx: 10, ry: 4.5, fill: '#4caf50', transform: `rotate(25 10 ${y - 8})` })); }
+    p.appendChild(E('circle', { cx: 0, cy: -h - 4, r: 6, fill: '#f783ac' })); g.appendChild(p);
+  }
+  function seed(g, cx, cy, r, round, yellow) {
+    const col = yellow ? '#f2c94c' : '#7bc67e', e = E('g', { class: 'fi' });
+    if (round) e.appendChild(E('circle', { cx, cy, r, fill: col, stroke: '#00000033', 'stroke-width': 1 }));
+    else { let d = ''; for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.2832, rr = r * (1 + .13 * Math.sin(a * 6)); d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1); } e.appendChild(E('path', { d: d + 'Z', fill: col, stroke: '#00000044', 'stroke-width': 1 })); for (let i = 0; i < 3; i++) e.appendChild(E('path', { d: `M${cx - r * .5} ${cy - r * .3 + i * r * .3}q${r * .25} ${-r * .12} ${r * .5} 0t${r * .5} 0`, fill: 'none', stroke: '#00000033' })); }
+    g.appendChild(e);
+  }
+  const GM = ['RY', 'Ry', 'rY', 'ry'];
+  const geno = (a, b) => a[0] === b[0] ? '' : '';
+  function dgen(rowG, colG) { const r = [rowG[0], colG[0]].sort((x, y) => x < y ? -1 : 1).reverse().join(''), y = [rowG[1], colG[1]].sort((x, y) => x < y ? -1 : 1).reverse().join(''); return r + y; }
+  const dph = gt => ({ round: /R/.test(gt), yellow: /Y/.test(gt) });
+  function monoScene(g) {
+    const ground = 222;
+    if (step === 0) { plant(g, 95, ground, 100, 1); plant(g, 305, ground, 50, 1); txt(g, '×', 200, 150, { style: 'font-size:34px;fill:var(--mut)' }); txt(g, t(TX.lg.tall) + ' (TT)', 95, 242, { style: 'font-size:12px;fill:var(--mut)' }); txt(g, t(TX.lg.dwarf) + ' (tt)', 305, 242, { style: 'font-size:12px;fill:var(--mut)' });
+      [[95, 78, 'T', '#228be6'], [305, 128, 't', '#f08c00']].forEach(a => { g.appendChild(E('circle', { cx: a[0], cy: a[1], r: 12, fill: a[3], class: 'fi' })); txt(g, a[2], a[0], a[1] + 5, { style: 'font-size:15px;font-weight:700;fill:#fff' }); }); }
+    else if (step === 1) { [160, 200, 240].forEach(x => { plant(g, x, ground, 100, 1); txt(g, 'Tt', x, 242, { style: 'font-size:13px;font-weight:600' }); }); plant(g, 44, ground, 100, .5); plant(g, 356, ground, 50, .5); txt(g, 'TT', 44, 242, { style: 'font-size:11px;fill:var(--mut)' }); txt(g, 'tt', 356, 242, { style: 'font-size:11px;fill:var(--mut)' }); txt(g, 'F1: ' + t(TX.lg.tall), 200, 36, { style: 'font-size:14px;font-weight:600' }); }
+    else {
+      txt(g, 'F1: Tt × Tt', 200, 30, { style: 'font-size:14px;font-weight:600' });
+      const x0 = 150, y0 = 78, c = 56; ['T', 't'].forEach((a, i) => { txt(g, a, x0 + c / 2 + c * i, y0 - 10, { style: 'font-size:18px;font-weight:700;fill:' + (a === 'T' ? '#228be6' : '#f08c00') }); txt(g, a, x0 - 14, y0 + c / 2 + c * i + 6, { style: 'font-size:18px;font-weight:700;fill:' + (a === 'T' ? '#228be6' : '#f08c00') }); });
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+        const gt = ['T', 't'][j] > ['T', 't'][i] ? ['T', 't'][i] + ['T', 't'][j] : ['T', 't'][j] + ['T', 't'][i], tall = /T/.test(gt), cx = x0 + c * j, cy = y0 + c * i;
+        g.appendChild(E('rect', { x: cx, y: cy, width: c, height: c, fill: step >= 3 ? (tall ? '#d3f0c9' : '#ffe3bf') : 'none', stroke: 'currentColor', 'stroke-opacity': .5, 'stroke-width': 2 }));
+        if (step === 3) txt(g, gt, cx + c / 2, cy + c / 2 + 7, { style: 'font-size:20px;font-weight:700', class: 'fi' });
+        if (step === 4) { plant(g, cx + c / 2, cy + c - 10, tall ? 30 : 15, .85); txt(g, gt, cx + c - 12, cy + 12, { style: 'font-size:10px;font-weight:600' }); }
+      }
+    }
+  }
+  function diScene(g) {
+    if (step === 0) { seed(g, 110, 130, 38, true, true); seed(g, 290, 130, 38, false, false); txt(g, '×', 200, 140, { style: 'font-size:34px;fill:var(--mut)' }); txt(g, t(TX.lg.ry) + ' (RRYY)', 110, 200, { style: 'font-size:12px;fill:var(--mut)' }); txt(g, t(TX.lg.wg) + ' (rryy)', 290, 200, { style: 'font-size:12px;fill:var(--mut)' }); }
+    else if (step === 1) { [160, 200, 240].forEach(x => { seed(g, x, 130, 26, true, true); txt(g, 'RrYy', x, 182, { style: 'font-size:12px;font-weight:600' }); }); seed(g, 44, 130, 18, true, true); seed(g, 356, 130, 18, false, false); txt(g, 'F1: ' + t(TX.lg.ry), 200, 60, { style: 'font-size:14px;font-weight:600' }); }
+    else {
+      const x0 = 128, y0 = 66, c = 44; GM.forEach((a, i) => { txt(g, a, x0 + c / 2 + c * i, y0 - 8, { style: 'font-size:13px;font-weight:700;fill:#228be6' }); txt(g, a, x0 - 18, y0 + c / 2 + c * i + 5, { style: 'font-size:13px;font-weight:700;fill:#228be6' }); });
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+        const gt = dgen(GM[i], GM[j]), ph = dph(gt), cx = x0 + c * j, cy = y0 + c * i;
+        g.appendChild(E('rect', { x: cx, y: cy, width: c, height: c, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .45, 'stroke-width': 1.5 }));
+        if (step === 3) txt(g, gt, cx + c / 2, cy + c / 2 + 4, { style: 'font-size:11px;font-weight:600', class: 'fi' });
+        if (step === 4) seed(g, cx + c / 2, cy + c / 2, 15, ph.round, ph.yellow);
+      }
+    }
+  }
+  function counts() {
+    if (step < 4) { $('cnts').innerHTML = ''; return; }
+    if (tab === 'm') $('cnts').innerHTML = '<span class="ct ok">' + esc(t(TX.lg.tall)) + ' 3 : ' + esc(t(TX.lg.dwarf)) + ' 1</span><span class="ct ok">TT : Tt : tt = 1 : 2 : 1</span>';
+    else { const c = { ry: 0, rg: 0, wy: 0, wg: 0 }; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const p = dph(dgen(GM[i], GM[j])); c[(p.round ? 'r' : 'w') + (p.yellow ? 'y' : 'g')]++; } $('cnts').innerHTML = ['ry', 'rg', 'wy', 'wg'].map(k => '<span class="ct ok">' + c[k] + ' ' + esc(t(TX.lg[k])) + '</span>').join(''); }
+  }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; (tab === 'm' ? monoScene : diScene)(g);
+    K.steps(TX.names, step); $('msg').textContent = step === 4 ? t(TX.res[tab]) : t(TX[tab][step]); counts();
+    $('act').textContent = step === 4 ? t(TX.again[tab]) : t(TX.act[step]); $('key').textContent = t(tab === 'm' ? TX.lg.key : TX.lg.keyd);
+    $('tc').innerHTML = K.chips([['m', t(TX.tabs[0])], ['d', t(TX.tabs[1])]], tab, 't');
+  }
+  $('act').onclick = () => { if (step === 4) { tab = tab === 'm' ? 'd' : 'm'; step = 0; } else step++; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.t !== tab) { tab = b.dataset.t; step = 0; render(); } });
+  render();
+})();
+</script></body></html>

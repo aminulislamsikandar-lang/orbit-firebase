@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rainwater Harvesting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const TX = {
+    title: N('Virtual Lab: Rainwater Harvesting and the Water Table', 'ভাৰ্চুৱেল লেব: বৰষুণৰ পানী সংৰক্ষণ আৰু ভূ-গৰ্ভস্থ পানী'),
+    modes: [N('No harvesting', 'সংৰক্ষণ নোহোৱাকৈ'), N('With harvesting pit', 'সংৰক্ষণ গাঁতৰ সৈতে')], yr: N('Years', 'বছৰ'), wt: N('Water table depth', 'ভূ-গৰ্ভস্থ পানীৰ গভীৰতা'), well: N('Well / tube well', 'কুঁৱা / নলকূপ'), pit: N('Recharge pit', 'পুনৰ্ভৰণ গাঁত'), roof: N('Roof', 'চাল'), run: N('Runoff wasted', 'বৈ যোৱা পানী'), soil: N('Soil', 'মাটি'), gw: N('Groundwater', 'ভূ-গৰ্ভস্থ পানী'),
+    ms: [N('Without harvesting, most rainwater runs off into drains and rivers. We keep pumping groundwater, so the water table falls and wells and tube wells go dry.', 'সংৰক্ষণ নোহোৱাকৈ বেছিভাগ বৰষুণৰ পানী নলা আৰু নৈলৈ বৈ যায়। আমি ভূ-গৰ্ভস্থ পানী তুলি থাকোঁ, গতিকে পানীৰ স্তৰ নামি যায় আৰু কুঁৱা-নলকূপ শুকাই।'), N('With rainwater harvesting, roof water is led through a pipe into a pit and seeps into the ground. This recharges groundwater, so the water table rises and wells stay full. Traditional structures like check dams, ponds and johads work the same way.', 'বৰষুণৰ পানী সংৰক্ষণ কৰিলে চালৰ পানী নলীৰে গাঁতলৈ গৈ মাটিত সোমায়। ইয়ে ভূ-গৰ্ভস্থ পানী পুনৰ্ভৰণ কৰে, গতিকে পানীৰ স্তৰ উঠে আৰু কুঁৱা ভৰি থাকে। চেক ডেম, পুখুৰী, জোহাদৰ দৰে পৰম্পৰাগত গঠনবোৰেও একেদৰে কাম কৰে।')]
+  };
+  let mode = 0, yrs = 0;
+  $('app').innerHTML = `<style>@keyframes rn{from{transform:translateY(-20px);opacity:0}30%{opacity:1}to{transform:translateY(40px);opacity:0}}.rn{animation:rn 1s linear infinite}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div style="padding:2px 8px"><label style="font-size:13px">${esc(t(TX.yr))} = <b id="yv"></b></label><input id="sl" type="range" min="0" max="10" step="1" value="0" style="width:100%"></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const depth = mode === 0 ? 8 + yrs * 1.4 : Math.max(3, 8 - yrs * .5), wy = 120 + depth * 5.5;
+    g.appendChild(E('rect', { x: 0, y: 100, width: 400, height: 170, fill: '#c9a46b' })); g.appendChild(E('rect', { x: 0, y: wy, width: 400, height: 270 - wy, fill: '#74c0fc', 'fill-opacity': .75 })); tx(g, t(TX.gw), 340, wy + 18, { style: 'font-size:11px;font-weight:700;fill:#1864ab' }); tx(g, t(TX.soil), 340, 116, { style: 'font-size:10px;fill:#5a3b1d' });
+    ln(g, 0, 100, 400, 100, '#5a3b1d', 3); ln(g, 8, wy, 392, wy, '#1c7ed6', 2, true);
+    g.appendChild(E('polygon', { points: '60,60 110,30 160,60', fill: '#e03131' })); g.appendChild(E('rect', { x: 70, y: 60, width: 80, height: 40, fill: '#ffe8cc', stroke: '#868e96' })); tx(g, t(TX.roof), 110, 24, { style: 'font-size:10px;fill:var(--mut)' });
+    for (let i = 0; i < 9; i++) { const x = 30 + i * 40; ln(g, x, 6 + (i % 3) * 6, x - 5, 28 + (i % 3) * 6, '#339af0', 2).setAttribute('class', 'rn'); }
+    // pipe and pit or runoff
+    if (mode === 1) { g.appendChild(E('path', { d: 'M150 70H176V130', fill: 'none', stroke: '#868e96', 'stroke-width': 5 })); g.appendChild(E('rect', { x: 160, y: 130, width: 42, height: 56, fill: '#a5d8ff', stroke: '#1c7ed6', 'stroke-width': 2 })); for (let k = 0; k < 6; k++) ln(g, 181, 188 + k * 8, 181, wy < 188 + k * 8 + 6 ? wy : 196 + k * 8, '#1c7ed6', 1.4, true); tx(g, t(TX.pit), 181, 124, { style: 'font-size:10px;font-weight:700' }); }
+    else { ln(g, 150, 98, 300, 98, '#1c7ed6', 3); tx(g, t(TX.run) + ' →', 250, 90, { style: 'font-size:10px;fill:#e03131;font-weight:700' }); }
+    // well
+    g.appendChild(E('rect', { x: 260, y: 100, width: 36, height: wy - 100 + 24, fill: 'none', stroke: '#495057', 'stroke-width': 3 })); g.appendChild(E('rect', { x: 262, y: Math.min(wy, 258) - 0, width: 32, height: Math.max(0, 262 - wy), fill: '#4dabf7' })); tx(g, t(TX.well), 278, 94, { style: 'font-size:10px;font-weight:700' });
+    ln(g, 90, 210, 90, wy, '#1c7ed6', 1.5); tx(g, f(depth) + ' m', 90, 204, { style: 'font-size:11px;font-weight:700;fill:#1864ab' }); ln(g, 84, 100, 96, 100, '#1c7ed6', 1.5);
+    $('cnts').innerHTML = `<span class="ct ${mode === 0 && depth > 14 ? 'bad' : 'ok'}">${esc(t(TX.wt))}: ${f(depth)} m</span><span class="ct ok">${esc(t(TX.modes[mode]))}</span>`;
+    $('yv').textContent = yrs; $('msg').textContent = t(TX.ms[mode]); $('tc').innerHTML = K.chips(TX.modes.map((x, i) => [i, t(x)]), mode, 't');
+  }
+  const f = v => (Math.round(v * 10) / 10).toString();
+  $('sl').oninput = e => { yrs = +e.target.value; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = +b.dataset.t; render(); } });
+  render();
+})();
+</script></body></html>

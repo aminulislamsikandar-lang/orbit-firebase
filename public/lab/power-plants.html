@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Power Plants and Energy Sources</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+
+  const TX = {
+    title: N('Power Plants and Energy Sources', 'বিদ্যুৎ কেন্দ্ৰ আৰু শক্তিৰ উৎস'),
+    tabs: [N('Thermal', 'তাপ'), N('Hydro', 'জল'), N('Wind', 'বতাহ'), N('Solar cell', 'সৌৰ কোষ'), N('Bio-gas', 'জৈৱ গেছ')],
+    chain: [[['⛏️', N('Coal / oil burns', 'কয়লা / তেল জ্বলে')], ['♨️', N('Water becomes steam', 'পানী বাষ্প হয়')], ['🌀', N('Steam turns turbine', 'বাষ্পই টাৰবাইন ঘূৰায়')], ['⚡', N('Generator: electricity', 'জেনেৰেটৰ: বিদ্যুৎ')]],
+      [['🌊', N('Water stored at height (PE)', 'ওখত জমা পানী (PE)')], ['⬇️', N('Water falls (KE)', 'পানী পৰে (KE)')], ['🌀', N('Turbine turns', 'টাৰবাইন ঘূৰে')], ['⚡', N('Generator: electricity', 'জেনেৰেটৰ: বিদ্যুৎ')]],
+      [['💨', N('Wind (KE)', 'বতাহ (KE)')], ['🌀', N('Blades turn', 'ব্লেড ঘূৰে')], ['⚙️', N('Turbine + generator', 'টাৰবাইন + জেনেৰেটৰ')], ['⚡', N('Electricity', 'বিদ্যুৎ')]],
+      [['☀️', N('Sunlight', 'সূৰ্যৰ পোহৰ')], [ '🔆', N('Silicon cell absorbs light', 'চিলিকন কোষে পোহৰ শোষে')], ['🔋', N('Direct electricity (0.5–1 V)', 'পোনপটীয়াকৈ বিদ্যুৎ (০.৫–১ V)')], ['📡', N('Satellites, calculators, lights', 'উপগ্ৰহ, কেলকুলেটৰ, পোহৰ')]],
+      [['🐄', N('Cow dung + water', 'গোবৰ + পানী')], ['🧫', N('Digester: no oxygen, microbes act', 'ডাইজেষ্টাৰ: অক্সিজেন নাই, জীৱাণুৱে কাম কৰে')], ['🔥', N('Methane (≈75%)', 'মিথেন (প্ৰায় ৭৫%)')], ['🌱', N('Cooking + manure slurry', 'ৰন্ধন + সাৰ')]]],
+    pros: [[N('Fossil fuels: non-renewable, cause pollution and global warming', 'জীৱাশ্ম ইন্ধন: অনবীকৰণযোগ্য, প্ৰদূষণ আৰু উষ্ণায়ন'), N('Built near coal / oil fields', 'কয়লা / তেলৰ ওচৰত স্থাপন')], [N('Renewable', 'নৱীকৰণযোগ্য'), N('Dams submerge land and displace people', 'বান্ধে মাটি জুৰিয়াই আৰু মানুহক উচ্ছেদ কৰে')], [N('Renewable, no pollution', 'নৱীকৰণযোগ্য, প্ৰদূষণ নাই'), N('Needs wind above 15 km/h, high set-up cost', '১৫ km/h ৰ ওপৰত বতাহ লাগে, ব্যয় বেছি')], [N('No moving parts, long life', 'লৰচৰ কৰা অংশ নাই, দীৰ্ঘ জীৱন'), N('Costly silicon; works only in sunlight', 'ব্যয়বহুল চিলিকন; পোহৰতহে কাম কৰে')], [N('Renewable, smokeless, manure as by-product', 'নৱীকৰণযোগ্য, ধোঁৱাহীন, সাৰ উপজাত'), N('Needs a plant and regular dung supply', 'প্লাণ্ট আৰু নিয়মীয়া গোবৰ লাগে')]],
+    sl: [null, N('Dam height', 'বান্ধৰ উচ্চতা'), N('Wind speed (km/h)', 'বতাহৰ বেগ (km/h)'), N('Number of cells in panel', 'পেনেলত কোষৰ সংখ্যা'), null], out: N('Output', 'উৎপাদন')
+  };
+  let tab = 0, v = [0, 60, 20, 6, 0], ph = 0, iv = 0;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div id="slw" style="padding:2px 8px"><label style="font-size:13px"><span id="sll"></span> = <b id="slv"></b></label><input id="sl" type="range" style="width:100%"></div>
+<div class="chips" id="cnts"></div><div class="chips" id="pc"></div>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const ch = TX.chain[tab], n = ch.length, bw = 78, gap = (360 - n * bw) / (n - 1);
+    ch.forEach((c, i) => { const x = 20 + i * (bw + gap), act = i === ph % n; g.appendChild(E('rect', { x, y: 70, width: bw, height: 96, rx: 12, fill: act ? '#fff3bf' : '#f1f3f5', stroke: act ? '#f08c00' : '#ced4da', 'stroke-width': act ? 3 : 1.5 })); tx(g, c[0], x + bw / 2, 108, { style: 'font-size:30px' }); const words = t(c[1]).split(' '), lines = []; let cur = ''; words.forEach(w => { if ((cur + ' ' + w).trim().length > 11) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); lines.push(cur); lines.slice(0, 4).forEach((l, j) => tx(g, l, x + bw / 2, 130 + j * 11, { style: 'font-size:9px;font-weight:600' }));
+      if (i < n - 1) { g.appendChild(E('polygon', { points: `${x + bw + 4},118 ${x + bw + gap - 4},118 ${x + bw + gap - 4 - 6},112 `, fill: 'none' })); g.appendChild(E('path', { d: `M${x + bw + 3} 118h${gap - 8}m-6 -5l6 5l-6 5`, fill: 'none', stroke: i < ph % n ? '#2f9e44' : '#adb5bd', 'stroke-width': 3, 'stroke-linecap': 'round' })); } });
+    // output
+    let pw = 0, txt = '';
+    if (tab === 0) { pw = 100; txt = ''; } else if (tab === 1) { pw = v[1]; txt = ''; } else if (tab === 2) { pw = v[2] >= 15 ? Math.min(100, (v[2] - 10) * 4) : 0; txt = v[2] < 15 ? t(N('Wind is below 15 km/h: no power', 'বতাহ ১৫ km/h তকৈ কম: বিদ্যুৎ নাই')) : ''; } else if (tab === 3) { pw = v[3] * 1; txt = f2(v[3] * .6, 1) + ' V · ' + f2(v[3] * .7, 1) + ' W'; } else { pw = 55; }
+    g.appendChild(E('rect', { x: 40, y: 200, width: 320, height: 16, rx: 8, fill: '#e9ecef' })); g.appendChild(E('rect', { x: 40, y: 200, width: 3.2 * Math.min(100, pw * (tab === 3 ? 100 / 12 : 1)), height: 16, rx: 8, fill: '#51cf66' })); tx(g, t(TX.out) + (txt ? ': ' + txt : ''), 200, 238, { style: 'font-size:12px;font-weight:700' });
+    const sl = $('sl'), s = TX.sl[tab]; $('slw').style.display = s ? '' : 'none';
+    if (s) { $('sll').textContent = t(s); sl.min = tab === 1 ? 10 : tab === 2 ? 0 : 1; sl.max = tab === 1 ? 100 : tab === 2 ? 40 : 12; sl.step = 1; sl.value = v[tab]; $('slv').textContent = v[tab]; }
+    $('cnts').innerHTML = `<span class="ct ok">${esc(t(TX.pros[tab][0]))}</span><span class="ct ${tab === 0 ? 'bad' : 'ok'}">${esc(t(TX.pros[tab][1]))}</span>`; $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  $('sl').oninput = e => { v[tab] = +e.target.value; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = +b.dataset.t; ph = 0; render(); } });
+  iv = setInterval(() => { ph++; render(); }, 1100); render();
+})();
+</script></body></html>

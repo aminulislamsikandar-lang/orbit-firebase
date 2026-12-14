@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Series and Parallel Circuits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+  const zig = (g, x, y, w, c) => { let d = `M${x} ${y}`; const n = 6, s = w / (n + 1); d += `L${x + s * .5} ${y}`; for (let i = 0; i < n; i++) d += `L${x + s * (i + 1)} ${y + (i % 2 ? 8 : -8)}`; d += `L${x + w} ${y}`; g.appendChild(E('path', { d, fill: 'none', stroke: c || 'currentColor', 'stroke-width': 2.4, 'stroke-linejoin': 'round' })); };
+  const meter = (g, x, y, ch, c) => { g.appendChild(E('circle', { cx: x, cy: y, r: 13, fill: 'var(--bg,#fff)', stroke: c, 'stroke-width': 2.4 })); tx(g, ch, x, y + 5, { style: `font-size:14px;font-weight:700;fill:${c}` }); };
+
+  const TX = {
+    title: N('Virtual Lab: Resistors in Series and Parallel', 'ভাৰ্চুৱেল লেব: শ্ৰেণী আৰু সমান্তৰাল ৰোধক'),
+    tabs: [N('Series', 'শ্ৰেণী'), N('Parallel', 'সমান্তৰাল')], bat: N('Battery 6 V', 'বেটাৰী ৬ V'), eq: N('Equivalent resistance', 'তুল্য ৰোধ'), cur: N('Total current', 'মুঠ প্ৰবাহ'), pw: N('Total power', 'মুঠ ক্ষমতা'),
+    ms: [N('In series the same current flows through every resistor and the potential differences add up. Rs = R1 + R2 + R3, so the equivalent resistance is larger than any single resistor. If one resistor breaks, the whole circuit stops.', 'শ্ৰেণীত প্ৰতিটো ৰোধকৰ মাজেদি একে প্ৰবাহ বয় আৰু বিভৱ প্ৰভেদবোৰ যোগ হয়। Rs = R1 + R2 + R3, গতিকে তুল্য ৰোধ যিকোনো এটা ৰোধকতকৈ বেছি। এটা ৰোধক নষ্ট হ’লে গোটেই বৰ্তনী বন্ধ হয়।'), N('In parallel every resistor has the same potential difference and the currents add up. 1/Rp = 1/R1 + 1/R2 + 1/R3, so the equivalent resistance is smaller than the smallest resistor. Home appliances are connected in parallel.', 'সমান্তৰালত প্ৰতিটো ৰোধকৰ বিভৱ প্ৰভেদ একে আৰু প্ৰবাহবোৰ যোগ হয়। 1/Rp = 1/R1 + 1/R2 + 1/R3, গতিকে তুল্য ৰোধ আটাইতকৈ সৰু ৰোধকতকৈও সৰু। ঘৰৰ বৈদ্যুতিক সঁজুলিবোৰ সমান্তৰালে লগোৱা হয়।')]
+  };
+  let tab = 0, Rs = [4, 6, 12], n = 3, off = -1;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div class="chips" id="rc"></div><div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const V = 6, act = Rs.map((r, i) => i < n ? r : null); let eq, I, rows = [];
+    const on = i => i < n && i !== off;
+    if (tab === 0) { eq = Rs.slice(0, n).reduce((a, b) => a + b, 0); I = V / eq; Rs.slice(0, n).forEach((r, i) => rows.push({ r, i: I, v: I * r })); }
+    else { const g2 = Rs.slice(0, n).filter((r, i) => i !== off).reduce((a, r) => a + 1 / r, 0); eq = 1 / g2; I = V * g2; Rs.slice(0, n).forEach((r, i) => rows.push({ r, i: i === off ? 0 : V / r, v: i === off ? 0 : V })); }
+    // draw circuit
+    const x0 = 36, x1 = 364, y0 = 40, y1 = 220;
+    const W = (d) => g.appendChild(E('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 }));
+    W(`M${x0} ${y0}V${y1}`); W(`M${x0} ${y1}H${x1}`); W(`M${x1} ${y1}V${y0}`); W(`M${x0} ${y0}H${x1}`);
+    [0, 1].forEach(i => { ln(g, x0 - 10, 110 + i * 14, x0 + 10, 110 + i * 14, '#222', 3); ln(g, x0 - 5, 117 + i * 14, x0 + 5, 117 + i * 14, '#222', 5); }); tx(g, t(TX.bat), x0 + 4, 90, { style: 'font-size:9px;fill:var(--mut)', 'text-anchor': 'start' });
+    if (tab === 0) {
+      const seg = (x1 - x0 - 40) / n; Rs.slice(0, n).forEach((r, i) => { const xs = x0 + 40 + i * seg; g.appendChild(E('rect', { x: xs - 2, y: y0 - 4, width: seg - 6, height: 8, fill: 'var(--bg,#fff)' })); zig(g, xs + 4, y0, seg - 16, '#1c7ed6'); tx(g, 'R' + (i + 1) + ' = ' + r + ' Ω', xs + seg / 2 - 4, y0 - 14, { style: 'font-size:10px;font-weight:700' }); tx(g, f2(rows[i].v, 1) + ' V', xs + seg / 2 - 4, y0 + 24, { style: 'font-size:10px;fill:#1c7ed6' }); });
+      tx(g, f2(I, 2) + ' A', 200, 150, { style: 'font-size:20px;font-weight:700;fill:#e8590c' }); ln(g, 160, 160, 240, 160, '#e8590c', 2.4);
+    } else {
+      ln(g, 90, y0, 90, y1, 'currentColor', 2); ln(g, 300, y0, 300, y1, 'currentColor', 2); const gap = (y1 - y0) / (n + 1);
+      Rs.slice(0, n).forEach((r, i) => { const y = y0 + gap * (i + 1), lit = i !== off; ln(g, 90, y, 120, y, 'currentColor', 2); ln(g, 270, y, 300, y, 'currentColor', 2); zig(g, 120, y, 150, lit ? '#1c7ed6' : '#adb5bd'); tx(g, 'R' + (i + 1) + ' = ' + r + ' Ω', 195, y - 14, { style: 'font-size:10px;font-weight:700' }); tx(g, lit ? f2(rows[i].i, 2) + ' A' : '0 A', 330, y + 4, { style: 'font-size:11px;font-weight:700;fill:#e8590c', 'text-anchor': 'start' }); if (!lit) { ln(g, 150, y - 10, 240, y + 10, '#e03131', 2); } });
+    }
+    $('cnts').innerHTML = `<span class="ct ok">${esc(t(TX.eq))} = ${f2(eq, 2)} Ω</span><span class="ct ok">${esc(t(TX.cur))} = ${f2(I, 2)} A</span><span class="ct ok">${esc(t(TX.pw))} = ${f2(V * I, 1)} W</span>`;
+    $('rc').innerHTML = Rs.slice(0, n).map((r, i) => `<span class="chips" style="display:inline-flex;gap:4px">${[2, 4, 6, 12].map(v => `<button class="chip" data-i="${i}" data-v="${v}" aria-pressed="${r === v}">R${i + 1}=${v}</button>`).join('')}</span>`).join('') + `<button class="chip" data-n="1">${n === 3 ? '− R3' : '+ R3'}</button>` + (tab === 1 ? `<button class="chip" data-o="1" aria-pressed="${off >= 0}">${off >= 0 ? 'R' + (off + 1) + ' ✗' : '✗ R' + n}</button>` : '');
+    $('msg').textContent = t(TX.ms[tab]); $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  $('app').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.t !== undefined) tab = +d.t; else if (d.i !== undefined) Rs[+d.i] = +d.v; else if (d.n) { n = n === 3 ? 2 : 3; if (off >= n) off = -1; } else if (d.o) off = off >= 0 ? -1 : n - 1; render(); });
+  render();
+})();
+</script></body></html>

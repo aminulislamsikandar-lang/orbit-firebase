@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Evolution: Organs and Fossils</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Evolution: Organs and Fossils', 'ক্ৰমবিকাশ: অংগ আৰু জীৱাশ্ম'),
+    tabs: [N('Homologous organs', 'সমসংস্থ অংগ'), N('Analogous organs', 'সমবৃত্তীয় অংগ'), N('Fossils', 'জীৱাশ্ম')],
+    cap: [N('Forelimbs of a human, a bat and a whale have the same basic structure (same colours = same bones) but different functions. This points to a common ancestor: they are homologous organs.', 'মানুহ, বাদুলি আৰু তিমি মাছৰ আগৰ অংগৰ গাঁথনি একে (একে ৰঙ = একে হাড়) কিন্তু কাম বেলেগ। ই এটা সাধাৰণ পূৰ্বপুৰুষ ইংগিত কৰে: এইবোৰ সমসংস্থ অংগ।'),
+      N('A bird’s wing (covered with feathers), a bat’s wing (skin stretched over long fingers) and an insect’s wing have different origin and structure but the same function: flying. They are analogous organs.', 'চৰাইৰ ডেউকা (পাখিৰে ঢকা), বাদুলিৰ ডেউকা (দীঘল আঙুলিত টানি থোৱা ছাল) আৰু পতংগৰ ডেউকাৰ উৎপত্তি আৰু গাঁথনি বেলেগ কিন্তু কাম একে: উৰা। এইবোৰ সমবৃত্তীয় অংগ।'),
+      N('Fossils are remains or impressions of dead organisms in rocks. Deeper layers are usually older, and carbon-14 dating tells the age more exactly. Fossils show extinct organisms and how life changed.', 'জীৱাশ্ম হৈছে শিলত থকা মৃত জীৱৰ অৱশেষ বা ছাপ। গভীৰ স্তৰ সাধাৰণতে পুৰণি, আৰু কাৰ্বন-১৪ তাৰিখে বয়স আৰু ভালকৈ কয়। জীৱাশ্মই বিলুপ্ত জীৱ আৰু জীৱনৰ পৰিৱৰ্তন দেখুৱায়।')],
+    dig: N('Dig down one layer', 'এটা স্তৰ তললৈ খান্দক'), again: N('Cover and start again', 'ঢাকি আকৌ আৰম্ভ কৰক'),
+    parts: [N('Humerus', 'হিউমাৰাছ'), N('Radius + ulna', 'ৰেডিয়াছ + আলনা'), N('Hand bones', 'হাতৰ হাড়')],
+    names: [[N('Human arm', 'মানুহৰ হাত'), N('Bat wing', 'বাদুলিৰ ডেউকা'), N('Whale flipper', 'তিমিৰ পাখনা')], [N('Bird wing', 'চৰাইৰ ডেউকা'), N('Bat wing', 'বাদুলিৰ ডেউকা'), N('Insect wing', 'পতংগৰ ডেউকা')]],
+    fn: [N('holding', 'ধৰা'), N('flying', 'উৰা'), N('swimming', 'সাঁতুৰা')], fly: N('all fly', 'সকলোৱে উৰে'),
+    fos: [N('Fish fossil (Knightia)', 'মাছৰ জীৱাশ্ম (Knightia)'), N('Dinosaur skull (Narmada valley)', 'ডাইন’ছৰৰ খুলি (নৰ্মদা উপত্যকা)'), N('Ammonite', 'এম’নাইট'), N('Trilobite', 'ট্ৰাইল’বাইট')], younger: N('younger', 'নতুন'), older: N('older', 'পুৰণি')
+  };
+  let tab = 0, dig = 0;
+  $('app').innerHTML = `<style>@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi .5s both}</style><h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 270" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div class="chips" id="cnts"></div><p class="msg" id="msg"></p><button class="btn" id="act" style="width:100%;display:none"></button>`;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w) => g.appendChild(E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }));
+  const BL = '#339af0', GR = '#51cf66', OR = '#fd7e14';
+  // a limb hanging down from the shoulder at (ox, oy): upper arm length a, forearm b, five digits with lengths d[] fanned over angle spread
+  function limb(g, ox, oy, a, b, d, spread, membrane, w) {
+    const e = E('g', { class: 'fi' }); ln(e, ox, oy, ox, oy + a, BL, w + 3);
+    const y1 = oy + a; ln(e, ox - 3, y1, ox - 3, y1 + b, GR, w); ln(e, ox + 3, y1, ox + 3, y1 + b, GR, w); const y2 = y1 + b, pts = [];
+    d.forEach((L, i) => { const ang = (-spread / 2 + spread * i / (d.length - 1)) * Math.PI / 180, x = ox + Math.sin(ang) * L, y = y2 + Math.cos(ang) * L; pts.push([x, y]); });
+    if (membrane) e.insertBefore(E('polygon', { points: [[ox, y2]].concat(pts).map(p => p.join(',')).join(' '), fill: '#e0b98a', 'fill-opacity': .55, stroke: '#b8873f' }), e.firstChild);
+    pts.forEach(p => ln(e, ox, y2, p[0], p[1], OR, Math.max(2, w - 1))); g.appendChild(e);
+  }
+  function fossil(g, k, x, y) {
+    const e = E('g', { transform: `translate(${x},${y})`, class: 'fi' });
+    if (k === 0) { e.appendChild(E('ellipse', { cx: 0, cy: 0, rx: 26, ry: 10, fill: '#e9ecef', stroke: '#868e96' })); e.appendChild(E('path', { d: 'M26 0L40 -10L40 10Z', fill: '#e9ecef', stroke: '#868e96' })); for (let i = -2; i <= 3; i++) e.appendChild(E('line', { x1: i * 7 - 4, y1: -7, x2: i * 7 - 4, y2: 7, stroke: '#868e96' })); e.appendChild(E('circle', { cx: -18, cy: -2, r: 2, fill: '#495057' })); }
+    else if (k === 1) { e.appendChild(E('path', { d: 'M-32 8L-24 -10Q0 -22 24 -8L34 2L20 12L0 6L-12 12Z', fill: '#e9ecef', stroke: '#868e96' })); e.appendChild(E('circle', { cx: -4, cy: -4, r: 5, fill: '#495057' })); for (let i = 0; i < 5; i++) e.appendChild(E('line', { x1: 8 + i * 4, y1: 4, x2: 8 + i * 4, y2: 10, stroke: '#868e96' })); }
+    else if (k === 2) { let d = 'M0 0'; for (let a = 0; a < 17; a += .3) d += ` L${(Math.cos(a) * (2 + a * 1.3)).toFixed(1)} ${(Math.sin(a) * (2 + a * 1.3)).toFixed(1)}`; e.appendChild(E('path', { d, fill: 'none', stroke: '#868e96', 'stroke-width': 3 })); }
+    else { e.appendChild(E('ellipse', { cx: 0, cy: 0, rx: 24, ry: 10, fill: '#e9ecef', stroke: '#868e96' })); for (let i = -2; i <= 2; i++) e.appendChild(E('path', { d: `M${i * 8} -9Q${i * 8 + 3} 0 ${i * 8} 9`, fill: 'none', stroke: '#868e96' })); e.appendChild(E('line', { x1: 0, y1: -10, x2: 0, y2: 10, stroke: '#868e96' })); }
+    g.appendChild(e);
+  }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; const b = $('act'); b.style.display = tab === 2 ? '' : 'none'; $('cnts').innerHTML = '';
+    if (tab === 0) {
+      const X = [70, 200, 330]; limb(g, X[0], 40, 52, 48, [30, 34, 36, 34, 30], 70, false, 6); limb(g, X[1], 40, 34, 60, [56, 70, 74, 68, 50], 150, true, 4); limb(g, X[2], 40, 26, 26, [30, 36, 38, 34, 28], 60, false, 8);
+      X.forEach((x, i) => { tx(g, t(TX.names[0][i]), x, 205, { style: 'font-size:12px;font-weight:600' }); tx(g, t(TX.fn[i]), x, 222, { style: 'font-size:11px;fill:var(--mut)' }); });
+      $('cnts').innerHTML = [[TX.parts[0], BL], [TX.parts[1], GR], [TX.parts[2], OR]].map(a => `<span class="ct ok" style="border-color:${a[1]};color:var(--fg,inherit)">● ${esc(t(a[0]))}</span>`).join('');
+    } else if (tab === 1) {
+      const e = E('g', { class: 'fi' }); // bird wing: fan of feathers
+      for (let i = 0; i < 9; i++) { const a = (-70 + i * 17) * Math.PI / 180; e.appendChild(E('ellipse', { cx: 70 + Math.sin(a) * 38, cy: 110 + Math.cos(a) * 20 + 14, rx: 6, ry: 36, fill: '#74c0fc', stroke: '#1c7ed6', transform: `rotate(${(-70 + i * 17) * -1 + 90 - 90} ${70 + Math.sin(a) * 38} ${110 + Math.cos(a) * 20 + 14})` })); }
+      g.appendChild(e); ln(g, 70, 60, 70, 110, '#1c7ed6', 6);
+      limb(g, 200, 60, 30, 50, [50, 66, 70, 64, 46], 140, true, 3);
+      const w = E('g', { class: 'fi' }); w.appendChild(E('path', { d: 'M330 70C300 60 280 110 300 160C330 170 350 120 330 70Z', fill: '#e9ecef', 'fill-opacity': .8, stroke: '#868e96', 'stroke-width': 2 })); [[330, 70, 300, 150], [328, 90, 310, 150], [326, 110, 330, 160], [330, 70, 340, 130]].forEach(a => w.appendChild(E('line', { x1: a[0], y1: a[1], x2: a[2], y2: a[3], stroke: '#868e96' }))); g.appendChild(w);
+      [70, 200, 330].forEach((x, i) => { tx(g, t(TX.names[1][i]), x, 205, { style: 'font-size:12px;font-weight:600' }); tx(g, t(TX.fly), x, 222, { style: 'font-size:11px;fill:var(--mut)' }); });
+    } else {
+      const cols = ['#e6d3b1', '#d7bd92', '#c6a574', '#a98757'], y0 = 40, h = 48, x0 = 70, w = 260;
+      for (let i = 0; i < 4; i++) { g.appendChild(E('rect', { x: x0, y: y0 + i * h, width: w, height: h, fill: cols[i], stroke: '#00000022' })); if (i < dig) { fossil(g, i, x0 + 70, y0 + i * h + h / 2); tx(g, t(TX.fos[i]), x0 + 112, y0 + i * h + h / 2 + 4, { 'text-anchor': 'start', style: 'font-size:10px;font-weight:600;fill:#2b2118' }); } }
+      g.appendChild(E('line', { x1: 40, y1: y0, x2: 40, y2: y0 + 4 * h, stroke: 'currentColor', 'stroke-opacity': .5, 'stroke-width': 2 })); g.appendChild(E('path', { d: `M34 ${y0 + 4 * h - 8}L40 ${y0 + 4 * h}L46 ${y0 + 4 * h - 8}`, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .5, 'stroke-width': 2 }));
+      tx(g, t(TX.younger), 40, y0 - 8, { style: 'font-size:10px;fill:var(--mut)' }); tx(g, t(TX.older), 40, y0 + 4 * h + 14, { style: 'font-size:10px;fill:var(--mut)' });
+      b.textContent = dig >= 4 ? t(TX.again) : t(TX.dig);
+    }
+    $('msg').textContent = t(TX.cap[tab]); $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  $('act').onclick = () => { dig = dig >= 4 ? 0 : dig + 1; render(); };
+  $('tc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.t !== tab) { tab = +b.dataset.t; dig = 0; render(); } });
+  render();
+})();
+</script></body></html>

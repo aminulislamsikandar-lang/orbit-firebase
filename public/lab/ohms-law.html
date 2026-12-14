@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Ohm's Law</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body><section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const E = (n, a) => svgEl(n, a);
+  const tx = (g, s, x, y, o) => { const e = E('text', Object.assign({ x, y, 'text-anchor': 'middle' }, o || {})); e.textContent = s; g.appendChild(e); return e; };
+  const ln = (g, x1, y1, x2, y2, c, w, d) => { const e = E('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w || 1.6, 'stroke-linecap': 'round' }); if (d) e.setAttribute('stroke-dasharray', '5 4'); g.appendChild(e); return e; };
+  const f2 = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return (Math.round(v * k) / k).toString(); };
+  const zig = (g, x, y, w, c) => { let d = `M${x} ${y}`; const n = 6, s = w / (n + 1); d += `L${x + s * .5} ${y}`; for (let i = 0; i < n; i++) d += `L${x + s * (i + 1)} ${y + (i % 2 ? 8 : -8)}`; d += `L${x + w} ${y}`; g.appendChild(E('path', { d, fill: 'none', stroke: c || 'currentColor', 'stroke-width': 2.4, 'stroke-linejoin': 'round' })); };
+  const meter = (g, x, y, ch, c) => { g.appendChild(E('circle', { cx: x, cy: y, r: 13, fill: 'var(--bg,#fff)', stroke: c, 'stroke-width': 2.4 })); tx(g, ch, x, y + 5, { style: `font-size:14px;font-weight:700;fill:${c}` }); };
+
+  const TX = {
+    title: N("Virtual Lab: Ohm's Law and Resistance", 'ভাৰ্চুৱেল লেব: ওমৰ সূত্ৰ আৰু ৰোধ'),
+    tabs: [N("Ohm's law", 'ওমৰ সূত্ৰ'), N('Resistance of a wire', 'তাঁৰৰ ৰোধ')],
+    cells: N('Cells', 'কোষ'), rh: N('Rheostat', 'ৰিঅষ্টেট'), rec: N('Record reading', 'পাঠ লিখি লোৱা'), clr: N('Clear', 'মচা'), tbl: N('Readings (V, I)', 'পাঠ (V, I)'), slope: N('Slope V/I = R', 'ঢাল V/I = R'),
+    msg0: N("At constant temperature the potential difference V across a metallic wire is directly proportional to the current I through it: V = IR. Change the number of cells, record the readings and the V–I graph is a straight line through the origin whose slope is the resistance R. The ammeter is in series and the voltmeter is in parallel.", 'স্থিৰ উষ্ণতাত ধাতুৰ তাঁৰৰ দুই মূৰৰ বিভৱ প্ৰভেদ V ইয়াৰ মাজেৰে যোৱা প্ৰবাহ I ৰ সমানুপাতিক: V = IR। কোষৰ সংখ্যা সলনি কৰি পাঠ লিখি লোৱা; V–I লেখ মূলবিন্দুৰ মাজেৰে যোৱা পোনা ৰেখা আৰু ইয়াৰ ঢালেই ৰোধ R। এম্মিটাৰ শ্ৰেণীত আৰু ভল্টমিটাৰ সমান্তৰালে লগোৱা হয়।'),
+    mat: [N('Copper', 'তামৰ'), N('Nichrome', 'নিক্ৰ’ম'), N('Constantan', 'কনষ্টেণ্টান'), N('Manganin', 'মেংগানিন')], len: N('Length l', 'দৈৰ্ঘ্য l'), dia: N('Diameter d', 'ব্যাস d'),
+    msg1: N('R = ρ l / A. Resistance is directly proportional to the length, inversely proportional to the area of cross-section, and depends on the material (resistivity ρ). Alloys like nichrome have much higher resistivity than copper, so they are used in heating devices.', 'R = ρ l / A। ৰোধ দৈৰ্ঘ্যৰ সমানুপাতিক, প্ৰস্থচ্ছেদৰ কালিৰ ব্যস্তানুপাতিক আৰু পদাৰ্থৰ ওপৰত (ৰোধাংক ρ) নিৰ্ভৰ কৰে। নিক্ৰ’মৰ দৰে সংকৰ ধাতুৰ ৰোধাংক তামতকৈ বহুত বেছি, গতিকে ইয়াক তাপ-সৰঞ্জামত ব্যৱহাৰ কৰা হয়।'), ohm: N('Resistivity ρ', 'ৰোধাংক ρ')
+  };
+  const RHO = [1.62e-8, 100e-6, 49e-6, 44e-6];
+  let tab = 0, cells = 2, R = 10, rh = 0, ri = 1, L = 1, D = .5, rows = [];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="tc"></div>
+<div class="view"><svg viewBox="0 0 400 335" role="img" aria-label="${esc(t(TX.title))}"><g id="sc"></g></svg></div>
+<div id="ct"></div><div class="chips" id="cnts"></div><p class="msg" id="msg"></p>`;
+  function circuit(g, V, I, Vr) {
+    const x0 = 40, x1 = 360, y0 = 40, y1 = 150; ['M' + x0 + ' ' + y0 + 'H' + x1, 'M' + x1 + ' ' + y0 + 'V' + y1, 'M' + x1 + ' ' + y1 + 'H' + x0, 'M' + x0 + ' ' + y1 + 'V' + y0].forEach(d => g.appendChild(E('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 })));
+    // battery: cells on left edge
+    for (let i = 0; i < cells; i++) { const y = 75 + i * 14; ln(g, x0 - 12, y, x0 + 12, y, '#222', 3); ln(g, x0 - 6, y + 6, x0 + 6, y + 6, '#222', 5); }
+    g.appendChild(E('rect', { x: x0 - 14, y: 66, width: 28, height: 6 + cells * 14 + 10, fill: 'var(--bg,#fff)', stroke: 'none', opacity: 0 })); tx(g, cells * 1.5 + ' V', x0 - 2, 62, { style: 'font-size:10px;font-weight:700' });
+    // ammeter on top, resistor and voltmeter
+    g.appendChild(E('rect', { x: 100, y: y0 - 4, width: 28, height: 8, fill: 'var(--bg,#fff)' })); meter(g, 114, y0, 'A', '#e8590c');
+    zig(g, 170, y1, 90); g.appendChild(E('rect', { x: 130, y: y1 - 3, width: 36, height: 6, fill: 'var(--bg,#fff)' })); tx(g, R + ' Ω', 215, y1 + 24, { style: 'font-size:11px;font-weight:700' });
+    // rheostat on the right
+    g.appendChild(E('rect', { x: x1 - 12, y: 70, width: 24, height: 50, fill: '#e9ecef', stroke: 'currentColor', 'stroke-width': 2 })); g.appendChild(E('path', { d: `M${x1 + 26} ${70 + 50 * (1 - rh / 10)}L${x1 + 12} ${70 + 50 * (1 - rh / 10) - 5}L${x1 + 12} ${70 + 50 * (1 - rh / 10) + 5}Z`, fill: '#1c7ed6' })); tx(g, t(TX.rh), x1, 136, { style: 'font-size:9px;fill:var(--mut)' });
+    // voltmeter in parallel with resistor
+    ln(g, 170, y1, 170, y1 + 44, 'currentColor', 1.6); ln(g, 260, y1, 260, y1 + 44, 'currentColor', 1.6); ln(g, 170, y1 + 44, 215 - 13, y1 + 44, 'currentColor', 1.6); ln(g, 215 + 13, y1 + 44, 260, y1 + 44, 'currentColor', 1.6); meter(g, 215, y1 + 44, 'V', '#1c7ed6');
+    tx(g, f2(I, 3) + ' A', 114, y0 - 20, { style: 'font-size:12px;font-weight:700;fill:#e8590c' }); tx(g, f2(Vr, 2) + ' V', 215, y1 + 72, { style: 'font-size:12px;font-weight:700;fill:#1c7ed6' });
+  }
+  function graph(g) {
+    const gx = 60, gy = 322, gw = 300, gh = 70; ln(g, gx, gy, gx + gw, gy, 'currentColor', 1.6); ln(g, gx, gy, gx, gy - gh - 20, 'currentColor', 1.6); tx(g, 'I (A)', gx + gw - 10, gy + 14, { style: 'font-size:10px' }); tx(g, 'V', gx - 12, gy - gh - 14, { style: 'font-size:10px' });
+    if (rows.length) { const mx = Math.max(.6, ...rows.map(r => r.I)) * 1.1, mv = Math.max(6, ...rows.map(r => r.V)) * 1.1; rows.forEach(r => g.appendChild(E('circle', { cx: gx + r.I / mx * gw, cy: gy - r.V / mv * (gh + 10), r: 4, fill: '#e03131' }))); if (rows.length > 1) { const R0 = rows.reduce((a, r) => a + r.V / r.I, 0) / rows.length; ln(g, gx, gy, gx + mx * gw / mx, gy - (R0 * mx) / mv * (gh + 10), '#1c7ed6', 2); } }
+  }
+  function render() {
+    const g = $('sc'); g.innerHTML = ''; let cn = '';
+    if (tab === 0) {
+      const V = cells * 1.5, Rt = R + rh, I = V / Rt, Vr = I * R; circuit(g, V, I, Vr); graph(g);
+      $('ct').innerHTML = `<div class="chips">${K.chips([1, 2, 3, 4].map(c => [c, c + ' ' + t(TX.cells)]), cells, 'c')}${K.chips([5, 10, 15].map(r => [r, r + ' Ω']), R, 'r')}</div><div style="padding:2px 8px"><label style="font-size:12px">${esc(t(TX.rh))} = <b id="rv">${rh}</b> Ω</label><input id="sl" type="range" min="0" max="10" step="1" value="${rh}" style="width:100%"></div><div class="chips"><button class="btn" id="rec">${esc(t(TX.rec))}</button><button class="chip" id="clr">${esc(t(TX.clr))}</button></div>`;
+      const R0 = rows.length ? rows.reduce((a, r) => a + r.V / r.I, 0) / rows.length : 0;
+      cn = rows.map((r, i) => `<span class="ct ok">${i + 1}: ${f2(r.V)} V, ${f2(r.I, 3)} A</span>`).join('') + (rows.length > 1 ? `<span class="ct ok">${esc(t(TX.slope))} = ${f2(R0, 1)} Ω</span>` : '');
+      $('msg').textContent = t(TX.msg0);
+    } else {
+      const rho = RHO[ri], A = Math.PI * (D * 1e-3) ** 2 / 4, Rw = rho * L / A;
+      g.appendChild(E('rect', { x: 60, y: 130 - D * 14, width: 40 + L * 50, height: D * 28, rx: 3, fill: ['#b87333', '#868e96', '#adb5bd', '#c5a572'][ri] })); tx(g, 'l = ' + L + ' m', 60 + (40 + L * 50) / 2, 130 - D * 14 - 10, { style: 'font-size:11px;font-weight:700' }); tx(g, 'd = ' + D + ' mm', 60 + (40 + L * 50) / 2, 130 + D * 14 + 16, { style: 'font-size:11px;font-weight:700' });
+      tx(g, 'R = ρ l / A', 200, 40, { style: 'font-size:16px;font-weight:700' }); tx(g, 'R = ' + (Rw < 1 ? Rw.toExponential(2) : f2(Rw, 2)) + ' Ω', 200, 220, { style: 'font-size:20px;font-weight:700;fill:#1c7ed6' });
+      $('ct').innerHTML = `<div class="chips">${K.chips(TX.mat.map((m, i) => [i, t(m)]), ri, 'm')}</div><div style="padding:2px 8px"><label style="font-size:12px">${esc(t(TX.len))} = <b id="lv">${L}</b> m</label><input id="sl" type="range" min="1" max="4" step=".5" value="${L}" style="width:100%"><label style="font-size:12px">${esc(t(TX.dia))} = <b id="dv">${D}</b> mm</label><input id="sd" type="range" min=".2" max="1" step=".1" value="${D}" style="width:100%"></div>`;
+      cn = `<span class="ct ok">${esc(t(TX.ohm))} = ${RHO[ri].toExponential(2)} Ω m</span><span class="ct ok">A = ${f2(A * 1e6, 3)} mm²</span>`; $('msg').textContent = t(TX.msg1);
+    }
+    $('cnts').innerHTML = cn; $('tc').innerHTML = K.chips(TX.tabs.map((x, i) => [i, t(x)]), tab, 't');
+  }
+  $('app').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.t !== undefined) { tab = +d.t; } else if (d.c !== undefined) cells = +d.c; else if (d.r !== undefined) R = +d.r; else if (d.m !== undefined) ri = +d.m; else if (b.id === 'rec') { if (rows.length < 8) rows.push({ V: (cells * 1.5 / (R + rh)) * R, I: cells * 1.5 / (R + rh) }); } else if (b.id === 'clr') rows = [];
+    render();
+  });
+  $('app').addEventListener('input', e => { if (e.target.id === 'sl') { if (tab === 0) rh = +e.target.value; else L = +e.target.value; } else if (e.target.id === 'sd') D = +e.target.value; render(); });
+  render();
+})();
+</script></body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Human Reproductive System 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div><div class="chips" id="sub"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const L = {
+    bl: N('Urinary bladder', 'মূত্ৰাশয়'), vd: N('Vas deferens', 'শুক্ৰবাহী নলী'), sv: N('Seminal vesicle', 'শুক্ৰথলি'), pr: N('Prostate gland', 'প্ৰষ্টেট গ্ৰন্থি'), ur: N('Urethra', 'মূত্ৰনালী'), te: N('Testis', 'বৃষণ'), sc: N('Scrotum', 'বৃষণকোষ'),
+    ov: N('Ovary', 'অণ্ডাশয়'), od: N('Oviduct', 'ডিম্ববাহী নলী'), ut: N('Uterus', 'জৰায়ু'), li: N('Uterine lining', 'জৰায়ুৰ আস্তৰণ'), ce: N('Cervix', 'জৰায়ুগ্ৰীৱা'), va: N('Vagina', 'যোনিপথ'), pl: N('Placenta', 'অমৰা'), em: N('Embryo', 'ভ্ৰূণ'), eg: N('Egg', 'ডিম্বাণু'), zy: N('Zygote', 'জাইগোট'), sp: N('Sperm', 'শুক্ৰাণু')
+  };
+  const TX = {
+    title: N('Human Reproductive System 3D', 'মানুহৰ প্ৰজনন তন্ত্ৰ (3D)'),
+    tabs: [N('Male system', 'পুৰুষ তন্ত্ৰ'), N('Female system', 'মহিলা তন্ত্ৰ'), N('Fertilisation', 'নিষেচন')],
+    st: [[N('Testes', 'বৃষণ'), N('Vas deferens', 'শুক্ৰবাহী নলী'), N('Glands', 'গ্ৰন্থি'), N('Urethra', 'মূত্ৰনালী')], [N('Ovary', 'অণ্ডাশয়'), N('Release', 'মুক্তি'), N('To uterus', 'জৰায়ুলৈ'), N('Menstruation', 'ঋতুস্ৰাৱ')], [N('Sperm enter', 'শুক্ৰাণু'), N('Swim up', 'সাঁতুৰে'), N('Fertilisation', 'নিষেচন'), N('Embryo', 'ভ্ৰূণ'), N('Implantation', 'স্থাপন')]],
+    caps: [[N('Sperm are made in the testes. The testes lie in the scrotum, outside the body, because sperm formation needs a lower temperature.', 'বৃষণত শুক্ৰাণু তৈয়াৰ হয়। বৃষণ দেহৰ বাহিৰত বৃষণকোষত থাকে, কাৰণ শুক্ৰাণু তৈয়াৰীৰ বাবে অলপ কম উষ্ণতা লাগে।'), N('The sperm travel through the vas deferens.', 'শুক্ৰাণুবোৰ শুক্ৰবাহী নলীৰ মাজেৰে যায়।'), N('The seminal vesicle and prostate gland add a fluid that nourishes the sperm and gives them a fluid medium.', 'শুক্ৰথলি আৰু প্ৰষ্টেট গ্ৰন্থিয়ে ৰস যোগ কৰে, যিয়ে শুক্ৰাণুক পুষ্টি আৰু তৰল মাধ্যম দিয়ে।'), N('The sperm leave through the urethra, the common path for sperm and urine.', 'শুক্ৰাণুবোৰ মূত্ৰনালীৰে ওলায়; ই শুক্ৰাণু আৰু মূত্ৰ দুয়োটাৰে সাধাৰণ পথ।')],
+      [N('The ovaries make eggs and hormones. After puberty one egg is released from one ovary every month.', 'অণ্ডাশয়ে ডিম্বাণু আৰু হৰ্মোন তৈয়াৰ কৰে। বয়ঃসন্ধিৰ পাছত প্ৰতি মাহে এটা অণ্ডাশয়ৰ পৰা এটা ডিম্বাণু ওলায়।'), N('The egg is released and enters the oviduct (fallopian tube).', 'ডিম্বাণুটো মুক্ত হৈ ডিম্ববাহী নলীত সোমায়।'), N('It moves along the oviduct to the uterus. The uterine lining is thick and spongy, ready for an embryo.', 'ই নলীৰে জৰায়ুলৈ যায়। জৰায়ুৰ আস্তৰণ ডাঠ আৰু স্পঞ্জী, ভ্ৰূণৰ বাবে সাজু।'), N('If the egg is not fertilised it dies in about a day. The thick lining breaks down and leaves through the vagina as blood and mucus: menstruation (2 to 8 days).', 'ডিম্বাণু নিষিক্ত নহ’লে প্ৰায় এদিনতে মৰি যায়। ডাঠ আস্তৰণ ভাঙি ৰক্ত আৰু শ্লেষ্মা হিচাপে যোনিপথেৰে ওলায়: ঋতুস্ৰাৱ (২ ৰ পৰা ৮ দিন)।')],
+      [N('Sperm are deposited in the vagina.', 'যোনিপথত শুক্ৰাণু জমা হয়।'), N('The sperm swim up through the uterus into the oviduct. An egg has been released from the ovary.', 'শুক্ৰাণুবোৰ জৰায়ু হৈ ডিম্ববাহী নলীলৈ সাঁতুৰি যায়। অণ্ডাশয়ৰ পৰা এটা ডিম্বাণু ওলাইছে।'), N('One sperm fuses with the egg in the oviduct: fertilisation. This forms the zygote.', 'ডিম্ববাহী নলীত এটা শুক্ৰাণু ডিম্বাণুৰ লগত মিলে: নিষেচন। ইয়াৰ ফলত জাইগোট হয়।'), N('The zygote divides to form an embryo while it moves to the uterus.', 'জাইগোট ভাগ হৈ ভ্ৰূণ হয় আৰু জৰায়ুলৈ যায়।'), N('The embryo implants in the thick lining of the uterus. The placenta links it to the mother’s blood: glucose and oxygen go to the embryo, waste goes to the mother. Pregnancy lasts about nine months.', 'ভ্ৰূণ জৰায়ুৰ ডাঠ আস্তৰণত বহি যায়। অমৰাই মাতৃৰ তেজৰ লগত সংযোগ কৰে: গ্লুকোজ, অক্সিজেন ভ্ৰূণলৈ যায় আৰু বৰ্জ্য মাতৃলৈ আহে। গৰ্ভকাল প্ৰায় ৯ মাহ।')]],
+    info: [[N('Sperm made in testes', 'বৃষণত শুক্ৰাণু তৈয়াৰ'), N('Urethra: sperm + urine', 'মূত্ৰনালী: শুক্ৰাণু + মূত্ৰ')], [N('1 egg per month', 'মাহে ১টা ডিম্বাণু'), N('Fertilisation in the oviduct', 'ডিম্ববাহী নলীত নিষেচন')], [N('Fertilisation in the oviduct', 'ডিম্ববাহী নলীত নিষেচন'), N('Implantation in the uterus', 'জৰায়ুত স্থাপন')]]
+  };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z || 0);
+  const TH = [[.17, .6, .75], [.1, .3, .7], [.08, .4, .5, .8]];
+  let tab = 0, T = null, p = 0, R = null, labs = [];
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, transparent: true, opacity: o === undefined ? 1 : o, emissive: 0x000000 });
+  const ell = (c, x, y, z, sx, sy, sz, o) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.5, 22, 16), mt(c, o)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.material.depthWrite = o === undefined || o > .85; T.G.add(m); return m; };
+  const tube = (pts, r, c, o) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 8), mt(c, o)); T.G.add(m); return m; };
+  const dot = (r, c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: c, transparent: true, depthTest: false })); m.renderOrder = 4; T.G.add(m); return m; };
+  function tag(key, x, y, tx, ty) {
+    const l = label(t(L[key]), 2.1); l.position.set(x, y, 1.3); l.renderOrder = 6; T.G.add(l);
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(x + (tx > x ? .75 : -.75), y - .02, 1.2), V(tx, ty, 1.2)]), new THREE.LineBasicMaterial({ color: 0x5b667a, depthTest: false })); ln.renderOrder = 5; T.G.add(ln); (R.tags = R.tags || {})[key] = [l, ln];
+  }
+  function female() {
+    R.ut = ell(0xf4a6b6, 0, .4, 0, 1.5, 1.9, 1.0, .45); R.li = ell(0xf06595, 0, .4, 0, 1.0, 1.4, .6, .85); T.G.add(R.li);
+    ell(0xe08aa0, 0, -.65, 0, .35, .5, .35); tube([V(0, -.85), V(0, -2.4)], .26, 0xf1a7b7, .55);
+    [-1, 1].forEach(s => { tube([V(s * .55, 1.0), V(s * 1.0, 1.5), V(s * 1.65, 1.5), V(s * 2.0, 1.2)], .075, 0xe8855a); const o = ell(0xd9b38c, s * 2.2, .8, 0, 1.0, .75, .6); for (let i = 0; i < 3; i++) { const f = ell(0xffffff, s * 2.2 + (i - 1) * .22, .8 + ((i * 5) % 3 - 1) * .1, .32, .17, .17, .17); } });
+  }
+  function build() {
+    T.clear(); T.G.position.y = -.1; R = {};
+    if (tab === 0) {
+      ell(0xffe08a, 0, 2.0, 0, 1.0, 1.0, .8, .75);
+      R.sc = ell(0xf1c9a5, 0, -1.75, 0, 2.2, 1.5, .8, .22); [-1, 1].forEach(s => { ell(0xc77d5a, s * .7, -1.7, 0, .6, .95, .5); tube([V(s * .7, -1.15), V(s * .95, -1.5), V(s * .9, -2.1)], .06, 0xf08c00); });
+      R.sv = [-1, 1].map(s => ell(0x8fd19e, s * .5, .65, 0, .45, .75, .45)); R.pr = ell(0xf2c14e, 0, .15, 0, .9, .6, .65);
+      const vp = s => [V(s * .9, -1.15), V(s * 1.1, -.3), V(s * 1.05, 1.2), V(s * .55, 2.45, -.35), V(s * .3, 1.5, -.35), V(s * .12, .55), V(0, .15)]; tube(vp(-1), .07, 0xe8590c); tube(vp(1), .07, 0xe8590c);
+      ell(0xf1c9a5, 0, -.8, 0, .7, 2.4, .6, .3); tube([V(0, .3), V(0, -1.0), V(0, -2.35)], .09, 0xffd43b);
+      R.path = new THREE.CatmullRomCurve3([V(.7, -1.7), V(.9, -1.3), V(1.0, -.9), V(1.1, -.3), V(1.05, 1.2), V(.55, 2.45, -.35), V(.3, 1.5, -.35), V(.12, .55), V(0, .1), V(0, -1.0), V(0, -2.35)]);
+      R.sp = []; for (let i = 0; i < 12; i++) R.sp.push(dot(.075, 0x228be6));
+      [['bl', -2.05, 2.5, -.75, 2.1], ['vd', 2.0, 1.5, 1.1, 1.0], ['sv', 2.0, .75, .65, .7], ['pr', -2.05, .0, -.5, .1], ['ur', 2.0, -.4, .08, -.4], ['te', -2.0, -2.5, -.85, -1.9], ['sc', 2.0, -2.2, 1.3, -2.1]].forEach(a => tag(...a));
+    } else {
+      female();
+      if (tab === 1) {
+        R.egg = dot(.13, 0xfff3bf); R.eggPath = new THREE.CatmullRomCurve3([V(2.05, 1.0), V(1.95, 1.3), V(1.65, 1.5), V(1.0, 1.5), V(.55, 1.0), V(.25, .6)]);
+        R.bl = []; for (let i = 0; i < 14; i++) R.bl.push(dot(.07, 0xc92a2a));
+        [['ov', -2.4, 2.2, -2.15, 1.15], ['od', 2.0, 2.3, 1.3, 1.55], ['ut', -2.0, -.35, -.8, 0], ['li', 2.0, -.2, .35, .1], ['ce', 2.0, -1.05, .2, -.7], ['va', 2.0, -1.9, .3, -1.9]].forEach(a => tag(...a));
+      } else {
+        R.egg = dot(.13, 0xfff3bf); R.zyg = [0, 1, 2, 3, 4, 5, 6, 7].map(() => dot(.06, 0x2b8a3e)); R.sp = []; for (let i = 0; i < 10; i++) R.sp.push(dot(.07, 0x228be6));
+        R.sPath = new THREE.CatmullRomCurve3([V(0, -2.3), V(0, -1.0), V(0, -.2), V(0, .5), V(.35, .95), V(1.0, 1.5), V(1.65, 1.5), V(1.9, 1.3)]);
+        R.zPath = new THREE.CatmullRomCurve3([V(1.9, 1.3), V(1.65, 1.5), V(1.0, 1.5), V(.55, 1.0), V(.42, .45)]);
+        R.emb = ell(0xffc078, .38, .3, .05, .3, .3, .3); R.pla = ell(0xc2255c, .6, .2, 0, .2, .85, .5); R.cord = tube([V(.58, .2), V(.45, .25), V(.38, .3)], .035, 0xffa8a8);
+        [['ov', -2.4, 2.2, -2.15, 1.15], ['od', 2.0, 2.3, 1.3, 1.55], ['ut', -2.0, -.35, -.8, 0], ['va', 2.0, -1.9, .3, -1.9], ['pl', 2.0, -.4, .66, .12]].forEach(a => tag(...a));
+      }
+    }
+    $('tabs').innerHTML = K.chips(TX.tabs.map((x, i) => [i, esc(t(x))]), tab, 'k'); $('sub').innerHTML = K.chips(TX.st[tab].map((x, i) => [i, esc(t(x))]), -1, 's');
+    pose();
+  }
+  const clamp = x => Math.max(0, Math.min(1, x));
+  function phase() { let ph = 0; if (tab === 0) { const g = clamp((p - .02) / .96); ph = g < TH[0][0] ? 0 : g < TH[0][1] ? 1 : g < TH[0][2] ? 2 : 3; } else TH[tab].forEach((x, i) => { if (p >= x) ph = i + 1; }); return ph; }
+  function pose() {
+    if (!R) return;
+    if (tab === 0) {
+      const g = clamp((p - .02) / .96);
+      R.sp.forEach((m, i) => { const gi = clamp(g - i * .035); m.position.copy(R.path.getPoint(Math.min(.999, gi))); m.visible = g > 0; });
+      const glow = g > .6 && g < .8 ? .5 : 0; [R.pr, ...R.sv].forEach(m => m.material.emissive.setRGB(glow * .6, glow * .5, 0));
+    } else if (tab === 1) {
+      const e1 = clamp((p - .1) / .15), e2 = clamp((p - .25) / .45), die = clamp((p - .7) / .08), shed = clamp((p - .78) / .22);
+      R.egg.visible = p > .02 && die < 1; R.egg.material.color.setHex(0xfff3bf);
+      if (p < .1) R.egg.position.set(2.05, 1.0 - .08, .25); else if (p < .25) R.egg.position.copy(R.eggPath.getPoint(.19 * sm(e1))); else R.egg.position.copy(R.eggPath.getPoint(.19 + .81 * e2));
+      R.egg.scale.setScalar(1 - die * .8);
+      R.li.material.color.setHex(shed > 0 ? 0xc92a2a : 0xf06595); R.li.scale.set(1.0 * (1 - .3 * shed), 1.4 * (1 - .55 * shed), .6); R.li.material.opacity = .85 - .35 * shed;
+      R.bl.forEach((m, i) => { const f = clamp((shed - i * .04) / .5); m.visible = shed > 0 && f > 0 && f < 1; if (m.visible) m.position.set(((i % 5) - 2) * .06, .1 - 2.6 * f, .1); });
+    } else {
+      R.sp.forEach((m, i) => { const g = clamp((p - .0 - i * .008) / .4); m.position.copy(R.sPath.getPoint(Math.min(.999, g))); m.visible = p < .5 && g > 0 && !(g >= .999 && i !== 0); });
+      const rel = clamp((p - .15) / .15); R.egg.position.set(2.05 - .15 * sm(rel), .98 + .3 * sm(rel), .2); R.egg.visible = p < .5; 
+      const fu = p >= .45, zp = clamp((p - .5) / .3), n = fu ? (p < .58 ? 1 : p < .65 ? 2 : p < .72 ? 4 : 8) : 0;
+      R.zyg.forEach((m, i) => { const pt = R.zPath.getPoint(Math.min(.999, zp)); m.visible = i < n && p < .8; m.position.set(pt.x + (i % 4 - 1.5) * .045 * (n > 1 ? 1 : 0), pt.y + (Math.floor(i / 4) - .5) * .05 * (n > 4 ? 1 : 0), .2); });
+      R.tags.pl.forEach(o => { o.visible = p >= .86; }); const im = sm((p - .8) / .2); R.emb.visible = p >= .8; R.emb.scale.setScalar(.12 + .5 * im); R.pla.visible = p >= .86; R.cord.visible = p >= .88; R.pla.scale.set(.2, .85 * clamp((p - .86) / .1), .5);
+    }
+    const ph = phase(); $('cap').textContent = t(TX.caps[tab][ph]); $('cnts').innerHTML = TX.info[Math.min(tab, 2)].map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    document.querySelectorAll('#sub button').forEach((b, i) => b.setAttribute('aria-pressed', i === ph));
+  }
+  const P = K.player({ button: 'play', dur: 16, set(v) { p = v; pose(); } });
+  T = K.three($('cv'), { vw: 6.4, vh: 7.4, onfit: () => { if (T && !R) build(); }, frame(now) { T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 2400); } });
+  const starts = () => tab === 0 ? [0, .17, .6, .75].map(g => .02 + g * .96) : TH[tab].length === 3 ? [0].concat(TH[tab]) : [0].concat(TH[tab]);
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = +b.dataset.k; P.stop(); build(); P.set(0); P.label(); } });
+  $('sub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { P.stop(); P.set(Math.min(.995, starts()[+b.dataset.s] + .01)); } });
+  T.fit(); P.set(0); P.label();
+})();
+</script>
+</body></html>

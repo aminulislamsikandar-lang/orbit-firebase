@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Nephron 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="chips" id="tabs"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div><p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc, sm } = K;
+  const TX = {
+    title: N('Nephron 3D: How Urine Forms', 'নেফ্ৰন (3D): মূত্ৰ কেনেকৈ হয়'),
+    tabs: [N('Filtration', 'পৰিস্ৰাৱণ'), N('Reabsorption', 'পুনঃশোষণ'), N('Urine', 'মূত্ৰ')],
+    caps: [N('Blood is filtered in the glomerulus: water, glucose, amino acids, salts and urea enter the Bowman’s capsule. Blood cells and proteins are too big and stay in the blood.', 'গ্লোমেৰুলাছত তেজ পৰিস্ৰাৱিত হয়: পানী, গ্লুকোজ, এমিন’ এছিড, লৱণ আৰু ইউৰিয়া বাউমেনৰ কেপছুললৈ যায়। তেজৰ কোষ আৰু প্ৰ’টিন ডাঙৰ বাবে তেজতে থাকে।'),
+      N('In the tubule, useful substances (glucose, amino acids, salts and water) are taken back into the blood. This is selective reabsorption.', 'নলিকাত উপকাৰী পদাৰ্থ (গ্লুকোজ, এমিন’ এছিড, লৱণ আৰু পানী) আকৌ তেজলৈ শোষিত হয়। এইটোক নিৰ্বাচিত পুনঃশোষণ বোলে।'),
+      N('What is left (urea, extra water and salts) is urine. It flows through the collecting duct to the ureter and is stored in the urinary bladder.', 'বাকী থকা অংশ (ইউৰিয়া, বেছি পানী আৰু লৱণ) মূত্ৰ। ই সংগ্ৰাহী নলিকাৰে মূত্ৰনালীলৈ গৈ মূত্ৰাশয়ত জমা হয়।')],
+    info: [[N('About 180 L filtered per day', 'দিনত প্ৰায় ১৮০ L পৰিস্ৰাৱিত হয়')], [N('Glucose, amino acids, salts, water return to blood', 'গ্লুকোজ, এমিন’ এছিড, লৱণ, পানী তেজলৈ ঘূৰি যায়')], [N('Only 1–2 L urine per day', 'দিনত মাত্ৰ ১–২ L মূত্ৰ')]],
+    names: { cap: N('Bowman’s capsule + glomerulus', 'বাউমেনৰ কেপছুল + গ্লোমেৰুলাছ'), pt: N('Proximal tubule', 'নিকটস্থ নলিকা'), lh: N('Loop of Henle', 'হেনলিৰ লুপ'), dt: N('Distal tubule', 'দূৰস্থ নলিকা'), cd: N('Collecting duct', 'সংগ্ৰাহী নলিকা'), ur: N('Urine → ureter → bladder', 'মূত্ৰ → মূত্ৰনালী → মূত্ৰাশয়'), cp: N('Blood capillary', 'তেজৰ কৈশিকা') },
+    kinds: [N('Water', 'পানী'), N('Glucose', 'গ্লুকোজ'), N('Amino acids', 'এমিন’ এছিড'), N('Salts', 'লৱণ'), N('Urea', 'ইউৰিয়া')]
+  };
+  const COL = [0x74c0fc, 0x51cf66, 0xfcc419, 0xadb5bd, 0x8d5524], HEX = ['#74c0fc', '#51cf66', '#fcc419', '#adb5bd', '#8d5524'];
+  const START = [0, .3, .82];
+  const V = (x, y) => new THREE.Vector3(x, y, 0);
+  const PTS = [V(-2.3, 2.7), V(-2.3, 2.2), V(-1.7, 1.9), V(-2.5, 1.5), V(-1.7, 1.1), V(-2.4, .7), V(-1.6, .4), V(-1.3, -.6), V(-1.0, -2.0), V(-.7, -3.0), V(-.3, -2.0), V(-.2, -.9), V(-.1, 0), V(.2, .8), V(-.4, 1.2), V(.3, 1.6), V(1.0, 1.3), V(2.1, 1.0), V(2.3, -.5), V(2.3, -3.3)];
+  const OFF = V(.42, -.2);
+  let T = null, curve = null, parts = [], cells = [], p = 0, tagU = null;
+  $('ttl').textContent = t(TX.title);
+  function label(text, w) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const tm = (col, op) => new THREE.MeshStandardMaterial({ color: col, roughness: .5, transparent: true, opacity: op });
+  function build() {
+    T.clear(); T.G.position.x = .35; parts = []; cells = []; curve = new THREE.CatmullRomCurve3(PTS);
+    T.G.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 240, .13, 10), tm(0xf1c27d, .45)));
+    const cap = new THREE.CatmullRomCurve3([V(-3.4, 3.9), V(-2.3, 3.1)].concat(PTS.slice(1).map(q => q.clone().add(OFF))));
+    T.G.add(new THREE.Mesh(new THREE.TubeGeometry(cap, 260, .06, 8), tm(0xc92a2a, .5)));
+    const bm = tm(0x74a8e8, .18); bm.depthWrite = false; const bw = new THREE.Mesh(new THREE.SphereGeometry(.62, 24, 18), bm); bw.position.set(-2.3, 3.1, 0); T.G.add(bw);
+    const gl = new THREE.Mesh(new THREE.TorusKnotGeometry(.2, .06, 60, 8), tm(0xc92a2a, .9)); gl.position.set(-2.3, 3.1, 0); T.G.add(gl);
+    for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), tm(0xe03131, 1)); T.G.add(c); cells.push({ c, a: i * 1.57 }); }
+    [[TX.names.cap, -.5, 3.8, 3.4], [TX.names.pt, .35, 2.45, 2.4], [TX.names.lh, 1.25, -2.2, 2.2], [TX.names.dt, 1.55, 2.05, 2.3], [TX.names.cd, 1.0, -1.2, 2.4], [TX.names.cp, -2.6, -.6, 2.3]].forEach(a => { const l = label(t(a[0]), a[3]); l.position.set(a[1], a[2], .5); T.G.add(l); });
+    tagU = label(t(TX.names.ur), 3.2); tagU.position.set(1.5, -3.85, .5); T.G.add(tagU);
+    const g = new THREE.SphereGeometry(.13, 12, 10); let n = 0;
+    // [kind, exit position along the tube (0..1) or 0 for none]
+    const plan = []; [[0, .34], [0, .4], [0, .46], [0, .52], [0, .6], [0, .7], [0, .82], [0, .92], [0, 0], [0, 0], [0, 0], [0, 0], [1, .2], [1, .23], [1, .26], [1, .28], [1, .3], [2, .24], [2, .27], [2, .29], [2, .31], [3, .36], [3, .5], [3, .64], [3, 0], [3, 0], [4, 0], [4, 0], [4, 0], [4, 0]].forEach(a => plan.push(a));
+    plan.forEach((a, i) => { const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: COL[a[0]], roughness: .35, emissive: COL[a[0]], emissiveIntensity: .05 })); T.G.add(m); parts.push({ m, k: a[0], ex: a[1], p0: .005 + (i * 37 % 30) * .0085, j: V((i % 5 - 2) * .07, (i % 4 - 1.5) * .06) }); });
+    $('tabs').innerHTML = K.chips(TX.tabs.map((x, i) => [i, esc(t(x))]), -1, 'k');
+    $('leg').innerHTML = TX.kinds.map((k, i) => '<span style="color:' + HEX[i] + '">●</span> ' + esc(t(k))).join(' &nbsp; ');
+    pose();
+  }
+  const DUR = .62;
+  function pose() {
+    parts.forEach(o => {
+      const u = Math.max(0, Math.min(1, (p - o.p0) / DUR)), pos = curve.getPoint(Math.min(.9999, u));
+      if (u <= 0) { o.m.visible = false; return; } o.m.visible = true;
+      let s = Math.min(1, u / .03);
+      if (o.ex && u >= o.ex) { const f = Math.min(1, (u - o.ex) / .04); const e = curve.getPoint(o.ex); o.m.position.copy(e).lerp(e.clone().add(OFF), sm(f)); s *= 1 - sm(Math.max(0, (f - .6) / .4)); }
+      else { o.m.position.copy(pos); if (u >= .999) o.m.position.add(o.j); }
+      o.m.scale.setScalar(Math.max(.0001, s));
+    });
+    const stg = p < .28 ? 0 : p < .8 ? 1 : 2;
+    $('cap').textContent = t(TX.caps[stg]); $('cnts').innerHTML = TX.info[stg].map(x => '<span class="ct ok">' + esc(t(x)) + '</span>').join('');
+    document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === stg));
+    if (tagU) tagU.visible = p > .82;
+  }
+  const P = K.player({ button: 'play', dur: 18, set(v) { p = v; pose(); } });
+  T = K.three($('cv'), {
+    vw: 7.0, vh: 8.6, onfit: () => { if (T && !curve) build(); },
+    frame(now) { cells.forEach(o => { const a = o.a + now / 900; o.c.position.set(-2.3 + .34 * Math.cos(a), 3.1 + .34 * Math.sin(a), .1); }); T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 2200); }
+  });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { P.stop(); P.set(START[+b.dataset.k]); } });
+  T.fit(); P.set(0); P.label();
+})();
+</script>
+</body></html>

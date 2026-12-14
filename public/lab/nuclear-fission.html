@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Nuclear Fission 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2><div class="eq" id="eq"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="chips" id="cnts"></div><div class="chips" id="opts"></div><p class="cap" id="cap"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Nuclear Fission 3D: Chain Reaction', 'নিউক্লীয় বিভাজন (3D): শৃংখল বিক্ৰিয়া'),
+    fire: N('Fire a neutron', 'এটা নিউট্ৰন মাৰক'), rods: [N('No control rods (uncontrolled)', 'নিয়ন্ত্ৰণ দণ্ড নাই (অনিয়ন্ত্ৰিত)'), N('Control rods in (reactor)', 'নিয়ন্ত্ৰণ দণ্ড আছে (ৰিঅেক্টৰ)')], reset: N('Reset', 'পুনৰ আৰম্ভ'),
+    fis: N('Fissions', 'বিভাজন'), en: N('Energy', 'শক্তি'), n: N('Neutrons now', 'বৰ্তমান নিউট্ৰন'),
+    cap: [N('A slow neutron hits a heavy nucleus (uranium-235). It splits into two lighter nuclei, releases 2–3 new neutrons and a large amount of energy. The new neutrons hit more nuclei: a chain reaction. Uncontrolled, it releases energy at once (a nuclear bomb).', 'ধীৰ নিউট্ৰনে এটা গধুৰ নিউক্লিয়াছ (ইউৰেনিয়াম-২৩৫) ত খুন্দা মাৰে। ই দুটা পাতল নিউক্লিয়াছত ভাগ হয়, ২–৩টা নতুন নিউট্ৰন আৰু বহুত শক্তি ওলায়। নতুন নিউট্ৰনবোৰে আৰু নিউক্লিয়াছত খুন্দা মাৰে: শৃংখল বিক্ৰিয়া। অনিয়ন্ত্ৰিত হ’লে একেলগে শক্তি ওলায় (পাৰমাণৱিক বোমা)।'),
+      N('In a nuclear reactor, control rods absorb extra neutrons so the chain reaction is slow and controlled. The energy released is used to make steam and electricity. The tiny loss of mass becomes energy: E = mc².', 'নিউক্লীয় ৰিঅেক্টৰত নিয়ন্ত্ৰণ দণ্ডই অতিৰিক্ত নিউট্ৰন শোষণ কৰে, গতিকে শৃংখল বিক্ৰিয়া লাহে আৰু নিয়ন্ত্ৰিত হয়। ওলোৱা শক্তিৰে বাষ্প আৰু বিদ্যুৎ উৎপাদন কৰা হয়। ভৰৰ সামান্য হ্ৰাস শক্তি হয়: E = mc²।')],
+    eq: 'n + ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n + energy (≈ 200 MeV)', u: N('Uranium-235', 'ইউৰেনিয়াম-২৩৫'), nu: N('Neutron', 'নিউট্ৰন'), ro: N('Control rod', 'নিয়ন্ত্ৰণ দণ্ড')
+  };
+  const S = { rods: false }; let T = null, root = null, U = [], Nn = [], Dd = [], rods = [], fis = 0, labs = [];
+  $('ttl').textContent = t(TX.title); $('eq').textContent = TX.eq;
+  function label(text, w, col) {
+    const c = document.createElement('canvas'); c.width = 420; c.height = 72; const x = c.getContext('2d');
+    let fs = 40; x.font = 'bold ' + fs + 'px sans-serif'; while (x.measureText(text).width > 400 && fs > 18) { fs -= 2; x.font = 'bold ' + fs + 'px sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 8; x.strokeStyle = '#fff'; x.strokeText(text, 210, 38); x.fillStyle = col || '#15204a'; x.fillText(text, 210, 38);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })); s.scale.set(w, w * 72 / 420, 1); return s;
+  }
+  const geo = { u: null, n: null, b: null, k: null };
+  function reset() {
+    T.clear(); root = new THREE.Group(); T.G.add(root); U = []; Nn = []; Dd = []; rods = []; fis = 0;
+    geo.u = new THREE.SphereGeometry(.3, 20, 14); geo.n = new THREE.SphereGeometry(.09, 10, 8); geo.b = new THREE.SphereGeometry(.22, 14, 10); geo.k = new THREE.SphereGeometry(.17, 14, 10);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) { const m = new THREE.Mesh(geo.u, new THREE.MeshStandardMaterial({ color: 0x9c36b5, roughness: .4 })); m.position.set((c - 2) * 1.2, (r - 1) * 1.15, 0); root.add(m); U.push({ m, alive: true }); }
+    [-1.8, -.6, .6, 1.8].forEach(x => { const m = new THREE.Mesh(new THREE.BoxGeometry(.12, 3.8, .5), new THREE.MeshStandardMaterial({ color: 0x343a40 })); m.position.set(x, 0, 0); m.visible = S.rods; root.add(m); rods.push(m); });
+    const l = label(t(TX.u), 1.7, '#862e9c'); l.position.set(-2.4, 2.1, .5); root.add(l); labs = [l]; const l2 = label(t(TX.nu), 1.3, '#495057'); l2.position.set(-3.1, -2.2, .5); root.add(l2); const l3 = label(t(TX.ro), 1.7, '#343a40'); l3.position.set(1.2, 2.3, .5); l3.visible = S.rods; root.add(l3); rt3 = l3; ui();
+  }
+  let rt3 = null;
+  function neutron(x, y, vx, vy) { const m = new THREE.Mesh(geo.n, new THREE.MeshBasicMaterial({ color: 0x212529 })); m.position.set(x, y, .1); root.add(m); Nn.push({ m, vx, vy, life: 6 }); }
+  function split(u) {
+    u.alive = false; root.remove(u.m); fis++; const p = u.m.position;
+    [[geo.b, 0xfd7e14, 1], [geo.k, 0x40c057, -1]].forEach(a => { const m = new THREE.Mesh(a[0], new THREE.MeshStandardMaterial({ color: a[1], transparent: true })); m.position.copy(p); root.add(m); const ang = Math.random() * 6.28; Dd.push({ m, vx: Math.cos(ang) * .9 * a[2], vy: Math.sin(ang) * .9 * a[2], life: 1.6 }); });
+    const flash = new THREE.Mesh(new THREE.SphereGeometry(.45, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffd43b, transparent: true, opacity: .75 })); flash.position.copy(p); root.add(flash); Dd.push({ m: flash, vx: 0, vy: 0, life: .5, flash: true });
+    const alive = U.filter(o => o.alive && o.m.position.distanceTo(p) < 2.7); const cnt = 2 + (Math.random() < .5 ? 1 : 0);
+    for (let k = 0; k < cnt; k++) { let a; if (alive.length) { const tg = alive[Math.floor(Math.random() * alive.length)].m.position; a = Math.atan2(tg.y - p.y, tg.x - p.x) + (Math.random() - .5) * .25; } else a = Math.random() * 6.28; neutron(p.x, p.y, Math.cos(a) * 2.6, Math.sin(a) * 2.6); }
+  }
+  function ui() {
+    $('opts').innerHTML = '<button class="btn" data-o="fire">' + esc(t(TX.fire)) + '</button>' + K.chips(TX.rods.map((x, i) => [i, t(x)]), S.rods ? 1 : 0, 'r') + '<button class="chip" data-o="reset">' + esc(t(TX.reset)) + '</button>';
+    $('cap').textContent = t(TX.cap[S.rods ? 1 : 0]);
+  }
+  let acc = 0;
+  T = K.three($('cv'), {
+    vw: 7.6, vh: 5.6, onfit: () => { if (T && !root) reset(); },
+    frame(now, dt) {
+      if (!root) return; dt = Math.min(dt, .05);
+      for (let i = Nn.length - 1; i >= 0; i--) { const n = Nn[i]; n.m.position.x += n.vx * dt; n.m.position.y += n.vy * dt; n.life -= dt; let gone = n.life <= 0 || Math.abs(n.m.position.x) > 4 || Math.abs(n.m.position.y) > 2.8;
+        if (!gone && S.rods) rods.forEach(r => { if (Math.abs(n.m.position.x - r.position.x) < .1 && Math.abs(n.m.position.y) < 1.9) gone = true; });
+        if (!gone) for (const u of U) if (u.alive && u.m.position.distanceTo(n.m.position) < .3) { split(u); gone = true; break; }
+        if (gone) { root.remove(n.m); Nn.splice(i, 1); } }
+      for (let i = Dd.length - 1; i >= 0; i--) { const d = Dd[i]; d.m.position.x += d.vx * dt; d.m.position.y += d.vy * dt; d.life -= dt; d.m.material.opacity = Math.max(0, d.flash ? d.life * 1.5 : d.life / 1.6); if (d.life <= 0) { root.remove(d.m); Dd.splice(i, 1); } }
+      acc += dt; if (acc > .1) { acc = 0; $('cnts').innerHTML = '<span class="ct ok">' + esc(t(TX.fis)) + ': ' + fis + '</span><span class="ct ok">' + esc(t(TX.en)) + ' ≈ ' + (fis * 200) + ' MeV</span><span class="ct ok">' + esc(t(TX.n)) + ': ' + Nn.length + '</span>'; }
+    }
+  });
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.o === 'fire') neutron(-4, (Math.random() - .5) * .6 - 1.15 * 0 + 0.0, 2.8, 0); else if (d.o === 'reset') reset(); else if (d.r !== undefined) { S.rods = d.r === '1'; rods.forEach(r => { r.visible = S.rods; }); if (rt3) rt3.visible = S.rods; ui(); }
+  });
+  T.fit();
+})();
+</script>
+</body></html>
