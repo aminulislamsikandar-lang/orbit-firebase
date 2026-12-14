@@ -16,6 +16,7 @@
   P['m10c3-a7'] = {
     id: 'm10c3-a7',
     label: 'Ex 3.1 Q7',
+    medium: 'Assamese',
     question: 'x – y + 1 = 0 আৰু 3x + 2y – 12 = 0 সমীকৰণ দুটাৰ লেখ অংকন কৰা। এই ৰেখা দুটাই x-অক্ষৰ লগত কৰা ত্ৰিভুজটোৰ শীৰ্ষবিন্দুকেইটাৰ স্থানাংক উলিওৱা। ত্ৰিভুজীয় ক্ষেত্ৰটো প্ৰচ্ছাদিত কৰা।',
     plane: { x: [-3, 6], y: [-2, 7] },
     answer: 'The lines meet at (2, 3). They cut the x-axis at (-1, 0) and (4, 0). The triangle has vertices A(-1, 0), B(4, 0) and C(2, 3).',
@@ -23,7 +24,7 @@
     steps: [
       {
         title: 'প্ৰথম ৰেখা : x − y + 1 = 0',
-        lines: ['y = x + 1', 'তিনিটা মান উলিয়াই বিন্দু বহুৱাওঁ'],
+        lines: ['y = x + 1'],
         table: { eq: [1, -1, 1], xs: [-1, 0, 2], ys: [0, 1, 3] },
         draw: [
           { t: 'pt', x: -1, y: 0 }, { t: 'pt', x: 0, y: 1 }, { t: 'pt', x: 2, y: 3 },
@@ -33,7 +34,7 @@
       },
       {
         title: 'দ্বিতীয় ৰেখা : 3x + 2y − 12 = 0',
-        lines: ['y = (12 − 3x) ÷ 2', 'এইবাৰো তিনিটা মান'],
+        lines: ['y = (12 − 3x) ÷ 2'],
         table: { eq: [3, 2, -12], xs: [0, 2, 4], ys: [6, 3, 0] },
         draw: [
           { t: 'pt', x: 0, y: 6 }, { t: 'pt', x: 2, y: 3 }, { t: 'pt', x: 4, y: 0 },
@@ -43,13 +44,13 @@
       },
       {
         title: 'ৰেখা দুডাল কটাকটি কৰা বিন্দু',
-        lines: ['দুয়োডাল ৰেখাই (2, 3) বিন্দুত কটাকটি কৰিছে', 'পৰীক্ষা : 2 − 3 + 1 = 0', '3 × 2 + 2 × 3 − 12 = 0'],
+        lines: ['C(2, 3)', '2 − 3 + 1 = 0', '3 × 2 + 2 × 3 − 12 = 0'],
         draw: [{ t: 'ring', x: 2, y: 3 }, { t: 'lab', x: 2, y: 3, v: 'C (2, 3)', dx: 8, dy: -9 }],
         note: 'Both lines pass through the same point (2, 3). That point is a solution of both equations; check by putting x = 2 and y = 3 in each equation, both give zero. Call this point C.'
       },
       {
         title: 'x-অক্ষক কটা বিন্দু',
-        lines: ['x − y + 1 = 0 ত y = 0 দিলে x = −1', 'গতিকে A(−1, 0)', '3x + 2y − 12 = 0 ত y = 0 দিলে x = 4', 'গতিকে B(4, 0)'],
+        lines: ['y = 0 ⇒ x = −1 ⇒ A(−1, 0)', 'y = 0 ⇒ x = 4 ⇒ B(4, 0)'],
         draw: [
           { t: 'ring', x: -1, y: 0 }, { t: 'lab', x: -1, y: 0, v: 'A (−1, 0)', dx: -4, dy: 30 },
           { t: 'ring', x: 4, y: 0 }, { t: 'lab', x: 4, y: 0, v: 'B (4, 0)', dx: 4, dy: 30 }
@@ -58,7 +59,7 @@
       },
       {
         title: 'ত্ৰিভুজ ABC',
-        lines: ['শীৰ্ষবিন্দু : A(−1, 0), B(4, 0), C(2, 3)', 'ত্ৰিভুজৰ ভিতৰৰ অংশ প্ৰচ্ছাদিত কৰিলোঁ'],
+        lines: ['A(−1, 0), B(4, 0), C(2, 3)'],
         draw: [{ t: 'poly', pts: [[-1, 0], [4, 0], [2, 3]], c: '#16a34a' }],
         note: 'The two lines and the x-axis enclose triangle ABC. Its vertices are A(-1, 0), B(4, 0), C(2, 3). Shade the inside, as the question asks. Finish by saying the final answer once, slowly, and ask the student if they want to try a similar one.'
       }
