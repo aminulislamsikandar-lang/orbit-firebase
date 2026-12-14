@@ -42,7 +42,7 @@ t('36 sprites, all real WebP, under 1.2 MB in total', files.length === 36 && siz
 const H = read('public/esperto.html');
 t('animation is OFF unless the student turned it on', /function animOn\(\)\{return store\.get\('anim','0'\)==='1'\}/.test(H));
 t('the settings switch starts off and has a label', /id="animOn" role="switch" aria-checked="false"/.test(H) && /Animation explanation/.test(H));
-t('animation tools are added only when it is on and the chapter has animations', /function buildTools\(\)\{\s*const t=\[BOARD_TOOL\];\s*if\(animsHere\(\)\.length\)/.test(H) && /function animsHere\(\)\{\s*if\(!animOn\(\)\)return \[\];/.test(H));
+t('animation tools are added only when it is on and the chapter has animations', /function buildTools\(\)\{\s*const t=MBP\?\[MB\.tool\(\)\]:\[BOARD_TOOL\];\s*if\(!MBP&&animsHere\(\)\.length\)/.test(H) && /function animsHere\(\)\{\s*if\(!animOn\(\)\)return \[\];/.test(H));
 t('with it off the prompt gets nothing extra', /function animGuide\(\)\{\s*const list=animsHere\(\);if\(!list\.length\)return '';/.test(H));
 t('show_on_board is unchanged', /name:'show_on_board',description:'Show a short title and 1 to 8 short lines \(steps, formula, sum or key words\) on the student screen while you explain by voice\.',parameters:\{type:'OBJECT',properties:\{title:\{type:'STRING'\},lines:\{type:'ARRAY',items:\{type:'STRING'\}\}\},required:\['lines'\]\}/.test(H));
 t('the session setup asks buildTools() for its tools', /tools:\[\{functionDeclarations:buildTools\(\)\}\]/.test(H));

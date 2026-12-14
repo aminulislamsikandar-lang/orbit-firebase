@@ -35,8 +35,8 @@ t('Chat does not carry the hidden maths id (uses qSrc, not tagQuestion)', /funct
 
 // Esperto page
 const es = R('public/esperto.html');
-t('Esperto reads the question (30 min expiry) and puts it in the prompt (both prompt shapes)', /orbit-espq/.test(es) && /30\*60000/.test(es) && (es.match(/\.\.\.questionLines\(\)/g) || []).length === 2);
-t('Esperto is told not to greet and starts on the question', /Do NOT greet and do NOT introduce yourself/.test(es) && /ESPQ\?'Start now\. Do not greet\./.test(es));
+t('Esperto reads the question (30 min expiry) and puts it in the prompt (both prompt shapes)', /orbit-espq/.test(es) && /30\*60000/.test(es) && (es.match(/\.\.\.qLines\(\)/g) || []).length === 2 && /function qLines\(\)\{return MBP\?MB\.promptLines\(MBP\):questionLines\(\)\}/.test(es));
+t('Esperto is told not to greet and starts on the question', /Do NOT greet and do NOT introduce yourself/.test(es) && /ESPQ\?\(MBP\?'Start now\. Do not greet\./.test(es) && /:'Start now\. Do not greet\. Begin directly with the textbook question/.test(es));
 t('no wave, and the stored question is removed once connected', /waveUntil=ESPQ\?0:/.test(es) && /if\(ESPQ\)\{try\{sessionStorage\.removeItem\('orbit-espq'\)/.test(es));
 t('without a question the greeting is unchanged', /Greet the student in two short sentences\. Say you are Esperto/.test(es));
 

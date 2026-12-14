@@ -93,6 +93,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 #anim{padding:0 16px 10px}
 #anim.hide{display:none}
 .app.animon .stage{flex-basis:30dvh;min-height:150px}
+/* Maths board mode (a question with a pack in mboard-packs.js): the robot gets small, the board gets the screen */
+.app.mathon .stage{flex:0 0 17dvh;min-height:116px;max-height:150px}
+.app.mathon .pickers,.app.mathon #chat,.app.mathon #empty{display:none}
+#mboard{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+#mboard.hide{display:none}
+.app.mathon #status{font-size:14px;padding:2px 12px}
 #ascene{position:relative;width:min(100%,calc(26dvh*16/9));aspect-ratio:16/9;margin:0 auto;overflow:hidden;border-radius:14px;background:var(--soft)}
 #ascene>img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #ascene>img#abg{inset:0;width:100%;height:100%;transition:opacity .5s}
@@ -148,6 +154,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
       <button class="iconbtn" id="aclose" aria-label="Close animation"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
+
+  <div id="mboard" class="hide" role="region" aria-label="Maths board"></div>
 
   <div id="chat"><div class="empty" id="empty">Ask a doubt from any chapter.<br>Esperto explains step by step and gives hints before answers.</div></div>
 
@@ -209,6 +217,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 <script src="/esperto-syllabus.js"></script>
 <script src="/esperto-data.js"></script>
 <script src="/esperto-anim.js"></script>
+<script src="/mboard-packs.js"></script>
+<script src="/mboard.js"></script>
 <script>
 (function(){
 "use strict";
@@ -279,8 +289,8 @@ function animsHere(){
   return (window.ESPERTO_ANIMS||[]).filter(a=>a.cls===c&&a.subject===sb);
 }
 function buildTools(){
-  const t=[BOARD_TOOL];
-  if(animsHere().length){
+  const t=MBP?[MB.tool()]:[BOARD_TOOL];
+  if(!MBP&&animsHere().length){
     t.push({name:'show_animation',description:'Open a short picture animation on the student screen and start at step 1. Use it only when the picture helps the topic being discussed.',
       parameters:{type:'OBJECT',properties:{id:{type:'STRING',description:'The animation id from the list in your instructions.'}},required:['id']}});
     t.push({name:'next_step',description:'Move the open animation to its next step. Call it after you finished explaining the current step.',parameters:{type:'OBJECT',properties:{}}});
@@ -360,7 +370,10 @@ function showWelcome(){
 /* ---------- tutor prompt (English) ---------- */
 // A question opened from the 3-dot menu "Esperto" in the app (sessionStorage 'orbit-espq', written by index.html): Esperto skips the greeting and talks about it.
 let ESPQ=null,autoStarted=false,needTap=false;
-try{const j=JSON.parse(sessionStorage.getItem('orbit-espq')||'null');if(j&&j.text&&Date.now()-(+j.ts||0)<30*60000)ESPQ={text:String(j.text).slice(0,1500),label:String(j.label||'').slice(0,20),course:String(j.course||'').slice(0,80)}}catch(e){}
+try{const j=JSON.parse(sessionStorage.getItem('orbit-espq')||'null');if(j&&j.text&&Date.now()-(+j.ts||0)<30*60000)ESPQ={text:String(j.text).slice(0,1500),label:String(j.label||'').slice(0,20),course:String(j.course||'').slice(0,80),qid:String(j.qid||'').slice(0,40)}}catch(e){}
+// Maths board mode: this question has a ready-made solution pack -> big board, small robot; Esperto uses show_step instead of free-hand maths.
+const MB=window.MBOARD||null,MBP=(MB&&ESPQ&&ESPQ.qid)?MB.packFor(ESPQ.qid):null;
+if(MBP&&MB.open(MBP,$('mboard'))){$('mboard').classList.remove('hide');document.querySelector('.app').classList.add('mathon')}
 function questionLines(){
   if(!ESPQ)return [];
   return [
@@ -368,6 +381,7 @@ function questionLines(){
     'Do NOT greet and do NOT introduce yourself. Start speaking right away about this exact question: say in one short sentence which question you are looking at, then give the first small hint or ask one small guiding question about its first part. Guide step by step, hints before answers; give the full answer only if the student is stuck or asks again. Stay on this question until the student asks for something else.'
   ];
 }
+function qLines(){return MBP?MB.promptLines(MBP):questionLines()}
 function buildPrompt(){
   const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra',''),pack=findPack();
   const langRule=lang==='auto'
@@ -378,19 +392,19 @@ function buildPrompt(){
       'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a '+(pack.generic?'school':'young school')+' student.',
       pack.prompt(studentName(pack)),
       pack.generic?langRule:'',
-      ...questionLines(),
+      ...qLines(),
       'Use the show_on_board tool to show key words and answer points while you talk.',
       'If the student shares a photo, read the question in it and guide her step by step.',
       'Politely refuse unsafe, adult or off-topic requests and bring the student back to the lesson.',
       animGuide(),
       extra?('Extra instructions from the app owner: '+extra):''
-    ].filter(Boolean).join('\n');
+    ].filter(l=>l&&!(MBP&&/show_on_board/.test(l))).join('\n');
   }
   return [
     'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a school student.',
     'Student: Class '+cls+', subject '+sub+', Assam board (SEBA) syllabus.',
     langRule,
-    ...questionLines(),
+    ...qLines(),
     'Teaching style: explain step by step in 3 to 5 short spoken sentences, then check understanding with one small question.',
     'For homework or sums, give a hint first. Give the full solution only when the student is stuck or asks again.',
     'Use simple words and everyday examples. Never read out long lists or symbols; say maths in spoken words.',
@@ -401,7 +415,7 @@ function buildPrompt(){
     'If the student shares a photo, read the question in it and guide them step by step.',
     animGuide(),
     extra?('Extra instructions from the app owner: '+extra):''
-  ].filter(Boolean).join('\n');
+  ].filter(l=>l&&!(MBP&&/show_on_board/.test(l))).join('\n');
 }
 
 /* ---------- transcript ---------- */
@@ -501,7 +515,7 @@ async function startSession(){
       connected=true;connecting=false;sessionStart=Date.now();updateMicUI();
       endAt=Date.now()+Math.min((+store.get('mins','10'))*60000,remainingMs());startTimer();
       waveUntil=ESPQ?0:performance.now()+2600;awaitGreeting=true;greetAt=performance.now();
-      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:ESPQ?'Start now. Do not greet. Begin directly with the textbook question you were given.':pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}));if(ESPQ){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}}
+      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:ESPQ?(MBP?'Start now. Do not greet. The question and its board are on the student screen. Say in one short sentence what the question asks, then start step 1.':'Start now. Do not greet. Begin directly with the textbook question you were given.'):pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}));if(ESPQ){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}}
       return;
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
@@ -509,6 +523,7 @@ async function startSession(){
       if(fc.name==='show_on_board')showBoard(fc.args||{});
       else if(fc.name==='show_animation')res=animTool('show',fc.args||{});
       else if(fc.name==='next_step')res=animTool('next',fc.args||{});
+      else if(fc.name==='show_step'&&MBP)res=MB.show((fc.args||{}).n);
       ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:res}]}}));
     });return}
     const sc=msg.serverContent;if(!sc)return;
