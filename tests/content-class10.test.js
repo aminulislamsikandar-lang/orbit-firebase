@@ -39,7 +39,7 @@ const lockRule = ch => !(ch.locked || !(ch.sections && ch.sections.length));
 t('Recall can be asked only when the app shows a chapter open: the lock rule and RECALL.isReady agree on every chapter of every course', QUIZ.courses.every(c => c.chapters.every(ch => RECALL.isReady(ch) === lockRule(ch))));
 const h0 = RECALL.findChapter(QUIZ, 'c10-maths', 1), h0s = RECALL.findChapter(QUIZ, 'c10-maths', '1');
 t('a chapter is found by its number, as a number or a string', !!h0 && !!h0s && h0.ch.no === 1 && RECALL.isReady(h0.ch));
-t('a locked chapter is found but refused', (h => !!h && !RECALL.isReady(h.ch))(RECALL.findChapter(QUIZ, 'c10-social', 7)));
+t('a locked chapter is found but refused', (h => !!h && !RECALL.isReady(h.ch))(RECALL.findChapter(QUIZ, 'c10-assamese', 17)));
 
 // ---- app: catalog, chapter-0 handling ----
 const idx = read('public/index.html');

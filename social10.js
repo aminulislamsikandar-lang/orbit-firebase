@@ -4,7 +4,7 @@
 // Chapter numbers run across the books: 1-5 History, 6-9 Geography, 10 onward Political Science.
 // Chapter 10 = Political Science chapter 1: Indian Democracy (textbook exercise). VERIFY: Short Q7 handwritten answer in the photo was unclear; used Government of India Act 1935 (with earlier acts).
 // Chapters with `locked: true` are titles only (from the contents pages).
-// Chapters 2-5 (History), 8 (Geography, World) and 9 (Geography, Assam) were added from scanned textbook pages on Google Drive; exercise questions are the textbook ones. Chapter 7 (Environment) pages were not available, so it is still locked.
+// Chapters 2-5 (History), 8 (Geography, World) and 9 (Geography, Assam) were added from scanned textbook pages on Google Drive; exercise questions are the textbook ones. Chapter 7 (Environment) was added from an online copy of the textbook exercise (the pages were not available); see its VERIFY notes.
 // Chapter 5 very short answers 22, 25 and 30 and chapter 9 table numbers need teacher checking (see the VERIFY lines in each chapter context).
 // Chapter 6 = Geography chapter 1. Its questions are our own practice questions (not the textbook exercise); notes are in our own words from pages 1-15.
 // Chapter 1 was checked against photos of textbook pages 1-21. Questions that were reworded or replaced got new ids, so saved answers never move to a different question.
@@ -613,7 +613,83 @@ MCQ answers: 1 (2), 2 (3), 3 (1), 4 (4), 5 (2), 6 (3), 7 (1), 8 (4).`,
         ])
       ]
     },
-    { no: 7, title: 'পৰিৱেশ আৰু পৰিৱেশৰ সমস্যা', kind: 'ভূগোল (Geography)', locked: true, sections: [] },
+    {
+      no: 7, title: 'পৰিৱেশ আৰু পৰিৱেশৰ সমস্যা', kind: 'ভূগোল (Geography)',
+      context: `Chapter notes (SEBA Class 10 Social Science, Geography Part 2, Chapter 2: Environment and Environmental Problems). Notes are in our own words, written from an online copy of the textbook exercise (the textbook pages themselves were not available). Write every answer in simple Assamese (Assamese script), exam-friendly: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = short structured points. If a number is unsure, tell the student to check the textbook.
+Environment: the physical surroundings of living things, made of living (biotic: plants, micro-organisms, animals) and non-living (abiotic: soil, water, air) parts that act on each other to make conditions for life. Peter Haggett: environment is the result of the relations among land, water, air and living things. In geography the environment has four spheres: lithosphere, hydrosphere, atmosphere, biosphere.
+Lithosphere: land made of rock, sand, soil, minerals, mountains, plateaus, plains, valleys, coasts; land is about 29 per cent of the earth's surface. Hydrosphere: seas, oceans, rivers, lakes, wells, all water; about 71 per cent. Atmosphere: gas layer around the earth, said to extend about 480 km in the short answers (the MCQ key gives 10,000 km: check the textbook); nitrogen 78.08 per cent, oxygen 20.94 (one MCQ option key says 20.98), argon 0.93, carbon dioxide about 0.03 to 0.035 per cent (key accepts 0.035), plus traces of hydrogen and others. Biosphere: the zone where life exists, taking in parts of the other three spheres: the land surface and a few metres under it, the lower atmosphere and most of the seas and oceans; about 1.75 million species of plants and animals have been identified. Earth is about 4600 million years old.
+Links among spheres: water, carbon, nitrogen and energy cycles run through all four; a change in one affects the other three. Example: global warming melts ice, sea level rises, coastal land is flooded, and cutting trees raises greenhouse gases.
+Causes of environmental change: soil, water, climate, plants, animals, latitude and longitude, population growth, industrialisation, urbanisation, transport and other development.
+Environmental problem: earlier nature and human activity were in balance; fast population growth, urbanisation, industrialisation, deforestation, heavy use of fossil fuels and shrinking water bodies broke the balance, giving pollution, desertification, global warming, melting ice and sea-level rise. By area, problems are local (one small area, e.g. a brick kiln causing local land or water pollution), regional (one or more regions or countries, e.g. floods in the Brahmaputra and Barak valleys, river pollution from a city) and global (the whole world, needs international effort: global warming, desertification, acid rain, species lost to water pollution). Main problems: soil, water and air pollution; desertification; landslide and land degradation; global warming; artificial floods; sea-level rise.
+Pollution: spoiling the environment by harmful waste; a pollutant is a substance, mostly human-made, added in large amounts that harms living things (zinc, sulphur dioxide, carbon monoxide). Water pollution: chemicals, particles, radiation, germs, plastic and waste from settlements, industry and farms mix into water. Soil pollution: chemicals, toxic metals, industrial and city waste, radioactive material, acid rain spoil soil quality and fertility. Air pollution: natural causes: volcanic eruption (Mount Pinatubo, Philippines, 1991, put 15 to 20 million tonnes of sulphur dioxide into the air) and forest fire; human causes: industry and urbanisation, more vehicles and nuclear explosions, more fossil fuel. Industrial Revolution began in Europe.
+Desertification: deserts cover about 20 per cent of land; desertification is the spread of desert-like conditions beyond deserts (UN conference, Nairobi, 1977: a process that destroys the biological capacity of land until it becomes desert-like); about 35 per cent of land is under threat (MCQ key). The MCQ key says North America is the most affected continent and 27 per cent of its land is affected (VERIFY: other sources name Africa and Asia). Causes: natural: drought, global warming; human: overgrazing, farm expansion, deforestation, population pressure. Remedy: afforestation, rainwater saving, stopping soil erosion, irrigation canals, international help, and cutting global warming.
+Global warming: greenhouse gases (carbon dioxide, methane, nitrous oxide, water vapour; together only about 0.1 per cent of air) trap heat; more of them raises air temperature. Carbon dioxide contributes most (MCQ); ozone is not a cause (MCQ key). Fossil fuel burning since the Industrial Revolution and deforestation add CO2. Effects: air temperature up about 0.76 deg C so far, may rise up to 5.8 deg C; polar ice melts; sea level rises (one metre rise would drown about 5 million sq km of coast); changes in plants and animals; lower crop yield; more desertification. Control: stop needless tree cutting, control population, cut CFC use, control vehicles and unneeded industry, use solar, wind and bio energy, cut carbon emission. Global warming is an international problem (MCQ). Sustainable development is thoughtful, careful development (MCQ).
+Very short keys: A1 29 per cent. A2 71 per cent. A3 about 480 km. A4 about 1.75 million. A5 a substance (mostly human-made) that in large amounts harms living things. A6 Mount Pinatubo. A7 15 to 20 million tonnes. A8 78.08. A9 0.03 (0.035). A10 carbon dioxide and methane (also nitrous oxide); the source page named argon, which is not a greenhouse gas: VERIFY.
+MCQ keys: 1 (4); 2 (2); 3 (2); 4 (2); 5 (2); 6 (4); 7 (2); 8 (2); 9 (2); 10 (1); 11 (2); 12 (1); 13 (3); 14 (4); 15 (1); 16 (3); 17 (4); 18 (2); 19 (1, VERIFY); 20 (1, VERIFY; the printed question was garbled).
+`,
+      sections: [
+        sec('অতি চুটি উত্তৰৰ প্ৰশ্ন (Very Short Answer Questions)', 'environment and environmental problems class 10 assamese medium', [
+          Q('s10c7-a1', 1, "স্থলমণ্ডলে ভূ-পৃষ্ঠৰ কিমান শতাংশ আগুৰি আছে?"),
+          Q('s10c7-a2', 2, "জলমণ্ডলে ভূ-পৃষ্ঠৰ কিমান শতাংশ আগুৰি আছে?"),
+          Q('s10c7-a3', 3, "ভূ-পৃষ্ঠৰ পৰা কিমান কিলোমিটাৰ উচ্চতালৈ বায়ুমণ্ডল প্ৰসাৰিত হৈ আছে?"),
+          Q('s10c7-a4', 4, "জীৱমণ্ডলত এতিয়ালৈকে কিমান উদ্ভিদ আৰু প্ৰাণীৰ প্ৰজাতি চিনাক্ত কৰা হৈছে?"),
+          Q('s10c7-a5', 5, "প্ৰদূষক কাক বোলে?"),
+          Q('s10c7-a6', 6, "১৯৯১ চনৰ আগ্নেয়গিৰিৰ উদ্গিৰণটোৰ নাম কি?"),
+          Q('s10c7-a7', 7, "এই উদ্গিৰণে কিমান টন ছালফাৰ ডাই-অক্সাইড গেছ বায়ুমণ্ডললৈ এৰি দিছিল?"),
+          Q('s10c7-a8', 8, "বায়ুমণ্ডলত কিমান শতাংশ নাইট্ৰ'জেন গেছ আছে?"),
+          Q('s10c7-a9', 9, "বায়ুমণ্ডলত স্বাভাৱিক অৱস্থাত কিমান শতাংশ কাৰ্বন-ডাই-অক্সাইড গেছ আছে?"),
+          Q('s10c7-a10', 10, "দুবিধ সেউজগৃহ গেছৰ নাম লিখা।")
+        ]),
+        sec('বহুবিকল্প প্ৰশ্ন (Multiple Choice Questions)', 'environment and environmental problems class 10 assamese medium', [
+          Q('s10c7-m1', 1, "গোলকীয় উষ্ণতা বৃদ্ধিত আটাইতকৈ বেছি অৰিহণা যোগোৱা গেছটো হ'ল—", { options: ["(1) মিথেন","(2) নাইট্ৰাছ অক্সাইড","(3) ক্লৰ'ফ্লুৰ'কাৰ্বন","(4) কাৰ্বন-ডাই-অক্সাইড"] }),
+          Q('s10c7-m2', 2, "গোলকীয় উষ্ণতা বৃদ্ধি এটা—", { options: ["(1) স্থানীয় সমস্যা","(2) আন্তঃৰাষ্ট্ৰীয় সমস্যা","(3) আঞ্চলিক সমস্যা","(4) ব্যক্তিগত সমস্যা"] }),
+          Q('s10c7-m3', 3, "বহনক্ষম উন্নয়ন হৈছে—", { options: ["(1) অৰ্থনৈতিক উন্নয়ন","(2) বিবেচনাসম্পন্ন উন্নয়ন","(3) পাৰিৱেশিক উন্নয়ন","(4) গোলকীয় উন্নয়ন"] }),
+          Q('s10c7-m4', 4, "বৰ্তমান পৃথিৱীৰ বয়স—", { options: ["(1) ৪৭০০ নিযুত বছৰ","(2) ৪৬০০ নিযুত বছৰ","(3) ৩৪০০ নিযুত বছৰ","(4) ৫০০০ নিযুত বছৰ"] }),
+          Q('s10c7-m5', 5, "পৃথিৱীৰ স্থলভাগৰ মৰুকৰণৰ কবলত পৰিছে—", { options: ["(1) প্ৰায় ২০ শতাংশ","(2) প্ৰায় ৩৫ শতাংশ","(3) প্ৰায় ২৫ শতাংশ","(4) প্ৰায় ৩০ শতাংশ"] }),
+          Q('s10c7-m6', 6, "ভূ-পৃষ্ঠৰ পৰা বায়ুমণ্ডল কিমান উচ্চতালৈ প্ৰসাৰিত হৈ আছে—", { options: ["(1) ২৮০ কি.মি.","(2) ৫৮০ কি.মি.","(3) ৩৮০ কি.মি.","(4) ১০,০০০ কি.মি."] }),
+          Q('s10c7-m7', 7, "এচিড বৰষুণ সাধাৰণতে সৃষ্টি হয়—", { options: ["(1) মেৰু অঞ্চলত","(2) ঔদ্যোগিক অঞ্চলত","(3) অৰণ্য অঞ্চলত","(4) ঘাঁহনি অঞ্চলত"] }),
+          Q('s10c7-m8', 8, "তলৰ গেছবোৰৰ ভিতৰত কোনটো গোলকীয় উষ্ণতা বৃদ্ধিৰ বাবে দায়ী নহয়?", { options: ["(1) কাৰ্বন ডাই-অক্সাইড","(2) অ'জ'ন","(3) মিথেন","(4) নাইট্ৰাছ অক্সাইড"] }),
+          Q('s10c7-m9', 9, "বায়ুমণ্ডলত থকা নাইট্ৰ'জেন গেছৰ পৰিমাণ—", { options: ["(1) 77.07%","(2) 78.08%","(3) 76.06%","(4) 74.04%"] }),
+          Q('s10c7-m10', 10, "বায়ুমণ্ডলত থকা অক্সিজেন গেছৰ পৰিমাণ—", { options: ["(1) 20.98%","(2) 21.12%","(3) 19.90%","(4) 03.35%"] }),
+          Q('s10c7-m11', 11, "বায়ুমণ্ডলত থকা আৰ্গন গেছৰ পৰিমাণ—", { options: ["(1) 0.08%","(2) 0.93%","(3) 0.81%","(4) 0.01%"] }),
+          Q('s10c7-m12', 12, "বায়ুমণ্ডলত থকা কাৰ্বন ডাই-অক্সাইড গেছৰ পৰিমাণ—", { options: ["(1) 0.035%","(2) 0.031%","(3) 0.036%","(4) 0.032%"] }),
+          Q('s10c7-m13', 13, "জলমণ্ডলে ভূ-পৃষ্ঠৰ কিমান শতাংশ আগুৰি আছে—", { options: ["(1) 61%","(2) 51%","(3) 71%","(4) 73%"] }),
+          Q('s10c7-m14', 14, "জীৱমণ্ডলত এতিয়ালৈকে চিনাক্ত হোৱা উদ্ভিদ আৰু প্ৰাণীৰ প্ৰজাতিৰ সংখ্যা—", { options: ["(1) ১.৬৫ নিযুত","(2) ১.৫৫ নিযুত","(3) ১.৪৫ নিযুত","(4) ১.৭৫ নিযুত"] }),
+          Q('s10c7-m15', 15, "ভৌগোলিক দিশৰ পৰা পৰিৱেশৰ সমস্যাসমূহক কিমান ধৰণে বিবেচনা কৰিব পাৰি?", { options: ["(1) ৩ ধৰণে","(2) ৫ ধৰণে","(3) ৪ ধৰণে","(4) ৬ ধৰণে"] }),
+          Q('s10c7-m16', 16, "ফিলিপিন্‌ছৰ মাউণ্ট পিনাটুবো আগ্নেয়গিৰিটোৰ উদ্গিৰণ ঘটিছিল—", { options: ["(1) 1992","(2) 1993","(3) 1991","(4) 1990"] }),
+          Q('s10c7-m17', 17, "শিল্প বিপ্লৱ আৰম্ভ হৈছিল—", { options: ["(1) এচিয়াত","(2) আফ্ৰিকাত","(3) উত্তৰ আমেৰিকাত","(4) ইউৰোপত"] }),
+          Q('s10c7-m18', 18, "১৯৭৭ চনত ৰাষ্ট্ৰসংঘৰ মৰুকৰণ সম্বন্ধীয় সন্মিলনখন অনুষ্ঠিত হৈছিল—", { options: ["(1) ব্ৰাজিলত","(2) নাইৰ'বিত","(3) মেক্সিকোত","(4) ৰোমত"] }),
+          Q('s10c7-m19', 19, "মৰুকৰণৰ দ্বাৰা আটাইতকৈ বেছি আক্ৰান্ত হোৱা মহাদেশখন হ'ল—", { options: ["(1) উত্তৰ আমেৰিকা","(2) দক্ষিণ আমেৰিকা","(3) এচিয়া","(4) আফ্ৰিকা"] }),
+          Q('s10c7-m20', 20, "উত্তৰ আমেৰিকা মহাদেশৰ কিমান শতাংশ মাটি মৰুকৰণৰ দ্বাৰা আক্ৰান্ত হৈছে?", { options: ["(1) 27%","(2) 23%","(3) 24%","(4) 21%"] })
+        ]),
+        sec('চমু আৰু দীঘল উত্তৰৰ প্ৰশ্ন (Short and Long Questions)', 'global warming desertification pollution class 10', [
+          Q('s10c7-b1', 1, "'পৰিৱেশ' বুলিলে কি বুজায়, নিজৰ ভাষাত লিখা।"),
+          Q('s10c7-b2', 2, "পৰিৱেশৰ কেইটামান জৈৱ আৰু অজৈৱ উপাদানৰ কথা উল্লেখ কৰা।"),
+          Q('s10c7-b3', 3, "স্থলমণ্ডল বুলিলে কি বুজায় লিখা।"),
+          Q('s10c7-b4', 4, "জলমণ্ডলৰ ভিতৰত কি কি পৰে লিখা।"),
+          Q('s10c7-b5', 5, "বায়ুমণ্ডল কিহেৰে গঠিত লিখা।"),
+          Q('s10c7-b6', 6, "জীৱমণ্ডলৰ বিস্তৃতি সম্বন্ধে লিখা।"),
+          Q('s10c7-b7', 7, "পৃথিৱীৰ পৰিৱেশৰ প্ৰধান মণ্ডল চাৰিটাৰ মাজৰ সম্বন্ধৰ বিষয়ে চমুকৈ লিখা।"),
+          Q('s10c7-b8', 8, "পৰিৱেশ পৰিৱৰ্তনৰ প্ৰধান কাৰকবোৰ উল্লেখ কৰা।"),
+          Q('s10c7-b9', 9, "পৰিৱেশৰ সমস্যা মানে কি ব্যাখ্যা কৰা।"),
+          Q('s10c7-b10', 10, "ভৌগোলিক দিশৰ পৰা পৰিৱেশৰ সমস্যাক কি কি ভাগত ভগাব পাৰি লিখা।"),
+          Q('s10c7-b11', 11, "পৰিৱেশৰ স্থানীয় সমস্যা কি? উদাহৰণ দি লিখা।"),
+          Q('s10c7-b12', 12, "পৰিৱেশৰ আঞ্চলিক সমস্যাৰ দুটা উদাহৰণ দিয়া।"),
+          Q('s10c7-b13', 13, "কোনবোৰ সমস্যাক গোলকীয় পৰিৱেশ সমস্যা বুলি কোৱা হয় লিখা।"),
+          Q('s10c7-b14', 14, "পৰিৱেশৰ প্ৰধান সমস্যাসমূহ উল্লেখ কৰা।"),
+          Q('s10c7-b15', 15, "প্ৰদূষণৰ অৰ্থ লিখা।"),
+          Q('s10c7-b16', 16, "পানী প্ৰদূষণ কি আৰু কেনেকৈ হয় লিখা।"),
+          Q('s10c7-b17', 17, "মাটি প্ৰদূষণৰ বিষয়ে এটি চমুটোকা লিখা।"),
+          Q('s10c7-b18', 18, "বায়ু কেনেকৈ প্ৰদূষিত হয় লিখা।"),
+          Q('s10c7-b19', 19, "মৰুভূমি কাক বোলে? মৰুকৰণৰ সংজ্ঞা দিয়া।"),
+          Q('s10c7-b20', 20, "মৰুকৰণৰ কাৰণ দৰ্শোৱা।"),
+          Q('s10c7-b21', 21, "মৰুকৰণ সমস্যাৰ সমাধান সম্ভৱ নে?"),
+          Q('s10c7-b22', 22, "গোলকীয় উষ্ণতা বৃদ্ধি কি? ইয়াৰ কাৰকবোৰ উল্লেখ কৰা।"),
+          Q('s10c7-b23', 23, "গোলকীয় উষ্ণতা বৃদ্ধিয়ে কি ধৰণৰ সমস্যা সৃষ্টি কৰিব লিখা।"),
+          Q('s10c7-b24', 24, "গোলকীয় উষ্ণতা বৃদ্ধি ৰোধ কৰাৰ উপায় কি?")
+        ])
+      ]
+    },
     {
       no: 8, title: 'পৃথিৱীৰ ভূগোল (Geography of the World)', kind: 'ভূগোল (Geography)',
       context: `Chapter notes (SEBA Class 10 Social Science, Geography Part 2, Chapter 3: Geography of the World (Prithivir Bhugol); textbook pages 31-62, exercise on pages 59-61). Write every answer in simple Assamese (Assamese script), exam-friendly: 1 mark = one line, 2 to 3 marks = 3 to 5 lines, 4 to 5 marks = points in a short paragraph.
