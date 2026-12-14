@@ -1,0 +1,655 @@
+{
+ "id": "en-2023",
+ "subject": "English",
+ "year": 2023,
+ "title": "SEBA HSLC English 2023",
+ "code": "3045",
+ "minutes": 180,
+ "marks": 90,
+ "questions": [
+  {
+   "no": 1,
+   "marks": 1,
+   "type": "mcq",
+   "q": "“A plague of locusts would have left more than this ….” What does the underlined word (locusts) mean?",
+   "o": [
+    "a herd of animals",
+    "a swarm of bees",
+    "a flock of birds",
+    "a swarm of insects"
+   ],
+   "a": 3,
+   "e": "Locusts ek tarah ke tiddi (insects) hain jo jhund mein fasal kha jaate hain. Isliye 'a swarm of insects'."
+  },
+  {
+   "no": 2,
+   "marks": 1,
+   "type": "mcq",
+   "q": "“The postmaster – a fat, amiable fellow – also broke out laughing –”. Choose the word that is same in meaning as ‘amiable’ –",
+   "o": [
+    "huge",
+    "friendly",
+    "jealous",
+    "angry"
+   ],
+   "a": 1,
+   "e": "Amiable ka matlab friendly (milansaar, dostana)."
+  },
+  {
+   "no": 3,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Apartheid is a political system that separates people according to their ______.",
+   "o": [
+    "religion",
+    "language",
+    "race",
+    "gender"
+   ],
+   "a": 2,
+   "e": "Apartheid South Africa ki system thi jo logon ko race (nasl/rang) ke aadhar par alag karti thi."
+  },
+  {
+   "no": 4,
+   "marks": 1,
+   "type": "mcq",
+   "q": "In life, every man has twin obligations – what is another word for ‘obligations’?",
+   "o": [
+    "duty",
+    "hobbies",
+    "wealth",
+    "livelihood"
+   ],
+   "a": 0,
+   "e": "Obligations ka matlab duties (kartavya)."
+  },
+  {
+   "no": 5,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Between Mysore and the coastal town of ______ sits a piece of heaven.",
+   "o": [
+    "Travancore",
+    "Mangalore",
+    "Cuddalore",
+    "Bangalore"
+   ],
+   "a": 1,
+   "e": "Coorg ke lesson mein: Mysore aur coastal town Mangalore ke beech Coorg hai."
+  },
+  {
+   "no": 6,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Lencho hoped for help from ______.",
+   "o": [
+    "neighbours",
+    "sons",
+    "God",
+    "wife"
+   ],
+   "a": 2,
+   "e": "Lencho ko sirf God par vishwas tha, isliye usne God ko chitthi likhi."
+  },
+  {
+   "no": 7,
+   "marks": 1,
+   "type": "mcq",
+   "q": "______ has the largest concentration of tea plantations in the world.",
+   "o": [
+    "Darjeeling",
+    "Tamil Nadu",
+    "Assam",
+    "Kerala"
+   ],
+   "a": 2,
+   "e": "Assam mein duniya ki sabse zyada tea plantations hain (lesson 'Tea from Assam')."
+  },
+  {
+   "no": 8,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Tea was first drunk in ______.",
+   "o": [
+    "China",
+    "Japan",
+    "England",
+    "India"
+   ],
+   "a": 0,
+   "e": "Chai sabse pehle China mein pi gayi."
+  },
+  {
+   "no": 9,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Despite having a strong desire, what did Valli resist in the fair to save for the bus fare?",
+   "o": [
+    "merry-go-round",
+    "ribbons",
+    "snacks",
+    "lollipops"
+   ],
+   "a": 0,
+   "e": "Valli ne fair mein merry-go-round ki ichha ko roka taaki bus fare ke paise bach sakein. Lesson ke text se pakka nahi, isliye Official key se verify karo."
+  },
+  {
+   "no": 10,
+   "marks": 1,
+   "type": "mcq",
+   "q": "For Valli, the most fascinating thing to watch was",
+   "o": [
+    "cows grazing in the field.",
+    "children playing in the street.",
+    "the bus that travelled between her village and the nearest town.",
+    "the bullock-carts on the village street."
+   ],
+   "a": 2,
+   "e": "Valli ko sabse zyada bus dekhna pasand tha jo uske gaon aur najdiki shahar ke beech chalti thi."
+  },
+  {
+   "no": 11,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The captured tiger is stalking in",
+   "o": [
+    "the stable",
+    "the cage",
+    "the zoo",
+    "the night street"
+   ],
+   "a": 1,
+   "e": "'A Tiger in the Zoo': tiger apne cage ke kuch kadam mein hi stalk karta hai."
+  },
+  {
+   "no": 12,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Chocolate was harmful for Amanda’s ______",
+   "o": [
+    "nails",
+    "hair",
+    "acne",
+    "tummy"
+   ],
+   "a": 2,
+   "e": "Poem mein kaha gaya: 'Don't eat chocolate, you'll get spots (acne)'."
+  },
+  {
+   "no": 13,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The word ‘rigid’ means",
+   "o": [
+    "flux",
+    "soft",
+    "hard",
+    "dry"
+   ],
+   "a": 2,
+   "e": "Rigid = hard, stiff (sakht)."
+  },
+  {
+   "no": 14,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Custard was the name of a ______",
+   "o": [
+    "dragon",
+    "dog",
+    "cat",
+    "biscuit"
+   ],
+   "a": 0,
+   "e": "'The Tale of Custard the Dragon' mein Custard ek dragon hai."
+  },
+  {
+   "no": 15,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The world, as mentioned in ‘The Ball Poem’, is one of ______",
+   "o": [
+    "balls",
+    "friends",
+    "fun",
+    "possessions"
+   ],
+   "a": 3,
+   "e": "Poem mein 'a world of possessions' ka zikr hai; ladka pehli baar zimmedari seekhta hai."
+  },
+  {
+   "no": 16,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Griffin was a ______",
+   "o": [
+    "teacher",
+    "scientist",
+    "driver",
+    "trader"
+   ],
+   "a": 1,
+   "e": "Griffin ek scientist tha jisne khud ko invisible bana liya ('Footprints without Feet')."
+  },
+  {
+   "no": 17,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The speaker in ‘The Hack Driver’ was sent to a town ______ miles away in the country.",
+   "o": [
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty"
+   ],
+   "a": 1,
+   "e": "Lesson ke text se yaad ke aadhar par 'thirty' likha hai; pakka nahi. Official key se verify karo."
+  },
+  {
+   "no": 18,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Max was like a ______, according to the author of ‘The Midnight Visitor’.",
+   "o": [
+    "deer",
+    "hyena",
+    "wolf",
+    "fox"
+   ],
+   "a": 3,
+   "e": "Lesson mein Max ko chalak/sharp batane ke liye animal se tulna ki gayi hai; mera anuman 'fox' hai, pakka nahi. Official key se verify karo."
+  },
+  {
+   "no": 19,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Mandela’s country is rich in ______",
+   "o": [
+    "forests and lakes",
+    "agriculture",
+    "gems and minerals",
+    "hills and rivers"
+   ],
+   "a": 2,
+   "e": "Mandela ke anusar South Africa gems aur minerals se bhara hai."
+  },
+  {
+   "no": 20,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The main crop of Coorg is ______",
+   "o": [
+    "rice",
+    "coffee",
+    "tea",
+    "peanuts"
+   ],
+   "a": 1,
+   "e": "Coorg ki mukhya fasal coffee hai."
+  },
+  {
+   "no": 21,
+   "marks": 1,
+   "type": "short",
+   "q": "What is Coorg home to?",
+   "e": "Coorg Kodavus (Coorgis) ka ghar hai, saath hi coffee plantations ka bhi."
+  },
+  {
+   "no": 22,
+   "marks": 1,
+   "type": "short",
+   "q": "Name the tea garden where Pranjol’s father was posted as a manager.",
+   "e": "Dhekiabari tea estate."
+  },
+  {
+   "no": 23,
+   "marks": 1,
+   "type": "short",
+   "q": "“____ there it is in water”. What does ‘it’ refer to here? (‘The Ball Poem’)",
+   "e": "'It' ball ke liye aaya hai jo ladke ka kho gaya aur paani mein chala gaya."
+  },
+  {
+   "no": 24,
+   "marks": 1,
+   "type": "short",
+   "q": "Who is the poet of the poem ‘Animals’?",
+   "e": "Walt Whitman."
+  },
+  {
+   "no": 25,
+   "marks": 1,
+   "type": "short",
+   "q": "In the first stanza of the poem ‘Amanda’, what is Amanda told not to do?",
+   "e": "Amanda ko nails chabane (bite her nails) se mana kiya gaya hai."
+  },
+  {
+   "no": 26,
+   "marks": 1,
+   "type": "short",
+   "q": "Which place was known as the centre of the theatre world? (‘Foot Prints without Feet’)",
+   "e": "Drury Lane (London). Lesson text se pakka nahi. Official key se verify karo."
+  },
+  {
+   "no": 27,
+   "marks": 1,
+   "type": "short",
+   "q": "Who was following Ausable in the corridor of the French hotel?",
+   "e": "Max."
+  },
+  {
+   "no": 28,
+   "marks": 1,
+   "type": "short",
+   "q": "What was people’s opinion about Horace Danby?",
+   "e": "Log use ek achha, imaandar aur kanoon maanne wala aadmi samajhte the."
+  },
+  {
+   "no": 29,
+   "marks": 1,
+   "type": "short",
+   "q": "Why is the boy in ‘The Ball Poem’ upset?",
+   "e": "Kyunki uski favourite ball kho gayi aur paani mein chali gayi."
+  },
+  {
+   "no": 30,
+   "marks": 1,
+   "type": "short",
+   "q": "Why would the poet like to turn and live with the animals?",
+   "e": "Kyunki animals shaant, self-contained hain, apni halat ka rona nahi rote, aur cheezein jama karne ya jaise insaan pareshan nahi hote."
+  },
+  {
+   "no": 31,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Put the cup ______ the dish.",
+   "o": [
+    "at",
+    "in",
+    "on",
+    "over"
+   ],
+   "a": 2,
+   "e": "Cup dish ke upar rakha jaata hai, isliye 'on'."
+  },
+  {
+   "no": 32,
+   "marks": 1,
+   "type": "mcq",
+   "q": "The cows are ______ the field.",
+   "o": [
+    "in",
+    "to",
+    "on",
+    "by"
+   ],
+   "a": 0,
+   "e": "Khet ke andar: 'in the field'."
+  },
+  {
+   "no": 33,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Lila lives ______ her parents.",
+   "o": [
+    "by",
+    "with",
+    "upon",
+    "at"
+   ],
+   "a": 1,
+   "e": "'Live with someone' = kisi ke saath rehna."
+  },
+  {
+   "no": 34,
+   "marks": 1,
+   "type": "mcq",
+   "q": "He is fond ______ reading novels.",
+   "o": [
+    "at",
+    "in",
+    "of",
+    "for"
+   ],
+   "a": 2,
+   "e": "'Fond of' fixed phrase hai."
+  },
+  {
+   "no": 35,
+   "marks": 1,
+   "type": "mcq",
+   "q": "This shop deals ______ stationery.",
+   "o": [
+    "at",
+    "in",
+    "with",
+    "about"
+   ],
+   "a": 1,
+   "e": "'Deal in' = kisi cheez ka vyapar karna."
+  },
+  {
+   "no": 36,
+   "marks": 1,
+   "type": "mcq",
+   "q": "My friend is ______ M.A. in English.",
+   "o": [
+    "a",
+    "an",
+    "the",
+    "that"
+   ],
+   "a": 1,
+   "e": "M.A. ka uchcharan vowel sound (em) se shuru hota hai, isliye 'an'."
+  },
+  {
+   "no": 37,
+   "marks": 1,
+   "type": "mcq",
+   "q": "______ book you have mentioned is out-of-print.",
+   "o": [
+    "A",
+    "The",
+    "Many",
+    "Some"
+   ],
+   "a": 1,
+   "e": "Specific book ki baat ho rahi hai, isliye 'The'."
+  },
+  {
+   "no": 38,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Kindness is ______ great virtue.",
+   "o": [
+    "the",
+    "much",
+    "that",
+    "a"
+   ],
+   "a": 3,
+   "e": "Singular countable noun 'virtue' se pehle 'a' aata hai (consonant sound)."
+  },
+  {
+   "no": 39,
+   "marks": 1,
+   "type": "mcq",
+   "q": "______ Taj Mahal is one of the wonders of the world.",
+   "o": [
+    "The",
+    "This",
+    "That",
+    "A"
+   ],
+   "a": 0,
+   "e": "Famous unique building ke aage 'The' lagta hai."
+  },
+  {
+   "no": 40,
+   "marks": 1,
+   "type": "mcq",
+   "q": "Is there ______ sugar in the pot?",
+   "o": [
+    "little",
+    "few",
+    "any",
+    "much"
+   ],
+   "a": 2,
+   "e": "Question sentence mein uncountable noun ke saath 'any' use hota hai."
+  },
+  {
+   "no": 41,
+   "marks": 1,
+   "type": "short",
+   "q": "Whom did you call? (Change into Passive)",
+   "e": "By whom was he/she called?"
+  },
+  {
+   "no": 42,
+   "marks": 1,
+   "type": "short",
+   "q": "The glass was not broken by the boy. (Change into Active)",
+   "e": "The boy did not break the glass."
+  },
+  {
+   "no": 43,
+   "marks": 1,
+   "type": "short",
+   "q": "Shillong is colder than Simla. (Rewrite in Positive degree)",
+   "e": "Simla is not as cold as Shillong."
+  },
+  {
+   "no": 44,
+   "marks": 1,
+   "type": "short",
+   "q": "He said, “I can do it.” (Change into Indirect)",
+   "e": "He said that he could do it."
+  },
+  {
+   "no": 45,
+   "marks": 1,
+   "type": "short",
+   "q": "Rina asked him politely not to go home then. (Change into Direct)",
+   "e": "Rina said to him, “Please do not go home now.”"
+  },
+  {
+   "no": 46,
+   "marks": 2,
+   "type": "short",
+   "q": "What were Lencho’s feelings after the hailstorm was over?",
+   "e": "Hailstorm ke baad Lencho bahut dukhi aur chintit tha kyunki uski saari fasal barbaad ho gayi. Use dar tha ki saal bhar bhookha rehna padega, lekin God par vishwas nahi tuta."
+  },
+  {
+   "no": 47,
+   "marks": 2,
+   "type": "short",
+   "q": "Why does the postmaster send money to Lencho?",
+   "e": "Postmaster Lencho ke God mein vishwas se prabhavit hua. Use vishwas tha ki Lencho ka bharosa na toote, isliye usne apni tankhwah aur doston se paise jama karke bheje."
+  },
+  {
+   "no": 48,
+   "marks": 2,
+   "type": "short",
+   "q": "What is courage according to Mandela?",
+   "e": "Mandela ke anusar courage darr ka na hona nahi hai, balki darr par jeet paana hai. Bahadur wo hai jo darr mehsoos karke bhi use harata hai."
+  },
+  {
+   "no": 49,
+   "marks": 2,
+   "type": "short",
+   "q": "Mention a few adventure sports that one can enjoy at Coorg.",
+   "e": "Coorg mein river rafting, trekking, rock climbing, rappelling, mountain biking jaise adventure sports kiye ja sakte hain."
+  },
+  {
+   "no": 50,
+   "marks": 2,
+   "type": "short",
+   "q": "Explain the expression ‘quiet rage’ in the context of the poem ‘A Tiger in the Zoo’.",
+   "e": "Quiet rage ka matlab hai tiger ka dabaya hua gussa. Cage mein band hone se wo shor nahi karta, par andar se bahut krodhit hai aur chupchap ghumta rehta hai."
+  },
+  {
+   "no": 51,
+   "marks": 2,
+   "type": "short",
+   "q": "What kind of person was the bus conductor? How did he address Valli?",
+   "e": "Conductor mazakiya aur dost jaisa vyakti tha. Usne Valli ko 'madam' kehkar bulaya. Lesson text se pakka nahi. Official key se verify karo."
+  },
+  {
+   "no": 52,
+   "marks": 2,
+   "type": "short",
+   "q": "Why did Rajvir prefer to look out of the train window instead of reading?",
+   "e": "Rajvir ko bahar ke nazare, khaaskar Assam ke hare tea gardens aur prakritik drishya, dekhna padhne se zyada achha laga."
+  },
+  {
+   "no": 53,
+   "marks": 2,
+   "type": "short",
+   "q": "Name the pets that Belinda had besides the dragon.",
+   "e": "Belinda ke pets: Ink naam ka kitten, Blink naam ka mouse aur Mustard naam ka dog."
+  },
+  {
+   "no": 54,
+   "marks": 4,
+   "type": "short",
+   "q": "Narrate how Ausable managed to make Max believe that there was a balcony attached to his room.",
+   "e": "Ausable ne Max ke saamne baat-cheet mein balcony ka zikr is tarah kiya ki Max ko lagne laga ki sach mein balcony hai. Max use dhundhne khidki ke paas gaya aur bahar gir pada. Sahi detail text se milao. Official key se verify karo."
+  },
+  {
+   "no": 55,
+   "marks": 4,
+   "type": "short",
+   "q": "What led Horace Danby to break open the safe containing jewellery at Shot-over Grange?",
+   "e": "Horace Danby ko rare books ka bahut shauk tha. Ek mehngi kitaab kharidne ke liye use paise chahiye the, isliye usne har saal ek safe todne ka plan banaya aur is baar Shot-over Grange ki jewellery wali safe chuni."
+  },
+  {
+   "no": 56,
+   "marks": 4,
+   "type": "short",
+   "q": "Describe, after the narrator in ‘The Hack Driver’, the character of Bill.",
+   "e": "Bill ek chalak, mazakiya aur baatuni hack driver tha. Wo narrator ko apne jaal mein fansata raha aur akhir mein pata chala ki wahi Oliver Lutkins tha, jise narrator dhundh raha tha. Usne apni chaturai se vakeel ko beqoof banaya."
+  },
+  {
+   "no": 57,
+   "marks": 4,
+   "type": "short",
+   "q": "Write about any one incident which proves that Griffin was a lawless person.",
+   "e": "Griffin ne apne landlord ka ghar jala diya jab wo use chhodkar ja raha tha. Isse saaf hai ki wo kanoon ko nahi maanta tha. (Doosre udaharan: usne chori bhi ki.)"
+  },
+  {
+   "no": 58,
+   "marks": 5,
+   "type": "long",
+   "q": "Write an essay on either of the following topics:\n(i) Science in Daily Life\n(ii) A Rainy Day\nOR\nDevelop a short story with the following hints. Give a suitable title.\nTwo cats steal a cake – they quarrel over their share – they ask a monkey for making two equal divisions of the cake – cats are deceived.",
+   "e": "Model essay (Science in Daily Life): Science ne hamari zindagi badal di hai. Subah alarm se lekar raat ko bijli ki roshni tak, hum har kaam mein science par nirbhar hain. Bijli, fridge, mobile, TV, computer aur internet vigyan ki den hain. Medicine aur vaccines ne bimariyon par kaabu paaya. Transport se door ki yatra aasan hui. Kheti mein naye tareeke aur machine upaj badhate hain. Par vigyan ka galat upyog, jaise pollution aur hathiyar, nuksan bhi karta hai. Isliye hamein vigyan ka sahi upyog karna chahiye.\nOR Story (title: The Clever Monkey): Two cats stole a cake and quarrelled over the share. They went to a monkey. The monkey brought a balance and broke the cake into two pieces. One piece looked heavier, so he ate a bit from it. Then the other became heavier, so he ate from that. He kept doing so until the cats saw very little left. The monkey said that was his fee and ate the rest. Moral: Quarrels benefit a third party."
+  },
+  {
+   "no": 59,
+   "marks": 3,
+   "type": "long",
+   "q": "Write a letter to your friend inviting him/her to your place during the summer vacation.\nOR\nUse the following information to write a Report on the Prize Distribution ceremony of your school.\nDate: Monday, 15th March\nTime: 11 am\nPlace: School Auditorium\nPresident of the function: Headmaster of the school\nDetails of the event: Recitations, Singing of the School Anthem, Songs by school students, Annual Report by the Headmaster, Distribution of prizes, Address by the Chief Guest, President’s Address, Vote of Thanks by the School Monitor.",
+   "e": "Model letter: Address aur date likho, 'Dear Rahul,' se shuru karo. Body: 'I hope you are fine. Our summer vacation is starting. I invite you to my house for ten days. We will visit the river, play cricket and enjoy mangoes. Please inform me your date of arrival. Regards to uncle and aunty.' End: 'Yours lovingly, Amit.'\nOR Model report: 'Prize Distribution Ceremony at ABC High School' – Reported by Secretary, Literary Club. The annual prize distribution ceremony was held on Monday, 15th March at 11 am in the School Auditorium. The Headmaster presided. It began with recitations and the School Anthem, followed by songs by students. The Headmaster read the Annual Report. The Chief Guest distributed the prizes and addressed the students. The President gave his address and the School Monitor proposed the Vote of Thanks."
+  },
+  {
+   "no": 60,
+   "marks": 6,
+   "type": "long",
+   "q": "Read the following passage and answer the questions that follow:\nThe theory of Arab origin draws support from the long, black coat with an embroidered waist-belt worn by the Kodavus. Known as Kuppia, it resembles the Kuffia worn by the Arabs and the Kurds.\nCoorgi homes have a tradition of hospitality, and they are more than willing to recount numerous tales of valour related to their sons and fathers. The Coorg Regiment is one of the most decorated in the Indian Army and the first Chief of the Indian Army, General Cariappa, was a Coorgi. Even now Kodavus are the only people in India permitted to carry firearms without a license.\nThe river Kaveri obtains its water from the hills and forests of Coorg.\n(a) Where does Kaveri get its water from? (1)\n(b) Who was the first Chief of the Indian Army? (1)\n(c) Write briefly about the valour of the people from Coorg. (2)\n(d) Why is it believed that Coorgies are of Arab origin? (2)",
+   "e": "(a) Kaveri apna paani Coorg ki pahadiyon aur jungalon se leti hai.\n(b) General Cariappa (ek Coorgi) pehle Chief of the Indian Army the.\n(c) Coorg Regiment Indian Army ki sabse sammanit regiments mein se ek hai. Coorgi log apne bete aur pitaon ki bahaduri ki kahaniyan sunate hain, aur Kodavus ko bina license hathiyar rakhne ki permission hai.\n(d) Kodavus ka lamba kala coat aur embroidered waist-belt (Kuppia) Arabs aur Kurds ke Kuffia se milta hai, isliye unhe Arab mool ka mana jaata hai."
+  },
+  {
+   "no": 61,
+   "marks": 4,
+   "type": "short",
+   "q": "Read the following passage carefully and answer the questions that follow:\nWalking is a very good exercise. When we walk in the morning, we feel fresh and it energises us. It is important to develop good habits and a morning walk is one habit that we should have. When we take walks regularly in the morning everyday, our daily routine will also be well organized. As the early morning environment is suited for walking, we will also develop the habit of rising early.\n(a) What is a very good exercise? (1)\n(b) What happens when we take morning walks everyday? (1)\n(c) Name two benefits we derive from a morning walk. (1)\n(d) Which environment is suitable for walking? (1)",
+   "e": "(a) Walking.\n(b) Hamara daily routine well organized ho jaata hai.\n(c) Hum fresh aur energetic mehsoos karte hain, aur jaldi uthne ki aadat padti hai.\n(d) Early morning ka environment."
+  },
+  {
+   "no": 62,
+   "marks": 3,
+   "type": "short",
+   "q": "Translate into the language as per your MIL/(IL) subject:\n(i) Man is mortal.\n(ii) We should respect our elders.\n(iii) Kashmir is known as the Heaven on Earth.\nOR\nWrite a substance for the following:\nIt is easy to acquire bad habit, such as eating too much food or eating too many sweets or drinking too much fluid of any kind or smoking. The more we do a thing, the more we tend to like doing it; and if we do not continue to do it, we feel unhappy. This is called the force of habit and the force of habit should be fought against. Things which may be very good when only done from time to time, tend to become harmful when done too often, too much. This applies even to such good things as work or rest. Some people form a habit of working too much and others of idling too much. The wise man always remembers that this is true about himself, and he checks if he has any bad habit. He says to himself, “I am now becoming idle” or “I smoke too much”, and then he adds, “I will get myself out of this bad habit at once.”",
+   "e": "Hindi translation (Roman mein): (i) Manushya nashwar hai. (ii) Hamein apne bado ka samman karna chahiye. (iii) Kashmir ko dharti ka swarg kaha jaata hai. Apni MIL ke hisaab se translate karo.\nOR Substance (Title: Force of Habit): Bure habits jaise zyada khana, peena ya smoking aasani se lag jaate hain. Jitna zyada karte hain utna pasand aata hai, aur chhodne par dukh hota hai. Achhi cheezein bhi zyada karne par harmful hoti hain, jaise kaam ya aaram. Samajhdar insaan apni aadaton ko check karta hai aur bure habit ko turant chhodne ka sankalp leta hai."
+  }
+ ]
+}
