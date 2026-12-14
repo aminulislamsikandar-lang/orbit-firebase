@@ -2,6 +2,7 @@
 // The two routes behind the prompt box (public/promptbox.js). server.js calls mount(app, deps) once; everything else stays as it was.
 //   POST /api/ask    { text, doc?, files?, course?, ch? }  -> { answer, left } | { refuse: true, message }
 //   POST /api/anime  { text, course?, ch? }                -> { video, left }  | { refuse: true, message }
+//   POST /api/dictionary { text }                          -> { entry }        | { refuse: true, message }   (no daily limit: the answer is tiny and cached by word)
 // Both are listed in course-lock-core.js GATED, so the course lock already ran: a kid-mode or wrong-course student never reaches them.
 // Free students get a daily number of uses (ASK_FREE_DAILY, ANIME_FREE_DAILY); with the parent's Gemini key there is no limit. Same-question
 // repeats are answered from memory and cost nothing. A failed AI call gives the use back.
@@ -36,7 +37,7 @@ function mount(app, d) {
     return { uid: req.user.uid, uk: !!userKeyOf(req) || isAdmin(req), q: quotas[kind] };
   }
   const limitReply = (res, kind) => res.status(429).json({ code: 'limit_reached', kind, error: 'Aaj ki limit (' + max[kind] + ') poori ho gayi. Kal dobara try karo, ya Advanced AI Features me parent ki Gemini key lagwao.' });
-  const REFUSE = { ask: 'Main sirf padhai ke sawal me madad karta hoon. Apne subject ka sawal likho.', anime: 'Video sirf padhai ke topic par banta hai. Apne subject ka topic likho.' };
+  const REFUSE = { ask: 'Main sirf padhai ke sawal me madad karta hoon. Apne subject ka sawal likho.', anime: 'Video sirf padhai ke topic par banta hai. Apne subject ka topic likho.', dict: 'Ye shabd dictionary mein nahi mila. Ek sahi shabd ya chhota phrase likho.' };
 
   app.post('/api/ask', async (req, res) => {
     try {
@@ -94,6 +95,23 @@ function mount(app, d) {
       if (!g.uk) cput(key, out.video);
       res.json({ video: out.video, left: g.uk ? null : await quotas.anime.left(g.uid) });
     } catch (e) { console.error('[anime] ' + (e && e.message)); res.status(500).json({ error: 'Kuch gadbad hui. Dobara try karo.' }); }
+  });
+  // Dictionary mode: one word -> meaning (English, Assamese, Hindi), pronunciation, example. Not counted in the free daily limits; same word = answered from memory.
+  app.post('/api/dictionary', async (req, res) => {
+    try {
+      const b = req.body || {}, word = A.validWord(b.text);
+      if (!word) return res.status(400).json({ error: 'Ek shabd ya chhota phrase likho (4 shabd tak).' });
+      const g = await gate(req, res, 'dict'); if (!g) return;
+      const key = 'dict|' + A.normWord(word), hit = cget(key);
+      if (hit) return res.json({ entry: hit });
+      const r = await geminiFor(req, A.DICT_SYSTEM, A.buildDictPrompt(word), { json: true, temperature: 0.2, maxTokens: 700, reqMs: 20000, budgetMs: 35000 });
+      if (!r.text) return res.status(502).json({ error: failMsgFor(req, r.status) });
+      const out = A.parseDict(r.text);
+      if (!out) return res.status(502).json({ error: 'Matlab samajh nahi aaya. Dobara try karo.' });
+      if (out.refuse) return res.json({ refuse: true, message: REFUSE.dict });
+      cput(key, out.entry);
+      res.json({ entry: out.entry });
+    } catch (e) { console.error('[dictionary] ' + (e && e.message)); res.status(500).json({ error: 'Kuch gadbad hui. Dobara try karo.' }); }
   });
 }
 
