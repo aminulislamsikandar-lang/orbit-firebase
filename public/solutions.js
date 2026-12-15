@@ -70,13 +70,16 @@
       const fr = d.createElement('iframe');
       fr.title = 'সমাধান';
       fr.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#f4f6f5';
-      fr.srcdoc = doc(id);
+      fr.setAttribute('sandbox', ''); fr.srcdoc = doc(id);   // empty sandbox: no scripts, no storage, no access to the app; the page is plain HTML + CSS
       const bt = d.createElement('button');
       bt.type = 'button';
       bt.className = 'sl-min';
       bt.setAttribute('aria-label', 'Solution chhota karo');
       bt.title = 'Minimise';
-      bt.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const NS = 'http://www.w3.org/2000/svg', sv = d.createElementNS(NS, 'svg'), pa = d.createElementNS(NS, 'path');   // arrow icon built from DOM nodes (no innerHTML)
+      [['viewBox', '0 0 24 24'], ['width', '18'], ['height', '18'], ['aria-hidden', 'true']].forEach(a => sv.setAttribute(a[0], a[1]));
+      [['d', 'M5 9l7 7 7-7'], ['fill', 'none'], ['stroke', '#fff'], ['stroke-width', '2.6'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(a => pa.setAttribute(a[0], a[1]));
+      sv.appendChild(pa); bt.appendChild(sv);
       bt.style.cssText = 'position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.28);opacity:.6;display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent';
       bt.addEventListener('click', minimise);
       el.appendChild(fr);

@@ -10,7 +10,7 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
 
 // tiny DOM stand-in: enough for createElement / appendChild / listeners / style
 const mk = tag => { const el = { tag, style: {}, children: [], attrs: {}, listeners: {}, className: '', setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); return c; }, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } }; return el; };
-const doc = { body: mk('body'), head: mk('head'), createElement: mk, getElementById: () => null, listeners: {}, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } };
+const doc = { body: mk('body'), head: mk('head'), createElement: mk, createElementNS: (ns, tag) => mk(tag), getElementById: () => null, listeners: {}, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } };
 let draws = 0;
 const win = { document: doc, draw: () => { draws++; } };
 const ctx = vm.createContext({ window: win, globalThis: win });
@@ -50,7 +50,9 @@ S.toggle('m10c1-a4');
 const layer = doc.body.children[0];
 t('Solution opens a full-screen layer over the whole screen', S.isOpen('m10c1-a4') && layer && layer.style.cssText.includes('position:fixed') && layer.style.cssText.includes('width:100%') && layer.style.cssText.includes('height:100%') && layer.style.display === 'block');
 const frame = layer.children[0], btn = layer.children[1];
+t('the frame is fully sandboxed (empty sandbox: no scripts, no storage, no access to the app)', frame.attrs.sandbox === '' && frame.srcdoc === S.doc('m10c1-a4'));
 t('layer holds a 100% frame with the solution page', frame.tag === 'iframe' && frame.style.cssText.includes('width:100%') && frame.style.cssText.includes('height:100%') && frame.srcdoc === S.doc('m10c1-a4'));
+t('the arrow icon is built from DOM nodes, not innerHTML', btn.children.length === 1 && btn.children[0].tag === 'svg' && btn.children[0].children[0].tag === 'path' && !/\.innerHTML\s*=/.test(read('public/solutions.js')));
 t('small see-through minimise button sits at the bottom-right', btn.tag === 'button' && btn.style.cssText.includes('right:14px') && btn.style.cssText.includes('bottom:') && /rgba\(0,0,0,\.\d+\)/.test(btn.style.cssText) && btn.style.cssText.includes('width:40px') && /aria-label/.test(JSON.stringify(btn.attrs)));
 t('page scroll behind the layer is locked while it is open', doc.body.style.overflow === 'hidden');
 btn.listeners.click[0]();
