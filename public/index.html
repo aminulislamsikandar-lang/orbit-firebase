@@ -830,8 +830,8 @@ function qHTML(q){
  ${qvHTML(q)}
  ${window.ACHECK?ACHECK.html(q):''}
  ${has?(open?`<div class="ans">${fmt(txt)}</div>${trBlock(q.id)}${imgHTML(q.id)}${isSaved(q.id)?`<div class="saved-note">Saved · ${dateFmt(SAVED[q.id].at)}</div>`:''}${toolbar(q)}`
-  :'')
-  :`${a.loading?WARP.block('Soch raha hoon…',48):`<button class="btn" data-act="ask" data-id="${q.id}">AI Answer</button>`}`}
+  :'')+(window.SOLN&&SOLN.has(q.id)?`<div class="sl-row" style="margin-top:12px">${SOLN.btn(q.id)}</div>${SOLN.panel(q.id)}`:'')
+  :`${a.loading?WARP.block('Soch raha hoon…',48):`<div class="sl-row"><button class="btn" data-act="ask" data-id="${q.id}">AI Answer</button>${window.SOLN?SOLN.btn(q.id):''}</div>${window.SOLN?SOLN.panel(q.id):''}`}`}
  ${a.err?`<div class="err" role="alert">${esc(a.err)}</div>`:''}</div>`}
 
 // Lesson reader and AI rules: translate the chapter text paragraph by paragraph, word meanings, grammar/writing rules.
@@ -1853,6 +1853,7 @@ document.addEventListener('click',e=>{
  else if(act==='setlow'){ST.low=b.dataset.v==='on'?'on':b.dataset.v==='off'?'off':'auto';stSave();draw();if(!lowData()&&ST.img!=='off')for(const k in OPEN)if(OPEN[k]&&ANS[k]&&ANS[k].text)ensureImg(k)}
  else if(act==='seti'){ST.img=b.dataset.v==='off'?'off':'on';stSave();draw();if(ST.img==='on')for(const k in OPEN)if(OPEN[k]&&ANS[k]&&ANS[k].text)ensureImg(k)}
  else if(act==='ask')ask(id,false);
+  else if(act==='soln'){if(window.SOLN)SOLN.toggle(id)}
  else if(act==='re')ask(id,true);
  else if(act==='like')like(id);
  else if(act==='tr'){const u=ui(id);u.menu=!u.menu;if(u.menu&&!u.tr)setTr(id,dLang(id));else draw()}
@@ -2005,6 +2006,8 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/plan.js"></script>
 <script src="/keynudge.js"></script>
 <script src="/profile.js"></script>
+<script src="/solutions-data.js"></script>
+<script src="/solutions.js"></script>
 <script type="module">import('/cloud.js').catch(e=>window.onCloudFail&&window.onCloudFail(e))</script>
 </body>
 </html>
