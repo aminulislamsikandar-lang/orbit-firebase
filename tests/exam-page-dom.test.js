@@ -37,10 +37,10 @@ const tick = (ms = 30) => new Promise(r => setTimeout(r, ms));
 
   click('.sitem[data-v=pyq]'); await tick();
   const tabs = () => [...d.querySelectorAll('.gtabs [data-v]')].map(b => b.dataset.v);
-  t('Exam shows four tabs: PYQ, Pass mark, Mock test, Daily challenge', JSON.stringify(tabs()) === '["pyq","pass","mock","daily"]', JSON.stringify(tabs()));
+  t('Exam shows five tabs: PYQ, Ranked Questions, Pass mark, Mock test, Daily challenge', JSON.stringify(tabs()) === '["pyq","ranked","pass","mock","daily"]', JSON.stringify(tabs()));
   click('.gtabs [data-v=mock]'); await tick(80);
   t('Mock test tab opens its page and the menu still marks Exam', w.eval('VIEW') === 'mock' && d.querySelector('#side [aria-current=page]').dataset.v === 'pyq');
-  t('Mock test setup is shown inside the page, tabs on top', /20 sawaal/.test(app().textContent) && !!app().querySelector('[data-ex=mstart]') && tabs().length === 4);
+  t('Mock test setup is shown inside the page, tabs on top', /20 sawaal/.test(app().textContent) && !!app().querySelector('[data-ex=mstart]') && tabs().length === 5);
   click('[data-ex=mstart]'); await tick();
   t('the test runs with a timer', /Time 20:00|Time 19:59/.test(app().textContent) && app().querySelectorAll('[data-ex=mpick]').length === 4);
   click('.gtabs [data-v=daily]'); await tick(80);

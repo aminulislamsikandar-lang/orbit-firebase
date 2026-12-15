@@ -674,7 +674,7 @@ const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
 const SOON={pass:['Pass mark','pass'],topper:['Topper','topper'],faculty:['Faculty','fac'],dev:['Developer','dev'],about:['Orbit kya hai','dev']};
 const TITLES={home:'Home',fav:'Favourite',pins:'Pinned',settings:'Settings'};
 // Menu items that hold several pages: the sidebar shows one item, each page shows these tabs at the top (every page is still reachable).
-const SGROUPS={saved:[['fav','Favourite'],['pins','Pinned']],videos:[['getvideo','Get Video'],['pubvideo','Public Videos']],lab:[['vlab','Virtual Lab'],['models3d','3D Models']],voice:[['bolo','Bolo'],['read','Padhne ki jaanch'],['talk','Baat-cheet']],exam:[['pyq','PYQ'],['pass','Pass mark'],['mock','Mock test'],['daily','Daily challenge']],prog:[['class','My Class'],['report','Weekly Report'],['study','Padhai ka time']]};
+const SGROUPS={saved:[['fav','Favourite'],['pins','Pinned']],videos:[['getvideo','Get Video'],['pubvideo','Public Videos']],lab:[['vlab','Virtual Lab'],['models3d','3D Models']],voice:[['bolo','Bolo'],['read','Padhne ki jaanch'],['talk','Baat-cheet']],exam:[['pyq','PYQ'],['ranked','Ranked Questions'],['pass','Pass mark'],['mock','Mock test'],['daily','Daily challenge']],prog:[['class','My Class'],['report','Weekly Report'],['study','Padhai ka time']]};
 function groupTabs(){
  const g=Object.values(SGROUPS).find(a=>a.some(x=>x[0]===VIEW));
  if(!g)return '';
@@ -1365,6 +1365,7 @@ function draw(){
  else if(VIEW==='study')body=window.STUDY?STUDY.viewHTML():'';
 else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML():'';
  else if(VIEW==='pyq')body=window.PYQ?PYQ.viewHTML():'';
+ else if(VIEW==='ranked')body=window.PYQ?PYQ.rankedHTML():'';
  else if(VIEW==='mock'||VIEW==='daily')body=window.EXAM?EXAM.viewHTML(VIEW):'';
  else if(VIEW==='plan'||VIEW==='planover')body=window.PLAN?PLAN.viewHTML(VIEW):'';
  else if(VIEW==='esperto')body='<iframe src="/esperto.html" title="Esperto live tutor" allow="microphone" style="width:100%;height:calc(100dvh - 150px);min-height:520px;border:0;border-radius:16px"></iframe>';
@@ -1399,7 +1400,7 @@ function drawSide(){
  // One item per section. Pages that share a section (Favourite + Pinned, the two Videos pages, ...) show tabs at the top of the page; see SGROUPS.
  const item=(v,ico,label,badge,alts)=>`<button class="sitem" data-act="nav" data-v="${v}" ${VIEW===v||(alts&&alts.includes(VIEW))?'aria-current="page"':''}>${I[ico]}<span>${label}</span>${badge!=null?`<span class="sbadge">${badge}</span>`:''}</button>`;
  $('#side').innerHTML=`<div class="shead"><div class="logo" style="font-size:22px">${LOGO}Orbit</div><button class="ic" data-act="close" aria-label="Menu band karo">${I.close}</button></div>
- ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('mission','mission','Mission')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['pass','mock','daily'])}${item('dash','class','Meri progress')}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
+ ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('mission','mission','Mission')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['ranked','pass','mock','daily'])}${item('dash','class','Meri progress')}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
  <div class="sgap"></div><div class="sline"></div>
  ${item('settings','set','Settings',null,['topper','faculty','dev','about'])}${item('login','login',USER?'Account':'Log in')}`;
 }
