@@ -7,7 +7,7 @@
   'use strict';
   const g = window;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const S = { idx: null, idxErr: '', papers: {}, perr: {}, busy: {}, subj: '', paper: '', picked: {}, shown: {} };
+  const S = { idx: null, idxErr: '', papers: {}, perr: {}, busy: {}, subj: '', paper: '', picked: {}, shown: {}, rk: null, rkErr: '', rsubj: '', rmark: 1, open: {} };
   const redraw = () => { if (typeof g.draw === 'function') g.draw(); };
   const get = (url, done) => {
     fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(j => done(null, j)).catch(e => done(e));
@@ -21,11 +21,12 @@
     get('/pyq/' + id + '.json', (e, j) => { S.busy[id] = 0; if (e || !j || !Array.isArray(j.questions)) S.perr[id] = 'Paper load nahi hua. Dobara try karo.'; else S.papers[id] = j; redraw(); });
   }
   const letters = ['a', 'b', 'c', 'd'];
-  function qHTML(p, q) {
-    const k = p.id + '#' + q.no, mcq = q.type === 'mcq';
+  // o (only for Ranked Questions): { head: line above the question, text: one half of an "OR" question, part: 'a' or 'b' }
+  function qHTML(p, q, o) {
+    const k = p.id + '#' + q.no + (o && o.part || ''), mcq = q.type === 'mcq';
     const imgOk = q.img && /^[a-z0-9-]+$/.test(q.img);
-    let h = '<div class="card pyqq"><div class="pyqh"><b>Q' + esc(q.no) + '.</b><span class="mut">' + esc(q.marks) + (q.marks === 1 ? ' mark' : ' marks') + '</span></div>';
-    h += '<p dir="auto" style="white-space:pre-wrap;margin:8px 0">' + esc(q.q) + '</p>';
+    let h = '<div class="card pyqq"><div class="pyqh"><b>' + (o ? esc(o.head) : 'Q' + esc(q.no) + '.') + '</b><span class="mut">' + esc(q.marks) + (q.marks === 1 ? ' mark' : ' marks') + '</span></div>';
+    h += '<p dir="auto" style="white-space:pre-wrap;margin:8px 0">' + esc(o && o.text || q.q) + '</p>';
     if (imgOk) h += '<img class="pyqimg" src="/pyq/img/' + esc(q.img) + '.png" alt="Q' + esc(q.no) + ' ka diagram" loading="lazy">';
     if (mcq) {
       const pk = S.picked[k];
@@ -65,6 +66,52 @@
     h += '<p class="mut" style="margin:0 0 6px">SEBA Class 10 ke pichhle saalon ke question papers. Subject chuno.</p>';
     return h + S.idx.subjects.map(s => '<button class="card" style="display:block;width:100%;text-align:left;border:0;color:inherit;cursor:pointer" data-px="subj" data-k="' + esc(s.id) + '"><b>' + esc(s.name) + '</b><div class="mut">' + s.papers.length + (s.papers.length === 1 ? ' paper' : ' papers') + '</div></button>').join('');
   }
+  // Ranked Questions: /pyq/ranked.json lists topics per mark value; each ref "21.41a" = HSLC 2021, Q41, first half of an OR question.
+  // The question text is always read from the paper itself, so it is exactly what was asked.
+  function loadRanked() {
+    if (S.rk || S.busy.rk) return; S.busy.rk = 1;
+    get('/pyq/ranked.json', (e, j) => { S.busy.rk = 0; if (e || !j || !Array.isArray(j.subjects)) S.rkErr = 'Ranked questions load nahi hue. Internet check karke dobara kholo.'; else S.rk = j; redraw(); });
+  }
+  // How often the topic came: in 3 of 4 papers or more = Zyada, in half or more = Medium.
+  const chance = r => r >= 0.75 ? 'Zyada' : r >= 0.5 ? 'Medium' : 'Kam';
+  function refHTML(subj, ref) {
+    const m = /^(\d\d)\.(\d+)([ab]?)$/.exec(ref), p = m && S.papers[subj + '-20' + m[1]];
+    const q = p && p.questions.find(x => x.no === Number(m[2]));
+    if (!q) return '';
+    const text = m[3] ? String(q.q).split(/\s+OR\s+/)[m[3] === 'a' ? 0 : 1] : '';
+    return qHTML(p, q, { head: 'HSLC ' + p.year + ', Q' + q.no, text, part: m[3] });
+  }
+  function topicHTML(sub, mk, t, i) {
+    const k = sub.id + '|' + mk + '|' + t.name, open = !!S.open[k];
+    let h = '<button class="card" style="display:block;width:100%;text-align:left;border:0;color:inherit;cursor:pointer" data-px="topic" data-k="' + esc(k) + '" aria-expanded="' + open + '"><b>' + (i + 1) + '. ' + esc(t.name) + '</b><div class="mut">Chance: ' + chance(t.years.length / sub.papers.length) + ' · ' + sub.papers.length + ' me se ' + t.years.length + ' saal aaya · ' + esc(mk) + ' mark me: ' + esc(t.markYears.join(', ')) + '</div></button>';
+    if (!open) return h;
+    h += t.refs.map(r => refHTML(sub.id, r)).join('');
+    return h + t.samples.map((x, n) => {
+      const sk = 's|' + k + '|' + n;
+      return '<div class="card pyqq pyqs"><div class="pyqh"><b>Sample question</b><span class="mut">' + esc(mk) + (mk === 1 ? ' mark' : ' marks') + '</span></div><p class="mut" style="font-size:13px;margin:2px 0 0">Orbit ne banaya hai, paper me nahi aaya.</p><p dir="auto" style="white-space:pre-wrap;margin:8px 0">' + esc(x.q) + '</p>'
+        + (S.shown[sk] ? '<div class="pyqe"><b>Model answer</b><p style="white-space:pre-wrap;margin:6px 0 0">' + esc(x.a) + '</p></div>' : '<button class="btn" data-px="show" data-k="' + esc(sk) + '">Answer dikhao</button>') + '</div>';
+    }).join('');
+  }
+  function rankedHTML() {
+    loadRanked();
+    let h = css + '<h1 style="font-size:26px;margin-top:14px">Ranked Questions</h1>';
+    if (S.rkErr) return h + '<p class="err" role="alert">' + esc(S.rkErr) + '</p>';
+    if (!S.rk) return h + '<p class="mut">Load ho raha hai…</p>';
+    const sub = S.rk.subjects.find(s => s.id === S.rsubj);
+    if (!sub) {
+      h += '<p class="mut" style="margin:0 0 6px">SEBA Class 10: pichhle papers me jo topic zyada aaya, woh upar. Subject chuno.</p>';
+      return h + S.rk.subjects.map(s => '<button class="card" style="display:block;width:100%;text-align:left;border:0;color:inherit;cursor:pointer" data-px="rsubj" data-k="' + esc(s.id) + '"><b>' + esc(s.name) + '</b><div class="mut">' + s.papers.length + ' papers se</div></button>').join('');
+    }
+    h += '<button class="btn" data-px="rback">Wapas</button><h2 style="margin:12px 0 2px;font-size:20px">' + esc(sub.name) + '</h2>';
+    h += '<p class="mut" style="font-size:13px;margin:0 0 8px">Sirf ' + sub.papers.length + ' papers (' + esc(sub.papers.map(id => id.slice(-4)).sort().join(', ')) + ') ke pattern se andaza hai, guarantee nahi. Answers Orbit ne khud banaye hain, official key nahi.</p>';
+    sub.papers.forEach(loadPaper);
+    const bad = sub.papers.find(id => S.perr[id]);
+    if (bad) return h + '<p class="err" role="alert">' + esc(S.perr[bad]) + '</p>';
+    if (!sub.papers.every(id => S.papers[id])) return h + '<p class="mut">Papers load ho rahe hain…</p>';
+    const tier = sub.marks.find(x => x.m === S.rmark) || sub.marks[0];
+    h += '<div class="chips" role="group" aria-label="Marks">' + sub.marks.map(x => '<button class="chip" data-px="mark" data-k="' + x.m + '" aria-pressed="' + (x === tier) + '">' + x.m + ' mark</button>').join('') + '</div>';
+    return h + tier.topics.map((t, i) => topicHTML(sub, tier.m, t, i)).join('');
+  }
   g.document.addEventListener('click', e => {
     const b = e.target && e.target.closest ? e.target.closest('[data-px]') : null;
     if (!b || b.disabled) return;
@@ -74,8 +121,12 @@
     else if (a === 'back') { if (S.paper) S.paper = ''; else S.subj = ''; }
     else if (a === 'pick') { if (S.picked[k] == null) S.picked[k] = Number(b.dataset.i); }
     else if (a === 'show') S.shown[k] = true;
+    else if (a === 'rsubj') { S.rsubj = k; S.rmark = 1; }
+    else if (a === 'rback') S.rsubj = '';
+    else if (a === 'mark') S.rmark = Number(k);
+    else if (a === 'topic') S.open[k] = !S.open[k];
     else return;
     redraw();
   });
-  g.PYQ = { viewHTML, _state: S, _reset() { S.idx = null; S.idxErr = ''; S.papers = {}; S.perr = {}; S.busy = {}; S.subj = ''; S.paper = ''; S.picked = {}; S.shown = {}; } };
+  g.PYQ = { viewHTML, rankedHTML, _state: S, _reset() { S.idx = null; S.idxErr = ''; S.papers = {}; S.perr = {}; S.busy = {}; S.subj = ''; S.paper = ''; S.picked = {}; S.shown = {}; S.rk = null; S.rkErr = ''; S.rsubj = ''; S.rmark = 1; S.open = {}; } };
 })();
