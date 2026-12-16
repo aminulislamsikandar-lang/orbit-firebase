@@ -1,0 +1,20 @@
+// Class 9 Social Science (English medium): all 13 chapters open. Run: node tests/social9en.test.js
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const QUIZ = require(path.join(ROOT, 'questions.js')), RECALL = require(path.join(ROOT, 'recall-core.js'));
+let pass = 0, fail = 0;
+const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + name + (extra ? '  ' + extra : '')); } };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const c = QUIZ.courses.find(x => x.id === 'c9-social');
+const OPEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const qs = c.chapters.flatMap(ch => ch.sections.flatMap(s => s.questions));
+t('course: Class 9, Social Science, English medium, 13 chapters', c.class === 9 && c.subject === 'Social Science' && c.medium === 'English' && c.chapters.length === 13);
+t('all 13 chapters open and ready', c.chapters.every(ch => !ch.locked && RECALL.isReady(ch)));
+t('question counts per chapter', same(OPEN.map(n => c.chapters[n - 1].sections.map(s => s.questions.length)), [[10, 11], [9, 15], [18, 9, 10], [12, 5, 12, 10], [3, 8, 6, 6], [25], [26], [23], [29], [10, 5, 7], [10, 6, 5], [13, 9, 3, 8, 5], [7, 7, 6, 7, 7, 7]]));
+t('ids unique, ss9en-prefixed, no clash with other courses', new Set(qs.map(q => q.id)).size === qs.length && qs.every(q => /^ss9en(?:[1-9]|1[0-3])-/.test(q.id)) && QUIZ.courses.filter(x => x !== c).every(x => x.chapters.every(ch => (ch.sections || []).every(s => s.questions.every(q => !q.id.startsWith('ss9en'))))));
+t('notes within 6000 characters', c.chapters.filter(ch => !ch.locked).every(ch => ch.context.length <= 6000));
+t('no Assamese script', !/[ঀ-৿]/.test(JSON.stringify(c)));
+t('ch6 Q23 has 16 matching items; ch7 Q22-26 have 7, 6, 13, 9, 7 parts', c.chapters[5].sections[0].questions[22].parts.length === 16 && same([21, 22, 23, 24, 25].map(i => c.chapters[6].sections[0].questions[i].parts.length), [7, 6, 13, 9, 7]));
+t('key facts in notes', [[1, ['1498', 'Plassey', '1861', 'Ripon']], [8, ['Himadri', 'Deccan', 'monsoon']], [9, ['Kaziranga', 'Majuli', 'BTAD']], [10, ['Hume', 'UPA', 'NDA']], [12, ['Oikonomia', '1776', 'Robbins', '2,400']], [13, ['Crowther', 'SMART', '27%', 'SEBI']]].every(([n, ks]) => ks.every(k => c.chapters[n - 1].context.includes(k))));
+console.log(pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);
