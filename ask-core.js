@@ -18,6 +18,10 @@ const clean = (s, n) => strip(s).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\
 const cleanText = raw => clean(raw, MAX_TEXT);
 const cleanDoc = raw => clean(raw, MAX_DOC);
 const cleanQctx = raw => clean(raw, MAX_QCTX);
+// "Snip" doubt: the part of an AI answer the student selected, and the whole answer it came from.
+const MAX_QSEL = 800, MAX_QANS = 2500;
+const cleanQsel = raw => clean(raw, MAX_QSEL);
+const cleanQans = raw => clean(raw, MAX_QANS);
 
 // Attached photos / PDFs -> [{mime, data}] (at most MAX_FILES); null when one of them is not acceptable.
 function validFiles(list) {
@@ -55,9 +59,13 @@ function contextLines({ cls, subject, medium, chapter, notes } = {}) {
   return l;
 }
 
-function buildAskPrompt({ text, doc, ctx, hasFiles, qctx }) {
+function buildAskPrompt({ text, doc, ctx, hasFiles, qctx, qsel, qans }) {
   const p = contextLines(ctx);
   if (qctx) p.push('The student opened this textbook question and is asking about it. The student text below is a doubt about this question:\n"""\n' + qctx + '\n"""');
+  if (qsel) {
+    if (qans) p.push('The answer the student was reading (for your reference):\n"""\n' + qans + '\n"""');
+    p.push('The student selected only this part of that answer and has a doubt about exactly this part. Explain this part simply, in more detail, and answer the student text below about it:\n"""\n' + qsel + '\n"""');
+  }
   if (hasFiles) p.push('(The student attached a photo or PDF: read it and answer from it.)');
   if (doc) p.push('Attached file text:\n"""\n' + doc + '\n"""');
   p.push('Student question: ' + (text || '(see the attachment)'));
@@ -213,4 +221,4 @@ function parseDict(text) {
   return e.word && e.en && (e.as || e.hi) ? { entry: e } : null;
 }
 
-module.exports = { validWord, normWord, DICT_SYSTEM, buildDictPrompt, parseDict, MAX_TEXT, MAX_QCTX, MAX_DOC, cleanQctx, MAX_FILES, FILE_MIMES, cleanText, cleanDoc, validFiles, ASK_SYSTEM, buildAskPrompt, parseAsk, cacheKey, normQ, ANIME_SYSTEM, buildAnimePrompt, parseAnime, sanitizeVideo, parseVideo, checkVideo: (video, topic) => G.check(video, topic), readable, contextLines };
+module.exports = { validWord, normWord, DICT_SYSTEM, buildDictPrompt, parseDict, MAX_TEXT, MAX_QCTX, MAX_DOC, cleanQctx, MAX_QSEL, MAX_QANS, cleanQsel, cleanQans, MAX_FILES, FILE_MIMES, cleanText, cleanDoc, validFiles, ASK_SYSTEM, buildAskPrompt, parseAsk, cacheKey, normQ, ANIME_SYSTEM, buildAnimePrompt, parseAnime, sanitizeVideo, parseVideo, checkVideo: (video, topic) => G.check(video, topic), readable, contextLines };

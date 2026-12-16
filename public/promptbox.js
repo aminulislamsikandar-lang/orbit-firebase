@@ -123,7 +123,7 @@ body.pbx-on #app{padding-bottom:120px}
   }
 
   // ------------------------------------------------------------------ state
-  const S = { anime: false, dict: false, menu: false, text: '', att: [], busy: false, res: null, copied: false, hits: [], qctx: '', qlabel: '', qch: null };
+  const S = { anime: false, dict: false, menu: false, text: '', att: [], busy: false, res: null, copied: false, hits: [], qctx: '', qlabel: '', qch: null, qsel: '', qans: '' };
   let root, ta, sendB, sheetEl, popEl, filesEl, modeEl, fimg, fdoc, vid = null, vp = { i: 0, on: true, t: 0 };
 
   // Where the box is allowed: a logged-in student with a normal course, on the home / course / chapter pages. Never in kid mode or other screens.
@@ -327,17 +327,20 @@ body.pbx-on #app{padding-bottom:120px}
   }
   function closeSheet() { S.res = null; vid = null; dropQ(); drawSheet(); }
   // The textbook question attached from the 3-dot menu "Chat": it goes with every ask until the sheet is closed, another question is attached or the chapter changes. It is not drawn on screen.
-  function dropQ() { if (!S.qctx) return; S.qctx = ''; S.qlabel = ''; S.qch = null; if (ta) ta.removeAttribute('placeholder'); }
+  function dropQ() { if (!S.qctx) return; S.qctx = ''; S.qlabel = ''; S.qch = null; S.qsel = ''; S.qans = ''; if (ta) ta.removeAttribute('placeholder'); if (filesEl) drawFiles(); }
   function attachQuestion(o) {
     const t = String((o && o.text) || '').trim(); if (!t) return false;
     S.qctx = t.slice(0, 1500); S.qlabel = String((o && o.label) || '').slice(0, 20);
     S.qch = (typeof NAV !== 'undefined' && NAV) ? NAV.ch : null;
-    S.res = null; vid = null; drawSheet();
-    if (ta) { ta.setAttribute('placeholder', (S.qlabel ? S.qlabel + ' ke baare mein ' : '') + 'poochho...'); try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }
+    // "Snip": a part of the AI answer the student selected (and the whole answer it came from). It shows as a chip above the box and goes with every ask until removed.
+    S.qsel = String((o && o.sel) || '').trim().slice(0, 800); S.qans = S.qsel ? String((o && o.ans) || '').slice(0, 2500) : '';
+    S.res = null; vid = null; drawSheet(); if (filesEl) drawFiles();
+    if (ta) { ta.setAttribute('placeholder', S.qsel ? 'Chune hue hisse ke baare mein poochho...' : (S.qlabel ? S.qlabel + ' ke baare mein ' : '') + 'poochho...'); try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }
     return true;
   }
   function drawFiles() {
-    filesEl.hidden = !S.att.length; clear(filesEl);
+    filesEl.hidden = !S.att.length && !S.qsel; clear(filesEl);
+    if (S.qsel) { const one = S.qsel.replace(/\s+/g, ' '); filesEl.appendChild(el('span', { class: 'pbx-chip pbx-sel', title: S.qsel }, [el('span', { text: '\u2702 ' + (one.length > 70 ? one.slice(0, 70) + '\u2026' : one) }), btn('rmsel', 'Chuna hua hissa hatao', '', [icon('close')])])); }
     S.att.forEach((a, i) => filesEl.appendChild(el('span', { class: 'pbx-chip' }, [el('span', { text: a.name }), btn('rmf', a.name + ' hatao', '', [icon('close')], { 'data-i': i })])));
   }
   const row = (act, ic, title, sub, extra) => btn(act, '', 'pbx-row', [icon(ic), el('span', { class: 'pbx-rt' }, [el('b', { text: title }), sub ? el('small', { text: sub }) : null])], extra);
@@ -405,6 +408,7 @@ body.pbx-on #app{padding-bottom:120px}
     setText(''); S.att = []; drawFiles();
     const body = { text, ...context() };
     if (S.qctx && !anime) body.qctx = S.qctx;
+    if (S.qsel && !anime) { body.qsel = S.qsel; body.qans = S.qans; }
     try {
       let r;
       if (anime) r = await g.api('/api/anime', body);
@@ -452,6 +456,7 @@ body.pbx-on #app{padding-bottom:120px}
       else if (a === 'dict') setMode('dict');
       else if (a === 'modeoff') { S.anime = false; S.dict = false; drawMode(); setText(S.text); ta.focus(); }
       else if (a === 'say') say(S.res && S.res.entry && S.res.entry.word);
+      else if (a === 'rmsel') { S.qsel = ''; S.qans = ''; if (ta) ta.setAttribute('placeholder', (S.qlabel ? S.qlabel + ' ke baare mein ' : '') + 'poochho...'); drawFiles(); setText(S.text); }
       else if (a === 'rmf') { S.att.splice(+b.dataset.i, 1); drawFiles(); setText(S.text); }
       else if (a === 'hit') { const h = S.hits[+b.dataset.i]; if (h) openQuestion(h); }
       else if (a === 'askai') send();
@@ -484,5 +489,7 @@ body.pbx-on #app{padding-bottom:120px}
     g.addEventListener('popstate', () => g.setTimeout(sync, 0));
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
-  g.PROMPTBOX = { sync, search, attachQuestion, state: S, _t: { allowed, context, validWord, normWord } };
+  // The mini chat of the full-screen solution (solutions.js) asks through here: same login, course context and AI limit as the bottom box.
+  const askWith = body => g.api('/api/ask', { ...context(), ...body });
+  g.PROMPTBOX = { sync, search, attachQuestion, ask: askWith, errText: msg, state: S, _t: { allowed, context, validWord, normWord } };
 })(window);

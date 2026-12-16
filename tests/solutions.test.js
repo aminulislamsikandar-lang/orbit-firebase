@@ -9,7 +9,7 @@ let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + name + (extra ? '  ' + extra : '')); } };
 
 // tiny DOM stand-in: enough for createElement / appendChild / listeners / style
-const mk = tag => { const el = { tag, style: {}, children: [], attrs: {}, listeners: {}, className: '', setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); return c; }, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } }; return el; };
+const mk = tag => { const el = { tag, style: {}, children: [], attrs: {}, listeners: {}, className: '', setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); return c; }, insertBefore(c, ref) { const i = this.children.indexOf(ref); this.children.splice(i < 0 ? this.children.length : i, 0, c); return c; }, remove() {}, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } }; return el; };
 const doc = { body: mk('body'), head: mk('head'), createElement: mk, createElementNS: (ns, tag) => mk(tag), getElementById: () => null, listeners: {}, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } };
 let draws = 0;
 const win = { document: doc, draw: () => { draws++; } };
@@ -49,10 +49,11 @@ t('nothing is open at first', !S.isOpen('m10c1-a4') && doc.body.children.length 
 S.toggle('m10c1-a4');
 const layer = doc.body.children[0];
 t('Solution opens a full-screen layer over the whole screen', S.isOpen('m10c1-a4') && layer && layer.style.cssText.includes('position:fixed') && layer.style.cssText.includes('width:100%') && layer.style.cssText.includes('height:100%') && layer.style.display === 'block');
-const frame = layer.children[0], btn = layer.children[1];
-t('the frame is fully sandboxed (empty sandbox: no scripts, no storage, no access to the app)', frame.attrs.sandbox === '' && frame.srcdoc === S.doc('m10c1-a4'));
+const frame = layer.children[0], snip = layer.children[1], btn = layer.children[2];
+t('the frame sandbox allows only same-origin (so Snip can read it) and never scripts, forms or popups', frame.attrs.sandbox === 'allow-same-origin' && !/allow-scripts|allow-forms|allow-popups|allow-top-navigation/.test(frame.attrs.sandbox) && frame.srcdoc === S.doc('m10c1-a4'));
 t('layer holds a 100% frame with the solution page', frame.tag === 'iframe' && frame.style.cssText.includes('width:100%') && frame.style.cssText.includes('height:100%') && frame.srcdoc === S.doc('m10c1-a4'));
 t('the arrow icon is built from DOM nodes, not innerHTML', btn.children.length === 1 && btn.children[0].tag === 'svg' && btn.children[0].children[0].tag === 'path' && !/\.innerHTML\s*=/.test(read('public/solutions.js')));
+t('a scissor button sits one button-width to the left of the minimise button, same look', snip.tag === 'button' && snip.className === 'sl-snip' && snip.style.cssText.includes('right:64px') && snip.style.cssText.includes('width:40px') && snip.children[0].tag === 'svg' && /aria-label/.test(JSON.stringify(snip.attrs)) && snip.attrs['aria-pressed'] === 'false');
 t('small see-through minimise button sits at the bottom-right', btn.tag === 'button' && btn.style.cssText.includes('right:14px') && btn.style.cssText.includes('bottom:') && /rgba\(0,0,0,\.\d+\)/.test(btn.style.cssText) && btn.style.cssText.includes('width:40px') && /aria-label/.test(JSON.stringify(btn.attrs)));
 t('page scroll behind the layer is locked while it is open', doc.body.style.overflow === 'hidden');
 btn.listeners.click[0]();
@@ -65,6 +66,7 @@ S.toggle('m10c1-a1'); S.toggle('m10c1-a2');
 t('opening another solution minimises the first one', !S.isOpen('m10c1-a1') && S.isOpen('m10c1-a2') && doc.body.children[1].style.display === 'none');
 S.toggle('nope');
 t('toggle of an unknown id does nothing', !S.isOpen('nope') && doc.body.children.length === 3);
+t('Snip is exposed and the page-text helpers exist', typeof S.snip === 'function' && S._t && typeof S._t.collect === 'function');
 t('the layer does not need an app redraw', draws === 0);
 
 const html = read('public/index.html'), sw = read('public/sw.js');

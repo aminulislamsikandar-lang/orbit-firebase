@@ -70,6 +70,18 @@ h2.sec{margin:26px 0 8px;font-size:20px}
 button.row[data-act="lock"]{opacity:.55}   /* every locked chapter looks the same: empty ones match the plan-locked ones (plan.js dims those the same way) */
 .ans{background:var(--ans);border-radius:14px;padding:12px 14px;margin-top:12px;overflow-wrap:anywhere}
 .ans.trans{margin-top:8px;border-left:3px solid var(--mut)}
+.snips .snl{padding:7px 10px;margin:2px -10px;min-height:36px;border-radius:8px;cursor:pointer;-webkit-user-select:text;user-select:text;-webkit-tap-highlight-color:transparent;box-shadow:inset 3px 0 0 transparent;transition:background .15s ease,box-shadow .15s ease}
+.snips .snl:hover{background:var(--hov)}
+.snips .snl.on{background:var(--hov);box-shadow:inset 3px 0 0 var(--tx)}
+.snips .snl:focus-visible{outline:2px solid var(--tx);outline-offset:1px}
+.snips .snsp{height:6px}
+.snbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.snbar .snprev{flex:1 1 160px;min-width:0;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snbar{animation:snin .18s ease}
+.snbar .btn{transition:opacity .15s ease}
+.snbar .btn:disabled{opacity:.45}
+@keyframes snin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.snips .snl,.snbar,.snbar .btn{transition:none;animation:none}}
 .saved-note{font-size:13px;color:var(--mut);margin-top:6px}
 .q.can{cursor:pointer}
 .qb{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-radius:12px}
@@ -314,7 +326,8 @@ const I={
  lab:ic('<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>'),
  dev:ic('<path d="M8 8l-5 4 5 4"/><path d="M16 8l5 4-5 4"/><path d="M14 5l-4 14"/>'),
  set:ic('<path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/>'),
-  more:ic('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'),
+  snip:ic('<circle cx="6" cy="6" r="3"/><path d="M8.1 8.1L12 12"/><path d="M20 4L8.1 15.9"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8L20 20"/>'),
+ more:ic('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'),
   next:ic('<path d="M9 6l6 6-6 6"/>'),
  back:ic('<path d="M15 6l-6 6 6 6"/>'),
  lock:ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
@@ -790,6 +803,7 @@ function toolbar(q){
  return `<div class="tb" role="toolbar" aria-label="Answer tools">
   <button class="ic ${sv?'liked':''}" data-act="like" data-id="${id}" title="${sv?'Saved hai (hatane ke liye dabao)':'Is answer ko save karo'}" aria-label="${sv?'Saved answer, hatane ke liye dabao':'Answer save karo'}" aria-pressed="${sv}">${I.heart}</button>
   <button class="ic" data-act="cp" data-id="${id}" title="Copy" aria-label="Answer copy karo">${u.copied?I.ok:I.cp}</button>
+  <button class="ic" data-act="snip" data-id="${id}" title="Answer ka hissa chuno aur doubt poochho" aria-label="Answer ka hissa chuno aur doubt poochho" aria-pressed="${!!u.snip}">${I.snip}</button>
   <button class="ic ${tr&&tr.loading?'spin':''}" data-act="tr" data-id="${id}" title="Translate" aria-label="Translate" aria-pressed="${!!(u.menu||u.tr)}">${I.tr}</button>
   <button class="ic ${v.loading?'spin':''}" data-act="vis" data-id="${id}" title="Diagram" aria-label="Diagram dikhao" aria-pressed="${!!u.vis}">${I.vis}</button>
   ${ytIcon(q)}
@@ -815,6 +829,45 @@ function toolbar(q){
  ${u.vis&&v.err?`<div class="err" role="alert">${esc(v.err)}</div>`:''}
  ${u.msg?`<div class="mut" style="margin-top:8px" role="status">${esc(u.msg)}</div>`:''}`}
 
+// "Snip" (scissor icon): the student picks one or more lines of an AI answer (tap a line) or drags to select text, then asks a doubt about only that part.
+// The part goes to the bottom chatbox as a chip (PROMPTBOX.attachQuestion with sel/ans); /api/ask puts it in the prompt.
+const snLines=id=>Object.keys(ui(id).sel||{}).filter(k=>ui(id).sel[k]).map(Number).sort((a,b)=>a-b);
+function snChosen(id){const u=ui(id);if(u.seltxt)return u.seltxt;const L=plain(srcText(id)).split('\n');return snLines(id).map(i=>(L[i]||'').trim()).filter(Boolean).join('\n')}
+const snPrev=ch=>{const one=String(ch||'').replace(/\s+/g,' ');return one?'✂ '+(one.length>90?one.slice(0,90)+'…':one):'Line par tap karo ya text select karo'};
+const snQ=id=>window.CSS&&CSS.escape?CSS.escape(id):id;
+// Tapping a line or dragging a selection only repaints the lines and the bar (no page redraw), so it stays smooth and a drag-selection is not lost.
+function snSync(id){
+ const w=document.querySelector('.snips[data-snip="'+snQ(id)+'"]');if(!w)return;
+ const u=ui(id),sel=u.sel||{};
+ w.querySelectorAll('.snl').forEach(x=>{const on=!!sel[x.dataset.i];x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});
+ const bar=document.querySelector('.snbar[data-snbar="'+snQ(id)+'"]');if(!bar)return;
+ const ch=snChosen(id),a=bar.querySelector('[data-act="snask"]');
+ bar.querySelector('.snprev').textContent=snPrev(ch);bar.classList.toggle('has',!!ch);if(a)a.disabled=!ch;
+}
+function snipAns(id,txt){
+ const u=ui(id);
+ if(!u.snip)return `<div class="ans">${fmt(txt)}</div>`;
+ const sel=u.sel||{},ch=snChosen(id);
+ return `<div class="ans snips" data-snip="${esc(id)}">${String(txt).split('\n').map((l,i)=>l.trim()?`<div class="snl ${sel[i]?'on':''}" data-act="snl" data-id="${esc(id)}" data-i="${i}" role="checkbox" aria-checked="${!!sel[i]}" tabindex="0">${fmt(l)}</div>`:'<div class="snsp"></div>').join('')}</div>
+ <div class="snbar" data-snbar="${esc(id)}"><span class="snprev" aria-live="polite">${esc(snPrev(ch))}</span><button class="btn" data-act="snask" data-id="${esc(id)}" ${ch?'':'disabled'}>Poochho</button><button class="chip" data-act="snx" data-id="${esc(id)}">Band karo</button></div>`}
+function snOff(id){const u=ui(id);u.snip=false;u.sel={};u.seltxt=''}
+function snAsk(id){
+ const u=ui(id),ch=snChosen(id),o=qChatText(id);
+ if(!ch){u.msg='Pehle answer ka koi hissa chuno.';draw();return}
+ if(!(o&&o.text&&window.PROMPTBOX&&PROMPTBOX.attachQuestion)){u.msg='Chatbox abhi nahi khula. Thodi der baad try karo.';draw();return}
+ PROMPTBOX.attachQuestion({text:o.text,label:o.label,sel:ch,ans:plain(srcText(id))});
+ snOff(id);u.msg='';draw();
+}
+// A drag-selection inside a snip answer is remembered (no redraw, so the selection stays) and shown in the bar.
+document.addEventListener('selectionchange',()=>{
+ const sl=window.getSelection&&window.getSelection();if(!sl||sl.isCollapsed)return;
+ const n=sl.anchorNode,box=n&&(n.nodeType===1?n:n.parentElement);const w=box&&box.closest&&box.closest('.snips[data-snip]');if(!w)return;
+ const id=w.dataset.snip,t=String(sl).trim();if(!t)return;
+ const u=ui(id);u.seltxt=t.slice(0,800);u.sel={};snSync(id);
+});
+// Esc closes the select mode.
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const ks=Object.keys(UI).filter(k=>UI[k].snip);if(ks.length){ks.forEach(snOff);draw()}});
+
 function figHTML(s){return s?`<div class="fig"><img alt="Figure" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}"></div>`:''}
 function tblHTML(q){
  const t=q.table;if(!t||!t.head)return '';
@@ -829,7 +882,7 @@ function qHTML(q){
  ${qtrHTML(q)}
  ${qvHTML(q)}
  ${window.ACHECK?ACHECK.html(q):''}
- ${has?(open?`<div class="ans">${fmt(txt)}</div>${trBlock(q.id)}${imgHTML(q.id)}${isSaved(q.id)?`<div class="saved-note">Saved · ${dateFmt(SAVED[q.id].at)}</div>`:''}${toolbar(q)}`
+ ${has?(open?`${snipAns(q.id,txt)}${trBlock(q.id)}${imgHTML(q.id)}${isSaved(q.id)?`<div class="saved-note">Saved · ${dateFmt(SAVED[q.id].at)}</div>`:''}${toolbar(q)}`
   :'')+(window.SOLN&&SOLN.has(q.id)?`<div class="sl-row" style="margin-top:12px">${SOLN.btn(q.id)}</div>${SOLN.panel(q.id)}`:'')
   :`${a.loading?WARP.block('Soch raha hoon…',48):`<div class="sl-row"><button class="btn" data-act="ask" data-id="${q.id}">AI Answer</button>${window.SOLN?SOLN.btn(q.id):''}</div>${window.SOLN?SOLN.panel(q.id):''}`}`}
  ${a.err?`<div class="err" role="alert">${esc(a.err)}</div>`:''}</div>`}
@@ -1767,7 +1820,7 @@ document.addEventListener('click',e=>{
  if(openQ.length&&!(e.target.closest&&e.target.closest('.qmenu,[data-act="qm"]'))){openQ.forEach(k=>{UI[k].qm=false});draw()}
  const b=e.target.closest('[data-act]');
  if(!b){const c=e.target.closest('.q[data-qid]');
-  if(c&&!e.target.closest('.ans,.tb,.chips,.vis,.btn,.fxbox,textarea,input,a,button')&&!String(window.getSelection()))toggleOpen(c.dataset.qid);
+  if(c&&!e.target.closest('.ans,.tb,.chips,.vis,.btn,.fxbox,.snbar,textarea,input,a,button')&&!String(window.getSelection()))toggleOpen(c.dataset.qid);
   return}
  if(b.disabled)return;
  const id=b.dataset.id,act=b.dataset.act;
@@ -1853,6 +1906,10 @@ document.addEventListener('click',e=>{
  else if(act==='setlow'){ST.low=b.dataset.v==='on'?'on':b.dataset.v==='off'?'off':'auto';stSave();draw();if(!lowData()&&ST.img!=='off')for(const k in OPEN)if(OPEN[k]&&ANS[k]&&ANS[k].text)ensureImg(k)}
  else if(act==='seti'){ST.img=b.dataset.v==='off'?'off':'on';stSave();draw();if(ST.img==='on')for(const k in OPEN)if(OPEN[k]&&ANS[k]&&ANS[k].text)ensureImg(k)}
  else if(act==='ask')ask(id,false);
+ else if(act==='snip'){const u=ui(id);if(u.snip)snOff(id);else{u.snip=true;u.sel={};u.seltxt=''}u.msg='';draw()}
+ else if(act==='snl'){if(String(window.getSelection&&window.getSelection()))return;const u=ui(id),i=+b.dataset.i;u.sel=u.sel||{};u.sel[i]=!u.sel[i];u.seltxt='';snSync(id)}
+ else if(act==='snask')snAsk(id);
+ else if(act==='snx'){snOff(id);draw()}
   else if(act==='soln'){if(window.SOLN)SOLN.toggle(id)}
  else if(act==='re')ask(id,true);
  else if(act==='like')like(id);
@@ -1909,6 +1966,7 @@ $('#scrim').addEventListener('click',()=>openSide(false));
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#side').classList.contains('open')){openSide(false);return}
  if(e.key!=='Enter'&&e.key!==' ')return;
+ const sn=e.target.closest&&e.target.closest('.snl[role=checkbox]');if(sn){e.preventDefault();sn.click();return}
  const b=e.target.closest&&e.target.closest('.qb[role=button]');if(!b)return;
  e.preventDefault();toggleOpen(b.closest('.q').dataset.qid,true);
 });
