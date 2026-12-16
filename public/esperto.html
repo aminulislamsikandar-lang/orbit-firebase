@@ -259,6 +259,11 @@ fill($('voice'),VOICES,store.get('voice','Kore'));
 /* Class lock: when the Orbit account already has the student's class (Course lock), Esperto uses it and the picker cannot be opened.
    No class known yet (guest, slow net, own-course account): the picker stays open as before. */
 function accountClass(){try{const f=window.parent!==window&&window.parent.orbitClass;const c=f?+f():0;return c>=1&&c<=12?c:0}catch(e){return 0}}
+function accountMedium(){try{const f=window.parent!==window&&window.parent.orbitMedium;return f?String(f()||''):''}catch(e){return ''}}
+// Assamese-medium student who never picked a language: Esperto starts in Assamese (the language dropdown still wins).
+function asDefault(){return $('selLang').value==='auto'&&/assamese/i.test(accountMedium())}
+// English-medium student who never picked a language: Esperto starts in Hinglish.
+function hiDefault(){return $('selLang').value==='auto'&&/english/i.test(accountMedium())}
 function applyClassLock(){
   const c=accountClass(),sel=$('selClass');
   if(!c){if(sel.disabled){sel.disabled=false;sel.classList.remove('locked');fill(sel,CLASSES,store.get('class','10'))}return}
@@ -390,7 +395,11 @@ function questionLines(){
 function qLines(){return MBP?MB.promptLines(MBP):questionLines()}
 function buildPrompt(){
   const cls=$('selClass').value,sub=$('selSubject').value,lang=$('selLang').value,extra=store.get('extra',''),pack=findPack();
-  const langRule=lang==='auto'
+  const langRule=asDefault()
+    ?'The student is in Assamese medium. Greet and speak in simple Assamese (অসমীয়া, not Bengali) from your very first sentence. Switch to Hindi or English only if the student clearly asks for it or keeps speaking that language. Keep other languages only for technical words.'
+    :hiDefault()
+    ?'The student is in English medium. Greet and speak in simple Hinglish (everyday Hindi mixed with easy English words) from your very first sentence. Switch to another language only if the student clearly asks for it or keeps speaking that language. Keep technical words in English.'
+    :lang==='auto'
     ?'Reply in the language the student speaks (Assamese, Hindi, Bengali or English). If unclear, use simple Hindi or English.'
     :'Speak in '+lang+'. Keep other languages only for technical words.';
   if(pack){
@@ -447,7 +456,7 @@ function gateQuiet(rms){
   if(send&&!pre)gatePre.length=0;
   return{send,pre};
 }
-const WAIT_MS=2500,NUDGE_MS=10000,BARGE_RMS=0.12;   // BARGE_RMS: mic level needed to interrupt Esperto while it talks (raise it if Esperto still cuts itself off, lower it if the child cannot interrupt)
+const WAIT_MS=2500,NUDGE_MS=10000;
    // green stays through short pauses; yellow only if the child finished and Esperto is slow; nudge after 10 s of silence
 
 /* ---------- Live session ---------- */
@@ -501,10 +510,10 @@ async function startSession(){
       const{pcm,rms}=e.data;
       micLevel=Math.min(1,rms*8);
       if(rms>0.02){lastVoice=performance.now();heardSinceReply=true}
-      // Half-duplex: while Esperto talks (and 0.4 s after), only a clearly loud voice goes through. Before this, Esperto's own voice
-      // coming back through the speaker reached Google as 'the child is speaking' and cut Esperto off (the greeting often vanished).
+      // Half-duplex: while Esperto talks (and 0.4 s after), nothing goes to Google, and the session uses NO_INTERRUPTION. A loudness threshold was not enough:
+      // speaker echo or a noisy room crossed it and cut Esperto off in the middle of a sentence.
       const talking=!!outCtx&&outCtx.currentTime<nextStart+0.4;
-      const gate=(awaitGreeting&&performance.now()-greetAt<9000)?1:(talking?BARGE_RMS:0);   // greeting: nothing goes to Google, but never longer than 9 s
+      const gate=(awaitGreeting&&performance.now()-greetAt<9000)?1:(talking?Infinity:0);   // greeting: nothing goes to Google, but never longer than 9 s
       // Noise gate (when Esperto is not talking): silence and room hiss are not sent, so Google cannot mistake them for a voice.
       // The noise floor is learned from quiet chunks; a chunk counts as voice when it is clearly above it. The last 2 quiet chunks before a word
       // are kept (so the first syllable is not lost) and 1.2 s of quiet is still sent after a word (so Google hears the end of the turn).
@@ -522,7 +531,7 @@ async function startSession(){
     ws.send(JSON.stringify({setup:{
       model:'models/'+store.get('model','gemini-3.1-flash-live-preview'),
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice','Kore')}}}},
-      realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW'}},
+      realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW'},activityHandling:'NO_INTERRUPTION'},
       systemInstruction:{parts:[{text:buildPrompt()}]},
       inputAudioTranscription:{},outputAudioTranscription:{},
       tools:[{functionDeclarations:buildTools()}]
@@ -534,7 +543,7 @@ async function startSession(){
       connected=true;connecting=false;sessionStart=Date.now();updateMicUI();
       endAt=Date.now()+Math.min((+store.get('mins','10'))*60000,remainingMs());startTimer();
       waveUntil=ESPQ?0:performance.now()+2600;awaitGreeting=true;greetAt=performance.now();
-      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:ESPQ?(MBP?'Start now. Do not greet. The question and its board are on the student screen. Say in one short sentence what the question asks, then start step 1.':'Start now. Do not greet. Begin directly with the textbook question you were given.'):pk&&pk.opener?pk.opener(studentName(pk)):'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.'}}));if(ESPQ){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}}
+      {const pk=findPack();ws.send(JSON.stringify({realtimeInput:{text:ESPQ?(MBP?'Start now. Do not greet. The question and its board are on the student screen. Say in one short sentence what the question asks, then start step 1.':'Start now. Do not greet. Begin directly with the textbook question you were given.'):pk&&pk.opener?pk.opener(studentName(pk)):(asDefault()?'Greet the student in Assamese in two short sentences. Say you are Esperto and ask what they want to learn today.':hiDefault()?'Greet the student in Hinglish in two short sentences. Say you are Esperto and ask what they want to learn today.':'Greet the student in two short sentences. Say you are Esperto and ask what they want to learn today.')}}));if(ESPQ){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}}
       return;
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
