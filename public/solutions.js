@@ -49,7 +49,7 @@
   let current = null;
   const doc_ = () => g.document;
   function lock(on) { try { doc_().body.style.overflow = on ? 'hidden' : ''; } catch (e) {} }
-  function minimise() {
+  function hide() {   // the minimise itself; it leaves the browser history alone
     if (!current) return;
     stopSnip(current);
     const el = FULL[current];
@@ -57,6 +57,23 @@
     current = null;
     lock(false);
   }
+  // Mobile Back button: opening a solution adds ONE history entry (a copy of the app's own state + soln:1). Back then minimises the solution, exactly like the
+  // minimise button, and the app page behind it stays as it was. The button / Esc / SOLN.minimise take that entry off again, so the history is left as it was found.
+  let hist = false, quiet = 0, y0 = 0;   // hist: our entry is on the stack. quiet: until when the next popstate is our own history.back() and must be ignored
+  const hh = () => { try { return g.history || null; } catch (e) { return null; } };
+  function pushEntry() {
+    if (hist) return;   // switching from one solution to another reuses the entry
+    const h = hh(); if (!h || !h.pushState) return;
+    try { h.pushState(Object.assign({}, h.state || {}, { soln: 1 }), ''); hist = true; } catch (e) {}
+  }
+  function dropEntry() {
+    if (!hist) return;
+    hist = false;
+    const h = hh(); if (!h || !h.back) return;
+    quiet = Date.now() + 1500;
+    try { h.back(); } catch (e) { quiet = 0; }
+  }
+  function minimise() { hide(); dropEntry(); }
   // ---------------------------------------------------------------- Snip: scissor button -> drag a rectangle on the solution -> a small chat sheet explains that part.
   // The solution page lives in a frame with no scripts. Its sandbox allows only "same-origin", so the app (not the page) can look at it: where the lines are, and a picture of the
   // picked part (html2canvas, loaded only when the scissor is used). While the chat is open only the frame's SIZE changes, never its content.
@@ -314,7 +331,7 @@
   function open(id) {
     const d = doc_();
     if (!d || !has(id)) return;
-    if (current && current !== id) minimise();
+    if (current && current !== id) hide();   // the history entry is kept for the next solution
     let el = FULL[id];
     if (!el) {
       el = d.createElement('div');
@@ -354,8 +371,23 @@
     el.style.display = 'block';
     current = id;
     lock(true);
+    try { y0 = g.scrollY || g.pageYOffset || 0; } catch (e) {}
+    pushEntry();
     if (PART[id]) layout(PART[id]);
   }
+  // Back / swipe-back: minimise, and keep that one Back away from the app (its popstate handler would redraw the page and scroll it to the top).
+  try { if (g.addEventListener) g.addEventListener('popstate', e => {
+    if (quiet && Date.now() < quiet) { quiet = 0; e.stopImmediatePropagation(); return; }   // the Back we asked for ourselves (button / Esc)
+    quiet = 0;
+    if (current && hist) {
+      hist = false; e.stopImmediatePropagation(); hide();
+      try { g.setTimeout(() => { if (g.scrollTo && g.scrollY !== y0) g.scrollTo(0, y0); }, 0); } catch (x) {}   // safety net for old browsers that ran the app's handler first
+      return;
+    }
+    if (!current && e.state && e.state.soln) e.stopImmediatePropagation();   // Forward onto an entry whose solution is gone: nothing to show, nothing to redraw
+  }, true); } catch (e) {}
+  // a reload keeps the browser's current entry: do not let a stale soln:1 sit in it
+  try { const h = hh(), st = h && h.state; if (st && st.soln && h.replaceState) { const c = Object.assign({}, st); delete c.soln; h.replaceState(c, ''); } } catch (e) {}
   // Esc: first closes the rectangle, then the chat sheet, then minimises
   try { if (g.document) g.document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !current) return;

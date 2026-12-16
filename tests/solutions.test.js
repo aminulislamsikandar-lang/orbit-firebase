@@ -13,6 +13,11 @@ const mk = tag => { const el = { tag, style: {}, children: [], attrs: {}, listen
 const doc = { body: mk('body'), head: mk('head'), createElement: mk, createElementNS: (ns, tag) => mk(tag), getElementById: () => null, listeners: {}, addEventListener(e, f) { (this.listeners[e] = this.listeners[e] || []).push(f); } };
 let draws = 0;
 const win = { document: doc, draw: () => { draws++; } };
+// tiny history + popstate stand-in (Back fires popstate at once here; a real browser does it a moment later). Our capture listener runs first and may stop the event.
+const popL = []; let appSaw = 0; const stack = [{ nav: 'a' }, { nav: 'home' }]; let pos = 1;
+const firePop = () => { const ev = { state: stack[pos], stopped: false, stopImmediatePropagation() { this.stopped = true; } }; popL.forEach(f => { if (!ev.stopped) f(ev); }); if (!ev.stopped) appSaw++; };
+win.addEventListener = (type, f) => { if (type === 'popstate') popL.push(f); };
+win.history = { get state() { return stack[pos]; }, pushState(st) { stack.length = pos + 1; stack.push(st); pos++; }, replaceState(st) { stack[pos] = st; }, back() { if (pos > 0) { pos--; firePop(); } } };
 const ctx = vm.createContext({ window: win, globalThis: win });
 vm.runInContext(read('public/solutions-data.js'), ctx);
 vm.runInContext(read('public/solutions.js'), ctx);
@@ -66,6 +71,25 @@ S.toggle('m10c1-a1'); S.toggle('m10c1-a2');
 t('opening another solution minimises the first one', !S.isOpen('m10c1-a1') && S.isOpen('m10c1-a2') && doc.body.children[1].style.display === 'none');
 S.toggle('nope');
 t('toggle of an unknown id does nothing', !S.isOpen('nope') && doc.body.children.length === 3);
+
+// mobile Back button: opening adds one history entry, Back minimises like the button, the app page behind never sees that Back
+S.minimise(); const base = pos, baseSaw = appSaw, baseLen = stack.length;
+t('after minimise the history is back to where it was', pos === base && stack.length === baseLen && !stack[pos].soln);
+S.toggle('m10c1-a4');
+t('opening a solution adds exactly one history entry that keeps the app state', pos === base + 1 && stack[pos].soln === 1 && stack[pos].nav === 'home');
+win.history.back();
+t('Back minimises the solution (same as the button)', !S.isOpen('m10c1-a4') && doc.body.style.overflow === '' && pos === base);
+t('that Back does not reach the app (no redraw, no scroll to top)', appSaw === baseSaw);
+S.toggle('m10c1-a4'); S.minimise();
+t('minimise button / Esc take the history entry off again, without reaching the app', !S.isOpen('m10c1-a4') && pos === base && appSaw === baseSaw);
+S.toggle('m10c1-a1'); S.toggle('m10c1-a2');
+t('switching from one solution to another keeps a single history entry', S.isOpen('m10c1-a2') && pos === base + 1);
+win.history.back();
+t('one Back closes it after a switch too', !S.isOpen('m10c1-a2') && pos === base && appSaw === baseSaw);
+pos = base + 1; firePop();
+t('Forward onto an entry whose solution is gone does nothing', !S.isOpen('m10c1-a2') && appSaw === baseSaw); pos = base;
+win.history.back();
+t('with no solution open, Back still goes to the app as before', appSaw === baseSaw + 1);
 t('Snip is exposed and the page-text helpers exist', typeof S.snip === 'function' && S._t && typeof S._t.collect === 'function');
 t('the layer does not need an app redraw', draws === 0);
 
