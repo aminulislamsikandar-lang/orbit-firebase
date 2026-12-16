@@ -88,22 +88,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 .b.board div{padding:2px 0}
 .iconbtn[aria-pressed="true"]{background:var(--soft);color:var(--accent)}
 .hide{display:none}
-#agtest{padding:0 16px 8px;max-height:62vh;overflow:auto}
-#agtest.hide{display:none}
-.agq{background:var(--surface);border:1px solid var(--soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.agq p{margin:0}
-.agqm{font-size:12px;color:var(--muted)}
-.agqq{font-size:17px;font-weight:600;line-height:1.4}
-.agqe{font-size:14px;line-height:1.45}
-.agopt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.35}
-.agopt:disabled{cursor:default;opacity:1}
-.agopt.agok{background:rgba(46,160,67,.22)}
-.agopt.agbad{background:rgba(220,53,69,.22)}
-.agq .agoto{align-self:center}
-#agoto,#agreason{padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#agoto.hide,#agreason.hide{display:none}
-.agoto{padding:10px 18px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600}
-.agoto:hover{background:var(--me)}
 
 /* picture animations (optional setting; the panel stays hidden unless a student turns it on and Esperto opens one) */
 #anim{padding:0 16px 10px}
@@ -238,7 +222,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 <script src="/esperto-syllabus.js"></script>
 <script src="/esperto-data.js"></script>
 <script src="/esperto-anim.js"></script>
-<script src="/esperto-agent.js"></script>
 <script src="/mboard-packs.js"></script>
 <script src="/mboard.js"></script>
 <script>
@@ -310,7 +293,6 @@ function animsHere(){
   const c=$('selClass').value,sb=$('selSubject').value;
   return (window.ESPERTO_ANIMS||[]).filter(a=>a.cls===c&&a.subject===sb);
 }
-if(window.ESPAGENT)ESPAGENT.onPick(txt=>{try{if(ws&&ws.readyState===1)ws.send(JSON.stringify({realtimeInput:{text:txt}}))}catch(e){}});
 function buildTools(){
   const t=MBP?[MB.tool()]:[BOARD_TOOL];
   if(!MBP&&animsHere().length){
@@ -318,7 +300,7 @@ function buildTools(){
       parameters:{type:'OBJECT',properties:{id:{type:'STRING',description:'The animation id from the list in your instructions.'}},required:['id']}});
     t.push({name:'next_step',description:'Move the open animation to its next step. Call it after you finished explaining the current step.',parameters:{type:'OBJECT',properties:{}}});
   }
-  return t.concat(window.ESPAGENT?ESPAGENT.tools():[]);
+  return t;
 }
 function animGuide(){
   const list=animsHere();if(!list.length)return '';
@@ -421,7 +403,6 @@ function buildPrompt(){
       'If the student shares a photo, read the question in it and guide her step by step.',
       'Politely refuse unsafe, adult or off-topic requests and bring the student back to the lesson.',
       animGuide(),
-      ...(window.ESPAGENT?ESPAGENT.promptLines():[]),
       extra?('Extra instructions from the app owner: '+extra):''
     ].filter(l=>l&&!(MBP&&/show_on_board/.test(l))).join('\n');
   }
@@ -439,7 +420,6 @@ function buildPrompt(){
     'Use the show_on_board tool for formulas, sums, steps and key terms so the student can see them, while you keep explaining the idea in simple spoken words.',
     'If the student shares a photo, read the question in it and guide them step by step.',
     animGuide(),
-    ...(window.ESPAGENT?ESPAGENT.promptLines():[]),
     extra?('Extra instructions from the app owner: '+extra):''
   ].filter(l=>l&&!(MBP&&/show_on_board/.test(l))).join('\n');
 }
@@ -539,7 +519,6 @@ async function startSession(){
   const endpoint='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
   ws=new WebSocket(endpoint);
   ws.onopen=()=>{
-    if(window.ESPAGENT)ESPAGENT.newSession();
     ws.send(JSON.stringify({setup:{
       model:'models/'+store.get('model','gemini-3.1-flash-live-preview'),
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice','Kore')}}}},
@@ -560,9 +539,7 @@ async function startSession(){
     }
     if(msg.toolCall){(msg.toolCall.functionCalls||[]).forEach(fc=>{
       let res={result:'ok'};
-      const ag=window.ESPAGENT?ESPAGENT.tool(fc.name,fc.args||{}):null;
-      if(ag)res=ag;
-      else if(fc.name==='show_on_board')showBoard(fc.args||{});
+      if(fc.name==='show_on_board')showBoard(fc.args||{});
       else if(fc.name==='show_animation')res=animTool('show',fc.args||{});
       else if(fc.name==='next_step')res=animTool('next',fc.args||{});
       else if(fc.name==='show_step'&&MBP)res=MB.show((fc.args||{}).n);
@@ -623,7 +600,7 @@ function endSession(msg){
   try{ws&&ws.close()}catch(e){}ws=null;
   try{workletNode&&workletNode.disconnect()}catch(e){}workletNode=null;
   if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}
-  stopPlayback();if(window.ESPAGENT)ESPAGENT.clear();
+  stopPlayback();
   try{inCtx&&inCtx.close()}catch(e){}try{outCtx&&outCtx.close()}catch(e){}
   inCtx=outCtx=analyser=null;micLevel=speakLevel=0;curUser=curBot=null;muted=false;setMuteUI();
   $('timer').textContent='00:00';updateMicUI();setStatus(msg||TXT.idle);awaitGreeting=false;
