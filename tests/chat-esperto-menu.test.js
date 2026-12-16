@@ -15,7 +15,7 @@ const withQ = A.buildAskPrompt({ text: 'part i kya hai', ctx: {}, qctx: q });
 t('prompt carries the attached question and the doubt', withQ.includes('Photosynthesis is ____') && withQ.includes('Student question: part i kya hai'));
 t('prompt without an attached question is unchanged', !A.buildAskPrompt({ text: 'hi there', ctx: {} }).includes('textbook question'));
 const routes = R('ask-routes.js');
-t('/api/ask reads qctx, passes it on and skips the answer cache', /qctx = A\.cleanQctx\(b\.qctx\)/.test(routes) && /!doc && !qctx && !g\.uk/.test(routes) && /buildAskPrompt\(\{ text, doc, ctx, qctx,/.test(routes));
+t('/api/ask reads qctx, passes it on and skips the answer cache', /qctx = A\.cleanQctx\(b\.qctx\)/.test(routes) && /!doc && !qctx && (!qsel && )?!g\.uk/.test(routes) && /buildAskPrompt\(\{ text, doc, ctx, qctx,/.test(routes));
 
 // chatbox
 const pb = R('public/promptbox.js');
