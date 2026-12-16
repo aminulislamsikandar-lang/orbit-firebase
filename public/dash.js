@@ -41,6 +41,19 @@
     const cell = d => { const ok = blk(d) === NB; return `<i style="display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;font-size:11px;font-style:normal;border:1.6px solid ${ok ? 'var(--tx)' : 'var(--ln)'};background:${ok ? 'var(--tx)' : 'none'};color:${ok ? 'var(--card)' : 'var(--mut)'};opacity:${d > now ? .45 : 1}">${+d.slice(8)}</i>`; };
     return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${fullM} / ${elapsed} din poore</b><span class="mut">Streak: ${D.st} din</span></div>${bar(elapsed ? fullM / elapsed * 100 : 0)}<p class="mut" style="margin:0 0 8px">${mins} minute Core time is mahine</p><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px" class="mut">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(x => `<span>${x}</span>`).join('')}${'<span></span>'.repeat(off)}${days.map(cell).join('')}</div></div>`;
   }
+  // Why days were missed (the student's own taps, see MISSION.setReason). Nothing is drawn when there is none, so the pages look as before until a reason exists.
+  function reasonCard(D, scope) {
+    const M = g.MISSION; if (!M || typeof M.reasons !== 'function' || typeof M.reasonList !== 'function') return '';
+    const R = M.reasons(), L = M.reasonList(), name = c => (L.find(x => x[0] === c) || [0, c])[1];
+    if (scope === 'day') {
+      const rows = [[D.now, 'Aaj'], [addD(D.now, -1), 'Kal']].filter(x => R[x[0]]).map(x => `<div style="display:flex;justify-content:space-between"><span class="mut">${x[1]}</span><b>${esc(name(R[x[0]]))}</b></div>`);
+      return rows.length ? `<h2 class="sec">Miss hone ka kaaran</h2><div class="card">${rows.join('')}</div>` : '';
+    }
+    const days = scope === 'weekly' ? D.wkMS.filter(d => d <= D.now) : Array.from({ length: +D.now.slice(8) }, (_, i) => D.now.slice(0, 7) + '-' + p2(i + 1)), cnt = {};
+    days.forEach(d => { if (R[d]) cnt[R[d]] = (cnt[R[d]] || 0) + 1; });
+    const rows = L.filter(x => cnt[x[0]]).sort((a, b) => cnt[b[0]] - cnt[a[0]]).map(x => `<div style="display:flex;justify-content:space-between"><span>${esc(x[1])}</span><b>${cnt[x[0]]} din</b></div>`);
+    return rows.length ? `<h2 class="sec">Miss hone ke kaaran</h2><div class="card">${rows.join('')}</div>` : '';
+  }
   const SUB = 'Sirf dekhne ke liye. Ye sab Mission ke blocks se bana hai. Esperto 15, AI Test 15 aur Mixed Activity 30 minute.';
   // The full Overview (unchanged)
   function viewHTML() {
@@ -55,7 +68,7 @@
   function scopeHTML(scope) {
     const D = calc(), name = { day: 'Day', weekly: 'Weekly', monthly: 'Monthly' }[scope] || 'Day';
     const core = scope === 'weekly' ? `${weekGoal(D)}<h2 class="sec">Pichhle 7 din (Core minute)</h2>${weekChart(D)}` : scope === 'monthly' ? monthCard(D) : dayCard(D);
-    return `<div data-dash data-dash-scope="${esc(scope)}"><h1 style="font-size:26px;margin-top:14px">${name} Dashboard</h1><p class="mut" style="margin:0 0 10px">${SUB}</p><h2 class="sec">Core</h2>${core}</div>`;
+    return `<div data-dash data-dash-scope="${esc(scope)}"><h1 style="font-size:26px;margin-top:14px">${name} Dashboard</h1><p class="mut" style="margin:0 0 10px">${SUB}</p><h2 class="sec">Core</h2>${core}${reasonCard(D, scope)}</div>`;
   }
   g.DASH = { viewHTML, scopeHTML };
 })();
