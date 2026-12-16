@@ -37,6 +37,8 @@ t('the prompt has the test rules', /Small test rules/.test(A.promptLines().join(
   const q = () => dom && dom.window.document.querySelector('#agtest');
   // a "yes" starts it
   A.newSession();
+  t('start_test is refused when the offer was never raised in this talk (code, not prompt)', A.tool('start_test').result === 'nothing');
+  A.tool('get_check_in');
   const st = A.tool('start_test');
   t('start_test answers at once (no long wait) and hides the questions', st.result === 'ok' && !/Question 1/.test(JSON.stringify(st)));
   await wait();
@@ -71,14 +73,15 @@ t('the prompt has the test rules', /Small test rules/.test(A.promptLines().join(
   t('a second test the same day is refused', A.tool('start_test').result === 'nothing');
   // skip and failure paths
   delete store['esperto_agent_test_' + today];
-  A.newSession(); picks = []; A.tool('start_test'); await wait();
+  A.newSession(); A.tool('get_check_in'); picks = []; A.tool('start_test'); await wait();
   if (dom) { [...q().querySelectorAll('.agoto')].find(b => /Abhi nahi/.test(b.textContent)).click(); t('Abhi nahi stops the test and nothing more is asked today', store['esperto_agent_no_' + today] === '1' && /stopped the test/.test(picks[picks.length - 1]) && A.tool('start_test').result === 'nothing'); }
   delete store['esperto_agent_no_' + today]; delete store['esperto_agent_test_' + today];
-  failFetch = true; A.newSession(); picks = []; A.tool('start_test'); await wait();
-  t('if the questions cannot be made (limit, net) Esperto is told, kindly, and the test can be tried again tomorrow', /could not be made/.test(picks[0]) && !('esperto_agent_test_' + today in store));
+  failFetch = true; A.newSession(); A.tool('get_check_in'); picks = []; A.tool('start_test'); await wait();
+  t('if the questions cannot be made (limit, net) Esperto is told, kindly, and the offer is not repeated today', /could not be made/.test(picks[0]) && store['esperto_agent_test_' + today] === 'failed' && A._top(A._snapshot()) === null);
   failFetch = false;
   t('answer_test without a running test does nothing', A.tool('answer_test', { option: 'A' }).result === 'nothing' && A.tool('next_question').result === 'nothing');
-  if (dom) { A.newSession(); A.tool('start_test'); await wait(); A.clear(); t('end of the talk clears the card and the test', !q() || q().classList.contains('hide')); }
+  delete store['esperto_agent_test_' + today];
+  if (dom) { A.newSession(); A.tool('get_check_in'); A.tool('start_test'); await wait(); A.clear(); t('end of the talk clears the card and the test', !q() || q().classList.contains('hide')); }
 
   const src = read('public/esperto-agent.js'), html = read('public/esperto.html'), ms = read('public/mission.js');
   t('no innerHTML, no direct network call, no emoji in the agent', !/\.innerHTML\s*=/.test(src) && !/fetch\(|XMLHttpRequest|WebSocket/.test(src) && !/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(src));

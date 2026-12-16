@@ -91,12 +91,14 @@
     return null;
   }
 
-  var noKey = function () { return 'esperto_agent_no_' + iso(new Date()); };
+  // flags are per student (several children can share one phone); without a login the key is the plain per-day one
+  var who = function () { try { var u = host().USER; return u && u.uid ? '_' + String(u.uid) : ''; } catch (e) { return ''; } };
+  var noKey = function () { return 'esperto_agent_no_' + iso(new Date()) + who(); };
   var declined = function () { try { return localStorage.getItem(noKey()) === '1'; } catch (e) { return false; } };
 
   // ---- small test: 5 MCQs on the screen. Per-day flag in localStorage: 'started' after the questions arrived, 'done:N' after the last answer ----
-  var NQ = 5, TEST = null;   // TEST = { loading } or { label, items, n, answered, right, missed }
-  var testKey = function () { return 'esperto_agent_test_' + iso(new Date()); };
+  var NQ = 5, TEST = null, offered = false;   // offered: get_check_in really raised the test offer in this talk (start_test is refused otherwise)   // TEST = { loading } or { label, items, n, answered, right, missed }
+  var testKey = function () { return 'esperto_agent_test_' + iso(new Date()) + who(); };
   function testState() { var v = null; try { v = localStorage.getItem(testKey()); } catch (e) {} var m = /^done:(\d+)$/.exec(v || ''); return { started: v !== null, done: !!m, right: m ? +m[1] : 0 }; }
   var LET = ['A', 'B', 'C', 'D'];
   function qText() {
@@ -128,6 +130,7 @@
   function startTest() {
     var M = host().MISSION;
     if (TEST) return { result: 'nothing', note: 'A test is already running.' };
+    if (!offered) return { result: 'nothing', note: 'The test was not offered in this talk. Do not start it; the student must first be asked and say yes.' };
     if (testState().started) return { result: 'nothing', note: 'The small test was already given today. Do not offer another.' };
     if (declined()) return { result: 'nothing', note: 'The student said no earlier today. Do not start a test.' };
     if (!M || typeof M.testFetch !== 'function') return { error: 'tests are not available here' };
@@ -139,7 +142,8 @@
       try { localStorage.setItem(testKey(), 'started'); } catch (e) {}
       renderTest(); if (pickCb) pickCb('The test is ready. ' + qText());
     }).catch(function (e) {
-      var was = TEST; TEST = null; hideBox('agtest');
+      var was = TEST; TEST = null; hideBox('agtest'); offered = false;
+      try { localStorage.setItem(testKey(), 'failed'); } catch (x) {}   // no second try (and no second failure message) today
       if (was && was.loading && pickCb) pickCb('The test could not be made now (' + String((e && e.message) || 'error').slice(0, 120) + '). Say sorry in one short sentence, do not try again, and say a warm goodbye.');
     });
     return { result: 'ok', note: 'The 5 questions are being made. Say nothing about questions yet; you will get a message when the first one is on the screen.' };
@@ -243,6 +247,7 @@
       asked = true;
       if (declined()) return { result: 'nothing', note: 'The student said no earlier today. Say a short warm goodbye.' };
       var t = snapshot(), it = t && topItem(t);
+      if (it && it.topic === 'test_offer') offered = true;
       return it ? Object.assign({ result: 'ok' }, it) : { result: 'nothing', note: 'Nothing important to raise. Say a short warm goodbye.' };
     }
     if (name === 'student_declined') { try { localStorage.setItem(noKey(), '1'); } catch (e) {} return { result: 'ok' }; }
@@ -254,6 +259,6 @@
     return null;
   }
 
-  g.ESPAGENT = { promptLines: promptLines, tools: tools, tool: tool, newSession: function () { asked = false; clearButton(); }, onPick: function (f) { pickCb = typeof f === 'function' ? f : null; }, clear: clearButton, _snapshot: snapshot, _top: topItem, _lines: lines };
+  g.ESPAGENT = { promptLines: promptLines, tools: tools, tool: tool, newSession: function () { asked = false; offered = false; clearButton(); }, onPick: function (f) { pickCb = typeof f === 'function' ? f : null; }, clear: clearButton, _snapshot: snapshot, _top: topItem, _lines: lines };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.ESPAGENT;
 })();
