@@ -39,6 +39,14 @@
   const readLog = () => { try { const o = JSON.parse(localStorage.getItem(lkey()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
   const writeLog = (day, n) => { try { const o = readLog(); o[day] = n; const k = Object.keys(o).sort().slice(-90); const r = {}; k.forEach(d => { r[d] = o[d]; }); localStorage.setItem(lkey(), JSON.stringify(r)); } catch (e) {} };
   const save = () => { try { localStorage.setItem(key(), JSON.stringify(C)); } catch (e) {} };
+  // Why a Core day was missed: the student taps one reason (Esperto shows the options). Kept on this phone per account and shown ONLY on the student's own dashboard.
+  const REASONS = [['time', 'Time nahi mila'], ['hard', 'Mushkil laga'], ['mood', 'Mann nahi tha'], ['net', 'Phone ya net ki dikkat']];
+  const rkey = () => 'orbit.mission.reasons.' + uid();
+  const readReasons = () => { try { const o = JSON.parse(localStorage.getItem(rkey()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+  const setReason = (days, code) => {
+    if (!REASONS.some(r => r[0] === code) || !Array.isArray(days)) return false;
+    try { const o = readReasons(); days.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).forEach(d => { o[d] = code; }); const r = {}; Object.keys(o).sort().slice(-90).forEach(d => { r[d] = o[d]; }); localStorage.setItem(rkey(), JSON.stringify(r)); return true; } catch (e) { return false; }
+  };
   const E = () => C.exam || addD(today(), 80);
   const open = () => !C.made || +today().slice(8) <= 3;   // the maker changes only on the 1st to 3rd of a month
   function plan() {
@@ -181,6 +189,17 @@
     for (const c of mine) { const ch = c.chapters.find(x => x.no === no && x.ready !== false); if (ch) { hit = { c, ch }; break; } }
     if (!hit) for (const c of mine) { const ch = c.chapters.find(x => x.no > 0 && x.ready !== false); if (ch) { hit = { c, ch }; break; } }
     return hit && { course: hit.c.id, ch: hit.ch.no, label: (hit.c.title || hit.c.subject || '') + ' · ' + hit.ch.title };
+  }
+  // Esperto's own small test (esperto-agent.js) uses the same server route and the same checked MCQ shape, but it is NOT a Mission block: nothing is marked done here.
+  async function aiFetchItems() {
+    load();
+    if (typeof g.api !== 'function') throw new Error('Test abhi is screen par available nahi hai.');
+    const tg = aiTarget();
+    if (!tg) throw new Error('Aaj ke Mission ke subject ka koi chapter abhi ready nahi hai.');
+    const j = await g.api('/api/mission/aitest', { course: tg.course, ch: tg.ch });
+    const items = j && Array.isArray(j.items) ? j.items : [];
+    if (items.length !== AIN || !items.every(okQ)) throw new Error('AI ka jawab samajh nahi aaya.');
+    return { label: tg.label, items: items.map(x => ({ q: x.q, o: x.o.slice(), a: x.a, e: x.e })) };
   }
   async function startAITest() {
     load(); ensure();
@@ -330,5 +349,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'day'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _ptab(t) { PT = t; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'day'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _ptab(t) { PT = t; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), reasonList: () => REASONS.map(r => r.slice()), reasons: () => readReasons(), setReason, testTarget: () => { try { load(); const t = aiTarget(); return t ? { label: t.label } : null; } catch (e) { return null; } }, testFetch: aiFetchItems, log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();
