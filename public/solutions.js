@@ -162,8 +162,13 @@
   }
   function addMsg(P, who, text) {
     const m = mk('div', 'margin:6px 0;padding:8px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;' + (who === 'me' ? 'margin-left:auto;background:#eaf5ee' : 'margin-right:auto;background:#f4f6f5') + (who === 'wait' ? ';color:#666' : '') + (who === 'err' ? ';color:#b3261e;background:#fdecea' : ''));
-    setRich(m, text);
+    if (who === 'wait') {   // the app's green warp stars + the text, until the answer replaces this bubble (public/warp-loader.js animates every canvas.warp)
+      m.style.display = 'flex'; m.style.alignItems = 'center'; m.style.gap = '10px';
+      const cv = mk('canvas', 'flex:none;display:block;width:36px;height:36px;background:transparent'); cv.className = 'warp'; cv.setAttribute('aria-hidden', 'true');
+      m.setAttribute('role', 'status'); m.appendChild(cv); m.appendChild(mk('span', '', text));
+    } else setRich(m, text);
     P.msgs.appendChild(m);
+    if (who === 'wait' && g.WARP) g.setTimeout(g.WARP.start, 0);
     if (who === 'ai') P.msgs.scrollTop = Math.max(0, m.offsetTop - 4); else P.msgs.scrollTop = P.msgs.scrollHeight;
     return m;
   }
@@ -186,9 +191,21 @@
     const send = mk('button', 'width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#1b7f4b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s ease');
     send.type = 'button'; send.setAttribute('aria-label', 'Bhejo'); send.appendChild(svgIcon([['path', { d: 'M12 19V6' }], ['path', { d: 'M6.5 11.5L12 6l5.5 5.5' }]]));
     form.appendChild(ta); form.appendChild(send);
-    sh.appendChild(head); sh.appendChild(msgs); sh.appendChild(form);
+    const grip = mk('div', 'flex:none;display:flex;justify-content:center;align-items:center;height:22px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent');   // drag handle: the whole thin strip at the top of the sheet
+    grip.appendChild(mk('div', 'width:40px;height:4px;border-radius:2px;background:#c4cbc7'));
+    grip.setAttribute('role', 'separator'); grip.setAttribute('aria-orientation', 'horizontal'); grip.setAttribute('aria-label', 'Chat ka size badlo'); grip.tabIndex = 0;
+    sh.appendChild(grip); sh.appendChild(head); sh.appendChild(msgs); sh.appendChild(form);
     el.appendChild(sh);
     Object.assign(P, { sheet: sh, msgs, ta, send, img, busy: false, snap: null });
+    // drag the strip up = bigger sheet, down = smaller. Between a small floor and 80% of the visible height; the frame above follows through layout() (ResizeObserver below).
+    const limits = () => { const vv = g.visualViewport, base = vv ? vv.height : g.innerHeight; return [Math.min(170, Math.round(base * 0.5)), Math.round(base * 0.8)]; };
+    const setH = v => { const L = limits(), h = Math.round(Math.min(L[1], Math.max(L[0], v))); sh.style.height = h + 'px'; sh.style.maxHeight = h + 'px'; };
+    let dy0 = 0, h0 = 0, dragging = false;
+    grip.addEventListener('pointerdown', e => { if (e.button) return; dragging = true; dy0 = e.clientY; h0 = sh.offsetHeight; try { grip.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+    grip.addEventListener('pointermove', e => { if (dragging) setH(h0 + (dy0 - e.clientY)); });
+    const endDrag = () => { dragging = false; };
+    grip.addEventListener('pointerup', endDrag); grip.addEventListener('pointercancel', endDrag);
+    grip.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); setH(sh.offsetHeight + (e.key === 'ArrowUp' ? 24 : -24)); } });
     x.addEventListener('click', () => closeSheet(id));
     const go = () => { const t = ta.value.trim(); if (t.length >= 2) { ta.value = ''; ta.style.height = 'auto'; askAI(id, t); } };
     send.addEventListener('click', go);
@@ -204,6 +221,7 @@
   }
   function closeSheet(id) {
     const P = PART[id]; if (!P || !P.sheet) return;
+    P.sheet.style.height = ''; P.sheet.style.maxHeight = '46%';   // the next opening starts at the default size again
     P.sheet.style.display = 'none'; P.sheet.style.transform = 'translateY(14px)'; P.sheet.style.opacity = '0'; layout(P);
   }
   const AUTO = 'এই অংশটো সহজ ভাষাত বুজাই দিয়া।';   // "explain this part in simple language" (Assamese: the book is Assamese medium)
