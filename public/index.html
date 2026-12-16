@@ -60,6 +60,8 @@ h2.sec{margin:26px 0 8px;font-size:20px}
 .qn{font-weight:700;margin-bottom:4px}
 .q p{margin:4px 0}
 .q .pt{margin:3px 0 3px 12px}
+/* Tighter side spacing on question/answer and notes cards only: card padding 16 -> 8 and the gap to the screen edge 16 -> 8 (the negative margin cancels half of #app's 16px side padding) */
+.card.q,.card.les,.card.nt{padding:8px;margin-left:-8px;margin-right:-8px}
 .fig{margin:6px 0 10px 12px}.fig img{display:block;width:100%;max-width:340px;height:auto;background:#fff;border:1px solid var(--ln);border-radius:10px}
 .tw{overflow-x:auto;margin:8px 0}
 .qt{border-collapse:collapse;font-size:14px;min-width:100%}
@@ -1084,7 +1086,7 @@ function freeHTML(){
  if(n){
   const L=fl(n),as=L==='as'&&n.as,d=as?n.as:n,sub={Mathematics:'গণিত',Science:'বিজ্ঞান','Social Science':'সমাজ বিজ্ঞান','Social Science (History)':'সমাজ বিজ্ঞান (ইতিহাস)','English Grammar':'ইংৰাজী ব্যাকৰণ'}[n.subject]||n.subject;
   const url=`https://orbittutorial.web.app/notes/${n.id}${as?'-as':''}.html`;
-  return top+back('freeback','Free notes')+chips(as?'as':'en')+`<div class="mut"${as?' lang="as"':''}>${as?'শ্ৰেণী':'Class'} ${n.cls} · ${esc(as?sub:n.subject)}</div>`+`<div${as?' lang="as"':''}>`+head1(`${as?'অধ্যায়':'Chapter'} ${n.no}: ${d.title}`)+`<div class="card"><p style="margin:0">${esc(d.summary)}</p><h2 class="sec" style="margin-top:14px">${as?'মূল কথা':'Key points'}</h2><ul style="padding-left:20px;margin:6px 0 0">${d.points.map(p=>`<li style="margin:7px 0">${esc(p)}</li>`).join('')}</ul></div></div>`+`<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${d.title} (Class ${n.cls} ${n.subject}) notes: ${url}`)}">WhatsApp par share karo</a>`+cta;
+  return top+back('freeback','Free notes')+chips(as?'as':'en')+`<div class="mut"${as?' lang="as"':''}>${as?'শ্ৰেণী':'Class'} ${n.cls} · ${esc(as?sub:n.subject)}</div>`+`<div${as?' lang="as"':''}>`+head1(`${as?'অধ্যায়':'Chapter'} ${n.no}: ${d.title}`)+`<div class="card nt"><p style="margin:0">${esc(d.summary)}</p><h2 class="sec" style="margin-top:14px">${as?'মূল কথা':'Key points'}</h2><ul style="padding-left:20px;margin:6px 0 0">${d.points.map(p=>`<li style="margin:7px 0">${esc(p)}</li>`).join('')}</ul></div></div>`+`<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${d.title} (Class ${n.cls} ${n.subject}) notes: ${url}`)}">WhatsApp par share karo</a>`+cta;
  }
  return top+back('freeexit','Login page')+head1('Free notes')+`<p class="mut">Bina login ke sirf ready-made notes. English aur অসমীয়া dono mein.</p>`+chips(FREE_LANG||'en')+(FREE_NOTES.length?FREE_NOTES.map(x=>{const as=fl(x)==='as'&&x.as;return `<button class="card" data-act="freenote" data-id="${esc(x.id)}" style="display:block;width:100%;text-align:left;border:0;color:inherit;font:inherit;cursor:pointer"><div class="mut">Class ${x.cls} · ${esc(x.subject)}</div><b${as?' lang="as"':''}>${as?'অধ্যায়':'Chapter'} ${x.no}: ${esc(as?x.as.title:x.title)}</b></button>`}).join(''):`<p class="mut">Abhi koi free note nahi hai.</p>`)+cta;
 }
