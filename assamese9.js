@@ -2,6 +2,7 @@
 // Question ids start with as9c<chapter>- so they never clash with other courses (see english7.js for the format).
 module.exports = {
   id: "c9-assamese-as",
+  both: true,   // same textbook in Assamese and English medium
   subject: "Assamese",
   class: 9,
   medium: "Assamese",

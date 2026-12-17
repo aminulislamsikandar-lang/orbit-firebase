@@ -1209,6 +1209,7 @@ const CH12 = {
 const OPEN = { 1: CH1, 2: CH2, 3: CH3, 4: CH4, 5: CH5, 6: CH6, 7: CH7, 8: CH8, 9: CH9, 10: CH10, 11: CH11, 12: CH12, 13: CH13, 14: CH14, 15: CH15, 16: CH16 };
 module.exports = {
   id: 'c10-assamese',
+  both: true,   // same textbook in Assamese and English medium
   subject: 'Assamese',
   class: 10,
   medium: 'Assamese',

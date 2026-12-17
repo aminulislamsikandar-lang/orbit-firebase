@@ -39,14 +39,16 @@
     if (isOwn(l) || isKid(l)) return true;
     return !!l && typeof l.org === 'string' && orgIds().includes(l.org) && Number.isInteger(l.cls) && (classes[l.org] || []).includes(l.cls) && mediumsOf(l.org).includes(l.med);
   }
+  // A course with `both: true` has the same textbook in both school mediums and is listed for both. Its own `medium` stays as it is (AI answer language).
+  const inMedium = (c, med) => (c.medium || 'English') === med || (c.both === true && mediums.includes(med));
   // Course ids a student with this lock may use. `courses` = [{ id, medium }] (the real course list), because the medium is a property of each course.
   function idsFor(lock, courses) {
     if (!validLock(lock) || !has(content, lock.org)) return [];
     return (content[lock.org][lock.cls] || []).map(r => r[0]).filter(id => {
       const c = (courses || []).find(x => x.id === id);
-      return !!c && (c.medium || 'English') === lock.med;
+      return !!c && inMedium(c, lock.med);
     });
   }
   const labelOf = l => isKid(l) ? 'Kid mode' : isOwn(l) ? 'Mere apne courses' : orgName(l.org) + ' · ' + classLabel(l.cls) + ' · ' + l.med + ' medium';
-  return { groups, classes, content, mediums, mediumsOf, EXAM_CLASS, MAX_CLASS, isCollege, classLabel, isOwn, isKid, orgIds, orgName, validLock, idsFor, labelOf };
+  return { groups, classes, content, inMedium, mediums, mediumsOf, EXAM_CLASS, MAX_CLASS, isCollege, classLabel, isOwn, isKid, orgIds, orgName, validLock, idsFor, labelOf };
 });

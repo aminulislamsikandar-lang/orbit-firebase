@@ -17,7 +17,8 @@ for (const [id, [subject, medium, n]] of Object.entries(want)) {
 t('Arabic lesson titles are the 12 lessons of the textbook', course('c10-arabic-as').chapters[0].title === 'من القرآن الكريم' && course('c10-arabic-as').chapters[11].title === 'رجل ونمر');
 const asm = CAT.idsFor({ org: 'seba', cls: 10, med: 'Assamese' }, QUIZ.courses), eng = CAT.idsFor({ org: 'seba', cls: 10, med: 'English' }, QUIZ.courses);
 t('SEBA 10 Assamese medium lists Arabic and Assamese', asm.includes('c10-arabic-as') && asm.includes('c10-assamese') && !asm.includes('c10-advmaths-en'));
-t('SEBA 10 English medium lists Advanced Maths', eng.includes('c10-advmaths-en') && !eng.includes('c10-arabic-as'));
+t('SEBA 10 English medium lists Advanced Maths', eng.includes('c10-advmaths-en'));
+t('SEBA 10 English medium also lists Arabic and Assamese (same textbook in both mediums)', eng.includes('c10-arabic-as') && eng.includes('c10-assamese'));
 // the app finds a course by class + subject + medium, so these must be unique
 const seen = new Map(); let dup = [];
 for (const c of QUIZ.courses.filter(c => !c.custom && c.class === 10)) { const k = c.class + '|' + c.subject + '|' + (c.medium || 'English'); if (seen.has(k)) dup.push(k + ' (' + seen.get(k) + ', ' + c.id + ')'); seen.set(k, c.id); }

@@ -374,7 +374,7 @@ const norm=d=>{
 };
 let IDX={};   // question id -> {course,ch,q}
 const isCustomOrg=o=>/^u-/.test(o||'');   // schools/boards made by students (Add custom course) have ids starting u-
-const courseOf=(cls,sub,med)=>DATA.courses.find(c=>c.class===cls&&c.subject===sub&&(!med||(c.medium||'English')===med)&&!!c.custom===isCustomOrg(NAV.org)&&(!c.custom||c.orgId===NAV.org));
+const courseOf=(cls,sub,med)=>DATA.courses.find(c=>c.class===cls&&c.subject===sub&&(!med||(c.medium||'English')===med||c.both)&&!!c.custom===isCustomOrg(NAV.org)&&(!c.custom||c.orgId===NAV.org));
 const isLocked=ch=>!!ch.locked||!(ch.sections&&ch.sections.length);
 const cLabel=c=>`${clsLabel(c.class)} ${c.subject}`;
 const chOf=id=>(IDX[id]||{}).ch||{title:''};
@@ -386,7 +386,7 @@ const NKEY='orbit_nav_v1',CHKEY='orbit_chapter_v1';
 const CATALOG=window.ORBIT_CATALOG,MEDIUMS=CATALOG.mediums;
 const clsLabel=n=>CATALOG.classLabel?CATALOG.classLabel(n):'Class '+n;   // Class 1-12, College Year 1-4, Master's Year 1-2   // one shared copy: public/catalog.js (the server uses the same file)
 const orgOf=id=>CATALOG.groups.flatMap(g=>g.items).find(o=>o.id===id);
-function pickList(org,cls,med){return((CATALOG.content[org]||{})[cls]||[]).map(([id,name])=>{const c=DATA&&DATA.courses.find(x=>x.id===id);return c&&(!med||(c.medium||'English')===med)?{c,name:name||c.subject}:null}).filter(Boolean)}
+function pickList(org,cls,med){return((CATALOG.content[org]||{})[cls]||[]).map(([id,name])=>{const c=DATA&&DATA.courses.find(x=>x.id===id);return c&&(!med||(c.medium||'English')===med||c.both)?{c,name:name||c.subject}:null}).filter(Boolean)}
 const cTitle=c=>{for(const o in CATALOG.content)for(const k in CATALOG.content[o])for(const [id,n] of CATALOG.content[o][k])if(id===c.id&&n)return n;return c.subject};
 const CHSUB=['chvideos','chpractice','chtest','chlab'];   // the pages the chapter's book menu opens: Videos, Practice, Test, Lab aur 3D (public/chmenu.js, chpractice.js, lab3d.js)
 let NAV={page:'home'},LOCKED=null;
@@ -581,7 +581,8 @@ function setData(d){
 function fixNav(){
  if(COURSE){   // a locked student never leaves their own school/class/medium (or, with own courses, their own custom courses)
   if(COURSE.own){if(NAV.page!=='home'&&!isCustomOrg(NAV.org))NAV={page:'home'}}
-  else if(NAV.page==='pick'||(['index','chapter','video',...CHSUB].includes(NAV.page)&&(NAV.org!==COURSE.org||NAV.med!==COURSE.med||NAV.cls!==COURSE.cls)))NAV={page:'home'}
+  else{if(NAV.med!==COURSE.med&&NAV.sub){const sc=courseOf(NAV.cls,NAV.sub,COURSE.med);if(sc&&sc.both)NAV.med=COURSE.med}   // a subject shared by both mediums, opened with the course's own medium (classroom, study plan)
+  if(NAV.page==='pick'||(['index','chapter','video',...CHSUB].includes(NAV.page)&&(NAV.org!==COURSE.org||NAV.med!==COURSE.med||NAV.cls!==COURSE.cls)))NAV={page:'home'}}
  }
  if(NAV.page==='home')return;
  if(!['pick','index','chapter','video',...CHSUB].includes(NAV.page)||!orgOf(NAV.org)){NAV={page:'home'};return}

@@ -665,6 +665,7 @@ const LESSONS = { 1: lesson1, 2: lesson2, 3: lesson3, 4: lesson4, 5: lesson5, 6:
 
 module.exports = {
   id: 'c10-arabic-as',
+  both: true,   // same textbook in Assamese and English medium
   subject: 'Arabic',
   class: 10,
   medium: 'Assamese',
