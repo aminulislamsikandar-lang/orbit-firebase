@@ -19,6 +19,7 @@
     load: N('Load ho raha hai', 'Loading'),
     boot: N('Orbit khul raha hai', 'Orbit is starting'),
     answer: N('Answer ban raha hai', 'Making the answer'),
+    aians: N('Answer ban raha hai', 'Making the answer'),   // the AI answer under a question: counted, but never drawn here (the card shows its own star loader + seconds)
     tr: N('Anuvaad ho raha hai', 'Translating'),
     vis: N('Diagram ban raha hai', 'Making the diagram'),
     video: N('Video load ho raha hai', 'Loading the video'),
@@ -34,7 +35,7 @@
   const T = k => TX[k][lang()] || TX[k].hing;
 
   // which words go with which address
-  const LABELS = [[/\/api\/(translate|qtranslate|lesson|rules)\b/, 'tr'], [/\/api\/visual\b/, 'vis'], [/\/api\/(answer|review)\b/, 'answer'], [/\/api\/video\b|videos\.json$|publicvideos\.json$/, 'video'],
+  const LABELS = [[/\/api\/answer(\/ready)?$/, 'aians'], [/\/api\/(translate|qtranslate|lesson|rules)\b/, 'tr'], [/\/api\/visual\b/, 'vis'], [/\/api\/(answer|review)\b/, 'answer'], [/\/api\/video\b|videos\.json$|publicvideos\.json$/, 'video'],
     [/questions\.json$|\/api\/questions\b/, 'qs'], [/\/api\/image\b/, 'img'], [/free-notes\.json$/, 'notes']];
   const labelFor = p => { for (const x of LABELS) if (x[0].test(p)) return x[1]; return 'load'; };
   // background calls the student never waits for
@@ -80,7 +81,7 @@
     return { cls: '', text: T(old.key) + '…' + more + ' ' + sec + 's' };
   }
   function render() {
-    const now = Date.now(), vis = [...E.values()].filter(x => now - x.t0 >= SHOW_AFTER);
+    const now = Date.now(), vis = [...E.values()].filter(x => x.key !== 'aians' && now - x.t0 >= SHOW_AFTER);
     if (!vis.length) { hide(); return; }
     if (!ui()) return;
     const m = message(vis, now, g.navigator ? g.navigator.onLine : true);
