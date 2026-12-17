@@ -2271,6 +2271,9 @@ const studyRoute = h => async (req, res) => {
   try { const r = await h({ uid: req.user && req.user.uid, query: req.query || {}, body: req.body || {}, headers: req.headers }); res.status(r.status).json(r.body); }
   catch (e) { console.error('[study] ' + (e && e.message)); res.status(500).json({ error: 'Kuch gadbad hui. Dobara try karo.' }); }
 };
+// "My parent is my mentor" (parent-routes.js): link a parent once, the parent sees yesterday and the 7 days up to it.
+const PARENT = require('./parent-routes').make({ db: FSDB, now: Date.now });
+for (const name of ['status', 'code', 'join', 'approve', 'remove', 'ping', 'report']) app.post('/api/parent/' + name, studyRoute(PARENT[name]));
 app.get('/api/study/config', studyRoute(STUDY.config));
 app.get('/api/study/plan', studyRoute(STUDY.planGet));
 app.post('/api/study/plan', studyRoute(STUDY.planSet));

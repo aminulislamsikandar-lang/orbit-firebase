@@ -69,6 +69,7 @@ async function boot(db, uid, { role } = {}) {
   const dom = new JSDOM(html, {
     runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
     beforeParse(w) {
+      w.ORBIT_PAUSED = [];   // these tests walk every screen, so no button is paused here (see tests/paused-buttons.test.js)
       w.eval(read('public/catalog.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
       w.scrollTo = () => {}; w.confirm = () => true;
