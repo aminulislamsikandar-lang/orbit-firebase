@@ -69,6 +69,12 @@ h2.sec{margin:26px 0 8px;font-size:20px}
 .qt th{background:var(--ans);font-weight:600}
 .btn{background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:10px 16px;font-weight:600;margin-top:12px}
 .btn:disabled{opacity:.5;cursor:wait}
+.offnote{display:block;color:inherit;font-size:12px;font-weight:500;letter-spacing:normal;text-transform:none;margin-top:4px}
+.gt:disabled{flex-direction:column;opacity:.45;cursor:not-allowed}
+.gt:disabled:hover{border-color:var(--ln)}
+.gt:disabled:active{background:var(--card)}
+.gt:disabled .gtt{animation:none}
+.btn:disabled:has(.offnote){cursor:not-allowed}
 button.row[data-act="lock"]{opacity:.55}   /* every locked chapter looks the same: empty ones match the plan-locked ones (plan.js dims those the same way) */
 .ans{background:var(--ans);border-radius:14px;padding:12px 14px;margin-top:12px;overflow-wrap:anywhere}
 .ans.trans{margin-top:8px;border-left:3px solid var(--mut)}
@@ -488,17 +494,22 @@ async function releaseCourse(){
  }catch(e){CSERR='Course badal nahi paye. Internet check karke dobara try karo.'}
  CSBUSY=false;draw();
 }
+// TEMPORARY: these buttons are switched off ("Coming soon"). To switch one back on, remove its name; to switch all on, leave the list empty.
+const PAUSED=window.ORBIT_PAUSED||['school','custom','kidrole-kid','kidrole-mentor','kiddev','kidof-kid'];
+const off=k=>PAUSED.includes(k)?'disabled':'';
+const soon=k=>PAUSED.includes(k)?'<small class="offnote">Coming soon</small>':'';
+window.onParentExit=()=>{KID_STEP='';draw();window.scrollTo(0,0)};
 function kidRoleHTML(){
  const locked=!!(COURSE&&COURSE.kid);
  return `<h1 style="font-size:26px;margin-top:16px">Kid mode</h1><p class="mut">Kid mode mein sirf Bolo page khulta hai. Is phone par kaun hai?</p>
-  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidrole" data-v="kid" ${CSBUSY?'disabled':''}>Main bachcha hoon</button><button class="btn" data-act="kidrole" data-v="parent" ${CSBUSY?'disabled':''}>I am parent</button><button class="btn" data-act="kidrole" data-v="mentor" ${CSBUSY?'disabled':''}>I am mentor</button><button class="btn" data-act="kiddev" style="background:transparent;color:var(--tx);border:2px dashed var(--ln)">Kid for developer</button></div>`
+  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidrole" data-v="kid" ${CSBUSY?'disabled':off('kidrole-kid')}>Main bachcha hoon${soon('kidrole-kid')}</button><button class="btn" data-act="kidrole" data-v="parent" ${CSBUSY?'disabled':''}>I am parent</button><button class="btn" data-act="kidrole" data-v="mentor" ${CSBUSY?'disabled':off('kidrole-mentor')}>I am mentor${soon('kidrole-mentor')}</button><button class="btn" data-act="kiddev" ${off('kiddev')} style="background:transparent;color:var(--tx);border:2px dashed var(--ln)">Kid for developer${soon('kiddev')}</button></div>`
   +(CSERR?`<p class="err">${esc(CSERR)}</p>`:'')
   +`<p class="mut" style="margin-top:24px">${locked?'Kid mode nahi chahiye? <button class="chip" data-act="csback">Kid mode band karo</button>':'<button class="chip" data-act="kidback">← Wapas</button>'}</p></div>`;
 }
 function kidOfHTML(step){   // "I am parent" / "I am mentor" first asks: of a Kid (Kid mode child) or Not Kid (a normal student)
  const who=step==='mentorof'?'Mentor':'Parent';
  return `<h1 style="font-size:26px;margin-top:16px">${who} of</h1>
-  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidof" data-v="kid" ${CSBUSY?'disabled':''}>Kid</button><button class="btn" data-act="kidof" data-v="notkid" ${CSBUSY?'disabled':''}>Not Kid</button></div>`
+  <div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="kidof" data-v="kid" ${CSBUSY?'disabled':off('kidof-kid')}>Kid${soon('kidof-kid')}</button><button class="btn" data-act="kidof" data-v="notkid" ${CSBUSY?'disabled':''}>Not Kid</button></div>`
   +`<p class="mut" style="margin-top:24px"><button class="chip" data-act="kidback">← Wapas</button></p></div>`;
 }
 function kidMentorCodeHTML(){
@@ -520,6 +531,7 @@ function courseGateHTML(){
  if(COURSE_STATE==='wait'||(COURSE_STATE==='none'&&!RAWD))return head+`<div style="margin-top:24px">${window.WARP?WARP.block('Tumhara course load ho raha hai…',36):'<p class="mut">Tumhara course load ho raha hai…</p>'}</div></div>`;
  if(COURSE_STATE==='err')return head+`<p class="err" style="margin-top:24px">Course load nahi hua. Internet check karke dobara try karo.</p><button class="btn" data-act="csretry">Dobara try karo</button></div>`;
  if(KID_STEP==='dev'&&window.KIDDEV)return window.KIDDEV.html();   // "Kid for developer": a separate experiment page (public/kiddev.js), not remembered as a role
+ if(window.PARENTLINK&&(KID_STEP==='pl'||(COURSE_STATE==='none'&&!KID_STEP&&!CSTEP&&!CS.own&&PARENTLINK.isHome())))return head+PARENTLINK.parentHTML()+'</div>';   // the parent's dashboard
  if(KID_STEP==='parentof'||KID_STEP==='mentorof')return head+kidOfHTML(KID_STEP);
  if(KID_STEP==='mentorcode')return head+kidMentorCodeHTML();
  if(KID_STEP==='code')return head+kidCodeHTML();
@@ -536,7 +548,7 @@ function courseGateHTML(){
    +(ready?(n?`<p class="mut" style="margin-top:14px">${esc(courseLabel(CS))}: ${n} subjects</p><button class="btn" data-act="cssave" ${CSBUSY?'disabled':''}>${CSBUSY?SPN+'Save ho raha hai…':'Pakka karo'}</button>`:`<p class="mut" style="margin-top:14px">${esc(courseLabel(CS))}: abhi content nahi hai (Coming soon). Koi aur chuno.</p>`):'')+err+parent;
  }
  if(!CSTEP)return head+`<h1 style="font-size:26px;margin-top:16px">Apna course chuno</h1>`
-  +`<div class="gtg"><button class="gt" data-act="cstep" data-v="school"><span class="gtt">School</span></button><button class="gt" data-act="csown"><span class="gtt">Custom</span></button><button class="gt" data-act="cstep" data-v="board"><span class="gtt">Board</span></button><button class="gt" data-act="kidmode"><span class="gtt">Kid</span></button></div>`+err+parent;
+  +`<div class="gtg"><button class="gt" data-act="cstep" data-v="school" ${off('school')}><span class="gtt">School</span>${soon('school')}</button><button class="gt" data-act="csown" ${off('custom')}><span class="gtt">Custom</span>${soon('custom')}</button><button class="gt" data-act="cstep" data-v="board"><span class="gtt">Board</span></button><button class="gt" data-act="kidmode"><span class="gtt">Kid</span></button></div>`+err+parent;
  const isB=CSTEP==='board',g=CATALOG.groups.find(x=>x.t===(isB?'Boards':'Schools'))||{items:[]};
  const rows=g.items.map(o=>`<button class="gr" data-act="csorg" data-v="${o.id}" data-nm="${esc(o.name.toLowerCase())}" aria-pressed="${CS.org===o.id}"><span>${esc(o.name)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></button>`).join('');
  const ready=CATALOG.validLock(CS)&&!CS.own,n=ready?CATALOG.idsFor(CS,RAWD.courses).length:0;
@@ -1097,7 +1109,7 @@ function syncSoon(){
 }
 window.onCloudFail=e=>{if(window.BUSY)BUSY.endBoot();CLOUDFAIL=String((e&&e.message)||e||'unknown');console.error('cloud.js failed',e);if(navigator.onLine&&!USER)draw()};
 window.onCloudLoginError=e=>{const c=e&&e.code;LOGINERR=c==='auth/unauthorized-domain'?'Ye website Firebase ke Authorized domains me nahi hai.':c==='auth/web-storage-unsupported'?'Browser storage band hai. Chrome ki settings me cookies chalu karo ya normal tab me kholo.':'Login nahi ho paya. Dobara try karo.';if(!USER)draw()};
-window.onCloudUser=u=>{USER=u;AUTH_READY=true;if(window.PARENT_KEY)window.PARENT_KEY.setUser(u?u.uid:'');if(window.BUSY){BUSY.endBoot();BUSY.wrapCloud()}if(window.CLASSROOM)window.CLASSROOM.setUser(u);if(window.KIDLINK)window.KIDLINK.setUser(u);if(window.SANDESH)window.SANDESH.setUser(u);if(window.WEEKLY)window.WEEKLY.setUser(u);if(window.STUDY)window.STUDY.setUser(u);if(u&&FREE){FREE=false;FREE_ID=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}if(window.QVideo)window.QVideo.badge();if(window.Analytics)window.Analytics.userKnown(u);if(!u){LOGINERR='';PEEK=false;COURSE=null;COURSE_STATE='wait';if(RAWD)courseChanged();if(window.CUSTOM)CUSTOM.stop()}else{openSide(false,true);if(window.CUSTOM)CUSTOM.start(u);loadCourse(u)}if(DATA||!u)draw()};
+window.onCloudUser=u=>{USER=u;AUTH_READY=true;if(window.PARENT_KEY)window.PARENT_KEY.setUser(u?u.uid:'');if(window.BUSY){BUSY.endBoot();BUSY.wrapCloud()}if(window.CLASSROOM)window.CLASSROOM.setUser(u);if(window.KIDLINK)window.KIDLINK.setUser(u);if(window.SANDESH)window.SANDESH.setUser(u);if(window.PARENTLINK)window.PARENTLINK.setUser(u);if(window.WEEKLY)window.WEEKLY.setUser(u);if(window.STUDY)window.STUDY.setUser(u);if(u&&FREE){FREE=false;FREE_ID=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}if(window.QVideo)window.QVideo.badge();if(window.Analytics)window.Analytics.userKnown(u);if(!u){LOGINERR='';PEEK=false;COURSE=null;COURSE_STATE='wait';if(RAWD)courseChanged();if(window.CUSTOM)CUSTOM.stop()}else{openSide(false,true);if(window.CUSTOM)CUSTOM.start(u);loadCourse(u)}if(DATA||!u)draw()};
 // First login on a device: merge this device's data with the cloud. After that the cloud copy wins.
 window.onCloudData=cd=>{
  if(window.RECALL&&RECALL.sync)RECALL.sync();   // Recall tracker + topic records: phone <-> account
@@ -1391,7 +1403,7 @@ function draw(){
  if((AUTH_READY||(CLOUDFAIL&&navigator.onLine))&&!USER){openSide(false,true);$('#app').innerHTML=PARENT_LINK&&window.PARENT_KEY?`<div class="logo" style="margin:14px 0">${LOGO}Orbit Tutorial</div>`+PARENT_KEY.viewHTML():FREE?freeHTML():gateHTML();document.body.classList.toggle('nofoot',!!(FREE||(PARENT_LINK&&window.PARENT_KEY)));window.scrollTo(0,0);if(window.Analytics)window.Analytics.screen({name:FREE&&!(PARENT_LINK&&window.PARENT_KEY)?'free_notes':'login_gate'});return}
  if(!DATA)return;
  const d=DATA,y=window.scrollY;
- document.body.classList.toggle('kidmode',!!(USER&&(KID_STEP||(COURSE&&COURSE.kid===true))));   // Kid screens are the only colourful ones
+ document.body.classList.toggle('kidmode',!!(USER&&((KID_STEP&&KID_STEP!=='pl')||(COURSE&&COURSE.kid===true))));   // Kid screens are the only colourful ones
  const KIDM=kidOn();if(KIDM)VIEW=KIDROLE==='parent'?'kidparent':KIDROLE==='mentor'?'kidmentor':'bolo';   // Kid mode: the child sees only Bolo, the parent only the parent screen
  const needCourse=!!USER&&(COURSE_STATE!=='set'||(COURSE&&COURSE.kid===true&&!KIDROLE))&&!(PEEK&&VIEW==='study');   // logged in but no course yet (or still loading it): only the course screen is shown
  if(needCourse&&KID_STEP==='dev'&&window.KIDDEV)VIEW='bolo';   // "Kid for developer" shows the real Bolo topics / games: Bolo's own screen checks and the games' mount() below need VIEW==='bolo'
@@ -1418,7 +1430,7 @@ function draw(){
  else if(VIEW==='class')body=window.CLASSROOM?CLASSROOM.viewHTML():'';
  else if(VIEW==='report')body=window.WEEKLY?WEEKLY.viewHTML():'';
  else if(VIEW==='study')body=window.STUDY?STUDY.viewHTML():'';
-else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML():'';
+else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML()+(window.PARENTLINK?PARENTLINK.childHTML():''):'';
  else if(VIEW==='pyq')body=window.PYQ?PYQ.viewHTML():'';
  else if(VIEW==='ranked')body=window.PYQ?PYQ.rankedHTML():'';
  else if(VIEW==='mock'||VIEW==='daily')body=window.EXAM?EXAM.viewHTML(VIEW):'';
@@ -1430,7 +1442,7 @@ else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML():'';
  else if(VIEW==='settings')body=settingsHTML();
  else if(VIEW==='login')body=loginHTML();
  else body=soonHTML();
- document.body.classList.toggle('nofoot',!(needCourse&&!KID_STEP&&!CSTEP&&!CS.own&&!(COURSE&&COURSE.kid&&!KIDROLE)));   // footer links: only the two starting pages (login page, first "Apna course chuno" page). Home, subjects, chapters and questions never show it
+ document.body.classList.toggle('nofoot',!(needCourse&&!KID_STEP&&!CSTEP&&!CS.own&&!(window.PARENTLINK&&COURSE_STATE==='none'&&PARENTLINK.isHome())&&!(COURSE&&COURSE.kid&&!KIDROLE)));   // footer links: only the two starting pages (login page, first "Apna course chuno" page). Home, subjects, chapters and questions never show it
  if(VIEW!=='home'&&!needCourse&&!KIDM&&body.indexOf('class="back"')<0)body=`<button class="back" data-act="nav" data-v="home">${I.back}<span>Home</span></button>`+body;
  const gtabs=(!needCourse&&!KIDM)?groupTabs():'';
  if(gtabs){const bm=body.match(/^<button class="back"[^>]*>.*?<\/button>/);body=bm?bm[0]+gtabs+body.slice(bm[0].length):gtabs+body}
@@ -1886,7 +1898,7 @@ document.addEventListener('click',e=>{
   if(!men&&kid){KID_STEP='code';draw()}                    // Parent of Kid: paste the child's code (as before)
   else if(men&&kid){KID_NK=false;KID_STEP='mentorcode';draw()}   // Mentor of Kid: ask with the child's code, the parent approves
   else if(men){KID_NK=true;KID_STEP='mentorcode';draw()}         // Mentor of Not Kid: ask with the student's code, the student approves on the Mentor page
-  else{PEEK=true;KID_STEP='';go('study')}}                 // Not Kid: the existing Padhai ka time door (until Not Kid is decided)
+  else{if(window.PARENTLINK)PARENTLINK.enter();KID_STEP='pl';draw();window.scrollTo(0,0)}}   // Parent of Not Kid: the parent dashboard
  else if(act==='kidback'){KID_STEP=KID_STEP==='code'?'parentof':KID_STEP==='mentorcode'?'mentorof':(KID_STEP==='parentof'||KID_STEP==='mentorof')?'role':'';CSERR='';draw()}
  else if(act==='kidjoin')kidJoin();
  else if(act==='mentorsend')mentorSend();
@@ -2039,6 +2051,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/kidlink.js"></script>
 <script src="/sandesh-core.js"></script>
 <script src="/sandesh.js"></script>
+<script src="/parentlink.js"></script>
 <script src="/kiddev-asm.js"></script>
 <script src="/kiddev-fx.js"></script>
 <script src="/kiddev.js"></script>

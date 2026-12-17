@@ -15,7 +15,9 @@ async function boot({ stored, cache, getFails, hash = '', uid = 'u1' }) {
   const dom = new JSDOM(html, {
     runScripts: 'dangerously', url: 'https://orbittutorial.web.app/' + hash, pretendToBeVisual: true,
     beforeParse(w) {
+      w.ORBIT_PAUSED = [];   // these tests walk every screen, so no button is paused here (see tests/paused-buttons.test.js)
       w.eval(read('public/catalog.js'));
+      w.eval(read('public/parentlink.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
       w.scrollTo = () => {};
       w.fetch = async url => /questions\.json$/.test(url) ? { ok: true, json: async () => QDATA } : { ok: false, json: async () => ({}) };
@@ -147,9 +149,11 @@ async function boot({ stored, cache, getFails, hash = '', uid = 'u1' }) {
   t('the Kid mode screen has a door for parents', /I am mentor/.test(s.app()));
   s.click('[data-act=kidrole][data-v=parent]'); await tick(40);
   s.click('[data-act=kidof][data-v=notkid]'); await tick(40);
-  t('parent door opens the Padhai ka time view, not the course picker', s.w.eval('VIEW') === 'study' && !/Apna course chuno/.test(s.app()));
+  t('Parent of Not Kid stays on the parent screen, not the course picker', s.w.eval('KID_STEP') === 'pl' && !/Apna course chuno/.test(s.app()));
   s.w.eval("go('home')"); await tick(40);
-  t('any other view is the course picker again', /Apna course chuno/.test(s.app()));
+  t('a parent stays on the parent screen', s.w.eval('KID_STEP') === 'pl' && !/Apna course chuno/.test(s.app()));
+  s.click('[data-pl=exit]'); await tick(40);
+  t('"Course wali screen" goes back to the course picker', /Apna course chuno/.test(s.app()));
   s.w.close();
 
   // 8. Tapping the parent's alert (…/#study) opens Padhai ka time straight away, even with no course chosen.
