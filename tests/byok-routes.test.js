@@ -72,7 +72,7 @@ const allLogs = () => state.logs.join('\n');
   }
   const bare = src.split('\n').filter(l => /\bgemini\(/.test(l) && !/^\s*\/\//.test(l) && !/function gemini\(|const geminiFor/.test(l));
   t('the only direct gemini() calls left: key test, picture topic and the translation helper (all pass an explicit key)', bare.length === 3 && bare.every(l => /userKey/.test(l)), bare.map(l => l.trim().slice(0, 70)).join(' || '));
-  t('picture topic gets the student\'s key (and no longer needs a shared key when there is one)', /pictureTopic\(hit, id, userKeyOf\(req\)\)/.test(src) && /if \(!KEY && !userKey\) return ''/.test(src));
+  t('picture topic gets the student\'s key (and no longer needs a shared key when there is one)', /findImage\(hit, id, userKeyOf\(req\)\)/.test(src) && /pictureTopic\(hit, id, userKey\)/.test(src) && /if \(!KEY && !userKey\) return ''/.test(src));
   t('video translation (as/bn) is paid with the same key', (src.match(/userKeyOf\(req\)\)/g) || []).length >= 4 && /mvTranslateCall\(src, budgetMs, userKey\)/.test(src) && /\.\.\.\(userKey \? \{ userKey \} : \{\}\)/.test(src));
   t('admin translate route is NOT paid with a student key (admin uses the shared keys)', (h => !/userKey/.test(h))(cut("app.post('/api/mathvideo/translate'", '// ---- Get Video: student pastes')));
   t('key test route: only a dead key (gemini() status 401) is "invalid"; 400 / 500 / 503 / 504 are "busy" (the key itself is fine)', /code: s === 401 \? 'invalid' : s === 429 \? 'quota' : 'busy'/.test(src) && !/s === 400 \|\| s === 401 \|\| s === 403\) \? 'invalid'/.test(src));

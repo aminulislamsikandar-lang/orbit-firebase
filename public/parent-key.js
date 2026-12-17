@@ -140,7 +140,7 @@
           const r = await g.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + job.model + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(job.body), signal: AbortSignal.timeout(job.reqMs || 30000) });
           status = r.status; text = await r.text();
         }
-      } catch (e) { status = 0; text = ''; }   // no internet / blocked: status 0 makes the server call Google itself
+      } catch (e) { status = e && e.name === 'TimeoutError' ? 504 : 0; text = ''; }   // Google too slow: 504 (the server moves to the next model); no internet / blocked: 0 makes the server call Google itself
       try {
         const tok = await g.CLOUD.token();
         await g.fetch((g.ORBIT_API || '') + '/api/relay/result', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ id: job.id, status, text }), signal: AbortSignal.timeout(30000) });
