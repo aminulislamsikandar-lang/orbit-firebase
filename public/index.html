@@ -285,6 +285,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <script src="/limit-msg.js"></script>
 <script src="/revision-core.js"></script>
 <script src="/custom-course.js"></script>
+<script src="/i18n.js"></script>
 <script src="/warp-loader.js"></script>
 <script src="/busy.js"></script>
 <script>
@@ -547,7 +548,7 @@ function courseGateHTML(){
   return head+`<button class="back" data-act="csown">${I.back}<span>Back</span></button><h1 style="font-size:26px;margin-top:8px">${esc(o.name)}</h1>${o.sub?`<p class="mut">${esc(o.sub)}</p>`:''}<h2 class="sec">Medium</h2>`+chips(CATALOG.mediumsOf(CS.org),CS.med,'csmed',v=>v)
    +(ready?(n?`<p class="mut" style="margin-top:14px">${esc(courseLabel(CS))}: ${n} subjects</p><button class="btn" data-act="cssave" ${CSBUSY?'disabled':''}>${CSBUSY?SPN+'Save ho raha hai…':'Pakka karo'}</button>`:`<p class="mut" style="margin-top:14px">${esc(courseLabel(CS))}: abhi content nahi hai (Coming soon). Koi aur chuno.</p>`):'')+err+parent;
  }
- if(!CSTEP)return head+`<h1 style="font-size:26px;margin-top:16px">Apna course chuno</h1>`
+ if(!CSTEP)return head+(window.I18N?I18N.pickerHTML():'')+`<h1 style="font-size:26px;margin-top:16px">Apna course chuno</h1>`
   +`<div class="gtg"><button class="gt" data-act="cstep" data-v="school" ${off('school')}><span class="gtt">School</span>${soon('school')}</button><button class="gt" data-act="csown" ${off('custom')}><span class="gtt">Custom</span>${soon('custom')}</button><button class="gt" data-act="cstep" data-v="board"><span class="gtt">Board</span></button><button class="gt" data-act="kidmode"><span class="gtt">Kid</span></button></div>`+err+parent;
  const isB=CSTEP==='board',g=CATALOG.groups.find(x=>x.t===(isB?'Boards':'Schools'))||{items:[]};
  const rows=g.items.map(o=>`<button class="gr" data-act="csorg" data-v="${o.id}" data-nm="${esc(o.name.toLowerCase())}" aria-pressed="${CS.org===o.id}"><span>${esc(o.name)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></button>`).join('');
@@ -1050,6 +1051,7 @@ function installSettingsHTML(){
 function settingsHTML(){
  const chips=(list,cur,act)=>`<div class="chips" role="group">${list.map(([k,n])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${n}</button>`).join('')}</div>`;
  return `<h1 style="font-size:26px;margin-top:14px">Settings</h1>
+ ${window.I18N?`<h2 class="sec">App language</h2>${I18N.pickerHTML()}`:''}
  <h2 class="sec">Diagram type</h2>${chips(DTYPES,ST.dtype,'setd')}
  <p class="mut" style="margin-top:8px">Naya diagram is type mein banega. Diagram ke neeche wale icon se naya banao.</p>
  <h2 class="sec">Theme</h2>${chips(THEMES,ST.theme,'sett')}
@@ -1390,6 +1392,7 @@ function gateHTML(){
  <button class="btn" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}" style="font-size:17px;padding:14px 22px;margin-top:22px">${LOGINBUSY?SPN+'Login ho raha hai…':'Google se Continue'}</button>
  <button class="btn" data-act="freeopen" style="background:transparent;color:inherit;border:1px solid var(--ln);font-size:16px;padding:12px 22px;margin-top:12px">Free contents</button>
  <p class="mut" style="max-width:320px;margin:8px auto 0;font-size:13px">Bina login ke sirf ready-made notes.</p>
+ ${window.I18N?I18N.pickerHTML():''}
  ${CLOUDFAIL&&!window.CLOUD?`<p class="err" style="max-width:320px">Login system load nahi hua. Page refresh karo. Error: ${esc(CLOUDFAIL)}</p>`:''}${LOGINERR?`<p class="err" role="alert" style="max-width:320px">${esc(LOGINERR)}</p>`:''}</div>`;
 }
 // Which screen is the student on? (sent to Google Analytics as a page_view; ids and numbers only)
