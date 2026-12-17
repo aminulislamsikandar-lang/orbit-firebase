@@ -886,7 +886,7 @@ function qHTML(q){
  ${window.ACHECK?ACHECK.html(q):''}
  ${has?(open?`${snipAns(q.id,txt)}${trBlock(q.id)}${imgHTML(q.id)}${isSaved(q.id)?`<div class="saved-note">Saved · ${dateFmt(SAVED[q.id].at)}</div>`:''}${toolbar(q)}`
   :'')+(window.SOLN&&SOLN.has(q.id)?`<div class="sl-row" style="margin-top:12px">${SOLN.btn(q.id)}</div>${SOLN.panel(q.id)}`:'')
-  :`${a.loading?WARP.block('Soch raha hoon…',48):`<div class="sl-row"><button class="btn" data-act="ask" data-id="${q.id}">AI Answer</button>${window.SOLN?SOLN.btn(q.id):''}</div>${window.SOLN?SOLN.panel(q.id):''}`}`}
+  :`${a.loading?WARP.block('Soch raha hoon…',48,'a'+q.id):`<div class="sl-row"><button class="btn" data-act="ask" data-id="${q.id}">AI Answer</button>${window.SOLN?SOLN.btn(q.id):''}</div>${window.SOLN?SOLN.panel(q.id):''}`}`}
  ${a.err?`<div class="err" role="alert">${esc(a.err)}</div>`:''}</div>`}
 
 // Lesson reader and AI rules: translate the chapter text paragraph by paragraph, word meanings, grammar/writing rules.

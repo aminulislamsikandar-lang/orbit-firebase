@@ -64,7 +64,7 @@ function boot(fetchImpl, extra) {
   let release; const slow = () => new Promise(r => { release = () => r({ ok: true }); });
   let w = boot(slow);
   w.BUSY.endBoot();
-  const calls = []; const p = w.fetch('/api/answer', { method: 'POST' }); calls.push(p);
+  const calls = []; const p = w.fetch('/api/review', { method: 'POST' }); calls.push(p);
   ok(w.BUSY._count() === 1, 'a fetch to our own server is tracked');
   ok(!w.document.getElementById('busy-pill') || !/on/.test(w.document.getElementById('busy-pill').className), 'nothing is drawn in the first moments (no flicker)');
   await wait(1200);
@@ -76,6 +76,18 @@ function boot(fetchImpl, extra) {
   ok(w.document.getElementById('busy-pill').textContent !== t1, 'the counter keeps ticking (proof the app is alive)');
   release(); await p; await wait(50);
   ok(w.BUSY._count() === 0 && !/\bon\b/.test(w.document.getElementById('busy-pill').className) && !/\bon\b/.test(w.document.getElementById('busy-bar').className), 'everything hides when the request ends');
+
+  // the AI answer under a question is counted but never draws the top bar or the bottom pill (its card has its own star loader + seconds)
+  const rels = []; const slowMany = () => new Promise(r => { rels.push(() => r({ ok: true })); });
+  w = boot(slowMany); w.BUSY.endBoot();
+  const pa = w.fetch('/api/answer', { method: 'POST' }), pr = w.fetch('/api/answer/ready', { method: 'POST' });
+  ok(w.BUSY._count() === 2, 'the answer calls are still tracked');
+  await wait(1200);
+  ok(!w.document.getElementById('busy-pill') || !/\bon\b/.test(w.document.getElementById('busy-pill').className), 'no bottom pill for the AI answer');
+  ok(!w.document.getElementById('busy-bar') || !/\bon\b/.test(w.document.getElementById('busy-bar').className), 'no top bar for the AI answer');
+  const pc = w.fetch('/api/answer/check', { method: 'POST' }); await wait(1200);
+  ok(/\bon\b/.test(w.document.getElementById('busy-pill').className), 'other AI calls (answer check) still show the pill');
+  rels.forEach(f => f()); await Promise.all([pa, pr, pc].map(x => x.catch(() => 0))); await wait(50);
 
   // quick request never shows anything
   w = boot(async () => ({ ok: true })); w.BUSY.endBoot();

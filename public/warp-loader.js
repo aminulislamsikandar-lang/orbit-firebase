@@ -28,20 +28,37 @@
     }
     x.globalAlpha = 1; x.fillStyle = mix(1); x.beginPath(); x.arc(cx, cy, Math.max(.8, S * .012 * (1 + .3 * Math.sin(T * 6))), 0, TAU); x.fill();
   }
+  // Seconds counter: block(text, size, key) adds "12s" next to the text, counted from when that key's loader first appeared.
+  // The page redraws its HTML often, so the start time lives here (not in the markup) and the numbers are written on every frame.
+  const T0 = {};   // key -> when its loader first appeared; cleared when the last loader leaves the page (the loop stops), so a new request starts at 0
+  const longMsg = () => { try { return (g.orbitLang && g.orbitLang()) === 'en' ? 'This is taking very long. Check your internet or refresh the page' : 'Bahut der lag rahi hai. Internet check karo ya page refresh karo'; } catch (e) { return ''; } };
+  function counters() {
+    const now = Date.now();
+    doc.querySelectorAll('.think-s[data-k]').forEach(n => {
+      const k = n.getAttribute('data-k');
+      if (!T0[k]) T0[k] = now;
+      const s = Math.floor((now - T0[k]) / 1000), t = s > 0 ? s + 's' : '';
+      if (n.textContent !== t) n.textContent = t;
+      const m = n.parentNode && n.parentNode.querySelector('.think-m');
+      if (m) { const msg = s >= 30 ? longMsg() : ''; if (m.textContent !== msg) m.textContent = msg; }
+    });
+  }
   function frame(ts) {
     const list = doc.querySelectorAll('canvas.warp');
-    if (!list.length) { running = false; return; }
+    if (!list.length) { running = false; Object.keys(T0).forEach(k => { delete T0[k]; }); return; }
     const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; if (!still) T += dt;
-    list.forEach(paint); g.requestAnimationFrame(frame);
+    list.forEach(paint); counters(); g.requestAnimationFrame(frame);
   }
   function start() { if (!running) { running = true; g.requestAnimationFrame(frame); } }
 
   let css = false;
-  function block(text, size) {   // HTML for "loader + text"; call it from the page's render code
-    if (!css) { css = true; const s = doc.createElement('style'); s.textContent = '.think{display:flex;gap:12px;align-items:center;margin-top:12px}.think canvas{flex:none;display:block;background:transparent}.think b{font-weight:600}'; doc.head.appendChild(s); }
+  function block(text, size, key) {   // HTML for "loader + text"; call it from the page's render code
+    if (!css) { css = true; const s = doc.createElement('style'); s.textContent = '.think{display:flex;gap:12px;align-items:center;margin-top:12px}.think canvas{flex:none;display:block;background:transparent}.think b{font-weight:600}.think-s{margin-left:8px;color:var(--mut,#6b6b6b);font-variant-numeric:tabular-nums}.think-m{display:block;margin-top:2px;font-size:13px;color:#b45309}'; doc.head.appendChild(s); }
     const n = size || 40;
     g.setTimeout(start, 0);   // the canvas exists only after the page has put this HTML in
+    const esc = c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]), tx = String(text).replace(/[&<>"']/g, esc);
+    if (key) return '<div class="think" role="status"><canvas class="warp" aria-hidden="true" style="width:' + n + 'px;height:' + n + 'px"></canvas><div class="think-t"><b>' + tx + '</b><span class="think-s" data-k="' + String(key).replace(/[&<>"']/g, esc) + '"></span><small class="think-m"></small></div></div>';
     return '<div class="think" role="status"><canvas class="warp" aria-hidden="true" style="width:' + n + 'px;height:' + n + 'px"></canvas><b>' + String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) + '</b></div>';
   }
-  g.WARP = { block, start };
+  g.WARP = { block, start, _counters: counters };
 })(window);
