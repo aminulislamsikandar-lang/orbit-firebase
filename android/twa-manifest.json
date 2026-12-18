@@ -1,7 +1,7 @@
 {
   "packageId": "app.web.orbittutorial",
   "host": "orbittutorial.web.app",
-  "name": "Orbit Tutorial",
+  "name": "Orbit AI Tutor",
   "launcherName": "Orbit",
   "display": "standalone",
   "orientation": "portrait",

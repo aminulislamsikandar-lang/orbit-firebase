@@ -113,7 +113,7 @@
     a.appendChild(h('div', 'rf-code', m.code));
     var r1 = h('div', 'rf-row');
     r1.appendChild(btn('Code copy karo', function () { copy(m.code, 'Code'); }, 'btn'));
-    var w = h('a', 'btn', 'WhatsApp par bhejo', { href: 'https://wa.me/?text=' + encodeURIComponent('Orbit Tutorial se padho! Mera referral code: ' + m.code + '\n' + link), target: '_blank', rel: 'noopener' });
+    var w = h('a', 'btn', 'WhatsApp par bhejo', { href: 'https://wa.me/?text=' + encodeURIComponent('Orbit AI Tutor se padho! Mera referral code: ' + m.code + '\n' + link), target: '_blank', rel: 'noopener' });
     r1.appendChild(w); a.appendChild(r1);
     a.appendChild(btn('Link copy karo', function () { copy(link, 'Link'); }, 'btn'));
     box.appendChild(a);

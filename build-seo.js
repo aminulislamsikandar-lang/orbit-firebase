@@ -23,7 +23,7 @@ const extra = (c, ch) => {
 };
 const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}}';
 function page({ title, desc, url, body, ld, robots }) {
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit Tutorial"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + '</style></head><body>' + body + '<footer><p><a href="/">Orbit Tutorial</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit AI Tutor"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + '</style></head><body>' + body + '<footer><p><a href="/">Orbit AI Tutor</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
 }
 function crumbs(items) { return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) } }
 function qHtml(q, ans) {
@@ -47,7 +47,7 @@ for (const c of Q.courses) {
   chs.forEach((ch, i) => {
     const ex = extra(c, ch), n = qCount(ch), url = cBase + chSlug(ch) + '/', rich = !!ex || n >= MIN_Q;
     const title = cName + ' Chapter ' + ch.no + ': ' + ch.title + ' – Questions | Orbit';
-    const desc = cName + ' Chapter ' + ch.no + ' "' + ch.title + '": all ' + n + ' textbook questions listed chapter-wise, with an AI study helper for step-by-step answers. Free on Orbit Tutorial.';
+    const desc = cName + ' Chapter ' + ch.no + ' "' + ch.title + '": all ' + n + ' textbook questions listed chapter-wise, with an AI study helper for step-by-step answers. Free on Orbit AI Tutor.';
     const prev = chs[i - 1], next = chs[i + 1];
     let b = '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + cBase + '">' + esc(cName) + '</a></nav><h1>' + esc(cName) + ' – Chapter ' + ch.no + ': ' + esc(ch.title) + '</h1>';
     b += '<p>' + n + ' textbook questions from this chapter. Open Orbit to get a short, textbook-style answer for any question.</p><a class="cta" href="/">Open Orbit and get answers</a>';
@@ -73,7 +73,7 @@ for (const c of Q.courses) {
     made++;
   });
   const cUrl = cBase;
-  out(cUrl, page({ title: cName + ' – Chapter-wise Questions | Orbit', desc: cName + ': chapter-wise textbook questions with an AI study helper. Free on Orbit Tutorial.', url: cUrl, ld: crumbs([['Orbit', '/'], [cName, cUrl]]), body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(cName) + '</h1><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Orbit</a>' }));
+  out(cUrl, page({ title: cName + ' – Chapter-wise Questions | Orbit', desc: cName + ': chapter-wise textbook questions with an AI study helper. Free on Orbit AI Tutor.', url: cUrl, ld: crumbs([['Orbit', '/'], [cName, cUrl]]), body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(cName) + '</h1><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Orbit</a>' }));
   sm.push({ loc: cUrl, pr: '0.9' });
   if (c.class === 10) c10.push('<li><a href="' + cUrl + '">' + esc(cName) + '</a></li>');
   hub.push('<li><a href="' + cUrl + '">' + esc(cName) + '</a> (' + chs.length + ' chapters)</li>');
@@ -86,11 +86,11 @@ for (const c of Q.courses) {
     '<li>Chapter ' + n.no + ': ' + esc(n.title) + ' — <a href="' + (noteUrl[n.id] || '/notes/' + n.id + '.html') + '">English</a> · <a lang="as" href="/notes/' + n.id + '-as.html">অসমীয়া (' + esc(n.as.title.split(' (')[0]) + ')</a></li>').join('') + '</ul>').join('');
   if (n10.length) {
     out(url, page({
-      title: 'SEBA Class 10 Notes: Science, Maths and Social Science (English and Assamese) | Orbit Tutorial',
+      title: 'SEBA Class 10 Notes: Science, Maths and Social Science (English and Assamese) | Orbit AI Tutor',
       desc: 'Free SEBA HSLC Class 10 chapter notes with a short summary and key points, in English and Assamese. Science, Mathematics and Social Science. No login needed.',
       url, ld: crumbs([['Orbit', '/'], ['SEBA Class 10 notes', url]]),
       body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>SEBA Class 10 notes (HSLC)</h1>' +
-        '<p>Short chapter notes for students of Class 10 in Assam. Every note has a summary and the key points you need to revise, and each one is available in English and in Assamese so you can read it in your own medium. Read the note first, then practise the textbook questions of the same chapter in the Orbit Tutorial app.</p>' +
+        '<p>Short chapter notes for students of Class 10 in Assam. Every note has a summary and the key points you need to revise, and each one is available in English and in Assamese so you can read it in your own medium. Read the note first, then practise the textbook questions of the same chapter in the Orbit AI Tutor app.</p>' +
         sections + (c10.length ? '<h2>Chapter-wise questions</h2><ul>' + c10.join('') + '</ul>' : '') +
         '<p>All notes are free and need no login. For AI answers and whiteboard videos, sign in with Google in the app.</p><a class="cta" href="/">Open Orbit</a>'
     }));
@@ -101,7 +101,7 @@ for (const c of Q.courses) {
 {
   const UPDATED = '27 November 2026';
   const WA = '919350633795';   // same WhatsApp number the app already uses for "Request a video"; change it here to change the Contact page
-  const waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Orbit Tutorial: ');
+  const waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Orbit AI Tutor: ');
   const nav = name => '<nav><a href="/">Orbit</a> › ' + name + '</nav>';
   const cta = '<a class="cta" href="/">Open Orbit</a>';
   const info = (url, title, desc, name, body, pr, extraLd) => {
@@ -109,10 +109,10 @@ for (const c of Q.courses) {
     sm.push({ loc: url, pr });
   };
 
-  info('/about/', 'About Orbit Tutorial – Free Study Helper for School Students in Assam',
-    'Orbit Tutorial is a free study helper for school students in Assam: chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper.', 'About',
-    '<h1>About Orbit Tutorial</h1>' +
-    '<p>Orbit Tutorial is a free study helper for school students in Assam. It lists the textbook questions chapter by chapter and gives short, textbook-style answers with an AI study helper, so a student can understand a lesson and revise it at home.</p>' +
+  info('/about/', 'About Orbit AI Tutor – Free Study Helper for School Students in Assam',
+    'Orbit AI Tutor is a free study helper for school students in Assam: chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper.', 'About',
+    '<h1>About Orbit AI Tutor</h1>' +
+    '<p>Orbit AI Tutor is a free study helper for school students in Assam. It lists the textbook questions chapter by chapter and gives short, textbook-style answers with an AI study helper, so a student can understand a lesson and revise it at home.</p>' +
     '<h2>What you can do on Orbit</h2><ul>' +
     '<li>Read free chapter notes (a short summary and key points) in English and Assamese. No login is needed. <a href="/notes/">Free notes</a></li>' +
     '<li>Practise chapter-wise textbook questions for several classes and subjects. <a href="/learn/">All classes and subjects</a></li>' +
@@ -125,7 +125,7 @@ for (const c of Q.courses) {
     '<p>Questions or feedback? See <a href="/faq/">FAQ</a> or <a href="/contact/">Contact</a>.</p>', '0.5');
 
   const FAQ = [
-    ['What is Orbit Tutorial and who is it for?', 'Orbit Tutorial is a free study helper for school students in Assam. It has chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper that gives short answers. Parents, teachers and mentors can also use it to follow a child’s study.'],
+    ['What is Orbit AI Tutor and who is it for?', 'Orbit AI Tutor is a free study helper for school students in Assam. It has chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper that gives short answers. Parents, teachers and mentors can also use it to follow a child’s study.'],
     ['Is Orbit free?', 'Most of Orbit is free: the chapter questions, the notes and the study helper. Some video lessons are paid. The price and the number of days are shown in the app before you pay, it is a one-time payment with no automatic renewal, and the Refunds page explains what happens if something goes wrong.'],
     ['Which classes and subjects are available?', 'Orbit has several classes and subjects, such as Science, Mathematics, English, Social Science and Assamese, and more chapters are added over time. The full list is on the All classes and subjects page (/learn/). Free SEBA Class 10 notes are on the SEBA Class 10 notes page (/seba-class-10-notes/).'],
     ['Why do I need to log in, and does it have to be Google?', 'Free notes need no login. To get AI answers, save answers, and keep your progress, you sign in with your Google account. Google is the only sign-in option for now.'],
@@ -135,15 +135,15 @@ for (const c of Q.courses) {
     ['I found a mistake, or I want a new chapter. What should I do?', 'Please send us a message on the Contact page (/contact/) with the class, subject, chapter and question number. We read every message.']
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
-  info('/faq/', 'FAQ – Orbit Tutorial: Free Study Helper for Students in Assam',
-    'Answers to common questions about Orbit Tutorial: is it free, which classes and subjects it has, login, AI answers, Kid mode, Mentor and your child’s data.', 'FAQ',
+  info('/faq/', 'FAQ – Orbit AI Tutor: Free Study Helper for Students in Assam',
+    'Answers to common questions about Orbit AI Tutor: is it free, which classes and subjects it has, login, AI answers, Kid mode, Mentor and your child’s data.', 'FAQ',
     '<h1>Frequently asked questions</h1>' + FAQ.map(f => '<h2>' + esc(f[0]) + '</h2><p>' + esc(f[1]) + '</p>').join('') +
     '<p>Still have a question? <a href="/contact/">Contact us</a>.</p>' + cta, '0.6', [faqLd]);
 
-  info('/privacy/', 'Privacy Policy – Orbit Tutorial',
-    'How Orbit Tutorial handles your data: Google sign-in, saved study data, Kid mode, microphone, analytics, and how to ask for your data to be deleted.', 'Privacy',
+  info('/privacy/', 'Privacy Policy – Orbit AI Tutor',
+    'How Orbit AI Tutor handles your data: Google sign-in, saved study data, Kid mode, microphone, analytics, and how to ask for your data to be deleted.', 'Privacy',
     '<h1>Privacy Policy</h1><p>Last updated: ' + UPDATED + '</p>' +
-    '<p>Orbit Tutorial is a study helper for school students, with free and paid parts. This page explains what Orbit collects, why, and what you can do about it. We keep it short and plain on purpose.</p>' +
+    '<p>Orbit AI Tutor is a study helper for school students, with free and paid parts. This page explains what Orbit collects, why, and what you can do about it. We keep it short and plain on purpose.</p>' +
     '<h2>What Orbit collects</h2><ul>' +
     '<li><b>Account:</b> when you sign in with Google, Orbit receives your name, email address and profile picture through Google sign-in.</li>' +
     '<li><b>Study data:</b> your chosen course, saved answers and favourites, progress and scores, and class or homework data if you join a class.</li>' +
@@ -161,10 +161,10 @@ for (const c of Q.courses) {
     '<h2>Changes</h2><p>If this policy changes, we will update the date at the top.</p>' +
     '<p>Questions about privacy? <a href="/contact/">Contact us</a>.</p>', '0.3');
 
-  info('/terms/', 'Terms of Use – Orbit Tutorial',
-    'The simple rules for using Orbit Tutorial: free use for learning, AI answers can be wrong, respect other users, and how we may change the service.', 'Terms',
+  info('/terms/', 'Terms of Use – Orbit AI Tutor',
+    'The simple rules for using Orbit AI Tutor: free use for learning, AI answers can be wrong, respect other users, and how we may change the service.', 'Terms',
     '<h1>Terms of Use</h1><p>Last updated: ' + UPDATED + '</p>' +
-    '<p>By using Orbit Tutorial you agree to these simple terms.</p>' +
+    '<p>By using Orbit AI Tutor you agree to these simple terms.</p>' +
     '<h2>Using Orbit</h2><ul><li>Orbit is for learning. Please use it for your own study, or to help a child or student you look after.</li><li>Children should use Orbit with the guidance of a parent or teacher.</li><li>Keep your Google account and any link codes private. You are responsible for what happens on your account.</li></ul>' +
     '<h2>AI answers and notes</h2><p>Answers from the AI and the chapter notes are study aids. They can contain mistakes. Check important answers with your textbook and your teacher. Orbit does not guarantee that an answer is correct or complete.</p>' +
     '<h2>Please do not</h2><ul><li>try to break, overload or misuse Orbit or its AI service;</li><li>copy Orbit’s content in bulk with automated tools;</li><li>use someone else’s account or link code;</li><li>post or share anything harmful or unlawful.</li></ul>' +
@@ -174,10 +174,10 @@ for (const c of Q.courses) {
     '<h2>Privacy</h2><p>How we handle your data is explained on the <a href="/privacy/">Privacy</a> page.</p>' +
     '<p>Questions? <a href="/contact/">Contact us</a>.</p>', '0.3');
 
-  info('/refund/', 'Refund and Cancellation Policy – Orbit Tutorial',
-    'How payments, cancellation and refunds work for the paid video lessons on Orbit Tutorial: one-time payment, no auto-renewal, failed or double payments, and how long a refund takes.', 'Refunds',
+  info('/refund/', 'Refund and Cancellation Policy – Orbit AI Tutor',
+    'How payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor: one-time payment, no auto-renewal, failed or double payments, and how long a refund takes.', 'Refunds',
     '<h1>Refund and Cancellation Policy</h1><p>Last updated: ' + UPDATED + '</p>' +
-    '<p>This page explains how payments, cancellation and refunds work for the paid video lessons on Orbit Tutorial. Most of Orbit is free and never needs a payment.</p>' +
+    '<p>This page explains how payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor. Most of Orbit is free and never needs a payment.</p>' +
     '<h2>What you pay for</h2><p>A payment unlocks all paid videos for the number of days shown in the payment window, before you pay. It is a one-time payment made through Razorpay. It is not a subscription and it never renews by itself.</p>' +
     '<h2>Cancellation</h2><p>Because nothing renews automatically, there is nothing to cancel. Your access ends on its end date, and you are not charged again unless you choose to pay again.</p>' +
     '<h2>Money was taken, but the videos did not unlock</h2><p>Videos normally unlock within a few minutes, even if you closed the app during the payment. If they do not unlock, please <a href="/contact/">contact us</a> within 7 days with the payment id (it starts with “pay_” and is in your payment message or your UPI or bank app) and the Google account you use on Orbit. We will unlock the videos or refund the full amount.</p>' +
@@ -186,15 +186,15 @@ for (const c of Q.courses) {
     '<h2>How a refund is paid</h2><p>An approved refund goes back to the same payment method you used (UPI, card or bank). It usually reaches you within 5 to 7 working days after it is approved, depending on your bank. When a payment is refunded in full, the days that payment unlocked end.</p>' +
     '<p>Questions? <a href="/contact/">Contact us</a>. Please do not send passwords or one-time codes.</p>', '0.3');
 
-  info('/contact/', 'Contact Orbit Tutorial',
-    'Contact Orbit Tutorial for questions, feedback, mistakes in a chapter, new chapter requests, or to ask for your data to be deleted.', 'Contact',
+  info('/contact/', 'Contact Orbit AI Tutor',
+    'Contact Orbit AI Tutor for questions, feedback, mistakes in a chapter, new chapter requests, or to ask for your data to be deleted.', 'Contact',
     '<h1>Contact Orbit</h1><p>Write to us for a question, feedback, a mistake you found, a new chapter you want, or to ask for your data to be deleted.</p>' +
     '<p><a class="cta" href="' + waLink + '" rel="noopener">Message us on WhatsApp</a></p>' +
     '<h2>What to include</h2><ul><li>The class, subject and chapter, and the question number if it is about a question.</li><li>A short description of the problem or request.</li></ul>' +
     '<p>Please do not send passwords or one-time codes.</p>' +
     '<p>You can also read the <a href="/faq/">FAQ</a> and the <a href="/privacy/">Privacy</a> page.</p>', '0.4');
 }
-out('/learn/', page({ title: 'Classes and Subjects – Orbit Tutorial (Assam)', desc: 'All classes and subjects on Orbit Tutorial: chapter-wise textbook questions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1><ul>' + hub.join('') + '</ul>' }));
+out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1><ul>' + hub.join('') + '</ul>' }));
 const day = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm.map(u => '  <url><loc>' + SITE + u.loc + '</loc><lastmod>' + day + '</lastmod><priority>' + u.pr + '</priority></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(PUB, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');

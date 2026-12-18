@@ -642,7 +642,7 @@ const FALLBACK = {
     key: () => (process.env.OPENROUTER_API_KEY || '').trim(),
     models: () => csv(process.env.OPENROUTER_MODELS, 'deepseek/deepseek-v4-flash:free,openrouter/free'),
     maxTok: 8192,
-    headers: { 'X-Title': 'Orbit Tutorial' }
+    headers: { 'X-Title': 'Orbit AI Tutor' }
   }
 };
 async function fallbackChat(system, prompt, opts, deadline, lastStatus) {

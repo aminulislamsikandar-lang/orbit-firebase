@@ -25,7 +25,7 @@ for (const n of NOTES) {
   for (const lang of ['en', 'as']) {
     const as = lang === 'as', d = as ? n.as : n, file = n.id + (as ? '-as' : '') + '.html', url = SITE + '/notes/' + file;
     const sub = as ? (SUB_AS[n.subject] || n.subject) : n.subject;
-    const title = as ? `শ্ৰেণী ${n.cls} ${sub}: ${d.title} – অধ্যায় ${n.no} নোট আৰু মূল কথা | Orbit Tutorial` : `Class ${n.cls} ${n.subject} Chapter ${n.no} ${d.title}: Notes and Key Points | Orbit Tutorial`;
+    const title = as ? `শ্ৰেণী ${n.cls} ${sub}: ${d.title} – অধ্যায় ${n.no} নোট আৰু মূল কথা | Orbit AI Tutor` : `Class ${n.cls} ${n.subject} Chapter ${n.no} ${d.title}: Notes and Key Points | Orbit AI Tutor`;
     const desc = cut(d.summary);
     const share = `https://wa.me/?text=${encodeURIComponent((as ? d.title : n.title) + ' (Class ' + n.cls + ' ' + n.subject + ') notes: ' + url)}`;
     const medium = n.medium === 'Assamese' ? (as ? 'অসমীয়া মাধ্যম' : 'Assamese medium') : (as ? 'ইংৰাজী মাধ্যম' : 'English medium');
@@ -36,7 +36,7 @@ for (const n of NOTES) {
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="en" href="${SITE}/notes/${n.id}.html"><link rel="alternate" hreflang="as" href="${SITE}/notes/${n.id}-as.html">
 <meta property="og:type" content="article"><meta property="og:title" content="${x(title)}"><meta property="og:description" content="${x(desc)}"><meta property="og:image" content="${SITE}/icon-512.png"><meta property="og:url" content="${url}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: d.title, description: d.summary, inLanguage: lang, educationalLevel: 'Class ' + n.cls, about: n.subject, isAccessibleForFree: true, provider: { '@type': 'Organization', name: 'Orbit Tutorial' } }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: d.title, description: d.summary, inLanguage: lang, educationalLevel: 'Class ' + n.cls, about: n.subject, isAccessibleForFree: true, provider: { '@type': 'Organization', name: 'Orbit AI Tutor' } }).replace(/</g, '\\u003c')}</script>
 <style>${CSS}</style>
 </head><body><main>
 <p class="mut">${as ? 'শ্ৰেণী' : 'Class'} ${n.cls} · ${x(sub)} · ${medium}</p>
@@ -45,12 +45,12 @@ for (const n of NOTES) {
 <h2>${as ? 'মূল কথা' : 'Key points'}</h2>
 <ul>${d.points.map(p => `<li>${x(p)}</li>`).join('\n')}</ul>
 <!--chapter-link-->
-<p class="mut">${as ? 'এই অধ্যায়ৰ AI উত্তৰ, ব্লেকব\'ৰ্ড ভিডিঅ\' আৰু অনুশীলন Orbit Tutorial এপত পোৱা যাব (বিনামূলীয়া Google লগইন)।' : 'AI answers, whiteboard videos and practice for this chapter are inside the Orbit Tutorial app (free Google login).'}</p>
-<a class="btn" href="/">${as ? 'Orbit Tutorial খোলক' : 'Open Orbit Tutorial'}</a><a class="btn" href="/notes/">${as ? 'আটাইবোৰ বিনামূলীয়া নোট' : 'All free notes'}</a><a class="btn" href="${share}">${as ? 'WhatsApp ত শ্বেয়াৰ কৰক' : 'Share on WhatsApp'}</a><a class="btn" href="/notes/${n.id}${as ? '' : '-as'}.html">${as ? 'English' : 'অসমীয়া'}</a>
+<p class="mut">${as ? 'এই অধ্যায়ৰ AI উত্তৰ, ব্লেকব\'ৰ্ড ভিডিঅ\' আৰু অনুশীলন Orbit AI Tutor এপত পোৱা যাব (বিনামূলীয়া Google লগইন)।' : 'AI answers, whiteboard videos and practice for this chapter are inside the Orbit AI Tutor app (free Google login).'}</p>
+<a class="btn" href="/">${as ? 'Orbit AI Tutor খোলক' : 'Open Orbit AI Tutor'}</a><a class="btn" href="/notes/">${as ? 'আটাইবোৰ বিনামূলীয়া নোট' : 'All free notes'}</a><a class="btn" href="${share}">${as ? 'WhatsApp ত শ্বেয়াৰ কৰক' : 'Share on WhatsApp'}</a><a class="btn" href="/notes/${n.id}${as ? '' : '-as'}.html">${as ? 'English' : 'অসমীয়া'}</a>
 </main></body></html>`);
   }
 }
-const ititle = 'Free Class 6, 7 and 10 Notes and Key Points (English and Assamese) | Orbit Tutorial';
+const ititle = 'Free Class 6, 7 and 10 Notes and Key Points (English and Assamese) | Orbit AI Tutor';
 fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${x(ititle)}</title>
@@ -59,8 +59,8 @@ fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <style>${CSS}</style>
 </head><body><main>
 <h1>Free chapter notes · বিনামূলীয়া নোট</h1>
-<p class="mut">No login needed. English and Assamese medium. For AI answers and videos, open the Orbit Tutorial app.</p>
+<p class="mut">No login needed. English and Assamese medium. For AI answers and videos, open the Orbit AI Tutor app.</p>
 <ul>${NOTES.map(n => `<li>Class ${n.cls} ${x(n.subject)}: Chapter ${n.no} ${x(n.title)} — <a href="/notes/${n.id}.html">English</a> · <a href="/notes/${n.id}-as.html" lang="as">অসমীয়া (${x(n.as.title.split(' (')[0])})</a></li>`).join('\n')}</ul>
-<a class="btn" href="/">Open Orbit Tutorial</a>
+<a class="btn" href="/">Open Orbit AI Tutor</a>
 </main></body></html>`);
 console.log('public/questions.json, public/videos.json, public/publicvideos.json, public/free-notes.json, public/notes/*.html (English + Assamese) written');
