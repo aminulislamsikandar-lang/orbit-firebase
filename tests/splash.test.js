@@ -55,5 +55,83 @@ t('not hidden before the safety time when nobody calls done()', !s.cls.has('sp-h
 s.advance(2000);
 t('the 12 s safety timer removes it even if the app never reports', s.cls.has('sp-hide'));
 
-console.log(pass + ' passed, ' + fail + ' failed');
-process.exit(fail ? 1 : 0);
+// ---- the start screen waits for the free server to wake (window.ORBIT_WAKE = the app's own wake())
+t('index.html hands its wake() to the start screen', /wake\(\);\s*window\.ORBIT_WAKE=wake;/.test(html));
+t('service worker cache moved up again for the wake wait', /const SHELL = 'orbit-shell-v(19[6-9]|[2-9]\d\d|\d{4,})'/.test(sw));
+function runWake({ online = true, lang, withWake = true } = {}) {
+  const cls = new Set(); let removed = false, wakeCalls = 0, resolveWake = null, rejectWake = null;
+  const wk = { style: {}, textContent: '' };
+  const sat = { setAttribute(k, v) { this[k] = v; }, getAttribute() { return '0'; } };
+  const el = { parentNode: { removeChild() { removed = true; } }, classList: { add(c) { cls.add(c); } } };
+  let now = 1000, seq = 0, timers = [], rafs = [];
+  const win = { matchMedia: () => ({ matches: true }) };   // reduced motion: no animation frames needed
+  if (lang) win.orbitLang = () => lang;
+  if (withWake) win.ORBIT_WAKE = () => { wakeCalls++; return new Promise((ok, no) => { resolveWake = ok; rejectWake = no; }); };
+  const ctx = { window: win, navigator: { onLine: online }, localStorage: { getItem: () => null },
+    document: { documentElement: { dataset: {} }, getElementById: id => id === 'splash' ? el : id === 'sp-sat' ? sat : id === 'sp-wk' ? wk : null, querySelectorAll: () => [] },
+    Date: { now: () => now }, Math,
+    setTimeout: (f, ms) => { const id = ++seq; timers.push({ id, f, at: now + ms }); return id; },
+    setInterval: (f, ms) => { const id = ++seq; timers.push({ id, f, at: now + ms, every: ms }); return id; },
+    clearInterval: id => { timers = timers.filter(x => x.id !== id); },
+    requestAnimationFrame: f => { rafs.push(f); return rafs.length; }, cancelAnimationFrame() {} };
+  vm.createContext(ctx); vm.runInContext(block, ctx);
+  const flush = async () => { for (let i = 0; i < 5; i++) { await Promise.resolve(); const r = rafs.splice(0); r.forEach(f => f()); } };
+  const advance = async ms => {
+    const target = now + ms;
+    for (;;) {
+      await flush();
+      timers.sort((a, b) => a.at - b.at); const nx = timers[0];
+      if (!nx || nx.at > target) break;
+      timers.shift(); now = nx.at; if (nx.every) timers.push({ ...nx, at: now + nx.every }); nx.f(); await flush();
+    }
+    now = target; await flush();
+  };
+  return { win, cls, wk, advance, get removed() { return removed; }, get wakeCalls() { return wakeCalls; }, wake: { ok: () => resolveWake(), no: () => rejectWake(new Error('x')) }, get intervals() { return timers.filter(x => x.every).length; } };
+}
+(async () => {
+  let w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50);
+  t('sleeping server: the start screen stays (the list is not shown)', !w.cls.has('sp-hide') && w.wakeCalls === 1);
+  await w.advance(5000);
+  t('before 8 s there is no waking note', w.wk.style.display !== 'block');
+  await w.advance(4000);
+  t('after 8 s the note says the server is waking up, with seconds', w.wk.style.display === 'block' && /^Server jaag raha hai, thoda ruko\.\.\. \d+s$/.test(w.wk.textContent), w.wk.textContent);
+  const s1 = w.wk.textContent; await w.advance(3000);
+  t('the seconds keep ticking', w.wk.textContent !== s1 && !w.cls.has('sp-hide'));
+  w.wake.ok(); await w.advance(1000);
+  t('server awake: the start screen goes', w.cls.has('sp-hide'));
+  await w.advance(500);
+  t('and is removed, and the ticker is stopped', w.removed && w.intervals === 0);
+
+  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(1200);
+  w.wake.ok(); await w.advance(50);
+  t('server already awake (a 5 s wait is not added): the start screen goes after the usual minimum time', w.cls.has('sp-hide'));
+
+  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(55000);
+  t('server never wakes: still waiting at 56 s', !w.cls.has('sp-hide'));
+  await w.advance(5000);
+  t('server never wakes: it goes at 60 s after the page opened, so the student is never stuck', w.cls.has('sp-hide'));
+
+  w = runWake({ online: false }); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50);
+  t('offline: no waiting, wake is not even called', w.cls.has('sp-hide') && w.wakeCalls === 0);
+
+  w = runWake({ withWake: false }); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50);
+  t('no wake function (old page): works as before', w.cls.has('sp-hide'));
+
+  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50); w.wake.no(); await w.advance(50);
+  t('the wake call fails: the start screen goes, nobody is stuck', w.cls.has('sp-hide'));
+
+  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); w.win.ORBIT_SPLASH.done(); w.win.ORBIT_SPLASH.done();
+  t('done() called many times asks the server only once', w.wakeCalls === 1);
+
+  w = runWake({ lang: 'en' }); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(9000);
+  t('English mode: the note is in English', /^The server is waking up, please wait\.\.\. \d+s$/.test(w.wk.textContent), w.wk.textContent);
+
+  w = runWake(); await w.advance(13000);
+  t('the 12 s safety timer also waits for the server (login never reported)', !w.cls.has('sp-hide') && w.wakeCalls === 1);
+  w.wake.ok(); await w.advance(300);
+  t('...and the screen goes as soon as the server is awake', w.cls.has('sp-hide'));
+
+  console.log(pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();
+
