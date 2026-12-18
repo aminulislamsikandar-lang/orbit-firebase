@@ -687,40 +687,48 @@ async function fallbackChat(system, prompt, opts, deadline, lastStatus) {
   return { status: lastStatus };
 }
 
-// BYOAK safety net: a student with a parent key first uses ONLY that key (and its phone relay). If it still fails (Google busy 503/504, key quota 429,
-// dead key 401, timeout), the same question is asked again with the shared Gemini keys and then the backup providers (Groq, OpenRouter), so the
-// student gets an answer. Not used for the key test (noSafetyNet) or audio.
-// A parent key skips the free daily limits, so the safety net must not become free unlimited AI: never for a dead key (401/403), and at most
-// BYOK_NET_DAILY times a day per signed-in student (a failure status can also come from the student's own phone through the relay).
-let BYOK_NET_QUOTA = null;
-async function safetyNetAllowed(uid, status) {
-  if (!uid || status === 401 || status === 403) return false;
-  if (!BYOK_NET_QUOTA) BYOK_NET_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'byoknet', max: Math.max(1, parseInt(process.env.BYOK_NET_DAILY || '15', 10) || 15) });
-  try { return !!(await BYOK_NET_QUOTA.take(uid)); } catch (e) { return false; }
+// BYOAK: a student with a parent key uses ONLY that key (and its phone relay). The shared Gemini keys and the backup providers (Groq, OpenRouter)
+// are NEVER used for them, not even when the parent's key fails. Reliability comes from Gemini itself, inside a hard time cap
+// (40 s normal, 55 s for long answers). Overloaded models are the usual trouble, so:
+//  - an attempt that fails fast (503/500/504/404) is followed at once by the next model (a rest of 1.5 s, 3 s between whole rounds, 3 rounds max);
+//  - an attempt that is merely silent for HEDGE ms (10 s, long answers 18 s) is NOT cancelled: the next model starts beside it (max 3 at a time),
+//    and whichever answers first wins. All of this runs on the parent's own key, never a shared one;
+//  - 401/403 (dead key) and 400 stop at once. 429 (quota is per model on Gemini) tries the other models, and stops when every model said 429.
+function geminiOwn(system, prompt, opts) {
+  const t0 = Date.now(), long = (opts.reqMs || 0) >= 30000;
+  const end = t0 + (opts.budgetMs || (long ? 55000 : 40000));
+  const hedgeMs = opts.hedgeMs || (long ? 18000 : 10000), MAXPAR = 3, ROUNDS = 3;
+  const models = healthOrder(opts.models || BYOK_MODELS), maxLaunch = ROUNDS * models.length;
+  return new Promise(resolve => {
+    let done = false, running = 0, launched = 0, status = 0, timer = null, hard = null; const fails = [];
+    const finish = r => { if (done) return; done = true; clearTimeout(timer); clearTimeout(hard); resolve(r); };
+    const launch = () => {
+      if (done) return;
+      clearTimeout(timer);
+      const left = end - Date.now();
+      if (left < 5000 || launched >= maxLaunch) { if (!running) finish({ status: status || 504 }); return; }
+      if (running >= MAXPAR) return;                       // an attempt that ends will start the next one
+      const model = models[launched % models.length]; launched++; running++;
+      geminiCore(system, prompt, { ...opts, models: [model], single: true, fallback: [], budgetMs: left, reqMs: Math.max(3000, left - 2500) }).then(r => {
+        running--; if (done) return;
+        if (r.text) return finish(r);
+        if (r.status) status = r.status;
+        if ([400, 401, 403].includes(r.status)) return finish(r);   // a dead key / a bad request: another model would say the same
+        fails.push(r.status);
+        if (fails.length >= models.length && fails.every(c => c === 429)) return finish(r);   // every model is out of this key's quota: repeating cannot help
+        clearTimeout(timer);
+        setTimeout(launch, launched % models.length === 0 ? 1500 * (launched / models.length) : 0);
+      }, () => { running--; if (!done) { clearTimeout(timer); setTimeout(launch, 0); } });
+      timer = setTimeout(launch, hedgeMs);
+    };
+    hard = setTimeout(() => finish({ status: status || 504 }), Math.max(1000, end - Date.now()) + 1500);   // nothing may run past the cap
+    launch();
+  });
 }
-
 async function gemini(system, prompt, opts = {}) {
-  const hasOwn = !!(opts.userKey || (opts.userKeys && opts.userKeys.length));
-  if (!hasOwn || opts.audio || opts.noSafetyNet) return geminiCore(system, prompt, opts);
-  const t0 = Date.now(), total = opts.budgetMs || 55000, ownEnd = t0 + Math.floor(total * 0.75);
-  // Gemini first, with the parent's own key: up to 3 rounds over all BYOK models while Google says overloaded (500/503); each round waits a bit longer.
-  // A timeout (504), a quota (429) or a dead key (401/403) will not get better by repeating, so those go straight on to the shared keys.
-  let own = { status: 0 };
-  for (let round = 1; round <= 3; round++) {
-    const ownLeft = ownEnd - Date.now();
-    if (ownLeft < 6000) break;
-    own = await geminiCore(system, prompt, { ...opts, budgetMs: ownLeft, fallback: [] });
-    if (own.text) return own;
-    if (![500, 503].includes(own.status) || round === 3) break;
-    await new Promise(ok => setTimeout(ok, 1500 * round));
-  }
-  const left = total - (Date.now() - t0);
-  const { userKey, userKeys, relayUid, ...shared } = opts;
-  const canShare = KEYS.length || (shared.fallback || ['groq', 'openrouter']).some(id => FALLBACK[id] && FALLBACK[id].key());
-  if (left < 6000 || !canShare || !(await safetyNetAllowed(relayUid, own.status))) return own;
-  console.error('BYOAK safety net: own key failed with', own.status, '- trying shared keys/backups');
-  const sh = await geminiCore(system, prompt, { ...shared, budgetMs: left });
-  return sh.text ? { ...sh, safetyNet: true } : (own.status ? own : sh);
+  const own = opts.userKeys && opts.userKeys.length ? opts.userKeys : (opts.userKey ? [opts.userKey] : []);
+  if (!own.length || opts.audio) return geminiCore(system, prompt, opts);
+  return geminiOwn(system, prompt, opts);
 }
 
 // Model health: a model that just answered 503/500/504 or timed out goes to the back of the line for 45 s, for EVERY student, so the next call
@@ -734,7 +742,7 @@ async function geminiCore(system, prompt, opts = {}) {
   const own = opts.userKeys && opts.userKeys.length ? opts.userKeys : (opts.userKey ? [opts.userKey] : []);   // the parent's own keys, in order
   const keyLabel = k => (own.includes(k) ? 'own-key#' + (own.indexOf(k) + 1) : 'key#' + (KEYS.indexOf(k) + 1));   // logs never contain a key, not even a student's own
   const BUDGET = opts.budgetMs || 55000;
-  const fbIds = (opts.userKey || opts.audio) ? [] : (opts.fallback || ['groq', 'openrouter']).filter(id => FALLBACK[id] && FALLBACK[id].key());
+  const fbIds = (own.length || opts.audio) ? [] : (opts.fallback || ['groq', 'openrouter']).filter(id => FALLBACK[id] && FALLBACK[id].key());
   const reserve = fbIds.length ? Math.min(opts.fbMs || 15000, Math.floor(BUDGET / 2)) : 0;   // time kept back for the backup providers
   const DEADLINE = t0 + BUDGET - reserve;
   let lastStatus = 0;
@@ -782,7 +790,7 @@ async function geminiCore(system, prompt, opts = {}) {
           if (own.length && (r.status === 401 || r.status === 403 || (r.status === 400 && /API_KEY_INVALID|API key not valid/i.test(JSON.stringify(j))))) { if (ki < order.length - 1) break; return { status: 401 }; }
           if (r.status === 400 && useJson && attempt === 1) { useJson = false; continue; } // model refused JSON mode: retry as plain text
           if (r.status === 429) break; // this key is out of quota: try the next key right away
-          if ((r.status === 503 || r.status === 500) && attempt === 1) {
+          if ((r.status === 503 || r.status === 500) && attempt === 1 && !opts.single) {   // single = the BYOAK hedger starts the next model itself
             await new Promise(ok => setTimeout(ok, 1200));
             continue;
           }
@@ -866,7 +874,7 @@ app.post('/api/byok/test', async (req, res) => {
   const k = userKeyOf(req);
   if (!k) return res.status(400).json({ code: 'bad_format' });
   if (limited(rateKey(req))) return res.status(429).json({ code: 'busy' });
-  const r = await gemini('Reply with the single word OK.', 'ping', { noSafetyNet: true, userKey: k, relayUid: req.user && req.user.uid, maxTokens: 8, budgetMs: 25000, models: MODELS.slice(0, 3) });
+  const r = await gemini('Reply with the single word OK.', 'ping', { userKey: k, relayUid: req.user && req.user.uid, maxTokens: 8, budgetMs: 25000, models: MODELS.slice(0, 3) });
   if (r.text) return res.json({ ok: true });
   const s = r.status;
   // Only a dead key is "invalid": gemini() returns 401 for that (API_KEY_INVALID / 401 / 403 on the student's own key).

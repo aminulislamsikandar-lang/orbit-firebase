@@ -107,7 +107,7 @@
     // Add to every AI request: fetch(url, { headers: { ...PK.headers(), ... } })
     // Relay: while an AI request is open, this phone answers the server's "please call Google for me" jobs (the server's own IP can be refused by Google).
     // Wrap every AI request: PARENT_KEY.withRelay(() => fetch(...)). No key on this phone: the function just runs.
-    _relayN: 0, _relayBusy: false, _relayKeys: null,
+    _relayN: 0, _relayJobs: 0, _relayBusy: false, _relayKeys: null,
     // keys (optional): use exactly these keys for the relay jobs (the "Test key" button tests a key that is not saved yet).
     async withRelay(fn, keys) {
       if (!(keys && keys.length) && !PK.has()) return fn();
@@ -120,6 +120,7 @@
       PK._relayBusy = true;
       try {
         while (PK._relayN > 0) {
+          while (PK._relayJobs >= 3) await new Promise(ok => setTimeout(ok, 300));   // at most 3 Google calls at a time from this phone
           let job = null; const t0 = Date.now();
           try {
             const tok = await g.CLOUD.token();
@@ -127,7 +128,7 @@
             job = r.ok ? ((await r.json().catch(() => ({}))).job || null) : null;
             if (!r.ok) await new Promise(ok => setTimeout(ok, 1500));
           } catch (e) { await new Promise(ok => setTimeout(ok, 1500)); }
-          if (job) await PK._relayDo(job);
+          if (job) { PK._relayJobs++; PK._relayDo(job).finally(() => { PK._relayJobs--; }); }   // not awaited: the server may hand over a second model's job (hedging) while the first is still waiting for Google
           else if (Date.now() - t0 < 500) await new Promise(ok => setTimeout(ok, 1000));   // answered at once with no job: do not spin
         }
       } finally { PK._relayBusy = false; }

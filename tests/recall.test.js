@@ -119,7 +119,7 @@ t('Photo se answer button, file input, thumbnail, Hatao and "AI ne ye padha" are
 t('custom course shares its photo shrinker', /g\.CUSTOM = \{ hooks, shrink,/.test(read('public/custom-course.js')));
 t('route allows audio without typed text', /!audio && !photo && text\.length < RECALL\.MIN_CHARS/.test(route2));
 t('route has a bigger body limit only for this path', /jsonAudio = express\.json\(\{ limit: '1\.5mb' \}\)/.test(S) && /'\/api\/recall\/evaluate' \? jsonAudio/.test(S));
-t('gemini() sends audio as inlineData and skips backup providers for audio', /opts\.audio \? \[\{ inlineData/.test(S) && /\(opts\.userKey \|\| opts\.audio\) \? \[\]/.test(S));
+t('gemini() sends audio as inlineData and skips backup providers for audio', /opts\.audio \? \[\{ inlineData/.test(S) && /\((?:opts\.userKey|own\.length) \|\| opts\.audio\) \? \[\]/.test(S));
 t('the audio is never logged or stored by the route', !/console\.(log|error)/.test(route2) && !/audio\.data/.test(route2.replace(/audio: audio \? \{ mime: audio\.mime, data: audio\.data \}/, '')));
 
 t('Recall lists custom chapters only when they have notes (built-in rule unchanged)', /readyCh = \(ch, c\) => c && c\.custom \? hasNotes\(ch\)/.test(C) && /!ch\.locked && Array\.isArray\(ch\.sections\)/.test(C));
