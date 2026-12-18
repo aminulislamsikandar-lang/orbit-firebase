@@ -41,8 +41,107 @@
   ];
   const ytId = s => { s = String(s || '').trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ''); };
 
-  const ICON = { plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 5v14M5 12h14"/></svg>',
-    ext: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-left:6px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>' };
+  const svg = (b, w, x) => '<svg viewBox="0 0 24 24" width="' + w + '" height="' + w + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (x || '') + '>' + b + '</svg>';
+  const PATHS = {
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    nobill: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
+    trash: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff: '<path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6A16.6 16.6 0 0 0 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/>'
+  };
+  const ic = (n, w) => svg(PATHS[n], w || 20, ' class="pk-i"');
+  const ICON = { plus: ic('plus', 18), ext: ic('ext', 18) };
+
+  // Scoped styles of the BYOAK page. Colours follow the app's light / dark tokens (--bg --card --tx --mut --ln).
+  const PK_CSS = `
+.pkp{--pa:#b45309;--pbd:#8a8578;--pok:#0b5d52;--pokbg:#e4f1ee;--pbad:#a32a2a;--pwb:#fbf0e1;--pwl:#e3c89a;--pwt:#5a2a03;--psoft:#faf8f3;--pdiv:#ebe7de;--pmut:#5c5c5c;display:flex;flex-direction:column;gap:20px;padding:4px 0 8px}
+:root[data-theme="dark"] .pkp{--pa:#ffb454;--pbd:#6a6a6a;--pok:#8fe0d0;--pokbg:#143029;--pbad:#ff9a9a;--pwb:#2a2216;--pwl:#5a4423;--pwt:#f3d9ae;--psoft:#222;--pdiv:#2c2c2c;--pmut:#a8a8a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pkp{--pa:#ffb454;--pbd:#6a6a6a;--pok:#8fe0d0;--pokbg:#143029;--pbad:#ff9a9a;--pwb:#2a2216;--pwl:#5a4423;--pwt:#f3d9ae;--psoft:#222;--pdiv:#2c2c2c;--pmut:#a8a8a8}}
+.pkp h1{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.pkp h2{font-size:20px;margin:0}
+.pkp p{margin:0}
+.pk-eyebrow{font-family:'Baloo 2',system-ui,sans-serif;font-size:18px;font-weight:600;margin-top:8px}
+.pk-sub{color:var(--pmut);font-size:15px}
+.pk-card{background:var(--card);border:1px solid var(--ln);border-radius:16px}
+.pk-pad{padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.pk-i{flex:none}
+.pk-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;text-align:center}
+.pk-btn.pri{background:var(--tx);color:var(--bg)}
+.pk-btn.sec{background:var(--card);color:var(--tx);border-color:var(--pbd)}
+.pk-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pk-acts{display:flex;flex-direction:column;gap:10px}
+.pk-chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--pbd);background:var(--card);color:var(--tx);font-size:14px;font-weight:600;cursor:pointer}
+.pk-chip.bad{border:0;background:transparent;color:var(--pbad);padding:0 10px}
+.pk-lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;color:var(--pa);font-size:15px;font-weight:600;cursor:pointer;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
+.pk-lnk.bad{color:var(--pbad);text-decoration:none}
+.pk-prog{list-style:none;margin:0;padding:4px 0;display:flex}
+.pk-prog li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;color:var(--pmut)}
+.pk-prog .dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.pk-prog .done .dot{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.pk-prog .now .dot{border:2px solid var(--pa);color:var(--pa)}
+.pk-prog .now .lb{color:var(--tx);font-weight:600}
+.pk-trust{padding:6px 16px}
+.pk-row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--pdiv)}
+.pk-row:last-child{border-bottom:0}
+.pk-row svg{color:var(--pa);margin-top:2px}
+.pk-row b{display:block;font-size:15px}
+.pk-row span{display:block;color:var(--pmut);font-size:14px;line-height:1.4}
+.pk-lab{font-weight:600;font-size:15px}
+.pk-field{display:flex;align-items:center;border:1px solid var(--pbd);border-radius:12px;background:var(--card);padding-left:14px;color:var(--pmut)}
+.pk-field:focus-within{outline:2px solid var(--tx);outline-offset:2px}
+.pk-field input{flex:1;min-width:0;height:50px;border:0;background:transparent;font:inherit;font-size:16px;padding:0 10px;color:var(--tx);outline:none}
+.pk-eye{width:48px;height:48px;border:0;background:transparent;color:var(--pmut);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pk-consent{background:var(--psoft);border:1px solid var(--ln);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.pk-consent .t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.pk-consent .t svg{color:var(--pa)}
+.pk-consent p{font-size:14px;line-height:1.5}
+.pk-chk{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+.pk-chk.sm{align-items:flex-start;font-weight:400;font-size:14px;color:var(--pmut);line-height:1.45}
+.pk-chk input{width:22px;height:22px;flex:none;accent-color:var(--pa);margin:0}
+.pk-hint{color:var(--pmut);font-size:14px}
+.pk-hint.c{text-align:center}
+.pk-note{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.pk-note svg{margin-top:1px}
+.pk-note.ok{background:var(--pokbg);color:var(--pok)}
+.pk-note.bad{background:var(--pwb);color:var(--pbad);border:1px solid var(--pwl)}
+.pk-note.warn{background:var(--pwb);color:var(--pwt);border:1px solid var(--pwl)}
+.pk-note.warn svg{margin-top:2px}
+.pk-stat{display:flex;align-items:center;gap:14px}
+.pk-stat h1{font-size:24px}
+.pk-stat p{color:var(--pmut);font-size:14px}
+.pk-stat .badge{width:44px;height:44px;border-radius:50%;background:var(--pokbg);color:var(--pok);display:flex;align-items:center;justify-content:center;flex:none}
+.pk-meter .lbl b{white-space:nowrap}
+.pk-meter .lbl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}
+.pk-meter .lbl span{color:var(--pmut);text-align:right}
+.pk-meter .bar{height:6px;border-radius:3px;background:var(--pdiv);overflow:hidden}
+.pk-meter .bar i{display:block;height:100%;background:var(--pa);border-radius:3px}
+.pk-keys{padding:4px 16px}
+.pk-key{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--pdiv)}
+.pk-key:last-child{border-bottom:0}
+.pk-key>svg{color:var(--pmut)}
+.pk-key .nm{flex:1;min-width:0}
+.pk-key .nm b{display:block;font-size:15px}
+.pk-key .nm span{color:var(--pmut);font-size:14px}
+.pk-foot{border-top:1px solid var(--ln);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.pk-foot p{color:var(--pmut);font-size:13px}
+.pk-steps{list-style:none;margin:0;padding:0}
+.pk-steps li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--pdiv);font-size:15px}
+.pk-steps li:last-child{border-bottom:0}
+.pk-steps .n{width:28px;height:28px;border-radius:50%;background:var(--tx);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.pk-stat+.pk-meter{margin-top:0}
+.pk-seg{display:flex;background:var(--ans);border-radius:999px;padding:4px}
+.pk-seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--tx);font-size:15px;font-weight:600;cursor:pointer}
+.pk-seg button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.pkp video,.pkp iframe{margin-top:0!important}
+`;
 
   const PK = {
     uid: '',
@@ -188,49 +287,51 @@
 
     viewHTML() {
       const s = PK.st, guest = !PK.uid, has = PK.has(), connected = !guest && has && !s.adding, off = s.busy ? 'disabled' : '';
-      const note = s.msg ? `<p class="${s.err ? 'err' : 'mut'}" role="status" style="margin:12px 0 0">${esc(s.msg)}</p>` : '';
-      const ghost = 'background:var(--card);color:var(--tx);border:1px solid var(--ln)';
-      const link = `<a class="btn" href="${GOOGLE_LINK}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Gemini API key page kholein${ICON.ext}</a>`;
-      let top = '';
+      const note = s.msg ? `<p class="pk-note ${s.err ? 'bad' : 'ok'}" role="status">${ic(s.err ? 'info' : 'check', 18)}<span>${esc(s.msg)}</span></p>` : '';
+      const link = `<a class="pk-btn pri" href="${GOOGLE_LINK}" target="_blank" rel="noopener">Gemini API key page kholein${ic('ext', 18)}</a>`;
+      const trust = [['phone', 'Key sirf is phone par', 'Orbit ke database mein save nahi hoti.'], ['nobill', 'Billing on mat karein', 'Free key kaafi hai. Roz ki limit poori ho to kal tak ruk jayein.'], ['trash', 'Kabhi bhi hata sakte hain', 'Share mat karein, WhatsApp group mein bhi nahi. Chahein to Google AI Studio se key delete bhi kar dein.']];
+      const trustHTML = `<div class="pk-card pk-trust">${trust.map(([i, h, p]) => `<div class="pk-row">${ic(i, 22)}<div><b>${h}</b><span>${p}</span></div></div>`).join('')}</div>`;
+      const steps3 = [['Key banayi', 'done'], ['Paste karein', 'now'], ['Connect', 'next']];
+      const stepper = `<ol class="pk-prog" aria-label="Progress">${steps3.map(([t, st], i) => `<li class="${st}"><span class="dot">${st === 'done' ? ic('check', 16) : i + 1}</span><span class="lb">${t}</span></li>`).join('')}</ol>`;
+      let head = '', top = '';
       if (guest) {
-        top = `<div class="card"><h2 class="sec" style="margin-top:0">Bacche ke phone par key lagani hai</h2>
-          <p class="mut">Key bacche ke phone par Orbit mein paste hoti hai (Menu &gt; BYOAK). Neeche key banane ke steps hain. Ye page kholne ke liye login ki zaroorat nahi.</p>
-          <button class="btn" data-act="login">Is phone par bacche ke account se log in karein</button></div>`;
+        head = `<h1>Bacche ke phone par key lagani hai</h1><p class="pk-sub">Key bacche ke phone par Orbit mein paste hoti hai (Menu &gt; BYOAK). Neeche key banane ke steps hain. Ye page kholne ke liye login ki zaroorat nahi.</p>`;
+        top = `<div class="pk-card pk-pad"><h2>Bacche ka account</h2><p class="pk-sub" style="margin:0">Key lagane ke liye is phone par bacche ke account se log in karein.</p>
+          <button class="pk-btn pri" data-act="login">Is phone par bacche ke account se log in karein</button></div>${trustHTML}`;
       } else if (connected) {
-        const keys = PK.keys(), n = keys.length, lim = PK.limit();
-        const rows = keys.map((k, i) => `<div style="display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap"><span style="flex:1;min-width:120px"><b>Key ${i + 1}</b> <span class="mut">${esc('••••' + k.slice(-4))}${PK.rem().includes(k) ? '' : ' (sirf is tab mein)'}</span></span>
-          <button class="chip" data-pk="test" data-i="${i}" ${off}>Test</button><button class="chip" data-pk="rm" data-i="${i}" ${off}>Hatayein</button></div>`).join('');
+        const keys = PK.keys(), n = keys.length, lim = PK.limit(), pct = Math.max(0, Math.min(100, Math.round(n / Math.max(lim, 1) * 100)));
+        head = '';
+        const rows = keys.map((k, i) => `<div class="pk-key">${ic('key', 22)}<div class="nm"><b>Key ${i + 1}</b><span>${esc('••••' + k.slice(-4))}${PK.rem().includes(k) ? '' : ' (sirf is tab mein)'}</span></div>
+          <button class="pk-chip" data-pk="test" data-i="${i}" ${off}>Test</button><button class="pk-chip bad" data-pk="rm" data-i="${i}" ${off}>Hatayein</button></div>`).join('');
         const more = PK.canAdd()
-          ? `<button class="btn" data-pk="add" style="${ghost}" ${off}>${ICON.plus}Aur key jodein</button>`
-          : `<p class="mut" style="margin:10px 0 0">${esc(PK.limitMsg())}</p>${PK.tier() === 'ultra' ? '' : '<button class="btn" data-pk="upgrade" style="margin-top:8px">Upgrade dekhein</button>'}`;
-        top = `<div class="card"><h2 class="sec" style="margin-top:0">Gemini connected ✓</h2>
-          <p class="mut">${n} / ${lim} keys · ${PK.key() ? 'sirf is phone par save hain' : 'sirf is tab mein hain (tab band hote hi hat jayengi)'}</p>
-          ${rows}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${more}</div>
-          <button class="lnk" data-pk="off" style="margin-top:12px" ${off}>Saari keys hatayein</button>${note}</div>`;
+          ? `<button class="pk-btn sec" data-pk="add" ${off}>${ic('plus', 18)}Aur key jodein</button>`
+          : `<div class="pk-card pk-pad"><p class="pk-sub" style="margin:0">${esc(PK.limitMsg())}</p>${PK.tier() === 'ultra' ? '' : '<button class="pk-btn pri" data-pk="upgrade">Upgrade dekhein</button>'}</div>`;
+        top = `<div class="pk-card pk-pad"><div class="pk-stat"><span class="badge">${ic('check', 22)}</span><div><h1>Gemini connected</h1><p>Ab Orbit mein AI check aapki key se chalega.</p></div></div>
+            <div class="pk-meter"><div class="lbl"><b>${n} / ${lim} keys</b><span>${PK.key() ? 'Sirf is phone par save hain' : 'Sirf is tab mein hain (tab band hote hi hat jayengi)'}</span></div><div class="bar" role="img" aria-label="${n} of ${lim} keys used"><i style="width:${pct}%"></i></div></div></div>
+          <div class="pk-card pk-keys">${rows}</div>${note}${more}
+          <div class="pk-foot"><button class="pk-lnk bad" data-pk="off" ${off}>${ic('trash', 18)}Saari keys is phone se hatayein</button><p>Chahein to Google AI Studio se key delete bhi kar dein.</p></div>`;
       } else {
         const adding = has;
-        top = `<div class="card"><h2 class="sec" style="margin-top:0">${adding ? 'Aur key jodein' : 'Key connect karein'}</h2>
-          <p class="mut">Ye kaam bacche ke parent/guardian ka hai. Key banane ke steps neeche hain.</p>
-          <ul class="mut" style="padding-left:20px;margin:10px 0 0">${WARN.map(w => `<li style="margin:4px 0">${esc(w)}</li>`).join('')}</ul>
-          <div style="display:flex;gap:8px;margin-top:14px"><input id="pkKey" data-clarity-mask="true" type="${s.show ? 'text' : 'password'}" value="${esc(s.key)}" placeholder="AIza..." aria-label="Gemini API key" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:0;padding:12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx);font:inherit"><button class="chip" data-pk="show" aria-pressed="${s.show}">Dikhao</button></div>
-          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px"><input type="checkbox" data-pk="cons" ${s.consent ? 'checked' : ''} style="margin-top:4px;width:18px;height:18px;flex:none"><span>${esc(PK.CONSENT_TEXT)}</span></label>
-          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" data-pk="rem" ${s.remember ? 'checked' : ''} style="margin-top:4px;width:18px;height:18px;flex:none"><span class="mut">Is device par yaad rakho (keys sirf is phone par rahengi, Orbit ke database mein nahi). Shared phone par tick hata dein.</span></label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-pk="test" style="${ghost}" ${off}>Test key</button><button class="btn" data-pk="go" ${off || (s.consent ? '' : 'disabled')}>${s.busy ? 'Check ho raha hai…' : 'Connect karein'}</button></div>
-          ${s.consent ? '' : '<p class="mut" style="margin:8px 0 0">Connect karne se pehle parent wala box tick karein.</p>'}${note}
-          ${adding ? '<button class="lnk" data-pk="cancel" style="margin-top:8px">Rehne dein, nayi key nahi jodni</button>' : ''}
-          <p class="mut" style="margin:12px 0 0;font-size:13px">Key na ho to bhi bachha roz ek baar free AI check kar sakta hai.</p></div>`;
+        head = `<h1>${adding ? 'Aur key jodein' : 'Apni free Gemini key lagao'}</h1><p class="pk-sub">Is key se Orbit ke AI answers aapki key par chalenge. Ye kaam bacche ke parent ya guardian ka hai, 5 minute lagte hain.</p>${stepper}`;
+        top = `${trustHTML}<div class="pk-card pk-pad">
+          <label class="pk-lab" for="pkKey">Gemini API key</label>
+          <div class="pk-field">${ic('key', 20)}<input id="pkKey" data-clarity-mask="true" type="${s.show ? 'text' : 'password'}" value="${esc(s.key)}" placeholder="AIza..." aria-label="Gemini API key" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pk-eye" data-pk="show" aria-pressed="${s.show}" aria-label="${s.show ? 'Key chhupao' : 'Key dikhao'}">${ic(s.show ? 'eyeoff' : 'eye', 20)}<span class="pk-sr">Dikhao</span></button></div>
+          <div class="pk-consent"><div class="t">${ic('lock', 18)}Parent ki sahmati</div><p>${esc(PK.CONSENT_TEXT)}</p>
+            <label class="pk-chk"><input type="checkbox" data-pk="cons" ${s.consent ? 'checked' : ''}><span>Haan, main parent hoon aur sahmat hoon</span></label></div>
+          <label class="pk-chk sm"><input type="checkbox" data-pk="rem" ${s.remember ? 'checked' : ''}><span>Is device par yaad rakho (keys sirf is phone par rahengi, Orbit ke database mein nahi). Shared phone par tick hata dein.</span></label>
+          <div class="pk-acts"><button class="pk-btn pri" data-pk="go" ${off || (s.consent ? '' : 'disabled')}>${s.busy ? 'Check ho raha hai…' : 'Connect karein'}</button><button class="pk-btn sec" data-pk="test" ${off}>Test key</button></div>
+          ${s.consent ? '' : '<p class="pk-hint">Connect karne se pehle parent wala box tick karein.</p>'}${note}
+          ${adding ? '<button class="pk-lnk" data-pk="cancel">Rehne dein, nayi key nahi jodni</button>' : ''}</div>
+          <p class="pk-hint c">Key na ho to bhi bachha roz ek baar free AI check kar sakta hai.</p>`;
       }
-      const steps = `<div class="card"><h2 class="sec" style="margin-top:0">Key kaise banayein</h2>
-        <ol style="padding-left:20px;margin:0">${STEPS.map(t => `<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ol>
-        <p class="mut" style="margin:8px 0">Google ki screen kabhi kabhi badal jaati hai. Video se alag dikhe to button wala page dekhein.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${link}
-        ${guest ? '' : `<a class="btn" href="${esc(PK.whatsappUrl())}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;${ghost}">Parent ko WhatsApp par bhejo</a>`}</div></div>`;
-      const video = `<div class="card"><h2 class="sec" style="margin-top:0">Video: key kaise banti hai</h2>
-        <div class="chips" role="group" aria-label="Video ki language">${[['hi', 'हिन्दी'], ['as', 'অসমীয়া'], ['bn', 'বাংলা']].map(([k, n]) => `<button class="chip" data-pk="lang" data-v="${k}" aria-pressed="${s.lang === k}">${n}</button>`).join('')}</div>
+      const stepsL = STEPS.map((t, i) => `<li><span class="n">${i + 1}</span><span>${esc(t)}</span></li>`).join('');
+      const steps = `<div class="pk-card pk-pad" id="pk-steps"><h2>Key kaise banayein</h2><ol class="pk-steps">${stepsL}</ol>
+        <div class="pk-acts">${link}${guest ? '' : `<a class="pk-btn sec" href="${esc(PK.whatsappUrl())}" target="_blank" rel="noopener">${ic('chat', 18)}Parent ko WhatsApp par bhejo</a>`}</div>
+        <p class="pk-note warn">${ic('info', 20)}<span>${esc(WARN[0])} Google ki screen kabhi kabhi badal jaati hai. Video se alag dikhe to button wala page dekhein.</span></p></div>`;
+      const video = `<div class="pk-card pk-pad"><h2>Video: key kaise banti hai</h2>
+        <div class="pk-seg" role="group" aria-label="Video ki language">${[['hi', 'हिन्दी'], ['as', 'অসমীয়া'], ['bn', 'বাংলা']].map(([k, n]) => `<button data-pk="lang" data-v="${k}" aria-pressed="${s.lang === k}">${n}</button>`).join('')}</div>
         ${PK.videoHTML(s.lang)}</div>`;
-      return `<h1 style="font-size:26px;margin:14px 0 6px">BYOAK</h1>
-        <p class="mut" style="margin:0 0 12px">Bring your own AI key. Apni free Gemini key lagao, aur Orbit ke AI answers aapki key se chalenge. Pehle key banane ke liye ye link kholein:</p>
-        <div style="margin:0 0 6px">${link}</div>${top}${steps}${video}`;
+      return `<style>${PK_CSS}</style><div class="pkp"><div class="pk-eyebrow">BYOAK</div>${head}${top}${steps}${video}</div>`;
     },
 
     // One click handler for every [data-pk] button of the page.
@@ -275,7 +376,7 @@
     try { await PK.saveConsent(); } catch (e) { return say(ERR.consent, true); }   // consent first: no record, no key
     try { PK.add(k, s.remember); } catch (e) { return say(e.message, true); }
     Object.assign(s, { key: '', adding: false, consent: false, show: false });
-    say(t.ok ? 'Gemini connect ho gaya ✓' : 'Gemini connect ho gaya ✓ (Google abhi busy tha, key test nahi ho paayi. Thodi der baad AI chalega.)', false);
+    say(t.ok ? 'Gemini connect ho gaya' : 'Gemini connect ho gaya (Google abhi busy tha, key test nahi ho paayi. Thodi der baad AI chalega.)', false);
   }
 
   g.document.addEventListener('click', e => {
