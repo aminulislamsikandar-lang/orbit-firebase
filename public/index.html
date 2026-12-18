@@ -700,7 +700,7 @@ function applyTheme(){if(ST.theme==='light'||ST.theme==='dark')document.document
 applyTheme();
 const DTYPES=[['auto','Auto'],['flow','Flow diagram'],['labelled','Labelled diagram'],['compare','Comparison'],['mindmap','Mind map'],['chart','Chart / graph'],['table','Table']];
 const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
-const SOON={pass:['Pass mark','pass'],topper:['Topper','topper'],faculty:['Faculty','fac'],dev:['Developer','dev'],about:['Orbit kya hai','dev']};
+const SOON={topper:['Topper','topper'],faculty:['Faculty','fac'],dev:['Developer','dev'],about:['Orbit kya hai','dev']};
 const TITLES={home:'Home',fav:'Favourite',pins:'Pinned',settings:'Settings'};
 // Menu items that hold several pages: the sidebar shows one item, each page shows these tabs at the top (every page is still reachable).
 const SGROUPS={saved:[['fav','Favourite'],['pins','Pinned']],videos:[['getvideo','Get Video'],['pubvideo','Public Videos']],lab:[['vlab','Virtual Lab'],['models3d','3D Models']],voice:[['bolo','Bolo'],['read','Padhne ki jaanch'],['talk','Baat-cheet']],exam:[['pyq','PYQ'],['ranked','Ranked Questions'],['pass','Pass mark'],['mock','Mock test'],['daily','Daily challenge']],prog:[['class','My Class'],['report','Weekly Report'],['study','Padhai ka time']]};
@@ -1437,6 +1437,7 @@ function draw(){
 else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML()+(window.PARENTLINK?PARENTLINK.childHTML():''):'';
  else if(VIEW==='pyq')body=window.PYQ?PYQ.viewHTML():'';
  else if(VIEW==='ranked')body=window.PYQ?PYQ.rankedHTML():'';
+  else if(VIEW==='pass')body=window.PASSMARK?PASSMARK.viewHTML(COURSE&&COURSE.med):'';
  else if(VIEW==='mock'||VIEW==='daily')body=window.EXAM?EXAM.viewHTML(VIEW):'';
  else if(VIEW==='plan'||VIEW==='planover')body=window.PLAN?PLAN.viewHTML(VIEW):'';
  else if(VIEW==='esperto')body='<iframe src="/esperto.html" title="Esperto live tutor" allow="microphone" style="width:100%;height:calc(100dvh - 150px);min-height:520px;border:0;border-radius:16px"></iframe>';
@@ -2033,6 +2034,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 <script src="/lab3d.js"></script>
 <script src="/exam.js"></script>
 <script src="/pyq.js"></script>
+<script src="/passmark.js"></script>
 <script src="/aireview.js"></script>
 <script src="/classroom.js"></script>
 <script src="/weekly.js"></script>
