@@ -14,7 +14,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.js$/.te
 }
 // the two inline scripts of the page
 const html = read('public/index.html');
-[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].forEach((m, i) => { const r = parses(m[1], false); t('index.html inline script #' + (i + 1) + ' parses', r.status === 0, (r.stderr || '').split('\n')[0]); });
+[...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)].forEach((m, i) => { const r = parses(m[1], false); t('index.html inline script #' + (i + 1) + ' parses', r.status === 0, (r.stderr || '').split('\n')[0]); });
 // server side
 for (const f of fs.readdirSync(ROOT).filter(x => /\.js$/.test(x))) { const r = spawnSync(process.execPath, ['--check', path.join(ROOT, f)], { encoding: 'utf8' }); t(f + ' parses', r.status === 0, (r.stderr || '').split('\n')[0]); }
 // data files

@@ -75,7 +75,7 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   t('CSP: Firebase SDK, analytics and Clarity scripts are allowed from their own hosts only', ['www.gstatic.com', 'www.googletagmanager.com', 'www.clarity.ms'].every(h => dir('script-src').includes(h)));
   t('CSP: fonts, images, videos and frames match what the app really loads', dir('style-src').includes('fonts.googleapis.com') && dir('font-src').includes('fonts.gstatic.com') && dir('img-src').includes('upload.wikimedia.org') && dir('img-src').includes('images.pexels.com') && dir('media-src').includes('backblazeb2.com') && dir('frame-src').includes('youtube-nocookie.com'));
   // ratchet: a new third-party host in the client must be added to the policy (or listed here as navigation-only)
-  const NAV_ONLY = new Set(['aistudio.google.com', 'wa.me', 'www.youtube.com', 'orbittutorial.web.app', 'www.instagram.com']);
+  const NAV_ONLY = new Set(['aistudio.google.com', 'wa.me', 'www.youtube.com', 'orbittutorial.web.app', 'www.instagram.com', 'schema.org']);   // schema.org: JSON-LD namespace, never fetched
   // Pinned third-party libraries, kept byte-for-byte (license banner included). Not our code, so they are left out of the host and innerHTML scans below, but the SHA-256 is pinned here:
   // any change to the file fails this test until a person re-checks it. html2canvas 1.4.1 (MIT) only runs on our own same-origin Solution page, loaded when the scissor is used.
   const VENDORED = { 'public/html2canvas.min.js': 'e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb' };

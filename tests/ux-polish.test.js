@@ -6,7 +6,7 @@ const sw = fs.readFileSync(path.join(__dirname, '..', 'public', 'sw.js'), 'utf8'
 let pass = 0, fail = 0;
 const t = (n, ok) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + n); } };
 const btns = html.match(/<button[^>]*data-act="login"[^>]*>[\s\S]*?<\/button>/g) || [];
-t('three login buttons exist (gate, account, home card)', btns.length === 3);
+t('four login buttons exist (landing page: top bar and hero, account, home card)', btns.length === 4);
 btns.forEach((b, i) => {
   t('login button ' + i + ' is disabled and aria-busy while a login is running', /!LOGINBUSY/.test(b) && /aria-busy="\$\{LOGINBUSY\}"/.test(b));
   t('login button ' + i + ' shows a spinner and "Login ho raha hai"', /LOGINBUSY\?SPN\+'Login ho raha hai/.test(b));
