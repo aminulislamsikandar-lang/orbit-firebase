@@ -298,10 +298,11 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 </style>
 </head>
 <body>
-<!-- Orbit start screen: the logo with a satellite going round, shown from the very first paint until the app knows who is logged in (busy.js calls ORBIT_SPLASH.done()). A 12 s safety timer always removes it. -->
+<!-- Orbit start screen: the logo with a satellite going round, shown from the very first paint until the app knows who is logged in (busy.js calls ORBIT_SPLASH.done()) AND the free server is awake (window.ORBIT_WAKE, the app's own wake()), so the student never sees a list that does not work yet. After 8 s it says the server is waking up (with seconds). Offline, or 60 s after the page opened, it goes anyway. -->
 <div id="splash" role="status" aria-live="polite" aria-label="Orbit khul raha hai">
 <svg id="sp-lg" viewBox="0 0 48 48" width="132" height="132" aria-hidden="true" style="overflow:visible"><g transform="rotate(-25 24 24)"><ellipse cx="24" cy="24" rx="20" ry="9" fill="none" stroke="currentColor" stroke-width="2.5"/></g><circle cx="24" cy="24" r="8" fill="currentColor"/><g transform="rotate(-25 24 24)"><circle id="sp-sat" cx="42.1" cy="15.5" r="3.5" fill="currentColor"/></g></svg>
 <p>Orbit khul raha hai<span class="sp-d">.</span><span class="sp-d">.</span><span class="sp-d">.</span></p>
+<p id="sp-wk" style="display:none;font-size:14px;opacity:.75;max-width:80vw;text-align:center"></p>
 </div>
 <style>
 #splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg);color:var(--tx);transition:opacity .3s ease}
@@ -332,11 +333,29 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
   el.classList.add('sp-hide');
   setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},350);
  }
- var asked=false;
- window.ORBIT_SPLASH={done:function(){
-  if(asked)return;asked=true;
+ var asked=false,tick=0,WAKE_MAX=60000,SLOW=8000;
+ function hide(){
+  if(tick){clearInterval(tick);tick=0}
   var wait=Math.max(0,MIN-(Date.now()-t0));
   setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(finish)})},wait);
+ }
+ // after SLOW ms the second line says the server is waking up, with a ticking seconds counter (textContent only)
+ function slowNote(){
+  var wk=document.getElementById('sp-wk');if(!wk)return;
+  var en=false;try{en=!!(window.orbitLang&&window.orbitLang()==='en')}catch(e){}
+  var ms=Date.now()-t0;if(ms<SLOW)return;
+  wk.textContent=(en?'The server is waking up, please wait':'Server jaag raha hai, thoda ruko')+'... '+Math.floor(ms/1000)+'s';
+  wk.style.display='block';
+ }
+ window.ORBIT_SPLASH={done:function(){
+  if(asked)return;asked=true;
+  var w=null;
+  try{if(navigator.onLine!==false&&typeof window.ORBIT_WAKE==='function')w=window.ORBIT_WAKE()}catch(e){w=null}
+  if(!w||typeof w.then!=='function'){hide();return}   // offline, or no wake function: go as before
+  var over=false,stop=function(){if(over)return;over=true;hide()};
+  w.then(stop,stop);
+  setTimeout(stop,Math.max(0,WAKE_MAX-(Date.now()-t0)));   // never longer than 60 s after the page opened
+  tick=setInterval(slowNote,1000);slowNote();
  }};
  setTimeout(function(){window.ORBIT_SPLASH.done()},12000);
 })();
@@ -1695,6 +1714,7 @@ function wake(){
  if(!awakeP)awakeP=fetch((window.ORBIT_API||'')+'/api/ping',{signal:AbortSignal.timeout(70000)}).then(r=>{if(r.ok)awakeAt=Date.now()}).catch(()=>{}).finally(()=>{awakeP=null});
  return awakeP}
 wake();
+window.ORBIT_WAKE=wake;   // the start screen waits for this (see #splash)
 // A custom-course question (Add custom course) is sent with its text; the server cleans, limits and caches it by content.
 const cqOf=b=>{const x=b&&b.id&&IDX[rid(b.id)],c=x&&x.course;if(!(c&&c.custom))return null;const q=x.q;return{text:q.text,label:q.label,parts:q.parts,options:q.options,cls:c.class,subject:c.subject,medium:c.medium,lang:c.lang||'English',chapter:x.ch.title,notes:typeof CUSTOM!=='undefined'&&CUSTOM.notesFor?CUSTOM.notesFor(x.ch.notes,q.text+' '+(q.parts||[]).join(' ')):''}};
 async function api(path,body){
