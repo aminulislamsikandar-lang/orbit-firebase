@@ -1,15 +1,36 @@
 // solutions.js - "Solution" (সমাধান) button next to "AI Answer": opens a ready-made, exam-format answer from solutions-data.js.
 // The answer is drawn as its own standalone page inside a full-screen frame, so it has its own fonts and colours and does NOT follow the app theme.
 // A small see-through button at the bottom-right minimises it (hides it; opening again keeps the scroll position).
-// No AI call and no network except the font: the data file is cached by the service worker, so it also works offline.
+// No AI call. The answers are split by chapter: /solutions-data.js is a small index (which question ids have a Solution) and /solutions/<chapter>.js holds the answers of one chapter.
+// A chapter file is downloaded the first time a Solution of that chapter is shown or opened, and the service worker keeps it, so it works offline after that.
 // A scissor button beside it ("Snip") lets the student drag a rectangle over a part of the solution; a small chat sheet at the bottom then explains that part with AI.
 (function (g) {
   const data = () => g.SOLN_DATA || {};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const FRAC = (t, b) => '<span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.5;margin:0 4px"><span style="display:block;border-bottom:1.5px solid #222;padding:0 8px">' + t + '</span><span style="display:block">' + b + '</span></span>';
+  // {{top|bottom}} -> stacked fraction; the top and the bottom may hold fractions themselves ({{1 – {{9|16}}|1 + {{9|16}}}})
+  function fracs(s) {
+    let out = '', i = 0;
+    while (i < s.length) {
+      if (s[i] === '{' && s[i + 1] === '{') {
+        let d = 1, j = i + 2;
+        while (j < s.length && d > 0) {
+          if (s[j] === '{' && s[j + 1] === '{') { d++; j += 2; } else if (s[j] === '}' && s[j + 1] === '}') { d--; j += 2; } else j++;
+        }
+        if (d !== 0) { out += s.slice(i); break; }
+        const inner = s.slice(i + 2, j - 2);
+        let k = 0, dd = 0, cut = -1;
+        for (; k < inner.length; k++) {
+          if (inner[k] === '{' && inner[k + 1] === '{') { dd++; k++; } else if (inner[k] === '}' && inner[k + 1] === '}') { dd--; k++; } else if (inner[k] === '|' && dd === 0) { cut = k; break; }
+        }
+        out += cut < 0 ? s.slice(i, j) : FRAC(fracs(inner.slice(0, cut)), fracs(inner.slice(cut + 1)));
+        i = j;
+      } else { out += s[i]; i++; }
+    }
+    return out;
+  }
   // text -> html: escape first, then **bold**, {{top|bottom}} fractions, line breaks (spaces after a line break become an indent)
-  const rich = s => esc(s)
-    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/\{\{([^|{}]+)\|([^|{}]+)\}\}/g, '<span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.5;margin:0 4px"><span style="display:block;border-bottom:1.5px solid #222;padding:0 8px">$1</span><span style="display:block">$2</span></span>')
+  const rich = s => fracs(esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'))
     .replace(/\n( *)/g, (m, sp) => '<br>' + '&nbsp;'.repeat(sp.length));
   const ladder = rows => '<table>' + (rows || []).map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
   function block(b) {
@@ -18,13 +39,18 @@
     if (b.t === 'lbl') return '<p class="sol">' + rich(b.x) + '</p>';
     if (b.t === 'ans') return '<p class="ans">' + rich(b.x) + '</p>';
     if (b.t === 'note') return '<p style="color:#666;font-size:14px">' + rich(b.x) + '</p>';
+    if (b.t === 'table') {   // frequency / working tables: b.head = [column titles], b.rows = [[cells]] (cells may use **bold** and {{fractions}})
+      const th = h => '<th style="border:1px solid #b8c4bd;background:#eef3f0;padding:4px 10px;text-align:center;font-weight:600">' + rich(h) + '</th>';
+      const td = c => '<td style="border:1px solid #cdd6d0;padding:4px 10px;text-align:center">' + rich(c) + '</td>';
+      return '<div style="overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;margin:0 auto"><tr>' + (b.head || []).map(th).join('') + '</tr>' + (b.rows || []).map(r => '<tr>' + r.map(td).join('') + '</tr>').join('') + '</table></div>';
+    }
     if (b.t === 'ladder') return '<div class="w">' + (b.cols || []).map(ladder).join('') + (b.eq ? '<div class="eq">' + rich(b.eq) + '</div>' : '') + '</div>';
     return '';
   }
   const blocks = a => (a || []).map(block).join('');
   function body(s) {
     if (!s) return '';
-    if (s.parts) return s.parts.map(p => '<section><h3>' + esc(p.h || '') + '</h3>' + blocks(p.blocks) + '</section>').join('') + (s.tail ? '<section>' + blocks(s.tail) + '</section>' : '');
+    if (s.parts) return s.parts.map(p => '<section><h3>' + rich(p.h || '') + '</h3>' + blocks(p.blocks) + '</section>').join('') + (s.tail ? '<section>' + blocks(s.tail) + '</section>' : '');
     return '<section>' + blocks(s.blocks) + '</section>';
   }
   // Same look as the approved preview pages (Exercise 1.1 Q1-Q4). The last rule only leaves room under the text for the minimise button.
@@ -33,7 +59,27 @@
     + 'section{border-top:1px solid #e6e9e7;padding-top:14px;margin-top:14px}.w{display:flex;gap:24px;align-items:center;flex-wrap:wrap}\n'
     + 'table{border-collapse:collapse;font-variant-numeric:tabular-nums}th{border-right:2px solid #333;padding:0 10px;font-weight:600;text-align:right}td{padding:0 12px;text-align:right}tr:not(:last-child) td{border-bottom:1px solid #999}\n'
     + '.eq{font-size:17px}.ans{background:#eaf5ee;border-radius:8px;padding:6px 10px;font-weight:700}.sol{font-weight:700;text-decoration:underline}main{padding-bottom:72px}';
-  const has = id => !!data()[id];
+  // ---- which ids have a Solution (small index) and on-demand loading of a chapter file ----
+  const pref = id => String(id).split('-')[0];                        // 'm10c6-f2' -> 'm10c6'
+  let SET = null;
+  const idset = () => { if (!SET) { SET = new Set(); const I = g.SOLN_INDEX || {}; Object.keys(I).forEach(k => I[k].forEach(i => SET.add(i))); } return SET; };
+  const has = id => idset().has(id) || !!data()[id];
+  const LOADING = {};                                                    // chapter prefix -> pending load (one download per chapter)
+  const ensure = id => {
+    if (data()[id]) return Promise.resolve();
+    const pf = pref(id);
+    if (!/^[A-Za-z0-9]+$/.test(pf) || !has(id) || !g.document || !g.document.head) return Promise.reject(new Error('no solution file for ' + id));
+    if (LOADING[pf]) return LOADING[pf];
+    LOADING[pf] = new Promise((resolve, reject) => {
+      const sc = g.document.createElement('script');
+      sc.async = true;
+      sc.onload = () => { if (data()[id]) resolve(); else { delete LOADING[pf]; reject(new Error('chapter file has no ' + id)); } };
+      sc.onerror = () => { delete LOADING[pf]; reject(new Error('could not load ' + pf)); };
+      sc.src = '/solutions/' + pf + '.js';
+      g.document.head.appendChild(sc);
+    });
+    return LOADING[pf];
+  };
   // only the button row follows the app theme; the solution itself never does
   const BTN_CSS = '.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--ln)}.sl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}';
   try { if (g.document && !g.document.getElementById('sl-css')) { const st = g.document.createElement('style'); st.id = 'sl-css'; st.textContent = BTN_CSS; g.document.head.appendChild(st); } } catch (e) {}
@@ -43,7 +89,7 @@
     if (!s) return '';
     return '<!doctype html><html lang="as"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc((s.ex || '') + ' Q' + (s.no || '')) + '</title>'
       + '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"><style>' + PAGE_CSS + '</style>'
-      + '<main><div class="card"><h2>' + esc(s.ex || '') + ' · প্ৰশ্ন ' + esc(s.no || '') + '</h2><p><b>' + esc(s.q || '') + '</b></p><p class="sol">সমাধান:</p>' + body(s) + '</div></main></html>';
+      + '<main><div class="card"><h2>' + (s.title ? esc(s.title) : esc(s.ex || '') + ' · প্ৰশ্ন ' + esc(s.no || '')) + '</h2><p><b>' + esc(s.q || '') + '</b></p><p class="sol">সমাধান:</p>' + body(s) + '</div></main></html>';
   }
   const FULL = {};   // id -> its full-screen layer (kept after minimise so reopening is instant and keeps the scroll position)
   let current = null;
@@ -330,7 +376,7 @@
 
   function open(id) {
     const d = doc_();
-    if (!d || !has(id)) return;
+    if (!d || !has(id) || !data()[id]) return;
     if (current && current !== id) hide();   // the history entry is kept for the next solution
     let el = FULL[id];
     if (!el) {
@@ -396,16 +442,47 @@
     if (P && P.sheet && P.sheet.style.display !== 'none') { closeSheet(current); return; }
     minimise();
   }); } catch (e) {}
+  // small status line at the bottom ("loading ..." / "could not load"); plain text only, no markup
+  let NOTE = null, NOTE_T = null, want = null;
+  function hush() {
+    if (NOTE_T && g.clearTimeout) g.clearTimeout(NOTE_T);
+    NOTE_T = null;
+    if (NOTE && NOTE.parentNode) NOTE.parentNode.removeChild(NOTE);
+    NOTE = null;
+  }
+  function say(msg, fade) {
+    const d = doc_();
+    if (!d || !d.body) return;
+    hush();
+    NOTE = d.createElement('div');
+    NOTE.className = 'sl-note';
+    NOTE.setAttribute('role', 'status');
+    NOTE.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483001;background:rgba(20,20,20,.88);color:#fff;padding:10px 16px;border-radius:10px;font:14px/1.4 system-ui,sans-serif;max-width:88%;text-align:center';
+    NOTE.textContent = msg;
+    d.body.appendChild(NOTE);
+    if (fade && g.setTimeout) NOTE_T = g.setTimeout(hush, 3500);
+  }
+  function show(id) {
+    if (!has(id)) return;
+    if (data()[id]) { want = null; hush(); open(id); return; }
+    want = id;
+    say('সমাধান লোড হৈ আছে…', false);
+    ensure(id).then(() => { if (want === id) { want = null; hush(); open(id); } })
+      .catch(() => { if (want === id) { want = null; say('সমাধান লোড নহ\'ল। ইণ্টাৰনেট চাই আকৌ চেষ্টা কৰক।', true); } });
+  }
   g.SOLN = {
     has,
     isOpen: id => current === id,
     // the button that sits next to "AI Answer" ('' when this question has no ready solution)
-    btn: id => has(id) ? '<button class="btn sec" data-act="soln" data-id="' + esc(id) + '" aria-haspopup="dialog">Solution</button>' : '',
+    // (showing the button also starts downloading that chapter's answers in the background, so the tap opens instantly)
+    btn: id => { if (!has(id)) return ''; ensure(id).catch(() => {}); return '<button class="btn sec" data-act="soln" data-id="' + esc(id) + '" aria-haspopup="dialog">Solution</button>'; },
     // the answer no longer sits inside the question card: it opens full-screen, so nothing is drawn here
     panel: () => '',
-    toggle: id => { if (has(id)) open(id); },
+    toggle: show,
     minimise,
     snip: startSnip,
+    load: ensure,
+    loaded: id => !!data()[id],
     doc,
     _rich: rich,
     _t: { collect, nodeText, tidy, ladderText }
