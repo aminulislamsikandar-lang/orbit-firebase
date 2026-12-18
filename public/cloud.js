@@ -405,5 +405,6 @@ window.CLOUD.kids = {
 
 onAuthStateChanged(auth, async user => {
   if (window.onCloudUser) window.onCloudUser(user ? { uid: user.uid, name: user.displayName, email: user.email, photo: user.photoURL } : null);
+  if (!user) loadPeople();   // Developer page on the landing page is public
   if (user) { loadPeople(); loadVideos(); loadYtLinks(); try { await load(user); } catch (e) { console.warn('cloud load failed', e); } }
 });

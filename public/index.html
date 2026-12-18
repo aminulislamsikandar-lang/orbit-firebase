@@ -11,14 +11,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orbit">
-<title>Orbit Tutorial – AI Study Helper for School Students (Assam)</title>
-<meta name="description" content="Free AI study helper for school students in Assam: short textbook-style answers, diagrams and translations for Class 7, 8 and 10 (English, Maths, Science).">
+<title>Orbit Tutorial – Free Class 6–10 Notes &amp; AI Study Helper (Assamese, English, Hindi)</title>
+<meta name="description" content="Free chapter notes and an AI tutor for Class 6 to 10 students: Maths, Science, English, Hindi, Arabic, Assamese and Social Science. Read in English, Hinglish, Assamese or Bengali.">
 <link rel="canonical" href="https://orbittutorial.web.app/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orbit Tutorial">
-<meta property="og:title" content="Orbit Tutorial – AI Study Helper for School Students (Assam)">
-<meta property="og:description" content="Short textbook-style answers, diagrams, translations and revision help for Class 7, Class 8 and Class 10.">
+<meta property="og:title" content="Orbit Tutorial – Free Class 6–10 Notes &amp; AI Study Helper (Assamese, English, Hindi)">
+<meta property="og:description" content="Free chapter notes and an AI tutor for Class 6 to 10 students: Maths, Science, English, Hindi, Arabic, Assamese and Social Science. Read in English, Hinglish, Assamese or Bengali.">
 <meta property="og:url" content="https://orbittutorial.web.app/">
 <meta property="og:image" content="https://orbittutorial.web.app/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Orbit Tutorial", "url": "https://orbittutorial.web.app/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Orbit Tutorial free?", "acceptedAnswer": {"@type": "Answer", "text": "Ready-made notes are free without login. Signing in with Google unlocks AI answers, saved items and pins, with a daily limit for free students."}}, {"@type": "Question", "name": "Which classes and subjects are covered?", "acceptedAnswer": {"@type": "Answer", "text": "Classes 6 to 10 across Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with more chapters added over time."}}, {"@type": "Question", "name": "Can I study in Assamese?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Several courses are Assamese medium, and answers can be translated into Assamese, Bengali, Hindi or Hinglish."}}, {"@type": "Question", "name": "Can I install it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the Install button in your browser to add Orbit to your phone or computer."}}]}]}</script>
 <style>
 :root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1)}
@@ -47,6 +48,57 @@ input,textarea,select{font-size:16px}
 .seofoot a{color:inherit;text-decoration:none;-webkit-user-select:none;user-select:none}
 .seofoot a:hover{text-decoration:underline}
 .seofoot .soc{margin-top:4px}
+/* ---- Landing page (logged-out home). Follows the app theme; amber accent. ---- */
+.lpg{--ac:#b45309;--acbg:#fdf3e3;--acln:#e3c89a;font-family:Hind,system-ui,sans-serif}
+:root[data-theme="dark"] .lpg{--ac:#ffb454;--acbg:#1d1a14;--acln:#5a4423}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lpg{--ac:#ffb454;--acbg:#1d1a14;--acln:#5a4423}}
+body.lpmode #app{max-width:none;padding:0}
+.lpg section,.lpg header,.lpg footer{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px}
+.lp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.lp-top .logo{font-size:22px;white-space:nowrap}
+.lp-nav{display:flex;align-items:center;gap:22px}
+.lp-nav a.lk{color:var(--mut);font-weight:500;text-decoration:none}
+.lp-nav a.lk:hover{color:var(--tx)}
+.lp-pill{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.lp-pill.out{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.lp-pill.out svg{stroke:var(--ac)}
+.lp-pill.sol{background:var(--tx);color:var(--bg);border:1px solid var(--tx)}
+.lp-pill:disabled{opacity:.6}
+.lp-hero{text-align:center;max-width:900px!important;padding-top:56px;padding-bottom:40px}
+.lp-eyebrow{margin:0 0 14px;color:var(--ac);font-weight:600;letter-spacing:.08em;font-size:13px}
+.lpg h1{font-size:clamp(32px,6vw,56px);line-height:1.1}
+.lpg h2{font-size:clamp(26px,4vw,36px)}
+.lp-lead{margin:22px auto 0;max-width:660px;color:var(--mut);font-size:18px}
+.lp-cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.lp-btn.pri{background:#ffb454;color:#1a1204;border:1px solid #ffb454}
+.lp-btn.sec{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.lp-btn:disabled{opacity:.6}
+.lp-sub{margin:8px 0 24px;color:var(--mut)}
+.lp-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.lp-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;text-decoration:none;border:1px solid var(--ln);border-radius:16px;padding:22px;background:var(--card)}
+button.lp-card,a.lp-card{cursor:pointer}
+button.lp-card:hover,a.lp-card:hover{border-color:var(--ac)}
+.lp-card.board{border-color:var(--acln);background:var(--acbg);padding:26px}
+.lp-card.soon{border-style:dashed;background:transparent}
+.lp-card .k{margin:0;color:var(--ac);font-size:12px;font-weight:600;letter-spacing:.05em}
+.lp-card h3{margin:8px 0 6px;font-size:21px}
+.lp-card.board h3{font-size:26px}
+.lp-card p.d{margin:0;color:var(--mut);font-size:15px}
+.lp-card .tag{display:inline-block;margin-top:10px;font-size:12px;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:2px 10px}
+.lp-steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.lp-steps>div{border-top:2px solid var(--ac);padding-top:14px}
+.lp-steps h3{font-size:20px;margin-bottom:6px}
+.lp-steps p,.lp-faq p{margin:0;color:var(--mut)}
+.lp-faq{max-width:820px!important}
+.lp-faq h3{font-size:19px;margin:22px 0 6px}
+.lp-sec{padding-top:40px;padding-bottom:16px}
+.lp-foot{border-top:1px solid var(--ln);margin-top:32px;padding-top:24px;padding-bottom:24px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lp-err{text-align:center;padding:0 20px}
+@media(max-width:640px){.lp-nav a.lk{display:none}.lp-nav{gap:8px}.lp-pill{padding:0 14px;font-size:14px}.lp-top .logo{font-size:19px}.lp-hero{padding-top:36px}}
+@media(max-width:480px){.lp-top{padding-left:12px;padding-right:12px}.lp-top .logo{font-size:16px;gap:5px}.lp-top .logo svg{width:22px;height:22px}.lp-pill{padding:0 11px;font-size:13px;gap:5px}.lp-pill svg{width:15px;height:15px}}
+/* Developer page (logged-out visitors) */
+.dvp{max-width:640px;margin:0 auto;padding:16px 16px 48px}
 body.nofoot .seofoot{display:none}   /* the footer links show on the two starting pages only: the login page and the first course page (draw() sets nofoot on every other page) */
 .seofoot .soc a,.seofoot .soc span{display:inline-flex;align-items:center;padding:6px 8px}
 .seofoot .soc span{cursor:default}
@@ -276,7 +328,28 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <div id="scrim" class="scrim"></div>
 <aside id="side" class="side" aria-label="Menu" aria-hidden="true" inert></aside>
 <div id="inst" class="inst" hidden></div>
-<div id="app"><h1 style="font-size:26px;margin-top:14px">Orbit Tutorial</h1><p class="mut">Free AI study helper for school students in Assam: textbook-style answers, diagrams and translations for Class 7, Class 8 and Class 10 (English, Mathematics, Science). Log in with Google to start.</p><p class="mut"><span class="busy-spin" aria-hidden="true"></span>Loading…</p></div>
+<div id="app"><div class="lpg">
+<header class="lp-top"><a class="logo" href="/" style="text-decoration:none;color:inherit"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffb454" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="6"/><ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-20 16 16)"/></svg>Orbit Tutorial</a>
+<nav class="lp-nav" aria-label="Main"><a class="lk" href="#courses">Boards</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
+<button type="button" class="lp-pill out" data-act="devopen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg>Developer</button><button type="button" class="lp-pill sol" disabled>Sign in</button></nav></header>
+<main>
+<section class="lp-hero"><p class="lp-eyebrow">FOR CLASS 6 TO 10 STUDENTS</p>
+<h1>Free chapter notes and an AI tutor that explains in your language</h1>
+<p class="lp-lead">Read ready-made notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor, save answers and pin questions.</p>
+<div class="lp-cta"><button type="button" class="lp-btn pri" data-act="freeopen">Browse free notes</button><button type="button" class="lp-btn sec" disabled>Continue with Google</button></div>
+</section>
+<section id="courses" class="lp-sec"><h2>Explore by board</h2><p class="lp-sub">Pick your board to open free notes and questions.</p>
+<div class="lp-grid"><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>AJB</h3><p class="d">Assam Jatiya Bidyalay notes, questions and answers, class by class.</p></button><a class="lp-card board" href="/seba-class-10-notes/"><p class="k">BOARD</p><h3>SEBA</h3><p class="d">SEBA syllabus notes and solutions, including Assamese medium.</p></a><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>NCERT</h3><p class="d">NCERT chapter notes and textbook question answers.</p></button></div>
+<h2 style="margin-top:48px">Exam resources</h2><p class="lp-sub">Practice papers, books and the latest exam news.</p>
+<div class="lp-grid"><div class="lp-card"><p class="k">PRACTICE</p><h3>Previous year questions</h3><p class="d">Solved papers to practise before your exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">LIBRARY</p><h3>PDF books</h3><p class="d">Free textbooks and study material to read or download.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">CAREER</p><h3>Govt exams</h3><p class="d">Preparation material for government job exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">ALERTS</p><h3>Exam updates</h3><p class="d">Dates, results and notices in one place.</p><span class="tag">Coming soon</span></div><div class="lp-card soon"><p class="k">AND MORE</p><h3>More on the way</h3><p class="d">Custom courses, video lessons and more.</p></div></div></section>
+<section id="how" class="lp-sec"><h2 style="margin-bottom:24px">Study with Orbit in three steps</h2>
+<div class="lp-steps"><div><h3>1. Open a chapter</h3><p>Choose class, subject and chapter, and read the ready-made notes for free.</p></div>
+<div><h3>2. Ask the AI tutor</h3><p>Sign in to get explanations in English, Hinglish, Assamese or Bengali, plus mnemonics and practice MCQs.</p></div>
+<div><h3>3. Revise and speak</h3><p>Recall checks what you remember, and Bolo lets younger children practise by speaking.</p></div></div></section>
+<section id="faq" class="lp-sec lp-faq"><h2>Frequently asked questions</h2><h3>Is Orbit Tutorial free?</h3><p>Ready-made notes are free without login. Signing in with Google unlocks AI answers, saved items and pins, with a daily limit for free students.</p><h3>Which classes and subjects are covered?</h3><p>Classes 6 to 10 across Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with more chapters added over time.</p><h3>Can I study in Assamese?</h3><p>Yes. Several courses are Assamese medium, and answers can be translated into Assamese, Bengali, Hindi or Hinglish.</p><h3>Can I install it on my phone?</h3><p>Yes. Use the Install button in your browser to add Orbit to your phone or computer.</p></section>
+</main>
+<footer class="lp-foot"><span>© 2026 Orbit Tutorial</span><span>Notes · AI tutor · Recall · Bolo</span></footer>
+</div></div>
 <footer class="seofoot"><div><a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a></div><div><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></div><div class="soc"><a href="https://www.instagram.com/ameen_ul_islam1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: ameen_ul_islam1" title="Instagram: ameen_ul_islam1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg></a><a href="https://www.instagram.com/arjina5136/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: arjina5136" title="Instagram: arjina5136"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg></a><span role="img" aria-label="Facebook (link coming soon)" title="Facebook (coming soon)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H7"/></svg></span><span role="img" aria-label="YouTube (link coming soon)" title="YouTube (coming soon)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><a href="https://wa.me/919678295156?text=Orbit%20Tutorial%3A%20" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a></div></footer>
 <script src="/config.js"></script>
 <script src="/catalog.js"></script>
@@ -930,7 +1003,7 @@ function lessonHTML(c,ch){
  ${langChips(c)}
  <div class="chips" role="group" aria-label="Translation style">${ltsOf(c).map(([k,n])=>`<button class="chip" data-act="lssty" data-v="${k}" aria-pressed="${LS.sty===k}">${n}</button>`).join('')}</div>
  <button class="btn" data-act="lsall">Poora lesson translate karo</button>
- ${L.map((t,i)=>{const r=lget(lkey(c,ch,i));return `<div class="lp"><p>${esc(t)}</p>${r&&r.text?`<div class="ans">${fmt(r.text)}</div>`:`<button class="chip" data-act="lstr" data-p="${i}" ${r&&r.loading?'disabled':''}>${r&&r.loading?SPN+'Ho raha hai…':'Translate'}</button>`}${r&&r.err?`<div class="err" role="alert">${esc(r.err)}</div>`:''}</div>`}).join('')}
+ ${L.map((t,i)=>{const r=lget(lkey(c,ch,i));return `<div class="lpg"><p>${esc(t)}</p>${r&&r.text?`<div class="ans">${fmt(r.text)}</div>`:`<button class="chip" data-act="lstr" data-p="${i}" ${r&&r.loading?'disabled':''}>${r&&r.loading?SPN+'Ho raha hai…':'Translate'}</button>`}${r&&r.err?`<div class="err" role="alert">${esc(r.err)}</div>`:''}</div>`}).join('')}
  ${(ch.words||[]).length?`<h2 class="sec">Word Note</h2>${ch.words.map(([w,m])=>`<p class="pt"><b>${esc(w)}</b>: ${esc(m)}</p>`).join('')}`:''}</div>`;
 }
 function rulesHTML(c,ch,si){
@@ -1082,6 +1155,7 @@ function loginHTML(){
 // ---- Google login + cloud sync (Firebase). cloud.js sets window.CLOUD; if it fails to load (offline) the app still works. ----
 let USER=null,LOGINERR='',LOGINBUSY=false,SYNCT=null,AUTH_READY=false,CLOUDFAIL='';
 // ---- Free contents (no login): only the ready-made notes from /free-notes.json. No AI, videos, favourites or other features. ----
+let DEVPAGE=false;   // logged-out visitor opened the Developer page from the landing page
 let FREE=false,FREE_ID=null,FREE_NOTES=null,FREE_ERR=false,FREE_BUSY=false,FREE_LANG=null;   // FREE_LANG: null = default per note, or 'en' / 'as'
 {const m=/^#free(?:\/([\w-]+))?$/.exec(location.hash);if(m){FREE=true;FREE_ID=m[1]||null}}
 function freeLoad(){
@@ -1384,16 +1458,33 @@ function soonHTML(){
  const [t,i]=SOON[VIEW];
  return `<h1 style="font-size:26px;margin-top:14px">${t}</h1><div class="soon">${I[i]}<p>Coming soon</p></div>`;
 }
+function devPageHTML(){
+ return `<div class="dvp"><div class="logo" style="margin:14px 0">${LOGO}Orbit Tutorial</div><button class="back" data-act="devexit">${I.back}<span>Home</span></button>${teamHTML('dev')}</div>`;
+}
 function gateHTML(){
- return `<div style="min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
- <div class="logo" style="font-size:30px;justify-content:center">${LOGO}Orbit Tutorial</div>
- <p style="margin:18px 0 4px;font-size:20px;font-weight:600">Shuru karne ke liye log in karo</p>
- <p class="mut" style="max-width:320px;margin:0 auto">Google se ek tap me login. Tumhare favourite, pinned aur settings har phone par saath rahenge.</p>
- <button class="btn" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}" style="font-size:17px;padding:14px 22px;margin-top:22px">${LOGINBUSY?SPN+'Login ho raha hai…':'Google se Continue'}</button>
- <button class="btn" data-act="freeopen" style="background:transparent;color:inherit;border:1px solid var(--ln);font-size:16px;padding:12px 22px;margin-top:12px">Free contents</button>
- <p class="mut" style="max-width:320px;margin:8px auto 0;font-size:13px">Bina login ke sirf ready-made notes.</p>
- ${window.I18N?I18N.pickerHTML():''}
- ${CLOUDFAIL&&!window.CLOUD?`<p class="err" style="max-width:320px">Login system load nahi hua. Page refresh karo. Error: ${esc(CLOUDFAIL)}</p>`:''}${LOGINERR?`<p class="err" role="alert" style="max-width:320px">${esc(LOGINERR)}</p>`:''}</div>`;
+ const LP_DIS=window.CLOUD&&!LOGINBUSY?'':'disabled';
+ return `<div class="lpg">
+<header class="lp-top"><a class="logo" href="/" style="text-decoration:none;color:inherit"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffb454" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="6"/><ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-20 16 16)"/></svg>Orbit Tutorial</a>
+<nav class="lp-nav" aria-label="Main"><a class="lk" href="#courses">Boards</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
+<button type="button" class="lp-pill out" data-act="devopen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg>Developer</button><button type="button" class="lp-pill sol" data-act="login" ${LP_DIS} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></nav></header>
+<main>
+<section class="lp-hero"><p class="lp-eyebrow">FOR CLASS 6 TO 10 STUDENTS</p>
+<h1>Free chapter notes and an AI tutor that explains in your language</h1>
+<p class="lp-lead">Read ready-made notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor, save answers and pin questions.</p>
+<div class="lp-cta"><button type="button" class="lp-btn pri" data-act="freeopen">Browse free notes</button><button type="button" class="lp-btn sec" data-act="login" ${LP_DIS} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Continue with Google'}</button></div>
+${window.I18N?I18N.pickerHTML():''}${CLOUDFAIL&&!window.CLOUD?`<p class="err lp-err">Login system load nahi hua. Page refresh karo. Error: ${esc(CLOUDFAIL)}</p>`:''}${LOGINERR?`<p class="err lp-err" role="alert">${esc(LOGINERR)}</p>`:''}</section>
+<section id="courses" class="lp-sec"><h2>Explore by board</h2><p class="lp-sub">Pick your board to open free notes and questions.</p>
+<div class="lp-grid"><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>AJB</h3><p class="d">Assam Jatiya Bidyalay notes, questions and answers, class by class.</p></button><a class="lp-card board" href="/seba-class-10-notes/"><p class="k">BOARD</p><h3>SEBA</h3><p class="d">SEBA syllabus notes and solutions, including Assamese medium.</p></a><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>NCERT</h3><p class="d">NCERT chapter notes and textbook question answers.</p></button></div>
+<h2 style="margin-top:48px">Exam resources</h2><p class="lp-sub">Practice papers, books and the latest exam news.</p>
+<div class="lp-grid"><div class="lp-card"><p class="k">PRACTICE</p><h3>Previous year questions</h3><p class="d">Solved papers to practise before your exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">LIBRARY</p><h3>PDF books</h3><p class="d">Free textbooks and study material to read or download.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">CAREER</p><h3>Govt exams</h3><p class="d">Preparation material for government job exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">ALERTS</p><h3>Exam updates</h3><p class="d">Dates, results and notices in one place.</p><span class="tag">Coming soon</span></div><div class="lp-card soon"><p class="k">AND MORE</p><h3>More on the way</h3><p class="d">Custom courses, video lessons and more.</p></div></div></section>
+<section id="how" class="lp-sec"><h2 style="margin-bottom:24px">Study with Orbit in three steps</h2>
+<div class="lp-steps"><div><h3>1. Open a chapter</h3><p>Choose class, subject and chapter, and read the ready-made notes for free.</p></div>
+<div><h3>2. Ask the AI tutor</h3><p>Sign in to get explanations in English, Hinglish, Assamese or Bengali, plus mnemonics and practice MCQs.</p></div>
+<div><h3>3. Revise and speak</h3><p>Recall checks what you remember, and Bolo lets younger children practise by speaking.</p></div></div></section>
+<section id="faq" class="lp-sec lp-faq"><h2>Frequently asked questions</h2><h3>Is Orbit Tutorial free?</h3><p>Ready-made notes are free without login. Signing in with Google unlocks AI answers, saved items and pins, with a daily limit for free students.</p><h3>Which classes and subjects are covered?</h3><p>Classes 6 to 10 across Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with more chapters added over time.</p><h3>Can I study in Assamese?</h3><p>Yes. Several courses are Assamese medium, and answers can be translated into Assamese, Bengali, Hindi or Hinglish.</p><h3>Can I install it on my phone?</h3><p>Yes. Use the Install button in your browser to add Orbit to your phone or computer.</p></section>
+</main>
+<footer class="lp-foot"><span>© 2026 Orbit Tutorial</span><span>Notes · AI tutor · Recall · Bolo</span></footer>
+</div>`;
 }
 // Which screen is the student on? (sent to Google Analytics as a page_view; ids and numbers only)
 function screenInfo(){
@@ -1404,7 +1495,8 @@ function screenInfo(){
  return o}
 function draw(){
  document.body.classList.remove('kidmode');
- if((AUTH_READY||(CLOUDFAIL&&navigator.onLine))&&!USER){openSide(false,true);$('#app').innerHTML=PARENT_LINK&&window.PARENT_KEY?`<div class="logo" style="margin:14px 0">${LOGO}Orbit Tutorial</div>`+PARENT_KEY.viewHTML():FREE?freeHTML():gateHTML();document.body.classList.toggle('nofoot',!!(FREE||(PARENT_LINK&&window.PARENT_KEY)));window.scrollTo(0,0);if(window.Analytics)window.Analytics.screen({name:FREE&&!(PARENT_LINK&&window.PARENT_KEY)?'free_notes':'login_gate'});return}
+ if(USER)document.body.classList.remove('lpmode');
+ if((AUTH_READY||(CLOUDFAIL&&navigator.onLine))&&!USER){openSide(false,true);$('#app').innerHTML=PARENT_LINK&&window.PARENT_KEY?`<div class="logo" style="margin:14px 0">${LOGO}Orbit Tutorial</div>`+PARENT_KEY.viewHTML():FREE?freeHTML():DEVPAGE&&window.teamHTML?devPageHTML():gateHTML();document.body.classList.toggle('lpmode',!!(!FREE&&!DEVPAGE&&!(PARENT_LINK&&window.PARENT_KEY)));document.body.classList.toggle('nofoot',!!(FREE||DEVPAGE||(PARENT_LINK&&window.PARENT_KEY)));window.scrollTo(0,0);if(window.Analytics)window.Analytics.screen({name:FREE&&!(PARENT_LINK&&window.PARENT_KEY)?'free_notes':DEVPAGE?'developer':'login_gate'});return}
  if(!DATA)return;
  const d=DATA,y=window.scrollY;
  document.body.classList.toggle('kidmode',!!(USER&&((KID_STEP&&KID_STEP!=='pl')||(COURSE&&COURSE.kid===true))));   // Kid screens are the only colourful ones
@@ -1952,6 +2044,8 @@ document.addEventListener('click',e=>{
  else if(act==='freenote')freeSet(true,id);
  else if(act==='freeback')freeSet(true);
  else if(act==='freeexit')freeSet(false);
+ else if(act==='devopen'){DEVPAGE=true;draw()}
+ else if(act==='devexit'){DEVPAGE=false;draw()}
  else if(act==='instgo')instGo();
  else if(act==='instlater'){instSnooze();instDraw()}
 });
