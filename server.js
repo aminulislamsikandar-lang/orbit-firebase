@@ -687,12 +687,62 @@ async function fallbackChat(system, prompt, opts, deadline, lastStatus) {
   return { status: lastStatus };
 }
 
+// BYOAK: a student with a parent key uses ONLY that key (and its phone relay). The shared Gemini keys and the backup providers (Groq, OpenRouter)
+// are NEVER used for them, not even when the parent's key fails. Reliability comes from Gemini itself, inside a hard time cap
+// (40 s normal, 55 s for long answers). Overloaded models are the usual trouble, so:
+//  - an attempt that fails fast (503/500/504/404) is followed at once by the next model (a rest of 1.5 s, 3 s between whole rounds, 3 rounds max);
+//  - an attempt that is merely silent for HEDGE ms (10 s, long answers 18 s) is NOT cancelled: the next model starts beside it (max 3 at a time),
+//    and whichever answers first wins. All of this runs on the parent's own key, never a shared one;
+//  - 401/403 (dead key) and 400 stop at once. 429 (quota is per model on Gemini) tries the other models, and stops when every model said 429.
+function geminiOwn(system, prompt, opts) {
+  const t0 = Date.now(), long = (opts.reqMs || 0) >= 30000;
+  const end = t0 + (opts.budgetMs || (long ? 55000 : 40000));
+  const hedgeMs = opts.hedgeMs || (long ? 18000 : 10000), MAXPAR = 3, ROUNDS = 3;
+  const models = healthOrder(opts.models || BYOK_MODELS), maxLaunch = ROUNDS * models.length;
+  return new Promise(resolve => {
+    let done = false, running = 0, launched = 0, status = 0, timer = null, hard = null; const fails = [];
+    const finish = r => { if (done) return; done = true; clearTimeout(timer); clearTimeout(hard); resolve(r); };
+    const launch = () => {
+      if (done) return;
+      clearTimeout(timer);
+      const left = end - Date.now();
+      if (left < 5000 || launched >= maxLaunch) { if (!running) finish({ status: status || 504 }); return; }
+      if (running >= MAXPAR) return;                       // an attempt that ends will start the next one
+      const model = models[launched % models.length]; launched++; running++;
+      geminiCore(system, prompt, { ...opts, models: [model], single: true, fallback: [], budgetMs: left, reqMs: Math.max(3000, left - 2500) }).then(r => {
+        running--; if (done) return;
+        if (r.text) return finish(r);
+        if (r.status) status = r.status;
+        if ([400, 401, 403].includes(r.status)) return finish(r);   // a dead key / a bad request: another model would say the same
+        fails.push(r.status);
+        if (fails.length >= models.length && fails.every(c => c === 429)) return finish(r);   // every model is out of this key's quota: repeating cannot help
+        clearTimeout(timer);
+        setTimeout(launch, launched % models.length === 0 ? 1500 * (launched / models.length) : 0);
+      }, () => { running--; if (!done) { clearTimeout(timer); setTimeout(launch, 0); } });
+      timer = setTimeout(launch, hedgeMs);
+    };
+    hard = setTimeout(() => finish({ status: status || 504 }), Math.max(1000, end - Date.now()) + 1500);   // nothing may run past the cap
+    launch();
+  });
+}
 async function gemini(system, prompt, opts = {}) {
+  const own = opts.userKeys && opts.userKeys.length ? opts.userKeys : (opts.userKey ? [opts.userKey] : []);
+  if (!own.length || opts.audio) return geminiCore(system, prompt, opts);
+  return geminiOwn(system, prompt, opts);
+}
+
+// Model health: a model that just answered 503/500/504 or timed out goes to the back of the line for 45 s, for EVERY student, so the next call
+// tries a working model first instead of waiting on the overloaded one again. A success clears it.
+const MODEL_COOL = new Map();
+const coolModel = m => MODEL_COOL.set(m, Date.now() + 45000);
+const healthOrder = list => { const now = Date.now(), ok = [], cool = []; for (const m of list) ((MODEL_COOL.get(m) || 0) > now ? cool : ok).push(m); return ok.concat(cool); };
+
+async function geminiCore(system, prompt, opts = {}) {
   const t0 = Date.now();
   const own = opts.userKeys && opts.userKeys.length ? opts.userKeys : (opts.userKey ? [opts.userKey] : []);   // the parent's own keys, in order
   const keyLabel = k => (own.includes(k) ? 'own-key#' + (own.indexOf(k) + 1) : 'key#' + (KEYS.indexOf(k) + 1));   // logs never contain a key, not even a student's own
   const BUDGET = opts.budgetMs || 55000;
-  const fbIds = (opts.userKey || opts.audio) ? [] : (opts.fallback || ['groq', 'openrouter']).filter(id => FALLBACK[id] && FALLBACK[id].key());
+  const fbIds = (own.length || opts.audio) ? [] : (opts.fallback || ['groq', 'openrouter']).filter(id => FALLBACK[id] && FALLBACK[id].key());
   const reserve = fbIds.length ? Math.min(opts.fbMs || 15000, Math.floor(BUDGET / 2)) : 0;   // time kept back for the backup providers
   const DEADLINE = t0 + BUDGET - reserve;
   let lastStatus = 0;
@@ -702,7 +752,7 @@ async function gemini(system, prompt, opts = {}) {
   // Overload (503), timeout and wrong-model errors belong to the MODEL, so the other keys would hit the same wall: jump straight to the next model.
   // Only 429 (this key's own quota) moves on to the next key of the same model.
   modelLoop:
-  for (const model of (opts.models || (own.length ? BYOK_MODELS : MODELS))) {
+  for (const model of healthOrder(opts.models || (own.length ? BYOK_MODELS : MODELS))) {
     for (let ki = 0; ki < order.length; ki++) {
       const apiKey = order[ki];
       for (let attempt = 1; attempt <= 2; attempt++) {
@@ -728,24 +778,26 @@ async function gemini(system, prompt, opts = {}) {
           }
           if (r.ok) {
             const text = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-            if (text) { console.log('Gemini ok', model, keyLabel(apiKey), rel ? 'via-phone' : 'via-server', (Date.now() - t0) + 'ms'); return { text }; }
+            if (text) { MODEL_COOL.delete(model); console.log('Gemini ok', model, keyLabel(apiKey), rel ? 'via-phone' : 'via-server', (Date.now() - t0) + 'ms'); return { text }; }
             console.error('Gemini empty answer', model);
             break;
           }
           lastStatus = r.status;
+          if (r.status === 500 || r.status === 503 || r.status === 504) coolModel(model);
           console.error('Gemini error', r.status, model, keyLabel(apiKey), rel ? 'via-phone' : 'via-server', JSON.stringify(j).slice(0, 300));
           // The student's own key is wrong or switched off: stop at once (the other models would say the same). 401 = "your key does not work".
           // With several own keys a dead key only moves on to the next one; the call fails only when the LAST key is dead too.
           if (own.length && (r.status === 401 || r.status === 403 || (r.status === 400 && /API_KEY_INVALID|API key not valid/i.test(JSON.stringify(j))))) { if (ki < order.length - 1) break; return { status: 401 }; }
           if (r.status === 400 && useJson && attempt === 1) { useJson = false; continue; } // model refused JSON mode: retry as plain text
           if (r.status === 429) break; // this key is out of quota: try the next key right away
-          if ((r.status === 503 || r.status === 500) && attempt === 1) {
+          if ((r.status === 503 || r.status === 500) && attempt === 1 && !opts.single) {   // single = the BYOAK hedger starts the next model itself
             await new Promise(ok => setTimeout(ok, 1200));
             continue;
           }
           if (r.status === 500 || r.status === 503 || r.status === 404) continue modelLoop;
           break;
         } catch (e) {
+          if (e.name === 'TimeoutError') coolModel(model);
           console.error('Gemini request failed', model, (Date.now() - t0) + 'ms', e.name, e.message);
           lastStatus = 504;
           continue modelLoop;
@@ -763,7 +815,8 @@ async function gemini(system, prompt, opts = {}) {
 
 function failMsg(status) {
   if (status === 429) return 'AI ki free limit abhi poori ho gayi hai. Thodi der baad try karo.';
-  if (status === 503 || status === 504) return 'Google ka AI abhi busy hai. 1-2 minute baad dobara try karo.';
+  if (status === 503) return 'Google ka AI abhi busy hai (bahut zyada demand). 1-2 minute baad dobara try karo.';
+  if (status === 504) return 'AI ko jawab banane mein zyada der lag gayi. Dobara try karo.';
   return 'AI se answer nahi mila. Dobara try karo.';
 }
 
@@ -1143,7 +1196,8 @@ app.post('/api/answer', async (req, res) => {
     if (ready) { CACHE.set(key, ready); return res.json({ answer: ready, cached: true }); }
   }
   if (!(await guardAI(req, res))) return;
-  const r = await geminiFor(req, P.answer, buildPrompt(q, course, ch));
+  const nParts = 1 + ((q.parts || []).length);   // a 5-part question needs a longer answer: 15 s was too short and every model timed out
+  const r = await geminiFor(req, P.answer, buildPrompt(q, course, ch), { reqMs: Math.min(30000, 17000 + 3000 * nParts) });
   if (!r.text) return res.status(502).json({ error: failMsgFor(req, r.status) });
   CACHE.set(key, r.text);
   if (!req.customHit) READY.save(id, r.text, qsig(q));   // not awaited: the student gets the answer first
@@ -1548,8 +1602,8 @@ async function pexelsImage(topic) {
 }
 // Tries the sources in order. A source that errors is skipped. If nothing was found and something errored,
 // we throw so the "no picture" result is not remembered and the next student tries again.
-async function findImage(hit, id) {
-  const topic = await pictureTopic(hit, id, userKeyOf(req));
+async function findImage(hit, id, userKey = '') {
+  const topic = await pictureTopic(hit, id, userKey);
   if (topic === 'NONE') return null;            // Gemini: nothing specific to picture, so show no image
   const tw = keywords(topic, 4);
   const steps = [];
@@ -1572,7 +1626,7 @@ app.post('/api/image', async (req, res) => {
   if (IMG_CACHE.has(id)) return res.json(IMG_CACHE.get(id) || {});
   if (imgLimiter.hit(rateKey(req))) return res.status(429).json({ error: 'Thoda ruko, bahut zyada requests. 1 minute baad try karo.' });
   try {
-    if (!IMG_PENDING.has(id)) IMG_PENDING.set(id, findImage(hit, id).finally(() => IMG_PENDING.delete(id)));
+    if (!IMG_PENDING.has(id)) IMG_PENDING.set(id, findImage(hit, id, userKeyOf(req)).finally(() => IMG_PENDING.delete(id)));
     const found = await IMG_PENDING.get(id);
     IMG_CACHE.set(id, found);
     res.json(found || {});
