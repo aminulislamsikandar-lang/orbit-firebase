@@ -48,6 +48,8 @@ Style of the answer:
 - Write in the same language and script the student used: English, Hindi (Devanagari), Assamese (Assamese script), or Hinglish (Hindi in English letters) if they wrote Hinglish.
 - Plain text. You may use **bold** for key words. No headings, no tables, no LaTeX, no emoji.
 - Write chemical formulas and powers with Unicode (H₂O, CO₂, Ca²⁺, x², 10⁻³), keep numbers and units correct, and show the working for maths.
+- Maths and science: ALWAYS use real symbols, never the spelled-out word, in every language including Assamese and Hindi. Write π (never "pi", "পাই" or "पाई"), r² and x³ (never "r squared", "r বৰ্গ" or "r का वर्ग"), √, ×, ÷, ≈, °, θ, Δ. Squares and powers go as superscripts (r², cm², 10⁻³).
+- When a formula is needed, state it as a formula on its own short line using those symbols, for example "Quadrant ৰ কালি = (θ/360) × πr²" or "Area = πr²", then substitute the numbers on the next lines. Do not describe a formula in words when the formula itself can be written.
 - Use the class, subject and chapter notes given in the context to match the textbook. If a detail is not certain, say so in one line instead of guessing.`;
 
 function contextLines({ cls, subject, medium, chapter, notes } = {}) {

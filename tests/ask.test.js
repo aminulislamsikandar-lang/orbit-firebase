@@ -29,6 +29,7 @@ const B64 = 'A'.repeat(400);
   t('prompt carries class, subject, chapter and the question; an attached file text is marked as data',
     (p => /Class 10, Assamese medium/.test(p) && /Subject: Science/.test(p) && /Chapter: Acids/.test(p) && /Student question: why/.test(p) && /"""\nfile text\n"""/.test(p))(A.buildAskPrompt({ text: 'why', doc: 'file text', ctx: { cls: 10, medium: 'Assamese', subject: 'Science', chapter: 'Acids' } })));
   t('system prompt keeps it to studies and asks for no emoji', /ONLY with school study/.test(A.ASK_SYSTEM) && /no emoji/i.test(A.ASK_SYSTEM) && /"refuse": true/.test(A.ASK_SYSTEM));
+  t('system prompt demands real maths symbols (π, r², formula line), never the spelled-out word', /π \(never "pi"/.test(A.ASK_SYSTEM) && /r² and x³/.test(A.ASK_SYSTEM) && /formula on its own short line/.test(A.ASK_SYSTEM));
   t('cache key ignores case and punctuation but not the course', A.cacheKey('ask', { course: 'a' }, 'Why? Sky!') === A.cacheKey('ask', { course: 'a' }, ' why sky ') && A.cacheKey('ask', { course: 'a' }, 'why sky') !== A.cacheKey('ask', { course: 'b' }, 'why sky'));
 
   // ---- the video JSON is rebuilt, never trusted
