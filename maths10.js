@@ -18,7 +18,7 @@ const sec = (title, video, qs) => ({ title, questions: qs.map(q => ({ video, ...
 const locked = (no, title) => ({ no, title, locked: true });
 const T = (h1, h2, rows) => ({ head: [h1, h2], rows });   // two-column frequency table shown with a question
 
-module.exports = {
+const course = {
   id: 'c10-maths',
   subject: 'Mathematics',
   class: 10,
@@ -721,3 +721,11 @@ Extra practice: E1 c. E2 b. E3 b. E4 c. E5 a. E6 3/4.`,
     }
   ]
 };
+
+// attach the redrawn book figures (see maths10-figs.js): `fig` = one SVG string, `figs` = one SVG per item of `parts`
+const FIGS = require('./maths10-figs.js');
+for (const ch of course.chapters) for (const sc of ch.sections || []) for (const q of sc.questions) {
+  const g = FIGS[q.id];
+  if (Array.isArray(g)) q.figs = g; else if (g) q.fig = g;
+}
+module.exports = course;
