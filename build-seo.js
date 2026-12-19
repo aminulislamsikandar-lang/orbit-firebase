@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path');
 const SITE = (process.env.SITE_URL || 'https://orbittutorial.web.app').replace(/\/$/, '');
 const MIN_Q = 5; // chapters with fewer questions (and no seo-content) are noindex + left out of the sitemap (thin pages hurt)
 const PUB = path.join(__dirname, 'public'), Q = require('./questions-public');
+const ADS = require('./ads-config.js'), AD = require('./ads-core.js');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const hasAs = s => /[\u0980-\u09FF]/.test(s);
@@ -21,7 +22,7 @@ const extra = (c, ch) => {
   if (!f && !n) return null;
   return Object.assign({}, n ? { summary: n.summary, keyPoints: n.points, as: n.as } : {}, f || {});   // a seo-content file wins over the free note
 };
-const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}}';
+const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}}.ad{margin:1.5em 0;min-height:90px;text-align:center}.ad small{display:block;color:#666;font-size:.75rem;margin-bottom:4px}';
 function page({ title, desc, url, body, ld, robots }) {
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit AI Tutor"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + '</style></head><body>' + body + '<footer><p><a href="/">Orbit AI Tutor</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
 }
@@ -54,7 +55,9 @@ for (const c of Q.courses) {
     if (ex && ex.summary) b += '<h2>Chapter summary</h2><p>' + esc(ex.summary) + '</p>';
     if (ex && ex.keyPoints && ex.keyPoints.length) b += '<h2>Key points</h2><ul>' + ex.keyPoints.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>';
     if (ex && ex.as && ex.as.summary) b += '<div lang="as"><h2>অসমীয়াত সাৰাংশ আৰু মূল কথা</h2><p>' + esc(ex.as.summary) + '</p><ul>' + ex.as.points.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></div>';
+    if (rich) b += AD.adSlot(ADS, c.class, true);   // ads only on Class 9+ and only on indexable (non-thin) pages; empty until ads-config.js has a publisher id
     for (const s of ch.sections) b += '<h2>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, ex && ex.answers && ex.answers[q.id])).join('') + '</ol>';
+    if (rich) b += AD.adSlot(ADS, c.class, false);
     b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + esc('Chapter ' + prev.no) + '</a> ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + esc('Chapter ' + next.no) + '</a> →' : '') + '</p>';
     out(url, page({ title, desc, url, body: b, robots: rich ? 'index, follow' : 'noindex, follow', ld: crumbs([['Orbit', '/'], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]) }));
     const fn = noteOf(c, ch);
@@ -150,6 +153,7 @@ for (const c of Q.courses) {
     '<li><b>Kid mode and study time:</b> a link code between a child’s phone and a parent’s phone, a small daily summary (minutes practised, how many answers were right or need repeating), the limit and microphone setting a parent chooses, and the study-time plan. If a parent turns on alerts, a notification address for that phone is stored.</li>' +
     '<li><b>Microphone:</b> Bolo uses the microphone only when you allow it in your browser. For one exercise (“Saath me bolo”), and only if a parent turns it on, a recording is shared with the parent and deleted after 2 hours.</li>' +
     '<li><b>Payments:</b> if you pay for paid videos, the payment is handled by Razorpay. Orbit never sees or stores your card, UPI or bank details. Orbit keeps only the payment id, order id, amount, number of days unlocked and the date, to unlock your videos and to help you if something goes wrong.</li>' +
+    AD.privacyAds(ADS) +
     '<li><b>Questions you ask:</b> the text of a question is sent to an AI service to produce the answer.</li>' +
     '<li><b>Usage analytics:</b> Orbit uses Google Analytics and Microsoft Clarity to see which screens are used and how. Our own analytics events send only ids and numbers (such as a chapter number), never your name, email or the text of your questions. Clarity may record anonymous screen interactions such as taps and scrolling.</li></ul>' +
     '<p>Orbit does not use the camera and does not collect photos.</p>' +
@@ -197,5 +201,6 @@ for (const c of Q.courses) {
 out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1><ul>' + hub.join('') + '</ul>' }));
 const day = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm.map(u => '  <url><loc>' + SITE + u.loc + '</loc><lastmod>' + day + '</lastmod><priority>' + u.pr + '</priority></url>').join('\n') + '\n</urlset>\n');
+if (AD.enabled(ADS)) fs.writeFileSync(path.join(PUB, 'ads.txt'), AD.adsTxt(ADS)); else try { fs.unlinkSync(path.join(PUB, 'ads.txt')); } catch (e) {}
 fs.writeFileSync(path.join(PUB, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 console.log('SEO pages: ' + made + ' chapter pages (' + thin + ' noindex as thin), ' + sm.length + ' URLs in sitemap, base ' + SITE);
