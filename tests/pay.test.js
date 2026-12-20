@@ -109,7 +109,8 @@ const body = (s) => ({ razorpay_order_id: OID, razorpay_payment_id: PID, razorpa
   sub4 = await pay4({}, 'promax', 30);
   t('verify: a Pro Max payment writes tier promax', sub4.tier === 'promax');
   sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 100 * 86400000), tier: 'pro' } }, 'ultra', 30);
-  t('upgrade: Pro running + Ultra payment = Ultra starting today, the Pro days are not carried over', sub4.tier === 'ultra' && sub4.until.toMillis() === PM_NOW + 30 * 86400000);
+  const cr4 = P.upgradeCreditDays(P.readConfig(ENV4), 'pro', 'ultra', 100 * 86400000);
+  t('upgrade: Pro running + Ultra payment = Ultra starting today with its own 30 days, PLUS the Pro days left converted by price (never more than the Pro days)', sub4.tier === 'ultra' && cr4 > 0 && cr4 < 100 && sub4.until.toMillis() === PM_NOW + (30 + cr4) * 86400000 && sub4.upgradeCredit === cr4, 'credit=' + cr4 + ' until=' + (sub4.until.toMillis() - PM_NOW) / 86400000);
   sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 10 * 86400000), tier: 'ultra' } }, 'pro', 30);
   t('a late Pro payment (webhook) never takes a running Ultra away: days added, tier stays ultra', sub4.tier === 'ultra' && sub4.until.toMillis() === PM_NOW + 40 * 86400000);
   sub4 = await pay4({ 'subscriptions/u1': { until: TS.fromMillis(PM_NOW + 10 * 86400000), tier: 'promax' } }, 'promax', 30);
