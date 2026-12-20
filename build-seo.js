@@ -1,4 +1,5 @@
-// Builds crawlable static pages (no JS) for every course/chapter + /learn/ hub + sitemap.xml, from questions-public.js.
+// Builds crawlable static pages (no JS) for every course/chapter + class hubs + /learn/ hub + sitemaps, from questions-public.js.
+// Ready-made solutions (public/solutions/*.js) are printed as plain HTML under their question (seo-solutions-core.js); titles/descriptions come from seo-meta-core.js; sitemap dates from seo-lastmod-core.js.
 // Runs before deploy (see firebase.json predeploy). Change SITE_URL when you buy your own domain:  SITE_URL=https://yourdomain.in node build-seo.js
 // Optional richer content per chapter: seo-content/<courseId>-<chapterNo>.json
 //   { "summary": "…", "keyPoints": ["…"], "answers": { "<questionId>": "reviewed answer text" } }
@@ -7,11 +8,19 @@ const SITE = (process.env.SITE_URL || 'https://orbittutorial.web.app').replace(/
 const MIN_Q = 5; // chapters with fewer questions (and no seo-content) are noindex + left out of the sitemap (thin pages hurt)
 const PUB = path.join(__dirname, 'public'), Q = require('./questions-public');
 const ADS = require('./ads-config.js'), AD = require('./ads-core.js');
+const SOL = require('./seo-solutions-core.js'), META = require('./seo-meta-core.js'), LM = require('./seo-lastmod-core.js');
+// Start clean: public/class-*/ is 100% generated (git-ignored). Without this, pages of a course/chapter that was renamed or moved would stay in public/ and be deployed.
+for (const f of fs.readdirSync(PUB)) if (/^class-\d+$/.test(f)) fs.rmSync(path.join(PUB, f), { recursive: true, force: true });
+const QZC = require('./seo-quiz-core.js');
+const QUIZ_BY_CH = QZC.loadQuizzes(path.join(__dirname, 'seo-content', 'quizzes'));   // approved MCQs with answers, exported from Firestore (empty until you run scripts/export-quizzes.js)
+const SOLN = SOL.loadSolutions(path.join(PUB, 'solutions'));   // ready-made solutions (Class 10 Maths, Assamese medium): printed as plain HTML on the chapter pages
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const hasAs = s => /[\u0980-\u09FF]/.test(s);
-const board = c => c.class === 10 ? 'SEBA HSLC Class 10' : 'Class ' + c.class;
-const subSlug = c => slug(c.subject) + (c.medium === 'Assamese' ? '-assamese-medium' : '');
+const isAjb = c => /-ajb$/.test(c.id);   // AJB-board course: it must not share a URL with the SEBA-style course of the same class and subject
+const board = c => c.class === 10 ? 'SEBA HSLC Class 10' : c.class === 19 ? '' : (isAjb(c) ? 'AJB ' : '') + 'Class ' + c.class;
+const fullName = c => [board(c), c.subject].filter(Boolean).join(' ') + (c.medium === 'Assamese' ? ' (Assamese medium)' : '');
+const subSlug = c => slug(c.subject) + (c.medium === 'Assamese' ? '-assamese-medium' : '') + (isAjb(c) ? '-ajb' : '');
 const chSlug = ch => { const m = /\(([^)]*[A-Za-z][^)]*)\)/.exec(ch.title); return slug(m ? m[1] : ch.title) || 'chapter-' + ch.no; };
 const qCount = ch => (ch.sections || []).reduce((n, s) => n + s.questions.length, 0);
 const NOTES = (() => { try { return require('./freenotes') } catch (e) { return [] } })();   // free notes (no login): their summary and points also fill the chapter page
@@ -22,44 +31,73 @@ const extra = (c, ch) => {
   if (!f && !n) return null;
   return Object.assign({}, n ? { summary: n.summary, keyPoints: n.points, as: n.as } : {}, f || {});   // a seo-content file wins over the free note
 };
-const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}}.ad{margin:1.5em 0;min-height:90px;text-align:center}.ad small{display:block;color:#666;font-size:.75rem;margin-bottom:4px}';
+const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}.sol{border-color:#555}.sol .sl,.sol .note{color:#bbb}}.sol{margin:.6em 0 1em;padding-left:12px;border-left:3px solid #bbb}.sol h4{margin:.9em 0 .2em;font-size:1rem}.sol p{margin:.4em 0}.sol .sl{margin:0 0 .3em;color:#444}.sol .note{color:#555}.fr sup,.fr sub{font-size:.75em}table.ladder{display:inline-table;margin:4px 12px 4px 0}.ad{margin:1.5em 0;min-height:90px;text-align:center}.ad small{display:block;color:#666;font-size:.75rem;margin-bottom:4px}';
 function page({ title, desc, url, body, ld, robots }) {
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit AI Tutor"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + '</style></head><body>' + body + '<footer><p><a href="/">Orbit AI Tutor</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
 }
 function crumbs(items) { return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) } }
-function qHtml(q, ans) {
+function qHtml(q, ans, sol) {
   const L = hasAs(q.text) ? ' lang="as"' : '';
   let h = '<li id="' + esc(q.id) + '"><p' + L + '>' + (q.label ? esc(q.label) + ' ' : '') + esc(q.text) + '</p>';
   if (q.parts && q.parts.length) h += '<ul>' + q.parts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
   if (q.options && q.options.length) h += '<ul>' + q.options.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
   if (q.table) h += '<table><tr>' + q.table.head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr>' + q.table.rows.map(r => '<tr>' + r.map(x => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</table>';
   if (ans) h += '<p><strong>Answer:</strong> ' + esc(ans) + '</p>';
+  if (sol) h += sol;   // ready-made solution as plain HTML (only where the solution data really exists)
   return h + '</li>';
 }
 const out = (url, html) => { const d = path.join(PUB, url.replace(/^\//, '')); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html) };
-const sm = [{ loc: '/', pr: '1.0' }, { loc: '/learn/', pr: '0.9' }, { loc: '/notes/', pr: '0.7' }], hub = [];
-let made = 0, thin = 0;
+const sm = [], hub = {}, seenTitle = new Map(), seenDesc = new Map();
+const add = (loc, pr, lm, grp) => { const i = sm.findIndex(u => u.loc === loc), row = { loc, pr, lm: lm || null, grp: grp || 'main' }; if (i < 0) sm.push(row); else sm[i] = row; };   // one row per URL
+// every title and description must be unique per URL; two courses that write the same URL (see the report) may share one
+const uniq = (seen, text, extra, url) => { let t = text; if (seen.has(t) && seen.get(t) !== url) t = text + ' ' + extra; seen.set(t, url); return t; };
+const ORG = { '@type': 'Organization', name: 'Orbit AI Tutor', url: SITE };
+const langOf = texts => { const t = texts.filter(Boolean), share = re => t.filter(x => re.test(x)).length / (t.length || 1); return share(/[\u0980-\u09FF]/) > .5 ? 'as' : share(/[\u0900-\u097F]/) > .5 ? 'hi' : share(/[\u0600-\u06FF]/) > .5 ? 'ar' : 'en' };
+let made = 0, thin = 0, withSol = 0, solQ = 0;
 const noteUrl = {}, c10 = [];   // note id -> chapter page url (when that page exists); class 10 course pages for the SEBA hub
+const classes = {};             // class number -> [course hub info], used for the class hub pages
+const mediumName = c => c.medium === 'Assamese' ? 'Assamese medium' : (c.medium === 'English' ? 'English medium' : '');
 for (const c of Q.courses) {
   const chs = c.chapters.filter(ch => qCount(ch) > 0);
   if (!chs.length) continue;
-  const cBase = '/class-' + c.class + '/' + subSlug(c) + '/', cName = board(c) + ' ' + c.subject + (c.medium === 'Assamese' ? ' (Assamese medium)' : '');
-  const links = [];
+  const cBase = '/class-' + c.class + '/' + subSlug(c) + '/', cName = fullName(c), clsBase = '/class-' + c.class + '/';
+  const clsName = META.classLabel(c), cFiles = LM.courseFiles(c);
+  const links = [], dates = [];
+  let cSol = 0, cQ = 0;
   chs.forEach((ch, i) => {
-    const ex = extra(c, ch), n = qCount(ch), url = cBase + chSlug(ch) + '/', rich = !!ex || n >= MIN_Q;
-    const title = cName + ' Chapter ' + ch.no + ': ' + ch.title + ' – Questions | Orbit';
-    const desc = cName + ' Chapter ' + ch.no + ' "' + ch.title + '": all ' + n + ' textbook questions listed chapter-wise, with an AI study helper for step-by-step answers. Free on Orbit AI Tutor.';
+    const ex = extra(c, ch), n = qCount(ch), url = cBase + chSlug(ch) + '/';
+    const sols = {}, solFiles = new Set();
+    let answered = 0;
+    for (const s of ch.sections) for (const q of s.questions) { const h = SOL.renderSolution(SOLN[q.id]); if (h) { sols[q.id] = h; answered++; solFiles.add('public/solutions/' + SOLN[q.id]._file); } }
+    const mcq = QUIZ_BY_CH[c.id + '-' + ch.no], mcqN = QZC.count(mcq);
+    const rich = !!ex || n >= MIN_Q || answered > 0 || mcqN > 0;
+    const meta = META.chapterMeta(c, ch, n, answered), names = META.chapterNames(ch);
+    const title = uniq(seenTitle, meta.title, '[' + c.id + ']', url), desc = uniq(seenDesc, meta.desc, '(' + c.id + ')', url);
+    const lm = LM.lastmodOf(cFiles.concat([...solFiles], mcq ? ['seo-content/quizzes/' + mcq._file] : [])); if (lm) dates.push(lm);
     const prev = chs[i - 1], next = chs[i + 1];
-    let b = '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + cBase + '">' + esc(cName) + '</a></nav><h1>' + esc(cName) + ' – Chapter ' + ch.no + ': ' + esc(ch.title) + '</h1>';
-    b += '<p>' + n + ' textbook questions from this chapter. Open Orbit to get a short, textbook-style answer for any question.</p><a class="cta" href="/">Open Orbit and get answers</a>';
+    const crumb = '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a> › <a href="' + cBase + '">' + esc(cName) + '</a></nav>';
+    let b = crumb + '<h1>' + esc(cName) + ' – Chapter ' + ch.no + ': ' + esc(ch.title) + '</h1>';
+    b += '<p>' + (answered
+      ? n + ' textbook questions from this chapter, ' + (answered === n ? 'each' : answered + ' of them') + ' with a ready-made solution written out below. Solutions are a study aid: check them with your textbook and your teacher. Open Orbit to ask the AI tutor to explain any step.'
+      : n + ' textbook questions from this chapter. Open Orbit to get a short, textbook-style answer for any question.') + '</p><a class="cta" href="/">Open Orbit and get answers</a>';
     if (ex && ex.summary) b += '<h2>Chapter summary</h2><p>' + esc(ex.summary) + '</p>';
     if (ex && ex.keyPoints && ex.keyPoints.length) b += '<h2>Key points</h2><ul>' + ex.keyPoints.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>';
     if (ex && ex.as && ex.as.summary) b += '<div lang="as"><h2>অসমীয়াত সাৰাংশ আৰু মূল কথা</h2><p>' + esc(ex.as.summary) + '</p><ul>' + ex.as.points.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></div>';
     if (rich) b += AD.adSlot(ADS, c.class, true);   // ads only on Class 9+ and only on indexable (non-thin) pages; empty until ads-config.js has a publisher id
-    for (const s of ch.sections) b += '<h2>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, ex && ex.answers && ex.answers[q.id])).join('') + '</ol>';
+    for (const s of ch.sections) b += '<h2' + (hasAs(s.title) ? ' lang="as"' : '') + '>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, ex && ex.answers && ex.answers[q.id], sols[q.id])).join('') + '</ol>';
+    if (mcqN) b += QZC.renderQuiz(mcq);
     if (rich) b += AD.adSlot(ADS, c.class, false);
-    b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + esc('Chapter ' + prev.no) + '</a> ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + esc('Chapter ' + next.no) + '</a> →' : '') + '</p>';
-    out(url, page({ title, desc, url, body: b, robots: rich ? 'index, follow' : 'noindex, follow', ld: crumbs([['Orbit', '/'], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]) }));
+    const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
+    b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + nm(prev) + '</a>' : '') + (prev && next ? ' | ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + nm(next) + '</a> →' : '') + '</p>';
+    b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';
+    const lang = langOf(ch.sections.flatMap(s => s.questions.map(q => q.text)));
+    const ld = [crumbs([['Orbit', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
+      '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description: desc, url: SITE + url, inLanguage: lang,
+      educationalLevel: c.class === 19 ? 'ADRE (teacher recruitment exam)' : clsName, learningResourceType: answered ? 'Exercise questions with solutions' : (mcqN ? 'Exercise questions with practice MCQs' : 'Exercise questions'),
+      teaches: names.en || names.as, isAccessibleForFree: true, provider: ORG,
+      isPartOf: { '@type': 'Course', name: cName, url: SITE + cBase }
+    }, lm ? { dateModified: lm } : {})];
+    out(url, page({ title, desc, url, body: b, robots: rich ? 'index, follow' : 'noindex, follow', ld }));
     const fn = noteOf(c, ch);
     if (fn && rich) noteUrl[fn.id] = url;
     if (fn && rich) {   // the free-note pages (English + Assamese) share their text with this chapter page: Google should list the chapter page
@@ -71,15 +109,38 @@ for (const c of Q.courses) {
         } catch (e) {}
       }
     }
-    links.push('<li><a href="' + url + '">Chapter ' + ch.no + ': ' + esc(ch.title) + '</a> (' + n + ' questions)</li>');
-    if (rich) sm.push({ loc: url, pr: '0.8' }); else thin++;
+    links.push('<li><a href="' + url + '">Chapter ' + ch.no + ': ' + esc(ch.title) + '</a> (' + n + ' questions' + (answered ? ', ' + answered + ' with solutions' : '') + ')</li>');
+    if (rich) add(url, '0.8', lm, 'class-' + c.class); else thin++;
+    if (answered) { withSol++; solQ += answered; }
+    cSol += answered; cQ += n;
     made++;
   });
-  const cUrl = cBase;
-  out(cUrl, page({ title: cName + ' – Chapter-wise Questions | Orbit', desc: cName + ': chapter-wise textbook questions with an AI study helper. Free on Orbit AI Tutor.', url: cUrl, ld: crumbs([['Orbit', '/'], [cName, cUrl]]), body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(cName) + '</h1><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Orbit</a>' }));
-  sm.push({ loc: cUrl, pr: '0.9' });
-  if (c.class === 10) c10.push('<li><a href="' + cUrl + '">' + esc(cName) + '</a></li>');
-  hub.push('<li><a href="' + cUrl + '">' + esc(cName) + '</a> (' + chs.length + ' chapters)</li>');
+  const cDate = LM.newest(dates), cm = META.courseMeta(c, chs.length, cSol, cQ);
+  const sibs = Q.courses.filter(o => o !== c && o.class === c.class && o.subject === c.subject && subSlug(o) !== subSlug(c) && isAjb(o) === isAjb(c) && o.chapters.some(h => qCount(h) > 0));
+  const cTitle = uniq(seenTitle, cm.title, '[' + c.id + ']', cBase), cDesc = uniq(seenDesc, cm.desc, '(' + c.id + ')', cBase);
+  const cLd = [crumbs([['Orbit', '/'], [clsName, clsBase], [cName, cBase]]), Object.assign({
+    '@context': 'https://schema.org', '@type': 'Course', name: cName, description: cDesc, url: SITE + cBase, provider: ORG,
+    inLanguage: langOf(chs.flatMap(h => h.sections.flatMap(s => s.questions.map(q => q.text)))), isAccessibleForFree: true,
+    educationalLevel: c.class === 19 ? 'ADRE (teacher recruitment exam)' : clsName
+  }, cDate ? { dateModified: cDate } : {})];
+  out(cBase, page({ title: cTitle, desc: cDesc, url: cBase, ld: cLd, body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a></nav><h1>' + esc(cName) + '</h1>' +
+    '<p>' + chs.length + ' chapters and ' + cQ + ' textbook questions' + (cSol ? ', with ready-made solutions for ' + cSol + ' of them' : '') + '. Free on Orbit AI Tutor.</p><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Orbit</a>' +
+    (sibs.length ? '<h2>Same subject, other medium</h2><ul>' + sibs.map(o => '<li><a href="/class-' + o.class + '/' + subSlug(o) + '/">' + esc(fullName(o)) + '</a></li>').join('') + '</ul>' : '') +
+    '<p><a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a>' + (c.class === 10 ? ' · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a>' : '') + '</p>' }));
+  add(cBase, '0.9', cDate, 'class-' + c.class);
+  if (c.class === 10) c10.push('<li><a href="' + cBase + '">' + esc(cName) + '</a></li>');
+  (classes[c.class] = classes[c.class] || []).push({ c, cBase, cName, nCh: chs.length, nQ: cQ, nSol: cSol, date: cDate, link: '<li><a href="' + cBase + '">' + esc(cName) + '</a> (' + chs.length + ' chapters, ' + cQ + ' questions' + (cSol ? ', ' + cSol + ' with solutions' : '') + ')</li>' });
+}
+// Class hubs (/class-N/): every subject of a class on one page, so each subject page is two clicks from the home page.
+const learnList = [];
+for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
+  const list = classes[k], url = '/class-' + k + '/', cm = META.classMeta(k, list.length, list.reduce((n, x) => n + x.nQ, 0)), d = LM.newest(list.map(x => x.date));
+  const nm = k === 19 ? 'ADRE' : 'Class ' + k;
+  out(url, page({ title: uniq(seenTitle, cm.title, '[hub]', url), desc: uniq(seenDesc, cm.desc, '(hub)', url), url, ld: crumbs([['Orbit', '/'], [nm, url]]),
+    body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(k === 9 || k === 10 ? 'SEBA ' + nm : nm) + ': subjects and chapters</h1><ul>' + list.map(x => x.link).join('') + '</ul>' +
+      (k === 10 ? '<p><a href="/seba-class-10-notes/">SEBA Class 10 notes in English and Assamese</a></p>' : '') + '<a class="cta" href="/">Open Orbit</a>' }));
+  add(url, '0.9', d, 'class-' + k);
+  learnList.push('<h2><a href="' + url + '">' + esc(nm) + '</a></h2><ul>' + list.map(x => x.link).join('') + '</ul>');
 }
 // Hub page for the broad queries ("SEBA Class 10 notes"): original intro text + every Class 10 note in both languages + links to the Class 10 course pages.
 {
@@ -89,7 +150,7 @@ for (const c of Q.courses) {
     '<li>Chapter ' + n.no + ': ' + esc(n.title) + ' — <a href="' + (noteUrl[n.id] || '/notes/' + n.id + '.html') + '">English</a> · <a lang="as" href="/notes/' + n.id + '-as.html">অসমীয়া (' + esc(n.as.title.split(' (')[0]) + ')</a></li>').join('') + '</ul>').join('');
   if (n10.length) {
     out(url, page({
-      title: 'SEBA Class 10 Notes: Science, Maths and Social Science (English and Assamese) | Orbit AI Tutor',
+      title: 'SEBA Class 10 Notes | দশম শ্ৰেণীৰ নোট – Science, Maths',
       desc: 'Free SEBA HSLC Class 10 chapter notes with a short summary and key points, in English and Assamese. Science, Mathematics and Social Science. No login needed.',
       url, ld: crumbs([['Orbit', '/'], ['SEBA Class 10 notes', url]]),
       body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>SEBA Class 10 notes (HSLC)</h1>' +
@@ -97,22 +158,22 @@ for (const c of Q.courses) {
         sections + (c10.length ? '<h2>Chapter-wise questions</h2><ul>' + c10.join('') + '</ul>' : '') +
         '<p>All notes are free and need no login. For AI answers and whiteboard videos, sign in with Google in the app.</p><a class="cta" href="/">Open Orbit</a>'
     }));
-    sm.push({ loc: url, pr: '0.9' });
+    add(url, '0.9', LM.lastmodOf(['freenotes.js']));
   }
 }
 // Info pages: About, FAQ, Privacy, Terms, Contact (static, no JS). Linked from the small footer on the home screen and from every generated page.
 {
-  const UPDATED = '27 November 2026';
+  const UPDATED = '27 November 2026', UPDATED_ISO = '2026-11-27';   // the legal pages carry this date as text, so it is also their real lastmod
   const WA = '919350633795';   // same WhatsApp number the app already uses for "Request a video"; change it here to change the Contact page
   const waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Orbit AI Tutor: ');
   const nav = name => '<nav><a href="/">Orbit</a> › ' + name + '</nav>';
   const cta = '<a class="cta" href="/">Open Orbit</a>';
-  const info = (url, title, desc, name, body, pr, extraLd) => {
+  const info = (url, title, desc, name, body, pr, extraLd, lm) => {
     out(url, page({ title, desc, url, ld: [crumbs([['Orbit', '/'], [name, url]])].concat(extraLd || []), body: nav(name) + body }));
-    sm.push({ loc: url, pr });
+    add(url, pr, lm);
   };
 
-  info('/about/', 'About Orbit AI Tutor – Free Study Helper for School Students in Assam',
+  info('/about/', 'About Orbit AI Tutor – Free Study Helper, Assam',
     'Orbit AI Tutor is a free study helper for school students in Assam: chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper.', 'About',
     '<h1>About Orbit AI Tutor</h1>' +
     '<p>Orbit AI Tutor is a free study helper for school students in Assam. It lists the textbook questions chapter by chapter and gives short, textbook-style answers with an AI study helper, so a student can understand a lesson and revise it at home.</p>' +
@@ -138,7 +199,7 @@ for (const c of Q.courses) {
     ['I found a mistake, or I want a new chapter. What should I do?', 'Please send us a message on the Contact page (/contact/) with the class, subject, chapter and question number. We read every message.']
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
-  info('/faq/', 'FAQ – Orbit AI Tutor: Free Study Helper for Students in Assam',
+  info('/faq/', 'FAQ – Orbit AI Tutor: Free Study Helper, Assam',
     'Answers to common questions about Orbit AI Tutor: is it free, which classes and subjects it has, login, AI answers, Kid mode, Mentor and your child’s data.', 'FAQ',
     '<h1>Frequently asked questions</h1>' + FAQ.map(f => '<h2>' + esc(f[0]) + '</h2><p>' + esc(f[1]) + '</p>').join('') +
     '<p>Still have a question? <a href="/contact/">Contact us</a>.</p>' + cta, '0.6', [faqLd]);
@@ -163,7 +224,7 @@ for (const c of Q.courses) {
     '<h2>Children</h2><p>Kid mode is meant to be set up and watched by a parent. A parent can disconnect at any time from the app (“Sab parent hatao”). A parent can also ask us to delete a child’s data.</p>' +
     '<h2>Your choices</h2><ul><li>Turn the microphone or notifications off any time in your browser or phone settings.</li><li>Sign out from the app.</li><li>Ask us to delete your account data, or to show what we hold, on the <a href="/contact/">Contact</a> page.</li></ul>' +
     '<h2>Changes</h2><p>If this policy changes, we will update the date at the top.</p>' +
-    '<p>Questions about privacy? <a href="/contact/">Contact us</a>.</p>', '0.3');
+    '<p>Questions about privacy? <a href="/contact/">Contact us</a>.</p>', '0.3', null, UPDATED_ISO);
 
   info('/terms/', 'Terms of Use – Orbit AI Tutor',
     'The simple rules for using Orbit AI Tutor: free use for learning, AI answers can be wrong, respect other users, and how we may change the service.', 'Terms',
@@ -176,10 +237,10 @@ for (const c of Q.courses) {
     '<h2>Paid video lessons</h2><ul><li>Most of Orbit is free. Some video lessons are paid.</li><li>One payment unlocks all paid videos for the number of days shown in the payment window, before you pay. The price shown there is the price you pay.</li><li>It is a one-time payment. It does not renew by itself, so there is nothing to cancel. Your access simply ends on the end date. If you pay again before then, the new days are added after the days you still have.</li><li>Payments are handled by Razorpay. Orbit never sees or stores your card, UPI or bank details.</li><li>The paid videos are for the student who paid, on their own account. Please do not share your account or copy the videos.</li><li>If a payment fails, is taken twice, or the videos do not unlock, see the <a href="/refund/">Refunds</a> page.</li></ul>' +
     '<h2>Changes to the service</h2><p>Orbit is provided “as is”. We may change, pause or stop any part of Orbit, and we may limit use to keep it available for everyone. To the extent the law allows, we are not responsible for loss caused by using Orbit.</p>' +
     '<h2>Privacy</h2><p>How we handle your data is explained on the <a href="/privacy/">Privacy</a> page.</p>' +
-    '<p>Questions? <a href="/contact/">Contact us</a>.</p>', '0.3');
+    '<p>Questions? <a href="/contact/">Contact us</a>.</p>', '0.3', null, UPDATED_ISO);
 
   info('/refund/', 'Refund and Cancellation Policy – Orbit AI Tutor',
-    'How payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor: one-time payment, no auto-renewal, failed or double payments, and how long a refund takes.', 'Refunds',
+    'How payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor: one-time payment, no auto-renewal, failed or double payments.', 'Refunds',
     '<h1>Refund and Cancellation Policy</h1><p>Last updated: ' + UPDATED + '</p>' +
     '<p>This page explains how payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor. Most of Orbit is free and never needs a payment.</p>' +
     '<h2>What you pay for</h2><p>A payment unlocks all paid videos for the number of days shown in the payment window, before you pay. It is a one-time payment made through Razorpay. It is not a subscription and it never renews by itself.</p>' +
@@ -188,7 +249,7 @@ for (const c of Q.courses) {
     '<h2>Failed or double payments</h2><ul><li>If a payment fails and the money was deducted, it is normally returned to you automatically by your bank or by Razorpay.</li><li>If you paid twice for the same thing by mistake, we refund the extra payment.</li></ul>' +
     '<h2>Other refunds</h2><p>Paid lessons are available as soon as the payment is confirmed, so we do not refund a payment that worked properly and unlocked the videos, unless the videos cannot be played because of a problem on our side that we could not fix. <a href="/contact/">Contact us</a> and we will look at your case.</p>' +
     '<h2>How a refund is paid</h2><p>An approved refund goes back to the same payment method you used (UPI, card or bank). It usually reaches you within 5 to 7 working days after it is approved, depending on your bank. When a payment is refunded in full, the days that payment unlocked end.</p>' +
-    '<p>Questions? <a href="/contact/">Contact us</a>. Please do not send passwords or one-time codes.</p>', '0.3');
+    '<p>Questions? <a href="/contact/">Contact us</a>. Please do not send passwords or one-time codes.</p>', '0.3', null, UPDATED_ISO);
 
   info('/contact/', 'Contact Orbit AI Tutor',
     'Contact Orbit AI Tutor for questions, feedback, mistakes in a chapter, new chapter requests, or to ask for your data to be deleted.', 'Contact',
@@ -198,9 +259,19 @@ for (const c of Q.courses) {
     '<p>Please do not send passwords or one-time codes.</p>' +
     '<p>You can also read the <a href="/faq/">FAQ</a> and the <a href="/privacy/">Privacy</a> page.</p>', '0.4');
 }
-out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1><ul>' + hub.join('') + '</ul>' }));
-const day = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(PUB, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm.map(u => '  <url><loc>' + SITE + u.loc + '</loc><lastmod>' + day + '</lastmod><priority>' + u.pr + '</priority></url>').join('\n') + '\n</urlset>\n');
+out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1>' + learnList.join('') }));
+add('/', '1.0', LM.gitDate('public/index.html'));
+add('/learn/', '0.9', LM.newest(Object.values(classes).flat().map(x => x.date)));
+add('/notes/', '0.7', LM.gitDate('freenotes.js'));
+// Sitemaps: sitemap.xml is an index; one file for the general pages and one per class, so Search Console shows indexing per class.
+// lastmod is the real last-change date of the page's source files (git); when it is not known the tag is left out.
+const xml = (tag, rows) => '<?xml version="1.0" encoding="UTF-8"?>\n<' + tag + ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows.join('\n') + '\n</' + tag + '>\n';
+const groups = {};
+for (const u of sm) (groups[u.grp] = groups[u.grp] || []).push(u);
+for (const f of fs.readdirSync(PUB)) if (/^sitemap-.*\.xml$/.test(f)) fs.unlinkSync(path.join(PUB, f));   // drop files of classes that no longer exist
+const gnames = Object.keys(groups).sort((x, y) => x === 'main' ? -1 : y === 'main' ? 1 : x.localeCompare(y, 'en', { numeric: true }));
+for (const g of gnames) fs.writeFileSync(path.join(PUB, 'sitemap-' + g + '.xml'), xml('urlset', groups[g].map(u => '  <url><loc>' + SITE + u.loc + '</loc>' + (u.lm ? '<lastmod>' + u.lm + '</lastmod>' : '') + '<priority>' + u.pr + '</priority></url>')));
+fs.writeFileSync(path.join(PUB, 'sitemap.xml'), xml('sitemapindex', gnames.map(g => { const d = LM.newest(groups[g].map(u => u.lm)); return '  <sitemap><loc>' + SITE + '/sitemap-' + g + '.xml</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</sitemap>'; })));
 if (AD.enabled(ADS)) fs.writeFileSync(path.join(PUB, 'ads.txt'), AD.adsTxt(ADS)); else try { fs.unlinkSync(path.join(PUB, 'ads.txt')); } catch (e) {}
 fs.writeFileSync(path.join(PUB, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
-console.log('SEO pages: ' + made + ' chapter pages (' + thin + ' noindex as thin), ' + sm.length + ' URLs in sitemap, base ' + SITE);
+console.log('SEO pages: ' + made + ' chapter pages (' + thin + ' noindex as thin, ' + withSol + ' with ready-made solutions = ' + solQ + ' solved questions), ' + sm.length + ' URLs in sitemap, base ' + SITE);
