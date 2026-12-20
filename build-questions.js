@@ -7,7 +7,7 @@ w('questions.json', require('./questions-public'));
 // Esperto (live voice tutor) learns the chapter list and exercise questions of every Class 7 and Class 10 course from the same public data.
 fs.writeFileSync(path.join(__dirname, 'public', 'esperto-syllabus.js'), 'window.ESPERTO_SYLLABUS=' + JSON.stringify(require('./esperto-syllabus-core').buildSyllabus(require('./questions-public').courses, ['7', '10'])) + ';\n');
 w('videos.json', require('./videos').map(({ id, course, chapter, title, free }) => ({ id, course: course || 'c10-science', chapter, title, free: !!free })));
-w('publicvideos.json', require('./publicvideos').map(({ id, cls, title, desc, file }) => ({ id, cls, title, desc, file })));
+w('publicvideos.json', require('./publicvideos').map(({ id, cls, org, med, title, desc, file }) => Object.assign({ id, cls }, org ? { org } : {}, med ? { med } : {}, { title, desc, file })));
 
 // Free notes (no login): JSON for the app + static pages for Google, in English and Assamese (/notes/<id>.html and /notes/<id>-as.html).
 // sitemap.xml and robots.txt are written by build-seo.js, which also points a note page to its chapter page (canonical) when one exists.

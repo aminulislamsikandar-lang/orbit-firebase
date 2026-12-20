@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – চোঙাৰ বক্ৰপৃষ্ঠৰ কালি (3D)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="চোঙাৰ বক্ৰপৃষ্ঠৰ কালিৰ 3D এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',GY='#8a96a3';
+const S=11,R=7,HH=10,G=430,OX=420,TP=Math.PI*2;
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const Pt=(x,y,z)=>[OX+(x+.45*y)*S,G-(z+.3*y)*S];
+function poly(pts,fill,stroke,lw,al){g.globalAlpha=al==null?1:al;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1;g.stroke()}g.globalAlpha=1}
+function strip(th){const L=R*th;if(L<=0)return;const D=TP/16*R;for(let s=0;s<16;s++){const x0=s*D,x1=Math.min(L,(s+1)*D);if(x1<=x0)break;const idx=15-s,col=idx===0?'#FC6255':idx%2?'#83C167':'#5da147';
+ poly([Pt(x0,0,0),Pt(x1,0,0),Pt(x1,HH,0),Pt(x0,HH,0)],col,col,.8,.85)}}
+function cyl(th,al){g.save();g.globalAlpha=al;const xc=R*th,zc=R,N=48,Q=[];
+ for(let i=0;i<N;i++){const m0=i/N*TP,m1=(i+1)/N*TP,mm=(m0+m1)/2,f=mm+th,vis=-.45*Math.sin(f)-.3*Math.cos(f);if(vis<=0)continue;
+  const f0=m0+th,f1=m1+th,a=Pt(xc-R*Math.sin(f0),0,zc-R*Math.cos(f0)),b=Pt(xc-R*Math.sin(f1),0,zc-R*Math.cos(f1)),c=Pt(xc-R*Math.sin(f1),HH,zc-R*Math.cos(f1)),d=Pt(xc-R*Math.sin(f0),HH,zc-R*Math.cos(f0));
+  Q.push({v:[a,b,c,d],vis,band:Math.floor(mm/(TP/16))%2,mark:mm<TP/16})}
+ Q.forEach(q=>{const br=.55+.45*Math.min(1,q.vis*1.7),c=q.mark?[252,98,85]:q.band?[88,196,221]:[50,130,165],s='rgb('+Math.round(c[0]*br)+','+Math.round(c[1]*br)+','+Math.round(c[2]*br)+')';poly(q.v,s,s,.8)});
+ const rim=[];for(let i=0;i<N;i++){const f=i/N*TP;rim.push(Pt(xc-R*Math.sin(f),0,zc-R*Math.cos(f)))}
+ poly(rim,'rgba(30,75,95,.96)','#58C4DD',2);const cc=Pt(xc,0,zc);
+ for(let j=0;j<8;j++){const f=th+j*TP/8,q=Pt(xc-R*Math.sin(f),0,zc-R*Math.cos(f));ln(cc[0],cc[1],q[0],q[1],j===0?RD:'rgba(255,255,255,.35)',j===0?4:1.5)}
+ g.fillStyle='#fff';g.beginPath();g.arc(cc[0],cc[1],4,0,7);g.fill();g.restore()}
+const caps=[[0,"চোঙাৰ বক্ৰপৃষ্ঠৰ কালি কিমান? আজি চোঙাটোক গড়াই গড়াই চাম!"],[4.4,"প্ৰশ্ন: এটা চোঙাৰ ব্যাসাৰ্ধ r = 7 cm আৰু উচ্চতা h = 10 cm। ইয়াৰ বক্ৰপৃষ্ঠৰ কালি উলিওৱা।"],[5.5,"এইটো আমাৰ 3D চোঙা। ইয়াৰ ব্যাসাৰ্ধ 7 cm আৰু উচ্চতা 10 cm।"],[11,"চোঙাৰ গাত এখন কাগজ মেৰিয়াই থৈছোঁ বুলি ভাবা। ৰঙা ৰেখাডাল তাৰ আৰম্ভণি।"],[14.5,"এতিয়া চোঙাটোক মাটিত গড়াই যাওঁ। কাগজখন মাটিত বিছাই যাব।"],[20,"ৰঙা ৰেখাডাল আকৌ মাটি পাবলৈ ওলাইছে। প্ৰায় এপাক!"],[24.5,"ঠিক এপাক ঘূৰিল! মাটিত এখন সম্পূৰ্ণ আয়ত পালোঁ।"],[26,"আয়তৰ দৈৰ্ঘ্য হৈছে চোঙাৰ ভূমিৰ পৰিধি, অৰ্থাৎ 2πr।"],[29,"আৰু আয়তৰ প্ৰস্থ হৈছে চোঙাৰ উচ্চতা h।"],[31,"গতিকে বক্ৰপৃষ্ঠৰ কালি = আয়তৰ কালি = 2πr × h।"],[34,"মান বহুৱাওঁ: পৰিধি 2πr = 2 × 22/7 × 7 = 44 cm।"],[37,"কালি = 44 × 10।"],[39,"অৰ্থাৎ 440 বৰ্গ চেণ্টিমিটাৰ।"],[41,"বাহ! বক্ৰপৃষ্ঠৰ কালি 440 cm²।"],[45.2,"মনত ৰাখিবা: চোঙাৰ বক্ৰপৃষ্ঠৰ কালি = পৰিধি × উচ্চতা = 2πrh!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+const th=TP*ss(p(t,14.5,24.5));
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);g.save();g.globalAlpha=a;const k=eo(p(t,.3,1.6));
+ g.fillStyle=BL;g.fillRect(380,420-90*k,200,90*k);g.fillStyle='#2f7f98';g.beginPath();g.ellipse(480,420-90*k,100,26,0,0,7);g.fill();g.fillStyle=BL;g.beginPath();g.ellipse(480,420,100,26,0,0,Math.PI);g.fill();g.restore();
+ tx('চোঙাৰ বক্ৰপৃষ্ঠৰ কালি',W/2,140,44,'#fff','center',a);tx('গড়াই গড়াই বিচাৰোঁ আহা!',W/2,190,30,BL,'center',a);tx('দশম শ্ৰেণী  •  পৃষ্ঠতলৰ কালি আৰু আয়তন',W/2,230,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('r = 7 cm ,  h = 10 cm',30,80,24,BL,'left',qa);tx('বক্ৰপৃষ্ঠ = ?',30,122,28,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// ground
+const ga=eo(p(t,5,6.5));ln(Pt(-2,0,0)[0],G,Pt(46,0,0)[0],G,'#fff',2,ga);ln(Pt(-2,HH,0)[0]+0,Pt(-2,HH,0)[1],Pt(46,HH,0)[0],Pt(46,HH,0)[1],'#2a4a58',1,ga);
+strip(th);
+if(t>=24.5){const oa=eo(p(t,24.5,25.5));g.shadowColor=YE;g.shadowBlur=12;poly([Pt(0,0,0),Pt(TP*R,0,0),Pt(TP*R,HH,0),Pt(0,HH,0)],null,YE,3,oa);g.shadowBlur=0}
+cyl(th,eo(p(t,5.2,7)));
+// r and h labels (S1)
+const la=eo(p(t,8,9))*(1-p(t,13,14));
+if(la>0){const cc=Pt(0,0,R);ln(cc[0],cc[1],cc[0]+R*S,cc[1],GR,3,la);tx('7 cm',cc[0]+R*S/2,cc[1]-10,20,GR,'center',la);const b=Pt(0,HH,R);ln(cc[0],cc[1],b[0],b[1],YE,3,la,[7,6]);tx('10 cm',(cc[0]+b[0])/2-8,(cc[1]+b[1])/2-12,20,YE,'right',la)}
+// brackets
+if(t>=26){const ba=eo(p(t,26,27)),y=G+30,x0=Pt(0,0,0)[0],x1=Pt(TP*R,0,0)[0];ln(x0,y,x1,y,YE,2,ba);ln(x0,y-7,x0,y+7,YE,2,ba);ln(x1,y-7,x1,y+7,YE,2,ba);tx(t<34?'2πr':'2πr = 44 cm',(x0+x1)/2,y+28,24,YE,'center',ba)}
+if(t>=29){const ha=eo(p(t,29,30)),a=Pt(0,0,0),b=Pt(0,HH,0);ln(a[0]-14,a[1],b[0]-14,b[1],OR_(),2,ha);tx('h',a[0]-26,(a[1]+b[1])/2+6,24,OR_(),'right',ha)}
+function OR_(){return '#FF862F'}
+// panels
+panel(t,5.5,10.9,a=>{tx('চোঙা',30,210,28,'#fff','left',a);tx('r = 7 cm',30,262,28,GR,'left',a*eo(p(t,8,8.6)));tx('h = 10 cm',30,312,28,YE,'left',a*eo(p(t,8.8,9.4)))});
+panel(t,11,14.4,a=>{tx('গাত কাগজ',30,210,28,'#fff','left',a);tx('ৰঙা ৰেখা = আৰম্ভণি',30,258,22,RD,'left',a)});
+panel(t,14.5,25.9,a=>{tx('গড়াই আছোঁ',30,210,28,'#fff','left',a);tx('ঘূৰণ: '+Math.round(th/TP*100)+'%',30,265,28,BL,'left',a);tx('দূৰত্ব: '+(R*th*22/7*0+R*th).toFixed(1)+' cm',30,315,26,GR,'left',a);if(t>=24.6)tx('এপাক  =  44 cm',30,370,28,YE,'left',a)});
+panel(t,26,33.9,a=>{tx('আয়তৰ দৈৰ্ঘ্য = 2πr',30,215,24,YE,'left',a*eo(p(t,26,26.6)));tx('আয়তৰ প্ৰস্থ = h',30,262,24,'#FF862F','left',a*eo(p(t,29,29.6)));tx('বক্ৰপৃষ্ঠ = 2πrh',30,330,30,'#fff','left',a*eo(p(t,31,31.6)))});
+panel(t,34,44.9,a=>{tx('বক্ৰপৃষ্ঠ = 2πrh',30,210,24,'#fff','left',a);tx('2πr = 2 × 22/7 × 7 = 44',30,260,20,BL,'left',a*eo(p(t,34.3,34.9)));tx('কালি = 44 × 10',30,312,28,GR,'left',a*eo(p(t,37,37.6)));tx('= 440 cm²',30,364,34,YE,'left',a*eo(p(t,39,39.6)))});
+if(t>=41){const k=eb(p(t,41,41.7));g.save();g.translate(640,70);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-150,-32,300,64,14);g.fill();g.stroke();tx('কালি = 440 cm²',0,10,28,YE,'center');g.restore();
+ const pr=eo(p(t,41,43)),fa=1-p(t,42.2,44),cols=[BL,GR,YE,RD,'#fff'],c0=Pt(TP*R/2,HH/2,0);
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(c0[0]+Math.cos(ang)*sp*pr*2.4,c0[1]+Math.sin(ang)*sp*pr*1.2,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('বক্ৰপৃষ্ঠৰ কালি',30,225,30,BL,'left',a);tx('=  2πrh',30,280,34,YE,'left',a*eo(p(t,46,46.8)));tx('পৰিধি × উচ্চতা',30,330,24,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

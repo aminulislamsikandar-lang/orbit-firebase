@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী বিজ্ঞান – অৱতল দাপোণৰ প্ৰতিবিম্ব</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="অৱতল দাপোণৰ ৰশ্মি চিত্ৰৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3';
+const AY=300,CX=600,FX=750,PX=900,R=300,OH=50;
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+const xm=y=>CX+Math.sqrt(R*R-(y-AY)*(y-AY));
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function poly(pts,pr,col){if(pr<=0)return;let tot=0;const L=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d}
+ let rem=tot*pr,ex=pts[0][0],ey=pts[0][1];g.shadowColor=col;g.shadowBlur=14;g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);
+ for(let i=1;i<pts.length;i++){const d=L[i-1];if(rem>=d){g.lineTo(pts[i][0],pts[i][1]);rem-=d;ex=pts[i][0];ey=pts[i][1]}else{const q=rem/d;ex=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*q;ey=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*q;g.lineTo(ex,ey);break}}
+ g.stroke();if(pr<1){g.fillStyle='#fff';g.beginPath();g.arc(ex,ey,5,0,7);g.fill()}g.shadowBlur=0}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(x,y,(r||7)*s,0,7);g.fill();g.shadowBlur=0}
+function arrow(x,y0,y1,col,k){const y=y0+(y1-y0)*k;ln(x,y0,x,y,col,5);const d=y1>y0?1:-1;if(k>.05){g.fillStyle=col;g.beginPath();g.moveTo(x,y+d*2);g.lineTo(x-9,y-d*14);g.lineTo(x+9,y-d*14);g.closePath();g.fill()}}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const caps=[[0,"দাপোণৰ আগত ৰখা বস্তুৰ প্ৰতিবিম্ব ক’ত পৰে? আজি ৰশ্মিৰ সৈতে খেলি চাওঁ!"],[4.4,"প্ৰশ্ন: অৱতল দাপোণৰ ফোকাছ দূৰত্ব 15 cm। দাপোণৰ পৰা 30 cm দূৰত্বত এটা বস্তু ৰখা হ’ল। প্ৰতিবিম্ব ক’ত হ’ব?"],[6,"এইয়া মুখ্য অক্ষ আৰু অৱতল দাপোণ। দাপোণৰ মধ্যবিন্দুক মেৰু P বোলে।"],[8.5,"ফোকাছ F, দাপোণৰ পৰা 15 cm দূৰত্বত।"],[9.5,"আৰু বক্ৰতা কেন্দ্ৰ C, যি 2f = 30 cm দূৰত্বত আছে।"],[11,"বস্তুটো 30 cm দূৰত্বত, অৰ্থাৎ ঠিক C ত ৰখা হৈছে।"],[16,"প্ৰথম ৰশ্মি: অক্ষৰ সমান্তৰালকৈ অহা ৰশ্মি প্ৰতিফলনৰ পাছত F ৰ মাজেদি যায়।"],[22,"দ্বিতীয় ৰশ্মি: F ৰ মাজেদি অহা ৰশ্মি প্ৰতিফলনৰ পাছত অক্ষৰ সমান্তৰালকৈ যায়।"],[28,"দুয়োডাল ৰশ্মি C ৰ ঠিক তলত লগ লাগিছে। তাতেই প্ৰতিবিম্ব হ’ল!"],[30,"প্ৰতিবিম্বটো ওলটা, বাস্তৱ আৰু বস্তুৰ সমান আকাৰৰ।"],[33.5,"এতিয়া দাপোণ সূত্ৰেৰে পৰীক্ষা কৰোঁ। সূত্ৰ: 1/v + 1/u = 1/f।"],[35,"চিহ্ন নিয়ম অনুসৰি u = −30 আৰু f = −15, কাৰণ অৱতল দাপোণৰ f ঋণাত্মক।"],[37,"1/v = −1/15 + 1/30 = −1/30, গতিকে v = −30 cm।"],[40.5,"বিবৰ্ধন m = −v/u = −1। ঋণাত্মক মানে ওলটা, আৰু 1 মানে সমান আকাৰ।"],[42,"বাহ! প্ৰতিবিম্ব C ত পৰিছে। বাস্তৱ, ওলটা আৰু সমান আকাৰৰ।"],[45.2,"মনত ৰাখিবা: বস্তু C ত থাকিলে প্ৰতিবিম্বও C তে পৰে!"]];
+const T1=[CX,AY-OH],M1=[xm(AY-OH),AY-OH],M2=[xm(AY+OH),AY+OH],I=[CX,AY+OH];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);
+ const sw=eo(p(t,.4,2.4)),th=.41*sw;g.globalAlpha=a;g.strokeStyle=BL;g.lineWidth=5;g.beginPath();g.arc(560,330,150,-th,th);g.stroke();g.globalAlpha=1;
+ ln(300,330,300+330*sw,330,'#fff',2,a);ln(300,330,300+260*sw,300-0*sw+(-60)*0,YE,0,a);
+ tx('আলোক  –  প্ৰতিফলন',W/2,190,46,'#fff','center',a);tx('অৱতল দাপোণৰ প্ৰতিবিম্ব',W/2,242,32,BL,'center',a);tx('দশম শ্ৰেণী  •  বিজ্ঞান',W/2,284,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('f = 15 cm',30,78,26,BL,'left',qa);tx('u = 30 cm',30,114,26,GR,'left',qa);tx('v = ?',200,96,30,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// axis
+const ap=eo(p(t,5,6.5));ln(370,AY,370+560*ap,AY,'#fff',2);
+// mirror
+const mp=eo(p(t,6,8)),th=Math.asin(120/R);if(mp>0){g.shadowColor=BL;g.shadowBlur=14;g.strokeStyle=BL;g.lineWidth=5;g.beginPath();g.arc(CX,AY,R,-th*mp,th*mp);g.stroke();g.shadowBlur=0;
+ for(let i=-6;i<=6;i++){if(Math.abs(i)/6>mp)continue;const a=i/6*th,x1=CX+R*Math.cos(a),y1=AY+R*Math.sin(a);ln(x1,y1,x1+11,y1+8,BL,2,.6*mp)}}
+tx('P',PX+16,AY+22,20,'#fff','left',eo(p(t,7,8)));
+// F and C
+const fk=eb(p(t,8.5,9)),ck=eb(p(t,9.5,10));dot(FX,AY,YE,fk);tx('F',FX,AY+28,22,YE,'center',eo(p(t,8.5,9.1)));dot(CX,AY,RD,ck);tx('C',CX-12,AY+28,22,RD,'right',eo(p(t,9.5,10.1)));
+// object
+if(t>=11){const k=eo(p(t,11,12.2));arrow(CX,AY,AY-OH,GR,k);tx('বস্তু',CX-14,AY-OH+8,20,GR,'right',eo(p(t,12,12.8)))}
+// rays
+poly([T1,M1,I],eo(p(t,16,20.2)),YE);
+poly([T1,M2,I],eo(p(t,22,26.2)),OR);
+// image
+if(t>=28){const k=eo(p(t,28,29.6));arrow(CX,AY,AY+OH,RD,k);tx('প্ৰতিবিম্ব',CX-14,AY+OH+4,20,RD,'right',eo(p(t,29,29.8)));
+ for(let i=0;i<2;i++){const q=t-28-i*.5;if(q>0&&q<1.6){const ph=q/1.6;g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(I[0],I[1],8+ph*42,0,7);g.stroke();g.globalAlpha=1}}}
+// panels
+panel(t,5,10.9,a=>{tx('অৱতল দাপোণ',30,210,26,'#fff','left',a);tx('F : f = 15 cm',30,265,26,YE,'left',a*eo(p(t,8.5,9.1)));tx('C : 2f = 30 cm',30,315,26,RD,'left',a*eo(p(t,9.5,10.1)))});
+panel(t,11,15.9,a=>{tx('বস্তু ঠিক C ত',30,210,28,GR,'left',a);tx('u = 30 cm',30,265,28,'#fff','left',a*eo(p(t,12,12.6)))});
+panel(t,16,21.9,a=>{tx('ৰশ্মি ১',30,210,28,YE,'left',a);tx('অক্ষৰ সমান্তৰাল',30,262,23,'#fff','left',a);tx('⟶  F ৰ মাজেদি',30,306,23,YE,'left',a*eo(p(t,18.3,18.9)))});
+panel(t,22,27.9,a=>{tx('ৰশ্মি ২',30,210,28,OR,'left',a);tx('F ৰ মাজেদি',30,262,23,'#fff','left',a);tx('⟶  অক্ষৰ সমান্তৰাল',30,306,23,OR,'left',a*eo(p(t,24.3,24.9)))});
+panel(t,28,33.4,a=>{tx('প্ৰতিবিম্ব',30,210,28,RD,'left',a);tx('বাস্তৱ',30,262,26,'#fff','left',a*eo(p(t,30,30.6)));tx('ওলটা',30,306,26,'#fff','left',a*eo(p(t,30.8,31.4)));tx('সমান আকাৰ',30,350,26,'#fff','left',a*eo(p(t,31.6,32.2)))});
+panel(t,33.5,44.9,a=>{tx('দাপোণ সূত্ৰ',30,208,24,'#fff','left',a);tx('1/v + 1/u = 1/f',30,246,20,GY,'left',a);
+ tx('1/v = 1/(−15) − 1/(−30)',30,292,20,BL,'left',a*eo(p(t,35,35.6)));tx('1/v = −1/30',30,334,26,GR,'left',a*eo(p(t,37,37.6)));tx('v = −30 cm',30,384,32,YE,'left',a*eo(p(t,38,38.6)));tx('m = −v/u = −1',30,434,26,OR,'left',a*eo(p(t,40.5,41.1)))});
+if(t>=42){const k=eb(p(t,42,42.7));g.save();g.translate(660,78);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-190,-34,380,68,14);g.fill();g.stroke();tx('বাস্তৱ • ওলটা • সমান আকাৰ',0,9,25,YE,'center');g.restore();
+ const pr=eo(p(t,42,44)),fa=1-p(t,43.2,45),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(I[0]+Math.cos(ang)*sp*pr*2,I[1]+Math.sin(ang)*sp*pr*2,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('বস্তু C ত থাকিলে',30,225,30,BL,'left',a);tx('প্ৰতিবিম্বও C তে',30,280,30,YE,'left',a*eo(p(t,46,46.8)));tx('বাস্তৱ, ওলটা, সমান',30,330,24,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

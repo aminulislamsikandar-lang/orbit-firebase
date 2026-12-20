@@ -1479,7 +1479,7 @@ fetch('/videos.json').then(r=>r.ok?r.json():[]).then(v=>{STATIC_V=v;mergeV()}).c
 let PVS=[];
 fetch('/publicvideos.json').then(r=>r.ok?r.json():[]).then(v=>{PVS=Array.isArray(v)?v:[];if(VIEW==='pubvideo'&&DATA)draw()}).catch(()=>{});
 function pvHTML(){
- const by={};PVS.filter(v=>!COURSE||COURSE.own||v.cls===COURSE.cls).forEach(v=>{(by[v.cls]=by[v.cls]||[]).push(v)});
+ const by={};PVS.filter(v=>!COURSE||COURSE.own||(v.cls===COURSE.cls&&(!v.org||v.org===COURSE.org)&&(!v.med||v.med===COURSE.med))).forEach(v=>{(by[v.cls]=by[v.cls]||[]).push(v)});
  const cl=Object.keys(by).map(Number).sort((a,b)=>a-b);
  if(lowData())return head1('Public Videos')+`<p class="mut">${esc(L4(M_LOWDATA))}</p>`;
  return head1('Public Videos')+`<div class="mut">Sabke liye free videos. Play dabao, video poori screen par khulega.</div>`+

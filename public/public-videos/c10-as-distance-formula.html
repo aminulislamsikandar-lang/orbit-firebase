@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী অধ্যায় ৭ – দূৰত্ব সূত্ৰ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="দূৰত্ব সূত্ৰৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',GY='#8a96a3',ox=440,oy=440,u=40;
+const X=x=>ox+x*u,Y=y=>oy-y*u,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function glowLine(x1,y1,x2,y2,pr,col,w){if(pr<=0)return;const ex=x1+(x2-x1)*pr,ey=y1+(y2-y1)*pr;g.shadowColor=col;g.shadowBlur=16;ln(X(x1),Y(y1),X(ex),Y(ey),col,w||5);if(pr<1){g.fillStyle='#fff';g.beginPath();g.arc(X(ex),Y(ey),6,0,7);g.fill()}g.shadowBlur=0}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),(r||8)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function sq(P,Q,n,k,col,a){if(k<=0)return;const v=[[P[0],P[1]],[Q[0],Q[1]],[Q[0]+n[0]*k,Q[1]+n[1]*k],[P[0]+n[0]*k,P[1]+n[1]*k]];g.beginPath();v.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();g.globalAlpha=a*.32;g.fillStyle=col;g.fill();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=2.5;g.stroke();g.globalAlpha=1}
+const caps=[[0,"দুটা বিন্দুৰ মাজৰ দূৰত্ব কেনেকৈ জুখিবা? আজি চাম এটা অদ্ভুত কৌশল!"],[4.4,"প্ৰশ্ন: A(2, 3) আৰু B(6, 6) বিন্দু দুটাৰ মাজৰ দূৰত্ব উলিওৱা।"],[5,"এইয়া স্থানাংক সমতল। ইয়াত বিন্দু দুটা বহুৱাওঁ।"],[9.5,"প্ৰথমে A(2, 3) বিন্দু। তাৰ পাছত B(6, 6) বিন্দু।"],[12.5,"এই দুটা বিন্দু সংযোগ কৰিলে AB ৰেখাডাল পাওঁ। কিন্তু ইয়াৰ দৈৰ্ঘ্য কেনেকৈ জুখিম?"],[15,"এটা বুদ্ধি! A ৰ পৰা আনুভূমিকভাৱে আৰু B ৰ পৰা উলম্বভাৱে ৰেখা টানি এটা সমকোণী ত্ৰিভুজ বনাওঁ।"],[18.6,"ভূমি 6 − 2 = 4 একক, উচ্চতা 6 − 3 = 3 একক। C ত সমকোণ!"],[22,"এতিয়া ত্ৰিভুজটোৰ প্ৰতিটো বাহুৰ ওপৰত এটাকৈ বৰ্গ আঁকোঁ।"],[22.6,"ভূমিৰ ওপৰত বৰ্গ: 4 × 4 = 16 বৰ্গ একক।"],[25,"উচ্চতাৰ ওপৰত বৰ্গ: 3 × 3 = 9 বৰ্গ একক।"],[28,"আৰু AB ৰ ওপৰত বৰ্গ, যাৰ ক্ষেত্ৰফল আমি এতিয়ালৈকে নাজানো।"],[30,"AB ৰ বৰ্গত 25 টা সৰু বৰ্গ আছে। ক্ষেত্ৰফল 25!"],[31.5,"আচৰিত! 16 + 9 = 25। সৰু দুটা বৰ্গৰ যোগফলেই ডাঙৰ বৰ্গটো। এইটোৱেই পাইথাগোৰাছ উপপাদ্য!"],[34,"গতিকে AB² = 25। দূৰত্ব পাবলৈ বৰ্গমূল লওঁ। এইটোৱেই দূৰত্ব সূত্ৰ।"],[37.5,"√25 = 5। AB ডালত গণি চোৱা: এক, দুই, তিনি, চাৰি, পাঁচ একক!"],[42,"বাহ! A আৰু B ৰ মাজৰ দূৰত্ব 5 একক।"],[45.2,"মনত ৰাখিবা: দূৰত্ব সূত্ৰ আচলতে পাইথাগোৰাছ উপপাদ্যই!"]];
+const A=[2,3],B=[6,6],Cc=[6,3];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);
+ const sw=eo(p(t,.4,2.4));ln(330,392,330+300*sw,392,BL,4,a);ln(330,392,330+300*sw,392-0,BL,0,a);ln(330+300*sw,392,330+300*sw,392-225*sw,GR,4,a);ln(330,392,330+300*sw,392-225*sw,YE,4,a);
+ tx('স্থানাংক জ্যামিতি',W/2,200,46,'#fff','center',a);tx('দুটা বিন্দুৰ মাজৰ দূৰত্ব',W/2,252,32,BL,'center',a);tx('দশম শ্ৰেণী  •  সপ্তম অধ্যায়',W/2,296,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=-2;i<=10;i++)ln(X(i),Y(-2),X(i),Y(10.5),'#16313d',1,ga);
+for(let j=-2;j<=10;j++)ln(X(-2),Y(j),X(10),Y(j),'#16313d',1,ga);
+const ap=eo(p(t,5,6.8));ln(X(-2),Y(0),X(-2)+(X(10)-X(-2))*ap,Y(0),'#fff',2);ln(X(0),Y(-2),X(0),Y(-2)+(Y(10.5)-Y(-2))*ap,'#fff',2);
+const ta=eo(p(t,6,7.2));
+for(let i=1;i<=10;i++)tx(i,X(i),Y(0)+17,13,GY,'center',ta);
+for(let j=-1;j<=10;j++)if(j)tx(j,X(0)-8,Y(j)+4,13,GY,'right',ta);
+tx('x',X(10)+4,Y(0)-8,20,'#fff','left',ta);tx('y',X(0)+10,Y(10.5)+10,20,'#fff','left',ta);tx('O',X(0)-8,Y(0)+17,13,GY,'right',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('A(2, 3)  ,  B(6, 6)',30,78,26,BL,'left',qa);tx('AB = ?',30,120,28,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// squares
+const f=1-.55*p(t,34,35);
+sq(A,Cc,[0,-4],eo(p(t,22.6,24.6)),BL,f);
+sq(Cc,B,[3,0],eo(p(t,25,27)),GR,f);
+sq(A,B,[-3,4],eo(p(t,28,31)),YE,f);
+if(t>=23.6)tx('4² = 16',X(4),Y(1)+8,24,BL,'center',eo(p(t,23.6,24.4)));
+if(t>=26)tx('3² = 9',X(7.5),Y(4.5)+8,24,GR,'center',eo(p(t,26,26.8)));
+if(t>=30)tx('AB² = 25',X(2.5),Y(6.5)+8,26,YE,'center',eo(p(t,30,30.8)));
+// triangle legs
+glowLine(A[0],A[1],Cc[0],Cc[1],eo(p(t,15.5,17)),BL,4);
+glowLine(Cc[0],Cc[1],B[0],B[1],eo(p(t,17,18.5)),GR,4);
+if(t>=18.6){const ra=eo(p(t,18.6,19.2));g.globalAlpha=ra;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(X(5.6),Y(3));g.lineTo(X(5.6),Y(3.4));g.lineTo(X(6),Y(3.4));g.stroke();g.globalAlpha=1;
+ tx('4',X(4),Y(3)+22,22,BL,'center',ra);tx('3',X(6)-20,Y(4.5)+8,22,GR,'center',ra)}
+glowLine(A[0],A[1],B[0],B[1],eo(p(t,12.5,14.5)),YE,5);
+dot(A[0],A[1],BL,eb(p(t,9.5,10)));dot(B[0],B[1],GR,eb(p(t,11,11.5)));
+tx('A(2, 3)',X(2)-14,Y(3)+5,18,BL,'right',eo(p(t,9.5,10.1)));tx('B(6, 6)',X(6)+14,Y(6)-10,18,GR,'left',eo(p(t,11,11.6)));
+dot(6,3,'#fff',eb(p(t,16.8,17.3))*.7,6);
+// unit ticks on AB
+const ux=4/5,uy=3/5,ndx=3/5,ndy=4/5;
+for(let k=1;k<=5;k++){const s=37.5+(k-1)*.8;if(t<s)continue;const r=eb(p(t,s,s+.4)),px=X(2+ux*k),py=Y(3+uy*k);
+ g.globalAlpha=Math.min(1,r);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(px-ndx*9,py-ndy*9);g.lineTo(px+ndx*9,py+ndy*9);g.stroke();g.globalAlpha=1;
+ tx(k,px+ndx*26,py+ndy*26+7,22,'#fff','center',Math.min(1,r))}
+// panels
+panel(t,9,14.9,a=>{tx('দুটা বিন্দু, এডাল ৰেখা',30,190,22,'#fff','left',a);tx('দৈৰ্ঘ্য কিমান?',30,245,32,YE,'left',a*eo(p(t,13,13.6)))});
+panel(t,15,21.9,a=>{tx('সমকোণী ত্ৰিভুজ',30,190,24,'#fff','left',a);
+ tx('ভূমি AC = 6 − 2 = 4',30,245,23,BL,'left',a*eo(p(t,16,16.6)));tx('উচ্চতা BC = 6 − 3 = 3',30,295,23,GR,'left',a*eo(p(t,18,18.6)))});
+panel(t,22,33.9,a=>{tx('বাহুৰ ওপৰত বৰ্গ',30,190,24,'#fff','left',a);
+ tx('4² = 16',30,250,32,BL,'left',a*eo(p(t,23.6,24.2)));tx('3² = 9',30,300,32,GR,'left',a*eo(p(t,26,26.6)));
+ tx(t<30?'AB² = ?':'AB² = 25',30,350,32,YE,'left',a*eo(p(t,28,28.6)));
+ const k=eb(p(t,31.5,32.2));g.save();g.translate(30,425);g.scale(k,k);tx('16 + 9 = 25',0,0,38,'#fff','left',a*(t>=31.5?1:0));g.restore()});
+panel(t,34,44.9,a=>{tx('দূৰত্ব সূত্ৰ',30,190,24,'#fff','left',a);
+ tx('d = √[(x₂−x₁)² + (y₂−y₁)²]',30,232,19,GY,'left',a);
+ tx('d = √[(6−2)² + (6−3)²]',30,282,22,BL,'left',a*eo(p(t,35.5,36.1)));tx('d = √(16 + 9)',30,328,26,GR,'left',a*eo(p(t,37,37.6)));tx('d = √25 = 5',30,378,32,YE,'left',a*eo(p(t,38.5,39.1)))});
+if(t>=42){const k=eb(p(t,42,42.7));g.save();g.translate(185,460);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-150,-36,300,72,14);g.fill();g.stroke();tx('AB = 5 একক',0,12,34,YE,'center');g.restore();
+ const pr=eo(p(t,42,44)),fa=1-p(t,43.2,45),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(4)+Math.cos(ang)*sp*pr*2,Y(4.5)+Math.sin(ang)*sp*pr*2,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('দূৰত্ব সূত্ৰ  =',30,225,34,BL,'left',a);tx('পাইথাগোৰাছ উপপাদ্য',30,285,28,YE,'left',a*eo(p(t,46,46.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
