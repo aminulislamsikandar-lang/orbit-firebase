@@ -34,5 +34,5 @@ if (!existed) {
   t('quiz page is indexable and its schema says it has practice MCQs', !/noindex/.test(withQuiz) && /Exercise questions with practice MCQs|Exercise questions with solutions/.test(withQuiz));
   t('without a quiz file the page has no MCQ block (and is back to the old output)', !/Practice MCQs with answers/.test(before) && before === after);
 }
-console.log(fail ? fail + ' FAILED, ' + pass + ' passed' : 'seo-quiz ok (' + pass + ' checks)');
+console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

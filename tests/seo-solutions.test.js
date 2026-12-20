@@ -114,5 +114,5 @@ t('homepage og:title matches the title', home.includes('<meta property="og:title
 const ADS = require(path.join(ROOT, 'ads-config.js')), AD = require(path.join(ROOT, 'ads-core.js'));
 t('ads are still switched off (no ad unit id) and no generated page has an ad box', !AD.slotOk(ADS) && P.every(x => !/class="ad"/.test(x.h)));
 
-console.log(fail ? fail + ' FAILED, ' + pass + ' passed' : 'seo-solutions ok (' + pass + ' checks)');
+console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
