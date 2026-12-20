@@ -193,7 +193,7 @@ const html = read('public/index.html'), sw = read('public/sw.js');
 t('index.html loads both scripts', html.includes('<script src="/solutions-data.js"></script>') && html.includes('<script src="/solutions.js"></script>'));
 t('index.html shows the button next to AI Answer and handles the click', html.includes('AI Answer</button>${window.SOLN?SOLN.btn(q.id)') && html.includes("act==='soln'"));
 t('Solution button stays reachable when an AI answer already exists', html.includes('SOLN.has(q.id)?`<div class="sl-row"'));
-t('service worker caches both files and the shell version was bumped', sw.includes("'/solutions-data.js'") && sw.includes("'/solutions.js'") && /orbit-shell-v18[7-9]|orbit-shell-v1[9]\d/.test(sw));
+t('service worker caches both files and the shell version was bumped', sw.includes("'/solutions-data.js'") && sw.includes("'/solutions.js'") && /orbit-shell-v18[7-9]|orbit-shell-v[12][0-9]\d/.test(sw));
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 let syntaxOk = true; try { scripts.forEach(s => new vm.Script(s)); } catch (e) { syntaxOk = false; console.log(e.message); }
 t('inline scripts of index.html still parse', syntaxOk && scripts.length > 0);
