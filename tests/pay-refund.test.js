@@ -43,7 +43,8 @@ function world(env) {
 }
 const sub = (w, uid) => w.db.store.get('subscriptions/' + uid) || {};
 const ms = x => x && x.toMillis ? x.toMillis() : 0;
-const ENVB_ = null; const ENVP = { PAY_ULTRA_MONTHLY_RUPEES: '999', PAY_PRO_YEARLY_RUPEES: '1990' };
+const ENVB_ = null; const TSX = ms => ({ toMillis: () => ms });
+const ENVP = { PAY_ULTRA_MONTHLY_RUPEES: '999', PAY_PRO_YEARLY_RUPEES: '1990' };
 (async () => {
   // 1) Pro, then Ultra 5 days later, then a full refund of the Pro payment: the Ultra plan must stay whole.
   { const w = world(ENVP);
@@ -105,5 +106,18 @@ const ENVB_ = null; const ENVP = { PAY_ULTRA_MONTHLY_RUPEES: '999', PAY_PRO_YEAR
     w.setNow(T0 + 3 * DAY); const r = await ev('disp_TESTabc123', amt);
     t('payment.dispute.lost takes the days back like a full refund', r.status === 200 && r.body.ok && ms(sub(w, 'd1').until) === T0 + 3 * DAY, JSON.stringify(r.body));
     t('...and the same dispute twice counts once; bad ids are ignored', (await ev('disp_TESTabc123', amt)).body.skipped === 'seen' && (await ev('nope', amt)).body.ignored === 'payment.dispute.lost'); }
+
+  // 8) the coupon lock price belongs to ONE plan: a cheap Kid coupon payment must not lower the Pro renewal price
+  { const w = world(Object.assign({ COUPON_MAX: '5', COUPON_RUPEES: '119', PAY_KID_AMOUNT_RUPEES: '99' }, ENVP));
+    const kid = await w.buy('p1', 'kid', 'EARLY50XYZ'); const pro = await w.buy('p1', 'classes', 'EARLY50XYZ', 'pro', 'monthly');
+    t('setup: Kid coupon payment is Rs 99, the Pro coupon payment is Rs 119', kid.v.status === 200 && pro.v.status === 200 && w.db.store.get('payments/' + kid.pid).amount === 9900 && w.db.store.get('payments/' + pro.pid).amount === 11900, JSON.stringify([w.db.store.get('payments/' + kid.pid), w.db.store.get('payments/' + pro.pid)].map(x => x && x.amount)));
+    const cu = w.db.store.get('couponUsers/p1'); t('the lock prices are kept per plan', cu.prices && cu.prices.kid === 9900 && cu.prices.videos === 11900, JSON.stringify(cu));
+    w.setNow(T0 + 29 * DAY);
+    const qp = await w.pay.quote({ uid: 'p1', body: { plan: 'classes', tier: 'pro', period: 'monthly' } }), qk = await w.pay.quote({ uid: 'p1', body: { plan: 'kid' } });
+    t('renewing Pro keeps Rs 119 (not the Kid Rs 99); renewing Kid keeps Rs 99', qp.body.coupon === 'lock' && qp.body.amount === 11900 && qk.body.coupon === 'lock' && qk.body.amount === 9900, JSON.stringify([qp.body, qk.body]));
+    // a record written before this fix (one price, no prices map) still locks at that price
+    w.db.store.set('couponUsers/old1', { cid: cu.cid, price: 11900, at: T0, plans: { videos: true } }); w.db.store.set('subscriptions/old1', { until: TSX(T0 + 40 * DAY) });
+    const qo = await w.pay.quote({ uid: 'old1', body: { plan: 'classes', tier: 'pro', period: 'monthly' } });
+    t('an older coupon record (single price) keeps working', qo.body.coupon === 'lock' && qo.body.amount === 11900, JSON.stringify(qo.body)); }
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();
