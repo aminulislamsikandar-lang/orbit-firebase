@@ -76,16 +76,16 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       if (p.exists) return { until: cur, fresh: false };
       const t = clock();
       // Classes: the tier is written with the days. A lower plan never takes a higher running plan away (its days are added to it); an upgrade starts today (the days left of the lower plan are not carried over).
-      let newTier = null, base = cur, upgraded = false;
+      let newTier = null, base = cur, upgraded = false, credit = 0;
       if (field === 'until') {
         const sd = s.exists ? (s.data() || {}) : {}, curTier = PLAN.normTier(sd.tier), want = tierNote(tier), active = cur > t;
         if (active && PLAN.rankOf(curTier) > PLAN.rankOf(want)) newTier = curTier;
-        else { newTier = want; if (active && PLAN.rankOf(curTier) < PLAN.rankOf(want)) { base = 0; upgraded = true; } }
+        else { newTier = want; if (active && PLAN.rankOf(curTier) < PLAN.rankOf(want)) { base = 0; upgraded = true; credit = P.upgradeCreditDays(cfg, curTier, want, cur - t); } }
       }
-      const until = P.nextUntil(base, t, days);
+      const until = P.nextUntil(base, t, days) + credit * 86400000;   // credit: days left of the lower plan, converted by price (0 when it is not an upgrade)
       tx.set(payRef, Object.assign({ uid, orderId: oid, amount, days, plan: note, at: Timestamp.fromMillis(t) }, cid ? { cid } : {}));   // cid: lets a refund give the coupon place back
       // upgradedAt: an upgrade throws away the days left of the lower plan, so a later refund of an EARLIER payment must not take days off the new plan.
-      tx.set(subRef, Object.assign({ [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, newTier ? { tier: newTier } : {}, upgraded ? { upgradedAt: Timestamp.fromMillis(t) } : {}), { merge: true });
+      tx.set(subRef, Object.assign({ [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, newTier ? { tier: newTier } : {}, upgraded ? { upgradedAt: Timestamp.fromMillis(t), upgradeCredit: credit } : {}), { merge: true });
       if (cuRef) {
         const cud = cu && cu.exists ? (cu.data() || {}) : null, d = cp && cp.exists ? (cp.data() || {}) : {}, same = !!(cud && cud.cid === cid);
         const holds = CP.cleanHolds(d.holds, t, uid);
@@ -187,6 +187,14 @@ function make({ db, Timestamp, env, fetchFn, now }) {
       const r = await refund(rid, pid, amount);
       return reply(200, r.revoked ? { ok: true, did: 'refund took back days ' + pid } : { ok: true, skipped: r.skipped || null });
     }
+    // A chargeback the shop LOST: the money is gone, so access goes like after a full refund (the dispute id counts once).
+    if (name === 'payment.dispute.lost') {
+      const dp = (pl.dispute && pl.dispute.entity) || {};
+      const did = String(dp.id || ''), pid = String(dp.payment_id || ''), amount = Number(dp.amount);
+      if (!P.DISPUTE_RE.test(did) || !P.PAYMENT_RE.test(pid) || !Number.isFinite(amount) || amount <= 0) return reply(200, { ignored: name });
+      const r = await refund(did, pid, amount);
+      return reply(200, r.revoked ? { ok: true, did: 'dispute lost took back days ' + pid } : { ok: true, skipped: r.skipped || null });
+    }
     return reply(200, { ignored: name });   // other events are not used
   }
 
@@ -215,6 +223,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
         // A payment made BEFORE an upgrade already lost its remaining days when the student upgraded: refunding it must not cut the new plan.
         const sd2 = s.exists ? (s.data() || {}) : {}, superseded = fld === 'until' && toMs(sd2.upgradedAt) > 0 && toMs(d.at) < toMs(sd2.upgradedAt);
         if (!superseded) tx.set(subRef, { [fld]: Timestamp.fromMillis(P.afterRefund(s.exists ? toMs(sd2[fld]) : 0, t, Number(d.days) || 0)), updatedAt: Timestamp.fromMillis(t) }, { merge: true });
+        else if (Number(sd2.upgradeCredit) > 0) tx.set(subRef, { [fld]: Timestamp.fromMillis(P.afterRefund(toMs(sd2[fld]), t, Number(sd2.upgradeCredit))), upgradeCredit: 0, updatedAt: Timestamp.fromMillis(t) }, { merge: true });   // the lower plan is refunded: the days it was converted into go back too
         // A refunded coupon payment gives its coupon place back (the student stops being one of the coupon people when no coupon payment of his is left).
         if (cu && cu.exists && cp && cp.exists && (cu.data() || {}).cid === d.cid) {
           const plans = Object.assign({}, (cu.data() || {}).plans); delete plans[d.plan === 'kid' ? 'kid' : 'videos'];

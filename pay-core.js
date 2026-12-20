@@ -6,7 +6,7 @@ const crypto = require('crypto'), CP = require('./coupon-core');
 const ORDER_RE = /^order_[A-Za-z0-9]{6,40}$/;
 const PAYMENT_RE = /^pay_[A-Za-z0-9]{6,40}$/;
 const SIG_RE = /^[0-9a-f]{64}$/;
-const REFUND_RE = /^rfnd_[A-Za-z0-9]{6,40}$/;
+const REFUND_RE = /^rfnd_[A-Za-z0-9]{6,40}$/, DISPUTE_RE = /^disp_[A-Za-z0-9]{6,40}$/;
 
 const num = (v, min, max, dflt) => { const n = Number(v); return Number.isFinite(n) && n >= min && n <= max ? n : dflt; };
 
@@ -75,7 +75,15 @@ const nextUntil = (currentMs, nowMs, days) => Math.max(Number(currentMs) || 0, n
 // A full refund takes back the days that payment gave: never below now, and an ended subscription is left alone.
 const afterRefund = (currentMs, nowMs, days) => { const cur = Number(currentMs) || 0; return cur <= nowMs ? cur : Math.max(nowMs, cur - days * 86400000); };
 
+// Upgrading (Pro -> Pro Max / Ultra) starts the new plan today. The days left of the lower plan are not lost: they come back as days of the new plan, in proportion to the
+// MONTHLY price per day of the two plans (Pro Rs 199 -> Ultra Rs 999: a Pro day is worth about a fifth of an Ultra day). At most one year is credited.
+const upgradeCreditDays = (cfg, fromTier, toTier, remainingMs) => {
+  const a = classPlan(cfg, fromTier, 'monthly'), b = classPlan(cfg, toTier, 'monthly'), left = Math.floor((Number(remainingMs) || 0) / 86400000);
+  if (!a || !b || !(b.amountPaise > 0) || left < 1) return 0;
+  return Math.min(365, Math.max(0, Math.floor(left * (a.amountPaise / a.days) / (b.amountPaise / b.days))));
+};
+
 // Razorpay receipt: at most 40 characters.
 const receiptOf = (uid, nowMs) => ('o_' + String(uid || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 14) + '_' + nowMs.toString(36)).slice(0, 40);
 
-module.exports = { CLASS_TIERS, PERIODS, classPlan, ORDER_RE, PAYMENT_RE, SIG_RE, REFUND_RE, readConfig, basicAuth, signatureOf, signatureOk, webhookSigOk, nextUntil, afterRefund, receiptOf };
+module.exports = { CLASS_TIERS, PERIODS, classPlan, ORDER_RE, PAYMENT_RE, SIG_RE, REFUND_RE, DISPUTE_RE, readConfig, basicAuth, signatureOf, signatureOk, webhookSigOk, nextUntil, afterRefund, upgradeCreditDays, receiptOf };

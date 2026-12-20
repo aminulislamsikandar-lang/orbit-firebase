@@ -43,18 +43,19 @@ function world(env) {
 }
 const sub = (w, uid) => w.db.store.get('subscriptions/' + uid) || {};
 const ms = x => x && x.toMillis ? x.toMillis() : 0;
-const ENVP = { PAY_ULTRA_MONTHLY_RUPEES: '999', PAY_PRO_YEARLY_RUPEES: '1990' };
+const ENVB_ = null; const ENVP = { PAY_ULTRA_MONTHLY_RUPEES: '999', PAY_PRO_YEARLY_RUPEES: '1990' };
 (async () => {
   // 1) Pro, then Ultra 5 days later, then a full refund of the Pro payment: the Ultra plan must stay whole.
   { const w = world(ENVP);
     const pro = await w.buy('u1', 'classes', '', 'pro', 'monthly');
     w.setNow(T0 + 5 * DAY); const ult = await w.buy('u1', 'classes', '', 'ultra', 'monthly');
-    t('setup: Ultra bought on day 5 starts a fresh 30 days (the Pro days left are not carried over)', pro.v.status === 200 && ult.v.status === 200 && sub(w, 'u1').tier === 'ultra' && ms(sub(w, 'u1').until) === T0 + 35 * DAY, String(ms(sub(w, 'u1').until) - T0));
+    const CR = P.upgradeCreditDays(P.readConfig(Object.assign({}, ENVB, ENVP)), 'pro', 'ultra', 25 * DAY);
+    t('setup: Ultra on day 5 = a fresh 30 days PLUS the Pro days left (25) converted by price', pro.v.status === 200 && ult.v.status === 200 && sub(w, 'u1').tier === 'ultra' && CR > 0 && CR < 25 && ms(sub(w, 'u1').until) === T0 + 35 * DAY + CR * DAY && sub(w, 'u1').upgradeCredit === CR, 'credit=' + CR + ' until=' + (ms(sub(w, 'u1').until) - T0) / DAY);
     w.setNow(T0 + 6 * DAY); const r = await w.refundAll(pro.pid, w.db.store.get('payments/' + pro.pid).amount);
-    t('refund of the EARLIER Pro payment after the upgrade: Ultra keeps its full time and its tier', r.status === 200 && ms(sub(w, 'u1').until) === T0 + 35 * DAY && sub(w, 'u1').tier === 'ultra', String(ms(sub(w, 'u1').until) - T0));
+    t('refund of the EARLIER Pro payment after the upgrade: Ultra keeps its 30 paid days and its tier, the converted Pro days go back', r.status === 200 && ms(sub(w, 'u1').until) === T0 + 35 * DAY && sub(w, 'u1').tier === 'ultra' && sub(w, 'u1').upgradeCredit === 0, String((ms(sub(w, 'u1').until) - T0) / DAY));
     t('...the Pro payment is still marked refunded and revoked', w.db.store.get('payments/' + pro.pid).revoked === true);
     w.setNow(T0 + 7 * DAY); await w.refundAll(ult.pid, w.db.store.get('payments/' + ult.pid).amount);
-    t('refund of the Ultra payment itself still takes its 30 days back', ms(sub(w, 'u1').until) === T0 + 7 * DAY, String(ms(sub(w, 'u1').until) - T0)); }
+    t('refund of the Ultra payment itself still takes its 30 days back (down to now)', ms(sub(w, 'u1').until) === T0 + 7 * DAY, String(ms(sub(w, 'u1').until) - T0)); }
 
   // 2) a plain refund (no upgrade) still takes the days back, exactly as before
   { const w = world(ENVP);
@@ -89,5 +90,20 @@ const ENVP = { PAY_ULTRA_MONTHLY_RUPEES: '999', PAY_PRO_YEARLY_RUPEES: '1990' };
   { const w = world(Object.assign({ COUPON_MAX: '2' }, ENVP)); const a = await w.buy('n1', 'classes', '', 'pro', 'monthly');
     await w.refundAll(a.pid, w.db.store.get('payments/' + a.pid).amount);
     t('a refund of a normal payment writes nothing in coupons', ![...w.db.store.keys()].some(k => k.startsWith('coupons/') || k.startsWith('couponUsers/'))); }
+
+  // 6) the credit itself
+  { const cfg = P.readConfig(Object.assign({}, ENVB, ENVP));
+    t('credit: Pro days left are worth less than Ultra days, never more than a year, never negative, 0 when nothing is left', P.upgradeCreditDays(cfg, 'pro', 'ultra', 100 * DAY) > 0 && P.upgradeCreditDays(cfg, 'pro', 'ultra', 100 * DAY) < 100 && P.upgradeCreditDays(cfg, 'pro', 'ultra', 5000 * DAY) <= 365 && P.upgradeCreditDays(cfg, 'pro', 'ultra', 0) === 0 && P.upgradeCreditDays(cfg, 'pro', 'ultra', -DAY) === 0 && P.upgradeCreditDays(cfg, 'x', 'ultra', 9 * DAY) === 0);
+    t('credit: same price per day = same days; a bad config gives 0 (no crash)', P.upgradeCreditDays(cfg, 'ultra', 'ultra', 10 * DAY) === 10 && P.upgradeCreditDays(null, 'pro', 'ultra', 10 * DAY) === 0);
+    const w = world(ENVP); const y = await w.buy('y1', 'classes', '', 'pro', 'yearly'); w.setNow(T0 + 30 * DAY); const u = await w.buy('y1', 'classes', '', 'ultra', 'monthly');
+    const cr = P.upgradeCreditDays(P.readConfig(Object.assign({}, ENVB, ENVP)), 'pro', 'ultra', 335 * DAY);
+    t('Pro yearly on day 30 -> Ultra monthly: the 335 Pro days are no longer thrown away (the report\'s case)', y.v.status === 200 && u.v.status === 200 && cr > 30 && ms(sub(w, 'y1').until) === T0 + 60 * DAY + cr * DAY, 'credit=' + cr + ' until=' + (ms(sub(w, 'y1').until) - T0) / DAY); }
+
+  // 7) chargeback lost = like a full refund, once
+  { const w = world(ENVP); const a = await w.buy('d1', 'classes', '', 'pro', 'monthly'); const amt = w.db.store.get('payments/' + a.pid).amount;
+    const ev = (id, amount) => { const raw = Buffer.from(JSON.stringify({ event: 'payment.dispute.lost', payload: { dispute: { entity: { id, payment_id: a.pid, amount } } } })); return w.pay.webhook({ raw, signature: crypto.createHmac('sha256', 'whsec_test').update(raw).digest('hex') }); };
+    w.setNow(T0 + 3 * DAY); const r = await ev('disp_TESTabc123', amt);
+    t('payment.dispute.lost takes the days back like a full refund', r.status === 200 && r.body.ok && ms(sub(w, 'd1').until) === T0 + 3 * DAY, JSON.stringify(r.body));
+    t('...and the same dispute twice counts once; bad ids are ignored', (await ev('disp_TESTabc123', amt)).body.skipped === 'seen' && (await ev('nope', amt)).body.ignored === 'payment.dispute.lost'); }
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();
