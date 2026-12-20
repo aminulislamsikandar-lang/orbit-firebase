@@ -448,21 +448,23 @@ function setStatus(t){$('status').textContent=t}
 // What the child sees (Assamese). Colours: connecting orange, thinking yellow, listening GREEN (child's turn), speaking blue, muted grey.
 const TXT={idle:'মাইক টিপা আৰু Esperto ৰ লগত কথা পাতা',connecting:'অলপ ৰ\'বা…',listening:'এতিয়া ক\'বা!',thinking:'মই ভাবি আছোঁ…',speaking:'শুনা…',muted:'মাইক বন্ধ আছে',
   nudge:'ক\'বা, মই শুনি আছোঁ',slow:'ইণ্টাৰনেট লেহেমীয়া। অলপ ৰ\'বা বা আকৌ টিপা।'};
-let noiseFloor=0.004,gateHold=0,gatePre=[];
+let noiseFloor=0.004,gateHold=0,gatePre=[],VOICE_MIN=0.03;
 function gateQuiet(rms){
-  const thr=Math.max(0.018,noiseFloor*4),voice=rms>=thr;
-  if(voice){gateHold=12}else{noiseFloor=noiseFloor*0.95+Math.min(rms,0.03)*0.05;if(gateHold>0)gateHold--}
+  const thr=Math.max(VOICE_MIN,noiseFloor*5),voice=rms>=thr;
+  if(voice){gateHold=12}else{noiseFloor=noiseFloor*0.95+Math.min(rms,0.012)*0.05;if(gateHold>0)gateHold--}
   const send=voice||gateHold>0,pre=voice&&gatePre.length?gatePre.splice(0):null;
   if(send&&!pre)gatePre.length=0;
   return{send,pre};
 }
+// Optional tuning: store key 'vthr' e.g. 0.02 = more sensitive, 0.05 = only loud voice
+try{const v=+store.get('vthr','');if(v>0.005&&v<0.2)VOICE_MIN=v}catch(e){}
 const WAIT_MS=2500,NUDGE_MS=10000;
    // green stays through short pauses; yellow only if the child finished and Esperto is slow; nudge after 10 s of silence
 
 /* ---------- Live session ---------- */
 let ws=null,micStream=null,inCtx=null,outCtx=null,workletNode=null,analyser=null,analyserBuf=null;
 let nextStart=0,sources=[],connected=false,connecting=false,endAt=0,timerInt=null;
-let micLevel=0,speakLevel=0,lastVoice=0,heardSinceReply=false,waveUntil=0;
+let micLevel=0,speakLevel=0,lastVoice=0,heardSinceReply=false,waveUntil=0,modelTurnOpen=false,lastChunkAt=0;
 let awaitGreeting=false,greetAt=0,connectAt=0,listenSince=0,nudgeUntil=0,tingDone=false,nudged=false;
 // short soft 'ting' (not through the analyser, so it never moves the mouth) + a tiny vibration
 function ting(){
@@ -491,7 +493,7 @@ async function startSession(){
   const AC=window.AudioContext||window.webkitAudioContext;
   try{inCtx=new AC();outCtx=new AC({sampleRate:24000});inCtx.resume();outCtx.resume()}catch(e){connecting=false;updateMicUI();setStatus('Audio is not available in this browser');return}
   try{
-    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
   }catch(e){connecting=false;try{inCtx&&inCtx.close()}catch(_){}try{outCtx&&outCtx.close()}catch(_){}inCtx=outCtx=null;updateMicUI();setStatus('Mic permission blocked');return}
   if(!inCtx||!outCtx){return}   // the student pressed stop while the permission box was open
   try{await inCtx.resume();await outCtx.resume()}catch(e){}
@@ -509,10 +511,11 @@ async function startSession(){
     workletNode.port.onmessage=e=>{
       const{pcm,rms}=e.data;
       micLevel=Math.min(1,rms*8);
-      if(rms>0.02){lastVoice=performance.now();heardSinceReply=true}
+      if(rms>=Math.max(VOICE_MIN,noiseFloor*5)){lastVoice=performance.now();heardSinceReply=true}
       // Half-duplex: while Esperto talks (and 0.4 s after), nothing goes to Google, and the session uses NO_INTERRUPTION. A loudness threshold was not enough:
       // speaker echo or a noisy room crossed it and cut Esperto off in the middle of a sentence.
-      const talking=!!outCtx&&outCtx.currentTime<nextStart+0.4;
+      const talking=!!outCtx&&(outCtx.currentTime<nextStart+0.6||(modelTurnOpen&&performance.now()-lastChunkAt<3000));
+      if(talking){gatePre.length=0;gateHold=0}   // never send the echo tail of Esperto's own voice as lead-in
       const gate=(awaitGreeting&&performance.now()-greetAt<9000)?1:(talking?Infinity:0);   // greeting: nothing goes to Google, but never longer than 9 s
       // Noise gate (when Esperto is not talking): silence and room hiss are not sent, so Google cannot mistake them for a voice.
       // The noise floor is learned from quiet chunks; a chunk counts as voice when it is clearly above it. The last 2 quiet chunks before a word
@@ -531,7 +534,7 @@ async function startSession(){
     ws.send(JSON.stringify({setup:{
       model:'models/'+store.get('model','gemini-3.1-flash-live-preview'),
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:store.get('voice','Kore')}}}},
-      realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW'},activityHandling:'NO_INTERRUPTION'},
+      realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW',endOfSpeechSensitivity:'END_SENSITIVITY_LOW',prefixPaddingMs:200,silenceDurationMs:900},activityHandling:'NO_INTERRUPTION'},
       systemInstruction:{parts:[{text:buildPrompt()}]},
       inputAudioTranscription:{},outputAudioTranscription:{},
       tools:[{functionDeclarations:buildTools()}]
@@ -555,7 +558,7 @@ async function startSession(){
       ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:fc.id,name:fc.name,response:res}]}}));
     });return}
     const sc=msg.serverContent;if(!sc)return;
-    if(sc.interrupted){console.log('[esperto] interrupted by server; mic level',micLevel.toFixed(2),'since greeting',Math.round(performance.now()-greetAt)+'ms');stopPlayback();curBot=null}
+    if(sc.interrupted){console.log('[esperto] interrupted by server (ignored); mic level',micLevel.toFixed(2),'since greeting',Math.round(performance.now()-greetAt)+'ms')}
     if(sc.modelTurn&&sc.modelTurn.parts){
       sc.modelTurn.parts.forEach(p=>{if(p.inlineData&&p.inlineData.data)playChunk(p.inlineData.data)});
     }
@@ -567,7 +570,7 @@ async function startSession(){
       if(!curBot){curBot=addBubble('bot');curUser=null}
       curBot.textContent+=sc.outputTranscription.text;scrollDown();
     }
-    if(sc.turnComplete){curBot=null;heardSinceReply=false}
+    if(sc.turnComplete){curBot=null;heardSinceReply=false;modelTurnOpen=false}
   };
   ws.onerror=()=>{if(!connected)fail('Could not connect. Check key and model name in Settings.')};
   ws.onclose=ev=>{
@@ -584,7 +587,8 @@ function playChunk(b64){
   for(let i=0;i<n;i++)f[i]=dv.getInt16(i*2,true)/32768;
   const buf=outCtx.createBuffer(1,n,24000);buf.copyToChannel(f,0);
   const src=outCtx.createBufferSource();src.buffer=buf;src.connect(analyser);
-  const t=Math.max(outCtx.currentTime+0.02,nextStart);src.start(t);nextStart=t+buf.duration;
+  const now=outCtx.currentTime,t=nextStart>now+0.01?nextStart:now+0.15;   // new burst / underrun: 150 ms lead
+  src.start(t);nextStart=t+buf.duration;modelTurnOpen=true;lastChunkAt=performance.now();
   sources.push(src);src.onended=()=>{sources=sources.filter(s=>s!==src)};
   heardSinceReply=false;
 }
@@ -609,7 +613,7 @@ function endSession(msg){
   try{ws&&ws.close()}catch(e){}ws=null;
   try{workletNode&&workletNode.disconnect()}catch(e){}workletNode=null;
   if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}
-  stopPlayback();
+  stopPlayback();modelTurnOpen=false;
   try{inCtx&&inCtx.close()}catch(e){}try{outCtx&&outCtx.close()}catch(e){}
   inCtx=outCtx=analyser=null;micLevel=speakLevel=0;curUser=curBot=null;muted=false;setMuteUI();
   $('timer').textContent='00:00';updateMicUI();setStatus(msg||TXT.idle);awaitGreeting=false;
