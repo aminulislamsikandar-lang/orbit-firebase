@@ -38,6 +38,8 @@
     if (b.t === 'p') return '<p>' + rich(b.x) + '</p>';
     if (b.t === 'lbl') return '<p class="sol">' + rich(b.x) + '</p>';
     if (b.t === 'ans') return '<p class="ans">' + rich(b.x) + '</p>';
+    if (b.t === 'ar') return '<p class="ar" dir="rtl">' + rich(b.x) + '</p>';   // an Arabic line; **bold** marks the answer word (green highlight)
+    if (b.t === 'tr') return '<p class="tr">' + rich(b.x) + '</p>';   // its translation under it
     if (b.t === 'note') return '<p style="color:#666;font-size:14px">' + rich(b.x) + '</p>';
     if (b.t === 'table') {   // frequency / working tables: b.head = [column titles], b.rows = [[cells]] (cells may use **bold** and {{fractions}})
       const th = h => '<th style="border:1px solid #b8c4bd;background:#eef3f0;padding:4px 10px;text-align:center;font-weight:600">' + rich(h) + '</th>';
@@ -63,7 +65,16 @@
   const pref = id => String(id).split('-')[0];                        // 'm10c6-f2' -> 'm10c6'
   let SET = null;
   const idset = () => { if (!SET) { SET = new Set(); const I = g.SOLN_INDEX || {}; Object.keys(I).forEach(k => I[k].forEach(i => SET.add(i))); } return SET; };
-  const has = id => idset().has(id) || !!data()[id];
+  // An entry may carry med:'Assamese' (shown only to students in that medium; unknown medium = shown) and lang:'ar' (Arabic page: right-to-left lines, Arabic font).
+  const has = id => {
+    const s = data()[id];
+    if (s) {
+      if (s.med) { try { const m = (typeof NAV !== 'undefined' && NAV && NAV.med) || ''; if (m && m !== s.med) return false; } catch (e) { /* unknown medium: show it */ } }
+      return true;
+    }
+    return idset().has(id);
+  };
+  const word = id => String(((data()[id] || {}).lbl) || 'সমাধান:').replace(/:\s*$/, '');   // "সমাধান" for maths, "উত্তৰ" for the Arabic Answer pages
   const LOADING = {};                                                    // chapter prefix -> pending load (one download per chapter)
   const ensure = id => {
     if (data()[id]) return Promise.resolve();
@@ -83,13 +94,14 @@
   // only the button row follows the app theme; the solution itself never does
   const BTN_CSS = '.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--ln)}.sl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}';
   try { if (g.document && !g.document.getElementById('sl-css')) { const st = g.document.createElement('style'); st.id = 'sl-css'; st.textContent = BTN_CSS; g.document.head.appendChild(st); } } catch (e) {}
+  const AR_CSS = '\n.ar{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:24px;line-height:2;margin:6px 0;text-align:right}.ar b{background:#eaf5ee;color:#1b7f4b;border-radius:6px;padding:0 6px;font-weight:700}.tr{color:#3d4a44;font-size:15px;margin:2px 0 10px}';
   // the complete standalone HTML page of one solution
   function doc(id) {
     const s = data()[id];
     if (!s) return '';
     return '<!doctype html><html lang="as"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc((s.ex || '') + ' Q' + (s.no || '')) + '</title>'
-      + '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"><style>' + PAGE_CSS + '</style>'
-      + '<main><div class="card"><h2>' + (s.title ? esc(s.title) : esc(s.ex || '') + ' · প্ৰশ্ন ' + esc(s.no || '')) + '</h2><p><b>' + esc(s.q || '') + '</b></p><p class="sol">সমাধান:</p>' + body(s) + '</div></main></html>';
+      + '<link href="https://fonts.googleapis.com/css2?family=' + (s.lang === 'ar' ? 'Noto+Naskh+Arabic:wght@400;700&family=' : '') + 'Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"><style>' + PAGE_CSS + (s.lang === 'ar' ? AR_CSS : '') + '</style>'
+      + '<main><div class="card"><h2>' + (s.title ? esc(s.title) : esc(s.ex || '') + ' · প্ৰশ্ন ' + esc(s.no || '')) + '</h2><p><b>' + esc(s.q || '') + '</b></p>' + (s.qa ? '<p class="ar" dir="rtl">' + esc(s.qa) + '</p>' : '') + '<p class="sol">' + esc(s.lbl || 'সমাধান:') + '</p>' + body(s) + '</div></main></html>';
   }
   const FULL = {};   // id -> its full-screen layer (kept after minimise so reopening is instant and keeps the scroll position)
   let current = null;
@@ -384,16 +396,16 @@
       el.className = 'sl-full';
       el.setAttribute('role', 'dialog');
       el.setAttribute('aria-modal', 'true');
-      el.setAttribute('aria-label', 'সমাধান');
+      el.setAttribute('aria-label', word(id));
       el.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483000;background:#f4f6f5;margin:0;padding:0';
       const fr = d.createElement('iframe');
-      fr.title = 'সমাধান';
+      fr.title = word(id);
       fr.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#f4f6f5';
       fr.setAttribute('sandbox', 'allow-same-origin'); fr.srcdoc = doc(id);   // no scripts, forms or popups can run in it; same-origin only lets the app look at the page for Snip. The page is plain HTML + CSS
       const bt = d.createElement('button');
       bt.type = 'button';
       bt.className = 'sl-min';
-      bt.setAttribute('aria-label', 'Solution chhota karo');
+      bt.setAttribute('aria-label', word(id) + ' chhota karo');
       bt.title = 'Minimise';
       const NS = 'http://www.w3.org/2000/svg', sv = d.createElementNS(NS, 'svg'), pa = d.createElementNS(NS, 'path');   // arrow icon built from DOM nodes (no innerHTML)
       [['viewBox', '0 0 24 24'], ['width', '18'], ['height', '18'], ['aria-hidden', 'true']].forEach(a => sv.setAttribute(a[0], a[1]));
@@ -403,7 +415,7 @@
       bt.addEventListener('click', minimise);
       const sb = d.createElement('button');   // scissor: same look as the minimise button, one button-width to its left
       sb.type = 'button'; sb.className = 'sl-snip';
-      sb.setAttribute('aria-label', 'Solution ka hissa chuno aur AI se poochho'); sb.setAttribute('aria-pressed', 'false'); sb.title = 'Hissa chuno aur poochho';
+      sb.setAttribute('aria-label', word(id) + ' ka hissa chuno aur AI se poochho'); sb.setAttribute('aria-pressed', 'false'); sb.title = 'Hissa chuno aur poochho';
       sb.appendChild(svgIcon(SCISSORS));
       sb.style.cssText = bt.style.cssText + ';right:64px';
       sb.addEventListener('click', () => startSnip(id));
@@ -475,7 +487,7 @@
     isOpen: id => current === id,
     // the button that sits next to "AI Answer" ('' when this question has no ready solution)
     // (showing the button also starts downloading that chapter's answers in the background, so the tap opens instantly)
-    btn: id => { if (!has(id)) return ''; ensure(id).catch(() => {}); return '<button class="btn sec" data-act="soln" data-id="' + esc(id) + '" aria-haspopup="dialog">Solution</button>'; },
+    btn: id => { if (!has(id)) return ''; ensure(id).catch(() => {}); return '<button class="btn sec" data-act="soln" data-id="' + esc(id) + '" aria-haspopup="dialog">' + esc((data()[id] || {}).btn || 'Solution') + '</button>'; },
     // the answer no longer sits inside the question card: it opens full-screen, so nothing is drawn here
     panel: () => '',
     toggle: show,
