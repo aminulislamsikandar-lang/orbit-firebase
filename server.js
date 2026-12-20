@@ -93,8 +93,9 @@ app.use('/api', async (req, res, next) => {
 // ---- Body parsers (AFTER the login check) -------------------------------------------------------------------------------
 // Until here nobody has been read: a request without a valid login is answered 401 before any body is parsed (a 4 MB body or broken JSON from
 // a stranger costs the server nothing). Every limit below is unchanged. /csp-report has its own small parser above and needs no login.
+app.use('/api/mission/aitest/read', jsonImage);   // Mission AI Test: one photo of the handwritten long answer (read once here, the generic parser below then skips it)
 app.use('/api/ask', jsonImage);   // prompt box: a question can carry up to 2 photos / PDFs. The body is read here first; the generic parser below then skips it (body already parsed).
-app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check' || req.path === '/api/mission/aitest/read') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/relay/result' ? jsonRelay : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
+app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/relay/result' ? jsonRelay : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
 
 
 // ---- Course lock: a student may use only the one course they chose (Firestore studentCourse/<uid>, see course-lock-core.js) ----

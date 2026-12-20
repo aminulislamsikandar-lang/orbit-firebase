@@ -61,7 +61,7 @@ const sv = rd('server.js');
 t('server: the bank is chosen before any AI limit is touched', sv.indexOf('AITEST.pick(bank, b.m, b.l)') > 0 && sv.indexOf('AITEST.pick(bank, b.m, b.l)') < sv.indexOf("await guardAI(req, res)", sv.indexOf("app.post('/api/mission/aitest'")));
 t('server: marking waits for guardAI, uses the daily AI Test limit and gives it back on failure', /app\.post\('\/api\/mission\/aitest\/grade'[\s\S]*?await guardAI[\s\S]*?MTEST_QUOTA\.take[\s\S]*?MTEST_QUOTA\.refund/.test(sv) && /!userKeyOf\(req\)/.test(sv.slice(sv.indexOf("app.post('/api/mission/aitest/grade'"), sv.indexOf("app.post('/api/mission/aitest/read'"))));
 t('server: photo reading takes the photo limit, gives it back when nothing was read, and never logs the picture', /app\.post\('\/api\/mission\/aitest\/read'[\s\S]*?await guardAI[\s\S]*?CUSTOM_PHOTO_QUOTA\.take[\s\S]*?images: \[img\]/.test(sv) && /unreadable/.test(sv) && !/console\.log\([^)]*img/.test(sv.slice(sv.indexOf("'/api/mission/aitest/read'"), sv.indexOf('// ---- Mission Extra')) ));
-t('server: the photo route has the bigger JSON limit', /req\.path === '\/api\/mission\/aitest\/read'\) \? jsonImage/.test(sv));
+t('server: the photo route has the bigger JSON limit, set before the generic parser', /app\.use\('\/api\/mission\/aitest\/read', jsonImage\)/.test(sv) && sv.indexOf("app.use('/api/mission/aitest/read', jsonImage)") < sv.indexOf('jsonSmall)(req, res, next)'));
 t('server: only a long question that exists is marked', /findLong\(AITEST_BANKS, b\.id\)/.test(sv));
 t('server: the scheme and model answer are only sent after marking', !/scheme/.test(sv.slice(sv.indexOf("app.post('/api/mission/aitest',"), sv.indexOf("app.post('/api/mission/aitest/grade'")).replace(/\/\/.*$/gm, '')));
 
