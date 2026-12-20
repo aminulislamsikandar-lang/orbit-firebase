@@ -115,5 +115,5 @@ Yearly is 10 months' price (about 17% off). `PAY_AMOUNT_RUPEES` no longer sets t
 - Pro = everything of Pro Max except Mentor; Pro Max = the former Pro; Ultra Pro Max = the former Pro Max (unlimited own AI keys and the extras).
 - A lower plan can not be bought while a higher one is running (409 `higher_plan`). An upgrade starts today: the days left of the lower plan are not carried over.
 - A late payment for a lower plan (webhook) never takes a running higher plan away: its days are added and the tier stays.
-- The secret coupon (`COUPON_CODE`, `COUPON_RUPEES`) works for the Kid plan and Orbit Pro monthly only. Set `COUPON_RUPEES` to the price you want Pro monthly to cost with the code.
+- The secret coupon (`COUPON_CODE`, `COUPON_RUPEES`) works for the Kid plan and Orbit Pro monthly only. Set `COUPON_RUPEES` to the price you want Pro monthly to cost with the code. Optional `COUPON_PROMAX_RUPEES` (e.g. `269`) gives the same code a price on **Pro Max monthly**; empty = no coupon on Pro Max. Pro and Pro Max keep separate coupon records and renewal prices (`couponUsers.prices.videos` and `.videos_promax`); one person still uses one coupon place.
 - Admin "Set plan" can set Pro, Pro Max or Ultra Pro Max. A subscription with no tier counts as Pro.

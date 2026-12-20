@@ -7,6 +7,7 @@ const RZP = 'https://api.razorpay.com/v1/orders';
 const toMs = v => (v && typeof v.toMillis === 'function') ? v.toMillis() : (v instanceof Date ? v.getTime() : (Number(v) || 0));
 const reply = (status, body) => ({ status, body });
 // Two plans. The name written on the Razorpay order ("videos" = Classes, as before) and the field of subscriptions/<uid> that each one fills.
+const ckeyOf = (note, tier) => note === 'kid' ? 'kid' : (PLAN.normTier(tier) === 'promax' ? 'videos_promax' : 'videos');
 const NOTE = { classes: 'videos', kid: 'kid' }, FIELD = { videos: 'until', kid: 'kidUntil' };
 const planOf = b => (b && b.plan === 'kid') ? 'kid' : 'classes';
 // Classes comes in three tiers (Pro, Pro Max, Ultra Pro Max), each monthly or yearly. The browser only names them; the price and the days are decided in priceFor.
@@ -27,24 +28,25 @@ function make({ db, Timestamp, env, fetchFn, now }) {
   // The coupon belongs to Kid and to Orbit Pro (monthly): it never lowers the price of the yearly plans, Pro Max or Ultra Pro Max.
   async function priceFor(cfg, uid, plan, codeIn, reserve, tier, period) {
     const pl = plan === 'kid' ? { amountPaise: cfg.kidAmountPaise, days: cfg.days } : P.classPlan(cfg, tier, period), list = pl.amountPaise, days = pl.days;
-    const couponOk = plan === 'kid' || (tier === 'pro' && period === 'monthly'), note = NOTE[plan], t = clock(), typed = CP.normCode(codeIn);
+    const couponOk = plan === 'kid' || (tier === 'pro' && period === 'monthly') || (tier === 'promax' && period === 'monthly' && cfg.couponPromaxPaise > 0), note = NOTE[plan], t = clock(), typed = CP.normCode(codeIn);
+    const ck = ckeyOf(plan === 'kid' ? 'kid' : 'videos', tier);   // the coupon record of Orbit Pro and of Pro Max are separate (each keeps its own renewal price)
     return db.runTransaction(async tx => {
       const cu = await tx.get(db.collection('couponUsers').doc(uid)), sub = await tx.get(db.collection('subscriptions').doc(uid));
       const cud = cu.exists ? (cu.data() || {}) : null, until = sub.exists ? toMs((sub.data() || {})[FIELD[note]]) : 0;
-      const has = !!(cud && cud.plans && cud.plans[note]), runs = CP.continues(until, t, cfg.couponGraceDays);
+      const has = !!(cud && cud.plans && cud.plans[ck]), runs = CP.continues(until, t, cfg.couponGraceDays);
       if (plan !== 'kid' && sub.exists) {   // a lower plan can not be bought on top of a higher one that is still running
         const sd = sub.data() || {};
         if (toMs(sd.until) > t && PLAN.rankOf(PLAN.normTier(sd.tier)) > PLAN.rankOf(tier)) return { err: reply(409, { code: 'higher_plan', error: 'Aapka plan pehle se isse upar hai. Neeche wala plan lene ki zaroorat nahi.' }) };
       }
       if (!typed) {
-        const lockPrice = Number(cud && cud.prices && cud.prices[note]) || Number(cud && cud.price) || 0;   // the price of THIS plan's first coupon payment (older records have one price for all)
+        const lockPrice = Number(cud && cud.prices && cud.prices[ck]) || (ck === 'videos_promax' ? 0 : Number(cud && cud.price)) || 0;   // the price of THIS plan's first coupon payment (older records have one price for all)
         if (has && runs && couponOk && lockPrice > 0 && CP.CID_RE.test(String(cud.cid))) return { days, list, amount: Math.min(list, Math.floor(lockPrice)), cid: cud.cid, kind: 'lock' };
         return { days, list, amount: list, cid: '', kind: 'list' };
       }
       const bad = reply(400, { code: 'bad_coupon', error: 'Ye coupon code sahi nahi hai.' });
-      if (!couponOk) return { err: reply(400, { code: 'coupon_not_here', error: 'Ye coupon sirf Orbit Pro (monthly) par chalta hai.' }) };
+      if (!couponOk) return { err: reply(400, { code: 'coupon_not_here', error: 'Ye coupon sirf Orbit Pro aur Pro Max (monthly) par chalta hai.' }) };
       if (!cfg.couponCode || !CP.codeOk(typed, cfg.couponCode)) return { err: bad };
-      const cid = CP.idOf(cfg.couponCode), amount = Math.min(list, cfg.couponPaise);
+      const cid = CP.idOf(cfg.couponCode), amount = Math.min(list, tier === 'promax' ? cfg.couponPromaxPaise : cfg.couponPaise);
       if (cud && cud.cid === cid) {   // already one of the coupon people
         if (has && !runs) return { err: reply(409, { code: 'coupon_used', error: 'Ye coupon aap pehle use kar chuke ho. Lagataar renew na karne se price wapas normal ho gaya.' }) };
         return { days, list, amount, cid, kind: 'code' };
@@ -84,14 +86,15 @@ function make({ db, Timestamp, env, fetchFn, now }) {
         else { newTier = want; if (active && PLAN.rankOf(curTier) < PLAN.rankOf(want)) { base = 0; upgraded = true; credit = P.upgradeCreditDays(cfg, curTier, want, cur - t); } }
       }
       const until = P.nextUntil(base, t, days) + credit * 86400000;   // credit: days left of the lower plan, converted by price (0 when it is not an upgrade)
-      tx.set(payRef, Object.assign({ uid, orderId: oid, amount, days, plan: note, at: Timestamp.fromMillis(t) }, cid ? { cid } : {}));   // cid: lets a refund give the coupon place back
+      const ck = ckeyOf(note, tier);
+      tx.set(payRef, Object.assign({ uid, orderId: oid, amount, days, plan: note, at: Timestamp.fromMillis(t) }, cid ? { cid, ck } : {}));   // cid: lets a refund give the coupon place back
       // upgradedAt: an upgrade throws away the days left of the lower plan, so a later refund of an EARLIER payment must not take days off the new plan.
       tx.set(subRef, Object.assign({ [field]: Timestamp.fromMillis(until), updatedAt: Timestamp.fromMillis(t) }, newTier ? { tier: newTier } : {}, upgraded ? { upgradedAt: Timestamp.fromMillis(t), upgradeCredit: credit } : {}), { merge: true });
       if (cuRef) {
         const cud = cu && cu.exists ? (cu.data() || {}) : null, d = cp && cp.exists ? (cp.data() || {}) : {}, same = !!(cud && cud.cid === cid);
         const holds = CP.cleanHolds(d.holds, t, uid);
-        if (same) tx.set(cuRef, Object.assign({ plans: Object.assign({}, cud.plans, { [note]: true }) }, cud.plans && cud.plans[note] ? {} : { prices: Object.assign({}, cud.prices, { [note]: amount }) }), { merge: true });
-        else { tx.set(cuRef, { cid, price: amount, prices: { [note]: amount }, at: t, plans: { [note]: true } }); tx.set(cpRef, { used: (Number(d.used) || 0) + 1, holds }, { merge: true }); }
+        if (same) tx.set(cuRef, Object.assign({ plans: Object.assign({}, cud.plans, { [ck]: true }) }, cud.plans && cud.plans[ck] ? {} : { prices: Object.assign({}, cud.prices, { [ck]: amount }) }), { merge: true });
+        else { tx.set(cuRef, { cid, price: amount, prices: { [ck]: amount }, at: t, plans: { [ck]: true } }); tx.set(cpRef, { used: (Number(d.used) || 0) + 1, holds }, { merge: true }); }
         if (same && Array.isArray(d.holds) && d.holds.length !== holds.length) tx.set(cpRef, { holds }, { merge: true });
       }
       const d = rb && rb.exists ? (rb.data() || {}) : null, ref = d && typeof d.referrerUid === 'string' ? d.referrerUid : '';
@@ -227,7 +230,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
         else if (Number(sd2.upgradeCredit) > 0) tx.set(subRef, { [fld]: Timestamp.fromMillis(P.afterRefund(toMs(sd2[fld]), t, Number(sd2.upgradeCredit))), upgradeCredit: 0, updatedAt: Timestamp.fromMillis(t) }, { merge: true });   // the lower plan is refunded: the days it was converted into go back too
         // A refunded coupon payment gives its coupon place back (the student stops being one of the coupon people when no coupon payment of his is left).
         if (cu && cu.exists && cp && cp.exists && (cu.data() || {}).cid === d.cid) {
-          const plans = Object.assign({}, (cu.data() || {}).plans), prices = Object.assign({}, (cu.data() || {}).prices); delete plans[d.plan === 'kid' ? 'kid' : 'videos']; delete prices[d.plan === 'kid' ? 'kid' : 'videos'];
+          const plans = Object.assign({}, (cu.data() || {}).plans), prices = Object.assign({}, (cu.data() || {}).prices); const rk = typeof d.ck === 'string' && d.ck ? d.ck : (d.plan === 'kid' ? 'kid' : 'videos'); delete plans[rk]; delete prices[rk];
           if (Object.keys(plans).length) tx.set(cuRef, { plans, prices }, { merge: true });
           else { tx.delete(cuRef); tx.set(cpRef, { used: Math.max(0, (Number((cp.data() || {}).used) || 0) - 1) }, { merge: true }); }
         }

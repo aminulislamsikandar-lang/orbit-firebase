@@ -128,7 +128,7 @@
       var pay = el('button', 'Pay karo', 'width:100%;padding:12px;border-radius:12px;border:0;background:#111;color:#fff;font-size:16px;font-weight:600;cursor:pointer', { type: 'button' });
       var close = el('button', 'Band karo', 'width:100%;margin-top:8px;padding:10px;border-radius:12px;border:0;background:transparent;color:#555;font-size:14px;cursor:pointer', { type: 'button' });
       row.appendChild(inp); row.appendChild(apply);
-      if (plan === 'classes' && !(tier === 'pro' && period === 'monthly')) row.style.display = 'none';   // the coupon is for Kid and Orbit Pro monthly only
+      if (plan === 'classes' && !((tier === 'pro' || tier === 'promax') && period === 'monthly')) row.style.display = 'none';   // the coupon is for Kid, Orbit Pro and Pro Max monthly only
       [title, price, sub, row, msg, pay, close].forEach(function (x) { card.appendChild(x); }); back.appendChild(card); document.body.appendChild(back);
       function done(v) { try { document.removeEventListener('keydown', onKey); } catch (e) { /* ignore */ } if (back.parentNode) back.parentNode.removeChild(back); boxOpen = false; resolve(v); }
       function onKey(e) { if (e.key === 'Escape') done(false); }
