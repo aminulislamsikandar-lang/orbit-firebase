@@ -42,7 +42,7 @@ const day = M => (M._tab('day'), M.viewHTML());
   const pr = M._aitest();
   t('AI Test: while the AI is working no block can start, nothing is locked yet', M._sess() === null && M.guard('home') === false);
   await pr;
-  t('AI Test: asks the server for today\'s chapter (Science chapter 1), not the Mock test', api.length === 1 && api[0].path === '/api/mission/aitest' && JSON.stringify(api[0].body) === JSON.stringify({ course: 'c10-science', ch: 1 }) && !calls.includes('mock'));
+  t('AI Test: asks the server for today\'s chapter (Science chapter 1), not the Mock test', api.length === 1 && api[0].path === '/api/mission/aitest' && JSON.stringify(api[0].body) === JSON.stringify({ course: 'c10-science', ch: 1, subject: 'Science', m: 0, l: 0 }) && !calls.includes('mock'));
   h = M.viewHTML(true);
   t('AI Test: question 1 of 5 is on the screen at once with 4 options and no Mission tabs', M._sess() && M._sess().blk === 1 && /AI Test/.test(h) && /Sawaal 1 \/ 5/.test(h) && /Test question 1\?/.test(h) && (h.match(/data-ms="atpick"/g) || []).length === 4 && !/data-ms="tab"/.test(h) && /Class 10 Science · Chapter 1/.test(h));
   t('AI Test: the Mission page is the only page allowed', M.guard('mission') === true && M.guard('esperto') === false && M.guard('home') === false && M.guard('mock') === false);

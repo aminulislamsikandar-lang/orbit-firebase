@@ -11,8 +11,8 @@
   const DAYN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   const BL = () => (g.MISSION && MISSION.blocks ? MISSION.blocks() : [['Esperto', 15], ['AI Test', 15], ['Mixed Activity', 30]]);
   const C0 = 2 * Math.PI * 42;
-  const ring = (v, mx, col) => `<svg viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="${v} of ${mx}" style="display:block;margin:0 auto"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--ln)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C0 * v / mx} ${C0}" transform="rotate(-90 50 50)"/><text x="50" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="var(--tx)">${v}m</text></svg>`;
-  const bar = v => `<div style="height:8px;border-radius:8px;background:var(--ln);overflow:hidden;margin:6px 0 3px"><i style="display:block;height:100%;width:${Math.max(0, Math.min(100, v))}%;background:var(--tx)"></i></div>`;
+  const ring = (v, mx, col) => `<svg viewBox="0 0 100 100" width="156" height="156" role="img" aria-label="${v} of ${mx}" class="dd-svg"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--ln)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C0 * v / mx} ${C0}" transform="rotate(-90 50 50)"/><text x="50" y="53" text-anchor="middle" font-size="23" font-weight="700" fill="var(--tx)" font-family="'Baloo 2',system-ui,sans-serif">${v}m</text><text x="50" y="67" text-anchor="middle" font-size="8" fill="var(--mut)">of ${mx}m</text></svg>`;
+  const bar = v => `<div style="height:10px;border-radius:10px;background:var(--ln);overflow:hidden;margin:10px 0 6px"><i style="display:block;height:100%;width:${Math.max(0, Math.min(100, v))}%;background:var(--ok,#2f9e5f)"></i></div>`;
   // All numbers, worked out once from the Mission log and plan (nothing stored here).
   function calc() {
     const M = g.MISSION, log = M && M.log ? M.log() : {}, sm = M && M.summary ? M.summary() : { made: false };
@@ -21,9 +21,11 @@
     let st = 0; for (let i = blk(now) === NB ? 0 : 1; blk(addD(now, -i)) === NB; i++) st++;
     return { log, sm, now, NB, blk, min, bd, core, wk, wkMS, full, st };
   }
-  const dayCard = D => `<div class="card"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1">${ring(D.core, 60, 'var(--ok,#2f9e5f)')}</div><div style="flex:1"><div style="font:700 28px/1 Georgia,serif">${D.core}/60</div><div class="mut" style="margin:2px 0 8px">minute Core time</div>${BL().map((b, i) => b[0]).map((m, i) => `<div style="font-size:13px;opacity:${i < D.bd ? 1 : .45}">${i < D.bd ? '&#10003; ' : ''}${m}</div>`).join('')}</div></div></div>`;
-  const weekGoal = D => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${D.full} / 7 din poore</b><span class="mut">Streak: ${D.st} din</span></div>${bar(D.full / 7 * 100)}<div style="display:flex;gap:6px;margin-top:10px">${D.wkMS.map(d => `<div style="flex:1;text-align:center;font-size:12px;opacity:${d > D.now ? .45 : 1}" class="mut"><i style="display:block;width:100%;aspect-ratio:1;border-radius:50%;border:1.6px solid ${D.blk(d) === D.NB ? 'var(--tx)' : 'var(--ln)'};background:${D.blk(d) === D.NB ? 'var(--tx)' : 'none'};margin-bottom:3px"></i>${DAYN[d2(d).getDay()]}</div>`).join('')}</div></div>`;
-  const weekChart = D => `<div class="card"><svg viewBox="0 0 330 120" width="100%" role="img" aria-label="Core minutes, last 7 days">${D.wk.map((d, i) => `<rect x="${i * 47 + 8}" y="${100 - D.min(d) * 1.4}" width="30" height="${Math.max(2, D.min(d) * 1.4)}" rx="6" fill="var(--tx)" opacity="${i === 6 ? 1 : .55}"/><text x="${i * 47 + 23}" y="116" text-anchor="middle" font-size="12" fill="var(--mut)">${DAYN[d2(d).getDay()]}</text>`).join('')}</svg></div>`;
+  const dayCard = D => `<div class="card"><div class="dd-row"><div class="dd-ring">${ring(D.core, 60, 'var(--ok,#2f9e5f)')}</div><div class="dd-info"><div class="dd-big">${D.core}/60</div><div class="mut">minute Core time</div><ul class="dd-list">${BL().map((b, i) => `<li class="${i < D.bd ? 'on' : 'off'}"><span class="dd-nm">${i < D.bd ? '&#10003; ' : ''}${b[0]}</span><span class="mut">${i < D.bd ? b[1] : 0} / ${b[1]} min</span></li>`).join('')}</ul></div></div></div>`;
+  const weekGoal = D => `<div class="card"><div class="dd-top"><b>${D.full} / 7 din poore</b><span class="mut">Streak: ${D.st} din</span></div>${bar(D.full / 7 * 100)}<div class="wg-days">${D.wkMS.map(d => { const ok = D.blk(d) === D.NB, td = d === D.now; return `<div class="wg-d${td ? ' td' : ''}" style="opacity:${d > D.now ? .45 : 1}"><i style="border:${td && !ok ? 2 : 1.6}px solid ${ok || td ? 'var(--tx)' : 'var(--ln)'};background:${ok ? 'var(--tx)' : 'none'}"></i>${DAYN[d2(d).getDay()]}</div>`; }).join('')}</div></div>`;
+  const weekChart = D => `<div class="card"><svg viewBox="0 0 330 142" width="100%" role="img" aria-label="Core minutes, last 7 days"><line x1="0" x2="330" y1="16" y2="16" stroke="var(--mut)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/><line x1="0" x2="330" y1="100" y2="100" stroke="var(--ln)" stroke-width="1"/><text x="326" y="11" text-anchor="end" font-size="10" fill="var(--mut)">Lakshya 60m</text>${D.wk.map((d, i) => { const m = D.min(d), td = i === 6; return `<rect x="${i * 47 + 8}" y="${100 - Math.max(2, m * 1.4)}" width="30" height="${Math.max(2, m * 1.4)}" rx="6" fill="${m ? 'var(--tx)' : 'var(--ln)'}" opacity="${m ? (td ? 1 : .55) : 1}"/><text x="${i * 47 + 23}" y="117" text-anchor="middle" font-size="12" font-weight="${td ? 700 : 400}" fill="${td ? 'var(--tx)' : 'var(--mut)'}">${DAYN[d2(d).getDay()]}</text><text x="${i * 47 + 23}" y="133" text-anchor="middle" font-size="10" fill="var(--mut)">${+d.slice(8)}</text>`; }).join('')}</svg></div>`;
+  // Four numbers at a glance (Overview only): today, streak, full days this week, minutes in the last 7 days.
+  const strip = D => { const w7 = D.wk.reduce((a, d) => a + D.min(d), 0), c = (l, v, u) => `<div><span class="mut">${l}</span><b>${v}<small>${u}</small></b></div>`; return `<div class="dstrip">${c('Aaj ka Core time', D.core, ' / 60 min')}${c('Streak', D.st, ' din')}${c('Is hafte poore din', D.full, ' / 7')}${c('Pichhle 7 din', w7, ' min')}</div>`; };
   function journey(D) {
     const { sm, log, now, NB, blk } = D;
     let plan = '<p class="mut" style="margin:0">Mission abhi banaya nahi. Mission page par Mission Maker se banao.</p>';
@@ -45,7 +47,7 @@
   // The full Overview (unchanged)
   function viewHTML() {
     const D = calc();
-    return `<div data-dash><h1 style="font-size:26px;margin-top:14px">Dashboard</h1><p class="mut" style="margin:0 0 10px">${SUB}</p>
+    return `<div data-dash><h1 class="dsh-h1">Dashboard</h1><p class="mut dsh-sub">${SUB}</p>${strip(D)}
     <h2 class="sec">Aaj</h2>${dayCard(D)}
     <h2 class="sec">Is hafte ka lakshya (Somvaar se Ravivaar)</h2>${weekGoal(D)}
     <h2 class="sec">Pichhle 7 din (Core minute)</h2>${weekChart(D)}
@@ -55,7 +57,7 @@
   function scopeHTML(scope) {
     const D = calc(), name = { day: 'Day', weekly: 'Weekly', monthly: 'Monthly' }[scope] || 'Day';
     const core = scope === 'weekly' ? `${weekGoal(D)}<h2 class="sec">Pichhle 7 din (Core minute)</h2>${weekChart(D)}` : scope === 'monthly' ? monthCard(D) : dayCard(D);
-    return `<div data-dash data-dash-scope="${esc(scope)}"><h1 style="font-size:26px;margin-top:14px">${name} Dashboard</h1><p class="mut" style="margin:0 0 10px">${SUB}</p><h2 class="sec">Core</h2>${core}</div>`;
+    return `<div data-dash data-dash-scope="${esc(scope)}"><h1 class="dsh-h1">${name} Dashboard</h1><p class="mut dsh-sub">${SUB}</p><h2 class="sec">Core</h2>${core}</div>`;
   }
   g.DASH = { viewHTML, scopeHTML };
 })();

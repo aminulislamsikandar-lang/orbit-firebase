@@ -126,6 +126,30 @@ body.nofoot .seofoot{display:none}   /* the footer links show on the two startin
 .chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
 h2.sec{margin:26px 0 8px;font-size:20px}
 .card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 0 var(--ln)}
+/* Dashboard (public/dash.js): warm paper / dark cards, green progress, Baloo 2 numbers */
+[data-dash]{--ok:#2a8a52}
+:root[data-theme="dark"] [data-dash]{--ok:#4cc486}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-dash]{--ok:#4cc486}}
+[data-dash] .card{border:1px solid var(--ln);padding:22px;box-shadow:none}
+.dsh-h1{font-size:34px;margin:14px 0 4px}
+.dsh-sub{margin:0 0 18px}
+.dstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin:0 0 8px}
+.dstrip>div{background:var(--card);padding:16px 18px}
+.dstrip span{display:block}
+.dstrip b{display:block;font:700 30px/1.2 'Baloo 2',system-ui,sans-serif}
+.dstrip small{font-size:15px;font-weight:600;color:var(--mut)}
+.dd-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.dd-ring{flex:0 0 156px}.dd-svg{display:block}
+.dd-info{flex:1 1 220px;min-width:0}
+.dd-big{font:700 42px/1 'Baloo 2',system-ui,sans-serif}
+.dd-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dd-list li{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.dd-list li.off .dd-nm{opacity:.55}.dd-list li.on .dd-nm{font-weight:600}
+.dd-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wg-days{display:flex;gap:8px;margin-top:14px}
+.wg-d{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--mut)}
+.wg-d i{display:block;width:100%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;margin-bottom:4px}
+.wg-d.td{color:var(--tx);font-weight:700}
 .qn{font-weight:700;margin-bottom:4px}
 .q p{margin:4px 0}
 .q .pt{margin:3px 0 3px 12px}

@@ -1,0 +1,1231 @@
+{
+ "v": 1,
+ "subject": "gm",
+ "name": "General Maths",
+ "pass": 30,
+ "mcq": [
+  {
+   "id": "gm-m001",
+   "tier": 1,
+   "topic": "Real numbers",
+   "q": "Which of the following is an irrational number?",
+   "o": [
+    "√12/√3",
+    "√2/(5√3)",
+    "√8/√18",
+    "√45/√5"
+   ],
+   "a": 1,
+   "e": "√12/√3 = 2, √8/√18 = 2/3 and √45/√5 = 3 are all rational. √2/(5√3) cannot be written as p/q, so it is irrational.",
+   "src": "gm-25.1"
+  },
+  {
+   "id": "gm-m002",
+   "tier": 1,
+   "topic": "Polynomials",
+   "q": "When the polynomial p(x) = x³ + 2x² − 5x + 4 is divided by x − 1, what is the remainder?",
+   "o": [
+    "−2",
+    "4",
+    "6",
+    "2"
+   ],
+   "a": 3,
+   "e": "By the Remainder Theorem, remainder = p(1) = 1 + 2 − 5 + 4 = 2.",
+   "src": "gm-25.2"
+  },
+  {
+   "id": "gm-m003",
+   "tier": 1,
+   "topic": "Triangles aur similarity",
+   "q": "In △ABC, AB = 8 cm and DE ∥ BC, such that AE = (1/4)AC. What is the length of AD?",
+   "o": [
+    "4 cm",
+    "1.5 cm",
+    "2 cm",
+    "3 cm"
+   ],
+   "a": 2,
+   "e": "DE ∥ BC, so AD/AB = AE/AC = 1/4 (Basic Proportionality Theorem). AD = 8/4 = 2 cm.",
+   "src": "gm-25.10"
+  },
+  {
+   "id": "gm-m004",
+   "tier": 1,
+   "topic": "Coordinate geometry",
+   "q": "For which value of k are the points (1, −2), (3, 2) and (5, k) collinear?",
+   "o": [
+    "6",
+    "4",
+    "8",
+    "10"
+   ],
+   "a": 0,
+   "e": "Equal slopes: (2 + 2)/(3 − 1) = (k − 2)/(5 − 3), so 2 = (k − 2)/2 and k = 6.",
+   "src": "gm-25.12"
+  },
+  {
+   "id": "gm-m005",
+   "tier": 1,
+   "topic": "Trigonometry: ratios aur identities",
+   "q": "What is the value of tan10° tan20° tan45° tan70° tan80°?",
+   "o": [
+    "1",
+    "1/√3",
+    "√3",
+    "0"
+   ],
+   "a": 0,
+   "e": "tan70° = cot20° and tan80° = cot10°, so tan20°·cot20° = 1 and tan10°·cot10° = 1. Also tan45° = 1. Product = 1.",
+   "src": "gm-25.14"
+  },
+  {
+   "id": "gm-m006",
+   "tier": 1,
+   "topic": "Surface area aur volume",
+   "q": "Four identical solid cubes of side 3 units are joined end-to-end to form a cuboid. What is the volume of the cuboid in cubic units?",
+   "o": [
+    "144",
+    "81",
+    "108",
+    "36"
+   ],
+   "a": 2,
+   "e": "Each cube has volume 3 × 3 × 3 = 27. Joining does not change the volume, so the total is 4 × 27 = 108.",
+   "src": "gm-25.20"
+  },
+  {
+   "id": "gm-m007",
+   "tier": 1,
+   "topic": "Probability",
+   "q": "Two fair dice are thrown together. What is the probability that the sum of the numbers is 7?",
+   "o": [
+    "5/36",
+    "7/36",
+    "1/12",
+    "1/6"
+   ],
+   "a": 3,
+   "e": "Total outcomes = 36. Sum 7 comes from (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 outcomes. 6/36 = 1/6.",
+   "src": "gm-25.23"
+  },
+  {
+   "id": "gm-m008",
+   "tier": 1,
+   "topic": "Circle se jude area",
+   "q": "The area of a sector of a circle with radius R and central angle 60° is",
+   "o": [
+    "πR²/3",
+    "πR²/6",
+    "πR²/2",
+    "πR²/12"
+   ],
+   "a": 1,
+   "e": "Area of a sector = (θ/360°) × πR² = (60/360) × πR² = πR²/6.",
+   "src": "gm-25.17"
+  },
+  {
+   "id": "gm-m009",
+   "tier": 1,
+   "topic": "Do chalon wale linear equations",
+   "q": "Which of the following is a linear equation in two variables?",
+   "o": [
+    "xy = 5",
+    "3x − 5y = 2",
+    "x + 1/y = 3",
+    "x² + y = 4"
+   ],
+   "a": 1,
+   "e": "A linear equation in two variables has both x and y only to the power 1 and no product xy. Only 3x − 5y = 2 fits.",
+   "src": "gm-25.4"
+  },
+  {
+   "id": "gm-m010",
+   "tier": 1,
+   "topic": "Circle aur tangents",
+   "q": "From an external point P, tangents PA and PB are drawn to a circle with centre O. If ∠APB = 80°, what is ∠AOB?",
+   "o": [
+    "50°",
+    "80°",
+    "100°",
+    "120°"
+   ],
+   "a": 2,
+   "e": "OA ⊥ PA and OB ⊥ PB, so in quadrilateral OAPB the angles at A and B are 90° each. ∠AOB = 360° − 90° − 90° − 80° = 100°.",
+   "src": "gm-25.16"
+  },
+  {
+   "id": "gm-m011",
+   "tier": 1,
+   "topic": "Arithmetic progression (AP)",
+   "q": "Which is the correct expression for the 50th term of the sequence 3, 7, 11, 15, ...?",
+   "o": [
+    "3 + 49 × 4",
+    "3 + 49 × 7",
+    "4 + 49 × 3",
+    "3 + 50 × 4"
+   ],
+   "a": 0,
+   "e": "a = 3 and d = 4. The nth term is a + (n − 1)d, so a₅₀ = 3 + 49 × 4.",
+   "src": "gm-25.8"
+  },
+  {
+   "id": "gm-m012",
+   "tier": 1,
+   "topic": "Quadratic equations",
+   "q": "For what value of k can the equation (k + 3)x² + 4x − 1 = 0 NOT be a quadratic equation?",
+   "o": [
+    "−4",
+    "3",
+    "0",
+    "−3"
+   ],
+   "a": 3,
+   "e": "An equation is quadratic only if the coefficient of x² is not zero. k + 3 = 0 gives k = −3, so it is not quadratic then.",
+   "src": "gm-25.6"
+  },
+  {
+   "id": "gm-m013",
+   "tier": 1,
+   "topic": "Statistics",
+   "q": "What are the mean and the median, respectively, of the first 5 square numbers 1, 4, 9, 16, 25?",
+   "o": [
+    "9 and 11",
+    "11 and 11",
+    "55 and 9",
+    "11 and 9"
+   ],
+   "a": 3,
+   "e": "Mean = (1 + 4 + 9 + 16 + 25)/5 = 55/5 = 11. The middle (3rd) value is 9, so the median is 9.",
+   "src": "gm-25.22"
+  },
+  {
+   "id": "gm-m014",
+   "tier": 1,
+   "topic": "Constructions",
+   "q": "To divide a line segment PQ in the ratio 3 : 4, what is the minimum number of points to be marked at equal intervals on the ray drawn at P?",
+   "o": [
+    "4",
+    "12",
+    "7",
+    "3"
+   ],
+   "a": 2,
+   "e": "The minimum number of points is the larger of the two ratio terms added: 3 + 4 = 7.",
+   "src": "gm-25.37"
+  },
+  {
+   "id": "gm-m015",
+   "tier": 1,
+   "topic": "Heights and distances",
+   "q": "A tower stands vertically on the ground. From a point on the ground 10 m away from its foot, the angle of elevation of the top is 60°. What is the height of the tower?",
+   "o": [
+    "10√3 m",
+    "20 m",
+    "10/√3 m",
+    "10 m"
+   ],
+   "a": 0,
+   "e": "tan60° = height/10, so height = 10 × √3 = 10√3 m.",
+   "src": "gm-20.8"
+  },
+  {
+   "id": "gm-m016",
+   "tier": 1,
+   "topic": "Variation (samanupat)",
+   "q": "If p ∝ q and p = 4 when q = 20, then what is q when p = 6?",
+   "o": [
+    "12",
+    "30",
+    "120",
+    "24"
+   ],
+   "a": 1,
+   "e": "p = kq with k = 4/20 = 1/5. When p = 6, q = 6 ÷ (1/5) = 30.",
+   "src": "gm-25.25"
+  },
+  {
+   "id": "gm-m017",
+   "tier": 1,
+   "topic": "Real numbers",
+   "q": "Which of the following is the square of an odd natural number?",
+   "o": [
+    "144",
+    "196",
+    "121",
+    "36"
+   ],
+   "a": 2,
+   "e": "121 = 11² and 11 is odd. 36 = 6², 144 = 12² and 196 = 14² are squares of even numbers.",
+   "src": "gm-25.27"
+  },
+  {
+   "id": "gm-m018",
+   "tier": 1,
+   "topic": "Polynomials",
+   "q": "A quadratic polynomial p(x) = x² + bx + c has zeroes α and β. If α + β = 5 and α² + β² = 13, what are b and c?",
+   "o": [
+    "b = −5, c = −6",
+    "b = −5, c = 6",
+    "b = 5, c = 6",
+    "b = 5, c = −6"
+   ],
+   "a": 1,
+   "e": "αβ = [(α + β)² − (α² + β²)]/2 = (25 − 13)/2 = 6. Sum of zeroes = −b = 5, so b = −5; product = c = 6.",
+   "src": "gm-25.30"
+  },
+  {
+   "id": "gm-m019",
+   "tier": 1,
+   "topic": "Triangles aur similarity",
+   "q": "If △ABC ~ △PQR with ∠A = 50° and ∠B = 60°, what is ∠R?",
+   "o": [
+    "80°",
+    "60°",
+    "50°",
+    "70°"
+   ],
+   "a": 3,
+   "e": "Similar triangles have equal corresponding angles. ∠C = 180° − 50° − 60° = 70°, and ∠R corresponds to ∠C.",
+   "src": "gm-25.36"
+  },
+  {
+   "id": "gm-m020",
+   "tier": 1,
+   "topic": "Coordinate geometry",
+   "q": "The point (x, y) is equidistant from the points (5, 1) and (1, 5). Then",
+   "o": [
+    "x = y",
+    "x = 3y",
+    "x + y = 6",
+    "2x = y"
+   ],
+   "a": 0,
+   "e": "(x − 5)² + (y − 1)² = (x − 1)² + (y − 5)² simplifies to −8x + 8y = 0, so x = y.",
+   "src": "gm-20.6"
+  },
+  {
+   "id": "gm-m021",
+   "tier": 2,
+   "topic": "Real numbers",
+   "q": "What is the HCF of 36 and 84?",
+   "o": [
+    "6",
+    "24",
+    "12",
+    "36"
+   ],
+   "a": 2,
+   "e": "36 = 2² × 3² and 84 = 2² × 3 × 7. The common factors give HCF = 2² × 3 = 12."
+  },
+  {
+   "id": "gm-m022",
+   "tier": 2,
+   "topic": "Real numbers",
+   "q": "The HCF of two numbers is 6 and their LCM is 90. If one number is 18, the other number is",
+   "o": [
+    "15",
+    "30",
+    "60",
+    "45"
+   ],
+   "a": 1,
+   "e": "HCF × LCM = product of the numbers, so the other number = (6 × 90)/18 = 30."
+  },
+  {
+   "id": "gm-m023",
+   "tier": 2,
+   "topic": "Real numbers",
+   "q": "Which of the following has a terminating decimal expansion?",
+   "o": [
+    "3/8",
+    "2/15",
+    "5/12",
+    "1/7"
+   ],
+   "a": 0,
+   "e": "A fraction in lowest terms terminates only if its denominator has just 2 and 5 as prime factors. 8 = 2³, so 3/8 = 0.375 terminates."
+  },
+  {
+   "id": "gm-m024",
+   "tier": 2,
+   "topic": "Polynomials",
+   "q": "What are the sum and the product of the zeroes of x² − 7x + 10?",
+   "o": [
+    "10 and 7",
+    "7 and −10",
+    "−7 and 10",
+    "7 and 10"
+   ],
+   "a": 3,
+   "e": "For ax² + bx + c, sum = −b/a = 7 and product = c/a = 10."
+  },
+  {
+   "id": "gm-m025",
+   "tier": 2,
+   "topic": "Polynomials",
+   "q": "A quadratic polynomial whose zeroes are 2 and −3 is",
+   "o": [
+    "x² + x + 6",
+    "x² − x − 6",
+    "x² − 5x + 6",
+    "x² + x − 6"
+   ],
+   "a": 3,
+   "e": "Sum of zeroes = 2 + (−3) = −1 and product = −6, so the polynomial is x² − (−1)x + (−6) = x² + x − 6."
+  },
+  {
+   "id": "gm-m026",
+   "tier": 2,
+   "topic": "Polynomials",
+   "q": "If 2 is a zero of the polynomial x² − 3x + k, what is the value of k?",
+   "o": [
+    "−4",
+    "4",
+    "2",
+    "−2"
+   ],
+   "a": 2,
+   "e": "Put x = 2: 4 − 6 + k = 0, so k = 2."
+  },
+  {
+   "id": "gm-m027",
+   "tier": 2,
+   "topic": "Triangles aur similarity",
+   "q": "The sides of two similar triangles are in the ratio 3 : 5. What is the ratio of their areas?",
+   "o": [
+    "27 : 125",
+    "9 : 25",
+    "6 : 10",
+    "3 : 5"
+   ],
+   "a": 1,
+   "e": "The ratio of the areas of similar triangles is the square of the ratio of their corresponding sides: 3² : 5² = 9 : 25."
+  },
+  {
+   "id": "gm-m028",
+   "tier": 2,
+   "topic": "Triangles aur similarity",
+   "q": "In △ABC, DE ∥ BC with D on AB and E on AC. If AD = 2 cm, DB = 3 cm and AE = 4 cm, what is EC?",
+   "o": [
+    "6 cm",
+    "4 cm",
+    "8/3 cm",
+    "5 cm"
+   ],
+   "a": 0,
+   "e": "By the Basic Proportionality Theorem AD/DB = AE/EC, so 2/3 = 4/EC and EC = 6 cm."
+  },
+  {
+   "id": "gm-m029",
+   "tier": 2,
+   "topic": "Triangles aur similarity",
+   "q": "The legs of a right-angled triangle are 9 cm and 12 cm. What is the length of its hypotenuse?",
+   "o": [
+    "15 cm",
+    "13 cm",
+    "17 cm",
+    "21 cm"
+   ],
+   "a": 0,
+   "e": "By Pythagoras, hypotenuse² = 81 + 144 = 225, so the hypotenuse = 15 cm."
+  },
+  {
+   "id": "gm-m030",
+   "tier": 2,
+   "topic": "Coordinate geometry",
+   "q": "What is the distance between the points (3, 4) and (9, 12)?",
+   "o": [
+    "14",
+    "10",
+    "8",
+    "√28"
+   ],
+   "a": 1,
+   "e": "Distance = √[(9 − 3)² + (12 − 4)²] = √(36 + 64) = √100 = 10."
+  },
+  {
+   "id": "gm-m031",
+   "tier": 2,
+   "topic": "Coordinate geometry",
+   "q": "What is the mid-point of the line segment joining (2, −4) and (8, 6)?",
+   "o": [
+    "(10, 2)",
+    "(3, 5)",
+    "(6, 10)",
+    "(5, 1)"
+   ],
+   "a": 3,
+   "e": "Mid-point = ((2 + 8)/2, (−4 + 6)/2) = (5, 1)."
+  },
+  {
+   "id": "gm-m032",
+   "tier": 2,
+   "topic": "Coordinate geometry",
+   "q": "A point P divides the line segment joining (1, 3) and (6, 8) internally in the ratio 2 : 3. What are the coordinates of P?",
+   "o": [
+    "(5, 7)",
+    "(4, 6)",
+    "(3, 5)",
+    "(2, 4)"
+   ],
+   "a": 2,
+   "e": "Section formula: x = (2 × 6 + 3 × 1)/5 = 3 and y = (2 × 8 + 3 × 3)/5 = 5."
+  },
+  {
+   "id": "gm-m033",
+   "tier": 2,
+   "topic": "Coordinate geometry",
+   "q": "What is the area of the triangle with vertices (0, 0), (4, 0) and (0, 6) in square units?",
+   "o": [
+    "10",
+    "24",
+    "6",
+    "12"
+   ],
+   "a": 3,
+   "e": "The triangle is right-angled with base 4 and height 6. Area = ½ × 4 × 6 = 12."
+  },
+  {
+   "id": "gm-m034",
+   "tier": 2,
+   "topic": "Trigonometry: ratios aur identities",
+   "q": "What is the value of sin60° × cos30°?",
+   "o": [
+    "√3/4",
+    "√3/2",
+    "3/4",
+    "1/2"
+   ],
+   "a": 2,
+   "e": "sin60° = √3/2 and cos30° = √3/2, so the product = 3/4."
+  },
+  {
+   "id": "gm-m035",
+   "tier": 2,
+   "topic": "Trigonometry: ratios aur identities",
+   "q": "If sinθ = 3/5 and θ is acute, what is tanθ?",
+   "o": [
+    "4/5",
+    "3/4",
+    "4/3",
+    "5/3"
+   ],
+   "a": 1,
+   "e": "cosθ = √(1 − 9/25) = 4/5, so tanθ = sinθ/cosθ = (3/5)/(4/5) = 3/4."
+  },
+  {
+   "id": "gm-m036",
+   "tier": 2,
+   "topic": "Trigonometry: ratios aur identities",
+   "q": "Which of the following is a correct trigonometric identity?",
+   "o": [
+    "1 + tan²θ = sec²θ",
+    "sin²θ − cos²θ = 1",
+    "1 + tan²θ = cosec²θ",
+    "1 + cot²θ = sec²θ"
+   ],
+   "a": 0,
+   "e": "Dividing sin²θ + cos²θ = 1 by cos²θ gives tan²θ + 1 = sec²θ. The other statements are false."
+  },
+  {
+   "id": "gm-m037",
+   "tier": 2,
+   "topic": "Trigonometry: ratios aur identities",
+   "q": "If tanA = 1 and A is acute, what is the value of sinA cosA?",
+   "o": [
+    "1/4",
+    "1/2",
+    "√3/2",
+    "1"
+   ],
+   "a": 1,
+   "e": "tanA = 1 means A = 45°. sin45° × cos45° = (1/√2)(1/√2) = 1/2."
+  },
+  {
+   "id": "gm-m038",
+   "tier": 2,
+   "topic": "Heights and distances",
+   "q": "A tower 30 m high casts a shadow 30 m long on the ground. What is the angle of elevation of the sun?",
+   "o": [
+    "45°",
+    "60°",
+    "30°",
+    "90°"
+   ],
+   "a": 0,
+   "e": "tan(angle) = height/shadow = 30/30 = 1, so the angle of elevation is 45°."
+  },
+  {
+   "id": "gm-m039",
+   "tier": 2,
+   "topic": "Surface area aur volume",
+   "q": "The radius of a cone's base is 7 cm and its slant height is 25 cm. What is its curved surface area? (π = 22/7)",
+   "o": [
+    "1100 cm²",
+    "175 cm²",
+    "550 cm²",
+    "154 cm²"
+   ],
+   "a": 2,
+   "e": "CSA = πrl = (22/7) × 7 × 25 = 550 cm²."
+  },
+  {
+   "id": "gm-m040",
+   "tier": 2,
+   "topic": "Surface area aur volume",
+   "q": "What is the volume of a sphere of radius 3 cm?",
+   "o": [
+    "27π cm³",
+    "12π cm³",
+    "108π cm³",
+    "36π cm³"
+   ],
+   "a": 3,
+   "e": "Volume = (4/3)πr³ = (4/3)π × 27 = 36π cm³."
+  },
+  {
+   "id": "gm-m041",
+   "tier": 2,
+   "topic": "Surface area aur volume",
+   "q": "What is the volume of a cylinder of radius 7 cm and height 10 cm? (π = 22/7)",
+   "o": [
+    "1540 cm³",
+    "770 cm³",
+    "3080 cm³",
+    "440 cm³"
+   ],
+   "a": 0,
+   "e": "Volume = πr²h = (22/7) × 49 × 10 = 1540 cm³."
+  },
+  {
+   "id": "gm-m042",
+   "tier": 2,
+   "topic": "Surface area aur volume",
+   "q": "What is the total surface area of a solid hemisphere of radius r?",
+   "o": [
+    "4πr²",
+    "3πr²",
+    "2πr²",
+    "(2/3)πr³"
+   ],
+   "a": 1,
+   "e": "Curved surface 2πr² plus the flat circular face πr² gives 3πr²."
+  },
+  {
+   "id": "gm-m043",
+   "tier": 2,
+   "topic": "Probability",
+   "q": "A bag has 3 red and 5 blue balls. One ball is drawn at random. What is the probability that it is red?",
+   "o": [
+    "1/3",
+    "3/5",
+    "5/8",
+    "3/8"
+   ],
+   "a": 3,
+   "e": "Favourable outcomes = 3 and total outcomes = 8, so P(red) = 3/8."
+  },
+  {
+   "id": "gm-m044",
+   "tier": 2,
+   "topic": "Probability",
+   "q": "If P(E) = 0.35, what is the probability of 'not E'?",
+   "o": [
+    "0.75",
+    "0.35",
+    "0.65",
+    "1.35"
+   ],
+   "a": 2,
+   "e": "P(E) + P(not E) = 1, so P(not E) = 1 − 0.35 = 0.65."
+  },
+  {
+   "id": "gm-m045",
+   "tier": 2,
+   "topic": "Probability",
+   "q": "One card is drawn at random from a well-shuffled pack of 52 cards. What is the probability that it is a king?",
+   "o": [
+    "1/13",
+    "1/4",
+    "4/13",
+    "1/52"
+   ],
+   "a": 0,
+   "e": "There are 4 kings, so P = 4/52 = 1/13."
+  },
+  {
+   "id": "gm-m046",
+   "tier": 2,
+   "topic": "Circle se jude area",
+   "q": "What is the area of a circle whose circumference is 44 cm? (π = 22/7)",
+   "o": [
+    "308 cm²",
+    "44 cm²",
+    "154 cm²",
+    "22 cm²"
+   ],
+   "a": 2,
+   "e": "2πr = 44 gives r = 7 cm. Area = πr² = (22/7) × 49 = 154 cm²."
+  },
+  {
+   "id": "gm-m047",
+   "tier": 2,
+   "topic": "Circle se jude area",
+   "q": "What is the length of the arc of a sector of radius 21 cm and angle 60°? (π = 22/7)",
+   "o": [
+    "44 cm",
+    "66 cm",
+    "11 cm",
+    "22 cm"
+   ],
+   "a": 3,
+   "e": "Arc length = (60/360) × 2π × 21 = (1/6) × 132 = 22 cm."
+  },
+  {
+   "id": "gm-m048",
+   "tier": 2,
+   "topic": "Do chalon wale linear equations",
+   "q": "If x + y = 7 and x − y = 3, what is the value of x?",
+   "o": [
+    "4",
+    "5",
+    "2",
+    "10"
+   ],
+   "a": 1,
+   "e": "Adding the equations gives 2x = 10, so x = 5 (and y = 2)."
+  },
+  {
+   "id": "gm-m049",
+   "tier": 2,
+   "topic": "Do chalon wale linear equations",
+   "q": "The pair of equations 2x + 3y = 5 and 4x + 6y = 10 has",
+   "o": [
+    "a unique solution",
+    "infinitely many solutions",
+    "exactly two solutions",
+    "no solution"
+   ],
+   "a": 1,
+   "e": "The second equation is twice the first, so the lines coincide and every point on the line is a solution."
+  },
+  {
+   "id": "gm-m050",
+   "tier": 2,
+   "topic": "Do chalon wale linear equations",
+   "q": "The pair of equations x + 2y = 3 and 2x + 4y = 7 has",
+   "o": [
+    "infinitely many solutions",
+    "a unique solution",
+    "exactly two solutions",
+    "no solution"
+   ],
+   "a": 3,
+   "e": "a₁/a₂ = b₁/b₂ = 1/2 but c₁/c₂ = 3/7 is different, so the lines are parallel and there is no solution."
+  },
+  {
+   "id": "gm-m051",
+   "tier": 2,
+   "topic": "Circle aur tangents",
+   "q": "A tangent PT is drawn from a point P that is 13 cm from the centre O of a circle of radius 5 cm. What is the length PT?",
+   "o": [
+    "18 cm",
+    "8 cm",
+    "12 cm",
+    "√194 cm"
+   ],
+   "a": 2,
+   "e": "OT ⊥ PT, so PT² = OP² − OT² = 169 − 25 = 144 and PT = 12 cm."
+  },
+  {
+   "id": "gm-m052",
+   "tier": 2,
+   "topic": "Circle aur tangents",
+   "q": "How many tangents can be drawn to a circle from a point outside it?",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "infinitely many"
+   ],
+   "a": 0,
+   "e": "From an external point exactly two tangents can be drawn, and they are equal in length."
+  },
+  {
+   "id": "gm-m053",
+   "tier": 2,
+   "topic": "Arithmetic progression (AP)",
+   "q": "What is the sum of the first 10 terms of the AP 2, 5, 8, ...?",
+   "o": [
+    "145",
+    "150",
+    "165",
+    "155"
+   ],
+   "a": 3,
+   "e": "a = 2, d = 3. S₁₀ = (10/2)[2 × 2 + 9 × 3] = 5 × 31 = 155."
+  },
+  {
+   "id": "gm-m054",
+   "tier": 2,
+   "topic": "Arithmetic progression (AP)",
+   "q": "What is the 10th term of the AP 5, 8, 11, ...?",
+   "o": [
+    "32",
+    "35",
+    "29",
+    "30"
+   ],
+   "a": 0,
+   "e": "a₁₀ = a + 9d = 5 + 9 × 3 = 32."
+  },
+  {
+   "id": "gm-m055",
+   "tier": 2,
+   "topic": "Arithmetic progression (AP)",
+   "q": "What is the sum of the first 20 natural numbers?",
+   "o": [
+    "200",
+    "210",
+    "420",
+    "190"
+   ],
+   "a": 1,
+   "e": "Sum = n(n + 1)/2 = 20 × 21/2 = 210."
+  },
+  {
+   "id": "gm-m056",
+   "tier": 2,
+   "topic": "Quadratic equations",
+   "q": "What is the nature of the roots of 2x² − 4x + 3 = 0?",
+   "o": [
+    "two distinct real roots",
+    "two equal real roots",
+    "no real roots",
+    "one real root and one imaginary root"
+   ],
+   "a": 2,
+   "e": "Discriminant = b² − 4ac = 16 − 24 = −8, which is negative, so there are no real roots."
+  },
+  {
+   "id": "gm-m057",
+   "tier": 2,
+   "topic": "Quadratic equations",
+   "q": "What are the roots of x² − 5x + 6 = 0?",
+   "o": [
+    "2 and 3",
+    "−1 and 6",
+    "1 and 6",
+    "−2 and −3"
+   ],
+   "a": 0,
+   "e": "x² − 5x + 6 = (x − 2)(x − 3), so x = 2 or x = 3."
+  },
+  {
+   "id": "gm-m058",
+   "tier": 2,
+   "topic": "Quadratic equations",
+   "q": "For which value of k does x² + kx + 9 = 0 have equal roots?",
+   "o": [
+    "±3",
+    "±9",
+    "±6",
+    "0"
+   ],
+   "a": 2,
+   "e": "Equal roots need b² − 4ac = 0: k² − 36 = 0, so k = ±6."
+  },
+  {
+   "id": "gm-m059",
+   "tier": 2,
+   "topic": "Statistics",
+   "q": "For a data set, the median is 12 and the mean is 13. What is the mode (using the empirical formula)?",
+   "o": [
+    "13",
+    "10",
+    "11",
+    "14"
+   ],
+   "a": 1,
+   "e": "Mode = 3 × median − 2 × mean = 36 − 26 = 10."
+  },
+  {
+   "id": "gm-m060",
+   "tier": 2,
+   "topic": "Statistics",
+   "q": "The mean of the numbers 4, 6, 8 and x is 7. What is x?",
+   "o": [
+    "8",
+    "12",
+    "9",
+    "10"
+   ],
+   "a": 3,
+   "e": "Sum = 4 × 7 = 28. So x = 28 − (4 + 6 + 8) = 10."
+  }
+ ],
+ "long": [
+  {
+   "id": "gm-l001",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Quadratic equations",
+   "src": "gm-25.52",
+   "q": "The difference of the squares of two positive numbers is 45. The square of the smaller number is 4 times the larger number. Find the two numbers.",
+   "scheme": [
+    {
+     "p": "Forms both equations correctly: x² − y² = 45 and y² = 4x (x larger, y smaller)",
+     "m": 1
+    },
+    {
+     "p": "Substitutes to get x² − 4x − 45 = 0 and solves it: (x − 9)(x + 5) = 0, rejecting the negative root",
+     "m": 1
+    },
+    {
+     "p": "Finds both numbers: larger = 9 and smaller = 6",
+     "m": 1
+    }
+   ],
+   "model": "Let the larger number be x and the smaller y. Then x² − y² = 45 and y² = 4x. So x² − 4x − 45 = 0, i.e. (x − 9)(x + 5) = 0. x is positive, so x = 9. Then y² = 36 and y = 6. The numbers are 9 and 6."
+  },
+  {
+   "id": "gm-l002",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Do chalon wale linear equations",
+   "src": "gm-25.51",
+   "q": "Solve the following pair of equations: 3x + 2y = 12 and x + y = 5.",
+   "scheme": [
+    {
+     "p": "Uses a valid method (elimination or substitution) and reaches a correct equation in one variable, for example 3x + 2y = 12 and 2x + 2y = 10",
+     "m": 1
+    },
+    {
+     "p": "Finds x = 2 correctly",
+     "m": 1
+    },
+    {
+     "p": "Finds y = 3 correctly and states the solution x = 2, y = 3",
+     "m": 1
+    }
+   ],
+   "model": "3x + 2y = 12 ...(1); x + y = 5 ...(2). Multiply (2) by 2: 2x + 2y = 10 ...(3). (1) − (3): x = 2. Put x = 2 in (2): y = 3. Solution: x = 2, y = 3."
+  },
+  {
+   "id": "gm-l003",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Coordinate geometry",
+   "src": "gm-25.55",
+   "q": "If the points A(1, 2), B(4, 3), C(5, 6) and D(p, 5) are the vertices of a parallelogram, taken in order, find the value of p.",
+   "scheme": [
+    {
+     "p": "States that the diagonals AC and BD of a parallelogram bisect each other, so they have the same mid-point",
+     "m": 1
+    },
+    {
+     "p": "Mid-point of AC = (3, 4) found correctly",
+     "m": 1
+    },
+    {
+     "p": "Equates it with the mid-point of BD ((4 + p)/2, 4) and gets p = 2",
+     "m": 1
+    }
+   ],
+   "model": "The diagonals of a parallelogram bisect each other. Mid-point of AC = ((1 + 5)/2, (2 + 6)/2) = (3, 4). Mid-point of BD = ((4 + p)/2, (3 + 5)/2) = ((4 + p)/2, 4). So (4 + p)/2 = 3 and p = 2."
+  },
+  {
+   "id": "gm-l004",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Trigonometry: ratios aur identities",
+   "src": "gm-25.48",
+   "q": "Prove that (cosec θ − cot θ)² = (1 − cos θ)/(1 + cos θ).",
+   "scheme": [
+    {
+     "p": "Writes cosec θ and cot θ in sin θ and cos θ: LHS = ((1 − cos θ)/sin θ)²",
+     "m": 1
+    },
+    {
+     "p": "Uses sin²θ = 1 − cos²θ = (1 − cos θ)(1 + cos θ)",
+     "m": 1
+    },
+    {
+     "p": "Cancels (1 − cos θ) correctly to reach the RHS and writes the conclusion",
+     "m": 1
+    }
+   ],
+   "model": "LHS = (1/sin θ − cos θ/sin θ)² = (1 − cos θ)²/sin²θ = (1 − cos θ)²/[(1 − cos θ)(1 + cos θ)] = (1 − cos θ)/(1 + cos θ) = RHS. Proved."
+  },
+  {
+   "id": "gm-l005",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Arithmetic progression (AP)",
+   "src": "gm-25.35",
+   "q": "The 3rd term of an AP is 7 and its 7th term is 19. Find the first term, the common difference and the sum of the first 20 terms.",
+   "scheme": [
+    {
+     "p": "Writes a + 2d = 7 and a + 6d = 19",
+     "m": 1
+    },
+    {
+     "p": "Solves correctly: d = 3 and a = 1",
+     "m": 1
+    },
+    {
+     "p": "Uses S₂₀ = (20/2)[2a + 19d] to get 590",
+     "m": 1
+    }
+   ],
+   "model": "a₃ = a + 2d = 7 and a₇ = a + 6d = 19. Subtracting: 4d = 12, so d = 3, and a = 7 − 6 = 1. S₂₀ = (20/2)[2 × 1 + 19 × 3] = 10 × 59 = 590."
+  },
+  {
+   "id": "gm-l006",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Surface area aur volume",
+   "src": "gm-25.42",
+   "q": "A toy is a cone of radius 3.5 cm placed on top of a hemisphere of the same radius. The total height of the toy is 15.5 cm. Find the volume of the toy. (π = 22/7)",
+   "scheme": [
+    {
+     "p": "Height of the cone = 15.5 − 3.5 = 12 cm",
+     "m": 1
+    },
+    {
+     "p": "Volume of the cone = (1/3)πr²h = 154 cm³ (formula 0.5, value 1)",
+     "m": 1.5
+    },
+    {
+     "p": "Volume of the hemisphere = (2/3)πr³ ≈ 89.83 cm³ (formula 0.5, value 1)",
+     "m": 1.5
+    },
+    {
+     "p": "Adds both volumes: total = 1463/6 ≈ 243.83 cm³, with the unit",
+     "m": 1
+    }
+   ],
+   "model": "Height of the cone = 15.5 − 3.5 = 12 cm. Volume of cone = (1/3) × (22/7) × 3.5² × 12 = 154 cm³. Volume of hemisphere = (2/3) × (22/7) × 3.5³ = 539/6 ≈ 89.83 cm³. Volume of the toy = 154 + 89.83 ≈ 243.83 cm³."
+  },
+  {
+   "id": "gm-l007",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Statistics",
+   "src": "gm-25.43",
+   "q": "Find the mean and the median of the following data.\nClass: 0-10, 10-20, 20-30, 30-40, 40-50\nFrequency: 5, 7, 10, 12, 6",
+   "scheme": [
+    {
+     "p": "Finds the class marks 5, 15, 25, 35, 45 and the products f × x (25, 105, 250, 420, 270)",
+     "m": 1
+    },
+    {
+     "p": "Mean = Σfx/Σf = 1070/40 = 26.75",
+     "m": 1.5
+    },
+    {
+     "p": "Finds the cumulative frequencies (5, 12, 22, 34, 40) and the median class 20-30 (N/2 = 20)",
+     "m": 1
+    },
+    {
+     "p": "Median = l + [(N/2 − cf)/f] × h = 20 + (8/10) × 10 = 28",
+     "m": 1.5
+    }
+   ],
+   "model": "Class marks: 5, 15, 25, 35, 45. Σfx = 25 + 105 + 250 + 420 + 270 = 1070 and Σf = 40, so mean = 1070/40 = 26.75. Cumulative frequencies: 5, 12, 22, 34, 40. N/2 = 20 lies in the class 20-30, so l = 20, cf = 12, f = 10, h = 10. Median = 20 + ((20 − 12)/10) × 10 = 28."
+  },
+  {
+   "id": "gm-l008",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Circle se jude area",
+   "src": "gm-25.19",
+   "q": "A chord of a circle of radius 12 cm subtends an angle of 60° at the centre. Find the area of the corresponding minor segment. (Use π = 3.14 and √3 = 1.73)",
+   "scheme": [
+    {
+     "p": "Notices that the triangle formed by the chord and the two radii is equilateral with side 12 cm",
+     "m": 1
+    },
+    {
+     "p": "Area of the sector = (60/360) × 3.14 × 12² = 75.36 cm²",
+     "m": 1.5
+    },
+    {
+     "p": "Area of the triangle = (√3/4) × 12² = 62.28 cm²",
+     "m": 1.5
+    },
+    {
+     "p": "Segment = sector − triangle = 13.08 cm², with the unit",
+     "m": 1
+    }
+   ],
+   "model": "The two radii are 12 cm each and the angle between them is 60°, so the triangle is equilateral with side 12 cm. Area of sector = (60/360) × 3.14 × 144 = 75.36 cm². Area of triangle = (√3/4) × 144 = 1.73 × 36 = 62.28 cm². Area of minor segment = 75.36 − 62.28 = 13.08 cm²."
+  },
+  {
+   "id": "gm-l009",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Surface area aur volume",
+   "src": "gm-25.21",
+   "q": "A hemispherical bowl of internal radius 9 cm is full of a liquid. The liquid is to be filled into cylindrical bottles of radius 3 cm and height 6 cm. How many bottles are needed?",
+   "scheme": [
+    {
+     "p": "Volume of the hemispherical bowl = (2/3)πr³ with r = 9 (formula 0.5, value 1)",
+     "m": 1.5
+    },
+    {
+     "p": "Volume of one bottle = πr²h with r = 3 and h = 6, which is 54π cm³",
+     "m": 1.5
+    },
+    {
+     "p": "Divides the two volumes: 486π ÷ 54π",
+     "m": 1
+    },
+    {
+     "p": "States the answer: 9 bottles, with correct units used throughout",
+     "m": 1
+    }
+   ],
+   "model": "Volume of the bowl = (2/3)π × 9³ = (2/3) × 729π = 486π cm³. Volume of one bottle = π × 3² × 6 = 54π cm³. Number of bottles = 486π/54π = 9."
+  },
+  {
+   "id": "gm-l010",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Triangles aur similarity",
+   "src": "gm-20.33",
+   "q": "The areas of two similar triangles are 81 cm² and 49 cm². If the altitude of the bigger triangle is 4.5 cm, find the corresponding altitude of the smaller triangle.",
+   "scheme": [
+    {
+     "p": "States that the ratio of the areas of similar triangles equals the square of the ratio of corresponding altitudes",
+     "m": 1
+    },
+    {
+     "p": "Writes 81/49 = (4.5/h)², so 9/7 = 4.5/h",
+     "m": 1
+    },
+    {
+     "p": "Finds h = 3.5 cm",
+     "m": 1
+    }
+   ],
+   "model": "For similar triangles, area ratio = (ratio of corresponding altitudes)². So 81/49 = (4.5/h)². Taking the square root, 9/7 = 4.5/h, so h = 4.5 × 7/9 = 3.5 cm."
+  },
+  {
+   "id": "gm-l011",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Arithmetic progression (AP)",
+   "src": "gm-25.9",
+   "q": "How many terms are there in the AP 5, 9, 13, ..., 185? Also find the sum of all these terms.",
+   "scheme": [
+    {
+     "p": "Identifies a = 5, d = 4 and uses aₙ = a + (n − 1)d",
+     "m": 1
+    },
+    {
+     "p": "Gets n = 46",
+     "m": 1
+    },
+    {
+     "p": "Uses Sₙ = (n/2)(a + l) to get 4370",
+     "m": 1
+    }
+   ],
+   "model": "a = 5, d = 4 and the last term is 185. 185 = 5 + (n − 1) × 4, so n − 1 = 45 and n = 46. Sum = (46/2)(5 + 185) = 23 × 190 = 4370."
+  },
+  {
+   "id": "gm-l012",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Polynomials",
+   "src": "gm-25.34",
+   "q": "Find the zeroes of the polynomial 6x² − 7x − 3 and verify the relation between the zeroes and the coefficients.",
+   "scheme": [
+    {
+     "p": "Factorises correctly: 6x² − 7x − 3 = (3x + 1)(2x − 3)",
+     "m": 1
+    },
+    {
+     "p": "Finds the zeroes 3/2 and −1/3",
+     "m": 1
+    },
+    {
+     "p": "Verifies both: sum = 7/6 (= −b/a) and product = −1/2 (= c/a)",
+     "m": 1
+    }
+   ],
+   "model": "6x² − 7x − 3 = 6x² − 9x + 2x − 3 = 3x(2x − 3) + 1(2x − 3) = (3x + 1)(2x − 3). Zeroes: x = −1/3 and x = 3/2. Sum = 3/2 − 1/3 = 7/6 = −(−7)/6. Product = (3/2)(−1/3) = −1/2 = −3/6. The relations are verified."
+  },
+  {
+   "id": "gm-l013",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Circle aur tangents",
+   "src": "gm-25.41",
+   "q": "Prove that the lengths of the tangents drawn from an external point to a circle are equal.",
+   "scheme": [
+    {
+     "p": "Draws the figure: circle with centre O, external point P, tangents PA and PB, and joins OA, OB and OP",
+     "m": 1
+    },
+    {
+     "p": "Uses OA ⊥ PA and OB ⊥ PB, OA = OB (radii) and the common side OP to prove △OAP ≅ △OBP (RHS)",
+     "m": 1
+    },
+    {
+     "p": "Concludes PA = PB by CPCT",
+     "m": 1
+    }
+   ],
+   "model": "Given: a circle with centre O, and tangents PA and PB from the external point P. To prove: PA = PB. Join OA, OB and OP. A tangent is perpendicular to the radius at the point of contact, so ∠OAP = ∠OBP = 90°. In △OAP and △OBP: OA = OB (radii), OP = OP (common) and ∠OAP = ∠OBP = 90°. So △OAP ≅ △OBP by RHS, and PA = PB (CPCT)."
+  },
+  {
+   "id": "gm-l014",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Real numbers",
+   "src": "gm-25.45",
+   "q": "Prove that √3 is an irrational number.",
+   "scheme": [
+    {
+     "p": "Assumes √3 is rational, √3 = p/q with p and q co-prime integers, q ≠ 0",
+     "m": 1
+    },
+    {
+     "p": "Gets p² = 3q², so 3 divides p², hence 3 divides p; writes p = 3m and gets q² = 3m², so 3 divides q",
+     "m": 1
+    },
+    {
+     "p": "Points out the contradiction (p and q share the factor 3, but they were co-prime), so √3 is irrational",
+     "m": 1
+    }
+   ],
+   "model": "Suppose √3 is rational: √3 = p/q with p, q co-prime integers and q ≠ 0. Then p² = 3q², so 3 divides p², and therefore 3 divides p. Let p = 3m. Then 9m² = 3q², so q² = 3m² and 3 divides q. Now 3 divides both p and q, which contradicts that they are co-prime. So √3 is irrational."
+  },
+  {
+   "id": "gm-l015",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Heights and distances",
+   "src": "gm-20.8",
+   "q": "The angle of elevation of the top of a tower from a point on the ground 30 m away from its foot is 60°. Find the height of the tower. (Use √3 = 1.73)",
+   "scheme": [
+    {
+     "p": "Draws or describes the right-angled triangle and writes tan 60° = h/30",
+     "m": 1
+    },
+    {
+     "p": "Uses tan 60° = √3 to get h = 30√3",
+     "m": 1
+    },
+    {
+     "p": "Calculates h = 30 × 1.73 = 51.9 m, with the unit",
+     "m": 1
+    }
+   ],
+   "model": "Let the height be h m. In the right-angled triangle, tan 60° = h/30. So h = 30 × √3 = 30 × 1.73 = 51.9 m. The tower is 51.9 m high."
+  }
+ ]
+}

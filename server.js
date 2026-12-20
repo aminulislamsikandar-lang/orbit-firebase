@@ -94,7 +94,7 @@ app.use('/api', async (req, res, next) => {
 // Until here nobody has been read: a request without a valid login is answered 401 before any body is parsed (a 4 MB body or broken JSON from
 // a stranger costs the server nothing). Every limit below is unchanged. /csp-report has its own small parser above and needs no login.
 app.use('/api/ask', jsonImage);   // prompt box: a question can carry up to 2 photos / PDFs. The body is read here first; the generic parser below then skips it (body already parsed).
-app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/relay/result' ? jsonRelay : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
+app.use((req, res, next) => ((req.path === '/api/custom/extract' || req.path === '/api/answer/check' || req.path === '/api/mission/aitest/read') ? jsonImage : NOTES_PATHS.has(req.path) ? jsonNotes : req.path === '/api/narration/generate' ? jsonNarration : req.path === '/api/relay/result' ? jsonRelay : req.path === '/api/ready/share' ? jsonPlan : req.path === '/api/mathvideo/translate' ? jsonPlan : req.path === '/api/videoreq/pending' ? jsonPlan : req.path === '/api/bolo/rec/upload' ? jsonRec : req.path === '/api/recall/evaluate' ? jsonAudio : VOICE_AUDIO_PATHS.has(req.path) ? jsonAudio : jsonSmall)(req, res, next));
 
 
 // ---- Course lock: a student may use only the one course they chose (Firestore studentCourse/<uid>, see course-lock-core.js) ----
@@ -1146,9 +1146,14 @@ app.post('/api/quiz/generate', async (req, res) => {
 });
 
 // ---- answer ---------------------------------------------------------------
+// ---- Mission AI Test, bank mode (aitest-core.js): questions written in advance and ordered by priority, kept in aitest-data/ on the server only.
+// 5 MCQs + one 3 or 5 mark long answer. Handing out bank questions makes no AI call and uses no daily limit; only marking the long answer does (see /grade below).
+const AITEST = require('./aitest-core'), AITEST_BANKS = AITEST.load(null, m => console.log(m));
 // ---- Mission AI Test: 5 AI MCQs for the chapter of today's Core Mission (extra-core.js generateTest, grounded on the chapter notes). Nothing is stored here. ----
 app.post('/api/mission/aitest', async (req, res) => {
   const b = req.body || {};
+  const bank = AITEST.bankFor(AITEST_BANKS, b.subject), day = bank && AITEST.pick(bank, b.m, b.l);
+  if (day) return res.json(day);   // no bank for this subject, or its MCQs are used up: go on with the live AI test below
   const hit = RECALL.findChapter(QUIZ, String(b.course || ''), b.ch);
   if (!hit) return res.status(400).json({ error: 'Chapter sahi nahi hai.' });
   if (!RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye chapter abhi available nahi hai (coming soon).' });
@@ -1161,6 +1166,42 @@ app.post('/api/mission/aitest', async (req, res) => {
   const r = await EXTRA.generateTest({ course: hit.course, ch: hit.ch, askAI: (system, prompt) => geminiFor(req, system, prompt, { json: true, temperature: 0.6, maxTokens: 4000, reqMs: 40000, budgetMs: 58000 }) });
   if (!r.ok) { const e = EXTRA_ERR[r.code]; return e ? res.status(e[0]).json({ error: e[1], code: r.code }) : res.status(502).json({ error: failMsgFor(req, r.status), code: r.code }); }
   res.json({ items: r.items });
+});
+
+// Marks the long answer of the bank AI Test against its marking scheme. One daily AI Test use for a free student (the parent's own Gemini key has no limit); a failed call gives it back.
+app.post('/api/mission/aitest/grade', async (req, res) => {
+  const b = req.body || {}, item = AITEST.findLong(AITEST_BANKS, b.id), text = AITEST.cleanAnswer(b.text);
+  if (!item) return res.status(400).json({ error: 'Ye sawaal sahi nahi hai.' });
+  if (!text) return res.status(400).json({ error: 'Pehle apna answer likho.' });
+  if (!(await guardAI(req, res))) return;
+  if (!userKeyOf(req)) {
+    const uid = req.user.uid;
+    if (!(await MTEST_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'mtest', error: 'Aaj ke AI Test (' + MTEST_DAILY + ') ho chuke. Kal dobara try karo, ya BYOAK me parent ki Gemini key lagwao.' });
+    res.on('finish', () => { if (res.statusCode >= 400) Promise.resolve(MTEST_QUOTA.refund(uid)).catch(() => {}); });
+  }
+  const r = await geminiFor(req, AITEST.SYSTEM_GRADE, AITEST.buildGradePrompt(item, text), { json: true, temperature: 0.1, maxTokens: 1200, reqMs: 30000, budgetMs: 45000 });
+  if (!r.text) return res.status(502).json({ error: failMsgFor(req, r.status) });
+  const out = AITEST.parseGrade(r.text, item);
+  if (!out) return res.status(502).json({ error: 'AI ka jawab samajh nahi aaya. Dobara try karo.' });
+  res.json(out);
+});
+
+// Reads a photo of the handwritten long answer into text. The photo is only read, never stored and not logged; the student checks the text before it is marked.
+// It counts as one photo read in the same daily photo limit as Add custom course (the parent's own key has no limit); an unreadable photo gives the use back.
+app.post('/api/mission/aitest/read', async (req, res) => {
+  const b = req.body || {}, img = CUSTOM.validImage(b.image, b.mime), item = AITEST.findLong(AITEST_BANKS, b.id);
+  if (!item) return res.status(400).json({ error: 'Ye sawaal sahi nahi hai.' });
+  if (!img) return res.status(400).json({ error: 'Photo sahi nahi hai. Kaapi ke page ki saaf photo (jpg ya png) lo.' });
+  if (!(await guardAI(req, res))) return;
+  const uid = req.user.uid, uk = userKeyOf(req);
+  if (!uk && !(await CUSTOM_PHOTO_QUOTA.take(uid))) return res.status(429).json({ code: 'limit_reached', kind: 'photos', error: 'Aaj ki photo limit (' + CUSTOM_DAILY_PHOTOS + ') poori ho gayi. Kal dobara try karo, ya answer type karo.' });
+  const back = () => { if (!uk) Promise.resolve(CUSTOM_PHOTO_QUOTA.refund(uid)).catch(() => {}); };
+  const r = await geminiFor(req, AITEST.SYSTEM_READ, AITEST.buildReadPrompt(item.q), { json: true, temperature: 0.1, maxTokens: 2500, images: [img], fallback: [], reqMs: 40000, budgetMs: 58000 });
+  if (!r.text) { back(); return res.status(502).json({ error: failMsgFor(req, r.status) }); }
+  const out = AITEST.parseRead(r.text);
+  if (!out) { back(); return res.status(502).json({ error: 'AI ka jawab samajh nahi aaya. Dobara try karo.' }); }
+  if (out.unreadable) { back(); return res.status(422).json({ code: 'unreadable', error: 'Likha hua padh nahi paya. Roshni mein, seedhi aur saaf photo lo, sirf answer wala hissa.' }); }
+  res.json({ text: out.text });
 });
 
 // ---- Mission Extra: the student's own AI-made mission for ONE chapter (extra-core.js): MCQs grounded on the chapter notes + plain task instructions. Nothing is stored here. ----
