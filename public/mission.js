@@ -148,7 +148,7 @@
     try { const o = readDone(); o[d] = l; const r = {}; Object.keys(o).sort().slice(-30).forEach(k => { r[k] = o[k]; }); localStorage.setItem(dkey(), JSON.stringify(r)); } catch (e) {}
     writeLog(d, l.length);
   };
-  const DESC = ['Esperto page khulega. 15 minute tak usi me raho.', 'AI 5 MCQ banayega. 15 minute me jawab do.', 'App me kuch bhi karo. 30 minute online raho.'];
+  const DESC = ['Esperto page khulega. 15 minute tak usi me raho.', '5 MCQ (5 minute) aur 1 lamba sawaal (10 minute). Type karo ya photo lo.', 'App me kuch bhi karo. 30 minute online raho.'];
   const blkLen = i => BMIN[i] * 60;
   let hold = false, SS = null, SSuid = null, lastT = 0, lastSv = 0, free = false, sig = '', ovEl = null, barEl = null;
   const readSess = () => { try { const o = JSON.parse(localStorage.getItem(skey()) || 'null'); if (o && o.day === today() && o.blk >= 0 && o.blk < NB && !doneList().includes(o.blk)) return { day: o.day, blk: o.blk, el: Math.max(0, +o.el || 0) }; } catch (e) {} return null; };
@@ -166,11 +166,14 @@
   // ---- AI Test: 5 AI-made MCQs from today's Mission chapter, shown on the Mission page (it is not the Mock test) ----
   const AIK = () => 'orbit.mission.aitest.' + uid(), AIN = 5;
   const okQ = it => it && typeof it.q === 'string' && it.q && Array.isArray(it.o) && it.o.length === 4 && it.o.every(o => typeof o === 'string' && o) && Number.isInteger(it.a) && it.a >= 0 && it.a < 4 && typeof it.e === 'string' && it.e;
-  const aiRead = () => { try { const o = JSON.parse(localStorage.getItem(AIK()) || 'null'); if (o && o.day === today() && Array.isArray(o.items) && o.items.length === AIN && o.items.every(okQ) && Number.isInteger(o.n) && o.n >= 0 && o.n < AIN && Number.isInteger(o.pick) && o.pick >= -1 && o.pick < 4 && Number.isInteger(o.right) && o.right >= 0 && o.right <= AIN) return o; } catch (e) {} return null; };
+  const aiRead = () => { try { const o = JSON.parse(localStorage.getItem(AIK()) || 'null'); if (o && o.day === today() && Array.isArray(o.items) && o.items.length === AIN && o.items.every(okQ) && Number.isInteger(o.n) && o.n >= 0 && o.n < AIN && Number.isInteger(o.pick) && o.pick >= -1 && o.pick < 4 && Number.isInteger(o.right) && o.right >= 0 && o.right <= AIN && (!o.bank || okBank(o))) return o; } catch (e) {} return null; };
+  // bank mode (server aitest-core.js): 5 MCQs, then one 3 or 5 mark long answer. phase: 'mcq' -> 'long' -> 'done'
+  const okBank = o => ['mcq', 'long', 'done'].includes(o.phase) && typeof o.ans === 'string' && (o.long == null ? o.phase === 'mcq' : typeof o.long.id === 'string' && typeof o.long.q === 'string' && (o.long.marks === 3 || o.long.marks === 5)) && (o.phase !== 'done' || (o.res && Number.isFinite(o.res.marks) && Number.isFinite(o.res.max)));
+  const MCQ_SECS = 300;   // the first 5 minutes are for the MCQs, the other 10 for the long answer
   const aiWrite = o => { try { localStorage.setItem(AIK(), JSON.stringify(o)); } catch (e) {} };
   const aiClear = () => { try { localStorage.removeItem(AIK()); } catch (e) {} };
   const aiScore = () => { try { const o = JSON.parse(localStorage.getItem(AIK()) || 'null'); return o && o.day === today() && Number.isInteger(o.score) ? o.score : -1; } catch (e) { return -1; } };
-  let atBusy = false, atErr = '';
+  let atBusy = false, atErr = '', atGBusy = false, atRBusy = false, atGErr = '';
   const SUBKEY = { 'Science': ['science'], 'Maths': ['math'], 'Social Science': ['social'], 'English': ['english', 'first flight'], 'Assamese': ['assamese'] };
   // today's chapter -> the student's course and chapter (if that chapter has no notes yet, the first chapter of the subject that has)
   function aiTarget() {
@@ -192,27 +195,94 @@
       if (!tg) { atErr = 'Aaj ke Mission ke subject ka koi chapter abhi ready nahi hai. Esperto ya Mixed Activity chuno.'; return sync(); }
       atBusy = true; sync();
       try {
-        const j = await g.api('/api/mission/aitest', { course: tg.course, ch: tg.ch });
+        const sub = aiSub(), pt = aiPtr(sub), j = await g.api('/api/mission/aitest', sub ? { course: tg.course, ch: tg.ch, subject: sub, m: pt.m, l: pt.l } : { course: tg.course, ch: tg.ch });
         const items = j && Array.isArray(j.items) ? j.items : [];
         if (items.length !== AIN || !items.every(okQ)) throw new Error('AI ka jawab samajh nahi aaya. Dobara try karo.');
-        aiWrite({ day: today(), label: tg.label, items: items.map(x => ({ q: x.q, o: x.o.slice(), a: x.a, e: x.e })), n: 0, pick: -1, right: 0 });
+        const its = items.map(x => ({ q: x.q, o: x.o.slice(), a: x.a, e: x.e }));
+        if (j.bank === true) { const lg = j.long && typeof j.long.id === 'string' && typeof j.long.q === 'string' && (j.long.marks === 3 || j.long.marks === 5) ? { id: j.long.id, q: j.long.q, marks: j.long.marks, topic: String(j.long.topic || '') } : null; aiWrite({ day: today(), label: String(j.label || tg.label), items: its, n: 0, pick: -1, right: 0, bank: true, sname: sub, pass: +j.pass > 0 ? +j.pass : 30, long: lg, phase: 'mcq', mode: 'type', ans: '', res: null }); }
+        else aiWrite({ day: today(), label: tg.label, items: its, n: 0, pick: -1, right: 0 });
       } catch (e) { atBusy = false; atErr = (typeof g.errMsg === 'function' ? g.errMsg(e) : (e && e.message)) || 'Kuch gadbad hui. Dobara try karo.'; return sync(); }
       atBusy = false;
     }
     startBlock(1);
   }
-  function aiPick(k) { const o = aiRead(); if (!o || !SS || SS.blk !== 1 || o.pick >= 0 || !(k >= 0 && k < 4)) return; o.pick = k; if (k === o.items[o.n].a) o.right++; aiWrite(o); }
+  function aiPick(k) { const o = aiRead(); if (!o || !SS || SS.blk !== 1 || o.pick >= 0 || !(k >= 0 && k < 4) || (o.bank && o.phase !== 'mcq')) return; o.pick = k; if (k === o.items[o.n].a) o.right++; aiWrite(o); }
   function aiNext() {
-    const o = aiRead(); if (!o || !SS || SS.blk !== 1 || o.pick < 0) return;
-    if (o.n >= AIN - 1) { aiWrite({ day: today(), score: o.right }); finishBlock(); } else { o.n++; o.pick = -1; aiWrite(o); }
+    const o = aiRead(); if (!o || !SS || SS.blk !== 1 || o.pick < 0 || (o.bank && o.phase !== 'mcq')) return;
+    if (o.n >= AIN - 1) { if (o.bank && o.long) { o.phase = 'long'; aiWrite(o); } else { if (o.bank) aiAdvance(o); aiWrite({ day: today(), score: o.right }); finishBlock(); } } else { o.n++; o.pick = -1; aiWrite(o); }
   }
   function aiHTML() {
     const o = aiRead();
     if (!o) return `<div data-mission><div class="card">AI Test load nahi hua. Thodi der me wapas aa jaayega.</div>${SPACER}</div>`;
+    if (o.bank && o.phase !== 'mcq') return aiLongHTML(o);
     const it = o.items[o.n], ans = o.pick >= 0;
     const opts = it.o.map((x, k) => { const right = ans && k === it.a, wrong = ans && k === o.pick && k !== it.a; return `<button class="chip" data-ms="atpick" data-v="${k}" ${ans ? 'disabled' : ''} style="display:block;width:100%;text-align:left;margin:0 0 8px;${right ? 'background:rgba(46,160,67,.2)' : wrong ? 'background:rgba(220,53,69,.2)' : ''}">${esc(x)}${right ? ' &#10003;' : wrong ? ' &#10007;' : ''}</button>`; }).join('');
-    const fb = ans ? `<p style="margin:4px 0 10px"><b>${o.pick === it.a ? 'Sahi!' : 'Galat.'}</b> ${esc(it.e)}</p><button class="btn vwide" data-ms="atnext">${o.n === AIN - 1 ? 'Test poora karo' : 'Agla sawaal'}</button>` : '';
-    return `<div data-mission><h1 style="font-size:26px">AI Test</h1><p class="mut" style="margin:0 0 12px">${esc(o.label || '')}</p><div class="card"><p class="mut" style="margin:0 0 6px">Sawaal ${o.n + 1} / ${AIN} · ${o.right} sahi</p><p style="margin:0 0 12px"><b>${esc(it.q)}</b></p>${opts}${fb}</div>${SPACER}</div>`;
+    const fb = ans ? `<p style="margin:4px 0 10px"><b>${o.pick === it.a ? 'Sahi!' : 'Galat.'}</b> ${esc(it.e)}</p><button class="btn vwide" data-ms="atnext">${o.n === AIN - 1 ? (o.bank && o.long ? 'Ab lamba sawaal' : 'Test poora karo') : 'Agla sawaal'}</button>` : '';
+    return `<div data-mission><h1 style="font-size:26px">AI Test</h1><p class="mut" style="margin:0 0 12px">${esc(o.label || '')}</p><div class="card"><p class="mut" style="margin:0 0 6px">Sawaal ${o.n + 1} / ${AIN} · ${o.right} sahi${o.bank && o.long ? ' · MCQ ke liye 5 minute' : ''}</p><p style="margin:0 0 12px"><b>${esc(it.q)}</b></p>${opts}${fb}</div>${SPACER}</div>`;
+  }
+  // ---- bank mode helpers: where the student is in the bank, the long answer, its marking ----
+  const aiSub = () => { const P = plan(), by = range(P, P.di, P.di); return (by[0] && by[0][0]) || ''; };
+  const PTK = () => 'orbit.mission.aibank.' + uid();
+  const ptAll = () => { try { const o = JSON.parse(localStorage.getItem(PTK()) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+  const aiPtr = s => { const x = ptAll()[s] || {}; return { m: Number.isInteger(x.m) && x.m >= 0 ? x.m : 0, l: Number.isInteger(x.l) && x.l >= 0 ? x.l : 0 }; };
+  // the next test moves on in the bank only when this one was finished (a dropped test comes again)
+  function aiAdvance(o) { if (!o || !o.sname) return; try { const all = ptAll(), x = aiPtr(o.sname); all[o.sname] = { m: x.m + AIN, l: x.l + (o.long ? 1 : 0) }; localStorage.setItem(PTK(), JSON.stringify(all)); } catch (e) {} }
+  function aiMode(v) { const o = aiRead(); if (!o || !o.bank || o.phase !== 'long' || o.res) return; o.mode = v === 'photo' ? 'photo' : 'type'; atGErr = ''; aiWrite(o); }
+  function aiSetAns(v) { const o = aiRead(); if (!o || !o.bank || o.phase !== 'long' || o.res) return; o.ans = String(v == null ? '' : v).slice(0, 3000); aiWrite(o); }
+  async function aiSubmit() {
+    const o = aiRead(); if (!o || !SS || SS.blk !== 1 || !o.bank || !o.long || o.phase !== 'long' || o.res || atGBusy || atRBusy) return;
+    if (o.ans.trim().length < 10) { atGErr = 'Thoda aur likho (kam se kam 10 akshar).'; return; }
+    if (typeof g.api !== 'function') { atGErr = 'AI abhi is screen par available nahi hai.'; return; }
+    atGBusy = true; atGErr = ''; redraw();
+    try {
+      const j = await g.api('/api/mission/aitest/grade', { id: o.long.id, text: o.ans.trim() });
+      const pts = j && Array.isArray(j.points) ? j.points : [];
+      if (!j || !Number.isFinite(j.marks) || !Number.isFinite(j.max) || !pts.length || !pts.every(x => x && typeof x.p === 'string' && Number.isFinite(x.m) && Number.isFinite(x.got))) throw new Error('AI ka jawab samajh nahi aaya. Dobara try karo.');
+      const o2 = aiRead();
+      if (o2 && o2.bank && o2.phase === 'long') { o2.res = { marks: j.marks, max: j.max, points: pts.map(x => ({ p: x.p, m: x.m, got: x.got })), feedback: String(j.feedback || ''), model: String(j.model || '') }; o2.phase = 'done'; aiWrite(o2); }
+    } catch (e) { atGErr = (typeof g.errMsg === 'function' ? g.errMsg(e) : (e && e.message)) || 'Kuch gadbad hui. Dobara try karo.'; }
+    atGBusy = false; redraw();
+  }
+  // a phone photo -> a small JPEG (about 1400 px) so it goes through slow networks quickly
+  function shrink(file) {
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { const s = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); const b = c.toDataURL('image/jpeg', 0.72).split(',')[1]; if (b && b.length < 3000000) ok(b); else no(new Error('Photo bahut badi hai. Dobara lo.')); };
+      im.onerror = () => { URL.revokeObjectURL(url); no(new Error('Photo khul nahi payi. Dobara lo.')); };
+      im.src = url;
+    });
+  }
+  async function aiPhoto(file) {
+    const o = aiRead(); if (!file || !o || !SS || SS.blk !== 1 || !o.bank || !o.long || o.phase !== 'long' || o.res || atGBusy || atRBusy) return;
+    if (typeof g.api !== 'function') { atGErr = 'AI abhi is screen par available nahi hai.'; return; }
+    atRBusy = true; atGErr = ''; redraw();
+    try {
+      const image = await shrink(file), j = await g.api('/api/mission/aitest/read', { id: o.long.id, image, mime: 'image/jpeg' });
+      if (!j || typeof j.text !== 'string' || !j.text.trim()) throw new Error('Likha hua padh nahi paya. Dobara photo lo.');
+      const o2 = aiRead(); if (o2 && o2.bank && o2.phase === 'long' && !o2.res) { o2.ans = j.text.slice(0, 3000); o2.mode = 'type'; o2.fromPhoto = true; aiWrite(o2); }
+    } catch (e) { atGErr = (typeof g.errMsg === 'function' ? g.errMsg(e) : (e && e.message)) || 'Kuch gadbad hui. Dobara try karo.'; }
+    atRBusy = false; redraw();
+  }
+  // the student presses "Test poora karo", or the 15 minutes end while the long answer is on the screen
+  function aiFinishBank() {
+    const o = aiRead(); if (!o || !SS || SS.blk !== 1 || !o.bank || o.phase === 'mcq') return;
+    aiAdvance(o);
+    aiWrite({ day: today(), score: o.right, lmarks: o.res ? o.res.marks : 0, lmax: o.long ? o.long.marks : 0 });
+    finishBlock();
+  }
+  function aiLongHTML(o) {
+    const lg = o.long, busy = atGBusy || atRBusy, len = o.ans.length;
+    const head = `<h1 style="font-size:26px">AI Test</h1><p class="mut" style="margin:0 0 12px">${esc(o.label || '')}</p>`;
+    if (o.phase === 'done' && o.res) {
+      const r = o.res, got = o.right + r.marks, max = AIN + r.max, pct = Math.round(got / max * 100), ps = o.pass || 30;
+      const pts = r.points.map(x => `<li style="margin:0 0 6px;opacity:${x.got > 0 ? 1 : .6}">${x.got >= x.m ? '&#10003;' : x.got > 0 ? '&#189;' : '&#10007;'} ${esc(x.p)} <span class="mut">(${x.got} / ${x.m})</span></li>`).join('');
+      return `<div data-mission>${head}<div class="card"><p style="margin:0 0 4px"><b>Aaj ka score: ${got} / ${max}</b> <span class="mut">(${pct}%)</span></p><p class="mut" style="margin:0 0 10px">MCQ ${o.right} / ${AIN} · Lamba sawaal ${r.marks} / ${r.max}${pct >= ps ? ' · Pass mark (' + ps + '%) se upar' : ' · Pass mark (' + ps + '%) se neeche'}</p>${r.feedback ? `<p style="margin:0 0 10px">${esc(r.feedback)}</p>` : ''}<ul style="margin:0 0 10px;padding-left:20px">${pts}</ul><p style="margin:0 0 4px"><b>Model answer</b></p><p style="margin:0 0 12px">${esc(r.model)}</p><button class="btn vwide" data-ms="atfinish">Test poora karo</button></div>${SPACER}</div>`;
+    }
+    const tab = (v, t) => `<button class="chip" data-ms="atmode" data-v="${v}" aria-pressed="${o.mode === v}" ${busy ? 'disabled' : ''}>${t}</button>`;
+    const body = o.mode === 'photo'
+      ? `<p class="mut" style="margin:0 0 8px">Kaapi par answer likho, phir seedhi aur saaf photo lo. Photo save nahi hoti, sirf AI ko padhne ke liye jaati hai. Pehle padha hua text tumhe dikhega.</p><label class="btn vwide" style="display:block;text-align:center"><input type="file" accept="image/*" capture="environment" data-ms-photo style="display:none" ${busy ? 'disabled' : ''}>${atRBusy ? 'Padh raha hoon\u2026' : 'Photo lo ya chuno'}</label>`
+      : `${o.fromPhoto ? '<p class="mut" style="margin:0 0 8px">Photo se ye padha gaya. Galat ho to theek kar lo, phir jama karo.</p>' : ''}<textarea data-ms-ans rows="9" maxlength="3000" aria-label="Apna answer" placeholder="Yahan answer likho\u2026" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)" ${busy ? 'disabled' : ''}>${esc(o.ans)}</textarea><p class="mut" style="margin:4px 0 10px;font-size:13px">${len} / 3000</p><button class="btn vwide" data-ms="atsubmit" ${busy ? 'disabled' : ''}>${atGBusy ? 'AI check kar raha hai\u2026' : 'Jama karo'}</button>`;
+    return `<div data-mission>${head}<div class="card"><p class="mut" style="margin:0 0 6px">MCQ ${o.right} / ${AIN} sahi · Ab lamba sawaal (${lg.marks} marks) · answer likho ya photo lo</p><p style="margin:0 0 12px"><b>${esc(lg.q)}</b></p><div style="display:flex;gap:8px;margin:0 0 12px">${tab('type', 'Type karo')}${tab('photo', 'Photo lo')}</div>${body}${atGErr ? `<p role="alert" style="margin:10px 0 0;color:var(--no,#d9534f)">${esc(atGErr)}</p>` : ''}</div>${SPACER}</div>`;
   }
   function startBlock(i) {
     load(); ensure(); if (SS || !fits(i) || !(i >= 0 && i < NB) || doneList().includes(i)) return;
@@ -233,9 +303,11 @@
       if (SS) {
         if (startMs() <= 0 && endMs() + TOL <= 0) cancelBlock();
         else {
-          if (sessLive()) SS.el += dt;
-          if (SS.blk === 1 && !aiRead()) cancelBlock();
-          else if (SS.el >= blkLen(SS.blk)) { if (SS.blk === 1) cancelBlock(); else finishBlock(); }
+          if (sessLive() && !atGBusy && !atRBusy) SS.el += dt;
+          const ao = SS.blk === 1 ? aiRead() : null;
+          if (SS.blk === 1 && !ao) cancelBlock();
+          else if (SS.el >= blkLen(SS.blk)) { if (SS.blk === 1) { if (ao.bank && ao.phase !== 'mcq') aiFinishBank(); else cancelBlock(); } else finishBlock(); }
+          else if (ao && ao.bank && ao.long && ao.phase === 'mcq' && SS.el >= MCQ_SECS) { ao.phase = 'long'; aiWrite(ao); redraw(); }
           else if (nowT - lastSv > 4000) { writeSess(); lastSv = nowT; }
         }
       }
@@ -311,6 +383,9 @@
       else if (a === 'blk') { const bi = +b.dataset.b; if (bi === 1) startAITest(); else startBlock(bi); }
       else if (a === 'atpick') { aiPick(+b.dataset.v); }
       else if (a === 'atnext') { aiNext(); }
+      else if (a === 'atmode') { aiMode(b.dataset.v); }
+      else if (a === 'atsubmit') { aiSubmit(); }
+      else if (a === 'atfinish') { aiFinishBank(); }
       else if (a === 'set') { scr = 'maker'; msg = ''; }
       else if (a === 'back') scr = 'app';
       else if (a === 'hrs') { if (open()) C.hours = +b.dataset.h; }
@@ -320,6 +395,8 @@
       }
       redraw();
     });
+    document.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.msAns !== undefined && t.closest && t.closest('[data-mission]')) aiSetAns(t.value); });
+    document.addEventListener('change', e => { const t = e.target; if (t && t.dataset && t.dataset.msPhoto !== undefined && t.closest && t.closest('[data-mission]')) { const f = t.files && t.files[0]; t.value = ''; aiPhoto(f); } });
     document.addEventListener('change', e => {
       const t = e.target; if (!t.dataset || !t.dataset.mi || !t.closest('[data-mission]')) return;
       load(); if (!open()) return;
@@ -330,5 +407,5 @@
       redraw();
     });
   }
-  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'day'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _ptab(t) { PT = t; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
+  g.MISSION = { viewHTML, guard, _err: () => atErr, _aitest: startAITest, _aipick: aiPick, _ainext: aiNext, _aisubmit: aiSubmit, _aifinish: aiFinishBank, _aiset: aiSetAns, _aimode: aiMode, _aigerr: () => atGErr, _ai: aiRead, _end: endMs, _fits: fits, scope() { return T; }, enter() { if (!hold) { T = 'day'; K = 'core'; } }, _tab(t, k) { load(); T = t; K = k || 'core'; if (C.made) scr = 'app'; }, _ptab(t) { PT = t; }, _tick: sessTick, _start: startBlock, _need: pickNeeded, _sess: () => { load(); ensure(); return SS && { day: SS.day, blk: SS.blk, el: SS.el }; }, _done: () => { load(); return doneList(); }, blocks: () => BLOCKS.map((n, i) => [n, BMIN[i]]), log: () => { load(); return readLog(); }, summary: () => { load(); return { made: !!C.made, start: C.start, exam: C.exam, hours: C.hours }; }, _plan: () => { load(); return plan(); }, _state: () => C };
 })();

@@ -1,0 +1,1247 @@
+{
+ "v": 1,
+ "subject": "gs",
+ "name": "General Science",
+ "pass": 30,
+ "mcq": [
+  {
+   "id": "gs-m001",
+   "tier": 1,
+   "topic": "Periodic table",
+   "q": "On moving down a group of the modern periodic table, the metallic character of the elements generally",
+   "o": [
+    "decreases",
+    "increases",
+    "first decreases and then increases",
+    "remains the same"
+   ],
+   "a": 1,
+   "e": "Down a group the atoms get bigger and lose their outer electrons more easily, so metallic character increases.",
+   "src": "gs-25.39"
+  },
+  {
+   "id": "gs-m002",
+   "tier": 1,
+   "topic": "Human eye aur vision defects",
+   "q": "A student can see nearby objects clearly but distant objects look blurred. Which lens will correct this defect?",
+   "o": [
+    "Cylindrical lens",
+    "Plane glass",
+    "Convex lens",
+    "Concave lens"
+   ],
+   "a": 3,
+   "e": "This is myopia: the image of a distant object forms in front of the retina. A concave lens diverges the rays and moves the image back onto the retina.",
+   "src": "gs-25.43"
+  },
+  {
+   "id": "gs-m003",
+   "tier": 1,
+   "topic": "Dispersion, scattering aur refraction",
+   "q": "The refractive indices of media A, B, C and D are 1.33, 1.50, 1.31 and 2.42 respectively. Light travels fastest in medium",
+   "o": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ],
+   "a": 2,
+   "e": "Speed of light in a medium is v = c/n, so the medium with the smallest refractive index (C, 1.31) gives the highest speed.",
+   "src": "gs-25.3"
+  },
+  {
+   "id": "gs-m004",
+   "tier": 1,
+   "topic": "Carbon compounds",
+   "q": "A gas stove burns with a yellow, sooty flame and blackens the bottom of the vessel. This shows that",
+   "o": [
+    "the air holes are blocked and combustion is incomplete",
+    "too much oxygen is entering the burner",
+    "the gas is not combustible",
+    "the fuel is burning completely"
+   ],
+   "a": 0,
+   "e": "A yellow sooty flame means incomplete combustion because of a shortage of air. Cleaning the air holes gives a blue, clean flame.",
+   "src": "gs-25.38"
+  },
+  {
+   "id": "gs-m005",
+   "tier": 1,
+   "topic": "Lens: ray diagram, power, numericals",
+   "q": "A convex lens has a focal length of 25 cm. Its power is",
+   "o": [
+    "+4 D",
+    "+2.5 D",
+    "+0.25 D",
+    "-4 D"
+   ],
+   "a": 0,
+   "e": "P = 1/f with f in metres: 1/0.25 = +4 D. A convex lens has positive power.",
+   "src": "gs-25.7"
+  },
+  {
+   "id": "gs-m006",
+   "tier": 1,
+   "topic": "Chemical equation likhna aur balance karna",
+   "q": "4Al(s) + 3O2(g) → ?  The compound formed in this reaction is",
+   "o": [
+    "Al2O",
+    "Al3O2",
+    "Al2O3",
+    "AlO"
+   ],
+   "a": 2,
+   "e": "Aluminium has valency 3 and oxygen has valency 2, so the formula is Al2O3. The balanced equation is 4Al + 3O2 → 2Al2O3.",
+   "src": "gs-25.33"
+  },
+  {
+   "id": "gs-m007",
+   "tier": 1,
+   "topic": "Evolution aur speciation",
+   "q": "Studies of human DNA show that the earliest ancestors of modern humans (Homo sapiens) originated in",
+   "o": [
+    "Australia",
+    "North America",
+    "Europe",
+    "Africa"
+   ],
+   "a": 3,
+   "e": "Genetic footprints trace modern humans back to Africa, from where they spread to other parts of the world.",
+   "src": "gs-25.21"
+  },
+  {
+   "id": "gs-m008",
+   "tier": 1,
+   "topic": "Metals: properties, reactivity, extraction",
+   "q": "Iron buckets are coated with zinc (galvanised) because zinc",
+   "o": [
+    "makes iron magnetic",
+    "is more reactive than iron and protects it from rusting",
+    "is a better conductor of heat than iron",
+    "is less reactive than iron and forms a shield"
+   ],
+   "a": 1,
+   "e": "Zinc is more reactive than iron, so it is attacked first and protects the iron even if the coating gets scratched.",
+   "src": "gs-25.35"
+  },
+  {
+   "id": "gs-m009",
+   "tier": 1,
+   "topic": "Heredity, genetics aur variation",
+   "q": "In pea plants round seed (R) is dominant over wrinkled seed (r). A pure round plant is crossed with a wrinkled plant. All the F1 plants will have",
+   "o": [
+    "seeds of a new shape",
+    "round seeds",
+    "wrinkled seeds",
+    "half round and half wrinkled seeds"
+   ],
+   "a": 1,
+   "e": "RR × rr gives only Rr plants. R is dominant, so every F1 plant shows round seeds.",
+   "src": "gs-21.6"
+  },
+  {
+   "id": "gs-m010",
+   "tier": 1,
+   "topic": "pH, acid aur base",
+   "q": "Which of the following pH values belongs to a strong base?",
+   "o": [
+    "7",
+    "5",
+    "13",
+    "1"
+   ],
+   "a": 2,
+   "e": "A pH above 7 means a base, and a value near 14 means a strong base. 7 is neutral and values below 7 are acidic.",
+   "src": "gs-25.30"
+  },
+  {
+   "id": "gs-m011",
+   "tier": 1,
+   "topic": "Energy ke sources (solar, ocean, fossil)",
+   "q": "A solar cell converts",
+   "o": [
+    "light energy into electrical energy",
+    "chemical energy into electrical energy",
+    "electrical energy into light energy",
+    "heat energy into sound energy"
+   ],
+   "a": 0,
+   "e": "A solar (photovoltaic) cell changes the energy of sunlight directly into electrical energy.",
+   "src": "gs-25.6"
+  },
+  {
+   "id": "gs-m012",
+   "tier": 1,
+   "topic": "Acid-base ke reactions (neutralisation)",
+   "q": "12 mL of an HCl solution neutralises 10 mL of an NaOH solution. How much of the same HCl solution will neutralise 25 mL of the same NaOH solution?",
+   "o": [
+    "20 mL",
+    "24 mL",
+    "15 mL",
+    "30 mL"
+   ],
+   "a": 3,
+   "e": "The reaction is 1 : 1, so the volume of acid needed is proportional to the volume of base: 25 × 12/10 = 30 mL.",
+   "src": "gs-20.1"
+  },
+  {
+   "id": "gs-m013",
+   "tier": 1,
+   "topic": "Respiration",
+   "q": "Most of the ATP in a cell is made in the",
+   "o": [
+    "nucleus",
+    "cell membrane",
+    "ribosomes",
+    "mitochondria"
+   ],
+   "a": 3,
+   "e": "In aerobic respiration pyruvate is broken down into carbon dioxide and water inside the mitochondria, releasing most of the energy as ATP.",
+   "src": "gs-25.15"
+  },
+  {
+   "id": "gs-m014",
+   "tier": 1,
+   "topic": "Plant hormones aur movement",
+   "q": "Which of these is a plant hormone that helps cells at the shoot tip to elongate?",
+   "o": [
+    "Insulin",
+    "Adrenaline",
+    "Auxin",
+    "Thyroxine"
+   ],
+   "a": 2,
+   "e": "Auxin is made at the shoot tip and makes cells elongate. Insulin, thyroxine and adrenaline are animal hormones.",
+   "src": "gs-25.16"
+  },
+  {
+   "id": "gs-m015",
+   "tier": 1,
+   "topic": "Ecosystem aur environment (food chain, ozone)",
+   "q": "The ozone layer in the stratosphere protects living things from harmful",
+   "o": [
+    "ultraviolet radiation",
+    "radio waves",
+    "sound waves",
+    "infrared radiation"
+   ],
+   "a": 0,
+   "e": "Ozone absorbs the harmful ultraviolet rays of the Sun. Chemicals like CFCs damage this layer.",
+   "src": "gs-25.9"
+  },
+  {
+   "id": "gs-m016",
+   "tier": 1,
+   "topic": "Reaction ke types, oxidation-reduction",
+   "q": "In the reaction CuO + H2 → Cu + H2O, the substance that is reduced is",
+   "o": [
+    "H2",
+    "CuO",
+    "H2O",
+    "Cu"
+   ],
+   "a": 1,
+   "e": "CuO loses oxygen, so it is reduced. Hydrogen gains oxygen, so it is oxidised.",
+   "src": "gs-25.27"
+  },
+  {
+   "id": "gs-m017",
+   "tier": 1,
+   "topic": "Generator, motor aur induction",
+   "q": "Which device converts mechanical energy into electrical energy?",
+   "o": [
+    "Electric motor",
+    "Galvanometer",
+    "Electric generator",
+    "Electric bell"
+   ],
+   "a": 2,
+   "e": "A generator rotates a coil in a magnetic field and produces current by electromagnetic induction. A motor does the opposite.",
+   "src": "gs-25.2"
+  },
+  {
+   "id": "gs-m018",
+   "tier": 1,
+   "topic": "Mirror: image, focal length, numericals",
+   "q": "The image formed by a convex mirror is always",
+   "o": [
+    "real and inverted",
+    "virtual, erect and diminished",
+    "virtual and magnified",
+    "real and magnified"
+   ],
+   "a": 1,
+   "e": "Whatever the position of the object, a convex mirror gives a virtual, erect and smaller image behind the mirror.",
+   "src": "gs-25.42"
+  },
+  {
+   "id": "gs-m019",
+   "tier": 1,
+   "topic": "Flower, pollination aur germination",
+   "q": "A flower that has both stamens and carpels is called",
+   "o": [
+    "unisexual",
+    "sterile",
+    "vegetative",
+    "bisexual"
+   ],
+   "a": 3,
+   "e": "Hibiscus and mustard have both male (stamen) and female (carpel) parts in one flower, so they are bisexual.",
+   "src": "gs-25.26"
+  },
+  {
+   "id": "gs-m020",
+   "tier": 1,
+   "topic": "Human reproduction",
+   "q": "If the egg is not fertilised, the thick lining of the uterus",
+   "o": [
+    "breaks down and is shed as menstrual flow",
+    "turns into the placenta",
+    "grows thicker for the next nine months",
+    "becomes an embryo"
+   ],
+   "a": 0,
+   "e": "The lining prepared for the embryo is not needed, so it breaks down and leaves the body through the vagina as menstruation.",
+   "src": "gs-25.22"
+  },
+  {
+   "id": "gs-m021",
+   "tier": 2,
+   "topic": "Waste aur biodegradable substances",
+   "q": "Which of the following is a biodegradable substance?",
+   "o": [
+    "Aluminium can",
+    "Plastic bag",
+    "Vegetable peels",
+    "Glass bottle"
+   ],
+   "a": 2,
+   "e": "Microorganisms can break down vegetable peels. Plastic, glass and aluminium are not broken down by them."
+  },
+  {
+   "id": "gs-m022",
+   "tier": 2,
+   "topic": "Electric charge, potential aur current",
+   "q": "The SI unit of electric charge is the",
+   "o": [
+    "ampere",
+    "coulomb",
+    "ohm",
+    "volt"
+   ],
+   "a": 1,
+   "e": "Charge is measured in coulomb (C). Ampere is the unit of current, volt of potential difference and ohm of resistance."
+  },
+  {
+   "id": "gs-m023",
+   "tier": 2,
+   "topic": "Electricity: power aur energy",
+   "q": "A 100 W bulb glows for 5 hours. The electrical energy used is",
+   "o": [
+    "0.5 kWh",
+    "20 kWh",
+    "500 kWh",
+    "5 kWh"
+   ],
+   "a": 0,
+   "e": "Energy = power × time = 0.1 kW × 5 h = 0.5 kWh."
+  },
+  {
+   "id": "gs-m024",
+   "tier": 2,
+   "topic": "Blood, heart aur circulation",
+   "q": "Which blood vessel brings oxygenated blood from the lungs to the heart?",
+   "o": [
+    "Aorta",
+    "Vena cava",
+    "Pulmonary artery",
+    "Pulmonary vein"
+   ],
+   "a": 3,
+   "e": "The pulmonary vein carries oxygen-rich blood from the lungs to the left atrium. The pulmonary artery carries deoxygenated blood to the lungs."
+  },
+  {
+   "id": "gs-m025",
+   "tier": 2,
+   "topic": "Magnetic field aur force",
+   "q": "Outside a bar magnet, the magnetic field lines go",
+   "o": [
+    "from the centre to the north pole",
+    "in straight lines away from the magnet",
+    "from the south pole to the north pole",
+    "from the north pole to the south pole"
+   ],
+   "a": 3,
+   "e": "By convention field lines emerge from the north pole and enter the south pole outside the magnet; inside they run from south to north."
+  },
+  {
+   "id": "gs-m026",
+   "tier": 2,
+   "topic": "Salts aur unke uses",
+   "q": "Plaster of Paris is prepared by heating",
+   "o": [
+    "limestone",
+    "washing soda",
+    "gypsum",
+    "baking soda"
+   ],
+   "a": 2,
+   "e": "Gypsum (CaSO4.2H2O) heated at 373 K loses water and gives plaster of Paris (CaSO4.1/2H2O)."
+  },
+  {
+   "id": "gs-m027",
+   "tier": 2,
+   "topic": "Ohm's law aur circuit",
+   "q": "A resistor of 4 Ω carries a current of 3 A. The potential difference across it is",
+   "o": [
+    "0.75 V",
+    "12 V",
+    "1.33 V",
+    "7 V"
+   ],
+   "a": 1,
+   "e": "By Ohm's law V = I × R = 3 × 4 = 12 V."
+  },
+  {
+   "id": "gs-m028",
+   "tier": 2,
+   "topic": "Reproduction: asexual aur spores",
+   "q": "Bread mould (Rhizopus) multiplies by",
+   "o": [
+    "spore formation",
+    "budding",
+    "binary fission",
+    "fragmentation"
+   ],
+   "a": 0,
+   "e": "Rhizopus produces spores in sporangia. Yeast multiplies by budding and Amoeba by binary fission."
+  },
+  {
+   "id": "gs-m029",
+   "tier": 2,
+   "topic": "Natural resources bachana (forest, water, dam)",
+   "q": "Which of the following is a non-renewable natural resource?",
+   "o": [
+    "Coal",
+    "Sunlight",
+    "Wind",
+    "Flowing water"
+   ],
+   "a": 0,
+   "e": "Coal took millions of years to form and will get exhausted. Wind, water and sunlight are renewable."
+  },
+  {
+   "id": "gs-m030",
+   "tier": 2,
+   "topic": "Human hormones",
+   "q": "Which hormone lowers the blood sugar level?",
+   "o": [
+    "Thyroxine",
+    "Insulin",
+    "Growth hormone",
+    "Adrenaline"
+   ],
+   "a": 1,
+   "e": "Insulin from the pancreas lowers the blood sugar level (adrenaline raises it). Too little insulin causes diabetes."
+  },
+  {
+   "id": "gs-m031",
+   "tier": 2,
+   "topic": "Electricity: material aur safety (earthing, tungsten)",
+   "q": "The earth wire in a household circuit is used to",
+   "o": [
+    "supply current to the appliance",
+    "reduce the electricity bill",
+    "increase the current in the circuit",
+    "protect from electric shock if a metal body becomes live"
+   ],
+   "a": 3,
+   "e": "If a fault makes the metal body live, the earth wire carries the leak current to the ground and prevents a shock."
+  },
+  {
+   "id": "gs-m032",
+   "tier": 2,
+   "topic": "Excretion",
+   "q": "The functional unit of the human kidney is the",
+   "o": [
+    "alveolus",
+    "neuron",
+    "nephron",
+    "villus"
+   ],
+   "a": 2,
+   "e": "Each kidney has millions of nephrons that filter the blood and make urine."
+  },
+  {
+   "id": "gs-m033",
+   "tier": 2,
+   "topic": "Corrosion (rusting)",
+   "q": "For iron to rust, which two things must be present?",
+   "o": [
+    "Carbon dioxide and dry heat",
+    "Only dry air",
+    "Only nitrogen",
+    "Oxygen and moisture"
+   ],
+   "a": 3,
+   "e": "Rusting is the slow oxidation of iron in the presence of air (oxygen) and moisture."
+  },
+  {
+   "id": "gs-m034",
+   "tier": 2,
+   "topic": "Nutrition aur digestion (enzyme, leaf)",
+   "q": "Bile juice is made in the",
+   "o": [
+    "stomach",
+    "pancreas",
+    "liver",
+    "small intestine"
+   ],
+   "a": 2,
+   "e": "The liver makes bile, which is stored in the gall bladder. It makes the food alkaline and emulsifies fats."
+  },
+  {
+   "id": "gs-m035",
+   "tier": 2,
+   "topic": "pH, acid aur base",
+   "q": "Curd should not be kept in a brass or copper vessel because",
+   "o": [
+    "the vessel becomes magnetic",
+    "the acid in curd reacts with the metal and forms harmful compounds",
+    "curd turns into a base",
+    "the metal makes curd sweet"
+   ],
+   "a": 1,
+   "e": "Curd contains lactic acid, which reacts with copper and brass and forms toxic compounds."
+  },
+  {
+   "id": "gs-m036",
+   "tier": 2,
+   "topic": "Brain, nerves aur reflex",
+   "q": "Which part of the brain controls balance of the body and posture?",
+   "o": [
+    "Cerebellum",
+    "Pituitary gland",
+    "Cerebrum",
+    "Medulla"
+   ],
+   "a": 0,
+   "e": "The cerebellum coordinates voluntary movements and maintains posture and balance."
+  },
+  {
+   "id": "gs-m037",
+   "tier": 2,
+   "topic": "Brain, nerves aur reflex",
+   "q": "Which of the following is a reflex action?",
+   "o": [
+    "Playing the harmonium",
+    "Withdrawing the hand on touching a hot object",
+    "Writing a letter",
+    "Riding a bicycle"
+   ],
+   "a": 1,
+   "e": "A reflex is a quick automatic response that is controlled by the spinal cord and does not wait for the brain to decide."
+  },
+  {
+   "id": "gs-m038",
+   "tier": 2,
+   "topic": "Human eye aur vision defects",
+   "q": "Which lens is used to correct hypermetropia?",
+   "o": [
+    "Convex lens",
+    "Cylindrical lens",
+    "Concave lens",
+    "Plane glass"
+   ],
+   "a": 0,
+   "e": "In hypermetropia the image of a nearby object forms behind the retina. A convex lens converges the rays so the image forms on the retina."
+  },
+  {
+   "id": "gs-m039",
+   "tier": 2,
+   "topic": "Flower, pollination aur germination",
+   "q": "Transfer of pollen from the anther of a flower to the stigma of a flower on another plant is called",
+   "o": [
+    "fertilisation",
+    "self-pollination",
+    "cross-pollination",
+    "germination"
+   ],
+   "a": 2,
+   "e": "Pollen moving to a flower of a different plant is cross-pollination. Pollen reaching the same flower or the same plant is self-pollination."
+  },
+  {
+   "id": "gs-m040",
+   "tier": 2,
+   "topic": "Lens: ray diagram, power, numericals",
+   "q": "A concave lens has a focal length of 50 cm. Its power is",
+   "o": [
+    "+0.5 D",
+    "+2 D",
+    "-0.5 D",
+    "-2 D"
+   ],
+   "a": 3,
+   "e": "P = 1/f = 1/(-0.5 m) = -2 D. A concave lens has negative power."
+  },
+  {
+   "id": "gs-m041",
+   "tier": 2,
+   "topic": "Reaction ke types, oxidation-reduction",
+   "q": "When barium chloride solution is mixed with sodium sulphate solution, the white precipitate formed is",
+   "o": [
+    "BaSO4",
+    "BaCl2",
+    "NaCl",
+    "Na2SO4"
+   ],
+   "a": 0,
+   "e": "BaCl2 + Na2SO4 → BaSO4 (white precipitate) + 2NaCl. This is a double displacement (precipitation) reaction."
+  },
+  {
+   "id": "gs-m042",
+   "tier": 2,
+   "topic": "Metals: properties, reactivity, extraction",
+   "q": "Which of these metals is extracted by the electrolysis of its molten chloride?",
+   "o": [
+    "Zinc",
+    "Sodium",
+    "Copper",
+    "Iron"
+   ],
+   "a": 1,
+   "e": "Highly reactive metals like sodium, calcium and magnesium are obtained by electrolysis of their molten chlorides."
+  },
+  {
+   "id": "gs-m043",
+   "tier": 2,
+   "topic": "Plant hormones aur movement",
+   "q": "Which plant hormone inhibits growth and causes the wilting of leaves?",
+   "o": [
+    "Auxin",
+    "Gibberellin",
+    "Cytokinin",
+    "Abscisic acid"
+   ],
+   "a": 3,
+   "e": "Abscisic acid is a growth inhibitor and is responsible for the wilting of leaves."
+  },
+  {
+   "id": "gs-m044",
+   "tier": 2,
+   "topic": "Energy ke sources (solar, ocean, fossil)",
+   "q": "Which of the following is a renewable source of energy?",
+   "o": [
+    "Natural gas",
+    "Petroleum",
+    "Wind energy",
+    "Coal"
+   ],
+   "a": 2,
+   "e": "Wind will not get exhausted. Coal, petroleum and natural gas are fossil fuels and will run out."
+  },
+  {
+   "id": "gs-m045",
+   "tier": 2,
+   "topic": "Mirror: image, focal length, numericals",
+   "q": "The radius of curvature of a concave mirror is 30 cm. Its focal length is",
+   "o": [
+    "15 cm",
+    "30 cm",
+    "7.5 cm",
+    "60 cm"
+   ],
+   "a": 0,
+   "e": "The focal length is half the radius of curvature: f = R/2 = 15 cm."
+  },
+  {
+   "id": "gs-m046",
+   "tier": 2,
+   "topic": "Respiration",
+   "q": "In yeast, anaerobic respiration produces",
+   "o": [
+    "glucose and oxygen",
+    "lactic acid only",
+    "ethanol and carbon dioxide",
+    "water and carbon dioxide"
+   ],
+   "a": 2,
+   "e": "Yeast breaks down pyruvate without oxygen into ethanol and carbon dioxide (fermentation)."
+  },
+  {
+   "id": "gs-m047",
+   "tier": 2,
+   "topic": "Ecosystem aur environment (food chain, ozone)",
+   "q": "In the food chain grass → grasshopper → frog → snake, the secondary consumer is the",
+   "o": [
+    "snake",
+    "grasshopper",
+    "grass",
+    "frog"
+   ],
+   "a": 3,
+   "e": "Grass is the producer, the grasshopper is the primary consumer and the frog (which eats the grasshopper) is the secondary consumer."
+  },
+  {
+   "id": "gs-m048",
+   "tier": 2,
+   "topic": "Generator, motor aur induction",
+   "q": "The phenomenon of electromagnetic induction was discovered by",
+   "o": [
+    "Alexander Graham Bell",
+    "Michael Faraday",
+    "Isaac Newton",
+    "Thomas Edison"
+   ],
+   "a": 1,
+   "e": "Michael Faraday showed that a changing magnetic field around a coil produces an induced current."
+  },
+  {
+   "id": "gs-m049",
+   "tier": 2,
+   "topic": "Human reproduction",
+   "q": "In human beings fertilisation normally takes place in the",
+   "o": [
+    "vagina",
+    "fallopian tube (oviduct)",
+    "ovary",
+    "uterus"
+   ],
+   "a": 1,
+   "e": "The sperm meets the egg in the fallopian tube, and the zygote then moves to the uterus."
+  },
+  {
+   "id": "gs-m050",
+   "tier": 2,
+   "topic": "Evolution aur speciation",
+   "q": "Which pair is an example of homologous organs?",
+   "o": [
+    "Wing of a butterfly and wing of a bat",
+    "Wing of a bird and wing of an insect",
+    "Eye of an octopus and eye of a human",
+    "Forelimb of a human and wing of a bat"
+   ],
+   "a": 3,
+   "e": "Homologous organs have the same basic structure but different functions. The human arm and the bat wing share the same bone plan."
+  },
+  {
+   "id": "gs-m051",
+   "tier": 2,
+   "topic": "Chemical equation likhna aur balance karna",
+   "q": "The correctly balanced equation for the formation of water is",
+   "o": [
+    "H2 + O2 → H2O",
+    "2H2 + 2O2 → 2H2O",
+    "2H2 + O2 → 2H2O",
+    "H2 + 2O2 → 2H2O"
+   ],
+   "a": 2,
+   "e": "Each side must have 4 hydrogen atoms and 2 oxygen atoms: 2H2 + O2 → 2H2O."
+  },
+  {
+   "id": "gs-m052",
+   "tier": 2,
+   "topic": "Reaction ke types, oxidation-reduction",
+   "q": "The burning of magnesium ribbon in air, 2Mg + O2 → 2MgO, is a",
+   "o": [
+    "combination reaction",
+    "decomposition reaction",
+    "displacement reaction",
+    "double displacement reaction"
+   ],
+   "a": 0,
+   "e": "Two substances (Mg and O2) combine to form one product, so it is a combination reaction (it is also oxidation)."
+  },
+  {
+   "id": "gs-m053",
+   "tier": 2,
+   "topic": "Acid-base ke reactions (neutralisation)",
+   "q": "The gas evolved when zinc granules react with dilute hydrochloric acid is",
+   "o": [
+    "carbon dioxide",
+    "oxygen",
+    "chlorine",
+    "hydrogen"
+   ],
+   "a": 3,
+   "e": "Zn + 2HCl → ZnCl2 + H2. Hydrogen burns with a pop sound near a burning candle."
+  },
+  {
+   "id": "gs-m054",
+   "tier": 2,
+   "topic": "Carbon compounds",
+   "q": "The functional group -COOH is present in",
+   "o": [
+    "carboxylic acids",
+    "aldehydes",
+    "ketones",
+    "alcohols"
+   ],
+   "a": 0,
+   "e": "-COOH is the carboxyl group of carboxylic acids such as ethanoic (acetic) acid."
+  },
+  {
+   "id": "gs-m055",
+   "tier": 2,
+   "topic": "Carbon compounds",
+   "q": "The general formula of the alkanes is",
+   "o": [
+    "CnHn",
+    "CnH2n+2",
+    "CnH2n-2",
+    "CnH2n"
+   ],
+   "a": 1,
+   "e": "Alkanes are saturated hydrocarbons, for example CH4 and C2H6, so their formula is CnH2n+2."
+  },
+  {
+   "id": "gs-m056",
+   "tier": 2,
+   "topic": "Periodic table",
+   "q": "An element with electronic configuration 2, 8, 1 is placed in",
+   "o": [
+    "group 1, period 2",
+    "group 8, period 1",
+    "group 1, period 3",
+    "group 3, period 1"
+   ],
+   "a": 2,
+   "e": "One valence electron means group 1, and three occupied shells mean period 3 (this is sodium)."
+  },
+  {
+   "id": "gs-m057",
+   "tier": 2,
+   "topic": "Heredity, genetics aur variation",
+   "q": "The phenotypic ratio in the F2 generation of a monohybrid cross is",
+   "o": [
+    "3 : 1",
+    "1 : 2 : 1",
+    "1 : 1",
+    "9 : 3 : 3 : 1"
+   ],
+   "a": 0,
+   "e": "Three plants show the dominant trait and one shows the recessive trait, a 3 : 1 phenotypic ratio. The genotypic ratio is 1 : 2 : 1."
+  },
+  {
+   "id": "gs-m058",
+   "tier": 2,
+   "topic": "Ohm's law aur circuit",
+   "q": "Three resistors of 2 Ω each are joined in series. The equivalent resistance is",
+   "o": [
+    "2 Ω",
+    "2/3 Ω",
+    "6 Ω",
+    "3/2 Ω"
+   ],
+   "a": 2,
+   "e": "In series the resistances add up: 2 + 2 + 2 = 6 Ω."
+  },
+  {
+   "id": "gs-m059",
+   "tier": 2,
+   "topic": "Magnetic field aur force",
+   "q": "The direction of the force on a current-carrying conductor placed in a magnetic field is given by",
+   "o": [
+    "Ohm's law",
+    "Fleming's left-hand rule",
+    "Snell's law",
+    "Fleming's right-hand rule"
+   ],
+   "a": 1,
+   "e": "Fleming's left-hand rule relates the directions of current, magnetic field and force. The right-hand rule is for induced current."
+  },
+  {
+   "id": "gs-m060",
+   "tier": 2,
+   "topic": "Human eye aur vision defects",
+   "q": "The image on the human eye is formed on the",
+   "o": [
+    "iris",
+    "cornea",
+    "pupil",
+    "retina"
+   ],
+   "a": 3,
+   "e": "The lens focuses light onto the retina, whose cells send signals to the brain through the optic nerve."
+  }
+ ],
+ "long": [
+  {
+   "id": "gs-l001",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Acid-base ke reactions (neutralisation)",
+   "src": "gs-25.50",
+   "q": "What is a neutralisation reaction? Write one example with a balanced chemical equation and state one use of neutralisation in daily life.",
+   "scheme": [
+    {
+     "p": "Definition: the reaction between an acid and a base that gives a salt and water",
+     "m": 1
+    },
+    {
+     "p": "A correct balanced equation, for example HCl + NaOH → NaCl + H2O",
+     "m": 1
+    },
+    {
+     "p": "One correct use in daily life, such as an antacid for acidity, treating an ant/bee sting with baking soda, or adding lime to acidic soil",
+     "m": 1
+    }
+   ],
+   "model": "A neutralisation reaction is the reaction between an acid and a base to form a salt and water. Example: HCl + NaOH → NaCl + H2O. Use: antacid tablets (a mild base) neutralise the excess acid in the stomach and give relief from acidity."
+  },
+  {
+   "id": "gs-l002",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Periodic table",
+   "src": "gs-21.29a",
+   "q": "State Mendeleev's periodic law. Give any two limitations of Mendeleev's periodic table.",
+   "scheme": [
+    {
+     "p": "Law: the properties of elements are a periodic function of their atomic masses",
+     "m": 1
+    },
+    {
+     "p": "One valid limitation, for example the position of hydrogen could not be fixed",
+     "m": 1
+    },
+    {
+     "p": "A second, different valid limitation, for example isotopes had no separate place, or atomic masses did not always increase (cobalt and nickel)",
+     "m": 1
+    }
+   ],
+   "model": "Mendeleev's periodic law says that the properties of elements are a periodic function of their atomic masses. Limitations: (1) the position of hydrogen could not be justified because it resembles both alkali metals and halogens; (2) isotopes of an element have different atomic masses but the same properties, so they had no place; (3) in some places an element of higher atomic mass came before one of lower atomic mass, for example cobalt and nickel."
+  },
+  {
+   "id": "gs-l003",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Heredity, genetics aur variation",
+   "src": "gs-21.33a",
+   "q": "Explain how the sex of a child is determined in human beings.",
+   "scheme": [
+    {
+     "p": "Humans have 23 pairs of chromosomes and one pair is the sex chromosomes: XX in a woman and XY in a man",
+     "m": 1
+    },
+    {
+     "p": "The mother always gives an X chromosome, the father gives either X or Y",
+     "m": 1
+    },
+    {
+     "p": "An X sperm gives XX (a girl) and a Y sperm gives XY (a boy), so the chance of each is 50%",
+     "m": 1
+    }
+   ],
+   "model": "Human beings have 23 pairs of chromosomes; 22 are autosomes and one pair is the sex chromosomes. A woman has XX and a man has XY. All eggs carry X, but half of the sperm carry X and half carry Y. If an X sperm fertilises the egg, the child is XX (girl). If a Y sperm fertilises it, the child is XY (boy). So the father's sperm decides the sex of the child and the chance of a boy or a girl is equal."
+  },
+  {
+   "id": "gs-l004",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Energy ke sources (solar, ocean, fossil)",
+   "src": "gs-21.37",
+   "q": "What is a solar cell? State two advantages and one limitation of using solar cells.",
+   "scheme": [
+    {
+     "p": "A solar cell is a device that converts the energy of sunlight directly into electricity",
+     "m": 1
+    },
+    {
+     "p": "Two correct advantages, for example no pollution, no moving parts, little maintenance, a renewable source, works in remote places",
+     "m": 1
+    },
+    {
+     "p": "One correct limitation, for example high cost, no electricity at night or in cloudy weather, or special materials like silicon are costly",
+     "m": 1
+    }
+   ],
+   "model": "A solar cell is a device that converts solar energy directly into electrical energy. Advantages: it causes no pollution and has no moving parts, so it needs very little maintenance; it can work in remote areas. Limitation: it is costly and cannot work at night or when the sky is cloudy."
+  },
+  {
+   "id": "gs-l005",
+   "tier": 1,
+   "marks": 3,
+   "topic": "Dispersion, scattering aur refraction",
+   "src": "gs-25.57",
+   "q": "Why does the Sun appear reddish at sunrise and sunset? Explain with the reason.",
+   "scheme": [
+    {
+     "p": "At sunrise and sunset the light has to travel a longer path through the atmosphere",
+     "m": 1
+    },
+    {
+     "p": "Light of short wavelengths (blue and violet) is scattered away by the air particles on the way",
+     "m": 1
+    },
+    {
+     "p": "Red light has the longest wavelength and is scattered the least, so it reaches our eyes and the Sun looks red",
+     "m": 1
+    }
+   ],
+   "model": "At sunrise and sunset the Sun is near the horizon, so its light travels a much longer path through the atmosphere. On this long path, most of the blue and violet light (short wavelengths) is scattered away by the air molecules and dust. Red light has the longest wavelength and is scattered the least, so it reaches our eyes and the Sun appears reddish."
+  },
+  {
+   "id": "gs-l006",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Lens: ray diagram, power, numericals",
+   "src": "gs-lens5",
+   "q": "An object is placed 20 cm in front of a convex lens of focal length 15 cm. Find the position of the image, the magnification and the nature of the image.",
+   "scheme": [
+    {
+     "p": "Correct data with sign convention: u = -20 cm and f = +15 cm",
+     "m": 1
+    },
+    {
+     "p": "Using the lens formula 1/v - 1/u = 1/f correctly",
+     "m": 1
+    },
+    {
+     "p": "v = +60 cm (the image is formed 60 cm on the other side of the lens)",
+     "m": 1
+    },
+    {
+     "p": "Magnification m = v/u = -3",
+     "m": 1
+    },
+    {
+     "p": "Nature of the image: real, inverted and magnified (3 times)",
+     "m": 1
+    }
+   ],
+   "model": "u = -20 cm, f = +15 cm. 1/v = 1/f + 1/u = 1/15 - 1/20 = (4 - 3)/60 = 1/60, so v = +60 cm. Magnification m = v/u = 60/(-20) = -3. The image is formed 60 cm from the lens on the other side. It is real, inverted and magnified three times."
+  },
+  {
+   "id": "gs-l007",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Mirror: image, focal length, numericals",
+   "src": "gs-mirror5",
+   "q": "An object 6 cm high is placed 20 cm in front of a concave mirror of focal length 12 cm. Find the position, size and nature of the image.",
+   "scheme": [
+    {
+     "p": "Correct data with sign convention: u = -20 cm and f = -12 cm",
+     "m": 1
+    },
+    {
+     "p": "Using the mirror formula 1/v + 1/u = 1/f correctly",
+     "m": 1
+    },
+    {
+     "p": "v = -30 cm (the image is 30 cm in front of the mirror)",
+     "m": 1
+    },
+    {
+     "p": "Magnification m = -v/u = -1.5, so the image height is -9 cm (9 cm)",
+     "m": 1
+    },
+    {
+     "p": "Nature: real, inverted and magnified",
+     "m": 1
+    }
+   ],
+   "model": "u = -20 cm, f = -12 cm. 1/v = 1/f - 1/u = -1/12 + 1/20 = (-5 + 3)/60 = -2/60, so v = -30 cm. m = -v/u = -(-30)/(-20) = -1.5. Image height = m × object height = -1.5 × 6 = -9 cm. The image is formed 30 cm in front of the mirror; it is real, inverted and magnified, 9 cm high."
+  },
+  {
+   "id": "gs-l008",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Nutrition aur digestion (enzyme, leaf)",
+   "src": "gs-nutr5",
+   "q": "Describe the digestion of food in the human alimentary canal from the mouth up to the small intestine.",
+   "scheme": [
+    {
+     "p": "Mouth: saliva contains salivary amylase, which changes starch into sugar (maltose)",
+     "m": 1
+    },
+    {
+     "p": "Stomach: gastric glands release hydrochloric acid, the enzyme pepsin that digests proteins, and mucus that protects the stomach wall",
+     "m": 1
+    },
+    {
+     "p": "Small intestine: bile from the liver makes the food alkaline and emulsifies fats",
+     "m": 1
+    },
+    {
+     "p": "Pancreatic juice has enzymes: amylase (starch), trypsin (proteins) and lipase (fats)",
+     "m": 1
+    },
+    {
+     "p": "Intestinal juice completes digestion: carbohydrates to glucose, proteins to amino acids, fats to fatty acids and glycerol; the villi then absorb the digested food",
+     "m": 1
+    }
+   ],
+   "model": "In the mouth, salivary amylase starts the digestion of starch into sugar. In the stomach, HCl creates an acidic medium, pepsin digests proteins and mucus protects the lining. In the small intestine, bile from the liver makes the food alkaline and emulsifies fats. Pancreatic juice contains amylase, trypsin and lipase that act on starch, proteins and fats. The intestinal juice finally converts carbohydrates into glucose, proteins into amino acids and fats into fatty acids and glycerol, which the villi absorb."
+  },
+  {
+   "id": "gs-l009",
+   "tier": 2,
+   "marks": 5,
+   "topic": "Metals: properties, reactivity, extraction",
+   "src": "gs-ionic5",
+   "q": "(a) What is an ionic compound? (b) Show the formation of magnesium chloride (MgCl2) by the transfer of electrons. (c) Give two properties of ionic compounds.",
+   "scheme": [
+    {
+     "p": "An ionic compound is formed by the transfer of electrons from a metal to a non-metal",
+     "m": 1
+    },
+    {
+     "p": "Magnesium (2, 8, 2) loses two electrons and becomes Mg2+",
+     "m": 1
+    },
+    {
+     "p": "Each chlorine atom (2, 8, 7) gains one electron to become Cl-, so two chlorine atoms are needed, giving MgCl2",
+     "m": 1
+    },
+    {
+     "p": "One correct property, for example a high melting and boiling point",
+     "m": 1
+    },
+    {
+     "p": "A second correct property, for example conducts electricity in the molten or dissolved state, or is soluble in water",
+     "m": 1
+    }
+   ],
+   "model": "(a) An ionic compound is formed when a metal transfers electrons to a non-metal and the oppositely charged ions attract each other. (b) Mg (2, 8, 2) loses 2 electrons to become Mg2+ (2, 8). Each Cl (2, 8, 7) gains 1 electron to become Cl- (2, 8, 8). Two Cl atoms take the two electrons, so one Mg2+ combines with two Cl- to form MgCl2. (c) Ionic compounds have high melting and boiling points and conduct electricity when molten or dissolved in water."
+  },
+  {
+   "id": "gs-l010",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Dispersion, scattering aur refraction",
+   "src": "gs-tyndall3",
+   "q": "(a) What is the Tyndall effect? (b) Give one example of it. (c) Why is red light used in danger signals?",
+   "scheme": [
+    {
+     "p": "The Tyndall effect is the scattering of light by colloidal or very fine particles, which makes the path of the light beam visible",
+     "m": 1
+    },
+    {
+     "p": "One example, such as sunlight seen through the leaves of a dense forest or a beam of light in a dusty room",
+     "m": 1
+    },
+    {
+     "p": "Red light has the longest wavelength, so it is scattered the least and can be seen from far away",
+     "m": 1
+    }
+   ],
+   "model": "(a) The scattering of light by fine particles (colloidal particles) in its path, which makes the path of the beam visible, is the Tyndall effect. (b) The beam of sunlight seen when it enters a dark room through a small hole, or in a forest through the mist. (c) Red has the longest wavelength and is scattered the least by fog and smoke, so it is visible from a long distance."
+  },
+  {
+   "id": "gs-l011",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Human eye aur vision defects",
+   "src": "gs-hyper3",
+   "q": "What is hypermetropia? Give two causes of this defect and state how it is corrected.",
+   "scheme": [
+    {
+     "p": "In hypermetropia (long-sightedness) a person can see distant objects clearly but not nearby objects",
+     "m": 1
+    },
+    {
+     "p": "Two causes: the focal length of the eye lens is too long, and the eyeball is too short",
+     "m": 1
+    },
+    {
+     "p": "Correction: a convex lens of suitable power",
+     "m": 1
+    }
+   ],
+   "model": "Hypermetropia is a defect in which a person can see distant objects clearly but cannot see nearby objects clearly. Causes: the focal length of the eye lens is too long and the eyeball is too short. The image of a nearby object is formed behind the retina. It is corrected by using spectacles with a convex lens of suitable power."
+  },
+  {
+   "id": "gs-l012",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Generator, motor aur induction",
+   "src": "gs-fleming3",
+   "q": "State Fleming's left-hand rule. Name one device that works on the principle of the force on a current-carrying conductor in a magnetic field.",
+   "scheme": [
+    {
+     "p": "Rule: stretch the thumb, forefinger and middle finger of the left hand so that they are at right angles to each other",
+     "m": 1
+    },
+    {
+     "p": "Forefinger shows the direction of the magnetic field and the middle finger shows the direction of the current; the thumb shows the direction of the force (motion) on the conductor",
+     "m": 1
+    },
+    {
+     "p": "One correct device, such as the electric motor",
+     "m": 1
+    }
+   ],
+   "model": "Fleming's left-hand rule: stretch the thumb, the forefinger and the middle finger of the left hand mutually perpendicular. If the forefinger points along the magnetic field and the middle finger along the current, then the thumb gives the direction of the force on the conductor. The electric motor works on this principle."
+  },
+  {
+   "id": "gs-l013",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Brain, nerves aur reflex",
+   "src": "gs-reflex3",
+   "q": "What is a reflex arc? Show its pathway with the help of one example.",
+   "scheme": [
+    {
+     "p": "A reflex arc is the pathway followed by the nerve impulse in a reflex action",
+     "m": 1
+    },
+    {
+     "p": "Pathway: receptor → sensory neuron → spinal cord → motor neuron → effector (muscle)",
+     "m": 1
+    },
+    {
+     "p": "A suitable example, such as pulling the hand away on touching a hot object",
+     "m": 1
+    }
+   ],
+   "model": "The reflex arc is the pathway of nerve impulses in a reflex action. The path is: receptor (skin) → sensory neuron → spinal cord → motor neuron → effector (muscle). For example, when we touch a hot object the receptors in the skin send the signal to the spinal cord, which sends a command to the muscles of the hand, and we pull the hand away quickly."
+  },
+  {
+   "id": "gs-l014",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Reaction ke types, oxidation-reduction",
+   "src": "gs-decomp3",
+   "q": "What is a decomposition reaction? Give one example each of a decomposition reaction caused by heat and one caused by light, with equations.",
+   "scheme": [
+    {
+     "p": "A decomposition reaction is one in which a single substance breaks down into two or more simpler substances",
+     "m": 1
+    },
+    {
+     "p": "An example with heat and its equation, such as CaCO3 → CaO + CO2",
+     "m": 1
+    },
+    {
+     "p": "An example with light and its equation, such as 2AgCl → 2Ag + Cl2 (in sunlight)",
+     "m": 1
+    }
+   ],
+   "model": "In a decomposition reaction one compound breaks down into two or more simpler substances. By heat: CaCO3 → CaO + CO2 (limestone on heating). By light: 2AgCl → 2Ag + Cl2 (silver chloride turns grey in sunlight)."
+  },
+  {
+   "id": "gs-l015",
+   "tier": 2,
+   "marks": 3,
+   "topic": "Plant hormones aur movement",
+   "src": "gs-hormone3",
+   "q": "Name the plant hormone that (i) promotes cell division, (ii) helps the growth of the stem, and (iii) causes the wilting of leaves. Also name one hormone that makes the shoot grow towards light.",
+   "scheme": [
+    {
+     "p": "(i) Cytokinin promotes cell division",
+     "m": 1
+    },
+    {
+     "p": "(ii) Gibberellin helps the growth of the stem, and (iii) abscisic acid causes wilting of leaves",
+     "m": 1
+    },
+    {
+     "p": "Auxin makes the shoot grow towards light (phototropism)",
+     "m": 1
+    }
+   ],
+   "model": "(i) Cytokinin promotes cell division. (ii) Gibberellin helps the growth of the stem. (iii) Abscisic acid inhibits growth and causes the wilting of leaves. Auxin is the hormone that makes the shoot bend towards light because it collects on the shaded side and makes those cells grow longer."
+  }
+ ]
+}
