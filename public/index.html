@@ -156,6 +156,9 @@ h2.sec{margin:26px 0 8px;font-size:20px}
 /* Tighter side spacing on question/answer and notes cards only: card padding 16 -> 8 and the gap to the screen edge 16 -> 8 (the negative margin cancels half of #app's 16px side padding) */
 .card.q,.card.les,.card.nt{padding:8px;margin-left:-8px;margin-right:-8px}
 .fig{margin:6px 0 10px 12px}.fig img{display:block;width:100%;max-width:340px;height:auto;background:#fff;border:1px solid var(--ln);border-radius:10px}
+/* Dark theme: figures are black-on-white SVGs; invert them and blend into the card instead of a white box */
+:root[data-theme="dark"] .fig img{background:transparent;border-color:transparent;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fig img{background:transparent;border-color:transparent;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
 .tw{overflow-x:auto;margin:8px 0}
 .qt{border-collapse:collapse;font-size:14px;min-width:100%}
 .qt th,.qt td{border:1px solid var(--ln);padding:5px 8px;text-align:left;vertical-align:top}
