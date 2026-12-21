@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Newton's Third Law 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Newton’s Third Law 3D: action and reaction', 'নিউটনৰ তৃতীয় সূত্ৰ 3D: ক্ৰিয়া আৰু প্ৰতিক্ৰিয়া'),
+    k: { s: N('Two skaters', 'দুজন স্কেটাৰ'), g: N('Gun and bullet', 'বন্দুক আৰু গুলী'), r: N('Rocket', 'ৰকেট') },
+    pair: N('Action = reaction', 'ক্ৰিয়া = প্ৰতিক্ৰিয়া'),
+    cap: {
+      s: N('The girl (40 kg) pushes the boy (60 kg). He pushes her back with an equal and opposite force. The forces are equal but the lighter girl gets the larger acceleration and moves faster.', 'ছোৱালীজনীয়ে (৪০ kg) ল’ৰাজনক (৬০ kg) ঠেলে। তেওঁ সমান আৰু বিপৰীত বলেৰে ঠেলি দিয়ে। বল সমান কিন্তু পাতল ছোৱালীজনীৰ ত্বৰণ বেছি আৰু তেওঁ বেছি দ্ৰুতকৈ লৰে।'),
+      g: N('The gun pushes the bullet forward (action) and the bullet pushes the gun backward (reaction). The gun is much heavier, so its recoil velocity is small. (The picture is not to scale.)', 'বন্দুকে গুলীক আগলৈ ঠেলে (ক্ৰিয়া) আৰু গুলীয়ে বন্দুকক পিছলৈ ঠেলে (প্ৰতিক্ৰিয়া)। বন্দুক বহুত গধুৰ, গতিকে ইয়াৰ পিছুৱা বেগ কম। (চিত্ৰ মাপ অনুসৰি নহয়।)'),
+      r: N('The rocket pushes hot gas downward (action). The gas pushes the rocket upward (reaction). So the rocket rises, even in empty space.', 'ৰকেটে গৰম গেছ তললৈ ঠেলে (ক্ৰিয়া)। গেছে ৰকেটক ওপৰলৈ ঠেলে (প্ৰতিক্ৰিয়া)। গতিকে ৰকেট ওপৰলৈ উঠে, শূন্যতো।')
+    },
+    res: { s: N('Girl: a = 1.5 m/s², v = 0.75 m/s · Boy: a = 1.0 m/s², v = 0.50 m/s', 'ছোৱালী: a = ১.৫ m/s², v = ০.৭৫ m/s · ল’ৰা: a = ১.০ m/s², v = ০.৫০ m/s'), g: N('Bullet 0.02 kg at 150 m/s · gun 3 kg recoils at 1 m/s', 'গুলী ০.০২ kg, ১৫০ m/s · বন্দুক ৩ kg, ১ m/s ত পিছলৈ'), r: N('Gas pushes down, rocket pushed up', 'গেছ তললৈ, ৰকেট ওপৰলৈ') },
+    h1: N('Third law', 'তৃতীয় সূত্ৰ'), h2: N('Remember', 'মনত ৰাখা'),
+    b1: N('To every action there is an equal and opposite reaction. The two forces act at the same time.', 'প্ৰতিটো ক্ৰিয়াৰ সমান আৰু বিপৰীত প্ৰতিক্ৰিয়া আছে। দুয়োটা বল একে সময়তে কাম কৰে।'),
+    b2: N('Action and reaction act on different bodies, so they do not cancel each other. Walking, swimming and a rocket launch all use this law.', 'ক্ৰিয়া আৰু প্ৰতিক্ৰিয়া বেলেগ বেলেগ বস্তুত কাম কৰে, গতিকে ইহঁতে ইটোৱে সিটোক নাকচ নকৰে। খোজ কঢ়া, সাঁতুৰা আৰু ৰকেট উৎক্ষেপণ সকলোৱে এই সূত্ৰ ব্যৱহাৰ কৰে।'),
+    leg: N('Orange arrows = the pair of equal and opposite forces.', 'কমলা কাঁড় = সমান আৰু বিপৰীত বলৰ যোৰ।')
+  };
+  let k = 's', objs = null, upd = () => {};
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 4.4, frame(now, dt) { T.G.rotation.y = K.low ? 0 : .08 * Math.sin(now / 3200); if (k === 'r') flow(dt); } });
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: (o || 1) < 1, opacity: o || 1 });
+  const add = (g, geo, m, x, y, z) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); g.add(e); return e; };
+  const arrow = (g, c) => { const a = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, c || 0xf97316, .22, .16); g.add(a); return a; };
+  const set = (a, x, y, dx, dy, len, vis) => { a.visible = vis; a.position.set(x, y, .6); a.setDirection(new THREE.Vector3(dx, dy, 0)); a.setLength(len, .22, .16); };
+  const person = (g, col, h, x) => { const p = new THREE.Group(); p.position.x = x; g.add(p); add(p, new THREE.CylinderGeometry(.22, .28, h, 14), mt(col), 0, h / 2 - .55, 0); add(p, new THREE.SphereGeometry(.22, 14, 10), mt(0xf4c9a5), 0, h - .3, 0); add(p, new THREE.BoxGeometry(.8, .06, .5), mt(0x374151), 0, -.58, 0); return p; };
+  let parts = [], rocketGrp = null;
+  function flow(dt) { if (!rocketGrp) return; const on = rocketGrp.userData.on; parts.forEach(m => { if (on) { m.position.y -= m.userData.s * dt; m.position.x += (Math.random() - .5) * .3 * dt; if (m.position.y < rocketGrp.position.y - 2.3) { m.position.y = rocketGrp.position.y - .8; m.position.x = (Math.random() - .5) * .3; } } m.visible = on; }); }
+  function build() {
+    if (objs) T.G.remove(objs); objs = new THREE.Group(); T.G.add(objs); parts = []; rocketGrp = null;
+    $('cap').textContent = t(TX.cap[k]); $('chips').innerHTML = K.chips(['s', 'g', 'r'].map(x => [x, esc(t(TX.k[x]))]), k, 'm');
+    if (k === 's') {
+      add(objs, new THREE.BoxGeometry(7.4, .1, 1.4), mt(0xbfdbfe), 0, -1.2, 0);
+      const A = person(objs, 0xec4899, 1.5, -.5), B = person(objs, 0x2563eb, 1.8, .5), aA = arrow(objs), aB = arrow(objs);
+      upd = p => { const c = p < .25, tt = Math.max(0, p - .25); A.position.x = -.5 - (c ? 0 : 0.75 * 2.2 * tt) - (c ? .2 * (p / .25) ** 2 : 0) * 0; B.position.x = .5 + (c ? 0 : .5 * 2.2 * tt); A.position.x = -.5 - (c ? .2 * (p / .25) ** 2 : .2 + 1.65 * tt); B.position.x = .5 + (c ? .13 * (p / .25) ** 2 : .13 + 1.1 * tt);
+        set(aA, A.position.x + .3, .1, 1, 0, .9, c && p > 0); set(aB, B.position.x - .3, .1, -1, 0, .9, c && p > 0); $('eq').textContent = t(TX.pair) + (c && p > 0 ? ' = 60 N' : ''); $('pill').textContent = p > .25 ? t(TX.res.s) : ''; };
+    } else if (k === 'g') {
+      add(objs, new THREE.BoxGeometry(7.4, .1, 1.4), mt(0x94a3b8), 0, -1.2, 0);
+      const gun = new THREE.Group(); objs.add(gun); add(gun, new THREE.BoxGeometry(1, .5, .4), mt(0x475569), 0, -.7, 0); const br = add(gun, new THREE.CylinderGeometry(.08, .08, 1.3, 12), mt(0x334155), .85, -.62, 0); br.rotation.z = Math.PI / 2; add(gun, new THREE.BoxGeometry(.3, .6, .3), mt(0x92400e), -.45, -1.0, 0);
+      const bul = add(objs, new THREE.SphereGeometry(.09, 10, 8), mt(0xf59e0b), 1.5, -.62, 0), aG = arrow(objs), aBu = arrow(objs);
+      upd = p => { const f = p < .15 ? 0 : p - .15; gun.position.x = -2.4 - Math.min(.9, f * 1.1); bul.position.x = -2.4 + 1.55 + f * 7.5; bul.visible = bul.position.x < 3.8; const c = p > .12 && p < .24;
+        set(aG, gun.position.x - 1, -.62, -1, 0, 1, c); set(aBu, bul.position.x + .1, -.62, 1, 0, 1, c); $('eq').textContent = t(TX.pair); $('pill').textContent = p > .24 ? t(TX.res.g) : ''; };
+    } else {
+      add(objs, new THREE.BoxGeometry(7.4, .1, 1.4), mt(0x94a3b8), 0, -1.7, 0);
+      rocketGrp = new THREE.Group(); objs.add(rocketGrp); add(rocketGrp, new THREE.CylinderGeometry(.3, .3, 1.5, 18), mt(0xe5e7eb), 0, 0, 0); add(rocketGrp, new THREE.ConeGeometry(.3, .6, 18), mt(0xef4444), 0, 1.05, 0); add(rocketGrp, new THREE.ConeGeometry(.22, .5, 14), mt(0xfb923c), 0, -1, 0).rotation.x = Math.PI;
+      for (let i = 0; i < 14; i++) { const m = add(objs, new THREE.SphereGeometry(.07, 8, 6), mt(0xfbbf24)); m.userData.s = 2 + Math.random() * 2; m.position.set((Math.random() - .5) * .3, -2 + Math.random() * 1.5, 0); parts.push(m); }
+      const aU = arrow(objs), aD = arrow(objs);
+      upd = p => { const on = p > .1; rocketGrp.userData.on = on; rocketGrp.position.y = -.9 + (on ? 2.2 * (p - .1) ** 1.6 * 2.2 : 0); set(aU, 1.2, rocketGrp.position.y - .6, 0, 1, 1, on); set(aD, 1.2, rocketGrp.position.y - .6 + .01, 0, -1, 1, on); aU.position.x = .8; aD.position.x = -.8; $('eq').textContent = t(TX.pair); $('pill').textContent = on ? t(TX.res.r) : ''; };
+    }
+    PL.set(0); PL.label();
+  }
+  const PL = K.player({ button: 'play', dur: 7, set(v) { upd(v); } });
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { PL.stop(); k = b.dataset.m; build(); } };
+  build();
+})();
+</script>
+</body></html>

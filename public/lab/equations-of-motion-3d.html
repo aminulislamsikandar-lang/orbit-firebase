@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Equations of Motion 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div><p class="mut" id="lu" style="margin:2px 0"></p><input class="ph" id="su" type="range" min="0" max="20" step="1" value="5"></div>
+<div><p class="mut" id="la" style="margin:2px 0"></p><input class="ph" id="sa" type="range" min="-3" max="5" step="0.5" value="2"></div>
+<div><p class="mut" id="lt" style="margin:2px 0"></p><input class="ph" id="st" type="range" min="1" max="10" step="0.5" value="6"></div>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Equations of Motion 3D', 'গতিৰ সমীকৰণ 3D'),
+    k: { 1: N('v = u + at', 'v = u + at'), 2: N('s = ut + ½at²', 's = ut + ½at²'), 3: N('v² = u² + 2as', 'v² = u² + 2as') },
+    lu: N('Initial velocity u', 'আদি বেগ u'), la: N('Acceleration a', 'ত্বৰণ a'), lt: N('Time t', 'সময় t'),
+    v: N('v', 'v'), s: N('s', 's'), stop: N('The car stops at', 'গাড়ীখন ৰৈ যায়'), after: N('after', 'পিছত'),
+    h1: N('Working', 'গণনা'), h2: N('Symbols', 'চিহ্ন'),
+    b2: N('u = initial velocity, v = final velocity, a = acceleration, t = time, s = displacement. These equations are for uniform acceleration in a straight line.', 'u = আদি বেগ, v = অন্তিম বেগ, a = ত্বৰণ, t = সময়, s = সৰণ। এই সমীকৰণবোৰ পোনা ৰেখাত সুষম ত্বৰণৰ বাবে।'),
+    leg: N('The track is 500 m long and each tick is 50 m. The orange arrow is the velocity, the red trail is the displacement s.', 'পথটো ৫০০ m দীঘল আৰু প্ৰতিটো চিন ৫০ m। কমলা কাঁড়ডাল বেগ, ৰঙা ৰেখা সৰণ s।')
+  };
+  let eqn = 1, p = 1, u = 5, a = 2, tt = 6;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.2, frame() {} });
+  T.G.rotation.x = .6;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const road = new THREE.Mesh(new THREE.BoxGeometry(6.4, .6, .04), mt(0x64748b)); road.position.set(0, 0, -.04); T.G.add(road);
+  for (let i = 0; i <= 10; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.03, .9, .02), mt(i % 2 ? 0xe2e8f0 : 0xf8fafc)); m.position.set(-3.2 + i * .64, 0, 0); T.G.add(m); }
+  const trail = new THREE.Mesh(new THREE.BoxGeometry(1, .08, .04), mt(0xe11d48)); trail.position.z = .02; T.G.add(trail);
+  const car = new THREE.Group(); const cb = new THREE.Mesh(new THREE.BoxGeometry(.5, .28, .18), mt(0xef4444)); cb.position.z = .12; car.add(cb); const cr = new THREE.Mesh(new THREE.BoxGeometry(.26, .22, .14), mt(0xfecaca)); cr.position.set(-.03, 0, .25); car.add(cr); T.G.add(car);
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, .5), 1, 0xf97316, .18, .12); T.G.add(arrow);
+  const f = x => (Math.round(x * 10) / 10).toString();
+  function calc(tc) {
+    let te = tc, stopped = false; if (a < 0 && u + a * tc < 0) { te = u / -a; stopped = true; }
+    const v = u + a * te, s = u * te + .5 * a * te * te; return { v, s, te, stopped };
+  }
+  function show(tc) {
+    const r = calc(tc), X = -3.2 + r.s / 500 * 6.4, w = Math.max(.001, X + 3.2);
+    car.position.set(X, 0, 0); trail.scale.x = w; trail.position.x = -3.2 + w / 2; arrow.position.set(X, 0, .5); arrow.setLength(Math.max(.15, r.v * .06), .18, .12); arrow.visible = r.v > .01;
+    $('eq').textContent = 'v = ' + f(r.v) + ' m/s'; $('pill').textContent = 's = ' + f(r.s) + ' m';
+    const b = i => eqn === i;
+    const l1 = 'v = u + at = ' + u + ' + (' + a + ') × ' + f(r.te) + ' = <b>' + f(r.v) + ' m/s</b>', l2 = 's = ut + ½at² = ' + u + ' × ' + f(r.te) + ' + ½ × (' + a + ') × ' + f(r.te) + '² = <b>' + f(r.s) + ' m</b>', l3 = 'v² = u² + 2as → ' + f(r.v * r.v) + ' = ' + f(u * u) + ' + 2 × (' + a + ') × ' + f(r.s) + ' = ' + f(u * u + 2 * a * r.s);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + ' (t = ' + f(r.te) + ' s)</b>' + [l1, l2, l3].map((l, i) => (eqn === i + 1 ? '<span style="color:var(--hot)">' + l + '</span>' : l)).join('<br>') + (r.stopped ? '<br><i>' + esc(t(TX.stop)) + ' ' + f(r.te) + ' s ' + '</i>' : '');
+  }
+  function labels() { $('lu').textContent = t(TX.lu) + ' = ' + u + ' m/s'; $('la').textContent = t(TX.la) + ' = ' + (a > 0 ? '+' : '') + a + ' m/s²'; $('lt').textContent = t(TX.lt) + ' = ' + tt + ' s'; $('chips').innerHTML = K.chips([1, 2, 3].map(x => [x, esc(t(TX.k[x]))]), eqn, 'e'); }
+  const PL = K.player({ button: 'play', dur: 6, set(v) { p = v; show(v * tt); } });
+  function upd() { labels(); show(p * tt); }
+  $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  $('su').oninput = () => { u = +$('su').value; upd(); }; $('sa').oninput = () => { a = +$('sa').value; upd(); }; $('st').oninput = () => { tt = +$('st').value; upd(); };
+  $('su').setAttribute('aria-label', t(TX.lu)); $('sa').setAttribute('aria-label', t(TX.la)); $('st').setAttribute('aria-label', t(TX.lt));
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-e]'); if (b) { eqn = +b.dataset.e; upd(); } };
+  PL.set(1); PL.label(); upd();
+})();
+</script>
+</body></html>

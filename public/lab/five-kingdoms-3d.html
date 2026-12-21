@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Five Kingdoms 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Five Kingdom Classification 3D', 'পাঁচ ৰাজ্য শ্ৰেণীবিভাজন 3D'),
+    k: { m: N('Monera', 'মনেৰা'), p: N('Protista', 'প্ৰ’টিষ্টা'), f: N('Fungi', 'ফাংগাই'), l: N('Plantae', 'প্লাণ্টী'), a: N('Animalia', 'এনিমেলিয়া') },
+    ex: { m: N('A bacterium (the model)', 'এটা বেক্টেৰিয়া (মডেল)'), p: N('An Amoeba (the model)', 'এটা অ্যামিবা (মডেল)'), f: N('A mushroom (the model)', 'এটা মাশ্ৰুম (মডেল)'), l: N('A tree (the model)', 'এটা গছ (মডেল)'), a: N('A fish (the model)', 'এটা মাছ (মডেল)') },
+    uni: N('Unicellular', 'এককোষী'), multi: N('Multicellular', 'বহুকোষী'), mix: N('Mostly unicellular', 'বেছিভাগ এককোষী'),
+    h1: N('Cell and body', 'কোষ আৰু শৰীৰ'), h2: N('Food and examples', 'খাদ্য আৰু উদাহৰণ'),
+    b1: {
+      m: N('Prokaryotic: no true nucleus and no membrane-bound organelles. A cell wall may be present. Single-celled.', 'প্ৰ’কেৰিঅ’টিক: প্ৰকৃত নিউক্লিয়াছ নাই আৰু পটলযুক্ত অংগাণু নাই। কোষবেৰ থাকিব পাৰে। এককোষী।'),
+      p: N('Eukaryotic single cells. Some move with cilia or flagella; some have no fixed shape.', 'ইউকেৰিঅ’টিক এককোষী। কিছুমানে চিলিয়া বা ফ্লেজেলাৰে লৰে; কিছুমানৰ নিৰ্দিষ্ট আকৃতি নাই।'),
+      f: N('Eukaryotic. The cell wall is made of chitin. Most are multicellular (yeast is single-celled).', 'ইউকেৰিঅ’টিক। কোষবেৰ কাইটিনেৰে গঠিত। বেছিভাগ বহুকোষী (ইষ্ট এককোষী)।'),
+      l: N('Eukaryotic and multicellular, with a cell wall of cellulose.', 'ইউকেৰিঅ’টিক আৰু বহুকোষী, সেলুলোজৰ কোষবেৰযুক্ত।'),
+      a: N('Eukaryotic and multicellular, with no cell wall.', 'ইউকেৰিঅ’টিক আৰু বহুকোষী, কোষবেৰ নাই।')
+    },
+    b2: {
+      m: N('Autotrophs or heterotrophs. Examples: bacteria, blue-green algae, mycoplasma.', 'স্বভোজী বা পৰভোজী। উদাহৰণ: বেক্টেৰিয়া, নীলা-সেউজীয়া শেলুৱৈ, মাইকোপ্লাজমা।'),
+      p: N('Autotrophs or heterotrophs. Examples: Amoeba, Paramecium, Euglena, diatoms.', 'স্বভোজী বা পৰভোজী। উদাহৰণ: অ্যামিবা, পেৰামেছিয়াম, ইউগ্লেনা, ডায়াটম।'),
+      f: N('Heterotrophs; many are saprophytes that feed on dead matter. Examples: yeast, mushroom, Aspergillus.', 'পৰভোজী; বহুতো মৃতভোজী যিয়ে মৃত পদাৰ্থ খায়। উদাহৰণ: ইষ্ট, মাশ্ৰুম, এস্পাৰজিলাছ।'),
+      l: N('Autotrophs: they make food by photosynthesis. Examples: moss, fern, pine, mango.', 'স্বভোজী: সালোকসংশ্লেষণেৰে খাদ্য বনায়। উদাহৰণ: শেলুৱৈ, ফাৰ্ণ, পাইন, আম।'),
+      a: N('Heterotrophs: they depend on other organisms for food. Examples: sponge, insect, fish, human.', 'পৰভোজী: খাদ্যৰ বাবে আন জীৱৰ ওপৰত নিৰ্ভৰ কৰে। উদাহৰণ: স্পঞ্জ, পোক-পৰুৱা, মাছ, মানুহ।')
+    },
+    leg: N('These models are simple drawings to show the idea, not real shapes.', 'এই মডেলবোৰ ধাৰণা দিবলৈ সৰল চিত্ৰ, প্ৰকৃত আকৃতি নহয়।')
+  };
+  const BODY = { m: 'uni', p: 'uni', f: 'mix', l: 'multi', a: 'multi' };
+  let k = 'm', grp = null;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6, vh: 4.6, frame(now) { if (grp) { grp.rotation.y = now / 2600; grp.rotation.x = .25 * Math.sin(now / 1800); } } });
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: (o || 1) < 1, opacity: o || 1 });
+  const add = (g, geo, m, x, y, z, sx, sy, sz) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); g.add(e); return e; };
+  const S = (r) => new THREE.SphereGeometry(r, 18, 14), C = (r1, r2, h, s) => new THREE.CylinderGeometry(r1, r2, h, s || 16);
+  function make() {
+    const g = new THREE.Group();
+    if (k === 'm') {   // rod bacterium with a flagellum
+      const m = mt(0x16a34a, .85); add(g, C(.55, .55, 1.6, 20), m, 0, 0, 0).rotation.z = Math.PI / 2; add(g, S(.55), m, -.8, 0, 0); add(g, S(.55), m, .8, 0, 0);
+      add(g, new THREE.TorusKnotGeometry(.2, .05, 60, 8, 2, 3), mt(0x8b5cf6), 0, 0, 0);
+      add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 1, 2, 3, 4].map(i => new THREE.Vector3(1.3 + i * .3, Math.sin(i * 1.7) * .22, 0))), 30, .03, 6), mt(0x15803d), 0, 0, 0);
+    } else if (k === 'p') {   // amoeba: a blob with pseudopods
+      const m = mt(0x38bdf8, .8); add(g, S(1), m, 0, 0, 0); [[1, .5, 0, .5], [-.9, .6, .2, .4], [.2, -1, .3, .45], [-.5, -.8, -.3, .35], [.1, .9, -.6, .4]].forEach(p => add(g, S(p[3]), m, p[0], p[1], p[2], 1.3, .9, 1));
+      add(g, S(.3), mt(0x7c3aed), .1, .1, 0); add(g, S(.14), mt(0xfde047), -.4, -.3, .5);
+    } else if (k === 'f') {   // mushroom with mycelium threads
+      add(g, C(.18, .26, 1.3, 14), mt(0xf3e8d0), 0, -.4, 0); add(g, new THREE.SphereGeometry(1.1, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), mt(0xb45309), 0, .25, 0);
+      add(g, C(1.0, .2, .08, 24), mt(0xfde68a), 0, .24, 0); for (let i = 0; i < 6; i++) { const a = i * 1.05; add(g, C(.02, .02, 1.1, 5), mt(0xe5e7eb), Math.cos(a) * .5, -1.1, Math.sin(a) * .5).rotation.z = Math.cos(a) * 1.2; }
+    } else if (k === 'l') {   // tree
+      add(g, C(.18, .28, 1.6, 12), mt(0x92400e), 0, -.6, 0); [[0, .9, 0, .75], [-.5, .5, .2, .55], [.5, .55, -.2, .55], [0, 1.45, 0, .5]].forEach(p => add(g, S(p[3]), mt(0x22c55e), p[0], p[1], p[2]));
+    } else {   // fish
+      const m = mt(0xf59e0b); add(g, S(1), m, 0, 0, 0, 1.3, .6, .4); add(g, new THREE.ConeGeometry(.6, .8, 4), m, -1.55, 0, 0).rotation.z = Math.PI / 2; add(g, new THREE.ConeGeometry(.3, .6, 3), m, .1, .7, 0); add(g, S(.09), mt(0x111827), .85, .15, .32);
+    }
+    return g;
+  }
+  function ui() {
+    if (grp) T.G.remove(grp); grp = make(); T.G.add(grp);
+    $('chips').innerHTML = K.chips(['m', 'p', 'f', 'l', 'a'].map(x => [x, esc(t(TX.k[x]))]), k, 'k'); $('eq').textContent = t(TX.ex[k]); $('pill').textContent = t(TX[BODY[k]]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[k])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[k]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

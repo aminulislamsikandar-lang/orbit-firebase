@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Charged particles in matter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Charged particles in matter', 'Virtual Lab: পদাৰ্থত আধানযুক্ত কণা'),
+    names: [N('Paper', 'কাগজ'), N('Try', 'চেষ্টা'), N('Rub', 'ঘঁহা'), N('Again', 'আকৌ'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Tear a sheet of paper into small bits and spread them on the table.', 'এখন কাগজ সৰু সৰু টুকুৰা কৰি ফালি টেবুলত সিঁচৰতি কৰি থোৱা।'),
+      N('Bring a dry plastic comb near the paper bits.', 'এডাল শুকান প্লাষ্টিকৰ চিৰুনী কাগজৰ টুকুৰাবোৰৰ ওচৰলৈ আনা।'),
+      N('Nothing happens. Now rub the comb on dry hair or a woollen cloth.', 'একো নহয়। এতিয়া চিৰুনীডাল শুকান চুলি বা উলৰ কাপোৰত ঘঁহা।'),
+      N('Bring the rubbed comb near the paper bits again.', 'ঘঁহি লোৱা চিৰুনীডাল আকৌ কাগজৰ টুকুৰাবোৰৰ ওচৰলৈ আনা।'),
+      N('What happened to the paper bits?', 'কাগজৰ টুকুৰাবোৰৰ কি হ’ল?')
+    ],
+    act: [N('Tear the paper', 'কাগজ ফালা'), N('Bring the comb near', 'চিৰুনী ওচৰলৈ আনা'), N('Rub the comb', 'চিৰুনী ঘঁহা'), N('Bring it near again', 'আকৌ ওচৰলৈ আনা'), N('Do it again', 'আকৌ কৰা')],
+    nothing: N('Nothing happens: the comb is not charged.', 'একো নহয়: চিৰুনীডাল আহিত নহয়।'),
+    l: { cb: N('plastic comb', 'প্লাষ্টিকৰ চিৰুনী'), cl: N('woollen cloth', 'উলৰ কাপোৰ') },
+    safe: N('Safety: do this in dry weather. Static charge is harmless here, but never rub things near flammable liquids.', 'সুৰক্ষা: শুকান বতৰত কৰা। ইয়াত স্থিৰ আধান ক্ষতিকাৰক নহয়, কিন্তু জ্বলনশীল তৰলৰ ওচৰত কেতিয়াও কোনো বস্তু ঘঁহিব নালাগে।'),
+    res: N('Rubbing moves electrons from the wool or hair to the comb, so the comb becomes negatively charged. The charged comb attracts the light paper bits. Matter contains charged particles (electrons and protons); they usually balance, so things are neutral.', 'ঘঁহিলে উল বা চুলিৰ পৰা ইলেক্ট্ৰন চিৰুনীলৈ যায়, গতিকে চিৰুনীডাল ঋণাত্মকভাৱে আহিত হয়। আহিত চিৰুনীয়ে পাতল কাগজৰ টুকুৰাবোৰক আকৰ্ষণ কৰে। পদাৰ্থত আধানযুক্ত কণা (ইলেক্ট্ৰন আৰু প্ৰ’টন) থাকে; সাধাৰণতে সিহঁত সমান হয়, গতিকে বস্তুবোৰ নিৰপেক্ষ।')
+  };
+  let step = 0;
+  const bits = [0, 1, 2, 3, 4, 5].map(i => `<rect class="bt" x="${150 + i * 18}" y="212" width="11" height="5" rx="1" fill="#fff" stroke="#9aa" stroke-width="1" style="opacity:0;transition:transform 1.1s,opacity .4s;transform-box:fill-box;transform-origin:center"/>`).join('');
+  const teeth = Array.from({ length: 13 }, (_, i) => `<line x1="${-58 + i * 9.7}" y1="8" x2="${-58 + i * 9.7}" y2="20" stroke="#1e88e5" stroke-width="2"/>`).join('');
+  const neg = [-45, -22, 0, 22, 45].map(x => `<text x="${x}" y="4" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:700">−</text>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<rect x="0" y="217" width="400" height="30" fill="var(--ln)" fill-opacity=".35"/><line x1="0" y1="217" x2="400" y2="217" stroke="var(--ln)" stroke-width="2"/>
+${bits}
+<g id="cl" style="opacity:0;transition:opacity .5s"><rect x="290" y="95" width="80" height="70" rx="8" fill="#c9a27a" stroke="#8d6e63" stroke-width="2"/>
+<text x="330" y="135" text-anchor="middle" id="pl" style="fill:#fff;font-size:20px;font-weight:700;opacity:0;transition:opacity .6s">+ + +</text><text x="330" y="182" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.l.cl))}</text></g>
+<g id="cb" style="transform:translate(200px,95px);transition:transform .9s"><rect x="-62" y="-8" width="124" height="16" rx="4" fill="#1e88e5"/>${teeth}<g id="ng" style="opacity:0;transition:opacity .6s">${neg}</g></g>
+<text id="nt" x="200" y="60" text-anchor="middle" style="fill:var(--mut);font-size:13px;opacity:0;transition:opacity .4s">${esc(t(TX.nothing))}</text>
+<text x="200" y="237" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.l.cb))} ↑</text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>', cb = () => $('cb').style, bt = () => document.querySelectorAll('.bt');
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function tear() { bt().forEach(b => { b.style.opacity = 1; }); step = 1; ui(); }
+  function trial() {
+    $('act').disabled = true; cb().transform = 'translate(200px,185px)'; $('nt').style.opacity = 1;
+    setTimeout(() => { cb().transform = 'translate(200px,95px)'; $('nt').style.opacity = 0; }, 1500);
+    setTimeout(() => { $('act').disabled = false; step = 2; ui(); }, 2500);
+  }
+  function rub() {
+    $('act').disabled = true; $('cl').style.opacity = 1; cb().transform = 'translate(318px,130px)'; let n = 0;
+    const iv = setInterval(() => { n++; cb().transition = 'transform .15s'; cb().transform = 'translate(' + (318 + (n % 2 ? -14 : 14)) + 'px,' + (130 + (n % 2 ? -6 : 6)) + 'px)'; if (n > 10) clearInterval(iv); }, 160);
+    setTimeout(() => { $('ng').style.opacity = 1; $('pl').style.opacity = 1; cb().transition = 'transform .9s'; cb().transform = 'translate(200px,95px)'; }, 2000);
+    setTimeout(() => { $('act').disabled = false; step = 3; ui(); }, 3100);
+  }
+  function again() {
+    $('act').disabled = true; cb().transform = 'translate(200px,185px)';
+    setTimeout(() => { bt().forEach((b, i) => { b.style.transform = 'translateY(-' + (26 + (i % 3) * 2) + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; }); }, 900);
+    setTimeout(() => { $('act').disabled = false; step = 4; ui(); $('msg').innerHTML = RES; }, 2400);
+  }
+  function reset() { step = 0; cb().transform = 'translate(200px,95px)'; $('ng').style.opacity = 0; $('pl').style.opacity = 0; $('cl').style.opacity = 0; bt().forEach(b => { b.style.transform = ''; b.style.opacity = 0; }); ui(); }
+  $('act').onclick = () => [tear, trial, rub, again, reset][step]();
+  ui();
+})();
+</script></body></html>

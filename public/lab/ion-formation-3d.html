@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ion Formation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Ion Formation 3D: Na + Cl → Na⁺Cl⁻', 'আয়ন গঠন 3D: Na + Cl → Na⁺Cl⁻'),
+    cap: {
+      a: N('Sodium (2, 8, 1) has 1 electron in its outer shell. Chlorine (2, 8, 7) has 7 electrons in its outer shell.', 'ছডিয়াম (২, ৮, ১) ৰ বাহিৰৰ কক্ষত ১টা ইলেক্ট্ৰন আছে। ক্ল’ৰিন (২, ৮, ৭) ৰ বাহিৰৰ কক্ষত ৭টা ইলেক্ট্ৰন আছে।'),
+      b: N('Sodium gives its outer electron to chlorine. Now both have a full outer shell of 8.', 'ছডিয়ামে বাহিৰৰ ইলেক্ট্ৰনটো ক্ল’ৰিনক দিয়ে। এতিয়া দুয়োৰে বাহিৰৰ কক্ষ ৮ ইলেক্ট্ৰনেৰে পূৰ্ণ।'),
+      c: N('Na⁺ (cation) has lost an electron and Cl⁻ (anion) has gained one. Opposite charges attract each other.', 'Na⁺ (ধনায়ন) এটা ইলেক্ট্ৰন হেৰুৱাইছে আৰু Cl⁻ (ঋণায়ন) এটা লাভ কৰিছে। বিপৰীত আধানে ইটোৱে সিটোক আকৰ্ষণ কৰে।'),
+      d: N('The strong attraction between the ions is the ionic bond. The compound formed is sodium chloride, NaCl.', 'আয়নবোৰৰ মাজৰ প্ৰবল আকৰ্ষণেই আয়নিক বন্ধন। গঠিত যৌগটো ছডিয়াম ক্ল’ৰাইড, NaCl।')
+    },
+    st: { a: N('Na and Cl atoms (neutral)', 'Na আৰু Cl পৰমাণু (নিৰপেক্ষ)'), b: N('Electron moving', 'ইলেক্ট্ৰন যাত্ৰা কৰিছে'), c: N('Na⁺ and Cl⁻ ions', 'Na⁺ আৰু Cl⁻ আয়ন'), d: N('NaCl: ionic bond', 'NaCl: আয়নিক বন্ধন') },
+    h1: N('Cation', 'ধনায়ন'), h2: N('Anion', 'ঋণায়ন'),
+    b1: N('A positively charged ion, formed when an atom loses electrons. Examples: Na⁺, Ca²⁺.', 'ধনাত্মক আধানযুক্ত আয়ন, পৰমাণুৱে ইলেক্ট্ৰন হেৰুৱালে গঠন হয়। উদাহৰণ: Na⁺, Ca²⁺।'),
+    b2: N('A negatively charged ion, formed when an atom gains electrons. Examples: Cl⁻, O²⁻.', 'ঋণাত্মক আধানযুক্ত আয়ন, পৰমাণুৱে ইলেক্ট্ৰন লাভ কৰিলে গঠন হয়। উদাহৰণ: Cl⁻, O²⁻।'),
+    leg: N('Only the outer-shell electrons (yellow) are shown. The inner shells are the shaded ball. Sizes are for the idea only.', 'কেৱল বাহিৰৰ কক্ষৰ ইলেক্ট্ৰন (হালধীয়া) দেখুওৱা হৈছে। ভিতৰৰ কক্ষবোৰ ছাঁযুক্ত বলটো। আকাৰ কেৱল ধাৰণা দিবলৈ।')
+  };
+  let p = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.6, frame(now) { T.G.rotation.y = K.low ? 0 : .12 * Math.sin(now / 2000); place(now); } });
+  const ease = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x));
+  const RN = .95, RC = 1.05;
+  const mk = (r, col) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), new THREE.MeshStandardMaterial({ color: col, roughness: .4, transparent: true, opacity: .85 })); T.G.add(m); return m; };
+  const na = mk(.5, 0x94a3b8), cln = mk(.6, 0x22c55e);
+  const ring = (R) => { const m = new THREE.Mesh(new THREE.TorusGeometry(R, .015, 6, 64), new THREE.MeshBasicMaterial({ color: 0x9aa0a6 })); T.G.add(m); return m; };
+  const rNa = ring(RN), rCl = ring(RC);
+  const eg = new THREE.SphereGeometry(.1, 10, 8), em = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0x7a5c00 });
+  const eNa = [new THREE.Mesh(eg, em)], eCl = Array.from({ length: 8 }, () => new THREE.Mesh(eg, em));
+  [...eNa, ...eCl].forEach(m => T.G.add(m));
+  const sign = (plus, col) => { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: col }); g.add(new THREE.Mesh(new THREE.BoxGeometry(.4, .09, .05), m)); if (plus) g.add(new THREE.Mesh(new THREE.BoxGeometry(.09, .4, .05), m)); g.visible = false; T.G.add(g); return g; };
+  const sP = sign(true, 0x3b82f6), sM = sign(false, 0xef4444);
+  const bg = new THREE.BufferGeometry(), bond = new THREE.Line(bg, new THREE.LineBasicMaterial({ color: 0x06b6d4 })); bond.visible = false; T.G.add(bond);
+  const CNA = new THREE.Color(0x94a3b8), CNA2 = new THREE.Color(0x60a5fa), CCL = new THREE.Color(0x22c55e), CCL2 = new THREE.Color(0x14b8a6);
+  function place(now) {
+    const mv = ease(cl((p - .6) / .4)), xn = -2 + .8 * mv, xc = 2 - .8 * mv, th = now / 900, gone = p > .5, k = ease(cl((p - .25) / .25));
+    na.position.set(xn, 0, 0); cln.position.set(xc, 0, 0); rNa.position.set(xn, 0, 0); rCl.position.set(xc, 0, 0);
+    na.scale.setScalar(gone ? .75 : 1); cln.scale.setScalar(gone ? 1.15 : 1);
+    na.material.color.copy(gone ? CNA2 : CNA); cln.material.color.copy(gone ? CCL2 : CCL); rNa.visible = !gone;
+    eCl.forEach((m, i) => { const a = th + i * Math.PI / 4, q = new THREE.Vector3(xc + RC * Math.cos(a), RC * Math.sin(a), 0); m.visible = i > 0 || p > .25; if (i === 0 && p <= .5) { const s = new THREE.Vector3(xn + RN * Math.cos(-th * 1.3), RN * Math.sin(-th * 1.3), 0); m.position.copy(s.lerp(q, k)); } else m.position.copy(q); });
+    const a0 = -th * 1.3; eNa[0].visible = false;   // the transferring electron is eCl[0]
+    if (p <= .25) { eCl[0].visible = true; eCl[0].position.set(xn + RN * Math.cos(a0), RN * Math.sin(a0), 0); }
+    sP.visible = sM.visible = p > .5; sP.position.set(xn, 1.35, 0); sM.position.set(xc, 1.35, 0);
+    bond.visible = p > .96; bg.setFromPoints([new THREE.Vector3(xn, 0, 0), new THREE.Vector3(xc, 0, 0)]);
+  }
+  function set(v) {
+    p = v; const k = v < .25 ? 'a' : v < .5 ? 'b' : v < .96 ? 'c' : 'd';
+    $('eq').textContent = t(TX.st[k]); $('pill').textContent = k === 'a' ? 'Na · Cl' : k === 'b' ? 'e⁻ →' : k === 'c' ? 'Na⁺ · Cl⁻' : 'NaCl'; $('pill').className = 'pill ' + (k === 'd' ? 'ok' : '');
+    $('cap').textContent = t(TX.cap[k]);
+  }
+  const PL = K.player({ button: 'play', dur: 10, set }); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

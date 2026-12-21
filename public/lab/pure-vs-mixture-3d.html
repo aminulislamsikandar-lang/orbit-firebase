@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pure Substance vs Mixture 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="pill" id="pill"></span></div>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Pure Substance vs Mixture 3D', 'বিশুদ্ধ পদাৰ্থ আৰু মিশ্ৰণ 3D'),
+    k: { e: N('Element', 'মৌল'), c: N('Compound', 'যৌগ'), h: N('Uniform mixture', 'সমসত্ত্ব মিশ্ৰণ'), g: N('Non-uniform mixture', 'অসমসত্ত্ব মিশ্ৰণ') },
+    pill: { p: N('Pure substance', 'বিশুদ্ধ পদাৰ্থ'), m: N('Mixture', 'মিশ্ৰণ') },
+    cap: {
+      e: N('Element: all particles are the same kind of atom.', 'মৌল: সকলো কণা একে ধৰণৰ পৰমাণু।'),
+      c: N('Compound: different atoms are chemically joined in a fixed ratio (here 1 : 2). Every molecule is identical.', 'যৌগ: বেলেগ বেলেগ পৰমাণু নিৰ্দিষ্ট অনুপাতত (ইয়াত ১ : ২) ৰাসায়নিকভাৱে সংযুক্ত। প্ৰতিটো অণু একে।'),
+      h: N('Uniform mixture: two kinds of particles are mixed evenly, so every part looks the same.', 'সমসত্ত্ব মিশ্ৰণ: দুবিধ কণা সমানকৈ মিহলি, গতিকে প্ৰতিটো অংশ একে দেখা যায়।'),
+      g: N('Non-uniform mixture: the kinds of particles are not spread evenly, so different parts look different.', 'অসমসত্ত্ব মিশ্ৰণ: কণাবোৰ সমানকৈ বিয়পা নাই, গতিকে বেলেগ বেলেগ অংশ বেলেগ দেখা যায়।')
+    },
+    h1: N('Made of', 'গঠন'), h2: N('Examples', 'উদাহৰণ'),
+    b1: {
+      e: N('Only one kind of atom', 'কেৱল এবিধ পৰমাণু'),
+      c: N('Two or more kinds of atoms, chemically combined; cannot be split by physical methods', 'দুই বা ততোধিক বিধৰ পৰমাণু, ৰাসায়নিকভাৱে সংযুক্ত; ভৌতিক পদ্ধতিৰে পৃথক কৰিব নোৱাৰি'),
+      h: N('Two or more substances mixed evenly; can be separated by physical methods', 'দুই বা ততোধিক পদাৰ্থ সমানকৈ মিহলি; ভৌতিক পদ্ধতিৰে পৃথক কৰিব পাৰি'),
+      g: N('Substances mixed unevenly; parts can often be seen', 'পদাৰ্থবোৰ অসমানকৈ মিহলি; অংশবোৰ প্ৰায়ে দেখা যায়')
+    },
+    b2: {
+      e: N('Iron, copper, oxygen, sulphur', 'লো, তাম, অক্সিজেন, গন্ধক'),
+      c: N('Water, carbon dioxide, common salt', 'পানী, কাৰ্বন ডাই অক্সাইড, সাধাৰণ নিমখ'),
+      h: N('Salt solution, air, brass', 'নিমখৰ দ্ৰৱ, বায়ু, পিতল'),
+      g: N('Sand + water, oil + water, soil', 'বালি + পানী, তেল + পানী, মাটি')
+    },
+    leg: N('Blue and orange balls are atoms of two different elements. Sizes are for the idea only.', 'নীলা আৰু কমলা বলবোৰ দুটা বেলেগ মৌলৰ পৰমাণু। আকাৰ কেৱল ধাৰণা দিবলৈ।')
+  };
+  let mode = 'e';
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.5, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 1800); T.G.rotation.x = K.low ? 0 : .1 * Math.sin(now / 2300);
+    U.forEach((g, i) => { const h = g.userData.h; g.position.set(h.x + .04 * Math.sin(now / 400 + i), h.y + .04 * Math.cos(now / 470 + i * 1.7), h.z); g.rotation.z = .3 * Math.sin(now / 900 + i); });
+  } });
+  const mA = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: .35, metalness: .1 }), mB = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: .35, metalness: .1 });
+  const gA = new THREE.SphereGeometry(.26, 16, 12), gB = new THREE.SphereGeometry(.17, 14, 10), U = [];
+  const cell = i => new THREE.Vector3((i % 6 - 2.5) * .8, ((Math.floor(i / 6)) % 3 - 1) * .8, (Math.floor(i / 18) - .5) * .9);
+  const atom = (g, m, x, y) => { const s = new THREE.Mesh(g, m); s.position.set(x, y, 0); return s; };
+  function build(k) {
+    U.forEach(g => T.G.remove(g)); U.length = 0;
+    const idx = Array.from({ length: 36 }, (_, i) => i), sh = idx.slice().sort(() => Math.random() - .5);
+    const add = (i, type) => {
+      const g = new THREE.Group();
+      if (type === 'A') g.add(atom(gA, mA, 0, 0));
+      else if (type === 'B') g.add(atom(gB, mB, 0, 0));
+      else { g.add(atom(gA, mA, 0, 0)); g.add(atom(gB, mB, -.3, -.2)); g.add(atom(gB, mB, .3, -.2)); }   // AB2 molecule
+      g.userData.h = cell(i); T.G.add(g); U.push(g);
+    };
+    if (k === 'e') idx.forEach(i => add(i, 'A'));
+    else if (k === 'c') idx.filter(i => i % 3 === 0).forEach(i => add(i, 'M'));
+    else if (k === 'h') sh.forEach((i, j) => add(i, j % 2 ? 'A' : 'B'));
+    else idx.forEach(i => { const ix = i % 6; if (ix < 2) add(i, 'A'); else if (ix > 3) add(i, 'B'); else if (i % 4 === 0) add(i, i % 8 ? 'A' : 'B'); });
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(['e', 'c', 'h', 'g'].map(k => [k, esc(t(TX.k[k]))]), mode, 'm');
+    $('pill').textContent = t(mode === 'e' || mode === 'c' ? TX.pill.p : TX.pill.m);
+    $('cap').textContent = t(TX.cap[mode]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[mode])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[mode]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; build(mode); ui(); } };
+  build(mode); ui();
+})();
+</script>
+</body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Finding valency</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Finding the valency of an element', 'Virtual Lab: মৌলৰ যোজ্যতা নিৰ্ণয়'),
+    names: [N('Element', 'মৌল'), N('Outer shell', 'বাহিৰৰ কক্ষ'), N('Octet', 'অষ্টক'), N('Valency', 'যোজ্যতা')],
+    msg: [
+      N('Pick an element and look at its electrons in the shells.', 'এটা মৌল বাছি কক্ষবোৰত ইয়াৰ ইলেক্ট্ৰন চোৱা।'),
+      N('Valency depends on the electrons in the outer shell (valence electrons). They are shown in yellow.', 'যোজ্যতা বাহিৰৰ কক্ষৰ ইলেক্ট্ৰনৰ (যোজ্যতা ইলেক্ট্ৰন) ওপৰত নিৰ্ভৰ কৰে। সেইবোৰ হালধীয়া ৰঙত দেখুওৱা হৈছে।'),
+      N('An atom is most stable with a full outer shell (8 electrons, or 2 for the K shell). Compare the electrons to gain and to lose.', 'বাহিৰৰ কক্ষ পূৰ্ণ (৮টা ইলেক্ট্ৰন, বা K কক্ষৰ বাবে ২টা) হ’লে পৰমাণু আটাইতকৈ স্থিৰ। লাভ আৰু হেৰুওৱা ইলেক্ট্ৰনৰ তুলনা কৰা।'),
+      N('The smaller number is the valency.', 'সৰু সংখ্যাটোৱেই যোজ্যতা।')
+    ],
+    act: [N('Look at the outer shell', 'বাহিৰৰ কক্ষ চোৱা'), N('Apply the octet rule', 'অষ্টক নিয়ম প্ৰয়োগ কৰা'), N('Find the valency', 'যোজ্যতা উলিওৱা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    ex: N('Electrons in the outer shell', 'বাহিৰৰ কক্ষৰ ইলেক্ট্ৰন'), gn: N('To gain to fill the shell', 'কক্ষ পূৰ্ণ কৰিবলৈ লাভ'), ls: N('To lose to empty it', 'কক্ষ খালী কৰিবলৈ হেৰুওৱা'),
+    full: N('The outer shell is already full.', 'বাহিৰৰ কক্ষ আগৰ পৰাই পূৰ্ণ।'), v: N('Valency', 'যোজ্যতা'),
+    lose: N('loses {n} electron(s)', '{n}টা ইলেক্ট্ৰন হেৰুৱায়'), gain: N('gains {n} electron(s)', '{n}টা ইলেক্ট্ৰন লাভ কৰে'), share: N('shares 4 electrons (covalent bonds)', '৪টা ইলেক্ট্ৰন অংশীদাৰী কৰে (সহযোজী বন্ধন)'), inert: N('inert: does not combine', 'নিষ্ক্ৰিয়: সংযোগ নকৰে'),
+    safe: N('Valency = the number of electrons an atom loses, gains or shares to get a full outer shell.', 'যোজ্যতা = পূৰ্ণ বাহিৰৰ কক্ষ পাবলৈ এটা পৰমাণুৱে হেৰুৱোৱা, লাভ কৰা বা অংশীদাৰী কৰা ইলেক্ট্ৰনৰ সংখ্যা।')
+  };
+  const SYM = { 3: 'Li', 4: 'Be', 6: 'C', 7: 'N', 8: 'O', 9: 'F', 10: 'Ne', 11: 'Na', 12: 'Mg', 13: 'Al', 17: 'Cl', 18: 'Ar', 20: 'Ca' };
+  const CAP = [2, 8, 8, 8], R = [24, 46, 68, 90], CX = 112, CY = 146, SUPS = { 1: '', 2: '²', 3: '³' };
+  let step = 0, z = 11;
+  const shells = n => { const s = [0, 0, 0, 0]; let r = n; CAP.forEach((m, i) => { s[i] = Math.min(m, r); r -= s[i]; }); return s; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (x, y, s, sz, col) => `<text x="${x}" y="${y}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  function info() {
+    const sh = shells(z), oi = sh.map((c, i) => c ? i : -1).filter(i => i >= 0).pop(), o = sh[oi], need = z === 2 ? 2 : 8, full = o === need;
+    const gain = need - o, lose = o, v = full ? 0 : Math.min(gain, lose), loses = lose <= gain, charge = SYM[z] + (loses ? SUPS[v] + '⁺' : SUPS[v] + '⁻');
+    return { sh, oi, o, full, gain, lose, v, loses, charge, mid: !full && gain === lose };
+  }
+  function draw() {
+    const I = info(); let s = '';
+    R.forEach((r, i) => { if (I.sh[i] > 0 || i < 2) s += `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="var(--ln)" stroke-width="1.5"/>`; });
+    s += `<circle cx="${CX}" cy="${CY}" r="13" fill="#ef4444"/><text x="${CX}" y="${CY + 4}" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:700">+${z}</text>`;
+    I.sh.forEach((c, i) => { for (let j = 0; j < c; j++) { const a = j * 2 * Math.PI / c - Math.PI / 2 + i * .3, out = i === I.oi && step >= 1; s += `<circle cx="${CX + R[i] * Math.cos(a)}" cy="${CY + R[i] * Math.sin(a)}" r="5.5" fill="${out ? '#facc15' : '#3b82f6'}" stroke="${out ? '#a16207' : '#1d4ed8'}" stroke-width="1.2"/>`; } });
+    s += tx(236, 60, SYM[z] + ' (Z = ' + z + ')', 20);
+    if (step >= 1) s += tx(236, 100, esc(t(TX.ex)) + ': ' + I.o, 13, '#a16207');
+    if (step >= 2) s += I.full ? tx(236, 132, esc(t(TX.full)), 13) : tx(236, 132, esc(t(TX.gn)) + ': ' + I.gain, 13, 'var(--cold)') + tx(236, 156, esc(t(TX.ls)) + ': ' + I.lose, 13, 'var(--hot)');
+    if (step >= 3) {
+      s += tx(236, 196, esc(t(TX.v)) + ' = ' + I.v, 26, 'var(--hot)');
+      s += tx(236, 226, I.full ? esc(t(TX.inert)) : I.mid ? esc(t(TX.share)) : esc(t(I.loses ? TX.lose : TX.gain)).replace('{n}', I.v) + ' → ' + I.charge, 12.5);
+    }
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(Object.keys(SYM).map(x => [x, esc(SYM[x])]), z, 'z');
+    K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw();
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-z]'); if (b) { z = +b.dataset.z; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

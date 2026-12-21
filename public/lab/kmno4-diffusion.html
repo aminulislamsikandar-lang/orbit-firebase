@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: KMnO4 diffusion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: KMnO₄ crystal in water', 'Virtual Lab: পানীত KMnO₄ কেলাস'),
+    names: [N('Water', 'পানী'), N('Crystal', 'কেলাস'), N('Wait', 'অপেক্ষা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Take two beakers. Pour cold water in beaker A and hot water in beaker B (same amount).', 'দুটা বীকাৰ লোৱা। A বীকাৰত চেঁচা পানী আৰু B বীকাৰত গৰম পানী (সমান পৰিমাণ) ঢালা।'),
+      N('Drop one small crystal of potassium permanganate (KMnO₄) in each beaker. Do not stir.', 'প্ৰতিটো বীকাৰত এটা সৰু পটাছিয়াম পাৰমেংগানেট (KMnO₄) কেলাস পেলোৱা। নঘূৰাবা।'),
+      N('Time-lapse: watch the purple colour for 10 minutes.', 'টাইম-লেপ্স: ১০ মিনিটলৈ বেঙুনীয়া ৰং লক্ষ্য কৰা।'),
+      N('Compare the two beakers: where did the colour spread faster?', 'দুয়োটা বীকাৰৰ তুলনা কৰা: ক’ত ৰং বেছি দ্ৰুতকৈ বিয়পিছে?')
+    ],
+    act: [N('Pour the water', 'পানী ঢালা'), N('Drop the crystals', 'কেলাস পেলোৱা'), N('Wait 10 minutes', '১০ মিনিট অপেক্ষা কৰা'), N('Do it again', 'আকৌ কৰা')],
+    a: N('A: cold water (10 °C)', 'A: চেঁচা পানী (১০ °C)'), b: N('B: hot water (70 °C)', 'B: গৰম পানী (৭০ °C)'), min: N('min', 'মিনিট'),
+    safe: N('Safety: KMnO₄ stains skin and clothes. Use forceps, not bare hands. Be careful with hot water.', 'সুৰক্ষা: KMnO₄ ই ছাল আৰু কাপোৰত দাগ পেলায়। খালী হাতেৰে নধৰি চিমটা ব্যৱহাৰ কৰা। গৰম পানীত সাৱধান।'),
+    res: N('Diffusion: the purple particles spread through the water on their own, because particles of both substances keep moving and mix. It is faster in hot water because the particles have more energy and move faster.', 'ব্যাপন: দুয়ো পদাৰ্থৰ কণা সদায় চলি থকাৰ বাবে বেঙুনীয়া কণাবোৰ পানীত নিজে নিজে বিয়পি পৰে। গৰম পানীত কণাবোৰৰ শক্তি বেছি, গতিকে বেছি দ্ৰুতকৈ বিয়পে।')
+  };
+  let step = 0;
+  const bk = (id, cx) => `<clipPath id="c${id}"><path d="M${cx - 42} 70V196a12 12 0 0 0 12 12H${cx + 30}a12 12 0 0 0 12-12V70Z"/></clipPath>
+<g clip-path="url(#c${id})"><rect id="w${id}" x="${cx - 45}" y="110" width="90" height="110" fill="#6ab7ff" fill-opacity=".45" style="transform:translateY(110px);transition:transform 1.3s"/>
+<rect id="t${id}" x="${cx - 45}" y="110" width="90" height="110" fill="#8e24aa" opacity="0"/>
+<circle id="d${id}" cx="${cx}" cy="202" r="0" fill="url(#pg)"/></g>
+<path d="M${cx - 42} 70V196a12 12 0 0 0 12 12H${cx + 30}a12 12 0 0 0 12-12V70" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<circle id="x${id}" cx="${cx}" cy="30" r="4.5" fill="#4a148c" style="opacity:0;transition:transform 1.2s,opacity .2s"/>`;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><radialGradient id="pg"><stop offset="0" stop-color="#7b1fa2" stop-opacity=".95"/><stop offset="1" stop-color="#9c27b0" stop-opacity="0"/></radialGradient></defs>
+<line x1="0" y1="212" x2="400" y2="212" stroke="var(--ln)" stroke-width="2"/>
+${bk('A', 110)}${bk('B', 290)}
+<text x="110" y="236" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:13px">${esc(t(TX.a))}</text>
+<text x="290" y="236" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:13px">${esc(t(TX.b))}</text>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.min))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  const ids = ['A', 'B'];
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function pour() { $('act').disabled = true; ids.forEach(i => { $('w' + i).style.transform = 'translateY(0)'; }); setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 1400); }
+  function drop() {
+    $('act').disabled = true;
+    ids.forEach(i => { const x = $('x' + i); x.style.opacity = 1; x.style.transform = 'translateY(172px)'; });
+    setTimeout(() => { $('act').disabled = false; step = 2; ui(); }, 1400);
+  }
+  function wait() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 6000;
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D);
+      $('clock').textContent = '⏩ ' + Math.round(k * 10) + ' ' + t(TX.min);
+      $('dA').setAttribute('r', 60 * k); $('tA').setAttribute('opacity', .1 * k);
+      $('dB').setAttribute('r', 150 * k); $('tB').setAttribute('opacity', .55 * k);
+      if (k >= 1) { clearInterval(iv); step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 80);
+  }
+  function reset() {
+    step = 0;
+    ids.forEach(i => { $('w' + i).style.transform = 'translateY(110px)'; const x = $('x' + i); x.style.transition = 'none'; x.style.transform = ''; x.style.opacity = 0; void x.getBoundingClientRect(); x.style.transition = ''; $('d' + i).setAttribute('r', 0); $('t' + i).setAttribute('opacity', 0); });
+    $('clock').style.opacity = 0; ui();
+  }
+  $('act').onclick = () => [pour, drop, wait, reset][step]();
+  ui();
+})();
+</script></body></html>

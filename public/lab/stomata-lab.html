@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Stomata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Stomata in a leaf', 'Virtual Lab: পাতৰ পত্ৰৰন্ধ্ৰ'),
+    names: [N('Peel', 'বাকলি'), N('View', 'দৰ্শন'), N('Salt', 'নিমখ'), N('Conclude', 'সিদ্ধান্ত')],
+    msg: [
+      N('Take a fresh leaf (Rhoeo or Tradescantia). Fold it and peel off a thin strip of the lower epidermis.', 'এখন কেঁচা পাত (ৰ’য়িঅ’ বা ট্ৰেডেস্কেণ্টিয়া) লোৱা। ইয়াক ভাঁজ কৰি তলৰ এপিডাৰ্মিছৰ পাতল ফালি ছিঙি লোৱা।'),
+      N('Mount the peel in a drop of water and look through the microscope. Find the small pores with a pair of bean-shaped guard cells.', 'বাকলিডাল এটোপাল পানীত সজাই অণুবীক্ষণ যন্ত্ৰেৰে চোৱা। শিমৰ আকৃতিৰ এযোৰ ৰক্ষী কোষযুক্ত সৰু ৰন্ধ্ৰবোৰ বিচাৰি উলিওৱা।'),
+      N('Add a drop of strong salt solution at the edge of the cover slip and watch the pores.', 'কভাৰ শ্লিপৰ ধাৰত এটোপাল গাঢ় নিমখৰ দ্ৰৱ দি ৰন্ধ্ৰবোৰ লক্ষ্য কৰা।'),
+      N('What happened to the stomata?', 'পত্ৰৰন্ধ্ৰবোৰৰ কি হ’ল?')
+    ],
+    act: [N('Peel the epidermis', 'এপিডাৰ্মিছ ছিঙা'), N('Mount and look', 'সজাই চোৱা'), N('Add salt solution', 'নিমখৰ দ্ৰৱ দিয়া'), N('Do it again', 'আকৌ কৰা')],
+    l: { st: N('stoma (pore)', 'পত্ৰৰন্ধ্ৰ (ৰন্ধ্ৰ)'), gc: N('guard cells', 'ৰক্ষী কোষ'), ep: N('epidermal cell', 'এপিডাৰ্মিছ কোষ'), op: N('open', 'মুকলি'), cl: N('closed', 'বন্ধ') },
+    safe: N('Safety: handle the slide and cover slip gently. Wash your hands afterwards.', 'সুৰক্ষা: শ্লাইড আৰু কভাৰ শ্লিপ সাৱধানে ধৰা। পিছত হাত ধুবা।'),
+    res: N('In water the guard cells are swollen (turgid) and curve apart, so the stoma is open and gases and water vapour can pass. In salt solution they lose water, become limp and the stoma closes. Stomata exchange gases and let out water vapour (transpiration).', 'পানীত ৰক্ষী কোষবোৰ ফুলি (স্ফীত) বেঁকা হয়, গতিকে পত্ৰৰন্ধ্ৰ মুকলি হয় আৰু গেছ আৰু জলীয় বাষ্প পাৰ হ’ব পাৰে। নিমখৰ দ্ৰৱত সিহঁতে পানী হেৰুৱাই শিথিল হয় আৰু পত্ৰৰন্ধ্ৰ বন্ধ হয়। পত্ৰৰন্ধ্ৰৰে গেছ বিনিময় হয় আৰু জলীয় বাষ্প ওলায় (বাষ্পমোচন)।')
+  };
+  let step = 0, open = 1, anim = null;
+  const SP = [[150, 90], [235, 110], [175, 170], [258, 188], [120, 150], [200, 140]], CELLS = [];
+  for (let r = 0; r < 6; r++) for (let c = -1; c < 7; c++) CELLS.push([95 + c * 48 + (r % 2 ? 24 : 0) + Math.sin(r * 3 + c) * 4, 44 + r * 38 + Math.cos(c * 2 + r) * 3]);
+  const cells = CELLS.map(c => `<ellipse cx="${c[0]}" cy="${c[1]}" rx="25" ry="20" fill="#d9f2c7" fill-opacity=".7" stroke="#65a30d" stroke-width="2"/>`).join('');
+  const sts = SP.map((s, i) => `<g class="sg" data-i="${i}" transform="rotate(${(i * 47) % 90 - 40} ${s[0]} ${s[1]})"><ellipse class="gl" cx="${s[0] - 6}" cy="${s[1]}" rx="6" ry="13" fill="#4ade80" stroke="#15803d" stroke-width="2"/><ellipse class="gr" cx="${s[0] + 6}" cy="${s[1]}" rx="6" ry="13" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="${s[0] - 6}" cy="${s[1] - 4}" r="1.8" fill="#166534"/><circle cx="${s[0] + 6}" cy="${s[1] + 4}" r="1.8" fill="#166534"/></g>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="fv"><circle cx="200" cy="140" r="104"/></clipPath></defs>
+<g id="sc"><path d="M60 190C70 90 190 60 330 110C300 180 160 230 60 190Z" fill="#4ade80" stroke="#15803d" stroke-width="3"/><path d="M70 188C150 150 240 120 322 112" fill="none" stroke="#15803d" stroke-width="2"/>
+<rect id="pl" x="170" y="205" width="80" height="9" rx="2" fill="#e8f7da" stroke="#86b36b" style="opacity:0;transition:opacity .6s"/></g>
+<g id="fd" style="opacity:0;transition:opacity .8s"><circle cx="200" cy="140" r="108" fill="#fff" stroke="currentColor" stroke-opacity=".7" stroke-width="5"/><g clip-path="url(#fv)">${cells}${sts}</g>
+<g style="fill:var(--tx);font-size:11px;font-weight:700"><text x="318" y="70">${esc(t(TX.l.ep))}</text><text x="318" y="112">${esc(t(TX.l.gc))}</text><text x="318" y="164">${esc(t(TX.l.st))}</text></g>
+<text id="stt" x="200" y="266" text-anchor="middle" style="fill:var(--tx);font-size:13px;font-weight:700"></text></g></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function setOpen(v) {
+    open = v; document.querySelectorAll('.sg').forEach(g => { const i = +g.dataset.i, d = 6 + v * 5, ry = 13 - (1 - v) * 3; const l = g.querySelector('.gl'), r = g.querySelector('.gr'); l.setAttribute('cx', SP[i][0] - d); r.setAttribute('cx', SP[i][0] + d); l.setAttribute('ry', ry); r.setAttribute('ry', ry); const c = v > .5 ? '#4ade80' : '#a3b8a0'; l.setAttribute('fill', c); r.setAttribute('fill', c); });
+    $('stt').textContent = t(v > .5 ? TX.l.op : TX.l.cl);
+  }
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function peel() { $('pl').style.opacity = 1; step = 1; ui(); }
+  function view() { $('sc').style.transition = 'opacity .6s'; $('sc').style.opacity = 0; $('fd').style.opacity = 1; setOpen(1); step = 2; ui(); }
+  function salt() { $('act').disabled = true; const t0 = performance.now(); clearInterval(anim); anim = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / 3500); setOpen(1 - k); if (k >= 1) { clearInterval(anim); step = 3; ui(); $('msg').innerHTML = RES; $('act').disabled = false; } }, 60); }
+  function reset() { clearInterval(anim); step = 0; $('fd').style.opacity = 0; $('sc').style.opacity = 1; $('pl').style.opacity = 0; setOpen(1); ui(); }
+  $('act').onclick = () => [peel, view, salt, reset][step]();
+  setOpen(1); ui();
+})();
+</script></body></html>

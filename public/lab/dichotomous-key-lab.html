@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Classification key</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  // the key: each node asks a question; yes / no lead to another node or to a group
+  const KEY = {
+    q1: [N('Does the animal have a backbone?', 'প্ৰাণীটোৰ মেৰুদণ্ড আছেনে?'), 'q2', 'q5'],
+    q2: [N('Is its body covered with feathers?', 'ইয়াৰ শৰীৰ পাখিৰে ঢকা নেকি?'), 'G:av', 'q3'],
+    q3: [N('Does it have hair and feed its young with milk?', 'ইয়াৰ ৰোম আছে আৰু সন্তানক গাখীৰ খুৱায় নেকি?'), 'G:ma', 'q4'],
+    q4: [N('Does it live in water and breathe with gills all its life?', 'ই পানীত থাকে আৰু আজীৱন কাঁড়েৰে শ্বসন কৰে নেকি?'), 'G:pi', 'q4b'],
+    q4b: [N('Is its skin moist and without scales?', 'ইয়াৰ ছাল আদ্ৰ আৰু আঁহবিহীন নেকি?'), 'G:am', 'G:re'],
+    q5: [N('Does it have jointed legs and a hard outer skeleton?', 'ইয়াৰ গাঁঠিযুক্ত ভৰি আৰু কঠিন বাহ্যিক কংকাল আছেনে?'), 'G:ar', 'q6'],
+    q6: [N('Does it have a soft body with a hard shell?', 'ইয়াৰ কঠিন খোলাযুক্ত কোমল শৰীৰ আছেনে?'), 'G:mo', 'q7'],
+    q7: [N('Is its body divided into many rings (segments)?', 'ইয়াৰ শৰীৰ বহুতো ৰিঙ (খণ্ড)ত বিভক্ত নেকি?'), 'G:an', 'q8'],
+    q8: [N('Is it spiny-skinned and shaped like a star with arms?', 'ইয়াৰ ছাল কাঁইটযুক্ত আৰু বাহুসহ তৰাৰ আকৃতিৰ নেকি?'), 'G:ec', 'G:po']
+  };
+  const G = {
+    av: [N('Aves (birds)', 'পক্ষী (Aves)'), N('Feathers, wings, four-chambered heart, warm-blooded, lay eggs.', 'পাখি, ডেউকা, চাৰি প্ৰকোষ্ঠৰ হৃদপিণ্ড, উষ্ণ ৰক্তযুক্ত, কণী পাৰে।')],
+    ma: [N('Mammalia (mammals)', 'স্তন্যপায়ী (Mammalia)'), N('Hair or fur, mammary glands, four-chambered heart, warm-blooded.', 'ৰোম বা ফাৰ, স্তন্যগ্ৰন্থি, চাৰি প্ৰকোষ্ঠৰ হৃদপিণ্ড, উষ্ণ ৰক্তযুক্ত।')],
+    pi: [N('Pisces (fishes)', 'মৎস্য (Pisces)'), N('Live in water, breathe with gills, two-chambered heart, scales.', 'পানীত থাকে, কাঁড়েৰে শ্বসন, দুই প্ৰকোষ্ঠৰ হৃদপিণ্ড, আঁহ আছে।')],
+    am: [N('Amphibia', 'উভচৰ (Amphibia)'), N('Moist skin without scales, three-chambered heart, live on land and in water.', 'আঁহবিহীন আদ্ৰ ছাল, তিনি প্ৰকোষ্ঠৰ হৃদপিণ্ড, মাটি আৰু পানী দুয়োটাতে থাকে।')],
+    re: [N('Reptilia (reptiles)', 'সৰীসৃপ (Reptilia)'), N('Dry skin with scales, mostly three-chambered heart, lay eggs on land.', 'আঁহযুক্ত শুকান ছাল, বেছিভাগৰ তিনি প্ৰকোষ্ঠৰ হৃদপিণ্ড, মাটিত কণী পাৰে।')],
+    ar: [N('Arthropoda', 'আৰ্থ্ৰ’পডা (Arthropoda)'), N('Jointed legs, hard exoskeleton, the largest animal phylum.', 'গাঁঠিযুক্ত ভৰি, কঠিন বাহ্যিক কংকাল, আটাইতকৈ ডাঙৰ প্ৰাণী পৰ্ব।')],
+    mo: [N('Mollusca', 'মলাস্কা (Mollusca)'), N('Soft body, usually a hard shell, a muscular foot.', 'কোমল শৰীৰ, সাধাৰণতে কঠিন খোলা, পেশীযুক্ত ভৰি।')],
+    an: [N('Annelida', 'এনেলিডা (Annelida)'), N('Body divided into many rings, true body cavity.', 'শৰীৰ বহুতো ৰিঙত বিভক্ত, প্ৰকৃত দেহ গহ্বৰ।')],
+    ec: [N('Echinodermata', 'একাইন’ডাৰ্মাটা (Echinodermata)'), N('Spiny skin, radial symmetry, tube feet; live in the sea.', 'কাঁইটযুক্ত ছাল, ব্যাসাৰ্ধীয় প্ৰতিসাম্য, নলীৰ দৰে ভৰি; সাগৰত থাকে।')],
+    po: [N('Porifera (sponges)', 'প’ৰিফেৰা (স্পঞ্জ)'), N('Pores all over the body, fixed in one place, live in water.', 'শৰীৰজুৰি ৰন্ধ্ৰ, এঠাইতে থাকে, পানীত থাকে।')]
+  };
+  // the organisms to identify; yes = the questions to which the answer is "yes"
+  const ORG = {
+    cr: ['🐦', N('Crow', 'কাউৰী'), N('A black bird with a beak and wings that lays eggs.', 'ঠোঁটযুক্ত, ডেউকাযুক্ত আৰু কণী পাৰা এটা ক’লা চৰাই।'), ['q1', 'q2']],
+    dg: ['🐕', N('Dog', 'কুকুৰ'), N('Has fur and a backbone. The mother feeds the puppies with milk.', 'ফাৰ আৰু মেৰুদণ্ড আছে। মাকে পিলাবোৰক গাখীৰ খুৱায়।'), ['q1', 'q3']],
+    ro: ['🐟', N('Rohu', 'ৰৌ মাছ'), N('Lives in water with fins and scales and breathes through gills.', 'পানীত থাকে, পাখি আৰু আঁহযুক্ত, কাঁড়েৰে শ্বসন কৰে।'), ['q1', 'q4']],
+    fr: ['🐸', N('Frog', 'ভেকুলী'), N('Has a backbone and moist, smooth skin; lives on land and in water.', 'মেৰুদণ্ড আৰু আদ্ৰ, মসৃণ ছাল আছে; মাটি আৰু পানী দুয়োটাতে থাকে।'), ['q1', 'q4b']],
+    li: ['🦎', N('Lizard', 'গিৰগিটি'), N('Has a backbone and dry, scaly skin; lays eggs on land.', 'মেৰুদণ্ড আৰু শুকান, আঁহযুক্ত ছাল আছে; মাটিত কণী পাৰে।'), ['q1']],
+    co: ['🪳', N('Cockroach', 'তেলেচুৱা'), N('No backbone. Six jointed legs and a hard outer shell-like skeleton.', 'মেৰুদণ্ড নাই। ছয়ঠ্যাঙীয়া গাঁঠিযুক্ত ভৰি আৰু কঠিন বাহ্যিক কংকাল।'), ['q5']],
+    sn: ['🐌', N('Snail', 'শামুক'), N('No backbone. A soft body that carries a hard coiled shell.', 'মেৰুদণ্ড নাই। কোমল শৰীৰ, কঠিন কুণ্ডলীয়া খোলা কঢ়িয়াই ফুৰে।'), ['q6']],
+    ew: ['🪱', N('Earthworm', 'কেঁচু'), N('No backbone, no legs, no shell. The body is made of many rings.', 'মেৰুদণ্ড, ভৰি আৰু খোলা নাই। শৰীৰ বহুতো ৰিঙেৰে গঠিত।'), ['q7']],
+    sf: ['⭐', N('Starfish', 'তৰামাছ'), N('No backbone. Lives in the sea, star-shaped with spiny skin.', 'মেৰুদণ্ড নাই। সাগৰত থাকে, কাঁইটযুক্ত ছালসহ তৰাৰ আকৃতিৰ।'), ['q8']],
+    sp: ['🧽', N('Sponge', 'স্পঞ্জ'), N('No backbone. Stuck on a rock under water, with pores all over its body.', 'মেৰুদণ্ড নাই। পানীৰ তলত শিলত লাগি থাকে, শৰীৰজুৰি ৰন্ধ্ৰ।'), []]
+  };
+  const TX = {
+    title: N('Virtual Lab: Identify an animal with a classification key', 'Virtual Lab: শ্ৰেণীবিভাজন চাবিৰে প্ৰাণী চিনাক্ত কৰা'),
+    pick: N('Pick a mystery animal', 'এটা অজ্ঞাত প্ৰাণী বাছি লোৱা'), obs: N('What you observe', 'তুমি কি দেখিছা'), path: N('Your path through the key', 'চাবিৰ মাজেৰে তোমাৰ পথ'),
+    yes: N('Yes', 'হয়'), no: N('No', 'নহয়'), next: N('Answer the next question', 'পৰৱৰ্তী প্ৰশ্নৰ উত্তৰ দিয়া'), again: N('Start again', 'আকৌ আৰম্ভ কৰা'), res: N('Identified as', 'চিনাক্ত হ’ল'),
+    note: N('A dichotomous key asks yes/no questions that split the animals into smaller and smaller groups until you reach one group.', 'দ্বিবিভাজক চাবিয়ে হয়/নহয় প্ৰশ্ন সুধি প্ৰাণীবোৰক ক্ৰমান্বয়ে সৰু সৰু গোটত ভাগ কৰে, শেষত এটা গোটত পায়।')
+  };
+  let org = 'cr', node = 'q1', path = [], done = null;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><p class="mut" style="margin:2px 0">${esc(t(TX.pick))}</p><div class="chips" id="chips"></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.note))}</p>`;
+  function ui() {
+    const O = ORG[org];
+    $('chips').innerHTML = K.chips(Object.keys(ORG).map(k => [k, ORG[k][0] + ' ' + esc(t(ORG[k][1]))]), org, 'o');
+    $('c1').innerHTML = '<b>' + esc(t(TX.obs)) + '</b><span style="font-size:22px">' + O[0] + '</span> ' + esc(t(O[1])) + ' · ' + esc(t(O[2]));
+    $('c2').innerHTML = '<b>' + esc(t(TX.path)) + '</b>' + (path.length ? path.map((p, i) => (i + 1) + '. ' + esc(t(KEY[p[0]][0])) + ' → <b>' + esc(t(p[1] ? TX.yes : TX.no)) + '</b>').join('<br>') : '—');
+    if (done) { $('msg').innerHTML = '<b>' + esc(t(TX.res)) + ': ' + esc(t(G[done][0])) + '</b> ' + esc(t(G[done][1])); $('act').textContent = t(TX.again); }
+    else { $('msg').innerHTML = '<b>' + esc(t(KEY[node][0])) + '</b>'; $('act').textContent = t(TX.next); }
+  }
+  function reset() { node = 'q1'; path = []; done = null; ui(); }
+  $('act').onclick = () => {
+    if (done) { reset(); return; }
+    const yes = ORG[org][3].includes(node); path.push([node, yes]); const nx = KEY[node][yes ? 1 : 2];
+    if (nx.startsWith('G:')) done = nx.slice(2); else node = nx; ui();
+  };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { org = b.dataset.o; reset(); } };
+  ui();
+})();
+</script></body></html>

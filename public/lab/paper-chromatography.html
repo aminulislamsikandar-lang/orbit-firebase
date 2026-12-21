@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Paper chromatography</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Paper chromatography of ink', 'Virtual Lab: চিয়াহীৰ কাগজ ক্ৰ’মাট’গ্ৰাফী'),
+    ink: { b: N('Black ink', 'ক’লা চিয়াহী'), g: N('Green ink', 'সেউজীয়া চিয়াহী') },
+    names: [N('Spot', 'বিন্দু'), N('Dip', 'ডুবোৱা'), N('Wait', 'অপেক্ষা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Draw a pencil line near the bottom of a strip of filter paper and put a small spot of ink on it.', 'ফিল্টাৰ কাগজৰ ফালিৰ তলত এডাল পেঞ্চিলৰ ৰেখা টানি তাৰ ওপৰত অলপ চিয়াহীৰ বিন্দু দিয়া।'),
+      N('Hang the strip so that only its bottom edge dips in water. The spot must stay above the water.', 'ফালিডাল এনেকৈ ওলমাই দিয়া যাতে ইয়াৰ তলৰ ধাৰ কেৱল পানীত ডুবি থাকে। বিন্দুটো পানীৰ ওপৰতে থাকিব লাগিব।'),
+      N('Time-lapse: the water rises up the paper and carries the ink with it.', 'টাইম-লেপ্স: পানী কাগজেদি ওপৰলৈ উঠে আৰু চিয়াহীক লগত লৈ যায়।'),
+      N('Look at the strip: how many colours has the ink split into?', 'ফালিডাল চোৱা: চিয়াহী কেইটা ৰঙত ভাগ হ’ল?')
+    ],
+    act: [N('Put the ink spot', 'চিয়াহীৰ বিন্দু দিয়া'), N('Dip in water', 'পানীত ডুবোৱা'), N('Wait 15 minutes', '১৫ মিনিট অপেক্ষা কৰা'), N('Do it again', 'আকৌ কৰা')],
+    min: N('min', 'মিনিট'), wt: N('water', 'পানী'), bl: N('start line', 'আৰম্ভণি ৰেখা'),
+    safe: N('Safety: use water-based ink only. Keep the beaker steady so the strip does not fall.', 'সুৰক্ষা: কেৱল পানীত দ্ৰৱীভূত চিয়াহী ব্যৱহাৰ কৰা। বীকাৰ স্থিৰ ৰাখা যাতে ফালিডাল নপৰে।'),
+    res: N('Chromatography separates the dyes in ink. Each dye dissolves in water and sticks to the paper differently, so the most soluble dye travels farthest. Black ink is a mixture of dyes, not one colour.', 'ক্ৰ’মাট’গ্ৰাফীয়ে চিয়াহীৰ ৰঙবোৰ পৃথক কৰে। প্ৰতিটো ৰং পানীত দ্ৰৱীভূত হোৱা আৰু কাগজত লাগি থকাৰ ক্ষেত্ৰত বেলেগ, গতিকে সৰ্বাধিক দ্ৰৱণীয় ৰঙটো আটাইতকৈ দূৰলৈ যায়। ক’লা চিয়াহী এটা ৰং নহয়, ৰঙৰ মিশ্ৰণ।')
+  };
+  const INK = { b: { spot: '#222', bands: [['#e6c200', .8], ['#d6335a', .55], ['#2a5bd7', .3]] }, g: { spot: '#1b6b36', bands: [['#e6c200', .75], ['#2a7ad7', .4]] } };
+  let step = 0, ink = 'b';
+  const BASE = 170;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cb"><path d="M140 150V203a12 12 0 0 0 12 12H248a12 12 0 0 0 12-12V150Z"/></clipPath></defs>
+<g clip-path="url(#cb)"><rect x="135" y="190" width="130" height="30" fill="#6ab7ff" fill-opacity=".45"/></g>
+<g id="strip" style="transform:translateY(-70px);transition:transform 1.3s">
+<rect x="182" y="55" width="36" height="150" fill="#f7f3e8" stroke="#b9b29a" stroke-width="1.5"/>
+<rect id="wet" x="183" y="190" width="34" height="0" fill="#6ab7ff" fill-opacity=".3"/>
+<line x1="182" y1="${BASE}" x2="218" y2="${BASE}" stroke="#777" stroke-width="1.2" stroke-dasharray="3 2"/>
+<g id="bands"></g><ellipse id="spot" cx="200" cy="${BASE}" rx="8" ry="4.5" fill="#222" style="opacity:0;transition:opacity .5s"/></g>
+<path d="M140 150V203a12 12 0 0 0 12 12H248a12 12 0 0 0 12-12V150" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="150" y="48" width="100" height="6" rx="3" fill="#8d6e63"/>
+<text x="272" y="205" style="fill:var(--mut);font-size:11px">${esc(t(TX.wt))}</text>
+<text x="228" y="${BASE - 70 + 70 + 4}" id="blt" style="fill:var(--mut);font-size:11px;opacity:0">${esc(t(TX.bl))}</text>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.min))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  const mkBands = () => { $('bands').innerHTML = INK[ink].bands.map((b, i) => `<ellipse class="bd" data-rf="${b[1]}" cx="200" cy="${BASE}" rx="9" ry="5" fill="${b[0]}" opacity="0"/>`).join(''); $('spot').setAttribute('fill', INK[ink].spot); };
+  function ui() {
+    $('chips').innerHTML = K.chips(['b', 'g'].map(k => [k, esc(t(TX.ink[k]))]), ink, 'k'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]);
+  }
+  function spot() { $('spot').style.opacity = 1; step = 1; ui(); }
+  function dip() { $('act').disabled = true; $('strip').style.transform = 'translateY(0)'; $('blt').style.opacity = 1; setTimeout(() => { $('act').disabled = false; step = 2; ui(); }, 1400); }
+  function wait() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 7000, bd = document.querySelectorAll('.bd');
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D), front = 190 - k * 105, F = Math.max(0, BASE - front);
+      $('clock').textContent = '⏩ ' + Math.round(k * 15) + ' ' + t(TX.min);
+      $('wet').setAttribute('y', front); $('wet').setAttribute('height', 190 - front + 15);
+      $('spot').style.opacity = Math.max(.12, 1 - k * 2);
+      bd.forEach(b => { const rf = +b.dataset.rf; b.setAttribute('cy', BASE - rf * F); b.setAttribute('ry', 4 + 3 * Math.min(1, F / 40)); b.setAttribute('opacity', Math.min(.95, F / 12)); });
+      if (k >= 1) { clearInterval(iv); step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 70);
+  }
+  function reset() { step = 0; $('strip').style.transform = 'translateY(-70px)'; $('blt').style.opacity = 0; $('clock').style.opacity = 0; $('spot').style.opacity = 0; $('wet').setAttribute('height', 0); mkBands(); ui(); }
+  $('act').onclick = () => [spot, dip, wait, reset][step]();
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b && !$('act').disabled) { ink = b.dataset.k; reset(); } };
+  mkBands(); ui();
+})();
+</script></body></html>

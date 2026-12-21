@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Acceleration 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div><p class="mut" id="la" style="margin:2px 0"></p><input class="ph" id="sa" type="range" min="-4" max="4" step="0.5" value="2"></div>
+<div><p class="mut" id="lu" style="margin:2px 0"></p><input class="ph" id="su" type="range" min="0" max="20" step="1" value="0"></div>
+<div class="bar"><button class="btn" id="go"></button><button class="btn" id="re"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Acceleration 3D', 'ত্বৰণ 3D'), la: N('Acceleration a', 'ত্বৰণ a'), lu: N('Starting speed u', 'আৰম্ভণিৰ দ্ৰুতি u'), go: N('▶ Start', '▶ আৰম্ভ কৰা'), stop: N('⏸ Pause', '⏸ বিৰতি'), re: N('Reset', 'পুনৰ'),
+    tm: N('time', 'সময়'), v: N('speed', 'দ্ৰুতি'), a: N('a', 'a'), stopped: N('Stopped', 'ৰৈ গ’ল'), aria1: N('Acceleration', 'ত্বৰণ'), aria2: N('Starting speed', 'আৰম্ভণিৰ দ্ৰুতি'),
+    cap: {
+      p: N('Positive acceleration: the velocity increases by the same amount every second, so the car speeds up.', 'ধনাত্মক ত্বৰণ: বেগ প্ৰতি ছেকেণ্ডত একে পৰিমাণে বাঢ়ে, গতিকে গাড়ী দ্ৰুত হয়।'),
+      z: N('Zero acceleration: the velocity does not change, so the car keeps a steady speed.', 'শূন্য ত্বৰণ: বেগ সলনি নহয়, গতিকে গাড়ী সুষম দ্ৰুতিত চলে।'),
+      n: N('Negative acceleration (retardation or deceleration): the velocity decreases, so the car slows down and may stop.', 'ঋণাত্মক ত্বৰণ (মন্দন): বেগ কমে, গতিকে গাড়ী লেহেমীয়া হয় আৰু ৰৈ যাব পাৰে।')
+    },
+    h1: N('Acceleration', 'ত্বৰণ'), h2: N('Kinds', 'প্ৰকাৰ'),
+    b1: N('The rate of change of velocity: a = (v − u) ÷ t. Unit: m/s². It is a vector.', 'বেগৰ পৰিৱৰ্তনৰ হাৰ: a = (v − u) ÷ t। একক: m/s²। ই ভেক্টৰ।'),
+    b2: N('Uniform: equal change in velocity in equal times. Non-uniform: unequal change. Negative acceleration is called retardation.', 'সুষম: সমান সময়ত বেগৰ সমান পৰিৱৰ্তন। অসুষম: অসমান পৰিৱৰ্তন। ঋণাত্মক ত্বৰণক মন্দন বোলে।'),
+    leg: N('The green arrow shows the acceleration. The road marks move back faster when the car is faster.', 'সেউজীয়া কাঁড়ে ত্বৰণ দেখুৱায়। গাড়ী যিমান দ্ৰুত, ৰাস্তাৰ চিনবোৰ সিমান দ্ৰুতকৈ পিছলৈ যায়।')
+  };
+  let run = false, time = 0, v = 0, acc = 2, u0 = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('sa').setAttribute('aria-label', t(TX.aria1)); $('su').setAttribute('aria-label', t(TX.aria2)); $('re').textContent = t(TX.re);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 3.6, frame(now, dt) { if (run) tick(dt); move(dt); } });
+  T.G.rotation.x = .55;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const road = new THREE.Mesh(new THREE.BoxGeometry(9, 1, .04), mt(0x64748b)); road.position.z = -.05; T.G.add(road);
+  const marks = Array.from({ length: 12 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.5, .07, .02), mt(0xf8fafc)); m.position.set(-4 + i * .75, 0, -.02); T.G.add(m); return m; });
+  const car = new THREE.Group(); const cb = new THREE.Mesh(new THREE.BoxGeometry(.9, .42, .26), mt(0xef4444)); cb.position.z = .16; car.add(cb); const cr = new THREE.Mesh(new THREE.BoxGeometry(.46, .36, .2), mt(0xfecaca)); cr.position.set(-.05, 0, .34); car.add(cr); T.G.add(car);
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(.5, 0, .7), 1, 0x16a34a, .22, .16); T.G.add(arrow);
+  function move(dt) { marks.forEach(m => { m.position.x -= v * .1 * dt; if (m.position.x < -4.3) m.position.x += 9; }); arrow.visible = Math.abs(acc) > .01; arrow.setDirection(new THREE.Vector3(Math.sign(acc) || 1, 0, 0)); arrow.setLength(Math.max(.2, Math.abs(acc) * .3), .22, .16); }
+  function tick(dt) { time += dt; v = Math.max(0, u0 + acc * time); if (time > 20) run = false; ui(); }
+  function ui() {
+    const k = acc > 0 ? 'p' : acc < 0 ? 'n' : 'z';
+    $('la').textContent = t(TX.la) + ' = ' + (acc > 0 ? '+' : '') + acc + ' m/s²'; $('lu').textContent = t(TX.lu) + ' = ' + u0 + ' m/s';
+    $('eq').textContent = t(TX.tm) + ' = ' + time.toFixed(1) + ' s · ' + t(TX.v) + ' = ' + v.toFixed(1) + ' m/s'; $('pill').textContent = (v === 0 && time > 0 && acc < 0) ? t(TX.stopped) : t(TX.a) + ' = ' + (acc > 0 ? '+' : '') + acc;
+    $('cap').textContent = t(TX.cap[k]); $('go').textContent = t(run ? TX.stop : TX.go);
+  }
+  function reset() { run = false; time = 0; v = u0; ui(); }
+  $('sa').oninput = () => { acc = +$('sa').value; reset(); };
+  $('su').oninput = () => { u0 = +$('su').value; reset(); };
+  $('go').onclick = () => { if (time >= 20) reset(); run = !run; ui(); };
+  $('re').onclick = reset;
+  v = u0; ui();
+})();
+</script>
+</body></html>

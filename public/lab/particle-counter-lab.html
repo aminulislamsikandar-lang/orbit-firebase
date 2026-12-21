@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Counting subatomic particles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Counting protons, electrons and neutrons', 'Virtual Lab: প্ৰ’টন, ইলেক্ট্ৰন আৰু নিউট্ৰন গণনা'),
+    names: [N('Species', 'প্ৰজাতি'), N('Protons', 'প্ৰ’টন'), N('Electrons', 'ইলেক্ট্ৰন'), N('Neutrons', 'নিউট্ৰন')],
+    msg: [
+      N('Pick an atom or ion. Z is its atomic number, A its mass number.', 'এটা পৰমাণু বা আয়ন বাছি লোৱা। Z ইয়াৰ পাৰমাণৱিক সংখ্যা, A ভৰ সংখ্যা।'),
+      N('The number of protons is the atomic number Z.', 'প্ৰ’টনৰ সংখ্যা হৈছে পাৰমাণৱিক সংখ্যা Z।'),
+      N('In a neutral atom electrons = protons. A positive ion has lost electrons; a negative ion has gained some.', 'নিৰপেক্ষ পৰমাণুত ইলেক্ট্ৰন = প্ৰ’টন। ধনায়নে ইলেক্ট্ৰন হেৰুৱাইছে; ঋণায়নে কিছু লাভ কৰিছে।'),
+      N('Neutrons = mass number A − atomic number Z.', 'নিউট্ৰন = ভৰ সংখ্যা A − পাৰমাণৱিক সংখ্যা Z।')
+    ],
+    act: [N('Count the protons', 'প্ৰ’টন গণনা কৰা'), N('Count the electrons', 'ইলেক্ট্ৰন গণনা কৰা'), N('Count the neutrons', 'নিউট্ৰন গণনা কৰা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    pr: N('Protons', 'প্ৰ’টন'), el: N('Electrons', 'ইলেক্ট্ৰন'), ne: N('Neutrons', 'নিউট্ৰন'), net: N('Net charge', 'মুঠ আধান'),
+    safe: N('Red = protons (+), blue = electrons (−), grey = neutrons (no charge). Mass number A = protons + neutrons.', 'ৰঙা = প্ৰ’টন (+), নীলা = ইলেক্ট্ৰন (−), ধূসৰ = নিউট্ৰন (আধান নাই)। ভৰ সংখ্যা A = প্ৰ’টন + নিউট্ৰন।')
+  };
+  const SP = [['Na', 'Na', 11, 23, 0], ['Na⁺', 'Na⁺', 11, 23, 1], ['Cl', 'Cl', 17, 35, 0], ['Cl⁻', 'Cl⁻', 17, 35, -1], ['Mg²⁺', 'Mg²⁺', 12, 24, 2], ['O²⁻', 'O²⁻', 8, 16, -2], ['C', 'C', 6, 12, 0], ['Ca', 'Ca', 20, 40, 0]];
+  const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(d => SUPD[+d]).join('');
+  let step = 0, k = 1;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (x, y, s, sz, col, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'start'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const row = (y, n, col, bd) => { let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${34 + (i % 20) * 16}" cy="${y + Math.floor(i / 20) * 15}" r="6" fill="${col}" stroke="${bd}" stroke-width="1.2"/>`; return s; };
+  function draw() {
+    const [name, , Z, A, q] = SP[k], p = Z, e = Z - q, n = A - Z, sg = q > 0 ? '+' + q : q < 0 ? '−' + (-q) : '0'; let s = tx(200, 52, sup(A) + '<tspan font-size="14">  </tspan>' + name + '   (Z = ' + Z + ', A = ' + A + ')', 20, 'var(--hot)', 'middle');
+    if (step >= 1) s += tx(24, 92, esc(t(TX.pr)) + ' = Z = ' + p, 14, '#dc2626') + row(110, p, '#ef4444', '#991b1b');
+    if (step >= 2) s += tx(24, 146, esc(t(TX.el)) + ' = Z − (' + sg + ') = ' + e, 14, '#2563eb') + row(164, e, '#3b82f6', '#1d4ed8');
+    if (step >= 3) s += tx(24, 200, esc(t(TX.ne)) + ' = A − Z = ' + A + ' − ' + Z + ' = ' + n, 14, '#6b7280') + row(218, n, '#9ca3af', '#4b5563') + tx(376, 262, esc(t(TX.net)) + ': ' + sg + '  (' + p + ' − ' + e + ')', 11, 'var(--mut)', 'end');
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(SP.map((x, i) => [i, esc(x[0])]), k, 'k'); K.steps(TX.names, step);
+    $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw();
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = +b.dataset.k; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

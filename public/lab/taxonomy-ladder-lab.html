@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Taxonomy ladder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const LV = [N('Kingdom', 'ৰাজ্য'), N('Phylum', 'পৰ্ব'), N('Class', 'শ্ৰেণী'), N('Order', 'বৰ্গ'), N('Family', 'গোত্ৰ'), N('Genus', 'গণ'), N('Species', 'প্ৰজাতি')];
+  const ORG = {
+    h: [N('Human', 'মানুহ'), ['Animalia', 'Chordata', 'Mammalia', 'Primates', 'Hominidae', 'Homo', 'sapiens']],
+    t: [N('Tiger', 'বাঘ'), ['Animalia', 'Chordata', 'Mammalia', 'Carnivora', 'Felidae', 'Panthera', 'tigris']],
+    c: [N('House cat', 'ঘৰুৱা বিৰাল'), ['Animalia', 'Chordata', 'Mammalia', 'Carnivora', 'Felidae', 'Felis', 'catus']],
+    m: [N('Mango', 'আম'), ['Plantae', 'Angiospermae', 'Dicotyledonae', 'Sapindales', 'Anacardiaceae', 'Mangifera', 'indica']]
+  };
+  const TX = {
+    title: N('Virtual Lab: Build the taxonomy ladder', 'Virtual Lab: শ্ৰেণীবিভাজনৰ জখলা সজা'),
+    q: N('Which name belongs to this level?', 'এই স্তৰত কোনটো নাম বহিব?'), ok: N('Correct!', 'শুদ্ধ!'), no: N('Not this level. Think: the biggest group comes first.', 'এই স্তৰ নহয়। মনত ৰাখা: আটাইতকৈ ডাঙৰ গোট প্ৰথমে।'),
+    done: N('Ladder complete! Scientific name:', 'জখলা সম্পূৰ্ণ! বৈজ্ঞানিক নাম:'), mis: N('mistakes', 'ভুল'), again: N('Try another organism', 'আন এটা জীৱ চেষ্টা কৰা'),
+    note: N('Order from the biggest group to the smallest: Kingdom, Phylum, Class, Order, Family, Genus, Species. Plants use “Division” instead of phylum.', 'ডাঙৰৰ পৰা সৰুলৈ ক্ৰম: ৰাজ্য, পৰ্ব, শ্ৰেণী, বৰ্গ, গোত্ৰ, গণ, প্ৰজাতি। উদ্ভিদত পৰ্বৰ ঠাইত “বিভাগ” ব্যৱহাৰ হয়।')
+  };
+  let org = 'h', idx = 0, mis = 0, pool = [], msg = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="org"></div><div class="bar"><span class="eq" id="eq"></span></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips"></div>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.note))}</p>`;
+  function start() { idx = 0; mis = 0; msg = ''; pool = shuffle(ORG[org][1].slice()); ui(); }
+  function draw() {
+    let s = ''; const names = ORG[org][1];
+    LV.forEach((l, i) => { const w = 270 - i * 32, x = 200 - w / 2, y = 34 + i * 32, ok = i < idx, cur = i === idx;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="27" rx="7" fill="${ok ? `hsl(${215 - i * 20},70%,45%)` : 'none'}" stroke="${cur ? 'var(--hot)' : 'var(--ln)'}" stroke-width="${cur ? 3 : 1.5}" ${cur ? 'stroke-dasharray="6 3"' : ''}/>`;
+      s += `<text x="${x + 8}" y="${y + 18}" style="fill:${ok ? '#fff' : 'var(--mut)'};font-size:11px;font-weight:700">${esc(t(l))}</text>`;
+      if (ok) s += `<text x="${x + w - 8}" y="${y + 19}" text-anchor="end" style="fill:#fff;font-size:14px;font-weight:700${i >= 5 ? ';font-style:italic' : ''}">${names[i]}</text>`; });
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    const fin = idx >= 7, names = ORG[org][1];
+    $('org').innerHTML = K.chips(Object.keys(ORG).map(k => [k, esc(t(ORG[k][0]))]), org, 'o'); $('eq').textContent = t(ORG[org][0]) + ' · ' + mis + ' ' + t(TX.mis);
+    $('chips').innerHTML = fin ? '' : K.chips(pool.filter(n => !names.slice(0, idx).includes(n)).map(n => [n, esc(n)]), null, 'n');
+    if (fin) { $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' <i>' + names[5] + ' ' + names[6] + '</i></b>'; $('act').style.display = ''; $('act').textContent = t(TX.again); }
+    else { $('msg').innerHTML = '<b>' + esc(t(TX.q)) + ' → ' + esc(t(LV[idx])) + '</b>' + (msg ? '<br>' + esc(msg) : ''); $('act').style.display = 'none'; }
+    draw();
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-n]'); if (!b) return; if (b.dataset.n === ORG[org][1][idx]) { idx++; msg = ''; } else { mis++; msg = t(TX.no); } ui(); };
+  $('org').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { org = b.dataset.o; start(); } };
+  $('act').onclick = start;
+  start();
+})();
+</script></body></html>

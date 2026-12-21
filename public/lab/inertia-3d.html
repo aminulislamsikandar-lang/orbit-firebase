@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Inertia 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Inertia 3D (Newton’s first law)', 'জড়তা 3D (নিউটনৰ প্ৰথম সূত্ৰ)'),
+    k: { b: N('Bus passenger', 'বাছৰ যাত্ৰী'), f: N('Card and coin: quick flick', 'কাৰ্ড আৰু মুদ্ৰা: খৰকৈ ঠেলা'), s: N('Card and coin: slow pull', 'কাৰ্ড আৰু মুদ্ৰা: লাহে লাহে টনা'), h: N('Heavy and light', 'গধুৰ আৰু পাতল') },
+    st: { rest: N('At rest', 'স্থিৰ'), start: N('Bus starts', 'বাছ আৰম্ভ হয়'), cruise: N('Moving steadily', 'সুষমভাৱে চলি আছে'), brake: N('Bus brakes', 'বাছে ব্ৰেক মাৰে'), end: N('Bus stopped', 'বাছ ৰ’লে'), flick: N('Card flicked', 'কাৰ্ড ঠেলি দিয়া'), fall: N('Coin falls', 'মুদ্ৰা পৰে'), done: N('Done', 'শেষ'), push: N('Same push', 'একে ঠেলা'), go: N('Moving', 'চলি আছে') },
+    cap: {
+      b: N('At rest: when the bus starts suddenly, the feet move with the bus but the body tends to stay at rest, so the passenger falls backwards. In motion: when the bus stops suddenly, the body tends to keep moving, so the passenger falls forward.', 'স্থিৰ অৱস্থাত: বাছ হঠাতে আৰম্ভ হ’লে ভৰি বাছৰ লগত লৰে কিন্তু শৰীৰ স্থিৰ থাকিবলৈ বিচাৰে, গতিকে যাত্ৰী পিছলৈ পৰে। গতিত: বাছ হঠাতে ৰ’লে শৰীৰ লৰি থাকিবলৈ বিচাৰে, গতিকে যাত্ৰী আগলৈ পৰে।'),
+      f: N('A quick flick moves the card away before the coin can move. The coin tends to stay at rest (inertia of rest) and drops into the glass.', 'খৰকৈ ঠেলিলে কাৰ্ডখন আঁতৰি যায়, মুদ্ৰাই লৰিবলৈ সময় নাপায়। মুদ্ৰাই স্থিৰ থাকিবলৈ বিচাৰে (স্থিৰ জড়তা) আৰু গিলাছত পৰে।'),
+      s: N('A slow pull gives friction time to drag the coin along with the card, so the coin does not drop into the glass.', 'লাহে লাহে টানিলে ঘৰ্ষণে মুদ্ৰাটো কাৰ্ডৰ লগত টানি নিয়ে, গতিকে মুদ্ৰা গিলাছত নপৰে।'),
+      h: N('The same push changes the motion of the light block much more than the heavy one. The heavier body has more inertia, so mass is a measure of inertia.', 'একে ঠেলাই পাতল বক্সৰ গতি গধুৰ বক্সতকৈ বহুত বেছি সলায়। গধুৰ বস্তুৰ জড়তা বেছি, গতিকে ভৰ জড়তাৰ জোখ।')
+    },
+    h1: N('Newton’s first law', 'নিউটনৰ প্ৰথম সূত্ৰ'), h2: N('Inertia', 'জড়তা'),
+    b1: N('An object stays at rest, or moves in a straight line at constant speed, unless an unbalanced force acts on it.', 'অসন্তুলিত বল ক্ৰিয়া নকৰালৈকে বস্তুটো স্থিৰ থাকে, বা সুষম বেগেৰে পোনপটীয়াকৈ চলি থাকে।'),
+    b2: N('The natural tendency of an object to resist a change in its state of rest or motion. The heavier the object, the greater its inertia.', 'বস্তুৰ স্থিৰ বা গতিৰ অৱস্থা সলনিৰ বিৰুদ্ধে থকা প্ৰাকৃতিক প্ৰৱণতা। বস্তু যিমান গধুৰ, ইয়াৰ জড়তা সিমান বেছি।'),
+    leg: N('Press play and watch what happens. Inertia is not a force: it is a property of matter.', 'প্লে টিপি কি হয় চোৱা। জড়তা বল নহয়: ই পদাৰ্থৰ এটা ধৰ্ম।')
+  };
+  let k = 'b', objs = null, upd = () => {};
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 4, frame(now) { T.G.rotation.y = K.low ? 0 : .08 * Math.sin(now / 3000); } });
+  T.G.rotation.x = .12;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const add = (g, geo, m, x, y, z) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); g.add(e); return e; };
+  const ss = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+  function build() {
+    if (objs) T.G.remove(objs); objs = new THREE.Group(); T.G.add(objs);
+    if (k === 'b') {
+      add(objs, new THREE.BoxGeometry(6.4, .12, 1.2), mt(0x64748b), 0, -1.35, 0);
+      const marks = Array.from({ length: 10 }, (_, i) => add(objs, new THREE.BoxGeometry(.5, .02, .1), mt(0xf8fafc), -3.6 + i * .8, -1.28, .45));
+      const bus = new THREE.Group(); objs.add(bus); add(bus, new THREE.BoxGeometry(5, 2, 1.2), mt(0xfbbf24), 0, -.2, 0); add(bus, new THREE.BoxGeometry(4.6, .9, 1.22), mt(0xbfdbfe), 0, .25, 0);
+      [-1.4, 1.4].forEach(x => { const w = add(bus, new THREE.CylinderGeometry(.35, .35, 1.3, 16), mt(0x1f2937), x, -1.2, 0); w.rotation.x = Math.PI / 2; });
+      const pas = new THREE.Group(); pas.position.set(0, -1.2, .1); bus.add(pas); add(pas, new THREE.CylinderGeometry(.12, .15, .9, 12), mt(0x2563eb), 0, .45, 0); add(pas, new THREE.SphereGeometry(.16, 14, 10), mt(0xf4c9a5), 0, 1.05, 0);
+      upd = p => {
+        const v = ss(.2, .3, p) * (1 - ss(.6, .7, p)), lean = .6 * (ss(.2, .24, p) * (1 - ss(.3, .38, p))) - .6 * (ss(.6, .64, p) * (1 - ss(.7, .78, p)));
+        pas.rotation.z = lean; marks.forEach(m => { m.position.x -= v * .06; if (m.position.x < -3.6) m.position.x += 8; });
+        const st = p < .2 ? 'rest' : p < .38 ? 'start' : p < .6 ? 'cruise' : p < .78 ? 'brake' : 'end'; $('eq').textContent = t(TX.st[st]); $('pill').textContent = st === 'start' ? '← ' : st === 'brake' ? '→ ' : '';
+      };
+    } else if (k === 'f' || k === 's') {
+      add(objs, new THREE.BoxGeometry(6, .1, 1.4), mt(0x94a3b8), 0, -1.5, 0);
+      const glass = add(objs, new THREE.CylinderGeometry(.45, .4, 1, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0x93c5fd, transparent: true, opacity: .35, side: THREE.DoubleSide }), 0, -.95, 0);
+      const card = add(objs, new THREE.BoxGeometry(1.3, .04, .8), mt(0xfde68a), 0, -.43, 0), coin = add(objs, new THREE.CylinderGeometry(.14, .14, .04, 20), mt(0xf59e0b), 0, -.39, 0);
+      upd = p => {
+        let cx = 0, cy = -.39; const fast = k === 'f', u = ss(.2, fast ? .32 : .75, p);
+        const cardX = u * 3.4; card.position.x = cardX;
+        if (fast) { const fall = ss(.3, .62, p); cy = -.39 - fall * .85; if (cy < -1.38) cy = -1.38; cx = 0; } else { cx = cardX; cy = -.39; if (cx > .62) { cy = -.39 - ss(.6, .85, p) * 1.1; } }
+        coin.position.set(cx, Math.max(cy, -1.4), 0);
+        const st = p < .2 ? 'rest' : fast ? (p < .32 ? 'flick' : p < .62 ? 'fall' : 'done') : (p < .85 ? 'go' : 'done'); $('eq').textContent = t(TX.st[st]); $('pill').textContent = fast && p > .62 ? '✔' : '';
+      };
+    } else {
+      add(objs, new THREE.BoxGeometry(7, .1, 2.2), mt(0x94a3b8), 0, -1.4, 0);
+      const A = add(objs, new THREE.BoxGeometry(.5, .5, .5), mt(0x38bdf8), -3, -1.1, -.5), B = add(objs, new THREE.BoxGeometry(1, 1, 1), mt(0xef4444), -3, -.85, .55);
+      upd = p => { const tt = p * 3, aA = 10, aB = 1, push = Math.min(tt, 1); const vA = aA * push, vB = aB * push, sA = tt < 1 ? .5 * aA * tt * tt : .5 * aA + vA * (tt - 1), sB = tt < 1 ? .5 * aB * tt * tt : .5 * aB + vB * (tt - 1);
+        A.position.x = -3 + Math.min(sA * .12, 6); B.position.x = -3 + Math.min(sB * .12, 6); $('eq').textContent = t(TX.st[tt < 1 ? 'push' : 'go']); $('pill').textContent = 'v: 1 kg = ' + vA.toFixed(1) + ' m/s · 10 kg = ' + vB.toFixed(1) + ' m/s'; };
+    }
+    $('cap').textContent = t(TX.cap[k]); $('chips').innerHTML = K.chips(['b', 'f', 's', 'h'].map(x => [x, esc(t(TX.k[x]))]), k, 'm');
+  }
+  const PL = K.player({ button: 'play', dur: 9, set(v) { upd(v); } });
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { PL.stop(); k = b.dataset.m; build(); PL.set(0); PL.label(); } };
+  build(); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

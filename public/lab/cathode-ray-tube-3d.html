@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Cathode Ray Tube 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="vt"></button><button class="btn" id="mg"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Discovery of the Electron: Cathode Ray Tube 3D', 'ইলেক্ট্ৰনৰ আৱিষ্কাৰ: কেথ’ড ৰে টিউব 3D'),
+    on: N('⚡ Switch on the voltage', '⚡ ভল্টেজ অন কৰা'), off: N('⚡ Switch off', '⚡ অফ কৰা'), mg: N('🧲 Bring a magnet', '🧲 চুম্বক আনা'), mgOff: N('🧲 Remove the magnet', '🧲 চুম্বক আঁতৰোৱা'),
+    st: { o: N('Voltage off', 'ভল্টেজ অফ'), r: N('Cathode rays: straight line', 'কেথ’ড ৰশ্মি: পোনপটীয়া'), b: N('Cathode rays: bent by the magnet', 'কেথ’ড ৰশ্মি: চুম্বকে বঙ্কা কৰিছে') },
+    cap: {
+      o: N('A glass tube with gas at very low pressure has a cathode (−) and an anode (+). Switch on the high voltage.', 'অতি কম চাপৰ গেছ থকা কাঁচৰ নলীত এটা কেথ’ড (−) আৰু এটা এন’ড (+) আছে। উচ্চ ভল্টেজ অন কৰা।'),
+      r: N('Rays travel from the cathode to the anode in straight lines and make the screen glow. These are cathode rays.', 'ৰশ্মিবোৰ কেথ’ডৰ পৰা এন’ডলৈ পোনপটীয়াকৈ যায় আৰু পৰ্দা জ্বলাই তোলে। এইবোৰেই কেথ’ড ৰশ্মি।'),
+      b: N('A magnet bends the rays. Only charged particles bend, so cathode rays are streams of negatively charged particles: electrons (J.J. Thomson, 1897).', 'চুম্বকে ৰশ্মি বঙ্কা কৰে। কেৱল আধানযুক্ত কণাহে বঙ্কা হয়, গতিকে কেথ’ড ৰশ্মি ঋণাত্মক আধানযুক্ত কণাৰ স্ৰোত: ইলেক্ট্ৰন (জে.জে. থমছন, ১৮৯৭)।')
+    },
+    h1: N('Electron (e⁻)', 'ইলেক্ট্ৰন (e⁻)'), h2: N('Proton and neutron', 'প্ৰ’টন আৰু নিউট্ৰন'),
+    b1: N('Charge −1, mass about 1/2000 of a hydrogen atom. Discovered by J.J. Thomson.', 'আধান −১, ভৰ হাইড্ৰ’জেন পৰমাণুৰ প্ৰায় ১/২০০০। জে.জে. থমছনে আৱিষ্কাৰ কৰিছিল।'),
+    b2: N('Proton: charge +1, mass 1 u (Goldstein, canal rays). Neutron: no charge, mass 1 u (Chadwick, 1932).', 'প্ৰ’টন: আধান +১, ভৰ ১ u (গোল্ডষ্টেইন, কেনেল ৰশ্মি)। নিউট্ৰন: আধান নাই, ভৰ ১ u (চাডউইক, ১৯৩২)।'),
+    leg: N('Blue dots are electrons. The real tube is airless and the electrons are far smaller than shown.', 'নীলা বিন্দুবোৰ ইলেক্ট্ৰন। প্ৰকৃত নলী বায়ুশূন্য আৰু ইলেক্ট্ৰনবোৰ দেখুওৱাতকৈ বহুত সৰু।')
+  };
+  let volt = false, mag = false, spot = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 8.2, vh: 3.6, frame(now, dt) { T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2200); T.G.rotation.y = K.low ? 0 : .12 * Math.sin(now / 1900); tick(dt); } });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, transparent: true, opacity: .18, roughness: .2, depthWrite: false });
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, 6.8, 28, 1, true), glass); tube.rotation.z = Math.PI / 2; T.G.add(tube);
+  const cat = new THREE.Mesh(new THREE.BoxGeometry(.18, .9, .9), new THREE.MeshStandardMaterial({ color: 0x64748b })); cat.position.x = -3.3; T.G.add(cat);
+  const an = new THREE.Mesh(new THREE.RingGeometry(.1, .7, 24), new THREE.MeshStandardMaterial({ color: 0x94a3b8, side: THREE.DoubleSide })); an.rotation.y = Math.PI / 2; an.position.x = 2.1; T.G.add(an);
+  const scr = new THREE.Mesh(new THREE.CircleGeometry(.78, 28), new THREE.MeshBasicMaterial({ color: 0x14532d, side: THREE.DoubleSide })); scr.rotation.y = Math.PI / 2; scr.position.x = 3.4; T.G.add(scr);
+  const sp = new THREE.Mesh(new THREE.CircleGeometry(.2, 20), new THREE.MeshBasicMaterial({ color: 0x86efac, side: THREE.DoubleSide })); sp.rotation.y = Math.PI / 2; sp.position.x = 3.38; sp.visible = false; T.G.add(sp);
+  const poles = new THREE.Group(); const pm = (c, y) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1.3, .4, .8), new THREE.MeshStandardMaterial({ color: c })); b.position.set(.8, y, 0); poles.add(b); }; pm(0xe5483f, 1.15); pm(0x3b82f6, -1.15); poles.visible = false; T.G.add(poles);
+  const lbl = (c, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .07, .05), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, 0); T.G.add(m); if (c === 0xe5483f) { const v = new THREE.Mesh(new THREE.BoxGeometry(.07, .3, .05), m.material); v.position.set(x, y, 0); T.G.add(v); } };
+  lbl(0x3b82f6, -3.3, 1.05); lbl(0xe5483f, 2.1, 1.05);   // − at the cathode, + at the anode
+  const eg = new THREE.SphereGeometry(.075, 8, 6), em = new THREE.MeshBasicMaterial({ color: 0x60a5fa }), E = [];
+  for (let i = 0; i < 32; i++) { const m = new THREE.Mesh(eg, em); m.visible = false; m.userData = { v: [0, 0, 0] }; T.G.add(m); E.push(m); }
+  const spawn = m => { const a = Math.random() * 6.283, r = Math.random() * .18; m.position.set(-3.1, r * Math.cos(a), r * Math.sin(a)); m.userData.v = [3.2 + Math.random() * .6, 0, 0]; m.userData.hit = false; };
+  E.forEach((m, i) => { spawn(m); m.position.x += i * .2; });
+  function tick(dt) {
+    let ys = 0, n = 0;
+    E.forEach(m => {
+      m.visible = volt; if (!volt) return;
+      const v = m.userData.v, p = m.position;
+      if (mag && p.x > -.3 && p.x < 1.7) v[1] += 7 * dt;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      if (p.x > 3.3 || Math.abs(p.y) > .78) { if (p.x > 3.3 && Math.abs(p.y) < .75) { ys += p.y; n++; } spawn(m); }
+    });
+    if (n) spot += (ys / n - spot) * Math.min(1, dt * 6);
+    sp.visible = volt; sp.position.y = spot; scr.material.color.setHex(volt ? 0x166534 : 0x14532d);
+  }
+  function ui() {
+    const k = !volt ? 'o' : mag ? 'b' : 'r';
+    $('eq').textContent = t(TX.st[k]); $('pill').textContent = volt ? (mag ? 'B ↑' : '−  →  +') : '—'; $('pill').className = 'pill ' + (volt ? 'ok' : '');
+    $('cap').textContent = t(TX.cap[k]); $('vt').textContent = t(volt ? TX.off : TX.on); $('mg').textContent = t(mag ? TX.mgOff : TX.mg); poles.visible = mag;
+  }
+  $('vt').onclick = () => { volt = !volt; ui(); };
+  $('mg').onclick = () => { mag = !mag; ui(); };
+  ui();
+})();
+</script>
+</body></html>

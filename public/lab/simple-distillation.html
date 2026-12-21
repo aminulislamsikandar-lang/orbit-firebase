@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Simple distillation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Simple distillation of salt water', 'Virtual Lab: নিমখীয়া পানীৰ সৰল পাতন'),
+    names: [N('Salt water', 'নিমখীয়া পানী'), N('Burner', 'বাৰ্ণাৰ'), N('Distil', 'পাতন'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Pour salt water into the distillation flask. Fix a thermometer and connect the condenser.', 'পাতন ফ্লাস্কত নিমখীয়া পানী ঢালা। থাৰ্ম’মিটাৰ লগোৱা আৰু কণ্ডেনছাৰ সংযুক্ত কৰা।'),
+      N('Light the burner under the flask. Cold water flows through the condenser.', 'ফ্লাস্কৰ তলত বাৰ্ণাৰ জ্বলোৱা। কণ্ডেনছাৰৰ মাজেদি ঠাণ্ডা পানী বোৱাই দিয়া।'),
+      N('Time-lapse: the water boils at about 100 °C, the steam goes to the condenser and drips into the beaker.', 'টাইম-লেপ্স: পানী প্ৰায় ১০০ °C ত উতলে, বাষ্প কণ্ডেনছাৰলৈ যায় আৰু বীকাৰত টোপ টোপে পৰে।'),
+      N('Compare the flask and the beaker: where is the salt?', 'ফ্লাস্ক আৰু বীকাৰৰ তুলনা কৰা: নিমখ ক’ত আছে?')
+    ],
+    act: [N('Add salt water', 'নিমখীয়া পানী ঢালা'), N('Light the burner', 'বাৰ্ণাৰ জ্বলোৱা'), N('Distil for 20 minutes', '২০ মিনিট পাতন কৰা'), N('Do it again', 'আকৌ কৰা')],
+    l: { th: N('Thermometer', 'থাৰ্ম’মিটাৰ'), cd: N('Condenser', 'কণ্ডেনছাৰ'), fl: N('Flask', 'ফ্লাস্ক'), rc: N('Distilled water', 'পাতিত পানী'), cw: N('cold water ↑', 'ঠাণ্ডা পানী ↑'), sl: N('salt left', 'ৰৈ যোৱা নিমখ') },
+    min: N('min', 'মিনিট'),
+    safe: N('Safety: hot steam and glass can burn. Never heat a closed flask, and add a few boiling chips.', 'সুৰক্ষা: গৰম বাষ্প আৰু কাঁচে পুৰিব পাৰে। বন্ধ ফ্লাস্ক কেতিয়াও গৰম নকৰিবা, আৰু কেইটামান বয়লিং চিপ দিয়া।'),
+    res: N('Simple distillation separates a liquid from a dissolved solid. Water boils and turns to steam, the steam cools in the condenser to pure water (distillate), and the salt is left behind in the flask. This is one way to get drinking water from sea water.', 'সৰল পাতনে তৰলক দ্ৰৱীভূত কঠিনৰ পৰা পৃথক কৰে। পানী উতলি বাষ্প হয়, বাষ্প কণ্ডেনছাৰত ঠাণ্ডা হৈ বিশুদ্ধ পানী (পাতিত) হয়, আৰু নিমখ ফ্লাস্কতে ৰৈ যায়। সাগৰৰ পানীৰ পৰা খোৱাপানী পোৱাৰ এটা উপায় এইটো।')
+  };
+  let step = 0;
+  const PATH = [[85, 110], [150, 118], [305, 178]];
+  const pos = u => { const a = u < .25 ? [PATH[0], PATH[1], u / .25] : [PATH[1], PATH[2], (u - .25) / .75]; return [a[0][0] + (a[1][0] - a[0][0]) * a[2], a[0][1] + (a[1][1] - a[0][1]) * a[2]]; };
+  const vp = Array.from({ length: 9 }, () => '<circle class="vp" r="3" fill="#dfe7f0" stroke="#8a98a8" stroke-width="1" opacity="0"/>').join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cf"><circle cx="85" cy="178" r="38"/></clipPath><clipPath id="cr"><path d="M300 170V218a8 8 0 0 0 8 8H342a8 8 0 0 0 8-8V170Z"/></clipPath></defs>
+<g clip-path="url(#cf)"><rect id="lq" x="40" y="150" width="90" height="70" fill="#7fb0e0" fill-opacity=".55" style="transform:translateY(80px);transition:transform 1.2s"/>
+<ellipse id="sl" cx="85" cy="212" rx="20" ry="4" fill="#f4f4f4" stroke="#999" opacity="0"/></g>
+<path d="M77 142V106a8 8 0 0 1 16 0V142" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<circle cx="85" cy="178" r="38" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g stroke="currentColor" stroke-opacity=".6" stroke-width="3" fill="none"><path d="M93 110L150 118"/></g>
+<g transform="rotate(20 150 118)"><rect x="150" y="108" width="165" height="22" rx="4" fill="#cfe9ff" fill-opacity=".5" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/></g>
+<g clip-path="url(#cr)"><rect id="rc" x="296" y="226" width="58" height="0" fill="#6ab7ff" fill-opacity=".45"/></g>
+<path d="M300 170V218a8 8 0 0 0 8 8H342a8 8 0 0 0 8-8V170" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="64" y="52" width="6" height="56" rx="3" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><rect x="65.5" y="76" width="3" height="32" fill="#e53935"/>
+<text id="tt" x="72" y="46" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:13px;opacity:0">25 °C</text>
+${vp}
+<rect x="60" y="236" width="50" height="9" rx="2" fill="#78909c"/><rect x="79" y="222" width="12" height="15" fill="#90a4ae"/>
+<path id="fl" d="M85 222C75 212 79 204 85 198C91 204 95 212 85 222Z" fill="#ff9800" style="opacity:0;transition:opacity .3s"/>
+<text x="150" y="153" style="fill:var(--mut);font-size:11px">${esc(t(TX.l.cd))}</text><text id="cw" x="232" y="124" style="fill:var(--mut);font-size:11px;opacity:0">${esc(t(TX.l.cw))}</text>
+<text x="44" y="235" text-anchor="end" style="fill:var(--mut);font-size:11px">${esc(t(TX.l.fl))}</text><text x="325" y="244" text-anchor="middle" style="fill:var(--mut);font-size:11px">${esc(t(TX.l.rc))}</text>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.min))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function add() { $('act').disabled = true; $('lq').style.transform = 'translateY(0)'; $('tt').style.opacity = 1; setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function light() { $('fl').style.opacity = 1; $('cw').style.opacity = 1; step = 2; ui(); }
+  function distil() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 8000, vps = document.querySelectorAll('.vp'); $('lq').style.transition = 'none';
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D), now = performance.now() / 1000, boil = Math.min(1, k * 5);
+      $('clock').textContent = '⏩ ' + Math.round(k * 20) + ' ' + t(TX.min); $('tt').textContent = Math.round(25 + 75 * boil) + ' °C';
+      $('lq').style.transform = 'translateY(' + (k * 42) + 'px)'; $('sl').setAttribute('opacity', Math.min(1, k * 1.5));
+      $('rc').setAttribute('y', 226 - 36 * k); $('rc').setAttribute('height', 36 * k);
+      vps.forEach((c, j) => { const q = pos((now * .3 + j / 9) % 1); c.setAttribute('cx', q[0]); c.setAttribute('cy', q[1]); c.setAttribute('opacity', boil > .6 && k < .97 ? .9 : 0); });
+      if (k >= 1) { clearInterval(iv); $('fl').style.opacity = 0; step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 60);
+  }
+  function reset() {
+    step = 0; $('lq').style.transition = 'transform 1.2s'; $('lq').style.transform = 'translateY(80px)'; ['tt', 'fl', 'cw', 'clock'].forEach(i => { $(i).style.opacity = 0; });
+    $('tt').textContent = '25 °C'; $('sl').setAttribute('opacity', 0); $('rc').setAttribute('height', 0); document.querySelectorAll('.vp').forEach(c => c.setAttribute('opacity', 0)); ui();
+  }
+  $('act').onclick = () => [add, light, distil, reset][step]();
+  ui();
+})();
+</script></body></html>

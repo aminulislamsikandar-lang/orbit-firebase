@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mole Concept 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div><input class="ph" id="sl" type="range" min="1" max="6" step="1" value="2"></div>
+<p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Mole Concept 3D', 'ম’ল ধাৰণা 3D'),
+    s: { c: N('Carbon (C)', 'কাৰ্বন (C)'), w: N('Water (H₂O)', 'পানী (H₂O)'), n: N('Common salt (NaCl)', 'সাধাৰণ নিমখ (NaCl)'), o: N('Oxygen (O₂)', 'অক্সিজেন (O₂)') },
+    pt: { c: N('atoms', 'পৰমাণু'), w: N('molecules', 'অণু'), n: N('formula units', 'সূত্ৰ একক'), o: N('molecules', 'অণু') },
+    mol: N('Amount', 'পৰিমাণ'), mass: N('Mass', 'ভৰ'), part: N('Number of particles', 'কণাৰ সংখ্যা'), aria: N('Number of moles', 'ম’লৰ সংখ্যা'),
+    cap: N('Left: the mass on the balance. Right: the particles. Each group of 25 dots stands for one mole.', 'বাওঁফালে: নিক্তিত থকা ভৰ। সোঁফালে: কণাবোৰ। ২৫টা বিন্দুৰ প্ৰতিটো গোটে এটা ম’ল বুজায়।'),
+    h1: N('One mole', 'এটা ম’ল'), h2: N('Molar mass', 'ম’লাৰ ভৰ'),
+    b1: N('The amount of substance that has 6.022 × 10²³ particles (Avogadro number). One mole of any substance has the same number of particles.', 'যিমান পৰিমাণৰ পদাৰ্থত ৬.০২২ × ১০²³ টা কণা থাকে (আভোগাড্ৰ’ সংখ্যা)। যিকোনো পদাৰ্থৰ এক ম’লত কণাৰ সংখ্যা একে।'),
+    b2: N('The mass of one mole in grams equals the atomic or molecular mass in u. So 1 mole of C is 12 g, but different substances have different masses.', 'এক ম’লৰ গ্ৰামত ভৰ পাৰমাণৱিক বা আণৱিক ভৰৰ (u ত) সৈতে সমান। গতিকে ১ ম’ল C = ১২ g, কিন্তু বেলেগ বেলেগ পদাৰ্থৰ ভৰ বেলেগ।'),
+    leg: N('Real particles are far too many to draw: 25 dots per mole are only a picture.', 'প্ৰকৃত কণাৰ সংখ্যা অংকন কৰিবলৈ বহুত বেছি: প্ৰতি ম’লত ২৫টা বিন্দু কেৱল এখন ছবি।')
+  };
+  const D = { c: [12, 0x475569, 0x94a3b8], w: [18, 0x3b82f6, 0x93c5fd], n: [58.5, 0xe2e8f0, 0xcbd5e1], o: [32, 0xef4444, 0xfca5a5] };
+  let k = 'c', mol = 1, cube, dots = [], bund;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('cap').textContent = t(TX.cap); $('sl').setAttribute('aria-label', t(TX.aria));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.4, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 1800);
+    dots.forEach((m, i) => { m.position.y = m.userData.y + .05 * Math.sin(now / 500 + i); });
+  } });
+  const pan = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .1, 28), new THREE.MeshStandardMaterial({ color: 0x94a3b8 })); pan.position.set(-2, -1.25, 0); T.G.add(pan);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(.12, .9, .12), new THREE.MeshStandardMaterial({ color: 0x94a3b8 })); post.position.set(-2, -1.7, 0); T.G.add(post);
+  const dg = new THREE.SphereGeometry(.09, 8, 6);
+  function build() {
+    if (cube) T.G.remove(cube); dots.forEach(m => T.G.remove(m)); dots = [];
+    const m = D[k][0] * mol, s = Math.cbrt(m / 12) * .55 + .15;
+    cube = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshStandardMaterial({ color: D[k][1], roughness: .5 })); cube.position.set(-2, -1.2 + s / 2, 0); T.G.add(cube);
+    const n = Math.round(25 * mol);
+    for (let i = 0; i < n; i++) {
+      const g = Math.floor(i / 25), j = i % 25, x = 0 + (g % 3) * 1.45 + ((j % 5) - 2) * .22, y0 = .9 - Math.floor(g / 3) * 1.5 + (Math.floor(j / 5) - 2) * .2;
+      const d = new THREE.Mesh(dg, new THREE.MeshStandardMaterial({ color: D[k][1] === 0xe2e8f0 ? 0x94a3b8 : D[k][1], roughness: .4 })); d.position.set(x + .6, y0, ((j * 7) % 5 - 2) * .1); d.userData.y = y0; T.G.add(d); dots.push(d);
+    }
+    ui();
+  }
+  function ui() {
+    const m = D[k][0] * mol;
+    $('chips').innerHTML = K.chips(Object.keys(D).map(x => [x, esc(t(TX.s[x]))]), k, 's');
+    $('eq').textContent = t(TX.mol) + ': ' + mol + ' mol · ' + t(TX.mass) + ': ' + (Math.round(m * 10) / 10) + ' g';
+    $('pill').textContent = t(TX.part) + ': ' + (mol * 6.022).toFixed(2) + ' × 10²³ ' + t(TX.pt[k]);
+  }
+  $('sl').oninput = () => { mol = +$('sl').value / 2; build(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-s]'); if (b) { k = b.dataset.s; build(); } };
+  mol = +$('sl').value / 2; build();
+})();
+</script>
+</body></html>

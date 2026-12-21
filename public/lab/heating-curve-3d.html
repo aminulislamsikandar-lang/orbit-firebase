@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Heating Curve 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="view" style="flex:none;height:92px"><svg id="gr" viewBox="0 0 300 92" preserveAspectRatio="none"></svg></div>
+<p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, svgEl } = K;
+  const TX = {
+    title: N('Heating curve 3D: ice → water → steam', 'তাপন ৰেখা 3D: বৰফ → পানী → বাষ্প'),
+    ph: { s: N('Solid (ice)', 'কঠিন (বৰফ)'), m: N('Melting', 'গলন'), l: N('Liquid (water)', 'তৰল (পানী)'), b: N('Boiling', 'স্ফুটন'), g: N('Gas (steam)', 'গেছ (বাষ্প)') },
+    cap: {
+      s: N('Heating ice: particles vibrate faster, so the temperature rises.', 'বৰফ গৰম কৰোঁতে: কণাবোৰ বেছি কম্পিত হয়, গতিকে উষ্ণতা বাঢ়ে।'),
+      m: N('Melting at 0 °C (273 K): the heat is used to loosen the particles, so the temperature does not change. This is the latent heat of fusion.', 'গলনৰ সময়ত ০ °C (২৭৩ K): তাপ কণাবোৰ শিথিল কৰিবলৈ ব্যৱহাৰ হয়, গতিকে উষ্ণতা নসলায়। ইয়াকে গলনৰ লীন তাপ বোলে।'),
+      l: N('Water: particles move faster and faster, so the temperature rises again.', 'পানী: কণাবোৰ ক্ৰমান্বয়ে বেছি দ্ৰুত চলে, গতিকে উষ্ণতা আকৌ বাঢ়ে।'),
+      b: N('Boiling at 100 °C (373 K): the heat is used to pull the particles apart, so the temperature stays the same. This is the latent heat of vaporisation.', 'স্ফুটনৰ সময়ত ১০০ °C (৩৭৩ K): তাপ কণাবোৰ আঁতৰাবলৈ ব্যৱহাৰ হয়, গতিকে উষ্ণতা একে থাকে। ইয়াকে বাষ্পীভৱনৰ লীন তাপ বোলে।'),
+      g: N('Steam: particles are far apart and very fast. More heat raises the temperature again.', 'বাষ্প: কণাবোৰ বহুত আঁতৰে আৰু অতি দ্ৰুত। আৰু তাপ দিলে উষ্ণতা আকৌ বাঢ়ে।')
+    },
+    ax: N('Temperature', 'উষ্ণতা'), tm: N('Heat added →', 'যোগ কৰা তাপ →'),
+    leg: N('Time axis = heat added. Particle speeds are for the idea only.', 'সময়ৰ অক্ষ = যোগ কৰা তাপ। কণাৰ বেগ কেৱল ধাৰণা দিবলৈ।')
+  };
+  const BX = 2.8, BY = 1.4, BZ = 1, R = .19, NP = 36, TOP = -BY + 1.2, SPD = [.15, .6, 1.7];
+  let p = 0;
+  const tempOf = x => x < .14 ? -20 + 20 * x / .14 : x < .40 ? 0 : x < .64 ? 100 * (x - .40) / .24 : x < .90 ? 100 : 100 + 20 * (x - .90) / .10;
+  const phOf = x => x < .14 ? 's' : x < .40 ? 'm' : x < .64 ? 'l' : x < .90 ? 'b' : 'g';
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.3, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .22 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .1 * Math.sin(now / 2100);
+    tick(dt);
+  } });
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const geo = new THREE.SphereGeometry(R, 14, 10), P = [], COL = [new THREE.Color(0x3b82f6), new THREE.Color(0x14b8a6), new THREE.Color(0xf59e0b)];
+  const order = Array.from({ length: NP }, (_, i) => i).sort(() => Math.random() - .5);   // the order in which particles melt and boil
+  for (let i = 0; i < NP; i++) {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: .35, metalness: .1 }));
+    const h = new THREE.Vector3((i % 6 - 2.5) * .5, -BY + R + (Math.floor(i / 6) % 3) * .5, (Math.floor(i / 18) - .5) * .5);
+    m.position.copy(h); m.userData = { h, v: [0, 0, 0], r: order[i] / NP, s: 0 }; T.G.add(m); P.push(m);
+  }
+  function tick(dt) {
+    const tp = tempOf(p), hot = .6 + (tp + 20) / 140, fm = cl((p - .14) / .26), fb = cl((p - .64) / .26);
+    P.forEach(m => {
+      const u = m.userData, q = m.position, v = u.v, s = u.r < fb ? 2 : u.r < fm ? 1 : 0;
+      if (s !== u.s) { u.s = s; if (s) { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1); v[0] = Math.sin(b) * Math.cos(a); v[1] = Math.cos(b); v[2] = Math.sin(b) * Math.sin(a); } }
+      if (s === 0) {
+        for (let i = 0; i < 3; i++) { const hh = i ? (i === 1 ? u.h.y : u.h.z) : u.h.x, c = i ? (i === 1 ? q.y : q.z) : q.x; v[i] += ((hh - c) * 50 - v[i] * 5 + (Math.random() - .5) * 8 * hot) * dt; }
+      } else {
+        const sp = SPD[s] * hot, l = Math.hypot(v[0], v[1], v[2]) || 1, k = 1 + (sp / l - 1) * Math.min(1, dt * 3);
+        for (let i = 0; i < 3; i++) v[i] = v[i] * k + (Math.random() - .5) * sp * 4 * dt;
+      }
+      q.x += v[0] * dt; q.y += v[1] * dt; q.z += v[2] * dt;
+      if (s) {
+        if (q.x > BX - R) { q.x = BX - R; v[0] = -Math.abs(v[0]); } else if (q.x < -BX + R) { q.x = -BX + R; v[0] = Math.abs(v[0]); }
+        if (q.z > BZ - R) { q.z = BZ - R; v[2] = -Math.abs(v[2]); } else if (q.z < -BZ + R) { q.z = -BZ + R; v[2] = Math.abs(v[2]); }
+        if (q.y < -BY + R) { q.y = -BY + R; v[1] = Math.abs(v[1]); } else if (q.y > (s === 1 ? TOP : BY - R) && v[1] > 0) v[1] = -v[1];
+      }
+      m.material.color.lerp(COL[s], Math.min(1, dt * 3));
+    });
+  }
+  // graph
+  const GX = x => 8 + x * 284, GY = tp => 82 - (tp + 20) / 140 * 72;
+  const pts = [[0, -20], [.14, 0], [.40, 0], [.64, 100], [.90, 100], [1, 120]];
+  const gr = $('gr');
+  gr.appendChild(svgEl('polyline', { points: pts.map(a => GX(a[0]) + ',' + GY(a[1])).join(' '), fill: 'none', stroke: 'var(--ln)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  const done = svgEl('polyline', { points: '', fill: 'none', stroke: 'var(--hot)', 'stroke-width': 3, 'stroke-linejoin': 'round' }), dot = svgEl('circle', { r: 5, fill: 'var(--tx)', cx: GX(0), cy: GY(-20) });
+  const ax = svgEl('text', { x: 6, y: 9, 'font-size': 9, fill: 'var(--mut)' }), tx = svgEl('text', { x: 294, y: 90, 'font-size': 9, fill: 'var(--mut)', 'text-anchor': 'end' });
+  ax.textContent = t(TX.ax) + ' (°C)'; tx.textContent = t(TX.tm);
+  gr.appendChild(done); gr.appendChild(dot); gr.appendChild(ax); gr.appendChild(tx);
+  function set(v) {
+    p = v; const tp = tempOf(v), k = phOf(v);
+    $('eq').textContent = Math.round(tp) + ' °C';
+    $('pill').textContent = t(TX.ph[k]); const flat = k === 'm' || k === 'b';
+    $('pill').style.color = flat ? 'var(--cold)' : 'var(--hot)'; $('pill').style.borderColor = flat ? 'var(--cold)' : 'var(--hot)';
+    $('cap').textContent = t(TX.cap[k]);
+    const seg = [pts[0]]; for (let i = 1; i < pts.length; i++) { if (pts[i][0] <= v) seg.push(pts[i]); else { seg.push([v, tp]); break; } }
+    if (v >= 1) seg[seg.length - 1] = pts[5];
+    done.setAttribute('points', seg.map(a => GX(a[0]) + ',' + GY(a[1])).join(' '));
+    dot.setAttribute('cx', GX(v)); dot.setAttribute('cy', GY(tp));
+  }
+  const PL = K.player({ button: 'play', dur: 18, set });
+  PL.set(0); PL.label();
+})();
+</script>
+</body></html>

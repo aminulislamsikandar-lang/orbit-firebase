@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Conservation of Mass 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Conservation of Mass 3D: 2H₂ + O₂ → 2H₂O', 'ভৰ সংৰক্ষণ 3D: 2H₂ + O₂ → 2H₂O'),
+    before: N('Before', 'আগত'), after: N('After', 'পিছত'), mass: N('mass', 'ভৰ'), atoms: N('atoms', 'পৰমাণু'),
+    cap: {
+      a: N('Before the reaction: 2 hydrogen molecules (H₂) and 1 oxygen molecule (O₂).', 'বিক্ৰিয়াৰ আগত: ২টা হাইড্ৰ’জেন অণু (H₂) আৰু ১টা অক্সিজেন অণু (O₂)।'),
+      b: N('The old bonds break and the atoms get ready to rearrange.', 'পুৰণি বন্ধন ভাঙি যায় আৰু পৰমাণুবোৰ পুনৰ সজাবলৈ সাজু হয়।'),
+      c: N('New bonds form. After the reaction: 2 water molecules (H₂O). The same atoms are there, only joined differently.', 'নতুন বন্ধন গঠন হয়। বিক্ৰিয়াৰ পিছত: ২টা পানীৰ অণু (H₂O)। একেই পৰমাণু আছে, কেৱল বেলেগকৈ সংযুক্ত।')
+    },
+    h1: N('Atoms', 'পৰমাণু'), h2: N('Mass', 'ভৰ'),
+    b1: N('H: 4 before, 4 after · O: 2 before, 2 after. Atoms are neither created nor destroyed.', 'H: আগত ৪, পিছত ৪ · O: আগত ২, পিছত ২। পৰমাণু সৃষ্টিও নহয়, ধ্বংসও নহয়।'),
+    b2: N('2 × 2 + 32 = 36 u before · 2 × 18 = 36 u after. Law of conservation of mass: mass is neither created nor destroyed in a chemical reaction.', '২ × ২ + ৩২ = ৩৬ u আগত · ২ × ১৮ = ৩৬ u পিছত। ভৰ সংৰক্ষণৰ সূত্ৰ: ৰাসায়নিক বিক্ৰিয়াত ভৰ সৃষ্টিও নহয়, ধ্বংসও নহয়।'),
+    leg: N('White = hydrogen atom (1 u), red = oxygen atom (16 u).', 'বগা = হাইড্ৰ’জেন পৰমাণু (১ u), ৰঙা = অক্সিজেন পৰমাণু (১৬ u)।')
+  };
+  let p = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.5, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .22 * Math.sin(now / 1800); place(now);
+  } });
+  const V = (x, y, z) => new THREE.Vector3(x, y, z || 0);
+  // atoms: 0-3 hydrogen, 4-5 oxygen
+  const S = [V(-2.7, .95), V(-2.28, .95), V(-2.7, -.95), V(-2.28, -.95), V(-2.5, .1), V(-2.0, .1)];
+  const E = [V(1.25, .55), V(1.95, .55), V(1.25, -.85), V(1.95, -.85), V(1.6, .85), V(1.6, -.55)];
+  const M = S.map((_, i) => V((Math.random() - .5) * .9 - .1, (Math.random() - .5) * 1.1, (Math.random() - .5) * .6));
+  const A = S.map((_, i) => { const o = i > 3, m = new THREE.Mesh(new THREE.SphereGeometry(o ? .34 : .22, 18, 14), new THREE.MeshStandardMaterial({ color: o ? 0xef4444 : 0xe5e7eb, roughness: .35 })); T.G.add(m); return m; });
+  const BONDS = [[0, 1, 0], [2, 3, 0], [4, 5, 0], [4, 0, 1], [4, 1, 1], [5, 2, 1], [5, 3, 1]];
+  const bg = new THREE.BufferGeometry(), bl = new THREE.LineSegments(bg, new THREE.LineBasicMaterial({ color: 0x94a3b8 })); T.G.add(bl);
+  const ease = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x));
+  function place(now) {
+    const a = ease(cl(p / .35)), b = ease(cl((p - .65) / .35));
+    A.forEach((m, i) => {
+      const q = p < .65 ? S[i].clone().lerp(M[i], a) : M[i].clone().lerp(E[i], b);
+      if (p >= .35 && p < .65) { q.x += .05 * Math.sin(now / 60 + i); q.y += .05 * Math.cos(now / 70 + i * 2); }
+      m.position.copy(q);
+    });
+    const pts = []; BONDS.forEach(bd => { if (bd[2] === 0 ? p < .4 : p > .6) pts.push(A[bd[0]].position, A[bd[1]].position); }); bg.setFromPoints(pts);
+  }
+  function set(v) {
+    p = v; const done = v > .65;
+    $('eq').textContent = t(TX.before) + ': H 4 · O 2 → ' + t(TX.after) + ': H 4 · O 2';
+    $('pill').textContent = t(TX.mass) + ': 36 u → ' + (v > .65 ? '36 u' : '…'); $('pill').className = 'pill ' + (done ? 'ok' : '');
+    $('cap').textContent = t(TX.cap[v < .3 ? 'a' : v < .65 ? 'b' : 'c']);
+  }
+  const PL = K.player({ button: 'play', dur: 9, set }); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

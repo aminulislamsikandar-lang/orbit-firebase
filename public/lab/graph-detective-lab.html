@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Graph detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  // key: [kind, text, points on a 0..1 x 0..1 square]
+  const G = {
+    d1: ['d', N('The object is at rest.', 'বস্তুটো স্থিৰ।'), [[0, .45], [1, .45]]],
+    d2: ['d', N('The object moves with uniform speed.', 'বস্তুটো সুষম দ্ৰুতিত চলিছে।'), [[0, 0], [1, .9]]],
+    d3: ['d', N('The speed is increasing (non-uniform motion).', 'দ্ৰুতি বাঢ়ি আছে (অসুষম গতি)।'), Array.from({ length: 21 }, (_, i) => [i / 20, .9 * (i / 20) ** 2])],
+    d4: ['d', N('The speed is decreasing (non-uniform motion).', 'দ্ৰুতি কমি আছে (অসুষম গতি)।'), Array.from({ length: 21 }, (_, i) => [i / 20, .9 * (1 - (1 - i / 20) ** 2)])],
+    d5: ['d', N('The object moves slowly at first and then faster.', 'বস্তুটো প্ৰথমে লাহে লাহে আৰু পিছত দ্ৰুতকৈ চলে।'), [[0, 0], [.5, .15], [1, .9]]],
+    d6: ['d', N('The object moves, stops for a while, and then moves again.', 'বস্তুটো লৰে, কিছু সময় ৰয়, আৰু আকৌ লৰে।'), [[0, 0], [.35, .35], [.65, .35], [1, .9]]],
+    v1: ['v', N('Constant velocity: the acceleration is zero.', 'ধ্ৰুৱক বেগ: ত্বৰণ শূন্য।'), [[0, .55], [1, .55]]],
+    v2: ['v', N('Uniform acceleration from rest.', 'স্থিৰ অৱস্থাৰ পৰা সুষম ত্বৰণ।'), [[0, 0], [1, .9]]],
+    v3: ['v', N('Uniform retardation: the object slows down steadily to rest.', 'সুষম মন্দন: বস্তুটো ক্ৰমান্বয়ে লেহেমীয়া হৈ ৰৈ যায়।'), [[0, .9], [1, 0]]],
+    v4: ['v', N('The object is at rest (velocity is zero).', 'বস্তুটো স্থিৰ (বেগ শূন্য)।'), [[0, 0], [1, 0]]],
+    v5: ['v', N('It speeds up uniformly, moves steadily, then slows down uniformly.', 'ই সুষমভাৱে দ্ৰুত হয়, স্থিৰ গতিত চলে, তাৰ পিছত সুষমভাৱে লেহেমীয়া হয়।'), [[0, 0], [.25, .8], [.7, .8], [1, 0]]],
+    v6: ['v', N('The object starts with some velocity and accelerates uniformly.', 'বস্তুটো কিছু বেগৰ পৰা আৰম্ভ কৰি সুষমভাৱে ত্বৰিত হয়।'), [[0, .25], [1, .9]]],
+    v7: ['v', N('The acceleration is not uniform: the velocity rises faster and faster.', 'ত্বৰণ সুষম নহয়: বেগ ক্ৰমান্বয়ে বেছি দ্ৰুতকৈ বাঢ়ে।'), Array.from({ length: 21 }, (_, i) => [i / 20, .9 * (i / 20) ** 2])]
+  };
+  const TX = {
+    title: N('Virtual Lab: Graph detective', 'Virtual Lab: লেখ গোয়েন্দা'),
+    q: N('What does this graph show?', 'এই লেখে কি দেখুৱাইছে?'), score: N('Score', 'স্ক’ৰ'), dt: N('Distance-time graph', 'দূৰত্ব-সময় লেখ'), vt: N('Velocity-time graph', 'বেগ-সময় লেখ'),
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite. The graph shows:', 'ঠিক নহয়। লেখে দেখুৱাইছে:'), next: N('Next question', 'পৰৱৰ্তী প্ৰশ্ন'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:'),
+    ax: { d: [N('distance', 'দূৰত্ব'), N('time', 'সময়')], v: [N('velocity', 'বেগ'), N('time', 'সময়')] }
+  };
+  const ROUND = 10;
+  let order = [], qi = 0, score = 0, answered = false, picked = null, opts = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img"></svg></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips" style="flex-direction:column;align-items:stretch"></div>
+<button class="btn" id="act" style="width:100%"></button>`;
+  function pickOpts() { const cur = order[qi], same = shuffle(Object.keys(G).filter(k => k !== cur && G[k][0] === G[cur][0])); opts = shuffle([cur, ...same.slice(0, 3)]); }
+  function graph(k) {
+    const X0 = 70, X1 = 360, Y0 = 220, Y1 = 50, g = G[k], ax = TX.ax[g[0]]; const px = p => X0 + p[0] * (X1 - X0), py = p => Y0 - p[1] * (Y0 - Y1);
+    let s = `<line x1="${X0}" y1="${Y0}" x2="${X1 + 10}" y2="${Y0}" stroke="currentColor" stroke-width="2.5"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 12}" stroke="currentColor" stroke-width="2.5"/>`;
+    for (let i = 1; i <= 4; i++) s += `<line x1="${X0}" y1="${Y0 - i * (Y0 - Y1) / 4}" x2="${X1}" y2="${Y0 - i * (Y0 - Y1) / 4}" stroke="var(--ln)" stroke-opacity=".3"/><line x1="${X0 + i * (X1 - X0) / 4}" y1="${Y0}" x2="${X0 + i * (X1 - X0) / 4}" y2="${Y1}" stroke="var(--ln)" stroke-opacity=".3"/>`;
+    s += `<polyline points="${g[2].map(p => px(p) + ',' + py(p)).join(' ')}" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s += `<text x="${(X0 + X1) / 2}" y="${Y0 + 26}" text-anchor="middle" style="fill:var(--tx);font-size:13px;font-weight:700">${esc(t(ax[1]))} →</text><text x="22" y="${(Y0 + Y1) / 2}" transform="rotate(-90 22 ${(Y0 + Y1) / 2})" text-anchor="middle" style="fill:var(--tx);font-size:13px;font-weight:700">${esc(t(ax[0]))} →</text>`;
+    return s;
+  }
+  function newGame() { order = shuffle(Object.keys(G)).slice(0, ROUND); qi = 0; score = 0; answered = false; picked = null; pickOpts(); ui(); }
+  function ui() {
+    const fin = qi >= order.length, cur = order[qi];
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + Math.min(qi, ROUND) + (fin ? '' : '  (' + (qi + 1) + '/' + ROUND + ')');
+    if (fin) { $('sv').innerHTML = ''; $('pill').textContent = ''; $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + ROUND + '</b>'; $('chips').innerHTML = ''; $('act').textContent = t(TX.again); $('act').disabled = false; return; }
+    $('sv').innerHTML = graph(cur); $('sv').setAttribute('aria-label', t(G[cur][0] === 'd' ? TX.dt : TX.vt)); $('pill').textContent = t(G[cur][0] === 'd' ? TX.dt : TX.vt);
+    $('chips').innerHTML = K.chips(opts.map(k => [k, esc(t(G[k][1]))]), picked, 'k'); $('act').textContent = t(TX.next);
+    if (!answered) { $('msg').innerHTML = '<b>' + esc(t(TX.q)) + '</b>'; $('act').disabled = true; } else $('act').disabled = false;
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-k]'); if (!b || answered) return; picked = b.dataset.k; answered = true; const cur = order[qi], ok = picked === cur; if (ok) score++;
+    $('msg').innerHTML = ok ? '<b>' + esc(t(TX.ok)) + '</b> ' + esc(t(G[cur][1])) : '<b>' + esc(t(TX.no)) + '</b> ' + esc(t(G[cur][1]));
+    $('chips').innerHTML = K.chips(opts.map(k => [k, esc(t(G[k][1]))]), picked, 'k'); $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1); $('act').disabled = false;
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; picked = null; if (qi < order.length) pickOpts(); ui(); };
+  newGame();
+})();
+</script></body></html>

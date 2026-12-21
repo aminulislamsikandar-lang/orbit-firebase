@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Kingdom detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  // key: [name, group, clue]   group: k = kingdom, p = plant group, a = animal group
+  const D = {
+    mon: [N('Monera', 'মনেৰা'), 'k', N('Prokaryotic cells with no true nucleus, mostly single-celled. Bacteria and blue-green algae belong here.', 'প্ৰকৃত নিউক্লিয়াছ নথকা প্ৰ’কেৰিঅ’টিক কোষ, বেছিভাগ এককোষী। বেক্টেৰিয়া আৰু নীলা-সেউজীয়া শেলুৱৈ ইয়াতে পৰে।')],
+    pro: [N('Protista', 'প্ৰ’টিষ্টা'), 'k', N('Single-celled eukaryotes, some moving with cilia or flagella. Amoeba and Paramecium belong here.', 'এককোষী ইউকেৰিঅ’ট, কিছুমান চিলিয়া বা ফ্লেজেলাৰে লৰে। অ্যামিবা আৰু পেৰামেছিয়াম ইয়াতে পৰে।')],
+    fun: [N('Fungi', 'ফাংগাই'), 'k', N('Heterotrophs with a cell wall of chitin that feed on dead matter. Mushrooms and yeast belong here.', 'কাইটিনৰ কোষবেৰযুক্ত পৰভোজী, যিয়ে মৃত পদাৰ্থ খায়। মাশ্ৰুম আৰু ইষ্ট ইয়াতে পৰে।')],
+    pla: [N('Plantae', 'প্লাণ্টী'), 'k', N('Multicellular autotrophs with cell walls of cellulose; they make food by photosynthesis.', 'সেলুলোজৰ কোষবেৰযুক্ত বহুকোষী স্বভোজী; সালোকসংশ্লেষণেৰে খাদ্য বনায়।')],
+    ani: [N('Animalia', 'এনিমেলিয়া'), 'k', N('Multicellular heterotrophs with no cell wall.', 'কোষবেৰ নথকা বহুকোষী পৰভোজী।')],
+    tha: [N('Thallophyta', 'থেলফাইটা'), 'p', N('The body is not divided into root, stem and leaves, and most live in water. Spirogyra is an example.', 'শৰীৰ শিপা, কাণ্ড আৰু পাতত বিভক্ত নহয়, আৰু বেছিভাগ পানীত থাকে। স্পাইৰ’জাইৰা এটা উদাহৰণ।')],
+    bry: [N('Bryophyta', 'ব্ৰায়’ফাইটা'), 'p', N('The amphibians of the plant kingdom: they need water to reproduce and have no vascular tissue. Moss is an example.', 'উদ্ভিদ ৰাজ্যৰ উভচৰ: প্ৰজননৰ বাবে পানী লাগে আৰু পৰিবাহী কলা নাই। মছ এটা উদাহৰণ।')],
+    pte: [N('Pteridophyta', 'টেৰিডফাইটা'), 'p', N('Have root, stem, leaves and vascular tissue, but no flowers or seeds. Ferns belong here.', 'শিপা, কাণ্ড, পাত আৰু পৰিবাহী কলা আছে, কিন্তু ফুল বা গুটি নাই। ফাৰ্ণ ইয়াতে পৰে।')],
+    gym: [N('Gymnosperms', 'জিমন’স্পাৰ্ম'), 'p', N('Plants with naked seeds that sit in cones, not inside fruits. Pine is an example.', 'উন্মুক্ত গুটি থকা উদ্ভিদ, গুটিবোৰ ফলৰ ভিতৰত নহয়, শংকুত থাকে। পাইন এটা উদাহৰণ।')],
+    ang: [N('Angiosperms', 'এন্জিঅ’স্পাৰ্ম'), 'p', N('Flowering plants whose seeds are enclosed in fruits. Wheat and mango belong here.', 'ফুল গছ যাৰ গুটি ফলৰ ভিতৰত থাকে। ঘেঁহু আৰু আম ইয়াতে পৰে।')],
+    por: [N('Porifera', 'প’ৰিফেৰা'), 'a', N('Fixed animals with pores all over the body and canals for water to flow. Sponges.', 'শৰীৰজুৰি ৰন্ধ্ৰ আৰু পানী বোৱা নলী থকা স্থিৰ প্ৰাণী। স্পঞ্জ।')],
+    coe: [N('Coelenterata', 'চিলেণ্টেৰাটা'), 'a', N('Radial symmetry, a body cavity and two layers of cells. Hydra and jellyfish.', 'ব্যাসাৰ্ধীয় প্ৰতিসাম্য, এটা দেহ গহ্বৰ আৰু দুটা কোষৰ স্তৰ। হাইড্ৰা আৰু জেলিফিছ।')],
+    ann: [N('Annelida', 'এনেলিডা'), 'a', N('The body is divided into many rings (segments). Earthworm and leech.', 'শৰীৰ বহুতো ৰিঙ (খণ্ড)ত বিভক্ত। কেঁচু আৰু জোক।')],
+    art: [N('Arthropoda', 'আৰ্থ্ৰ’পডা'), 'a', N('Jointed legs and a hard exoskeleton. Insects, spiders, prawns.', 'গাঁঠিযুক্ত ভৰি আৰু কঠিন বাহ্যিক কংকাল। পোক-পৰুৱা, মকৰা, চিঙৰি।')],
+    mol: [N('Mollusca', 'মলাস্কা'), 'a', N('A soft body, usually with a hard shell, and a muscular foot. Snail and mussel.', 'কোমল শৰীৰ, সাধাৰণতে কঠিন খোলা, আৰু পেশীযুক্ত ভৰি। শামুক আৰু জিনুক।')],
+    ech: [N('Echinodermata', 'একাইন’ডাৰ্মাটা'), 'a', N('Spiny skin and tube feet, living in the sea. Starfish and sea urchin.', 'কাঁইটযুক্ত ছাল আৰু নলীৰ দৰে ভৰি, সাগৰত থাকে। তৰামাছ আৰু সাগৰীয় ইউৰচিন।')],
+    pis: [N('Pisces', 'মৎস্য'), 'a', N('Vertebrates that breathe with gills and have a two-chambered heart. Rohu and shark.', 'কাঁড়েৰে শ্বসন কৰা আৰু দুই প্ৰকোষ্ঠৰ হৃদপিণ্ড থকা মেৰুদণ্ডী। ৰৌ আৰু হাংগৰ।')],
+    mam: [N('Mammalia', 'স্তন্যপায়ী'), 'a', N('Vertebrates with hair and mammary glands, and a four-chambered heart. Human and dog.', 'ৰোম আৰু স্তন্যগ্ৰন্থি, আৰু চাৰি প্ৰকোষ্ঠৰ হৃদপিণ্ড থকা মেৰুদণ্ডী। মানুহ আৰু কুকুৰ।')]
+  };
+  const TX = {
+    title: N('Virtual Lab: Kingdom detective', 'Virtual Lab: ৰাজ্য গোয়েন্দা'),
+    q: N('Which group is this?', 'এইটো কোনটো গোট?'), score: N('Score', 'স্ক’ৰ'), g: { k: N('Kingdom', 'ৰাজ্য'), p: N('Plant group', 'উদ্ভিদ গোট'), a: N('Animal group', 'প্ৰাণী গোট') },
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite. The answer is', 'ঠিক নহয়। উত্তৰ হ’ল'), next: N('Next question', 'পৰৱৰ্তী প্ৰশ্ন'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:')
+  };
+  const ROUND = 10;
+  let order = [], qi = 0, score = 0, answered = false, picked = null, opts = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="bar"><span class="eq" id="eq"></span></div>
+<div class="boxes"><div class="box on" id="card"></div></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips"></div>
+<button class="btn" id="act" style="width:100%"></button>`;
+  function pickOpts() { const cur = order[qi], same = shuffle(Object.keys(D).filter(k => k !== cur && D[k][1] === D[cur][1])), other = shuffle(Object.keys(D).filter(k => k !== cur && D[k][1] !== D[cur][1])); opts = shuffle([cur, ...same.slice(0, 3 - (same.length < 3 ? 0 : 0)), ...(same.length < 3 ? other.slice(0, 3 - same.length) : [])].slice(0, 4)); }
+  function newGame() { order = shuffle(Object.keys(D)).slice(0, ROUND); qi = 0; score = 0; answered = false; picked = null; pickOpts(); ui(); }
+  function ui() {
+    const fin = qi >= order.length, cur = order[qi];
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + Math.min(qi, ROUND) + (fin ? '' : '  (' + (qi + 1) + '/' + ROUND + ')');
+    if (fin) { $('card').innerHTML = ''; $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + ROUND + '</b>'; $('chips').innerHTML = ''; $('act').textContent = t(TX.again); $('act').disabled = false; return; }
+    $('card').innerHTML = '<b>' + esc(t(TX.g[D[cur][1]])) + ' · ' + esc(t(TX.q)) + '</b>' + esc(t(D[cur][2]));
+    $('chips').innerHTML = K.chips(opts.map(k => [k, esc(t(D[k][0]))]), picked, 'k'); $('act').textContent = t(TX.next);
+    if (!answered) { $('msg').textContent = ''; $('act').disabled = true; } else $('act').disabled = false;
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-k]'); if (!b || answered) return; picked = b.dataset.k; answered = true; const cur = order[qi], ok = picked === cur; if (ok) score++;
+    $('msg').innerHTML = ok ? '<b>' + esc(t(TX.ok)) + '</b> ' + esc(t(D[cur][0])) : '<b>' + esc(t(TX.no)) + '</b> ' + esc(t(D[cur][0])) + '.';
+    $('chips').innerHTML = K.chips(opts.map(k => [k, esc(t(D[k][0]))]), picked, 'k'); $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1); $('act').disabled = false;
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; picked = null; if (qi < order.length) pickOpts(); ui(); };
+  newGame();
+})();
+</script></body></html>

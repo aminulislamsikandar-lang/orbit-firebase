@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Fractional Distillation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N } = K;
+  const TX = {
+    title: N('Fractional Distillation 3D', 'আংশিক পাতন 3D'),
+    top: N('Thermometer at the top', 'ওপৰৰ থাৰ্ম’মিটাৰ'), got: N('Collected', 'সংগ্ৰহ'),
+    a: N('A (boils at 78 °C)', 'A (৭৮ °C ত উতলে)'), b: N('B (boils at 100 °C)', 'B (১০০ °C ত উতলে)'),
+    cap: {
+      h: N('Heating: the mixture of liquids A and B warms up and vapour rises into the fractionating column, which is filled with glass beads.', 'গৰম কৰা: A আৰু B তৰলৰ মিশ্ৰণ গৰম হয় আৰু বাষ্প কাঁচৰ গুটিৰে ভৰা আংশিক পাতন স্তম্ভলৈ উঠে।'),
+      a: N('At 78 °C only A reaches the top. The vapour of B cools on the beads and drops back into the flask. A condenses and is collected.', '৭৮ °C ত কেৱল A ওপৰলৈ পায়। B ৰ বাষ্প গুটিত ঠাণ্ডা হৈ আকৌ ফ্লাস্কত পৰে। A ঘনীভূত হৈ সংগ্ৰহ হয়।'),
+      r: N('When all of A has gone, the temperature at the top starts to rise.', 'A সম্পূৰ্ণ ওলাই যোৱাৰ পিছত ওপৰৰ উষ্ণতা বাঢ়িবলৈ ধৰে।'),
+      b: N('At 100 °C liquid B distils over. The two liquids are collected separately. This is used to separate gases of air and petroleum fractions.', '১০০ °C ত B তৰল পাতিত হয়। দুয়োটা তৰল পৃথকে সংগ্ৰহ হয়। বায়ুৰ গেছ আৰু পেট্ৰ’লিয়ামৰ অংশ পৃথক কৰিবলৈ এইটো ব্যৱহাৰ হয়।')
+    },
+    leg: N('Use it when the boiling points of the liquids are close (difference less than 25 K). Orange = A, blue = B.', 'তৰলবোৰৰ স্ফুটনাংক ওচৰা-ওচৰি (পাৰ্থক্য ২৫ K তকৈ কম) হ’লে ইয়াক ব্যৱহাৰ কৰা হয়। কমলা = A, নীলা = B।')
+  };
+  const PATH = [[-2.4, -.4], [-2.4, 1.8], [.5, .95], [1, .3]].map(a => new THREE.Vector3(a[0], a[1], 0));
+  const SEG = [PATH[1].distanceTo(PATH[0]), PATH[2].distanceTo(PATH[1]), PATH[3].distanceTo(PATH[2])], TOT = SEG[0] + SEG[1] + SEG[2];
+  const at = s => { let d = s * TOT, i = 0; while (i < 2 && d > SEG[i]) { d -= SEG[i]; i++; } return PATH[i].clone().lerp(PATH[i + 1], Math.min(1, d / SEG[i])); };
+  let p = 0, ca = 0, cb = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 7.6, vh: 4, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 1800); tick(dt, now);
+  } });
+  T.G.position.x = .7; T.G.position.y = -.1;
+  const glass = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, transparent: true, opacity: .22, roughness: .2, depthWrite: false });
+  const cyl = (r, h, x, y, mat) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20), mat); m.position.set(x, y, 0); T.G.add(m); return m; };
+  const flask = new THREE.Mesh(new THREE.SphereGeometry(.75, 24, 18), glass); flask.position.set(-2.4, -1.15, 0); T.G.add(flask);
+  const liq = new THREE.Mesh(new THREE.SphereGeometry(.62, 20, 14), new THREE.MeshStandardMaterial({ color: 0x9b7bd0, transparent: true, opacity: .75 })); liq.position.set(-2.4, -1.3, 0); liq.scale.y = .8; T.G.add(liq);
+  cyl(.3, 2.2, -2.4, .7, glass);
+  const bg = new THREE.SphereGeometry(.07, 8, 6), bm = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .4 });
+  for (let i = 0; i < 46; i++) { const b = new THREE.Mesh(bg, bm); b.position.set(-2.4 + (Math.random() - .5) * .4, -.35 + Math.random() * 2.1, (Math.random() - .5) * .35); T.G.add(b); }
+  const cd = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, PATH[1].distanceTo(PATH[2]), 12), glass); cd.position.copy(PATH[1].clone().add(PATH[2]).multiplyScalar(.5)); cd.rotation.z = Math.atan2(PATH[2].y - PATH[1].y, PATH[2].x - PATH[1].x) + Math.PI / 2; T.G.add(cd);
+  cyl(.5, 1.1, 1, -.5, glass);
+  const ra = cyl(.46, 1, 1, -1, new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: .8 })), rb = cyl(.46, 1, 1, -1, new THREE.MeshStandardMaterial({ color: 0x3b82f6, transparent: true, opacity: .8 }));
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(.3, .6, 12), new THREE.MeshBasicMaterial({ color: 0xff9800 })); flame.position.set(-2.4, -2.2, 0); T.G.add(flame);
+  const geo = new THREE.SphereGeometry(.08, 10, 8), V = [];
+  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf59e0b })); m.visible = false; m.userData = { s: 0, a: true, tg: .3, on: false }; T.G.add(m); V.push(m); }
+  function level(m, lo, hi) { const h = Math.max(.001, hi - lo); m.scale.y = h; m.position.y = -1.05 + lo + h / 2; m.visible = h > .002; }
+  let acc = 0;
+  function tick(dt, now) {
+    const heat = p > .02; flame.visible = heat; flame.scale.y = .8 + .2 * Math.sin(now / 80);
+    if (heat) { acc += dt; if (acc > .45) { acc = 0; const f = V.find(m => !m.userData.on); if (f) {
+      const u = f.userData, isA = p > .12 && p < .6 && (p < .5 || Math.random() < .65), early = p <= .12;   // A is only on its way out at 78 °C
+      u.on = true; u.back = false; u.s = 0; u.a = isA; u.tg = .2 + Math.random() * .3; f.material.color.set(isA || (early && Math.random() < .5) ? 0xf59e0b : 0x3b82f6); f.visible = true;
+    } } }
+    V.forEach(m => {
+      const u = m.userData; if (!u.on) return;
+      const topB = p >= .7, spd = u.a ? .28 : .2; if (topB) u.back = false;
+      if (u.a || topB || u.s < u.tg && !u.back) u.s += spd * dt; else u.back = true;
+      if (u.back) u.s -= spd * dt * 1.3;
+      if (u.s < 0 && u.back) { u.on = false; u.back = false; m.visible = false; return; }
+      if (u.s >= 1) { u.on = false; m.visible = false; if (u.a) ca++; else cb++; return; }
+      const q = at(u.s); m.position.set(q.x + Math.sin(now / 130 + u.tg * 20) * .06, q.y, Math.cos(now / 170 + u.tg * 20) * .1);
+    });
+    level(ra, 0, Math.min(.95, ca * .05)); level(rb, Math.min(.95, ca * .05), Math.min(.95, ca * .05 + cb * .05));
+    liq.material.color.lerp(new THREE.Color(0x3b82f6), Math.min(1, dt * .15 * (p > .3 ? 1 : 0)));
+  }
+  function topT(x) { return x < .2 ? 25 + 53 * x / .2 : x < .6 ? 78 : x < .7 ? 78 + 22 * (x - .6) / .1 : 100; }
+  function set(v) {
+    if (v < p) { ca = 0; cb = 0; V.forEach(m => { m.userData.on = false; m.visible = false; }); liq.material.color.set(0x9b7bd0); }
+    p = v; $('eq').textContent = t(TX.top) + ': ' + Math.round(topT(v)) + ' °C';
+    const k = v < .12 ? 'h' : v < .6 ? 'a' : v < .7 ? 'r' : 'b'; $('cap').textContent = t(TX.cap[k]);
+    $('pill').textContent = t(TX.got) + ' · A: ' + ca + ' · B: ' + cb;
+  }
+  const PL = K.player({ button: 'play', dur: 28, set });
+  setInterval(() => { $('pill').textContent = t(TX.got) + ' · A: ' + ca + ' · B: ' + cb; }, 400);
+  PL.set(0); PL.label();
+})();
+</script>
+</body></html>

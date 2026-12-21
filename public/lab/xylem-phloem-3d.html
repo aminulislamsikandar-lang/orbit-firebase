@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Xylem and Phloem 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Xylem and Phloem 3D: transport in a plant', 'জাইলেম আৰু ফ্ল’য়েম 3D: উদ্ভিদত পৰিবহণ'),
+    m: { x: N('Xylem', 'জাইলেম'), p: N('Phloem', 'ফ্ল’য়েম'), b: N('Both', 'দুয়োটা') },
+    cap: {
+      x: N('Water and minerals enter at the root hairs and rise through the xylem to the leaves, in one direction only. At the leaves, water evaporates through the stomata (transpiration) and pulls more water up.', 'পানী আৰু খনিজ লৱণ মূল ৰোমেদি সোমাই জাইলেমেৰে পাতলৈ উঠে, কেৱল এটা দিশত। পাতত পানী পত্ৰৰন্ধ্ৰৰে বাষ্পীভৱন (বাষ্পমোচন) হৈ আৰু পানী টানি আনে।'),
+      p: N('Food (sugar) made in the leaves travels through the phloem to the roots, fruits and growing parts. Phloem can carry food both up and down.', 'পাতত তৈয়াৰ হোৱা খাদ্য (চেনি) ফ্ল’য়েমেৰে শিপা, ফল আৰু বাঢ়ি থকা অংশলৈ যায়। ফ্ল’য়েমে খাদ্য ওপৰলৈ আৰু তললৈ দুয়োফালে কঢ়িয়াব পাৰে।'),
+      b: N('Xylem (blue) goes up with water; phloem (orange) carries food from the leaves to the other parts. Together they form the plant’s transport system.', 'জাইলেম (নীলা) পানীৰ সৈতে ওপৰলৈ যায়; ফ্ল’য়েম (কমলা) পাতৰ পৰা আন অংশলৈ খাদ্য কঢ়িয়ায়। একেলগে ই উদ্ভিদৰ পৰিবহণ ব্যৱস্থা গঢ়ে।')
+    },
+    h1: N('Xylem', 'জাইলেম'), h2: N('Phloem', 'ফ্ল’য়েম'),
+    b1: N('Carries water and minerals from roots to leaves. Made of tracheids, vessels, fibres and parenchyma. Mostly dead, hollow tubes.', 'শিপাৰ পৰা পাতলৈ পানী আৰু খনিজ লৱণ কঢ়িয়ায়। ট্ৰেকিড, ভেছেল, তন্তু আৰু প্যাৰেনকাইমাৰে গঠিত। বেছিভাগ মৃত, ফোঁপোলা নল।'),
+    b2: N('Carries food from leaves to other parts. Made of sieve tubes, companion cells, fibres and parenchyma. Living cells.', 'পাতৰ পৰা আন অংশলৈ খাদ্য কঢ়িয়ায়। চালনী নলী, সঙ্গী কোষ, তন্তু আৰু প্যাৰেনকাইমাৰে গঠিত। জীৱিত কোষ।'),
+    leg: N('Blue dots = water and minerals, orange dots = food, grey puffs = water vapour leaving the leaf.', 'নীলা বিন্দু = পানী আৰু খনিজ, কমলা বিন্দু = খাদ্য, ধূসৰ ধোঁৱা = পাতৰ পৰা ওলোৱা জলীয় বাষ্প।')
+  };
+  let mode = 'b';
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 6, vh: 5.6, frame(now, dt) { T.G.rotation.y = K.low ? 0 : .5 * Math.sin(now / 3200); tick(dt); } });
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: o < 1, opacity: o, depthWrite: o > .6 });
+  const add = (g, m, x, y, z, sx, sy, sz) => { const e = new THREE.Mesh(g, m); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); T.G.add(e); return e; };
+  const soil = add(new THREE.BoxGeometry(3.2, 1.0, 1.6), mt(0x8d6e63, .45), 0, -2.3, 0);
+  const stem = add(new THREE.CylinderGeometry(.5, .5, 3.4, 22, 1, true), mt(0x86efac, .28), 0, 0, 0); stem.material.side = THREE.DoubleSide;
+  add(new THREE.CylinderGeometry(.13, .13, 3.4, 14), mt(0x3b82f6, .55), -.2, 0, 0); add(new THREE.CylinderGeometry(.1, .1, 3.4, 14), mt(0xf97316, .55), .22, 0, 0);
+  add(new THREE.SphereGeometry(1, 20, 14), mt(0x22c55e, .8), -.9, 1.95, 0, .9, .1, .5); add(new THREE.SphereGeometry(1, 20, 14), mt(0x22c55e, .8), .9, 2.15, 0, .9, .1, .5);
+  [[-1, -2.05], [-.5, -2.1], [.5, -2.1], [1, -2.05], [0, -2.2]].forEach(r => add(new THREE.CylinderGeometry(.03, .06, 1, 6), mt(0xc2a27a, 1), r[0] * .5, r[1] + .1, 0, 1, 1, 1).rotation.z = r[0] * .3);
+  const WG = new THREE.SphereGeometry(.06, 8, 6), SG = new THREE.SphereGeometry(.06, 8, 6), VG = new THREE.SphereGeometry(.1, 8, 6);
+  const wm = new THREE.MeshBasicMaterial({ color: 0x60a5fa }), sm = new THREE.MeshBasicMaterial({ color: 0xfb923c }), vm = new THREE.MeshBasicMaterial({ color: 0x9ca3af, transparent: true, opacity: .6 });
+  const W = [], S = [], V = [];
+  for (let i = 0; i < 22; i++) { const m = new THREE.Mesh(WG, wm); m.userData = { u: Math.random() * 3, x0: (Math.random() - .5) * 1.4 }; T.G.add(m); W.push(m); }
+  for (let i = 0; i < 22; i++) { const m = new THREE.Mesh(SG, sm); m.userData = { u: Math.random() * 3, x1: (Math.random() - .5) * 1.4 }; T.G.add(m); S.push(m); }
+  for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(VG, vm); m.userData = { u: Math.random() }; T.G.add(m); V.push(m); }
+  const YB = -1.7, YT = 1.8;
+  function tick(dt) {
+    W.forEach(m => {   // water: root hair -> base of xylem -> up to the leaf
+      const u = m.userData; u.u += dt * .32; if (u.u > 3) { u.u = 0; u.x0 = (Math.random() - .5) * 1.4; }
+      if (u.u < 1) m.position.set(u.x0 + (-.2 - u.x0) * u.u, -2.5 + (YB + 2.5) * u.u, 0); else if (u.u < 2) m.position.set(-.2, YB + (YT - YB) * (u.u - 1), 0); else m.position.set(-.2 + (-.9 + .2) * (u.u - 2), YT + .15 * (u.u - 2), 0);
+      m.visible = mode !== 'p';
+    });
+    S.forEach(m => {   // food: leaf -> down the phloem -> spread to the roots and other parts
+      const u = m.userData; u.u += dt * .24; if (u.u > 3) { u.u = 0; u.x1 = (Math.random() - .5) * 1.4; }
+      if (u.u < 1) m.position.set(.9 + (.22 - .9) * u.u, 2.1 + (YT - 2.1) * u.u, 0); else if (u.u < 2) m.position.set(.22, YT + (YB - YT) * (u.u - 1), 0); else m.position.set(.22 + (u.x1 - .22) * (u.u - 2), YB + (-2.3 - YB) * (u.u - 2), 0);
+      m.visible = mode !== 'x';
+    });
+    V.forEach(m => { const u = m.userData; u.u += dt * .35; if (u.u > 1) u.u = 0; m.position.set(-.9 + (u.u - .5) * .6, 2.05 + u.u * .9, 0); m.scale.setScalar(.5 + u.u); m.material.opacity = .6 * (1 - u.u); m.visible = mode !== 'p'; });
+  }
+  function ui() { $('chips').innerHTML = K.chips(['x', 'p', 'b'].map(k => [k, esc(t(TX.m[k]))]), mode, 'm'); $('cap').textContent = t(TX.cap[mode]); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Card and coin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Inertia of a coin on a card', 'Virtual Lab: কাৰ্ডত থকা মুদ্ৰাৰ জড়তা'),
+    mode: { q: N('Quick flick', 'খৰকৈ ঠেলা'), s: N('Slow pull', 'লাহে লাহে টনা') },
+    names: [N('Set up', 'সাজু'), N('Move', 'লৰোৱা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Put a glass on a table, a stiff card on top of it, and a coin on the card exactly above the glass.', 'টেবুলত এটা গিলাছ ৰাখি ইয়াৰ ওপৰত এখন শক্ত কাৰ্ড আৰু কাৰ্ডত গিলাছৰ ঠিক ওপৰত এটা মুদ্ৰা ৰাখা।'),
+      N('Now move the card sideways, the way the chip says.', 'এতিয়া চিপে কোৱা ধৰণে কাৰ্ডখন কাষলৈ লৰোৱা।'),
+      N('What happened to the coin?', 'মুদ্ৰাটোৰ কি হ’ল?')
+    ],
+    act: { q: [N('Place the card and coin', 'কাৰ্ড আৰু মুদ্ৰা ৰখা'), N('Flick the card quickly', 'কাৰ্ড খৰকৈ ঠেলা'), N('Do it again', 'আকৌ কৰা')], s: [N('Place the card and coin', 'কাৰ্ড আৰু মুদ্ৰা ৰখা'), N('Pull the card slowly', 'কাৰ্ড লাহে লাহে টানা'), N('Do it again', 'আকৌ কৰা')] },
+    safe: N('Safety: use a plastic glass or a cup that will not break.', 'সুৰক্ষা: নাভঙা প্লাষ্টিকৰ গিলাছ বা কাপ ব্যৱহাৰ কৰা।'),
+    res: {
+      q: N('The card is flicked away so fast that the coin does not get time to move with it. The coin tends to stay at rest (inertia of rest), so it drops straight down into the glass.', 'কাৰ্ডখন ইমান খৰকৈ আঁতৰি যায় যে মুদ্ৰাই ইয়াৰ লগত লৰিবলৈ সময় নাপায়। মুদ্ৰাই স্থিৰ থাকিবলৈ বিচাৰে (স্থিৰ জড়তা), গতিকে ই পোনে গিলাছত পৰে।'),
+      s: N('A slow pull gives friction time to drag the coin along with the card. The coin moves with the card and does not drop into the glass. Inertia only shows when the change is sudden.', 'লাহে লাহে টানিলে ঘৰ্ষণে মুদ্ৰাটো কাৰ্ডৰ লগত টানি নিয়াৰ সময় পায়। মুদ্ৰাটো কাৰ্ডৰ লগত লৰে আৰু গিলাছত নপৰে। জড়তা কেৱল হঠাৎ সলনিতহে দেখা যায়।')
+    }
+  };
+  let step = 0, mode = 'q', tt = 0, anim = null;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  function draw() {
+    let cardOff = 0, cx = 200, cy = 139;
+    if (step >= 1) {
+      if (mode === 'q') { cardOff = 270 * Math.min(1, tt / .25); cy = tt < .12 ? 139 : Math.min(203, 139 + 64 * Math.pow((tt - .12) / .5, 2)); }
+      else { cardOff = 270 * Math.min(1, tt / 2.8); cx = 200 + cardOff; cy = 139; if (cx > 242) { const tf = 242 - 200; const tfall = (tf / 270) * 2.8, k = Math.min(1, Math.pow((tt - tfall) / .45, 2)); cx = 242 + 12 * (tt - tfall); cy = 139 + 71 * k; } }
+    }
+    let s = `<rect x="0" y="215" width="400" height="30" fill="var(--ln)" fill-opacity=".35"/><line x1="0" y1="215" x2="400" y2="215" stroke="var(--ln)" stroke-width="2"/>`;
+    s += `<rect x="165" y="152" width="70" height="63" rx="3" fill="#bfdbfe" fill-opacity=".4" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>`;
+    if (step >= 0) s += `<rect x="${140 + cardOff}" y="146" width="120" height="6" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>`;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>`;
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(['q', 's'].map(z => [z, esc(t(TX.mode[z]))]), mode, 'm'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[mode][step]); if (step === 2) $('msg').innerHTML = '<b>' + esc(t(TX.res[mode])) + '</b>'; draw(); }
+  function go() { if (anim) return; $('act').disabled = true; const t0 = performance.now(), D = mode === 'q' ? 1.2 : 3.6; clearInterval(anim); anim = setInterval(() => { tt = (performance.now() - t0) / 1000; draw(); if (tt >= D) { clearInterval(anim); anim = null; step = 2; $('act').disabled = false; ui(); } }, 30); }
+  $('act').onclick = () => { if (step === 0) { step = 1; tt = 0; ui(); } else if (step === 1) go(); else { step = 0; tt = 0; ui(); } };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b && !$('act').disabled) { clearInterval(anim); mode = b.dataset.m; step = 0; tt = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

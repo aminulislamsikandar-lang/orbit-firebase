@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Speed and Velocity 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="go"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Speed and Velocity 3D', 'দ্ৰুতি আৰু বেগ 3D'),
+    k: { u: N('Uniform speed', 'সুষম দ্ৰুতি'), n: N('Non-uniform speed', 'অসুষম দ্ৰুতি'), c: N('Circular track', 'বৃত্তাকাৰ পথ') },
+    sp: N('Speed', 'দ্ৰুতি'), ve: N('Velocity', 'বেগ'), go: N('⏸ Pause', '⏸ বিৰতি'), play: N('▶ Play', '▶ চলোৱা'),
+    cap: {
+      u: N('Equal distances in equal times: uniform speed. The car moves in a straight line, so speed and velocity have the same size and the direction does not change.', 'সমান সময়ত সমান দূৰত্ব: সুষম দ্ৰুতি। গাড়ীখন পোনে পোনে যায়, গতিকে দ্ৰুতি আৰু বেগৰ মান একে আৰু দিশ নসলায়।'),
+      n: N('Unequal distances in equal times: non-uniform speed. The speedometer reading keeps changing, so the velocity changes too.', 'সমান সময়ত অসমান দূৰত্ব: অসুষম দ্ৰুতি। স্পিডমিটাৰৰ পাঠ সলনি হৈ থাকে, গতিকে বেগও সলনি হয়।'),
+      c: N('The speed stays at 15 m/s, but the direction of motion keeps changing. So the velocity changes all the time, even though the speed is constant.', 'দ্ৰুতি ১৫ m/s ত একে থাকে, কিন্তু গতিৰ দিশ সলনি হৈ থাকে। গতিকে দ্ৰুতি ধ্ৰুৱক হ’লেও বেগ সদায় সলনি হয়।')
+    },
+    h1: N('Speed', 'দ্ৰুতি'), h2: N('Velocity', 'বেগ'),
+    b1: N('Distance travelled per unit time. It has only size (scalar). Unit: m/s.', 'একক সময়ত অতিক্ৰম কৰা দূৰত্ব। ইয়াৰ কেৱল মান আছে (স্কেলাৰ)। একক: m/s।'),
+    b2: N('Displacement per unit time, or speed in a given direction (vector). Unit: m/s.', 'একক সময়ত সৰণ, বা নিৰ্দিষ্ট দিশত দ্ৰুতি (ভেক্টৰ)। একক: m/s।'),
+    leg: N('The orange arrow is the velocity: its length shows the speed and it points the way the car is moving. 1 unit = 10 m.', 'কমলা কাঁড়ডাল বেগ: ইয়াৰ দৈৰ্ঘ্যই দ্ৰুতি দেখুৱায় আৰু ই গাড়ীখন যোৱা দিশ দেখুৱায়। ১ একক = ১০ m।')
+  };
+  const ARR = '→↗↑↖←↙↓↘';
+  let k = 'u', run = true, time = 0, x = -3, ang = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 4.8, frame(now, dt) { T.G.rotation.y = K.low ? 0 : .1 * Math.sin(now / 3000); if (run) tick(dt); } });
+  T.G.rotation.x = .9;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const road = new THREE.Mesh(new THREE.BoxGeometry(7, .5, .04), mt(0x64748b)); T.G.add(road);
+  const ringRoad = new THREE.Mesh(new THREE.TorusGeometry(2, .25, 6, 64), mt(0x64748b)); T.G.add(ringRoad);
+  const car = new THREE.Group(); const cb = new THREE.Mesh(new THREE.BoxGeometry(.5, .26, .16), mt(0xef4444)); cb.position.z = .1; car.add(cb); const cr = new THREE.Mesh(new THREE.BoxGeometry(.26, .2, .12), mt(0xfecaca)); cr.position.set(-.03, 0, .22); car.add(cr); T.G.add(car);
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, .35), 1, 0xf97316, .22, .14); T.G.add(arrow);
+  function tick(dt) {
+    time += dt; let v, dir, pos;
+    if (k === 'u') { v = 1.5; x += v * dt; if (x > 3.2) x = -3.2; pos = [x, 0]; dir = [1, 0]; }
+    else if (k === 'n') { v = 1.5 + 1.0 * Math.sin(time * .9); x += v * dt; if (x > 3.2) x = -3.2; pos = [x, 0]; dir = [1, 0]; }
+    else { v = 1.5; ang += v / 2 * dt; pos = [2 * Math.cos(ang), 2 * Math.sin(ang)]; dir = [-Math.sin(ang), Math.cos(ang)]; }
+    car.position.set(pos[0], pos[1], 0); car.rotation.z = Math.atan2(dir[1], dir[0]);
+    arrow.position.set(pos[0], pos[1], .35); arrow.setDirection(new THREE.Vector3(dir[0], dir[1], 0)); arrow.setLength(v * .75, .22, .14);
+    const h = (Math.atan2(dir[1], dir[0]) * 180 / Math.PI + 360) % 360, a = ARR[Math.round(h / 45) % 8];
+    $('eq').textContent = t(TX.sp) + ': ' + (v * 10).toFixed(0) + ' m/s'; $('pill').textContent = t(TX.ve) + ': ' + (v * 10).toFixed(0) + ' m/s ' + a;
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(['u', 'n', 'c'].map(z => [z, esc(t(TX.k[z]))]), k, 'm'); $('cap').textContent = t(TX.cap[k]); $('go').textContent = t(run ? TX.go : TX.play);
+    road.visible = k !== 'c'; ringRoad.visible = k === 'c';
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { k = b.dataset.m; time = 0; x = -3; ang = 0; ui(); } };
+  $('go').onclick = () => { run = !run; ui(); };
+  ui();
+})();
+</script>
+</body></html>

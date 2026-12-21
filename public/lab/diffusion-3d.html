@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Diffusion 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span></div>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="go"></button></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Diffusion 3D', 'ব্যাপন (Diffusion) 3D'),
+    med: { g: N('Gas (perfume in air)', 'গেছ (বায়ুত সুগন্ধি)'), l: N('Liquid (ink in water)', 'তৰল (পানীত চিয়াহী)'), s: N('Solid', 'কঠিন') },
+    go: N('Remove the barrier', 'বেৰ আঁতৰোৱা'), re: N('Reset', 'পুনৰ'), mixed: N('Mixed', 'মিহলি'),
+    cap: {
+      s0: N('Orange particles on the left, blue on the right. A barrier keeps them apart.', 'বাওঁফালে কমলা কণা, সোঁফালে নীলা কণা। এখন বেৰে সিহঁতক পৃথক ৰাখিছে।'),
+      g: N('Gas: particles move fast, so they mix in a few seconds.', 'গেছ: কণাবোৰ দ্ৰুতগতিত চলে, গতিকে কিছু ছেকেণ্ডতে মিহলি হয়।'),
+      l: N('Liquid: particles move slowly, so mixing takes much longer than in a gas.', 'তৰল: কণাবোৰ লাহে লাহে চলে, গতিকে গেছতকৈ মিহলি হ’বলৈ বহুত বেছি সময় লাগে।'),
+      s: N('Solid: particles only vibrate in place, so diffusion is extremely slow.', 'কঠিন: কণাবোৰ নিজৰ ঠাইতে কম্পিত হয়, গতিকে ব্যাপন অতি লেহেমীয়া।'),
+      done: N('Fully mixed. Diffusion is the spreading of one substance into another on its own, because particles keep moving.', 'সম্পূৰ্ণ মিহলি হ’ল। কণাবোৰ সদায় চলি থকাৰ বাবে এটা পদাৰ্থ আনটোত নিজে নিজে বিয়পি পৰাকে ব্যাপন বোলে।')
+    },
+    leg: N('Orange and blue balls are particles of two different substances. Speeds are for the idea only.', 'কমলা আৰু নীলা বলবোৰ দুটা বেলেগ পদাৰ্থৰ কণা। বেগ কেৱল ধাৰণা দিবলৈ।')
+  };
+  const BX = 2.8, BY = 1.4, BZ = 1, R = .2, NA = 22;
+  const SPD = { g: 1.5, l: .5, s: .05 }, TOPS = { g: BY - R, l: -BY + 1.5, s: -BY + .95 };
+  let med = 'g', open = false, tm = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.5, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .25 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .1 * Math.sin(now / 2100);
+    tick(dt);
+  } });
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(.05, BY * 2, BZ * 2), new THREE.MeshBasicMaterial({ color: 0x9aa0a6, transparent: true, opacity: .35, depthWrite: false }));
+  T.G.add(wall);
+  const geo = new THREE.SphereGeometry(R, 16, 12), P = [];
+  for (let i = 0; i < NA * 2; i++) {
+    const a = i < NA, m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: a ? 0xff8a3d : 0x3b82f6, roughness: .35, metalness: .1 }));
+    m.userData = { a, v: [0, 0, 0] }; T.G.add(m); P.push(m);
+  }
+  function rv(s) { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1); return [s * Math.sin(b) * Math.cos(a), s * Math.cos(b), s * Math.sin(b) * Math.sin(a)]; }
+  function reset() {
+    open = false; tm = 0; wall.visible = true;
+    P.forEach(m => {
+      const u = m.userData, x0 = u.a ? -BX + R : .1 + R, x1 = u.a ? -.1 - R : BX - R;
+      m.position.set(x0 + Math.random() * (x1 - x0), -BY + R + Math.random() * (TOPS[med] + BY - 2 * R), (Math.random() * 2 - 1) * (BZ - R));
+      u.v = rv(SPD[med]);
+    });
+    ui();
+  }
+  function tick(dt) {
+    const sp = SPD[med], hy = TOPS[med]; let right = 0;
+    P.forEach(m => {
+      const u = m.userData, p = m.position, v = u.v;
+      const l = Math.hypot(v[0], v[1], v[2]) || 1, k = 1 + (sp / l - 1) * Math.min(1, dt * 3);
+      for (let i = 0; i < 3; i++) v[i] = v[i] * k + (Math.random() - .5) * sp * 4 * dt;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      const lo = open || !u.a ? (open ? -BX + R : .1 + R) : -BX + R, hi = open || u.a ? (open ? BX - R : -.1 - R) : BX - R;
+      if (p.x > hi) { p.x = hi; v[0] = -Math.abs(v[0]); } else if (p.x < lo) { p.x = lo; v[0] = Math.abs(v[0]); }
+      if (p.z > BZ - R) { p.z = BZ - R; v[2] = -Math.abs(v[2]); } else if (p.z < -BZ + R) { p.z = -BZ + R; v[2] = Math.abs(v[2]); }
+      if (p.y < -BY + R) { p.y = -BY + R; v[1] = Math.abs(v[1]); } else if (p.y > hy && v[1] > 0) v[1] = -v[1];
+      if (u.a && p.x > 0) right++;
+    });
+    if (open) { tm += dt; if (tm > .25) { tm = 0; ui(right); } }
+  }
+  function ui(right) {
+    $('chips').innerHTML = K.chips(['g', 'l', 's'].map(k => [k, esc(t(TX.med[k]))]), med, 'm');
+    $('go').textContent = t(open ? TX.re : TX.go);
+    const pct = open ? Math.round(Math.min(1, (right || 0) / NA * 2) * 100) : 0;
+    $('eq').textContent = t(TX.mixed) + ': ' + pct + '%';
+    $('cap').textContent = !open ? t(TX.cap.s0) : pct >= 95 ? t(TX.cap.done) : t(TX.cap[med]);
+  }
+  $('go').onclick = () => { if (open) reset(); else { open = true; wall.visible = false; ui(0); } };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { med = b.dataset.m; reset(); } };
+  reset();
+})();
+</script>
+</body></html>

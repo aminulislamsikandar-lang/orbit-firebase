@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Monocots and dicots</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const PL = { mz: [N('Maize', 'মকাই'), true], wh: [N('Wheat', 'ঘেঁহু'), true], gr: [N('Gram', 'চনা'), false], mg: [N('Mango', 'আম'), false] };
+  const TX = {
+    title: N('Virtual Lab: Monocot or dicot?', 'Virtual Lab: একবীজপত্ৰী নে দ্বিবীজপত্ৰী?'),
+    names: [N('Plant', 'উদ্ভিদ'), N('Seed', 'বীজ'), N('Leaf', 'পাত'), N('Root', 'শিপা'), N('Flower', 'ফুল'), N('Result', 'ফল')],
+    msg: [
+      N('Pick a flowering plant. We will look at four features: seed, leaf, root and flower.', 'এজোপা ফুল গছ বাছি লোৱা। আমি চাৰিটা বৈশিষ্ট্য চাম: বীজ, পাত, শিপা আৰু ফুল।'),
+      N('Split the seed open and count the cotyledons (seed leaves).', 'বীজ ফালি বীজপত্ৰ (কটিলেডন) গণনা কৰা।'),
+      N('Look at the pattern of veins in the leaf.', 'পাতৰ শিৰাৰ ধৰণ চোৱা।'),
+      N('Dig up the plant and look at the roots.', 'গছজোপা খান্দি শিপাবোৰ চোৱা।'),
+      N('Count the petals of the flower.', 'ফুলৰ পাহি গণনা কৰা।'),
+      N('Compare all four features.', 'চাৰিওটা বৈশিষ্ট্যৰ তুলনা কৰা।')
+    ],
+    act: [N('Look at the seed', 'বীজ চোৱা'), N('Look at the leaf', 'পাত চোৱা'), N('Look at the root', 'শিপা চোৱা'), N('Look at the flower', 'ফুল চোৱা'), N('Classify the plant', 'উদ্ভিদটো শ্ৰেণীবদ্ধ কৰা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    f: {
+      seed: [N('1 cotyledon', '১টা বীজপত্ৰ'), N('2 cotyledons', '২টা বীজপত্ৰ')], leaf: [N('Parallel veins', 'সমান্তৰাল শিৰা'), N('Net-like veins', 'জালিকাৰ দৰে শিৰা')],
+      root: [N('Fibrous roots', 'তন্তুময় শিপা'), N('Tap root', 'মূল শিপা')], flower: [N('Petals in 3s', '৩ ৰ গুণিতকত পাহি'), N('Petals in 4s or 5s', '৪ বা ৫ ৰ গুণিতকত পাহি')]
+    },
+    mono: N('Monocot', 'একবীজপত্ৰী'), di: N('Dicot', 'দ্বিবীজপত্ৰী'), is: N('is a', 'হৈছে এক'),
+    safe: N('Angiosperms are divided by the number of cotyledons in the seed: monocots have one, dicots have two.', 'আবৃতবীজীক বীজৰ বীজপত্ৰৰ সংখ্যা অনুসৰি ভাগ কৰা হয়: একবীজপত্ৰীৰ এটা, দ্বিবীজপত্ৰীৰ দুটা।')
+  };
+  let step = 0, pl = 'mz';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const L = (x, y, s) => `<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--tx);font-size:11.5px;font-weight:700">${s}</text>`;
+  const frame = (x, y) => `<rect x="${x}" y="${y}" width="190" height="112" rx="8" fill="none" stroke="var(--ln)" stroke-width="1.5"/>`;
+  const seed = (x, y, mono) => { const cx = x + 95, cy = y + 52; return mono ? `<ellipse cx="${cx}" cy="${cy}" rx="46" ry="30" fill="#fde68a" stroke="#b45309" stroke-width="2"/><ellipse cx="${cx + 8}" cy="${cy}" rx="30" ry="20" fill="#fbbf24"/><circle cx="${cx - 34}" cy="${cy}" r="7" fill="#65a30d"/>` : `<ellipse cx="${cx - 23}" cy="${cy}" rx="24" ry="30" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><ellipse cx="${cx + 23}" cy="${cy}" rx="24" ry="30" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><path d="M${cx - 4} ${cy + 6}q4 -14 8 0" fill="#65a30d" stroke="#3f6212"/>`; };
+  const leaf = (x, y, mono) => { const cx = x + 95, cy = y + 56; let s = mono ? `<ellipse cx="${cx}" cy="${cy}" rx="78" ry="18" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>` : `<ellipse cx="${cx}" cy="${cy}" rx="54" ry="38" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>`; if (mono) for (let i = -2; i <= 2; i++) s += `<path d="M${cx - 70} ${cy + i * 6}Q${cx} ${cy + i * 6.5} ${cx + 70} ${cy + i * 6}" fill="none" stroke="#15803d" stroke-width="1.5"/>`; else { s += `<line x1="${cx - 54}" y1="${cy}" x2="${cx + 54}" y2="${cy}" stroke="#15803d" stroke-width="2.4"/>`; for (let i = -3; i <= 3; i++) if (i) s += `<path d="M${cx + i * 14} ${cy}l${8} -26M${cx + i * 14} ${cy}l${8} 26" fill="none" stroke="#15803d" stroke-width="1.3"/>`; for (let i = -2; i <= 2; i++) s += `<path d="M${cx + i * 14 + 3} ${cy - 14}l10 6M${cx + i * 14 + 3} ${cy + 14}l10 -6" stroke="#15803d" stroke-width=".9"/>`; } return s; };
+  const root = (x, y, mono) => { const cx = x + 95; let s = `<rect x="${cx - 24}" y="${y + 10}" width="48" height="8" fill="#65a30d"/>`; if (mono) for (let i = 0; i < 9; i++) s += `<path d="M${cx - 18 + i * 4.5} ${y + 18}q${(i - 4) * 5} 40 ${(i - 4) * 9} 78" fill="none" stroke="#92400e" stroke-width="2"/>`; else { s += `<path d="M${cx} ${y + 18}V${y + 100}" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>`; for (let i = 0; i < 5; i++) s += `<path d="M${cx} ${y + 34 + i * 14}l${i % 2 ? 26 : -26} 14" stroke="#92400e" stroke-width="2.4" fill="none"/>`; } return s; };
+  const flower = (x, y, mono) => { const cx = x + 95, cy = y + 56, n = mono ? 3 : 5; let s = ''; for (let i = 0; i < n; i++) s += `<ellipse cx="${cx}" cy="${cy - 24}" rx="12" ry="24" fill="${mono ? '#fda4af' : '#c4b5fd'}" stroke="${mono ? '#be123c' : '#6d28d9'}" stroke-width="1.5" transform="rotate(${i * 360 / n} ${cx} ${cy})"/>`; return s + `<circle cx="${cx}" cy="${cy}" r="8" fill="#facc15"/>`; };
+  function draw() {
+    const mono = PL[pl][1], i = mono ? 0 : 1; let s = '';
+    const items = [[12, 28, 'seed', seed], [206, 28, 'leaf', leaf], [12, 148, 'root', root], [206, 148, 'flower', flower]];
+    items.forEach((it, j) => { if (step >= j + 1) s += frame(it[0], it[1]) + it[3](it[0], it[1], mono) + L(it[0] + 95, it[1] + 106, esc(t(TX.f[it[2]][i]))); });
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(Object.keys(PL).map(x => [x, esc(t(PL[x][0]))]), pl, 'p'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]);
+    if (step === 5) { const mono = PL[pl][1], i = mono ? 0 : 1; $('msg').innerHTML = '<b>' + esc(t(PL[pl][0])) + ' ' + esc(t(TX.is)) + ' ' + esc(t(mono ? TX.mono : TX.di)) + '</b>: ' + ['seed', 'leaf', 'root', 'flower'].map(f => esc(t(TX.f[f][i]))).join(' · '); }
+    draw(); }
+  $('act').onclick = () => { step = step >= 5 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-p]'); if (b) { pl = b.dataset.p; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

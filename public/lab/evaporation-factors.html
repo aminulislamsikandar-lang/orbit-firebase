@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Factors affecting evaporation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img"></svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none"></span></div>
+<p class="msg" id="msg"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<p class="safe" id="safe"></p></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: What makes water evaporate faster?', 'Virtual Lab: কিহে পানীক দ্ৰুতকৈ বাষ্পীভূত কৰে?'),
+    fac: { t: N('Temperature', 'উষ্ণতা'), a: N('Surface area', 'পৃষ্ঠতলৰ ক্ষেত্ৰফল'), w: N('Wind', 'বতাহ'), h: N('Humidity', 'আৰ্দ্ৰতা') },
+    hr: N('h', 'ঘণ্টা'),
+    safe: N('Note: the same amount of water is put in both dishes. Only one thing is different.', 'টোকা: দুয়োটা পাত্ৰতে সমান পৰিমাণৰ পানী দিয়া হৈছে। কেৱল এটা কথা বেলেগ।'),
+    set: {
+      t: N('Same water in two dishes. A is kept in the shade, B in hot sunshine. Press Play for a time-lapse.', 'দুটা পাত্ৰত সমান পানী। A ক ছাঁত ৰখা হৈছে, B ক ঠাৰ ৰ’দত। টাইম-লেপ্সৰ বাবে Play টিপা।'),
+      a: N('Same water in a narrow tube (A) and a wide plate (B). Press Play for a time-lapse.', 'সংকীৰ্ণ নলী (A) আৰু বহল থালত (B) সমান পানী। টাইম-লেপ্সৰ বাবে Play টিপা।'),
+      w: N('Same water in two dishes. A is in still air, B has a fan blowing on it. Press Play for a time-lapse.', 'দুটা পাত্ৰত সমান পানী। A স্থিৰ বায়ুত, B ত পাংখাৰে বতাহ দিয়া হৈছে। টাইম-লেপ্সৰ বাবে Play টিপা।'),
+      h: N('Same water in two dishes. A is on a humid, rainy day, B on a dry day. Press Play for a time-lapse.', 'দুটা পাত্ৰত সমান পানী। A আৰ্দ্ৰ বৰষুণৰ দিনত, B শুকান দিনত। টাইম-লেপ্সৰ বাবে Play টিপা।')
+    },
+    res: {
+      t: N('B dried faster. More heat gives particles more energy, so more of them escape from the surface. Evaporation is faster at a higher temperature.', 'B বেছি দ্ৰুতকৈ শুকালে। বেছি তাপে কণাবোৰক বেছি শক্তি দিয়ে, গতিকে বেছি কণা পৃষ্ঠৰ পৰা ওলাই যায়। উষ্ণতা বেছি হ’লে বাষ্পীভৱন দ্ৰুত হয়।'),
+      a: N('B dried faster. Evaporation is a surface phenomenon: particles escape only from the surface, so a larger surface area means faster evaporation. That is why wet clothes dry faster when spread out.', 'B বেছি দ্ৰুতকৈ শুকালে। বাষ্পীভৱন পৃষ্ঠতলৰ ঘটনা: কণাবোৰ কেৱল পৃষ্ঠৰ পৰাই ওলায়, গতিকে পৃষ্ঠতলৰ ক্ষেত্ৰফল বেছি হ’লে দ্ৰুত হয়। সেয়ে বিচাৰি মেলি দিয়া কাপোৰ বেছি দ্ৰুতকৈ শুকায়।'),
+      w: N('B dried faster. Wind carries the vapour away, so more particles can leave the surface. Evaporation is faster in moving air.', 'B বেছি দ্ৰুতকৈ শুকালে। বতাহে বাষ্প নিয়ে, গতিকে বেছি কণা পৃষ্ঠৰ পৰা ওলাব পাৰে। চলন্ত বায়ুত বাষ্পীভৱন দ্ৰুত হয়।'),
+      h: N('B dried faster. Air can hold only some water vapour. Humid air is already nearly full, so evaporation is slow. Clothes dry slowly on a rainy day.', 'B বেছি দ্ৰুতকৈ শুকালে। বায়ুৱে কেৱল কিছু পৰিমাণৰ জলীয় বাষ্প ধাৰণ কৰিব পাৰে। আৰ্দ্ৰ বায়ু প্ৰায় ভৰা, গতিকে বাষ্পীভৱন লেহেমীয়া। বৰষুণৰ দিনা কাপোৰ লেহেমীয়াকৈ শুকায়।')
+    },
+    lab: {
+      t: [N('A: shade (25 °C)', 'A: ছাঁ (২৫ °C)'), N('B: hot sun (40 °C)', 'B: ঠাৰ ৰ’দ (৪০ °C)')],
+      a: [N('A: narrow tube', 'A: সংকীৰ্ণ নলী'), N('B: wide plate', 'B: বহল থাল')],
+      w: [N('A: still air', 'A: স্থিৰ বায়ু'), N('B: fan (wind)', 'B: পাংখা (বতাহ)')],
+      h: [N('A: humid day', 'A: আৰ্দ্ৰ দিন'), N('B: dry day', 'B: শুকান দিন')]
+    }
+  };
+  // per factor, two dishes: width, wall height, start water height, evaporation rate, emoji
+  const F = {
+    t: [{ w: 80, wl: 70, h0: 50, r: .22, e: '🌥️' }, { w: 80, wl: 70, h0: 50, r: .7, e: '☀️' }],
+    a: [{ w: 36, wl: 112, h0: 90, r: .2, e: '' }, { w: 150, wl: 34, h0: 22, r: .75, e: '' }],
+    w: [{ w: 80, wl: 70, h0: 50, r: .22, e: '' }, { w: 80, wl: 70, h0: 50, r: .7, e: '💨' }],
+    h: [{ w: 80, wl: 70, h0: 50, r: .15, e: '🌧️' }, { w: 80, wl: 70, h0: 50, r: .7, e: '🌤️' }]
+  };
+  let f = 't';
+  $('ttl').textContent = t(TX.title); $('safe').textContent = t(TX.safe);
+  const YB = 205, CX = [110, 285];
+  function scene() {
+    let s = '<line x1="0" y1="207" x2="400" y2="207" stroke="var(--ln)" stroke-width="2"/>';
+    F[f].forEach((o, i) => {
+      const cx = CX[i], x0 = cx - o.w / 2, x1 = cx + o.w / 2, yt = YB - o.wl;
+      s += `<rect id="w${i}" x="${x0 + 2}" y="${YB - o.h0}" width="${o.w - 4}" height="${o.h0}" fill="#4aa3f0" fill-opacity=".6"/>
+<path d="M${x0} ${yt}V${YB}H${x1}V${yt}" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="v${i}" style="opacity:0" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"><path d="M${cx - 8} ${yt - 8}q-6 -9 0 -18q6 -9 0 -18"/><path d="M${cx + 8} ${yt - 8}q-6 -9 0 -18q6 -9 0 -18"/></g>
+<text x="${cx}" y="236" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:13px">${esc(t(TX.lab[f][i]))}</text>`;
+      if (o.e) s += `<text x="${i && f === 'w' ? cx - 75 : cx}" y="${f === 'w' ? 150 : 62}" text-anchor="middle" font-size="30">${o.e}</text>`;
+    });
+    $('sv').setAttribute('aria-label', t(TX.title)); $('sv').innerHTML = s;
+  }
+  function set(p) {
+    F[f].forEach((o, i) => {
+      const h = o.h0 * (1 - o.r * p); $('w' + i).setAttribute('y', YB - h); $('w' + i).setAttribute('height', h);
+      $('v' + i).style.opacity = p > 0 && p < 1 ? o.r : 0;
+    });
+    $('clock').textContent = '⏩ ' + Math.round(p * 6) + ' ' + t(TX.hr);
+    if (p >= 1) $('msg').innerHTML = '<b>' + esc(t(TX.res[f])) + '</b>'; else $('msg').textContent = t(TX.set[f]);
+  }
+  const PL = K.player({ button: 'play', dur: 6, set });
+  function ui() { $('chips').innerHTML = K.chips(['t', 'a', 'w', 'h'].map(k => [k, esc(t(TX.fac[k]))]), f, 'f'); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-f]'); if (b) { PL.stop(); f = b.dataset.f; ui(); scene(); PL.set(0); PL.label(); } };
+  ui(); scene(); PL.set(0); PL.label();
+})();
+</script></body></html>

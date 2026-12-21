@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gas Compression 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div><input class="ph" id="sl" type="range" min="0" max="100" step="1" value="0"></div>
+<div><div class="tbar" style="background:linear-gradient(90deg,var(--cold),var(--hot))"><i id="mk" style="left:0%"></i></div><div class="tsc"><span id="s0"></span><span id="s1"></span></div></div>
+<p class="cap" id="cap"></p>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N } = K;
+  const TX = {
+    title: N('Gas in a cylinder 3D', 'চিলিণ্ডাৰত গেছ 3D'),
+    vol: N('Volume', 'আয়তন'), hits: N('Hits on piston', 'পিষ্টনত আঘাত'), s0: N('Low pressure', 'কম চাপ'), s1: N('High pressure', 'বেছি চাপ'),
+    aria: N('Push the piston', 'পিষ্টন ঠেলা'),
+    cap: {
+      a: N('Drag the slider to push the piston in and squeeze the gas.', 'পিষ্টন ভিতৰলৈ ঠেলি গেছ সংকুচিত কৰিবলৈ স্লাইডাৰ টানা।'),
+      b: N('The gas has less room, so particles hit the piston and walls more often: pressure goes up.', 'গেছৰ ঠাই কম হয়, গতিকে কণাবোৰে পিষ্টন আৰু বেৰত বেছিকৈ আঘাত কৰে: চাপ বাঢ়ে।'),
+      c: N('A gas can be compressed because there is a lot of empty space between its particles. This is how LPG and CNG are stored in cylinders.', 'গেছ সংকুচিত কৰিব পাৰি কাৰণ ইয়াৰ কণাবোৰৰ মাজত বহুত খালী ঠাই থাকে। এইদৰেই LPG আৰু CNG চিলিণ্ডাৰত ভৰোৱা হয়।')
+    },
+    leg: N('Each ball is a gas particle. Hits per second are measured live from this model.', 'প্ৰতিটো বল এটা গেছৰ কণা। প্ৰতি ছেকেণ্ডত আঘাতৰ সংখ্যা এই মডেলৰ পৰাই পোনপটীয়াকৈ জোখা।')
+  };
+  const BX = 2.8, BY = 1.2, BZ = .9, R = .2, NP = 30, SP = 2.6, MINW = 1.4, ROD = 1.4;
+  let pX = BX, hits = 0, rate = 0, acc = 0, push = 0;
+  $('ttl').textContent = t(TX.title); $('s0').textContent = t(TX.s0); $('s1').textContent = t(TX.s1); $('leg').textContent = t(TX.leg); $('sl').setAttribute('aria-label', t(TX.aria));
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.2, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .18 * Math.sin(now / 1500); T.G.rotation.x = K.low ? 0 : .08 * Math.sin(now / 2100);
+    tick(dt);
+  } });
+  T.G.position.x = -.7;
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const gm = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: .5 });
+  const piston = new THREE.Mesh(new THREE.BoxGeometry(.16, BY * 2, BZ * 2), gm), rod = new THREE.Mesh(new THREE.BoxGeometry(1, .14, .14), gm), handle = new THREE.Mesh(new THREE.BoxGeometry(.12, 1, .6), gm);
+  T.G.add(piston); T.G.add(rod); T.G.add(handle);
+  const geo = new THREE.SphereGeometry(R, 14, 10), P = [];
+  for (let i = 0; i < NP; i++) {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: .35, metalness: .1 }));
+    const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
+    m.position.set((Math.random() * 2 - 1) * (BX - R), (Math.random() * 2 - 1) * (BY - R), (Math.random() * 2 - 1) * (BZ - R));
+    m.userData = { v: [SP * Math.sin(b) * Math.cos(a), SP * Math.cos(b), SP * Math.sin(b) * Math.sin(a)] }; T.G.add(m); P.push(m);
+  }
+  function place() {
+    piston.position.x = pX; const L = BX + ROD - pX; rod.scale.x = L; rod.position.x = pX + L / 2; handle.position.x = BX + ROD; handle.scale.y = 1.2;
+  }
+  function tick(dt) {
+    const hi = pX - .08 - R;
+    P.forEach(m => {
+      const p = m.position, v = m.userData.v;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      if (p.x > hi) { p.x = hi; v[0] = -Math.abs(v[0]); hits++; } else if (p.x < -BX + R) { p.x = -BX + R; v[0] = Math.abs(v[0]); }
+      if (p.y > BY - R) { p.y = BY - R; v[1] = -Math.abs(v[1]); } else if (p.y < -BY + R) { p.y = -BY + R; v[1] = Math.abs(v[1]); }
+      if (p.z > BZ - R) { p.z = BZ - R; v[2] = -Math.abs(v[2]); } else if (p.z < -BZ + R) { p.z = -BZ + R; v[2] = Math.abs(v[2]); }
+    });
+    acc += dt;
+    if (acc >= 1) { rate = rate * .5 + hits / acc * .5; hits = 0; acc = 0; ui(); }
+  }
+  function ui() {
+    const vp = Math.round((pX + BX) / (2 * BX) * 100);
+    $('eq').textContent = t(TX.vol) + ': ' + vp + '%'; $('pill').textContent = t(TX.hits) + ': ' + Math.round(rate) + ' / s';
+    $('mk').style.left = Math.max(0, Math.min(100, rate / 20 * 100)) + '%';
+    $('cap').textContent = t(push === 0 ? TX.cap.a : push < 60 ? TX.cap.b : TX.cap.c);
+  }
+  $('sl').oninput = () => { push = +$('sl').value; pX = BX - push / 100 * (2 * BX - MINW); place(); ui(); };
+  place(); ui();
+})();
+</script>
+</body></html>

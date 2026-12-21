@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Atomic Models 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Atomic Models 3D', 'পাৰমাণৱিক আৰ্হি 3D'),
+    nm: { t: N('Thomson', 'থমছন'), r: N('Rutherford', 'ৰাডাৰফৰ্ড'), b: N('Bohr', 'ব’ৰ') },
+    who: { t: N('J.J. Thomson · 1904', 'জে.জে. থমছন · ১৯০৪'), r: N('Ernest Rutherford · 1911', 'আৰ্নেষ্ট ৰাডাৰফৰ্ড · ১৯১১'), b: N('Niels Bohr · 1913', 'নীলছ ব’ৰ · ১৯১৩') },
+    cap: {
+      t: N('Plum pudding model: a positive sphere with electrons embedded in it, like seeds in a watermelon. The atom is neutral.', 'প্লাম পুডিং আৰ্হি: ধনাত্মক গোলকত ইলেক্ট্ৰনবোৰ তৰমুজৰ গুটিৰ দৰে সোমাই আছে। পৰমাণু নিৰপেক্ষ।'),
+      r: N('Nuclear model: all the positive charge and almost all the mass sit in a tiny nucleus. Electrons revolve around it in empty space.', 'নিউক্লিয়াছ আৰ্হি: সকলো ধনাত্মক আধান আৰু প্ৰায় সম্পূৰ্ণ ভৰ এটা অতি সৰু নিউক্লিয়াছত থাকে। ইলেক্ট্ৰনবোৰ খালী ঠাইত ইয়াৰ চাৰিওফালে ঘূৰে।'),
+      b: N('Electrons revolve only in special orbits (shells) and do not lose energy there, so the atom is stable. Shown: sodium, 2 · 8 · 1.', 'ইলেক্ট্ৰনবোৰ কেৱল বিশেষ কক্ষত (শক্তিস্তৰ) ঘূৰে আৰু তাত শক্তি হেৰুৱায় নহয়, গতিকে পৰমাণু স্থিৰ। দেখুওৱা হৈছে ছডিয়াম, ২ · ৮ · ১।')
+    },
+    h1: N('Main idea', 'মূল ধাৰণা'), h2: N('Problem', 'সমস্যা'),
+    b1: { t: N('Positive charge is spread through the atom; electrons are scattered inside it.', 'ধনাত্মক আধান গোটেই পৰমাণুত বিয়পা; ইলেক্ট্ৰনবোৰ ভিতৰত ছিটিকি আছে।'), r: N('A dense positive nucleus at the centre, with electrons going round it.', 'কেন্দ্ৰত ঘন ধনাত্মক নিউক্লিয়াছ, চাৰিওফালে ঘূৰি থকা ইলেক্ট্ৰন।'), b: N('Fixed orbits: K, L, M ... with 2, 8, 18 ... electrons at most.', 'নিৰ্দিষ্ট কক্ষ: K, L, M ... য’ত সৰ্বাধিক ২, ৮, ১৮ ... ইলেক্ট্ৰন।') },
+    b2: { t: N('It could not explain the alpha-particle scattering experiment.', 'ই আলফা কণাৰ বিক্ষেপণ পৰীক্ষা ব্যাখ্যা কৰিব নোৱাৰিলে।'), r: N('A revolving electron should radiate energy and spiral into the nucleus, so the atom would collapse.', 'ঘূৰি থকা ইলেক্ট্ৰনে শক্তি বিকিৰণ কৰি নিউক্লিয়াছত পৰাৰ কথা, গতিকে পৰমাণু ভাগি পৰিব লাগিছিল।'), b: N('It explained why the atom is stable.', 'ই পৰমাণু কিয় স্থিৰ সেয়া ব্যাখ্যা কৰিলে।') },
+    leg: N('Red = positive charge or nucleus, blue = electrons. Sizes are not to scale.', 'ৰঙা = ধনাত্মক আধান বা নিউক্লিয়াছ, নীলা = ইলেক্ট্ৰন। আকাৰ মাপ অনুসৰি নহয়।')
+  };
+  let k = 't', grp = null, EL = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6.4, vh: 3.7, frame(now) {
+    if (!grp) return; grp.rotation.y = K.low ? 0 : .3 * Math.sin(now / 2500);
+    EL.forEach((e, i) => {
+      if (k === 't') { const a = now / 700 + i; e.m.position.set(e.b[0] + .06 * Math.sin(a), e.b[1] + .06 * Math.cos(a * 1.3), e.b[2]); }
+      else { const a = e.a0 + now / 1000 * e.w, q = new THREE.Vector3(e.r * Math.cos(a), e.r * Math.sin(a), 0).applyEuler(e.tilt); e.m.position.copy(q); }
+    });
+  } });
+  const mkE = () => new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 8), new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x0b2a66 }));
+  function build() {
+    if (grp) T.G.remove(grp); grp = new THREE.Group(); T.G.add(grp); EL = [];
+    if (k === 't') {
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(1.5, 28, 20), new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: .35, depthWrite: false })));
+      for (let i = 0; i < 10; i++) { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1), r = .4 + Math.random() * .9, m = mkE(); grp.add(m); EL.push({ m, b: [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)] }); }
+    } else if (k === 'r') {
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 12), new THREE.MeshStandardMaterial({ color: 0xef4444 })));
+      for (let i = 0; i < 8; i++) { const m = mkE(); grp.add(m); EL.push({ m, r: 1 + Math.random() * .8, a0: Math.random() * 6.283, w: (Math.random() < .5 ? -1 : 1) * (1.2 + Math.random() * 1.2), tilt: new THREE.Euler(Math.random() * 3, Math.random() * 3, 0) }); }
+    } else {
+      grp.add(new THREE.Mesh(new THREE.SphereGeometry(.28, 20, 14), new THREE.MeshStandardMaterial({ color: 0xef4444 })));
+      [[.75, 2], [1.35, 8], [1.95, 1]].forEach(s => {
+        grp.add(new THREE.Mesh(new THREE.TorusGeometry(s[0], .012, 6, 64), new THREE.MeshBasicMaterial({ color: 0x9aa0a6 })));
+        for (let i = 0; i < s[1]; i++) { const m = mkE(); grp.add(m); EL.push({ m, r: s[0], a0: i * 6.283 / s[1], w: 1.6 / s[0], tilt: new THREE.Euler(0, 0, 0) }); }
+      });
+      grp.rotation.x = .5;
+    }
+    $('chips').innerHTML = K.chips(['t', 'r', 'b'].map(x => [x, esc(t(TX.nm[x]))]), k, 'm');
+    $('pill').textContent = t(TX.who[k]); $('cap').textContent = t(TX.cap[k]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[k])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[k]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { k = b.dataset.m; build(); } };
+  build();
+})();
+</script>
+</body></html>

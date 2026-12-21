@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mixture vs Compound 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="mg"></button><button class="btn" id="ht"></button><button class="btn" id="re"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Mixture vs Compound 3D: iron and sulphur', 'মিশ্ৰণ আৰু যৌগ 3D: লো আৰু গন্ধক'),
+    mg: N('🧲 Bring a magnet', '🧲 চুম্বক আনা'), mgOff: N('🧲 Remove the magnet', '🧲 চুম্বক আঁতৰোৱা'), ht: N('🔥 Heat strongly', '🔥 বেছিকৈ গৰম কৰা'), re: N('Reset', 'পুনৰ'),
+    st: { m: N('Mixture: Fe + S', 'মিশ্ৰণ: Fe + S'), c: N('Compound: FeS', 'যৌগ: FeS') },
+    pill: { m: N('Magnetic', 'চুম্বকীয়'), c: N('Not magnetic', 'চুম্বকীয় নহয়') },
+    cap: {
+      m: N('Iron (grey) and sulphur (yellow) are just mixed. Each keeps its own properties.', 'লো (ধূসৰ) আৰু গন্ধক (হালধীয়া) কেৱল মিহলি হৈ আছে। প্ৰত্যেকে নিজৰ ধৰ্ম ৰাখে।'),
+      mm: N('The magnet pulls the iron away. A mixture can be separated by a physical method.', 'চুম্বকে লো টানি নিছে। মিশ্ৰণ ভৌতিক পদ্ধতিৰে পৃথক কৰিব পাৰি।'),
+      c: N('After strong heating, iron and sulphur have combined chemically to form iron sulphide (FeS), a new dark substance.', 'বেছিকৈ গৰম কৰাৰ পিছত লো আৰু গন্ধক ৰাসায়নিকভাৱে সংযুক্ত হৈ নতুন ক’লা পদাৰ্থ আয়ৰণ চালফাইড (FeS) হ’ল।'),
+      cm: N('The magnet does nothing: FeS is not magnetic. A compound cannot be split by a physical method.', 'চুম্বকে একো নকৰে: FeS চুম্বকীয় নহয়। যৌগ ভৌতিক পদ্ধতিৰে পৃথক কৰিব নোৱাৰি।')
+    },
+    h1: N('Mixture', 'মিশ্ৰণ'), h2: N('Compound', 'যৌগ'),
+    b1: N('Any proportion · components keep their properties · separated by simple physical methods', 'যিকোনো অনুপাত · উপাদানে নিজৰ ধৰ্ম ৰাখে · সৰল ভৌতিক পদ্ধতিৰে পৃথক কৰিব পাৰি'),
+    b2: N('Fixed proportion · new properties · cannot be separated by physical methods', 'নিৰ্দিষ্ট অনুপাত · নতুন ধৰ্ম · ভৌতিক পদ্ধতিৰে পৃথক কৰিব নোৱাৰি'),
+    leg: N('Grey = iron atoms, yellow = sulphur atoms. Fe + S → FeS on strong heating.', 'ধূসৰ = লোৰ পৰমাণু, হালধীয়া = গন্ধকৰ পৰমাণু। বেছিকৈ গৰম কৰিলে Fe + S → FeS।')
+  };
+  const BX = 2.2, BY = 1.4, BZ = 1, R = .2, NF = 16;
+  let mode = 'm', magnet = false, heating = 0, touched = false;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('mg').textContent = t(TX.mg); $('ht').textContent = t(TX.ht); $('re').textContent = t(TX.re);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 3.9, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 1700); T.G.rotation.x = K.low ? 0 : .07 * Math.sin(now / 2300);
+    tick(dt, now);
+  } });
+  T.G.position.y = -.2;
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const mag = new THREE.Group(); const mm = (c, x) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .5), new THREE.MeshStandardMaterial({ color: c })); b.position.x = x; mag.add(b); };
+  mm(0xe5483f, -.25); mm(0x3b82f6, .25); mag.position.y = BY + .55; mag.visible = false; T.G.add(mag);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(.35, .8, 12), new THREE.MeshBasicMaterial({ color: 0xff9800 })); flame.position.y = -BY - .5; flame.visible = false; T.G.add(flame);
+  const geo = new THREE.SphereGeometry(R, 14, 10), FE = [], S = [], CF = new THREE.Color(0x9ca3af), CS = new THREE.Color(0xfacc15), CD = new THREE.Color(0x4a3f35);
+  const mk = (col, arr) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: .4, metalness: .2 })); m.userData.v = [0, 0, 0]; T.G.add(m); arr.push(m); };
+  for (let i = 0; i < NF; i++) { mk(0x9ca3af, FE); mk(0xfacc15, S); }
+  function reset() {
+    mode = 'm'; magnet = false; heating = 0; mag.visible = false; flame.visible = false; touched = false;
+    [...FE, ...S].forEach(m => { m.position.set((Math.random() * 2 - 1) * (BX - R), -BY + R + Math.random() * 2 * (BY - R), (Math.random() * 2 - 1) * (BZ - R)); m.userData.v = [(Math.random() - .5) * .6, (Math.random() - .5) * .6, (Math.random() - .5) * .6]; });
+    FE.forEach(m => m.material.color.copy(CF)); S.forEach(m => m.material.color.copy(CS)); ui();
+  }
+  function tick(dt, now) {
+    flame.visible = heating > 0; flame.scale.y = .8 + .2 * Math.sin(now / 80);
+    if (heating > 0) { heating -= dt; if (heating <= 0) { mode = 'c'; ui(); } }
+    FE.forEach((f, i) => {
+      const s = S[i], pull = mode === 'm' && magnet;
+      [f, s].forEach((m, w) => {
+        const p = m.position, v = m.userData.v;
+        for (let k = 0; k < 3; k++) v[k] += (Math.random() - .5) * 1.2 * dt;
+        const l = Math.hypot(v[0], v[1], v[2]) || 1, sp = .3; for (let k = 0; k < 3; k++) v[k] += (v[k] * sp / l - v[k]) * Math.min(1, dt * 2);
+        if (w === 0 && pull) { p.y += (BY - R - .1 - p.y) * Math.min(1, dt * 1.6); }
+        if (w === 1 && (mode === 'c' || heating > 0)) {   // sulphur joins its iron atom
+          const q = f.position; p.x += (q.x + .36 - p.x) * Math.min(1, dt * (heating > 0 ? 1.3 : 6)); p.y += (q.y - p.y) * Math.min(1, dt * 3); p.z += (q.z - p.z) * Math.min(1, dt * 3);
+        } else { p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt; }
+        if (p.x > BX - R) { p.x = BX - R; v[0] = -Math.abs(v[0]); } else if (p.x < -BX + R) { p.x = -BX + R; v[0] = Math.abs(v[0]); }
+        if (p.z > BZ - R) { p.z = BZ - R; v[2] = -Math.abs(v[2]); } else if (p.z < -BZ + R) { p.z = -BZ + R; v[2] = Math.abs(v[2]); }
+        if (p.y < -BY + R) { p.y = -BY + R; v[1] = Math.abs(v[1]); } else if (p.y > BY - R) { p.y = BY - R; v[1] = -Math.abs(v[1]); }
+        if (mode === 'c' || heating > 0) m.material.color.lerp(CD, Math.min(1, dt * (heating > 0 ? .5 : 2)));
+      });
+    });
+  }
+  function ui() {
+    $('eq').textContent = t(TX.st[mode]);
+    $('pill').textContent = t(TX.pill[mode]); $('pill').className = 'pill ' + (mode === 'm' ? 'ok' : 'bad');
+    $('cap').textContent = heating > 0 ? '…' : t(TX.cap[mode === 'm' ? (magnet ? 'mm' : 'm') : (magnet ? 'cm' : 'c')]);
+    $('mg').textContent = t(magnet ? TX.mgOff : TX.mg); $('ht').disabled = mode === 'c' || heating > 0;
+  }
+  $('mg').onclick = () => { magnet = !magnet; mag.visible = magnet; ui(); };
+  $('ht').onclick = () => { magnet = false; mag.visible = false; heating = 3; ui(); };
+  $('re').onclick = reset;
+  reset();
+})();
+</script>
+</body></html>

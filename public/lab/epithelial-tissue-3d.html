@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Epithelial Tissue 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Epithelial Tissue 3D', 'আচ্ছাদক কলা 3D'),
+    k: { s: N('Squamous', 'আঁহযুক্ত (স্কোৱেমাছ)'), t: N('Stratified squamous', 'স্তৰীয় স্কোৱেমাছ'), c: N('Cuboidal', 'ঘনকাকৃতি'), l: N('Columnar', 'স্তম্ভাকৃতি'), h: N('Ciliated columnar', 'ৰোমযুক্ত স্তম্ভাকৃতি'), g: N('Glandular', 'গ্ৰন্থিল') },
+    sh: { s: N('Flat, thin cells', 'চেপেটা, পাতল কোষ'), t: N('Many layers of flat cells', 'চেপেটা কোষৰ বহু স্তৰ'), c: N('Cube-shaped cells', 'ঘনকৰ আকৃতিৰ কোষ'), l: N('Tall, pillar-shaped cells', 'ওখ, স্তম্ভৰ আকৃতিৰ কোষ'), h: N('Tall cells with cilia', 'ৰোম (চিলিয়া) থকা ওখ কোষ'), g: N('Cells that make secretions', 'নিঃসৰণ কৰা কোষ') },
+    wh: N('Where found', 'ক’ত পোৱা যায়'), fn: N('Function', 'কাম'),
+    w: { s: N('Lining of blood vessels and the air sacs (alveoli) of the lungs, the lining of the mouth and oesophagus.', 'তেজৰ নলী আৰু ফুচফুচুৰ বায়ুকোষ (এলভিয়ালাই), মুখ আৰু অন্ননলীৰ আস্তৰণ।'), t: N('The skin (epidermis).', 'ছাল (এপিডাৰ্মিছ)।'), c: N('Kidney tubules and the ducts of the salivary glands.', 'বৃক্কৰ নলী আৰু লালাগ্ৰন্থিৰ নলী।'), l: N('The inner lining of the intestine.', 'অন্ত্ৰৰ ভিতৰৰ আস্তৰণ।'), h: N('The respiratory tract (nose, windpipe).', 'শ্বাসপথ (নাক, শ্বাসনলী)।'), g: N('Glands, for example goblet cells in the gut and salivary glands.', 'গ্ৰন্থি, যেনে অন্ত্ৰৰ গবলেট কোষ আৰু লালাগ্ৰন্থি।') },
+    f: { s: N('Thin and flat, so substances pass through easily (diffusion).', 'পাতল আৰু চেপেটা, গতিকে পদাৰ্থ সহজে পাৰ হয় (ব্যাপন)।'), t: N('Many layers protect against wear and tear, germs and water loss.', 'বহু স্তৰে ঘঁহনি, জীৱাণু আৰু পানী হেৰোৱাৰ পৰা ৰক্ষা কৰে।'), c: N('Support, and helping in absorption and secretion.', 'সমৰ্থন, আৰু শোষণ আৰু নিঃসৰণত সহায়।'), l: N('Absorption and secretion: the tall cells help to move substances across.', 'শোষণ আৰু নিঃসৰণ: ওখ কোষবোৰে পদাৰ্থ পাৰ কৰাত সহায় কৰে।'), h: N('Cilia move in waves and push mucus and dust out of the airway.', 'ৰোমবোৰে ঢৌৰ দৰে লৰি শ্লেষ্মা আৰু ধূলি শ্বাসপথৰ পৰা বাহিৰলৈ ঠেলি দিয়ে।'), g: N('Secrete substances such as mucus, enzymes and hormones.', 'শ্লেষ্মা, উৎসেচক আৰু হৰমোনৰ দৰে পদাৰ্থ নিঃসৰণ কৰে।') },
+    leg: N('Purple = nucleus. Brown base = basement membrane. Epithelial cells are packed tightly with almost no space between them.', 'বেঙুনীয়া = নিউক্লিয়াছ। মুগা ভিত্তি = বেচমেণ্ট আৱৰণ। আচ্ছাদক কোষবোৰ প্ৰায় ফাঁক নোহোৱাকৈ ঠেকাঠেকিকৈ থাকে।')
+  };
+  let mode = 's', grp = null, cil = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6.8, vh: 4.8, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .5 * Math.sin(now / 3200);
+    cil.forEach((c, i) => { c.rotation.z = .35 * Math.sin(now / 250 + i * .7) + (c.userData.t || 0); });
+  } });
+  T.G.rotation.x = .75;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 }), CELL = mt(0xf9a8d4), NUC = mt(0x7c3aed), BASE = mt(0x8d6e63), CIL = mt(0xfda4af), MUC = new THREE.MeshStandardMaterial({ color: 0x60a5fa, transparent: true, opacity: .7 });
+  const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); grp.add(b); return b; };
+  const ball = (r, m, x, y, z, sy) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 9), m); b.position.set(x, y, z); b.scale.y = sy || 1; grp.add(b); return b; };
+  function build() {
+    if (grp) T.G.remove(grp); grp = new THREE.Group(); T.G.add(grp); cil = [];
+    box(4.6, .25, 3, BASE, 0, -.13, 0);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) {
+      const x = (i - 2) * .86, z = (j - 1) * .86;
+      if (mode === 's') { box(.84, .12, .84, CELL, x, .06, z); ball(.17, NUC, x, .08, z, .4); }
+      else if (mode === 't') { for (let L = 0; L < 4; L++) { box(.84, .13, .84, L === 3 ? CELL : mt(0xf472b6), x, .07 + L * .14, z); } ball(.15, NUC, x, .6, z, .5); ball(.13, NUC, x, .2, z, .5); }
+      else if (mode === 'c') { box(.82, .8, .82, CELL, x, .4, z); ball(.24, NUC, x, .4, z); }
+      else { const h = 1.5; box(.58, h, .58, CELL, x, h / 2, z); ball(.2, NUC, x, .35, z, 1.2);
+        if (mode === 'h') for (let c = 0; c < 6; c++) { const cl = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .55, 5), CIL); cl.geometry.translate(0, .275, 0); cl.position.set(x + (c % 3 - 1) * .17, h, z + (c < 3 ? -.12 : .12)); grp.add(cl); cil.push(cl); }
+        if (mode === 'g' && (i + j) % 2 === 0) { ball(.3, MUC, x, h * .78, z, 1.2); for (let q = 0; q < 3; q++) ball(.07, MUC, x + (q - 1) * .1, h + .1 + q * .08, z); } }
+    }
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(Object.keys(TX.k).map(x => [x, esc(t(TX.k[x]))]), mode, 'm'); $('pill').textContent = t(TX.sh[mode]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.wh)) + '</b>' + esc(t(TX.w[mode])); $('c2').innerHTML = '<b>' + esc(t(TX.fn)) + '</b>' + esc(t(TX.f[mode])); $('cap').textContent = '';
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; build(); ui(); } };
+  build(); ui();
+})();
+</script>
+</body></html>

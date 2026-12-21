@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Onion peel cells</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Onion peel under the microscope', 'Virtual Lab: অণুবীক্ষণ যন্ত্ৰত পিয়াঁজৰ বাকলি'),
+    names: [N('Peel', 'বাকলি'), N('Stain', 'ৰং'), N('Mount', 'সজোৱা'), N('Observe', 'পৰ্যবেক্ষণ'), N('Conclude', 'সিদ্ধান্ত')],
+    msg: [
+      N('Take a fleshy onion scale leaf and peel off a thin transparent skin from its inner side with forceps.', 'এখন মঙহাল পিয়াঁজৰ পাত লৈ ইয়াৰ ভিতৰৰ ফালৰ পৰা চিমটাৰে পাতল স্বচ্ছ বাকলি ছিঙি লোৱা।'),
+      N('Put the peel on a clean slide and add a drop of safranin stain. It colours the nucleus.', 'বাকলিডাল পৰিষ্কাৰ শ্লাইডত ৰাখি এটোপাল ছেফ্ৰানিন ৰং দিয়া। ই নিউক্লিয়াছ ৰঙীন কৰে।'),
+      N('Put a drop of glycerine and lower a cover slip slowly so that no air bubble is trapped.', 'এটোপাল গ্লিচাৰিন দি কভাৰ শ্লিপ লাহে লাহে নমাই দিয়া যাতে বায়ুৰ বুৰবুৰণি নাথাকে।'),
+      N('Look through the microscope: first on low power, then on high power.', 'অণুবীক্ষণ যন্ত্ৰেৰে চোৱা: প্ৰথমে কম পাৱাৰত, তাৰ পিছত বেছি পাৱাৰত।'),
+      N('What do you see in each cell?', 'প্ৰতিটো কোষত তুমি কি দেখিছা?')
+    ],
+    act: [N('Peel the onion', 'পিয়াঁজৰ বাকলি ছিঙা'), N('Add the stain', 'ৰং দিয়া'), N('Cover with a cover slip', 'কভাৰ শ্লিপেৰে ঢাকা'), N('Look through the microscope', 'অণুবীক্ষণ যন্ত্ৰেৰে চোৱা'), N('Do it again', 'আকৌ কৰা')],
+    l: { cw: N('cell wall', 'কোষবেৰ'), nu: N('nucleus', 'নিউক্লিয়াছ'), cy: N('cytoplasm', 'কোষপ্ৰৰস') },
+    safe: N('Safety: handle the slide and cover slip gently. Stains can mark skin and clothes.', 'সুৰক্ষা: শ্লাইড আৰু কভাৰ শ্লিপ সাৱধানে ধৰা। ৰঙে ছাল আৰু কাপোৰত দাগ পেলাব পাৰে।'),
+    res: N('Onion peel cells are rectangular and joined like bricks. Each cell has a cell wall, a darker nucleus and cytoplasm. A cell wall is a feature of plant cells, and the stain makes the nucleus easy to see.', 'পিয়াঁজৰ বাকলিৰ কোষবোৰ আয়তাকাৰ আৰু ইটাৰ দৰে লগ লাগি থাকে। প্ৰতিটো কোষত কোষবেৰ, গাঢ় নিউক্লিয়াছ আৰু কোষপ্ৰৰস থাকে। কোষবেৰ উদ্ভিদ কোষৰ বৈশিষ্ট্য, আৰু ৰঙে নিউক্লিয়াছ সহজে দেখুৱায়।')
+  };
+  let step = 0;
+  let cells = '';
+  for (let r = 0; r < 9; r++) for (let c = -1; c < 9; c++) { const x = 105 + c * 42 + (r % 2 ? 21 : 0), y = 50 + r * 24; cells += `<rect x="${x}" y="${y}" width="42" height="24" fill="#f9d6e8" fill-opacity=".55" stroke="#b05a85" stroke-width="2"/><circle cx="${x + 21 + (c * 7) % 5 - 2}" cy="${y + 12}" r="4.6" fill="#a21caf" fill-opacity=".85"/>`; }
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="fv"><circle cx="200" cy="140" r="102"/></clipPath></defs>
+<g id="sc"><g id="on" style="transition:opacity .5s"><circle cx="70" cy="165" r="42" fill="#f3e0c2" stroke="#c9a56a" stroke-width="3"/><path d="M70 123C50 150 50 180 70 207M70 123C90 150 90 180 70 207" fill="none" stroke="#c9a56a" stroke-width="2"/><path d="M62 123L70 100L78 123" fill="#8bc34a"/></g>
+<rect x="125" y="165" width="150" height="26" rx="3" fill="#cfe9ff" fill-opacity=".55" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/>
+<rect id="pe" x="150" y="170" width="100" height="14" rx="2" fill="#f5e6f0" stroke="#b9a" stroke-width="1" style="opacity:0;transition:opacity .6s"/>
+<ellipse id="st" cx="200" cy="177" rx="48" ry="8" fill="#d6336c" fill-opacity=".55" style="opacity:0;transition:opacity .6s"/>
+<rect id="cv" x="160" y="161" width="80" height="12" rx="2" fill="#fff" fill-opacity=".5" stroke="currentColor" stroke-opacity=".6" stroke-width="2" style="opacity:0;transition:opacity .6s,transform .8s;transform:translateY(-30px)"/></g>
+<g id="fd" style="opacity:0;transition:opacity .8s"><circle cx="200" cy="140" r="104" fill="#fff" stroke="currentColor" stroke-opacity=".7" stroke-width="5"/><g clip-path="url(#fv)">${cells}</g>
+<g style="fill:var(--tx);font-size:11px;font-weight:700"><line x1="263" y1="86" x2="296" y2="64" stroke="currentColor"/><text x="298" y="62">${esc(t(TX.l.cw))}</text><line x1="200" y1="110" x2="330" y2="110" stroke="currentColor" stroke-opacity=".001"/>
+<line x1="226" y1="140" x2="296" y2="160" stroke="currentColor"/><text x="298" y="166">${esc(t(TX.l.nu))}</text><line x1="150" y1="164" x2="100" y2="214" stroke="currentColor"/><text x="48" y="226">${esc(t(TX.l.cy))}</text></g>
+<text x="200" y="256" text-anchor="middle" style="fill:var(--mut);font-size:11px">×400</text></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function peel() { $('pe').style.opacity = 1; $('on').style.opacity = .35; step = 1; ui(); }
+  function stain() { $('st').style.opacity = 1; step = 2; ui(); }
+  function cover() { $('cv').style.opacity = 1; $('cv').style.transform = 'translateY(0)'; step = 3; ui(); }
+  function look() { $('act').disabled = true; $('sc').style.transition = 'opacity .6s'; $('sc').style.opacity = 0; $('fd').style.opacity = 1; setTimeout(() => { step = 4; ui(); $('msg').innerHTML = RES; $('act').disabled = false; }, 1000); }
+  function reset() { step = 0; $('fd').style.opacity = 0; $('sc').style.opacity = 1; $('on').style.opacity = 1; $('pe').style.opacity = 0; $('st').style.opacity = 0; $('cv').style.opacity = 0; $('cv').style.transform = 'translateY(-30px)'; ui(); }
+  $('act').onclick = () => [peel, stain, cover, look, reset][step]();
+  ui();
+})();
+</script></body></html>

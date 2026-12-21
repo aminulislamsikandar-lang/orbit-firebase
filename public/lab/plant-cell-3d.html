@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Plant Cell 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="boxes"><div class="box on" id="c1"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const MODE = 'plant';
+  const TX = {
+    title: MODE === 'animal' ? N('Animal Cell 3D', 'প্ৰাণী কোষ 3D') : N('Plant Cell 3D', 'উদ্ভিদ কোষ 3D'),
+    tap: N('Tap a part to highlight it.', 'এটা অংশ টিপি হাইলাইট কৰা।'), fn: N('Function', 'কাম'), where: N('Found in', 'ক’ত পোৱা যায়'),
+    both: N('animal and plant cells', 'প্ৰাণী আৰু উদ্ভিদ কোষ'), plant: N('plant cells only', 'কেৱল উদ্ভিদ কোষ'), animal: N('animal cells (and most others)', 'প্ৰাণী কোষ (আৰু বেছিভাগ আন কোষ)'),
+    leg: N('Colours and sizes are only to help you tell the parts apart.', 'ৰং আৰু আকাৰ কেৱল অংশবোৰ চিনাক্ত কৰিবলৈ।'),
+    o: {
+      mem: [N('Cell membrane', 'কোষ আৱৰণ'), N('The outer covering that controls what enters and leaves the cell. It is selectively permeable.', 'বাহিৰৰ আৱৰণ যিয়ে কোষলৈ সোমোৱা আৰু ওলোৱা পদাৰ্থ নিয়ন্ত্ৰণ কৰে। ই বৰ্জনক্ষম পাৰগম্য।'), 'both'],
+      wall: [N('Cell wall', 'কোষবেৰ'), N('A rigid layer of cellulose outside the membrane. It gives shape and protection and stops the cell from bursting in water.', 'আৱৰণৰ বাহিৰৰ সেলুলোজৰ কঠিন স্তৰ। ই আকৃতি আৰু সুৰক্ষা দিয়ে আৰু পানীত কোষ ফাটি যোৱাৰ পৰা ৰক্ষা কৰে।'), 'plant'],
+      nuc: [N('Nucleus', 'কোষকেন্দ্ৰ'), N('The control centre. It holds the DNA (chromosomes) that carries the instructions of the cell and passes traits to the next generation.', 'নিয়ন্ত্ৰণ কেন্দ্ৰ। ইয়াত DNA (ক্ৰ’ম’জোম) থাকে, যিয়ে কোষৰ নিৰ্দেশ বহন কৰে আৰু বৈশিষ্ট্য পৰৱৰ্তী প্ৰজন্মলৈ পঠায়।'), 'both'],
+      mit: [N('Mitochondria', 'মাইট’কণ্ড্ৰিয়া'), N('The powerhouse of the cell. They release energy from food as ATP during respiration.', 'কোষৰ শক্তিঘৰ। শ্বসনৰ সময়ত খাদ্যৰ পৰা ATP ৰূপত শক্তি মুকলি কৰে।'), 'both'],
+      er: [N('Endoplasmic reticulum (ER)', 'এণ্ড’প্লাজমিক ৰেটিকুলাম (ER)'), N('A network of membranes. Rough ER (with ribosomes) makes proteins; smooth ER makes fats. It is also the transport path of the cell.', 'পটলৰ জালিকা। ৰাইব’জোম থকা অমসৃণ ER য়ে প্ৰ’টিন বনায়; মসৃণ ER য়ে চৰ্বি বনায়। ই কোষৰ পৰিবহণ পথো।'), 'both'],
+      gol: [N('Golgi apparatus', 'গলজী উপকৰণ'), N('Packs, changes and dispatches the substances made in the ER. It also makes lysosomes.', 'ER ত তৈয়াৰ হোৱা পদাৰ্থ পেক কৰে, পৰিবৰ্তন কৰে আৰু প্ৰেৰণ কৰে। ই লাইছ’জোমো বনায়।'), 'both'],
+      lys: [N('Lysosome', 'লাইছ’জোম'), N('The waste-disposal system. Its enzymes digest worn-out parts and foreign material. It is also called a suicide bag.', 'বৰ্জ্য নিষ্কাশন ব্যৱস্থা। ইয়াৰ উৎসেচকে জুৰণি অংশ আৰু বিদেশী পদাৰ্থ হজম কৰে। ইয়াক আত্মঘাতী মোনাও বোলে।'), 'animal'],
+      vac: [N('Large central vacuole', 'ডাঙৰ কেন্দ্ৰীয় ৰিক্ত স্থান'), N('A big sac of cell sap. It stores water, food and wastes and keeps the cell firm (turgid).', 'কোষ ৰসৰ ডাঙৰ থলী। ই পানী, খাদ্য আৰু বৰ্জ্য জমা কৰে আৰু কোষ টান (স্ফীত) ৰাখে।'), 'plant'],
+      chl: [N('Chloroplast', 'ক্ল’ৰ’প্লাষ্ট'), N('A green plastid with chlorophyll. It makes food by photosynthesis using sunlight.', 'ক্ল’ৰ’ফিল থকা সেউজীয়া প্লাষ্টিড। ই সূৰ্যৰ পোহৰ ব্যৱহাৰ কৰি সালোকসংশ্লেষণৰ দ্বাৰা খাদ্য বনায়।'), 'plant']
+    }
+  };
+  const KEYS = MODE === 'animal' ? ['mem', 'nuc', 'mit', 'er', 'gol', 'lys'] : ['wall', 'mem', 'nuc', 'vac', 'chl', 'mit', 'er', 'gol'];
+  let sel = null;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6.6, vh: 4.8, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .45 * Math.sin(now / 3000); T.G.rotation.x = K.low ? 0 : .12 * Math.sin(now / 2300);
+    KEYS.forEach(k => { const g = O[k].grp, s = sel === k ? 1 + .035 * Math.sin(now / 200) : 1; g.scale.setScalar(s); });
+  } });
+  const O = {};
+  const mat = (c, base) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: .45, transparent: true, opacity: base, depthWrite: base > .6 }); m.userData.base = base; return m; };
+  const ell = (r, sx, sy, sz, m, x, y, z) => { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), m); e.scale.set(sx, sy, sz); e.position.set(x, y, z); return e; };
+  const reg = (k, ...mats) => { O[k] = { grp: new THREE.Group(), mats }; T.G.add(O[k].grp); return O[k].grp; };
+  const dots = (g, n, w, d, y, m) => { for (let i = 0; i < n; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(.035, 6, 5), m); s.position.set((Math.random() - .5) * w, y + .06, (Math.random() - .5) * d); g.add(s); } };
+  function build() {
+    const rib = mat(0x0f172a, 1);
+    if (MODE === 'animal') {
+      const m = mat(0x93c5fd, .16); reg('mem', m).add(ell(2.1, 1, 1, 1, m, 0, 0, 0));
+      const mn = mat(0x8b5cf6, .85), mo = mat(0x3b0764, 1); const g = reg('nuc', mn, mo); g.add(ell(.72, 1, 1, 1, mn, -.3, .3, 0)); g.add(ell(.24, 1, 1, 1, mo, -.1, .4, .35));
+      const mm = mat(0xf97316, .95), gm = reg('mit', mm); [[1.25, .95, .3], [-1.3, -.9, .4], [.3, -1.35, -.6], [-1, 1.15, -.6]].forEach((p, i) => { const e = ell(.28, 1.7, .7, .7, mm, p[0], p[1], p[2]); e.rotation.z = i * 1.1; gm.add(e); });
+      const me = mat(0x14b8a6, .9), ge = reg('er', me, rib); for (let i = 0; i < 4; i++) { ge.add(ell(.5, 1.1, .1, .8, me, .85, .25 - i * .24, .1 + i * .05)); dots(ge, 7, .9, .8, .25 - i * .24, rib); } ge.children.forEach((c, i) => { if (c.geometry.parameters.radius < .1) { c.position.x += .85; c.position.z += .1; } });
+      const mg = mat(0xeab308, .95), gg = reg('gol', mg); for (let i = 0; i < 5; i++) gg.add(ell(.5, 1.2, .08, .7, mg, .75, -1 + i * .14, .35));
+      const ml = mat(0xef4444, .95), gl = reg('lys', ml); [[-1.4, 0, .4], [1.5, -.4, -.5], [-.3, -1.3, .8], [.4, 1.5, -.3], [-1.2, .9, -.9]].forEach(p => gl.add(ell(.16, 1, 1, 1, ml, p[0], p[1], p[2])));
+    } else {
+      const mw = mat(0x65a30d, .16), gw = reg('wall', mw); gw.add(new THREE.Mesh(new THREE.BoxGeometry(4.7, 3.5, 2.5), mw)); gw.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.7, 3.5, 2.5)), new THREE.LineBasicMaterial({ color: 0x4d7c0f })));
+      const mm_ = mat(0x93c5fd, .18); reg('mem', mm_).add(new THREE.Mesh(new THREE.BoxGeometry(4.35, 3.15, 2.2), mm_));
+      const mv = mat(0x60a5fa, .4); reg('vac', mv).add(ell(1, 1.6, .95, .75, mv, .25, -.05, 0));
+      const mn = mat(0x8b5cf6, .85), mo = mat(0x3b0764, 1), gn = reg('nuc', mn, mo); gn.add(ell(.46, 1, 1, 1, mn, -1.75, .8, .4)); gn.add(ell(.16, 1, 1, 1, mo, -1.65, .88, .72));
+      const mc = mat(0x22c55e, .95), gc = reg('chl', mc); [[-1.9, -.9, .5], [1.9, .8, .5], [1.8, -1, -.4], [-1.2, -1.2, -.7], [.3, 1.3, .7], [1.2, 1.3, -.3], [-.4, -1.3, .6], [-1.9, .1, -.6], [2, -.1, .6]].forEach((p, i) => { const e = ell(.17, 1.6, .85, .85, mc, p[0], p[1], p[2]); e.rotation.z = i * .7; gc.add(e); });
+      const mi = mat(0xf97316, .95), gi = reg('mit', mi); [[-1.3, -.3, .7], [1.4, .2, -.7], [.5, -1.3, -.5]].forEach((p, i) => { const e = ell(.2, 1.7, .7, .7, mi, p[0], p[1], p[2]); e.rotation.z = i; gi.add(e); });
+      const me = mat(0x14b8a6, .9), ge = reg('er', me, rib); for (let i = 0; i < 3; i++) { ge.add(ell(.4, 1, .08, .7, me, -1.3, .1 - i * .2, -.2)); dots(ge, 6, .7, .7, .1 - i * .2, rib); } ge.children.forEach(c => { if (c.geometry.parameters.radius < .1) { c.position.x -= 1.3; c.position.z -= .2; } });
+      const mg = mat(0xeab308, .95), gg = reg('gol', mg); for (let i = 0; i < 4; i++) gg.add(ell(.4, 1.1, .07, .6, mg, -1.7, -.6 + i * .12, .5));
+    }
+  }
+  function apply() {
+    KEYS.forEach(k => O[k].mats.forEach(m => { const b = m.userData.base; m.opacity = sel === null ? b : sel === k ? Math.min(1, b + .5) : b * .2; m.depthWrite = m.opacity > .6; }));
+    $('chips').innerHTML = K.chips(KEYS.map(k => [k, esc(t(TX.o[k][0]))]), sel, 'o');
+    const c = $('c1');
+    if (sel === null) c.innerHTML = '<b>' + esc(t(TX.title)) + '</b>' + esc(t(TX.tap));
+    else { const d = TX.o[sel]; c.innerHTML = '<b>' + esc(t(d[0])) + '</b>' + esc(t(d[1])) + '<br><i>' + esc(t(TX.where)) + ': ' + esc(t(TX[d[2]])) + '</i>'; }
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { sel = sel === b.dataset.o ? null : b.dataset.o; apply(); } };
+  build(); apply();
+})();
+</script>
+</body></html>

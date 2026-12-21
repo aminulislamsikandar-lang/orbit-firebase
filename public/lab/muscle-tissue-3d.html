@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Muscle Tissue 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Muscle Tissue 3D', 'পেশী কলা 3D'),
+    k: { s: N('Skeletal', 'কংকালীয়'), m: N('Smooth', 'মসৃণ'), c: N('Cardiac', 'হৃদ') },
+    st: { s: N('Striated (striped)', 'ডোৰাযুক্ত'), m: N('Unstriated (no stripes)', 'ডোৰা নথকা'), c: N('Striated (striped)', 'ডোৰাযুক্ত') },
+    vo: { s: N('Voluntary', 'ইচ্ছাধীন'), m: N('Involuntary', 'অনিচ্ছাধীন'), c: N('Involuntary', 'অনিচ্ছাধীন') },
+    cap: N('Press the button to make the fibres contract. They get shorter and fatter.', 'বুটামটো টিপি তন্তুবোৰ সংকুচিত কৰা। সিহঁত চুটি আৰু মোটা হয়।'),
+    wh: N('Where found', 'ক’ত পোৱা যায়'), ft: N('Features', 'বৈশিষ্ট্য'),
+    w: { s: N('Attached to bones: the muscles of the arms and legs. They move the body when we want to.', 'হাড়ত লগা: হাত-ভৰিৰ পেশী। আমি বিচাৰিলে ইহঁতে শৰীৰ লৰায়।'), m: N('Walls of the food pipe, intestine, blood vessels, iris of the eye, ureters and bronchi.', 'অন্ননলী, অন্ত্ৰ, তেজৰ নলী, চকুৰ আইৰিছ, মূত্ৰনলী আৰু বৃংকাইৰ বেৰ।'), c: N('Only in the walls of the heart.', 'কেৱল হৃদপিণ্ডৰ বেৰত।') },
+    f: { s: N('Long, cylindrical, unbranched cells with many nuclei, and light and dark stripes.', 'দীঘল, চোঙাকৃতি, শাখাবিহীন কোষ, বহুতো নিউক্লিয়াছ আৰু পোহৰ-আন্ধাৰ ডোৰাযুক্ত।'), m: N('Spindle-shaped cells with pointed ends, a single nucleus and no stripes. They contract slowly and without tiring.', 'দুয়ো মূৰ চোকা, মাজত ডাঠ, এটা নিউক্লিয়াছ আৰু ডোৰা নথকা কোষ। লাহে লাহে আৰু নিতাল নহৈ সংকুচিত হয়।'), c: N('Cylindrical, branched cells with one nucleus and stripes. They contract and relax rhythmically throughout life without rest.', 'চোঙাকৃতি, শাখাযুক্ত কোষ, এটা নিউক্লিয়াছ আৰু ডোৰাযুক্ত। জীৱনজুৰি বিশ্ৰাম নোলোৱাকৈ ছন্দময়ভাৱে সংকুচিত আৰু শিথিল হয়।') },
+    leg: N('Purple = nuclei. Dark bands on skeletal and cardiac fibres are the stripes. The red discs in cardiac muscle are the intercalated discs.', 'বেঙুনীয়া = নিউক্লিয়াছ। কংকালীয় আৰু হৃদ তন্তুৰ গাঢ় বেণ্ডবোৰ ডোৰা। হৃদ পেশীৰ ৰঙা চাকিবোৰ আন্তঃস্থ চাকি।')
+  };
+  let k = 's', p = 0, fib = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('cap').textContent = t(TX.cap);
+  const T = K.three($('cv'), { vw: 7, vh: 4.4, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 3000); T.G.rotation.x = .2; } });
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 }), RED = mt(0xe11d48), DARK = mt(0x9f1239), NUC = mt(0x7c3aed), SM = mt(0xfb7185), CARD = mt(0xf43f5e), DISC = mt(0xfde047);
+  let grp = null;
+  function fibre(len, r, mat, stripes, nuclei, at) {
+    const g = new THREE.Group(), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 18), mat); c.rotation.z = Math.PI / 2; g.add(c);
+    if (stripes) for (let x = -len / 2 + .2; x < len / 2; x += .28) { const b = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.02, r * 1.02, .1, 18), DARK); b.rotation.z = Math.PI / 2; b.position.x = x; g.add(b); }
+    nuclei.forEach(x => { const n = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), NUC); n.scale.x = 1.8; n.position.set(x, at ? 0 : r * .85, at ? 0 : 0); g.add(n); });
+    return g;
+  }
+  function build() {
+    if (grp) T.G.remove(grp); grp = new THREE.Group(); T.G.add(grp); fib = [];
+    if (k === 's') for (let i = 0; i < 4; i++) { const g = fibre(5, .26, RED, true, [-1.8, -.9, -.2, .7, 1.5, 2.1].map(x => x * .9), false); g.position.y = (i - 1.5) * .62; grp.add(g); fib.push(g); }
+    if (k === 'm') for (let i = 0; i < 12; i++) { const g = new THREE.Group(), c = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), SM); c.scale.set(1.15, .2, .2); g.add(c); const n = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), NUC); n.scale.x = 1.8; g.add(n); g.position.set(((i % 3) - 1) * 1.9 + (Math.floor(i / 3) % 2) * .6 - .3, (Math.floor(i / 3) - 1.5) * .6, 0); grp.add(g); fib.push(g); }
+    if (k === 'c') for (let i = 0; i < 3; i++) {
+      const g = new THREE.Group(), main = fibre(3.8, .24, CARD, true, [0], true); g.add(main);
+      [[1, 1], [-1, -1]].forEach((b, j) => { const br = fibre(1.3, .2, CARD, true, [], true); br.rotation.z = b[1] * .6; br.position.set(b[0] * 1.9 + b[0] * .45, b[1] * .45, 0); g.add(br); });
+      [-1.2, 0.9].forEach(x => { const d = new THREE.Mesh(new THREE.CylinderGeometry(.27, .27, .05, 18), DISC); d.rotation.z = Math.PI / 2; d.position.x = x; g.add(d); });
+      g.position.y = (i - 1) * .95; grp.add(g); fib.push(g);
+    }
+    PL.set(p); ui();
+  }
+  function set(v) { p = v; const c = 1 - .28 * v, th = 1 + .35 * v; fib.forEach(g => g.scale.set(c, th, th)); }
+  const PL = K.player({ button: 'play', dur: 3, set });
+  function ui() {
+    $('chips').innerHTML = K.chips(['s', 'm', 'c'].map(x => [x, esc(t(TX.k[x]))]), k, 'm'); $('eq').textContent = t(TX.st[k]); $('pill').textContent = t(TX.vo[k]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.wh)) + '</b>' + esc(t(TX.w[k])); $('c2').innerHTML = '<b>' + esc(t(TX.ft)) + '</b>' + esc(t(TX.f[k]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { PL.stop(); k = b.dataset.m; p = 0; build(); PL.set(0); PL.label(); } };
+  build(); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

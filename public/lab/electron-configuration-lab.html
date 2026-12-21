@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Electron configuration</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Filling the electron shells', 'Virtual Lab: ইলেক্ট্ৰন কক্ষ পূৰণ'),
+    names: [N('Pick', 'বাছনি'), N('K shell', 'K কক্ষ'), N('L shell', 'L কক্ষ'), N('M and N', 'M আৰু N')],
+    msg: [
+      N('Pick an element. Its atom has as many electrons as its atomic number. Electrons fill the shells from the inside out.', 'এটা মৌল বাছি লোৱা। ইয়াৰ পৰমাণুত পাৰমাণৱিক সংখ্যাৰ সমান ইলেক্ট্ৰন থাকে। ইলেক্ট্ৰনবোৰ ভিতৰৰ পৰা বাহিৰলৈ কক্ষ পূৰ্ণ কৰে।'),
+      N('The first shell K takes at most 2 electrons.', 'প্ৰথম কক্ষ K ত সৰ্বাধিক ২টা ইলেক্ট্ৰন থাকে।'),
+      N('The second shell L takes at most 8 electrons.', 'দ্বিতীয় কক্ষ L ত সৰ্বাধিক ৮টা ইলেক্ট্ৰন থাকে।'),
+      N('Put the remaining electrons in M (up to 8 for these elements), then N.', 'বাকী ইলেক্ট্ৰনবোৰ M ত (এই মৌলবোৰৰ বাবে সৰ্বাধিক ৮), তাৰ পিছত N ত ৰাখা।')
+    ],
+    act: [N('Fill the K shell', 'K কক্ষ পূৰ্ণ কৰা'), N('Fill the L shell', 'L কক্ষ পূৰ্ণ কৰা'), N('Fill M and N', 'M আৰু N পূৰ্ণ কৰা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    cfg: N('Electron configuration', 'ইলেক্ট্ৰন বিন্যাস'), val: N('Valency', 'যোজ্যতা'), ox: N('outer shell', 'বাহিৰৰ কক্ষ'), full: N('full outer shell', 'পূৰ্ণ বাহিৰৰ কক্ষ'),
+    safe: N('Rule: K ≤ 2, L ≤ 8, M ≤ 18 (but for the first 20 elements the outer shell holds at most 8).', 'নিয়ম: K ≤ ২, L ≤ ৮, M ≤ ১৮ (কিন্তু প্ৰথম ২০টা মৌলৰ বাবে বাহিৰৰ কক্ষত সৰ্বাধিক ৮)।')
+  };
+  const EL = { 3: 'Li', 6: 'C', 8: 'O', 10: 'Ne', 11: 'Na', 17: 'Cl', 18: 'Ar', 20: 'Ca' };
+  const CAP = [2, 8, 8, 8], R = [34, 62, 90, 118], CX = 200, CY = 146;
+  let step = 0, z = 11;
+  const shells = n => { const s = [0, 0, 0, 0]; let r = n; CAP.forEach((m, i) => { s[i] = Math.min(m, r); r -= s[i]; }); return s; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  function draw() {
+    const sh = shells(z), shown = step === 0 ? [0, 0, 0, 0] : [step >= 1 ? sh[0] : 0, step >= 2 ? sh[1] : 0, step >= 3 ? sh[2] : 0, step >= 3 ? sh[3] : 0];
+    let s = '';
+    R.forEach((r, i) => { if (sh[i] > 0 || i < 2) s += `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="var(--ln)" stroke-width="1.6"/><text x="${CX + r * .72}" y="${CY - r * .72 - 2}" style="fill:var(--mut);font-size:10px">${'KLMN'[i]}</text>`; });
+    s += `<circle cx="${CX}" cy="${CY}" r="16" fill="#ef4444"/><text x="${CX}" y="${CY + 4}" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700">+${z}</text>`;
+    shown.forEach((c, i) => { for (let j = 0; j < c; j++) { const a = j * 2 * Math.PI / c - Math.PI / 2 + i * .3; s += `<circle cx="${CX + R[i] * Math.cos(a)}" cy="${CY + R[i] * Math.sin(a)}" r="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2"/>`; } });
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    const sh = shells(z), cfg = sh.filter(x => x).join(', '), o = sh.filter(x => x).pop(), full = z === 2 || o === 8, v = full ? 0 : o <= 4 ? o : 8 - o;
+    $('chips').innerHTML = K.chips(Object.keys(EL).map(x => [x, esc(EL[x] + ' (' + x + ')')]), z, 'z');
+    K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw();
+    if (step === 3) $('msg').innerHTML = '<b>' + esc(t(TX.cfg)) + ': ' + cfg + '</b> · ' + esc(t(TX.val)) + ' = ' + v + (full ? ' (' + esc(t(TX.full)) + ')' : '') + ' · ' + esc(t(TX.ox)) + ': ' + o;
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-z]'); if (b) { z = +b.dataset.z; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

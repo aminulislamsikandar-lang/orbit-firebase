@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Classification Hierarchy 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="org"></div><div class="chips" id="lev"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const LV = [N('Kingdom', 'ৰাজ্য'), N('Phylum / Division', 'পৰ্ব / বিভাগ'), N('Class', 'শ্ৰেণী'), N('Order', 'বৰ্গ'), N('Family', 'গোত্ৰ'), N('Genus', 'গণ'), N('Species', 'প্ৰজাতি')];
+  const ORG = {
+    h: [N('Human', 'মানুহ'), ['Animalia', 'Chordata', 'Mammalia', 'Primates', 'Hominidae', 'Homo', 'sapiens']],
+    t: [N('Tiger', 'বাঘ'), ['Animalia', 'Chordata', 'Mammalia', 'Carnivora', 'Felidae', 'Panthera', 'tigris']],
+    m: [N('Mango', 'আম'), ['Plantae', 'Angiospermae', 'Dicotyledonae', 'Sapindales', 'Anacardiaceae', 'Mangifera', 'indica']]
+  };
+  const TX = {
+    title: N('Classification Hierarchy 3D', 'শ্ৰেণীবিভাজনৰ ক্ৰম 3D'),
+    lvl: N('Level', 'স্তৰ'),
+    d: [
+      N('The biggest group. It holds organisms with basic features in common, such as the type of cell and how they get food.', 'আটাইতকৈ ডাঙৰ গোট। ইয়াত কোষৰ ধৰণ আৰু খাদ্য পোৱাৰ উপায়ৰ দৰে মূল বৈশিষ্ট্য একে থকা জীৱ থাকে।'),
+      N('Splits a kingdom into groups with a common body plan. In plants this level is called a division.', 'এটা ৰাজ্যক একে শৰীৰৰ গঠন থকা গোটলৈ ভাগ কৰে। উদ্ভিদত ইয়াক বিভাগ বোলা হয়।'),
+      N('Organisms of a phylum that share more features.', 'এটা পৰ্বৰ অধিক বৈশিষ্ট্য একে থকা জীৱ।'),
+      N('A smaller group inside a class, with still more features in common.', 'এটা শ্ৰেণীৰ ভিতৰৰ সৰু গোট, য’ত আৰু বেছি বৈশিষ্ট্য একে।'),
+      N('Organisms in a family are closely related. For example, the cat family has lions, tigers and house cats.', 'এটা গোত্ৰৰ জীৱবোৰ ওচৰ সম্পৰ্কীয়। যেনে বিৰালৰ গোত্ৰত সিংহ, বাঘ আৰু ঘৰুৱা বিৰাল আছে।'),
+      N('A group of very closely related species, such as Panthera: tiger, lion, leopard.', 'অতি ওচৰ সম্পৰ্কীয় প্ৰজাতিৰ গোট, যেনে Panthera: বাঘ, সিংহ, ডক্ৰা।'),
+      N('The basic unit of classification: organisms that can breed together and have fertile young.', 'শ্ৰেণীবিভাজনৰ মূল একক: একেলগে প্ৰজনন কৰি উৰ্বৰ সন্তান জন্মোৱা জীৱ।')
+    ],
+    h1: N('Going down the ladder', 'ক্ৰমত তললৈ যোৱা'), h2: N('Scientific name', 'বৈজ্ঞানিক নাম'),
+    b1: N('Each step down has fewer kinds of organisms, and they are more and more alike. A species is the end of the ladder.', 'প্ৰতিটো তলৰ স্তৰত জীৱৰ বিধ কম আৰু সিহঁত ক্ৰমান্বয়ে বেছি একে। প্ৰজাতিয়েই ক্ৰমৰ শেষ।'),
+    b2: N('The genus and the species together give the scientific name, for example', 'গণ আৰু প্ৰজাতিয়ে মিলি বৈজ্ঞানিক নাম দিয়ে, যেনে'),
+    leg: N('Each ball is one kind of organism in that group. Orange = the organism you picked.', 'প্ৰতিটো বল সেই গোটৰ এবিধ জীৱ। কমলা = তুমি বাছি লোৱা জীৱ।')
+  };
+  const WID = [2.4, 2.05, 1.7, 1.4, 1.1, .8, .5], CNT = [64, 46, 32, 22, 14, 7, 3];
+  let org = 'h', lev = 0, S = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6.2, vh: 5.4, frame(now) { T.G.rotation.y = K.low ? 0 : .6 * Math.sin(now / 3500); } });
+  T.G.rotation.x = .5;
+  const slabs = [], dots = [];
+  WID.forEach((r, i) => {
+    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.58 - i * .07, .55, .6), transparent: true, opacity: .35, depthWrite: false });
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .36, 36), m); s.position.y = 1.5 - i * .52; T.G.add(s); slabs.push(s);
+    const gm = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: .5 }), og = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x7c2d00 }), g = new THREE.SphereGeometry(.07, 8, 6), arr = [];
+    for (let k = 0; k < CNT[i]; k++) { const a = k * 2.399, rr = (r - .15) * Math.sqrt((k + .5) / CNT[i]), d = new THREE.Mesh(g, k === 0 ? og : gm); d.position.set(rr * Math.cos(a), s.position.y, rr * Math.sin(a)); d.scale.setScalar(k === 0 ? 1.8 : 1); T.G.add(d); arr.push(d); }
+    dots.push(arr);
+  });
+  function apply() {
+    slabs.forEach((s, i) => { s.material.opacity = i === lev ? .75 : .22; });
+    dots.forEach((a, i) => a.forEach(d => { d.material.transparent = true; }));
+    const O = ORG[org];
+    $('org').innerHTML = K.chips(Object.keys(ORG).map(k => [k, esc(t(ORG[k][0]))]), org, 'o'); $('lev').innerHTML = K.chips(LV.map((l, i) => [i, esc(t(l))]), lev, 'l');
+    $('eq').textContent = t(LV[lev]) + ': ' + O[1][lev]; $('pill').textContent = t(TX.lvl) + ' ' + (lev + 1) + ' / 7';
+    $('cap').textContent = t(TX.d[lev]); $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1));
+    $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2)) + ' <i>' + O[1][5] + ' ' + O[1][6] + '</i>';
+  }
+  $('org').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { org = b.dataset.o; apply(); } };
+  $('lev').onclick = e => { const b = e.target.closest && e.target.closest('[data-l]'); if (b) { lev = +b.dataset.l; apply(); } };
+  apply();
+})();
+</script>
+</body></html>

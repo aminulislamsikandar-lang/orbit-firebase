@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prokaryotic vs Eukaryotic Cell 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Prokaryotic vs Eukaryotic Cell 3D', 'প্ৰ’কেৰিঅ’টিক আৰু ইউকেৰিঅ’টিক কোষ 3D'),
+    m: { p: N('Prokaryotic', 'প্ৰ’কেৰিঅ’টিক'), e: N('Eukaryotic', 'ইউকেৰিঅ’টিক'), b: N('Compare both', 'দুয়োটা তুলনা কৰা') },
+    pill: { p: N('No true nucleus: a nucleoid', 'প্ৰকৃত নিউক্লিয়াছ নাই: নিউক্লিঅইড'), e: N('True nucleus with a membrane', 'পটলযুক্ত প্ৰকৃত নিউক্লিয়াছ'), b: N('Bacterium drawn smaller, to show the size difference', 'আকাৰৰ পাৰ্থক্য দেখুৱাবলৈ বেক্টেৰিয়া সৰুকৈ অংকন') },
+    sz: { p: N('1 – 10 µm', '১ – ১০ µm'), e: N('10 – 100 µm', '১০ – ১০০ µm'), b: N('1 – 10 µm vs 10 – 100 µm', '১ – ১০ µm বনাম ১০ – ১০০ µm') },
+    cap: {
+      p: N('A bacterium. Its DNA lies free in the cytoplasm as a nucleoid. It has no nuclear membrane and no membrane-bound organelles, only ribosomes.', 'এটা বেক্টেৰিয়া। ইয়াৰ DNA কোষপ্ৰৰসত নিউক্লিঅইড হিচাপে মুক্তভাৱে থাকে। নিউক্লীয় পটল বা পটলযুক্ত অংগাণু নাই, কেৱল ৰাইব’জোম আছে।'),
+      e: N('A eukaryotic cell. The DNA is inside a nucleus with a nuclear membrane, and there are membrane-bound organelles such as mitochondria, ER and Golgi.', 'এটা ইউকেৰিঅ’টিক কোষ। DNA নিউক্লীয় পটলযুক্ত নিউক্লিয়াছৰ ভিতৰত থাকে আৰু মাইট’কণ্ড্ৰিয়া, ER, গলজীৰ দৰে পটলযুক্ত অংগাণু আছে।'),
+      b: N('Side by side: the eukaryotic cell is much bigger and has a true nucleus and organelles; the prokaryote is tiny and simple.', 'ওচৰা-ওচৰিকৈ: ইউকেৰিঅ’টিক কোষ বহুত ডাঙৰ আৰু ইয়াত প্ৰকৃত নিউক্লিয়াছ আৰু অংগাণু আছে; প্ৰ’কেৰিঅ’ট সৰু আৰু সৰল।')
+    },
+    h1: N('Prokaryotic cell', 'প্ৰ’কেৰিঅ’টিক কোষ'), h2: N('Eukaryotic cell', 'ইউকেৰিঅ’টিক কোষ'),
+    b1: N('No nuclear membrane, no organelles with membranes. Examples: bacteria, blue-green algae.', 'নিউক্লীয় পটল নাই, পটলযুক্ত অংগাণু নাই। উদাহৰণ: বেক্টেৰিয়া, নীলা-সেউজীয়া শেলুৱৈ।'),
+    b2: N('True nucleus and membrane-bound organelles. Examples: plants, animals, fungi.', 'প্ৰকৃত নিউক্লিয়াছ আৰু পটলযুক্ত অংগাণু। উদাহৰণ: উদ্ভিদ, প্ৰাণী, ফাংগাছ।'),
+    leg: N('Purple = DNA. Orange = mitochondria. Dark dots = ribosomes.', 'বেঙুনীয়া = DNA। কমলা = মাইট’কণ্ড্ৰিয়া। ক’লা বিন্দু = ৰাইব’জোম।')
+  };
+  let mode = 'p';
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 4.4, frame(now) {
+    const a = K.low ? 0 : .4 * Math.sin(now / 2800); gP.rotation.y = a; gE.rotation.y = a; gP.rotation.z = .15 * Math.sin(now / 2000);
+  } });
+  const mt = (c, o, dw) => new THREE.MeshStandardMaterial({ color: c, roughness: .45, transparent: o < 1, opacity: o, depthWrite: dw !== false && o > .6 });
+  const sph = (r, m, x, y, z, sx, sy, sz) => { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), m); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); return e; };
+  const gP = new THREE.Group(), gE = new THREE.Group(); T.G.add(gP); T.G.add(gE);
+  // bacterium: rod = cylinder + two caps
+  const rod = (r, h, m) => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20, 1, true), m); c.rotation.z = Math.PI / 2; g.add(c); g.add(sph(r, m, -h / 2, 0, 0)); g.add(sph(r, m, h / 2, 0, 0)); return g; };
+  gP.add(rod(.95, 1.9, mt(0x16a34a, .22, false))); gP.add(rod(.85, 1.9, mt(0x93c5fd, .3, false)));
+  const nk = new THREE.Mesh(new THREE.TorusKnotGeometry(.3, .07, 72, 8, 2, 3), mt(0x8b5cf6, 1)); nk.position.set(-.1, 0, 0); gP.add(nk);
+  const pl = new THREE.Mesh(new THREE.TorusGeometry(.14, .035, 8, 24), mt(0x8b5cf6, 1)); pl.position.set(.8, .35, .2); gP.add(pl);
+  const rm = mt(0x0f172a, 1); for (let i = 0; i < 40; i++) gP.add(sph(.035, rm, (Math.random() - .5) * 2.6, (Math.random() - .5) * 1.3, (Math.random() - .5) * 1.3));
+  const fl = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 1, 2, 3, 4, 5].map(i => new THREE.Vector3(1.9 + i * .32, Math.sin(i * 1.6) * .22, 0))), 40, .035, 6), mt(0x15803d, 1)); gP.add(fl);
+  // eukaryotic cell
+  gE.add(sph(1.5, mt(0x93c5fd, .2, false), 0, 0, 0));
+  gE.add(sph(.55, mt(0x8b5cf6, .85), -.2, .2, 0)); gE.add(sph(.2, mt(0x3b0764, 1), -.1, .3, .38));
+  const mm = mt(0xf97316, .95); [[.9, .7, .3], [-.9, -.8, .4], [.5, -1, -.4]].forEach((p, i) => { const e = sph(.22, mm, p[0], p[1], p[2], 1.7, .7, .7); e.rotation.z = i; gE.add(e); });
+  const me = mt(0x14b8a6, .9); for (let i = 0; i < 3; i++) gE.add(sph(.4, me, .6, .1 - i * .2, 0, 1, .09, .7));
+  const mg = mt(0xeab308, .95); for (let i = 0; i < 4; i++) gE.add(sph(.4, mg, -.8, -.7 + i * .11, .3, 1, .07, .6));
+  for (let i = 0; i < 25; i++) { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1), r = 1.1 + Math.random() * .25; gE.add(sph(.035, rm, r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a))); }
+  function ui() {
+    gP.visible = mode !== 'e'; gE.visible = mode !== 'p';
+    if (mode === 'p') { gP.position.set(-.8, 0, 0); gP.scale.setScalar(1); }
+    else if (mode === 'e') { gE.position.set(0, 0, 0); gE.scale.setScalar(1.15); }
+    else { gP.position.set(-3, -.6, 0); gP.scale.setScalar(.45); gE.position.set(1.2, 0, 0); gE.scale.setScalar(1.05); }
+    $('chips').innerHTML = K.chips(['p', 'e', 'b'].map(x => [x, esc(t(TX.m[x]))]), mode, 'm');
+    $('eq').textContent = t(TX.sz[mode]); $('pill').textContent = t(TX.pill[mode]); $('cap').textContent = t(TX.cap[mode]);
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

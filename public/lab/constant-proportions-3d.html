@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Constant Proportions 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div><input class="ph" id="sl" type="range" min="1" max="12" step="1" value="3"></div>
+<p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Law of Constant Proportions 3D', 'নিৰ্দিষ্ট অনুপাতৰ সূত্ৰ 3D'),
+    sub: { w: N('Water (H₂O)', 'পানী (H₂O)'), c: N('Carbon dioxide (CO₂)', 'কাৰ্বন ডাই অক্সাইড (CO₂)'), a: N('Ammonia (NH₃)', 'এম’নিয়া (NH₃)') },
+    n: N('molecules', 'অণু'), ratio: N('Ratio by mass', 'ভৰৰ অনুপাত'), aria: N('Number of molecules', 'অণুৰ সংখ্যা'),
+    cap: N('Drag the slider to change the amount. The masses change, but the ratio stays the same.', 'পৰিমাণ সলাবলৈ স্লাইডাৰ টানা। ভৰ সলনি হয়, কিন্তু অনুপাত একে থাকে।'),
+    h1: N('Law of constant proportions', 'নিৰ্দিষ্ট অনুপাতৰ সূত্ৰ'),
+    b1: N('In a chemical substance the elements are always present in a definite proportion by mass, whatever its source or amount.', 'এটা ৰাসায়নিক পদাৰ্থত মৌলবোৰ ইয়াৰ উৎস বা পৰিমাণ যিয়েই নহওক, ভৰ অনুসৰি সদায় নিৰ্দিষ্ট অনুপাতত থাকে।'),
+    leg: N('Atomic masses: H = 1 u, C = 12 u, N = 14 u, O = 16 u.', 'পাৰমাণৱিক ভৰ: H = ১ u, C = ১২ u, N = ১৪ u, O = ১৬ u।')
+  };
+  const EL = { H: [0xe5e7eb, .19, 1], O: [0xef4444, .27, 16], C: [0x475569, .27, 12], N: [0x3b82f6, .27, 14] };
+  const MOL = {
+    w: { f: [['O', 0, 0, 0], ['H', -.4, -.3, 0], ['H', .4, -.3, 0]], k: ['H', 'O'], cnt: [2, 1] },
+    c: { f: [['C', 0, 0, 0], ['O', -.62, 0, 0], ['O', .62, 0, 0]], k: ['C', 'O'], cnt: [1, 2] },
+    a: { f: [['N', 0, .1, 0], ['H', -.42, -.3, 0], ['H', .42, -.3, 0], ['H', 0, -.3, .42]], k: ['N', 'H'], cnt: [1, 3] }
+  };
+  let sub = 'w', n = 3, grp = null;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('cap').textContent = t(TX.cap); $('sl').setAttribute('aria-label', t(TX.aria));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1));
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.5, frame(now) {
+    T.G.rotation.y = K.low ? 0 : .25 * Math.sin(now / 1900);
+    if (grp) grp.children.forEach((m, i) => { m.rotation.y = now / 1200 + i; m.rotation.z = .25 * Math.sin(now / 900 + i); });
+  } });
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  function build() {
+    if (grp) T.G.remove(grp); grp = new THREE.Group(); T.G.add(grp);
+    for (let i = 0; i < n; i++) {
+      const g = new THREE.Group();
+      MOL[sub].f.forEach(a => { const e = EL[a[0]], m = new THREE.Mesh(new THREE.SphereGeometry(e[1], 14, 10), new THREE.MeshStandardMaterial({ color: e[0], roughness: .35 })); m.position.set(a[1], a[2], a[3]); g.add(m); });
+      g.position.set((i % 6 - 2.5) * 1.15, (Math.floor(i / 6) - .5) * 1.6, 0); grp.add(g);
+    }
+    ui();
+  }
+  function ui() {
+    const d = MOL[sub], ma = EL[d.k[0]][2] * d.cnt[0] * n, mb = EL[d.k[1]][2] * d.cnt[1] * n, g = gcd(ma, mb);
+    $('chips').innerHTML = K.chips(['w', 'c', 'a'].map(k => [k, esc(t(TX.sub[k]))]), sub, 's');
+    $('eq').textContent = n + ' ' + t(TX.n) + ' · ' + d.k[0] + ': ' + ma + ' u · ' + d.k[1] + ': ' + mb + ' u';
+    $('pill').textContent = t(TX.ratio) + ' ' + d.k[0] + ' : ' + d.k[1] + ' = ' + ma / g + ' : ' + mb / g;
+  }
+  $('sl').oninput = () => { n = +$('sl').value; build(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-s]'); if (b) { sub = b.dataset.s; build(); } };
+  build();
+})();
+</script>
+</body></html>

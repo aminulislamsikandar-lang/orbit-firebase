@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Plasma Membrane 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Plasma Membrane 3D', 'প্লাজমা আৱৰণ 3D'),
+    m: { o: N('Oxygen / CO₂', 'অক্সিজেন / CO₂'), w: N('Water', 'পানী'), g: N('Glucose', 'গ্লুকোজ'), b: N('Large protein', 'ডাঙৰ প্ৰ’টিন') },
+    cap: {
+      o: N('Small molecules like oxygen and carbon dioxide slip straight between the lipids by diffusion.', 'অক্সিজেন আৰু কাৰ্বন ডাই অক্সাইডৰ দৰে সৰু অণুবোৰ ব্যাপনৰ দ্বাৰা লিপিডৰ মাজেদি পোনে পাৰ হয়।'),
+      w: N('Water crosses the membrane by osmosis, moving from where it is more concentrated to where it is less.', 'পানী আসৃতিৰ দ্বাৰা আৱৰণ পাৰ হয়, বেছি ঘনত্বৰ পৰা কম ঘনত্বলৈ যায়।'),
+      g: N('Glucose is too big to pass between the lipids. It can only cross through the protein channels.', 'গ্লুকোজ লিপিডৰ মাজেদি যাবলৈ বেছি ডাঙৰ। ই কেৱল প্ৰ’টিন নলীৰ মাজেদিহে পাৰ হ’ব পাৰে।'),
+      b: N('Large molecules cannot cross at all, so they bounce back. The membrane lets some things in and keeps others out.', 'ডাঙৰ অণু একেবাৰেই পাৰ হ’ব নোৱাৰে, গতিকে উভতি যায়। আৱৰণে কিছুমান সোমাবলৈ দিয়ে আৰু কিছুমান বাহিৰতে ৰাখে।')
+    },
+    cr: N('Crossed', 'পাৰ হ’ল'), bk: N('Bounced back', 'উভতি গ’ল'),
+    h1: N('Structure', 'গঠন'), h2: N('Selective permeability', 'বৰ্জনক্ষম পাৰগম্যতা'),
+    b1: N('A double layer of lipids (heads out, tails in) with proteins set in it. This is the fluid mosaic model.', 'লিপিডৰ দ্বিস্তৰ (মূৰ বাহিৰলৈ, নেজ ভিতৰলৈ) আৰু ইয়াত বহা প্ৰ’টিন। ইয়াকে তৰল মোজাইক আৰ্হি বোলে।'),
+    b2: N('It allows some substances to pass and stops others, using diffusion, osmosis and protein channels.', 'ই ব্যাপন, আসৃতি আৰু প্ৰ’টিন নলীৰ সহায়ত কিছুমান পদাৰ্থ পাৰ হ’বলৈ দিয়ে আৰু কিছুমানক বাধা দিয়ে।'),
+    leg: N('Top = outside the cell, bottom = inside. Yellow = lipid heads, purple = protein channels.', 'ওপৰ = কোষৰ বাহিৰ, তল = ভিতৰ। হালধীয়া = লিপিডৰ মূৰ, বেঙুনীয়া = প্ৰ’টিন নলী।')
+  };
+  const CFG = { o: { r: .07, c: 0xef4444, sp: 1.4 }, w: { r: .085, c: 0x3b82f6, sp: 1.1 }, g: { r: .13, c: 0xf97316, sp: .9 }, b: { r: .24, c: 0x9ca3af, sp: .6 } };
+  const PR = [[-.9, .3], [1.2, -.4]];
+  let k = 'o', cr = 0, bk = 0, P = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 4.6, frame(now, dt) { T.G.rotation.y = K.low ? 0 : .25 * Math.sin(now / 3000); tick(dt); } });
+  T.G.rotation.x = .35;
+  const NX = 12, NZ = 5, heads = new THREE.InstancedMesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshStandardMaterial({ color: 0xfbbf24 }), NX * NZ * 2);
+  const tails = new THREE.InstancedMesh(new THREE.CylinderGeometry(.025, .025, .4, 6), new THREE.MeshStandardMaterial({ color: 0xfde68a }), NX * NZ * 4);
+  const M = new THREE.Matrix4(); let hi = 0, ti = 0;
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) for (const s of [1, -1]) {
+    const x = (i - (NX - 1) / 2) * .34, z = (j - (NZ - 1) / 2) * .34;
+    M.makeTranslation(x, s * .42, z); heads.setMatrixAt(hi++, M);
+    for (const dx of [-.05, .05]) { M.makeTranslation(x + dx, s * .21, z); tails.setMatrixAt(ti++, M); }
+  }
+  T.G.add(heads); T.G.add(tails);
+  const pm = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, transparent: true, opacity: .8, side: THREE.DoubleSide });
+  PR.forEach(p => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 1.15, 16, 1, true), pm); c.position.set(p[0], 0, p[1]); T.G.add(c); });
+  function spawn(m) { const c = CFG[k]; m.position.set((Math.random() - .5) * 3.8, 1.5 + Math.random() * 1.2, (Math.random() - .5) * 1.4); m.userData.v = [0, -c.sp, 0]; m.userData.st = 0; }
+  function build() {
+    P.forEach(m => T.G.remove(m)); P = []; const c = CFG[k], g = new THREE.SphereGeometry(c.r, 10, 8), ma = new THREE.MeshStandardMaterial({ color: c.c, roughness: .4 });
+    for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(g, ma); spawn(m); m.position.y += i * .08; T.G.add(m); P.push(m); }
+    cr = bk = 0; ui();
+  }
+  function tick(dt) {
+    const c = CFG[k];
+    P.forEach(m => {
+      const p = m.position, v = m.userData.v; let slow = 1;
+      v[0] += (Math.random() - .5) * 2.4 * dt; v[2] += (Math.random() - .5) * 2.4 * dt; v[0] *= .99; v[2] *= .99;
+      if (k === 'g' && m.userData.st === 0 && p.y > .5 && p.y < 1.8) {   // glucose is drawn towards the nearest protein channel
+        let q = PR[0], bd = 9; PR.forEach(c => { const d = Math.hypot(p.x - c[0], p.z - c[1]); if (d < bd) { bd = d; q = c; } });
+        p.x += (q[0] - p.x) * dt * 1.4; p.z += (q[1] - p.z) * dt * 1.4;
+      }
+      const inM = Math.abs(p.y) < .62;
+      if (inM && m.userData.st === 0) {   // arriving at the membrane from outside
+        const nearPr = PR.some(q => Math.hypot(p.x - q[0], p.z - q[1]) < .26);
+        const pass = k === 'o' || k === 'w' || (k === 'g' && nearPr);
+        if (!pass && p.y > 0 && v[1] < 0) { v[1] = Math.abs(v[1]); p.y = .64; bk++; ui(); }
+        else if (pass) { m.userData.st = 1; }
+      }
+      if (m.userData.st === 1) { slow = k === 'w' ? .5 : .7; if (p.y < -.7) { m.userData.st = 2; cr++; ui(); } }
+      if (k === 'g' && m.userData.st === 1) { PR.forEach(q => { const d = Math.hypot(p.x - q[0], p.z - q[1]); if (d < .4 && d > .01) { p.x += (q[0] - p.x) * dt * 3; p.z += (q[1] - p.z) * dt * 3; } }); }
+      p.x += v[0] * dt; p.y += v[1] * dt * slow; p.z += v[2] * dt;
+      if (Math.abs(p.x) > 2.1) v[0] *= -1; if (Math.abs(p.z) > .75) v[2] *= -1;
+      if (p.y > 2.8) v[1] = -Math.abs(v[1]);
+      if (p.y < -2.1) spawn(m);
+    });
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(['o', 'w', 'g', 'b'].map(x => [x, esc(t(TX.m[x]))]), k, 'm');
+    $('eq').textContent = t(TX.cr) + ': ' + cr; $('pill').textContent = t(TX.bk) + ': ' + bk; $('cap').textContent = t(TX.cap[k]);
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { k = b.dataset.m; build(); } };
+  build();
+})();
+</script>
+</body></html>

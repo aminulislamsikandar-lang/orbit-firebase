@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Tissue detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  // key: [name, kind, clue]
+  const D = {
+    mer: [N('Meristematic tissue', 'ভাজক কলা'), 'p', N('Its cells divide actively at growing tips. They have thin walls, dense cytoplasm and no vacuole.', 'ইয়াৰ কোষবোৰ বাঢ়ি থকা আগত সক্ৰিয়ভাৱে বিভাজিত হয়। পাতল বেৰ, ঘন কোষপ্ৰৰস আৰু ৰিক্ত স্থান নাই।')],
+    par: [N('Parenchyma', 'প্যাৰেনকাইমা'), 'p', N('Living, loosely packed, thin-walled cells that store food and fill soft parts.', 'জীৱিত, শিথিলভাৱে থকা, পাতল বেৰৰ কোষ, যিয়ে খাদ্য জমা কৰে আৰু কোমল অংশ ভৰাই ৰাখে।')],
+    col: [N('Collenchyma', 'কলেনকাইমা'), 'p', N('Living cells with extra-thick corners. They give flexibility and support, for example in leaf stalks.', 'অতিৰিক্ত ডাঠ কোণযুক্ত জীৱিত কোষ। ই নমনীয়তা আৰু সমৰ্থন দিয়ে, যেনে পাতৰ বোঁটাত।')],
+    scl: [N('Sclerenchyma', 'স্ক্লেৰেনকাইমা'), 'p', N('Dead cells with thick walls hardened by lignin. They make the plant hard, as in the husk of a coconut.', 'লিগনিনেৰে কঠিন হোৱা ডাঠ বেৰযুক্ত মৃত কোষ। ই উদ্ভিদক কঠিন কৰে, যেনে নাৰিকলৰ খোলা।')],
+    xyl: [N('Xylem', 'জাইলেম'), 'p', N('A complex tissue of tracheids and vessels that carries water and minerals up from the roots.', 'ট্ৰেকিড আৰু ভেছেলৰ জটিল কলা, যিয়ে শিপাৰ পৰা পানী আৰু খনিজ লৱণ ওপৰলৈ কঢ়িয়ায়।')],
+    phl: [N('Phloem', 'ফ্ল’য়েম'), 'p', N('A complex tissue with sieve tubes and companion cells that carries food from the leaves.', 'চালনী নলী আৰু সঙ্গী কোষযুক্ত জটিল কলা, যিয়ে পাতৰ পৰা খাদ্য কঢ়িয়ায়।')],
+    epi: [N('Epithelial tissue', 'আচ্ছাদক কলা'), 'a', N('Forms the covering or lining of organs and the skin. Its cells are packed tightly with almost no space between them.', 'অংগ আৰু ছালৰ আৱৰণ বা আস্তৰণ গঠন কৰে। ইয়াৰ কোষবোৰ প্ৰায় ফাঁক নোহোৱাকৈ ঠেকাঠেকিকৈ থাকে।')],
+    blo: [N('Blood', 'তেজ'), 'a', N('A fluid connective tissue made of plasma, red cells, white cells and platelets.', 'প্লাজমা, ৰঙা কোষ, বগা কোষ আৰু প্লেটলেটেৰে গঠিত তৰল সংযোজক কলা।')],
+    bon: [N('Bone', 'হাড়'), 'a', N('A hard connective tissue with a matrix rich in calcium and phosphorus. It forms the framework of the body.', 'কেলছিয়াম আৰু ফছফৰাছেৰে চহকী ম্যাট্ৰিক্সযুক্ত কঠিন সংযোজক কলা। ই শৰীৰৰ কাঠামো গঠন কৰে।')],
+    car: [N('Cartilage', 'কাৰ্টিলেজ'), 'a', N('A connective tissue with widely spaced cells and a solid matrix. It smooths bone surfaces at joints and is found in the nose, ear and windpipe.', 'ফাঁক ফাঁককৈ থকা কোষ আৰু শক্ত ম্যাট্ৰিক্সযুক্ত সংযোজক কলা। ই গাঁঠিত হাড়ৰ পৃষ্ঠ মসৃণ কৰে আৰু নাক, কাণ আৰু শ্বাসনলীত থাকে।')],
+    adi: [N('Adipose tissue', 'চৰ্বিযুক্ত কলা'), 'a', N('A connective tissue that stores fat and acts as an insulator under the skin.', 'চৰ্বি জমা কৰা সংযোজক কলা, যিয়ে ছালৰ তলত অন্তৰক হিচাপে কাম কৰে।')],
+    skm: [N('Skeletal muscle', 'কংকালীয় পেশী'), 'a', N('Striped, voluntary muscle with long cylindrical cells and many nuclei, attached to bones.', 'ডোৰাযুক্ত, ইচ্ছাধীন পেশী, দীঘল চোঙাকৃতি কোষ আৰু বহুতো নিউক্লিয়াছযুক্ত, হাড়ত লগা।')],
+    smm: [N('Smooth muscle', 'মসৃণ পেশী'), 'a', N('Unstriped, involuntary muscle of spindle-shaped cells in the walls of the food pipe and blood vessels.', 'অন্ননলী আৰু তেজৰ নলীৰ বেৰত থকা দুয়ো মূৰ চোকা কোষৰ ডোৰা নথকা, অনিচ্ছাধীন পেশী।')],
+    cam: [N('Cardiac muscle', 'হৃদ পেশী'), 'a', N('Striped, involuntary, branched muscle that contracts rhythmically all through life in the heart.', 'ডোৰাযুক্ত, অনিচ্ছাধীন, শাখাযুক্ত পেশী যি হৃদপিণ্ডত জীৱনজুৰি ছন্দময়ভাৱে সংকুচিত হয়।')],
+    ner: [N('Nervous tissue', 'স্নায়ু কলা'), 'a', N('Made of neurons. It receives stimuli and carries messages as electrical impulses.', 'নিউৰনেৰে গঠিত। ই উদ্দীপনা গ্ৰহণ কৰে আৰু বৈদ্যুতিক স্পন্দন ৰূপে বাৰ্তা কঢ়িয়ায়।')]
+  };
+  const TX = {
+    title: N('Virtual Lab: Tissue detective', 'Virtual Lab: কলা গোয়েন্দা'),
+    q: N('Which tissue is this?', 'এইটো কোনটো কলা?'), score: N('Score', 'স্ক’ৰ'), plant: N('Plant tissue', 'উদ্ভিদ কলা'), animal: N('Animal tissue', 'প্ৰাণী কলা'),
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite. The answer is', 'ঠিক নহয়। উত্তৰ হ’ল'),
+    next: N('Next question', 'পৰৱৰ্তী প্ৰশ্ন'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:')
+  };
+  const ROUND = 10;
+  let order = [], qi = 0, score = 0, answered = false, picked = null, opts = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="bar"><span class="eq" id="eq"></span></div>
+<div class="boxes"><div class="box on" id="card"></div></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips"></div>
+<button class="btn" id="act" style="width:100%"></button>`;
+  function pickOpts() {
+    const cur = order[qi], same = Object.keys(D).filter(k => k !== cur && D[k][1] === D[cur][1]), other = Object.keys(D).filter(k => k !== cur && D[k][1] !== D[cur][1]);
+    opts = shuffle([cur, ...shuffle(same).slice(0, 2), ...shuffle(other).slice(0, 1)]);
+  }
+  function newGame() { order = shuffle(Object.keys(D)).slice(0, ROUND); qi = 0; score = 0; answered = false; picked = null; pickOpts(); ui(); }
+  function ui() {
+    const fin = qi >= order.length, cur = order[qi];
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + Math.min(qi, ROUND) + (fin ? '' : '  (' + (qi + 1) + '/' + ROUND + ')');
+    if (fin) { $('card').innerHTML = ''; $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + ROUND + '</b>'; $('chips').innerHTML = ''; $('act').textContent = t(TX.again); $('act').disabled = false; return; }
+    $('card').innerHTML = '<b>' + esc(t(D[cur][1] === 'p' ? TX.plant : TX.animal)) + ' · ' + esc(t(TX.q)) + '</b>' + esc(t(D[cur][2]));
+    $('chips').innerHTML = K.chips(opts.map(k => [k, esc(t(D[k][0]))]), picked, 'k'); $('act').textContent = t(TX.next);
+    if (!answered) { $('msg').textContent = ''; $('act').disabled = true; } else $('act').disabled = false;
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-k]'); if (!b || answered) return; picked = b.dataset.k; answered = true; const cur = order[qi], ok = picked === cur; if (ok) score++;
+    $('msg').innerHTML = ok ? '<b>' + esc(t(TX.ok)) + '</b> ' + esc(t(D[cur][0])) : '<b>' + esc(t(TX.no)) + '</b> ' + esc(t(D[cur][0])) + '.';
+    $('chips').innerHTML = K.chips(opts.map(k => [k, esc(t(D[k][0]))]), picked, 'k'); $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1); $('act').disabled = false;
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; picked = null; if (qi < order.length) pickOpts(); ui(); };
+  newGame();
+})();
+</script></body></html>

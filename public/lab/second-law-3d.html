@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Newton's Second Law 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div><p class="mut" id="lf" style="margin:2px 0"></p><input class="ph" id="sf" type="range" min="5" max="100" step="5" value="40"></div>
+<div><p class="mut" id="lm" style="margin:2px 0"></p><input class="ph" id="sm" type="range" min="1" max="20" step="1" value="5"></div>
+<div class="bar"><button class="btn" id="go"></button><button class="btn" id="re"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Newton’s Second Law 3D: F = ma', 'নিউটনৰ দ্বিতীয় সূত্ৰ 3D: F = ma'),
+    lf: N('Force F', 'বল F'), lm: N('Mass m', 'ভৰ m'), go: N('▶ Push', '▶ ঠেলা'), stop: N('⏸ Pause', '⏸ বিৰতি'), re: N('Reset', 'পুনৰ'),
+    cap: N('The blue block is pushed with your force and mass. The grey block is the reference: F = 20 N, m = 5 kg. More force or less mass gives a larger acceleration.', 'নীলা বক্সটো তোমাৰ বল আৰু ভৰেৰে ঠেলা হৈছে। ধূসৰ বক্সটো তুলনামূলক: F = ২০ N, m = ৫ kg। বেছি বল বা কম ভৰে ত্বৰণ বেছি দিয়ে।'),
+    h1: N('Second law', 'দ্বিতীয় সূত্ৰ'), h2: N('The newton', 'নিউটন'),
+    b1: N('The rate of change of momentum is proportional to the applied unbalanced force, in the direction of the force: F = ma. So a = F ÷ m.', 'ভৰবেগৰ পৰিৱৰ্তনৰ হাৰ প্ৰযুক্ত অসন্তুলিত বলৰ সমানুপাতিক, বলৰ দিশত: F = ma। গতিকে a = F ÷ m।'),
+    b2: N('1 newton (N) is the force that gives a mass of 1 kg an acceleration of 1 m/s². Momentum p = mv, in kg·m/s.', '১ নিউটন (N) হ’ল ১ kg ভৰক ১ m/s² ত্বৰণ দিয়া বল। ভৰবেগ p = mv, একক kg·m/s।'),
+    leg: N('The track scale changes with your settings, so the faster block always finishes near the end after 8 s.', 'তোমাৰ ছেটিংৰ লগে লগে পথৰ স্কেল সলনি হয়, গতিকে দ্ৰুত বক্সটো ৮ ছেকেণ্ডত শেষৰ ওচৰত পায়।')
+  };
+  let F = 40, M = 5, tm = 0, run = false;
+  const TMAX = 8;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('cap').textContent = t(TX.cap); $('re').textContent = t(TX.re); $('sf').setAttribute('aria-label', t(TX.lf)); $('sm').setAttribute('aria-label', t(TX.lm));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.8, frame(now, dt) { if (run) { tm = Math.min(TMAX, tm + dt); if (tm >= TMAX) run = false; } place(); ui(); } });
+  T.G.rotation.x = .5;
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: (o || 1) < 1, opacity: o || 1 });
+  [-.7, .7].forEach(z => { const tr = new THREE.Mesh(new THREE.BoxGeometry(7.6, .08, 1), mt(0x94a3b8)); tr.position.set(0, -.62, z); T.G.add(tr); });
+  const ref = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .5), mt(0x9ca3af, .8)), me = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mt(0x3b82f6));
+  ref.position.z = -.7; me.position.z = .7; T.G.add(ref); T.G.add(me);
+  const ar = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, 0xf97316, .2, .14); T.G.add(ar);
+  const pos = (a, tt, sc) => -3.4 + .5 * a * tt * tt * sc;
+  function scale() { const aMe = F / M, aRef = 20 / 5, sMax = .5 * Math.max(aMe, aRef) * TMAX * TMAX; return 6.6 / sMax; }
+  function place() {
+    const sc = scale(), s = Math.cbrt(M / 5) * .55; me.scale.setScalar(s); me.position.y = -.62 + .04 + s / 2; ref.position.y = -.62 + .04 + .25;
+    me.position.x = pos(F / M, tm, sc) + s * .5; ref.position.x = pos(4, tm, sc) + .25;
+    ar.position.set(me.position.x - s / 2 - Math.max(.3, F * .015), me.position.y, .7 + .3); ar.setDirection(new THREE.Vector3(1, 0, 0)); ar.setLength(Math.max(.3, F * .015), .2, .14);
+  }
+  function ui() {
+    const a = F / M, v = a * tm, s = .5 * a * tm * tm;
+    $('lf').textContent = t(TX.lf) + ' = ' + F + ' N'; $('lm').textContent = t(TX.lm) + ' = ' + M + ' kg';
+    $('eq').textContent = 'a = F ÷ m = ' + F + ' ÷ ' + M + ' = ' + a.toFixed(1) + ' m/s²'; $('pill').textContent = 't = ' + tm.toFixed(1) + ' s · v = ' + v.toFixed(1) + ' m/s · p = ' + (M * v).toFixed(0) + ' kg·m/s · s = ' + s.toFixed(1) + ' m';
+    $('go').textContent = t(run ? TX.stop : TX.go);
+  }
+  function reset() { run = false; tm = 0; }
+  $('sf').oninput = () => { F = +$('sf').value; reset(); }; $('sm').oninput = () => { M = +$('sm').value; reset(); };
+  $('go').onclick = () => { if (tm >= TMAX) reset(); run = !run; }; $('re').onclick = reset;
+  ui();
+})();
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Balloon rocket</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: A balloon rocket', 'Virtual Lab: বেলুন ৰকেট'),
+    size: { s: N('Small balloon', 'সৰু বেলুন'), m: N('Medium balloon', 'মধ্যম বেলুন'), l: N('Large balloon', 'ডাঙৰ বেলুন') },
+    names: [N('Inflate', 'ফুৱোৱা'), N('Attach', 'লগোৱা'), N('Release', 'এৰি দিয়া'), N('Measure', 'জখা')],
+    msg: [
+      N('Blow up a balloon and pinch its neck. The air inside is squeezed.', 'এটা বেলুন ফুৱাই ডিঙিটো চেপি ধৰা। ভিতৰৰ বায়ু চেপি আছে।'),
+      N('Tape the balloon to a straw threaded on a long string stretched across the room.', 'ঘৰজুৰি টানি ৰখা দীঘল সূতাত সুমুওৱা ষ্ট্ৰ’ত বেলুনটো টেপেৰে লগাই দিয়া।'),
+      N('Let go of the neck. The air rushes out backwards and the balloon shoots forward.', 'ডিঙিটো এৰি দিয়া। বায়ু পিছফালে বেগেৰে ওলায় আৰু বেলুন আগলৈ লৰি যায়।'),
+      N('Measure how far the balloon travelled.', 'বেলুনটো কিমান দূৰ গ’ল জোখা।')
+    ],
+    act: [N('Inflate the balloon', 'বেলুন ফুৱোৱা'), N('Tape it to the straw', 'ষ্ট্ৰ’ত লগোৱা'), N('Release the balloon', 'বেলুন এৰি দিয়া'), N('Try another size', 'আন এটা আকাৰ চেষ্টা কৰা')],
+    ac: N('action: balloon pushes air back', 'ক্ৰিয়া: বেলুনে বায়ুক পিছলৈ ঠেলে'), re: N('reaction: air pushes balloon forward', 'প্ৰতিক্ৰিয়া: বায়ুৱে বেলুনক আগলৈ ঠেলে'), dist: N('Distance', 'দূৰত্ব'),
+    safe: N('Safety: do not put the balloon in your mouth after use, and keep the string away from other people’s faces.', 'সুৰক্ষা: ব্যৱহাৰৰ পিছত বেলুন মুখত নধৰিবা, আৰু সূতা আনৰ মুখৰ পৰা আঁতৰাই ৰাখা।'),
+    res: N('The balloon pushes the air backwards (action) and the air pushes the balloon forwards (reaction). These forces are equal and opposite. A bigger balloon holds more air, which pushes for longer, so the balloon travels farther. This is how a rocket works.', 'বেলুনে বায়ুক পিছলৈ ঠেলে (ক্ৰিয়া) আৰু বায়ুৱে বেলুনক আগলৈ ঠেলে (প্ৰতিক্ৰিয়া)। এই বলবোৰ সমান আৰু বিপৰীত। ডাঙৰ বেলুনত বেছি বায়ু থাকে, যিয়ে বেছি সময় ঠেলে, গতিকে বেলুন বেছি দূৰ যায়। ৰকেটে এইদৰেই কাম কৰে।')
+  };
+  const D = { s: 1.2, m: 2.4, l: 3.6 }, RAD = { s: 16, m: 22, l: 28 };
+  let step = 0, sz = 'm', u = 0, anim = null;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz_, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz_}px;font-weight:700">${s}</text>`;
+  function draw() {
+    const R0 = RAD[sz], rel = step === 2 || step === 3 ? u : 0, R = step === 0 ? R0 * .45 : R0 * (1 - .55 * rel), x = 60 + (step >= 2 ? D[sz] * 80 * (1 - Math.pow(1 - u, 3)) : 0), y = 140;
+    let s = `<line x1="20" y1="${y - 26}" x2="385" y2="${y - 26}" stroke="var(--ln)" stroke-width="2"/>`;
+    for (let i = 0; i <= 4; i++) s += `<line x1="${60 + i * 80}" y1="205" x2="${60 + i * 80}" y2="215" stroke="var(--ln)" stroke-width="1.5"/>` + tx(60 + i * 80, 229, i + ' m', 10, 'var(--mut)');
+    s += `<line x1="60" y1="210" x2="380" y2="210" stroke="var(--ln)" stroke-width="2"/>`;
+    if (step >= 1) s += `<rect x="${x - 14}" y="${y - 32}" width="28" height="9" rx="3" fill="#a3a3a3"/>`;
+    s += `<ellipse cx="${x}" cy="${y}" rx="${R * 1.15}" ry="${R}" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><path d="M${x - R * 1.15} ${y}l-10 -5v10z" fill="#be185d"/>`;
+    if (step === 2 && u > 0 && u < .85) for (let i = 0; i < 12; i++) { const k = (i / 12 + u * 3) % 1; s += `<circle cx="${x - R * 1.15 - 12 - k * 70}" cy="${y + Math.sin(i * 2.1) * 6 * k}" r="${2 + k * 3}" fill="#93c5fd" opacity="${1 - k}"/>`; }
+    if (step === 2 && u > 0 && u < .85) s += `<path d="M${x + R * 1.15 + 6} ${y}h38" stroke="#f97316" stroke-width="4"/><polygon points="${x + R * 1.15 + 44},${y - 7} ${x + R * 1.15 + 56},${y} ${x + R * 1.15 + 44},${y + 7}" fill="#f97316"/>` + `<path d="M${x - R * 1.15 - 20} ${y - 44}h-40" stroke="#3b82f6" stroke-width="4"/><polygon points="${x - R * 1.15 - 60},${y - 51} ${x - R * 1.15 - 72},${y - 44} ${x - R * 1.15 - 60},${y - 37}" fill="#3b82f6"/>` + tx(x + R + 40, y - 52, esc(t(TX.re)), 10, '#c2410c') + tx(x - R - 50, y - 60, esc(t(TX.ac)), 10, '#1d4ed8');
+    if (step === 3) s += tx(60 + D[sz] * 40, 196, '← ' + esc(t(TX.dist)) + ' = ' + D[sz] + ' m →', 12, 'var(--hot)');
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(['s', 'm', 'l'].map(z => [z, esc(t(TX.size[z]))]), sz, 'z'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); if (step === 3) $('msg').innerHTML = '<b>' + esc(t(TX.res)) + '</b>'; draw(); }
+  function release() { if (anim) return; $('act').disabled = true; const t0 = performance.now(); clearInterval(anim); anim = setInterval(() => { u = Math.min(1, (performance.now() - t0) / 3000); draw(); if (u >= 1) { clearInterval(anim); anim = null; step = 3; $('act').disabled = false; ui(); } }, 40); }
+  $('act').onclick = () => { if (step === 0) { step = 1; ui(); } else if (step === 1) { step = 2; u = 0; ui(); } else if (step === 2) release(); else if (step === 3) { step = 0; u = 0; ui(); } };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-z]'); if (b && !$('act').disabled) { clearInterval(anim); sz = b.dataset.z; step = 0; u = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

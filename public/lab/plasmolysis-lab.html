@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Plasmolysis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Plasmolysis in plant cells', 'Virtual Lab: উদ্ভিদ কোষত প্লাজমলাইছিছ'),
+    names: [N('Mount', 'সজোৱা'), N('Salt', 'নিমখ'), N('Water', 'পানী'), N('Conclude', 'সিদ্ধান্ত')],
+    msg: [
+      N('Mount a leaf of Rhoeo (or Elodea) in a drop of water on a slide and look through the microscope.', 'শ্লাইডত এটোপাল পানীত ৰ’য়িঅ’ (বা এলডিয়া)ৰ পাত সজাই অণুবীক্ষণ যন্ত্ৰেৰে চোৱা।'),
+      N('Add a drop of strong salt solution at one edge of the cover slip and watch the cells for a few minutes.', 'কভাৰ শ্লিপৰ এটা ধাৰত এটোপাল গাঢ় নিমখৰ দ্ৰৱ দি কিছুমান মিনিট কোষবোৰ লক্ষ্য কৰা।'),
+      N('Now flush the slide with pure water and look again.', 'এতিয়া শ্লাইডখন বিশুদ্ধ পানীৰে ধুই আকৌ চোৱা।'),
+      N('What happened to the cell contents in salt and in water?', 'নিমখ আৰু পানীত কোষৰ ভিতৰৰ বস্তুৰ কি হ’ল?')
+    ],
+    act: [N('Mount the leaf', 'পাত সজোৱা'), N('Add salt solution', 'নিমখৰ দ্ৰৱ দিয়া'), N('Add pure water', 'বিশুদ্ধ পানী দিয়া'), N('Do it again', 'আকৌ কৰা')],
+    l: { cw: N('cell wall', 'কোষবেৰ'), pp: N('shrunken protoplast', 'সংকুচিত প্ৰ’ট’প্লাজম'), gap: N('salt solution', 'নিমখৰ দ্ৰৱ'), turgid: N('turgid cells', 'স্ফীত কোষ'), wait: N('time-lapse', 'টাইম-লেপ্স') },
+    st: { a: N('In water: cells are turgid', 'পানীত: কোষবোৰ স্ফীত'), b: N('Salt solution: water leaves, cells shrink', 'নিমখৰ দ্ৰৱ: পানী ওলাই যায়, কোষ সৰু হয়'), c: N('Pure water: cells recover', 'বিশুদ্ধ পানী: কোষ পুনৰ স্বাভাৱিক হয়') },
+    safe: N('Safety: handle the slide and cover slip gently. Wash your hands afterwards.', 'সুৰক্ষা: শ্লাইড আৰু কভাৰ শ্লিপ সাৱধানে ধৰা। পিছত হাত ধুবা।'),
+    res: N('In a strong salt solution (hypertonic) water leaves the cells by osmosis, and the cell contents shrink away from the cell wall: this is plasmolysis. The cell wall keeps its shape. In pure water the cells take water in again and recover.', 'গাঢ় নিমখৰ দ্ৰৱত (হাইপাৰটনিক) আসৃতিৰে কোষৰ পৰা পানী ওলাই যায় আৰু ভিতৰৰ বস্তু কোষবেৰৰ পৰা আঁতৰি সৰু হয়: ইয়াকে প্লাজমলাইছিছ বোলে। কোষবেৰে আকৃতি ৰাখে। বিশুদ্ধ পানীত কোষবোৰে আকৌ পানী লয় আৰু স্বাভাৱিক হয়।')
+  };
+  let step = 0, cur = 1, anim = null;
+  let cells = '';
+  for (let r = 0; r < 6; r++) for (let c = -1; c < 6; c++) {
+    const x = 98 + c * 56 + (r % 2 ? 28 : 0), y = 44 + r * 46, ch = [0, 1, 2, 3, 4, 5].map(j => `<circle cx="${x + 12 + (j * 9) % 30}" cy="${y + 8 + (j * 13) % 26}" r="2.6" fill="#15803d"/>`).join('');
+    cells += `<rect x="${x}" y="${y}" width="56" height="46" fill="#b6dcf5" fill-opacity=".55" stroke="#3f7a2a" stroke-width="3"/><g class="pp" style="transform-box:fill-box;transform-origin:center"><rect x="${x + 4}" y="${y + 4}" width="48" height="38" rx="7" fill="#86c97a" fill-opacity=".85" stroke="#2f7d32" stroke-width="1.2"/>${ch}</g>`;
+  }
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="fv"><circle cx="200" cy="140" r="104"/></clipPath></defs>
+<g id="fd" style="opacity:0;transition:opacity .6s"><circle cx="200" cy="140" r="108" fill="#fff" stroke="currentColor" stroke-opacity=".7" stroke-width="5"/><g clip-path="url(#fv)">${cells}</g>
+<g style="fill:var(--tx);font-size:11px;font-weight:700"><text x="316" y="76">${esc(t(TX.l.cw))}</text><line x1="312" y1="73" x2="282" y2="92" stroke="currentColor"/>
+<text id="lb" x="316" y="176" style="opacity:0;transition:opacity .5s">${esc(t(TX.l.pp))}</text><text id="lg" x="316" y="204" style="opacity:0;transition:opacity .5s;fill:var(--cold)">${esc(t(TX.l.gap))}</text></g></g>
+<text id="stt" x="200" y="266" text-anchor="middle" style="fill:var(--tx);font-size:12.5px;font-weight:700"></text></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>', pp = () => document.querySelectorAll('.pp');
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function scale(s) { cur = s; pp().forEach(g => { g.style.transform = 'scale(' + s + ',' + s + ')'; }); $('lb').style.opacity = $('lg').style.opacity = s < .9 ? 1 : 0; }
+  function ease(to, ms, done) {
+    $('act').disabled = true; clearInterval(anim); const from = cur, t0 = performance.now();
+    anim = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); scale(from + (to - from) * k); if (k >= 1) { clearInterval(anim); $('act').disabled = false; done(); } }, 60);
+  }
+  function mount() { $('fd').style.opacity = 1; $('stt').textContent = t(TX.st.a); step = 1; ui(); }
+  function salt() { $('stt').textContent = t(TX.st.b); ease(.52, 4500, () => { step = 2; ui(); }); }
+  function water() { $('stt').textContent = t(TX.st.c); ease(1, 3500, () => { step = 3; ui(); $('msg').innerHTML = RES; }); }
+  function reset() { clearInterval(anim); step = 0; scale(1); $('fd').style.opacity = 0; $('stt').textContent = ''; ui(); }
+  $('act').onclick = () => [mount, salt, water, reset][step]();
+  ui();
+})();
+</script></body></html>

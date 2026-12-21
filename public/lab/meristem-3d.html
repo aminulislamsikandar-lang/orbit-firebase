@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Meristematic Tissue 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Meristematic Tissue 3D', 'ভাজক কলা 3D'),
+    k: { a: N('Apical', 'অগ্ৰ'), l: N('Lateral', 'পাৰ্শ্বীয়'), i: N('Intercalary', 'আন্তঃস্থ') },
+    len: N('Height', 'উচ্চতা'), gir: N('Thickness', 'বেধ'), inl: N('Internode', 'পৰ্বমধ্য'), cm: N('growth', 'বৃদ্ধি'),
+    cap: {
+      a: N('Apical meristem sits at the tips of the shoot and the root. Its cells divide, so the plant grows longer.', 'অগ্ৰ ভাজক কলা কাণ্ড আৰু শিপাৰ আগত থাকে। ইয়াৰ কোষবোৰ বিভাজিত হয়, গতিকে উদ্ভিদ দীঘল হয়।'),
+      l: N('Lateral meristem (cambium) lies along the sides of the stem and root. Its cells divide, so the stem gets thicker.', 'পাৰ্শ্বীয় ভাজক কলা (কেম্বিয়াম) কাণ্ড আৰু শিপাৰ কাষত থাকে। ইয়াৰ কোষবোৰ বিভাজিত হয়, গতিকে কাণ্ড মোটা হয়।'),
+      i: N('Intercalary meristem lies at the base of a leaf or an internode. It makes that part grow longer, as in grass.', 'আন্তঃস্থ ভাজক কলা পাত বা পৰ্বমধ্যৰ গুৰিত থাকে। ই সেই অংশক দীঘল কৰে, যেনে ঘাঁহত।')
+    },
+    h1: N('Where is it?', 'ক’ত আছে?'), h2: N('What does it do?', 'কি কৰে?'),
+    b1: { a: N('At the growing tips of roots and shoots.', 'শিপা আৰু কাণ্ডৰ বাঢ়ি থকা আগত।'), l: N('Along the sides of stems and roots (cambium).', 'কাণ্ড আৰু শিপাৰ কাষত (কেম্বিয়াম)।'), i: N('At the base of leaves or internodes.', 'পাত বা পৰ্বমধ্যৰ গুৰিত।') },
+    b2: { a: N('Increases the length of the plant.', 'উদ্ভিদৰ দৈৰ্ঘ্য বঢ়ায়।'), l: N('Increases the girth (thickness) of the stem.', 'কাণ্ডৰ বেধ বঢ়ায়।'), i: N('Increases the length of the leaf or internode.', 'পাত বা পৰ্বমধ্যৰ দৈৰ্ঘ্য বঢ়ায়।') },
+    leg: N('Meristematic cells divide actively: thin walls, dense cytoplasm, a big nucleus and no vacuole. The coloured part is the meristem.', 'ভাজক কোষবোৰ সক্ৰিয়ভাৱে বিভাজিত হয়: পাতল বেৰ, ঘন কোষপ্ৰৰস, ডাঙৰ নিউক্লিয়াছ আৰু ৰিক্ত স্থান নাই। ৰঙীন অংশটো ভাজক কলা।')
+  };
+  let k = 'a', p = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6.4, vh: 5.2, frame(now) { T.G.rotation.y = K.low ? 0 : .5 * Math.sin(now / 3200); } });
+  T.G.position.y = -.5;
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: o < 1, opacity: o });
+  const stemM = mt(0x65a30d, 1), rootM = mt(0xc2a27a, 1), hot = { a: mt(0xf97316, 1), l: mt(0xf97316, .55), i: mt(0xf97316, 1) }, leafM = mt(0x22c55e, 1);
+  const cyl = (m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 20), m); T.G.add(c); return c; };
+  const S1 = cyl(stemM), S2 = cyl(stemM), S3 = cyl(stemM), band = cyl(hot.i), cam = cyl(hot.l);
+  cam.material.side = THREE.DoubleSide; cam.material.depthWrite = false;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 20), hot.a), rootC = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 16), rootM), rootTip = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), hot.a);
+  T.G.add(tip); T.G.add(rootC); T.G.add(rootTip);
+  const lf = [0, 1, 2, 3].map(i => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), leafM); m.scale.set(.5, .06, .22); T.G.add(m); return m; });
+  const dots = []; for (let i = 0; i < 26; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .06), new THREE.MeshBasicMaterial({ color: 0xfff1c2 })); T.G.add(d); dots.push(d); }
+  function layout() {
+    const pa = k === 'a' ? p : 0, pl = k === 'l' ? p : 0, pi = k === 'i' ? p : 0, r = .2 + .14 * pl, h1 = .9, h2 = .5 + .6 * pi, h3 = .9 + .8 * pa, y0 = -.7;
+    S1.scale.set(r, h1, r); S1.position.y = y0 + h1 / 2;
+    S2.scale.set(r, h2, r); S2.position.y = y0 + h1 + h2 / 2;
+    S3.scale.set(r, h3, r); S3.position.y = y0 + h1 + h2 + h3 / 2;
+    const yTop = y0 + h1 + h2 + h3; tip.scale.set(r, .45, r); tip.position.y = yTop + .22;
+    band.scale.set(r * 1.06, .14, r * 1.06); band.position.y = y0 + h1 + .07; band.visible = k === 'i';
+    cam.scale.set(r * 1.1, h1 + h2 + h3, r * 1.1); cam.position.y = y0 + (h1 + h2 + h3) / 2; cam.visible = k === 'l';
+    const rl = .9 + .7 * pa; rootC.scale.set(r * 1.1, rl, r * 1.1); rootC.rotation.z = Math.PI; rootC.position.y = y0 - rl / 2; rootTip.scale.set(r * .7, .16, r * .7); rootTip.position.y = y0 - rl + .02;
+    [[y0 + h1, 1], [y0 + h1 + h2, -1]].forEach((n, i) => { lf[i * 2].position.set(r + .4, n[0] + .05, 0); lf[i * 2].rotation.z = .35; lf[i * 2 + 1].position.set(-r - .4, n[0] + .05, 0); lf[i * 2 + 1].rotation.z = -.35; });
+    tip.material = k === 'a' ? hot.a : stemM; rootTip.material = k === 'a' ? hot.a : rootM;
+    // little cells at the active zone, more of them as growth goes on
+    const zone = k === 'a' ? yTop + .1 : k === 'i' ? y0 + h1 + .07 : y0 + (h1 + h2 + h3) / 2;
+    dots.forEach((d, i) => { d.visible = i < 8 + Math.round(18 * p); const a = i * 2.4, rr = r * 1.1 + .05; d.position.set(rr * Math.cos(a), zone + ((i % 5) - 2) * .06, rr * Math.sin(a)); });
+  }
+  function set(v) {
+    p = v; layout();
+    $('eq').textContent = t(TX.len) + ': ' + (1 + (k === 'a' ? .8 * v : 0) + (k === 'i' ? .6 * v : 0)).toFixed(2) + ' ×  ·  ' + t(TX.gir) + ': ' + (1 + (k === 'l' ? .7 * v : 0)).toFixed(2) + ' ×';
+    $('pill').textContent = Math.round(v * 100) + '% ' + t(TX.cm);
+  }
+  const PL = K.player({ button: 'play', dur: 6, set });
+  function ui() { $('chips').innerHTML = K.chips(['a', 'l', 'i'].map(x => [x, esc(t(TX.k[x]))]), k, 'm'); $('cap').textContent = t(TX.cap[k]); $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[k])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[k])); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { PL.stop(); k = b.dataset.m; ui(); PL.set(0); PL.label(); } };
+  ui(); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

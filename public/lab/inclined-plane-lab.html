@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Ball on an inclined plane</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: A ball rolling down a slope (Galileo)', 'Virtual Lab: ঢালেৰে গড়াই অহা বল (গেলিলিঅ’)'),
+    names: [N('Ramp', 'ঢাল'), N('Release', 'এৰি দিয়া'), N('Times', 'সময়'), N('Analyse', 'বিশ্লেষণ')],
+    msg: [
+      N('Set up a smooth ramp and mark four equal distances along it from the top: 0.5 m, 1.0 m, 1.5 m and 2.0 m.', 'এখন মসৃণ ঢাল সাজি ওপৰৰ পৰা চাৰিটা সমান দূৰত্ব চিহ্নিত কৰা: ০.৫ m, ১.০ m, ১.৫ m আৰু ২.০ m।'),
+      N('Release the ball from rest at the top and note the time at each mark.', 'ওপৰত স্থিৰ অৱস্থাৰ পৰা বলটো এৰি দি প্ৰতিটো চিনত সময় লিখা।'),
+      N('Now square each time. Does the distance grow in proportion to the time itself, or to its square?', 'এতিয়া প্ৰতিটো সময়ৰ বৰ্গ উলিওৱা। দূৰত্ব সময়ৰ সমানুপাতিকে বাঢ়েনে, নে ইয়াৰ বৰ্গৰ সমানুপাতিক?'),
+      N('Look at the last column.', 'শেষৰ স্তম্ভটো চোৱা।')
+    ],
+    act: [N('Set up the ramp', 'ঢাল সাজু কৰা'), N('Release the ball', 'বল এৰি দিয়া'), N('Show t² and s ÷ t²', 't² আৰু s ÷ t² দেখুওৱা'), N('Try again', 'আকৌ চেষ্টা কৰা')],
+    ang: N('Slope', 'ঢাল'), acc: N('acceleration', 'ত্বৰণ'), col: { s: 's (m)', t: 't (s)', t2: 't² (s²)', r: 's ÷ t²' },
+    safe: N('Safety: keep your feet clear of the bottom of the ramp, and stop the ball with a block.', 'সুৰক্ষা: ঢালৰ তলৰ পৰা ভৰি আঁতৰাই ৰাখা, আৰু ব্লকেৰে বলটো ৰখাই দিয়া।'),
+    res: N('s ÷ t² stays the same (it equals ½a). So the distance is proportional to t², not to t: a ball starting from rest under uniform acceleration covers s = ½at². This is how Galileo showed that the acceleration is uniform.', 's ÷ t² একে থাকে (ই ½a ৰ সমান)। গতিকে দূৰত্ব t ৰ নহয়, t² ৰ সমানুপাতিক: সুষম ত্বৰণত স্থিৰ অৱস্থাৰ পৰা আৰম্ভ কৰা বলে s = ½at² অতিক্ৰম কৰে। এইদৰেই গেলিলিঅ’ই দেখুৱাইছিল যে ত্বৰণ সুষম।')
+  };
+  const ANG = { 3: 3, 5: 5, 8: 8 }, S = [.5, 1, 1.5, 2];
+  let step = 0, deg = 5, rec = [], anim = null, f = 0;
+  const accOf = () => 9.8 * Math.sin(deg * Math.PI / 180), P0 = [46, 62], P1 = [356, 132], at = x => [P0[0] + (P1[0] - P0[0]) * x, P0[1] + (P1[1] - P0[1]) * x];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (x, y, s, sz, col, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const fm = (x, d) => x == null ? '—' : x.toFixed(d);
+  function draw() {
+    const a = accOf(); let s = '';
+    if (step >= 0) {
+      s += `<polygon points="${P0[0]},${P0[1]} ${P1[0]},${P1[1]} ${P0[0]},${P1[1]}" fill="var(--ln)" fill-opacity=".18" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/>`;
+      S.forEach((d, i) => { const q = at(d / 2), nx = 6; s += `<line x1="${q[0]}" y1="${q[1] - 6}" x2="${q[0]}" y2="${q[1] + 10}" stroke="var(--hot)" stroke-width="2"/>` + tx(q[0], q[1] + 22, d + ' m', 10, 'var(--mut)'); });
+      const b = at(f); s += `<circle cx="${b[0]}" cy="${b[1] - 9}" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>`;
+      s += tx(P0[0] + 8, P1[1] - 6, esc(t(TX.ang)) + ' ' + deg + '° · ' + esc(t(TX.acc)) + ' ≈ ' + a.toFixed(2) + ' m/s²', 10.5, 'var(--mut)', 'start');
+    }
+    if (step >= 1) {   // table
+      const y0 = 168, cx = [46, 120, 200, 292]; s += tx(cx[0], y0, TX.col.s, 12, 'var(--mut)', 'start') + tx(cx[1], y0, TX.col.t, 12, 'var(--mut)', 'start') + (step >= 3 ? tx(cx[2], y0, TX.col.t2, 12, 'var(--mut)', 'start') + tx(cx[3], y0, TX.col.r, 12, 'var(--mut)', 'start') : '');
+      S.forEach((d, i) => { const y = y0 + 20 + i * 20, tm = rec[i]; s += tx(cx[0], y, d.toFixed(1), 14, 'var(--tx)', 'start') + tx(cx[1], y, fm(tm, 2), 14, 'var(--hot)', 'start');
+        if (step >= 3 && tm != null) s += tx(cx[2], y, fm(tm * tm, 2), 14, 'var(--tx)', 'start') + tx(cx[3], y, fm(d / (tm * tm), 3), 14, 'var(--cold)', 'start'); });
+    }
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(Object.keys(ANG).map(x => [x, x + '°']), deg, 'd'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw(); if (step === 3) $('msg').innerHTML = '<b>' + esc(t(TX.res)) + '</b>'; }
+  function release() {
+    $('act').disabled = true; rec = []; f = 0; const a = accOf(), t0 = performance.now(), tEnd = Math.sqrt(4 / a); clearInterval(anim);
+    anim = setInterval(() => { const tt = Math.min(tEnd, (performance.now() - t0) / 1000 * 1.2), sd = .5 * a * tt * tt; f = Math.min(1, sd / 2); S.forEach((d, i) => { if (rec[i] == null && sd >= d - 1e-9) rec[i] = Math.sqrt(2 * d / a); }); draw();
+      if (tt >= tEnd) { clearInterval(anim); step = 2; $('act').disabled = false; ui(); } }, 40);
+  }
+  $('act').onclick = () => { if (step === 0) { step = 1; ui(); } else if (step === 1) release(); else if (step === 2) { step = 3; ui(); } else { step = 0; rec = []; f = 0; ui(); } };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-d]'); if (b && !$('act').disabled) { clearInterval(anim); deg = +b.dataset.d; step = 0; rec = []; f = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

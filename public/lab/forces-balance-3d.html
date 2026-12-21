@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Balanced and Unbalanced Forces 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div><p class="mut" id="ll" style="margin:2px 0"></p><input class="ph" id="sl" type="range" min="0" max="50" step="5" value="20"></div>
+<div><p class="mut" id="lr" style="margin:2px 0"></p><input class="ph" id="sr" type="range" min="0" max="50" step="5" value="20"></div>
+<div class="bar"><button class="btn" id="re"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Balanced and Unbalanced Forces 3D', 'সন্তুলিত আৰু অসন্তুলিত বল 3D'),
+    pre: { b: N('Balanced', 'সন্তুলিত'), r: N('Unbalanced →', 'অসন্তুলিত →'), l: N('Unbalanced ←', 'অসন্তুলিত ←') },
+    ll: N('Force pushing to the LEFT', 'বাওঁফালে ঠেলা বল'), lr: N('Force pushing to the RIGHT', 'সোঁফালে ঠেলা বল'), re: N('Reset the block', 'বক্স পুনৰ ঠিক কৰা'),
+    net: N('Net force', 'লব্ধি বল'), a: N('acceleration', 'ত্বৰণ'), v: N('speed', 'দ্ৰুতি'),
+    cap: {
+      z: N('The two forces are equal and opposite, so the net force is zero. The block stays at rest: balanced forces do not change its state.', 'দুয়োটা বল সমান আৰু বিপৰীত, গতিকে লব্ধি বল শূন্য। বক্সটো স্থিৰ থাকে: সন্তুলিত বলে ইয়াৰ অৱস্থা সলনি নকৰে।'),
+      u: N('The forces are not equal, so there is a net force. The unbalanced force makes the block speed up in the direction of the larger force.', 'বলবোৰ সমান নহয়, গতিকে এটা লব্ধি বল আছে। অসন্তুলিত বলে বক্সটোক ডাঙৰ বলৰ দিশত দ্ৰুত কৰে।')
+    },
+    h1: N('Balanced forces', 'সন্তুলিত বল'), h2: N('Unbalanced forces', 'অসন্তুলিত বল'),
+    b1: N('Equal and opposite forces. The net force is zero, so they cannot change the speed or direction of an object (they can change its shape).', 'সমান আৰু বিপৰীত বল। লব্ধি বল শূন্য, গতিকে ই বস্তুৰ দ্ৰুতি বা দিশ সলনি কৰিব নোৱাৰে (আকৃতি সলনি কৰিব পাৰে)।'),
+    b2: N('Forces that are not equal. The net force is not zero and it changes the speed or direction of the object: the object accelerates.', 'সমান নোহোৱা বল। লব্ধি বল শূন্য নহয় আৰু ই বস্তুৰ দ্ৰুতি বা দিশ সলনি কৰে: বস্তুটো ত্বৰিত হয়।'),
+    leg: N('Block of mass 5 kg on a smooth table. Orange arrow = force to the right, blue = force to the left, green = net force.', '৫ kg ভৰৰ বক্স মসৃণ টেবুলত। কমলা কাঁড় = সোঁফালৰ বল, নীলা = বাওঁফালৰ বল, সেউজীয়া = লব্ধি বল।')
+  };
+  const M = 5; let FL = 20, FR = 20, x = 0, v = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('re').textContent = t(TX.re); $('sl').setAttribute('aria-label', t(TX.ll)); $('sr').setAttribute('aria-label', t(TX.lr));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 3.6, frame(now, dt) { tick(dt); } });
+  T.G.rotation.x = .45;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const table = new THREE.Mesh(new THREE.BoxGeometry(8, .3, 1.4), mt(0x94a3b8)); table.position.y = -.55; T.G.add(table);
+  const block = new THREE.Mesh(new THREE.BoxGeometry(.9, .9, .9), mt(0xef4444)); block.position.y = .05; T.G.add(block);
+  const mk = c => { const a = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, c, .22, .16); T.G.add(a); return a; };
+  const aR = mk(0xf97316), aL = mk(0x3b82f6), aN = mk(0x16a34a);
+  function tick(dt) {
+    const net = FR - FL, a = net / M; v += a * dt; x += v * dt; if (x > 3.6) x = -3.6; if (x < -3.6) x = 3.6;
+    block.position.x = x;
+    aR.visible = FR > 0; aR.position.set(x - .45 - FR * .03, .05, .5); aR.setDirection(new THREE.Vector3(1, 0, 0)); aR.setLength(Math.max(.2, FR * .03), .22, .16);
+    aL.visible = FL > 0; aL.position.set(x + .45 + FL * .03, .05, .5); aL.setDirection(new THREE.Vector3(-1, 0, 0)); aL.setLength(Math.max(.2, FL * .03), .22, .16);
+    aN.visible = net !== 0; aN.position.set(x, 1, .5); aN.setDirection(new THREE.Vector3(Math.sign(net) || 1, 0, 0)); aN.setLength(Math.max(.2, Math.abs(net) * .03), .22, .16);
+    $('eq').textContent = t(TX.net) + ' = ' + (net > 0 ? '+' : '') + net + ' N'; $('pill').textContent = t(TX.a) + ' = ' + (a > 0 ? '+' : '') + a.toFixed(1) + ' m/s² · ' + t(TX.v) + ' = ' + Math.abs(v).toFixed(1) + ' m/s';
+    $('cap').textContent = t(net === 0 ? TX.cap.z : TX.cap.u);
+  }
+  function labels() { $('ll').textContent = t(TX.ll) + ' = ' + FL + ' N'; $('lr').textContent = t(TX.lr) + ' = ' + FR + ' N'; $('chips').innerHTML = K.chips([['b', esc(t(TX.pre.b))], ['r', esc(t(TX.pre.r))], ['l', esc(t(TX.pre.l))]], FL === FR ? 'b' : FR > FL ? 'r' : 'l', 'p'); }
+  function reset() { x = 0; v = 0; }
+  $('sl').oninput = () => { FL = +$('sl').value; reset(); labels(); }; $('sr').oninput = () => { FR = +$('sr').value; reset(); labels(); };
+  $('re').onclick = reset;
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-p]'); if (!b) return; const q = { b: [20, 20], r: [10, 30], l: [30, 10] }[b.dataset.p]; FL = q[0]; FR = q[1]; $('sl').value = FL; $('sr').value = FR; reset(); labels(); };
+  labels();
+})();
+</script>
+</body></html>

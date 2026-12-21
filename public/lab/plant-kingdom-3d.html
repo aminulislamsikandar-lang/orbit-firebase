@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Plant Kingdom 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Plant Kingdom 3D', 'উদ্ভিদ ৰাজ্য 3D'),
+    k: { a: N('Thallophyta', 'থেলফাইটা'), b: N('Bryophyta', 'ব্ৰায়’ফাইটা'), p: N('Pteridophyta', 'টেৰিডফাইটা'), g: N('Gymnosperms', 'জিমন’স্পাৰ্ম'), n: N('Angiosperms', 'এন্জিঅ’স্পাৰ্ম') },
+    ex: { a: N('Algae: Spirogyra', 'শেলুৱৈ: স্পাইৰ’জাইৰা'), b: N('Moss', 'শেলুৱৈ (মছ)'), p: N('Fern', 'ফাৰ্ণ'), g: N('Pine', 'পাইন'), n: N('Flowering plant', 'ফুল গছ') },
+    vas: { a: N('No vascular tissue', 'পৰিবাহী কলা নাই'), b: N('No vascular tissue', 'পৰিবাহী কলা নাই'), p: N('Vascular tissue present', 'পৰিবাহী কলা আছে'), g: N('Vascular tissue present', 'পৰিবাহী কলা আছে'), n: N('Vascular tissue present', 'পৰিবাহী কলা আছে') },
+    h1: N('Body', 'শৰীৰ'), h2: N('Seeds and examples', 'গুটি আৰু উদাহৰণ'),
+    b1: {
+      a: N('The body is not divided into root, stem and leaves (it is a thallus). Mostly live in water.', 'শৰীৰ শিপা, কাণ্ড আৰু পাতত বিভক্ত নহয় (ই এটা থেলাছ)। বেছিভাগ পানীত থাকে।'),
+      b: N('Called the amphibians of the plant kingdom: they live on land but need water to reproduce. The body is like a stem with leaf-like parts.', 'উদ্ভিদ ৰাজ্যৰ উভচৰ বুলি কোৱা হয়: ভূমিত থাকে কিন্তু প্ৰজননৰ বাবে পানী লাগে। শৰীৰ কাণ্ডৰ দৰে, পাতৰ দৰে অংশযুক্ত।'),
+      p: N('The body has root, stem and leaves, and vascular tissue (xylem and phloem) carries water and food.', 'শৰীৰত শিপা, কাণ্ড আৰু পাত আছে, আৰু পৰিবাহী কলাই (জাইলেম আৰু ফ্ল’য়েম) পানী আৰু খাদ্য কঢ়িয়ায়।'),
+      g: N('Mostly tall, woody, evergreen trees with roots, stem and needle-like or small leaves.', 'বেছিভাগ ওখ, কাঠমূলীয়া, চিৰসেউজীয়া গছ; শিপা, কাণ্ড আৰু ছুঁচৰ দৰে বা সৰু পাত থাকে।'),
+      n: N('Flowering plants with roots, stem and leaves, and flowers. The seed is inside the flower’s ovary, which becomes the fruit.', 'শিপা, কাণ্ড, পাত আৰু ফুল থকা ফুল গছ। গুটি ফুলৰ ডিম্বাশয়ৰ ভিতৰত থাকে, যিটো ফল হয়।')
+    },
+    b2: {
+      a: N('No seeds, no flowers. Examples: Spirogyra, Ulothrix, Chara.', 'গুটি নাই, ফুল নাই। উদাহৰণ: স্পাইৰ’জাইৰা, উলথ্ৰিক্স, কাৰা।'),
+      b: N('No seeds, no flowers (they make spores). Examples: moss (Funaria), Marchantia.', 'গুটি নাই, ফুল নাই (স্পোৰ বনায়)। উদাহৰণ: মছ (ফানাৰিয়া), মাৰ্কেনশিয়া।'),
+      p: N('No seeds or flowers (spores). Examples: Marsilea, ferns, horsetails.', 'গুটি বা ফুল নাই (স্পোৰ)। উদাহৰণ: মাৰ্ছিলিয়া, ফাৰ্ণ, হৰ্ছটেইল।'),
+      g: N('Naked seeds: no fruit covers them, they sit in cones. Examples: pine, cycas, deodar.', 'উন্মুক্ত গুটি: ফলে নেঢাকে, শংকুত থাকে। উদাহৰণ: পাইন, চাইকাছ, দেৱদাৰু।'),
+      n: N('Seeds covered by a fruit. Monocots have one cotyledon (wheat), dicots have two (mango, gram).', 'গুটি ফলে ঢাকি ৰাখে। একবীজপত্ৰীৰ এটা বীজপত্ৰ (ঘেঁহু), দ্বিবীজপত্ৰীৰ দুটা (আম, চনা)।')
+    },
+    leg: N('Simple models to show the idea. The real plants are much more varied.', 'ধাৰণা দিবলৈ সৰল মডেল। প্ৰকৃত উদ্ভিদ বহুত বেছি বৈচিত্ৰ্যময়।')
+  };
+  let k = 'a', grp = null;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6, vh: 4.8, frame(now) { if (grp) grp.rotation.y = now / 3000; } });
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, transparent: (o || 1) < 1, opacity: o || 1 });
+  const add = (g, geo, m, x, y, z, sx, sy, sz) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); g.add(e); return e; };
+  const S = r => new THREE.SphereGeometry(r, 14, 10), C = (a, b, h) => new THREE.CylinderGeometry(a, b, h, 12);
+  const tube = (pts, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2]))), 30, r, 6);
+  function make() {
+    const g = new THREE.Group();
+    if (k === 'a') {   // algae filaments made of cells
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 12; i++) { const c = add(g, C(.2, .2, .26), mt(0x4ade80, .85), -1.6 + i * .3, Math.sin(i * .5 + f * 2) * .35 + (f - 1) * .8, f * .3 - .3); c.rotation.z = Math.PI / 2; add(g, new THREE.TorusGeometry(.2, .035, 6, 16), mt(0x15803d), -1.6 + i * .3, Math.sin(i * .5 + f * 2) * .35 + (f - 1) * .8, f * .3 - .3).rotation.y = Math.PI / 2; }
+    } else if (k === 'b') {   // moss cushion with capsules
+      add(g, S(1.3), mt(0x65a30d), 0, -.9, 0, 1, .35, 1); for (let i = 0; i < 12; i++) { const a = i * 2.4, r = .15 + (i % 4) * .22, h = .7 + (i % 3) * .2; add(g, C(.018, .018, h), mt(0x854d0e), Math.cos(a) * r, -.7 + h / 2, Math.sin(a) * r); add(g, S(.08), mt(0xb45309), Math.cos(a) * r, -.7 + h + .04, Math.sin(a) * r, 1, 1.5, 1); add(g, S(.14), mt(0x84cc16), Math.cos(a + 1) * r * 1.3, -.7 + .1, Math.sin(a + 1) * r * 1.3, 1.2, .5, 1); }
+      for (let i = 0; i < 7; i++) { const a = i * .9; add(g, C(.01, .01, .45), mt(0xd6d3d1), Math.cos(a) * .6, -1.35, Math.sin(a) * .6).rotation.z = .4 * Math.cos(a); }
+    } else if (k === 'p') {   // fern with arching fronds
+      for (let f = 0; f < 4; f++) { const a = f * Math.PI / 2, pts = [0, 1, 2, 3, 4].map(i => [Math.cos(a) * i * .45, -.8 + Math.sin(i * .6) * .9 - i * .06, Math.sin(a) * i * .45]); add(g, tube(pts, .025), mt(0x166534), 0, 0, 0); pts.slice(1).forEach((p, i) => { [-1, 1].forEach(sd => { const e = add(g, S(.14), mt(0x22c55e), p[0] - Math.sin(a) * sd * .16, p[1], p[2] + Math.cos(a) * sd * .16, 1.4, .3, .5); e.rotation.y = -a; }); }); }
+      add(g, S(.2), mt(0x92400e), 0, -.85, 0, 1.4, .6, 1);
+    } else if (k === 'g') {   // pine tree with a cone
+      add(g, C(.15, .22, 1.5), mt(0x92400e), 0, -.6, 0); [[-.15, 1.1], [.2, .85], [.6, .6], [1.0, .4]].forEach((c, i) => add(g, new THREE.ConeGeometry(c[1], .8, 16), mt(0x166534), 0, c[0] + .65 + i * .0, 0).position.y = -.15 + i * .5);
+      add(g, S(.16), mt(0x92400e), .75, -.45, .2, 1, 1.5, 1);
+    } else {   // flowering plant
+      add(g, C(.07, .1, 1.7), mt(0x65a30d), 0, -.35, 0); [[.5, -.5], [-.5, -.2]].forEach(l => add(g, S(.5), mt(0x22c55e), l[0], l[1], 0, 1, .15, .5).rotation.z = l[0] > 0 ? .4 : -.4);
+      for (let i = 0; i < 5; i++) { const a = i * 1.2566; add(g, S(.4), mt(0xf472b6), Math.cos(a) * .45, .85 + Math.sin(a) * .45, 0, 1, .5, .3).rotation.z = a; } add(g, S(.2), mt(0xfacc15), 0, .85, .05);
+      add(g, S(.18), mt(0xef4444), -.9, -.9, .1);
+    }
+    return g;
+  }
+  function ui() {
+    if (grp) T.G.remove(grp); grp = make(); T.G.add(grp);
+    $('chips').innerHTML = K.chips(['a', 'b', 'p', 'g', 'n'].map(x => [x, esc(t(TX.k[x]))]), k, 'k'); $('eq').textContent = t(TX.ex[k]); $('pill').textContent = t(TX.vas[k]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[k])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[k]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Plant Tissues 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="boxes"><div class="box on" id="c1"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Plant Tissues 3D: a stem cross-section', 'উদ্ভিদ কলা 3D: কাণ্ডৰ প্ৰস্থচ্ছেদ'),
+    tap: N('Tap a tissue to highlight it in the stem.', 'কাণ্ডত এটা কলা হাইলাইট কৰিবলৈ ইয়াক টিপা।'), cells: N('Cells', 'কোষ'),
+    t: {
+      epi: [N('Epidermis', 'বাকলি (এপিডাৰ্মিছ)'), N('The outermost protective layer, usually one cell thick, with a waxy cuticle. It protects the inner tissues and cuts down water loss.', 'আটাইতকৈ বাহিৰৰ সুৰক্ষা স্তৰ, সাধাৰণতে এক কোষ ডাঠ, মোমৰ কিউটিকলযুক্ত। ই ভিতৰৰ কলা ৰক্ষা কৰে আৰু পানী হেৰোৱা কমায়।'), N('Living, closely packed', 'জীৱিত, ঠেকাঠেকিকৈ থকা')],
+      par: [N('Parenchyma', 'প্যাৰেনকাইমা'), N('Simple tissue of loosely packed, thin-walled cells. It stores food and fills the soft parts. With chloroplasts it is chlorenchyma and makes food.', 'শিথিলভাৱে থকা পাতল বেৰৰ কোষৰ সৰল কলা। ই খাদ্য জমা কৰে আৰু কোমল অংশ ভৰাই ৰাখে। ক্ল’ৰ’প্লাষ্ট থাকিলে ক্ল’ৰেনকাইমা, খাদ্য বনায়।'), N('Living, thin walls', 'জীৱিত, পাতল বেৰ')],
+      col: [N('Collenchyma', 'কলেনকাইমা'), N('Living cells with extra thick corners. It gives flexibility and mechanical support, so the stem can bend without breaking.', 'কোণবোৰ অতিৰিক্ত ডাঠ থকা জীৱিত কোষ। ই নমনীয়তা আৰু যান্ত্ৰিক সমৰ্থন দিয়ে, গতিকে কাণ্ড নভঙাকৈ হেলিব পাৰে।'), N('Living, thick corners', 'জীৱিত, ডাঠ কোণ')],
+      scl: [N('Sclerenchyma', 'স্ক্লেৰেনকাইমা'), N('Dead cells with thick walls hardened by lignin. It makes the plant hard and stiff, as in the husk of a coconut.', 'লিগনিনেৰে কঠিন হোৱা ডাঠ বেৰযুক্ত মৃত কোষ। ই উদ্ভিদক কঠিন আৰু শক্ত কৰে, যেনে নাৰিকলৰ খোলা।'), N('Dead, lignin walls', 'মৃত, লিগনিনৰ বেৰ')],
+      xyl: [N('Xylem', 'জাইলেম'), N('Complex tissue of tracheids, vessels, fibres and parenchyma. It carries water and minerals from the roots up to the leaves.', 'ট্ৰেকিড, ভেছেল, তন্তু আৰু প্যাৰেনকাইমাৰ জটিল কলা। ই শিপাৰ পৰা পাতলৈ পানী আৰু খনিজ লৱণ কঢ়িয়ায়।'), N('Mostly dead', 'বেছিভাগ মৃত')],
+      phl: [N('Phloem', 'ফ্ল’য়েম'), N('Complex tissue of sieve tubes, companion cells, fibres and parenchyma. It carries the food made in the leaves to all parts of the plant.', 'চালনী নলী, সঙ্গী কোষ, তন্তু আৰু প্যাৰেনকাইমাৰ জটিল কলা। ই পাতত তৈয়াৰ হোৱা খাদ্য উদ্ভিদৰ সকলো ঠাইলৈ কঢ়িয়ায়।'), N('Mostly living', 'বেছিভাগ জীৱিত')]
+    },
+    leg: N('This is a diagram, not a real slice. The cells are bigger than real cells so that you can see them.', 'এইটো এখন চিত্ৰ, প্ৰকৃত টুকুৰা নহয়। কোষবোৰ দেখিবলৈ প্ৰকৃত কোষতকৈ ডাঙৰ কৰি অংকন কৰা হৈছে।')
+  };
+  const KEYS = ['epi', 'par', 'col', 'scl', 'xyl', 'phl'], COL = { epi: 0xf59e0b, par: 0x86efac, col: 0xa3e635, scl: 0x92400e, xyl: 0x2563eb, phl: 0xec4899 };
+  let sel = null;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6.4, vh: 5.2, frame(now) { T.G.rotation.z = K.low ? 0 : .5 * Math.sin(now / 3500); } });
+  T.G.rotation.x = -1.0;
+  const cellsOf = { epi: [], par: [], col: [], scl: [], xyl: [], phl: [] };
+  const ring = (key, n, r, rad, ph) => { for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + (ph || 0); cellsOf[key].push([r * Math.cos(a), r * Math.sin(a), rad]); } };
+  ring('epi', 44, 2.42, .15); ring('col', 36, 2.12, .16); ring('par', 28, 1.88, .2, .1); ring('par', 24, 1.62, .2, .2);
+  [[0, 0], [.3, 0], [-.3, 0], [0, .3], [0, -.3]].forEach(o => cellsOf.par.push([o[0], o[1], .17]));   // pith
+  for (let i = 0; i < 8; i++) {   // eight vascular bundles: xylem inside, phloem outside, a cap of sclerenchyma fibres outermost
+    const a = i * 2 * Math.PI / 8 + .2, c = Math.cos(a), s = Math.sin(a), P = (r, d) => [r * c - d * s, r * s + d * c];
+    [-.15, 0, .15].forEach(d => { const q = P(1.32, d); cellsOf.scl.push([q[0], q[1], .09]); });
+    [[1.02, -.11], [1.02, .11], [1.14, 0], [.92, 0]].forEach(o => { const q = P(o[0], o[1]); cellsOf.phl.push([q[0], q[1], .075]); });
+    [[.78, -.14, .12], [.78, .14, .12], [.6, 0, .1], [.9, 0, .06], [.5, -.12, .06], [.5, .12, .06]].forEach(o => { const q = P(o[0], o[1]); cellsOf.xyl.push([q[0], q[1], o[2]]); });
+  }
+  const MESH = {}, dummy = new THREE.Object3D();
+  KEYS.forEach(k => {
+    const m = new THREE.MeshStandardMaterial({ color: COL[k], roughness: .5, transparent: true, opacity: 1 }), a = cellsOf[k], im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, k === 'epi' ? 5 : 12), m, a.length);
+    a.forEach((c, i) => { dummy.position.set(c[0], c[1], 0); dummy.rotation.x = Math.PI / 2; dummy.scale.set(c[2], k === 'epi' ? .9 : .7, c[2]); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+    T.G.add(im); MESH[k] = im;
+  });
+  function apply() {
+    KEYS.forEach(k => { const m = MESH[k].material; m.opacity = sel === null || sel === k ? 1 : .12; m.depthWrite = m.opacity > .5; m.emissive.setHex(sel === k ? 0x333333 : 0); });
+    $('chips').innerHTML = K.chips(KEYS.map(k => [k, esc(t(TX.t[k][0]))]), sel, 'o');
+    const c = $('c1'); if (sel === null) c.innerHTML = '<b>' + esc(t(TX.title)) + '</b>' + esc(t(TX.tap)); else { const d = TX.t[sel]; c.innerHTML = '<b>' + esc(t(d[0])) + '</b>' + esc(t(d[1])) + '<br><i>' + esc(t(TX.cells)) + ': ' + esc(t(d[2])) + '</i>'; }
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { sel = sel === b.dataset.o ? null : b.dataset.o; apply(); } };
+  apply();
+})();
+</script>
+</body></html>

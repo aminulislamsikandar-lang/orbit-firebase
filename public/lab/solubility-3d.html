@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Solubility and Saturation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="add"></button><button class="btn" id="re"></button></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Solubility and Saturation 3D', 'দ্ৰৱণীয়তা আৰু সম্পৃক্ততা 3D'),
+    add: N('+ Add 10 g of KNO₃', '+ ১০ g KNO₃ যোগ কৰা'), re: N('Reset', 'পুনৰ'),
+    dis: N('Dissolved', 'দ্ৰৱীভূত'), un: N('Undissolved', 'অদ্ৰৱীভূত'), wat: N('in 100 g water', '১০০ g পানীত'),
+    st: { u: N('Unsaturated', 'অসম্পৃক্ত'), s: N('Saturated', 'সম্পৃক্ত') },
+    cap: {
+      u: N('The water can still dissolve more KNO₃ at this temperature, so the solution is unsaturated.', 'এই উষ্ণতাত পানীয়ে আৰু KNO₃ দ্ৰৱীভূত কৰিব পাৰে, গতিকে দ্ৰৱণটো অসম্পৃক্ত।'),
+      s: N('No more can dissolve: the extra KNO₃ stays at the bottom. The solution is saturated. The most that dissolves in 100 g of water is the solubility.', 'আৰু দ্ৰৱীভূত নহয়: অতিৰিক্ত KNO₃ তলত থাকে। দ্ৰৱণটো সম্পৃক্ত। ১০০ g পানীত সৰ্বাধিক যিমান দ্ৰৱীভূত হয় সেয়াই দ্ৰৱণীয়তা।')
+    },
+    heat: N('Raising the temperature increased the solubility, so more KNO₃ dissolved.', 'উষ্ণতা বঢ়াৰ ফলত দ্ৰৱণীয়তা বাঢ়িল, গতিকে বেছি KNO₃ দ্ৰৱীভূত হ’ল।'),
+    cool: N('Lowering the temperature decreased the solubility, so the extra KNO₃ came out as crystals.', 'উষ্ণতা কমোৱাত দ্ৰৱণীয়তা কমিল, গতিকে অতিৰিক্ত KNO₃ কেলাস হৈ ওলাল।'),
+    leg: N('Solubility of KNO₃ (g per 100 g water): about 38 at 25 °C, 85 at 50 °C, 169 at 80 °C. Each orange ball stands for about 6 g.', 'KNO₃ ৰ দ্ৰৱণীয়তা (১০০ g পানীত g): ২৫ °C ত প্ৰায় ৩৮, ৫০ °C ত ৮৫, ৮০ °C ত ১৬৯। প্ৰতিটো কমলা বলে প্ৰায় ৬ g বুজায়।')
+  };
+  const SOL = { 25: 38, 50: 85, 80: 169 }, BX = 2.2, BY = 1.4, BZ = 1, R = .09, G = 6, MAXG = 250;
+  let temp = 25, total = 0, last = '';
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('add').textContent = t(TX.add); $('re').textContent = t(TX.re);
+  const T = K.three($('cv'), { vw: 7, vh: 3.5, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .22 * Math.sin(now / 1700); T.G.rotation.x = K.low ? 0 : .08 * Math.sin(now / 2300);
+    tick(dt);
+  } });
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const water = new THREE.Mesh(new THREE.BoxGeometry(BX * 2 - .04, BY * 1.7, BZ * 2 - .04), new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: .16, depthWrite: false }));
+  water.position.y = -BY + BY * .85; T.G.add(water);
+  const gd = new THREE.SphereGeometry(R, 10, 8), mo = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: .4 });
+  const gc = new THREE.BoxGeometry(.26, .26, .26), mc = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: .4 });
+  const D = [], C = []; let acc = 0;
+  const cap = () => SOL[temp], dis = () => Math.min(total, cap());
+  function addDot() { const m = new THREE.Mesh(gd, mo); m.position.set((Math.random() * 2 - 1) * (BX - R), (Math.random() * 1.6 - 1) * (BY - R) , (Math.random() * 2 - 1) * (BZ - R)); m.userData.v = [(Math.random() - .5) * .6, (Math.random() - .5) * .6, (Math.random() - .5) * .6]; T.G.add(m); D.push(m); }
+  function sync() {
+    const nd = Math.round(dis() / G), nc = Math.round((total - dis()) / G);
+    while (D.length < nd) addDot(); while (D.length > nd) T.G.remove(D.pop());
+    while (C.length < nc) { const i = C.length, m = new THREE.Mesh(gc, mc); m.position.set(-1.8 + .4 * (i % 10), -BY + .13 + .28 * Math.floor(i / 40), -.6 + .4 * (Math.floor(i / 10) % 4)); m.rotation.y = Math.random(); T.G.add(m); C.push(m); }
+    while (C.length > nc) T.G.remove(C.pop());
+  }
+  function tick(dt) {
+    D.forEach(m => {
+      const p = m.position, v = m.userData.v;
+      for (let i = 0; i < 3; i++) v[i] += (Math.random() - .5) * 1.2 * dt;
+      const l = Math.hypot(v[0], v[1], v[2]) || 1, k = .5 / l; for (let i = 0; i < 3; i++) v[i] += (v[i] * k - v[i]) * Math.min(1, dt * 2);
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      if (p.x > BX - R) { p.x = BX - R; v[0] = -Math.abs(v[0]); } else if (p.x < -BX + R) { p.x = -BX + R; v[0] = Math.abs(v[0]); }
+      if (p.z > BZ - R) { p.z = BZ - R; v[2] = -Math.abs(v[2]); } else if (p.z < -BZ + R) { p.z = -BZ + R; v[2] = Math.abs(v[2]); }
+      if (p.y < -BY + R) { p.y = -BY + R; v[1] = Math.abs(v[1]); } else if (p.y > BY * .7) { p.y = BY * .7; v[1] = -Math.abs(v[1]); }
+    });
+    acc += dt; if (acc > .09) { acc = 0; sync(); }
+  }
+  function ui() {
+    const d = dis(), u = total - d, sat = u > .01 || total >= cap();
+    $('chips').innerHTML = K.chips([25, 50, 80].map(k => [k, k + ' °C']), temp, 'tp');
+    $('eq').textContent = t(TX.dis) + ': ' + Math.round(d) + ' g ' + t(TX.wat) + (u > .01 ? ' · ' + t(TX.un) + ': ' + Math.round(u) + ' g' : '');
+    $('pill').textContent = t(total === 0 ? TX.st.u : sat ? TX.st.s : TX.st.u); $('pill').className = 'pill ' + (sat && total > 0 ? 'bad' : 'ok');
+    $('cap').textContent = (last ? t(TX[last]) + ' ' : '') + (total === 0 ? '' : t(sat ? TX.cap.s : TX.cap.u));
+    $('add').disabled = total >= MAXG;
+  }
+  $('add').onclick = () => { last = ''; total = Math.min(MAXG, total + 10); ui(); };
+  $('re').onclick = () => { last = ''; total = 0; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-tp]'); if (b) { const n = +b.dataset.tp, before = dis(); temp = n; last = total > 0 ? (dis() > before ? 'heat' : dis() < before ? 'cool' : '') : ''; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Average speed</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const J = {
+    a: [N('Bus and train', 'বাছ আৰু ৰে’ল'), [[40, 1], [60, 2]]],
+    b: [N('There and back', 'যোৱা আৰু উভতি অহা'), [[60, 2], [60, 1]]],
+    c: [N('Walk and bus', 'খোজ আৰু বাছ'), [[2, .5], [18, .5]]],
+    d: [N('With a stop', 'ৰখাসহ'), [[20, 1], [30, 1], [0, 1]]]
+  };
+  const TX = {
+    title: N('Virtual Lab: Finding the average speed of a journey', 'Virtual Lab: যাত্ৰাৰ গড় দ্ৰুতি নিৰ্ণয়'),
+    names: [N('Journey', 'যাত্ৰা'), N('Legs', 'অংশ'), N('Distance', 'দূৰত্ব'), N('Time', 'সময়'), N('Average', 'গড়')],
+    msg: [
+      N('Pick a journey. Each journey has two or three legs, and the speed can change from leg to leg.', 'এটা যাত্ৰা বাছি লোৱা। প্ৰতিটো যাত্ৰাত দুটা বা তিনিটা অংশ আছে, আৰু প্ৰতিটো অংশত দ্ৰুতি সলনি হ’ব পাৰে।'),
+      N('For each leg, speed = distance ÷ time.', 'প্ৰতিটো অংশৰ বাবে, দ্ৰুতি = দূৰত্ব ÷ সময়।'),
+      N('Add the distances of all the legs to get the total distance.', 'সকলো অংশৰ দূৰত্ব যোগ কৰি মুঠ দূৰত্ব উলিওৱা।'),
+      N('Add the times of all the legs, including any stop, to get the total time.', 'যিকোনো ৰখা সময়সহ সকলো অংশৰ সময় যোগ কৰি মুঠ সময় উলিওৱা।'),
+      N('Average speed = total distance ÷ total time.', 'গড় দ্ৰুতি = মুঠ দূৰত্ব ÷ মুঠ সময়।')
+    ],
+    act: [N('Show the legs', 'অংশবোৰ দেখুওৱা'), N('Add the distances', 'দূৰত্ব যোগ কৰা'), N('Add the times', 'সময় যোগ কৰা'), N('Find the average speed', 'গড় দ্ৰুতি উলিওৱা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    leg: N('Leg', 'অংশ'), mean: N('Mean of the speeds', 'দ্ৰুতিৰ গড়'), note: { diff: N('is not the same. You must divide the total distance by the total time.', 'একে নহয়। মুঠ দূৰত্বক মুঠ সময়েৰে ভাগ কৰিব লাগিব।'), same: N('is equal here only because the two legs took the same time.', 'ইয়াত কেৱল সমান কাৰণ দুয়ো অংশত সমান সময় লাগিছে।') },
+    safe: N('Average speed is not the average of the speeds. It is the total distance divided by the total time taken.', 'গড় দ্ৰুতি মানে দ্ৰুতিবোৰৰ গড় নহয়। ই মুঠ দূৰত্বক লোৱা মুঠ সময়েৰে ভাগ কৰা মান।')
+  };
+  const COL = ['#3b82f6', '#f97316', '#a3a3a3'];
+  let step = 0, k = 'a';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (x, y, s, sz, col, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const f = x => String(Math.round(x * 100) / 100);
+  function draw() {
+    const L = J[k][1], D = L.reduce((a, l) => a + l[0], 0), Ti = L.reduce((a, l) => a + l[1], 0); let s = tx(200, 44, esc(t(J[k][0])), 20, 'var(--hot)');
+    if (step >= 1) { let x = 30; L.forEach((l, i) => { const w = Math.max(24, D ? l[0] / D * 340 : 0), c = COL[i % 3]; s += `<rect x="${x}" y="64" width="${w}" height="20" rx="5" fill="${c}"/>` + tx(x + w / 2, 99, esc(t(TX.leg)) + ' ' + (i + 1), 10.5, 'var(--mut)'); x += w; }); }
+    if (step >= 1) L.forEach((l, i) => { const y = 128 + i * 20; s += tx(30, y, esc(t(TX.leg)) + ' ' + (i + 1) + ': ' + l[0] + ' km ÷ ' + l[1] + ' h = ' + f(l[0] / l[1]) + ' km/h', 13, COL[i % 3], 'start'); });
+    const y0 = 128 + L.length * 20 + 8;
+    if (step >= 2) s += tx(30, y0, esc(L.map(l => l[0]).join(' + ')) + ' = ' + f(D) + ' km', 14, 'var(--cold)', 'start');
+    if (step >= 3) s += tx(30, y0 + 22, esc(L.map(l => l[1]).join(' + ')) + ' = ' + f(Ti) + ' h', 14, 'var(--cold)', 'start');
+    if (step >= 4) {
+      const avg = D / Ti, sp = L.filter(l => l[0] > 0 || true).map(l => l[0] / l[1]), mean = sp.reduce((a, b) => a + b, 0) / sp.length, same = Math.abs(avg - mean) < .01;
+      s += tx(30, y0 + 50, f(D) + ' ÷ ' + f(Ti) + ' = ' + f(Math.round(avg * 100) / 100) + ' km/h', 20, 'var(--hot)', 'start');
+      s += tx(30, y0 + 72, esc(t(TX.mean)) + ' = ' + f(mean) + ' km/h ' + esc(t(same ? TX.note.same : TX.note.diff)), 10.5, 'var(--mut)', 'start');
+    }
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(Object.keys(J).map(x => [x, esc(t(J[x][0]))]), k, 'k'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw(); }
+  $('act').onclick = () => { step = step >= 4 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

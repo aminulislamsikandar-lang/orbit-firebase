@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Vertebrate Classes 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Vertebrate Classes 3D: heart and skin', 'মেৰুদণ্ডী শ্ৰেণী 3D: হৃদপিণ্ড আৰু ছাল'),
+    k: { p: N('Pisces', 'মৎস্য'), a: N('Amphibia', 'উভচৰ'), r: N('Reptilia', 'সৰীসৃপ'), b: N('Aves', 'পক্ষী'), m: N('Mammalia', 'স্তন্যপায়ী') },
+    ch: N('chambers', 'প্ৰকোষ্ঠ'), cold: N('Cold-blooded', 'শীতল ৰক্তযুক্ত'), warm: N('Warm-blooded', 'উষ্ণ ৰক্তযুক্ত'),
+    h1: N('Heart and breathing', 'হৃদপিণ্ড আৰু শ্বসন'), h2: N('Skin and young', 'ছাল আৰু সন্তান'),
+    b1: {
+      p: N('Two-chambered heart (one atrium, one ventricle). Breathe with gills. Cold-blooded.', 'দুই প্ৰকোষ্ঠৰ হৃদপিণ্ড (এটা অলিন্দ, এটা নিলয়)। কাঁড়েৰে শ্বসন। শীতল ৰক্তযুক্ত।'),
+      a: N('Three-chambered heart. Breathe with gills (young) and lungs or skin (adult). Cold-blooded.', 'তিনি প্ৰকোষ্ঠৰ হৃদপিণ্ড। কাঁড় (শাবক) আৰু ফুচফুচ বা ছালেৰে (প্ৰাপ্তবয়স্ক) শ্বসন। শীতল ৰক্তযুক্ত।'),
+      r: N('Mostly three-chambered heart (crocodile has four). Breathe with lungs. Cold-blooded.', 'বেছিভাগৰ তিনি প্ৰকোষ্ঠৰ হৃদপিণ্ড (কুমীৰৰ চাৰি)। ফুচফুচেৰে শ্বসন। শীতল ৰক্তযুক্ত।'),
+      b: N('Four-chambered heart. Breathe with lungs. Warm-blooded. Forelimbs are modified into wings.', 'চাৰি প্ৰকোষ্ঠৰ হৃদপিণ্ড। ফুচফুচেৰে শ্বসন। উষ্ণ ৰক্তযুক্ত। আগৰ ভৰি ডেউকালৈ ৰূপান্তৰিত।'),
+      m: N('Four-chambered heart. Breathe with lungs. Warm-blooded. Have mammary glands to feed the young.', 'চাৰি প্ৰকোষ্ঠৰ হৃদপিণ্ড। ফুচফুচেৰে শ্বসন। উষ্ণ ৰক্তযুক্ত। সন্তানক গাখীৰ খুৱাবলৈ স্তন্যগ্ৰন্থি আছে।')
+    },
+    b2: {
+      p: N('Skin has scales or plates. Lay eggs in water. Examples: rohu, shark, sea horse.', 'ছালত আঁহ বা প্লেট আছে। পানীত কণী পাৰে। উদাহৰণ: ৰৌ, হাংগৰ, সাগৰীয় ঘোঁৰা।'),
+      a: N('Moist skin without scales. Lay eggs in water. Examples: frog, toad, salamander.', 'আঁহবিহীন আদ্ৰ ছাল। পানীত কণী পাৰে। উদাহৰণ: ভেকুলী, টড, চেলামেণ্ডাৰ।'),
+      r: N('Dry skin with scales. Lay eggs with tough covering on land. Examples: snake, lizard, turtle, crocodile.', 'আঁহযুক্ত শুকান ছাল। মাটিত শক্ত আৱৰণযুক্ত কণী পাৰে। উদাহৰণ: সাপ, গিৰগিটি, কাছ, কুমীৰ।'),
+      b: N('Body covered with feathers. Lay eggs. Most can fly. Examples: crow, pigeon, ostrich.', 'শৰীৰ পাখিৰে ঢকা। কণী পাৰে। বেছিভাগে উৰিব পাৰে। উদাহৰণ: কাউৰী, পাৰ, উটপাখী।'),
+      m: N('Skin with hair or fur. Most give birth to young ones (a few lay eggs). Examples: human, dog, whale, bat.', 'ছালত ৰোম বা ফাৰ আছে। বেছিভাগে সন্তান জন্ম দিয়ে (কেইটামানে কণী পাৰে)। উদাহৰণ: মানুহ, কুকুৰ, তিমি, বাদুলি।')
+    },
+    leg: N('Blue = blood with less oxygen, red = blood with more oxygen, purple = mixed. The heart beats in the model.', 'নীলা = কম অক্সিজেনযুক্ত তেজ, ৰঙা = বেছি অক্সিজেনযুক্ত তেজ, বেঙুনীয়া = মিহলি। মডেলত হৃদপিণ্ড স্পন্দিত হয়।')
+  };
+  const CH = { p: 2, a: 3, r: 3, b: 4, m: 4 };
+  let k = 'p', heart = null, skin = null;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 7.6, vh: 4.6, frame(now) { if (heart) { heart.scale.setScalar(1 + .05 * Math.max(0, Math.sin(now / 220))); heart.rotation.y = .5 * Math.sin(now / 2500); } if (skin) skin.rotation.y = .4 * Math.sin(now / 3000); } });
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, transparent: (o || 1) < 1, opacity: o || 1 });
+  const add = (g, geo, m, x, y, z, sx, sy, sz) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); g.add(e); return e; };
+  const S = r => new THREE.SphereGeometry(r, 18, 14);
+  const BLU = 0x3b82f6, RED = 0xdc2626, MIX = 0x9333ea;
+  function mkHeart() {
+    const g = new THREE.Group(), n = CH[k];
+    if (n === 2) { add(g, S(.55), mt(BLU), 0, .65, 0); add(g, S(.75), mt(MIX), 0, -.4, 0); }
+    else if (n === 3) { add(g, S(.5), mt(BLU), -.55, .7, 0); add(g, S(.5), mt(RED), .55, .7, 0); add(g, S(.8), mt(MIX), 0, -.4, 0, 1.3, 1, 1); }
+    else { add(g, S(.5), mt(BLU), -.55, .7, 0); add(g, S(.5), mt(RED), .55, .7, 0); add(g, S(.65), mt(BLU), -.5, -.4, 0); add(g, S(.65), mt(RED), .5, -.4, 0); add(g, new THREE.BoxGeometry(.05, 2.2, .9), mt(0x1f2937), 0, .1, 0); }
+    g.position.x = -1.7; return g;
+  }
+  function mkSkin() {
+    const g = new THREE.Group();
+    if (k === 'p') { for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { const d = add(g, new THREE.CylinderGeometry(.28, .28, .05, 16), mt(r % 2 ? 0x94a3b8 : 0xcbd5e1), -1.3 + c * .36 + (r % 2) * .18, 1.1 - r * .3, r * .02); d.rotation.x = Math.PI / 2; } }
+    else if (k === 'a') { add(g, new THREE.BoxGeometry(3, 2, .12), mt(0x65a30d), 0, 0, 0); for (let i = 0; i < 24; i++) add(g, S(.06), mt(0xbfdbfe, .8), -1.3 + (i % 8) * .37, .7 - Math.floor(i / 8) * .6, .09); }
+    else if (k === 'r') { for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) add(g, new THREE.BoxGeometry(.3, .22, .08), mt((r + c) % 2 ? 0x854d0e : 0xa16207), -1.3 + c * .33, 1.1 - r * .25, 0); }
+    else if (k === 'b') { for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { const f = add(g, S(.3), mt(r % 2 ? 0xe5e7eb : 0x93c5fd), -1.3 + c * .37 + (r % 2) * .18, 1.1 - r * .33, r * .02, .45, 1, .2); f.rotation.z = -.4; } }
+    else { add(g, new THREE.BoxGeometry(3, 2, .1), mt(0xd6a77a), 0, 0, 0); for (let i = 0; i < 90; i++) { const h = add(g, new THREE.CylinderGeometry(.012, .012, .45, 4), mt(0x78350f), -1.4 + (i % 15) * .2 + (Math.random() - .5) * .08, .85 - Math.floor(i / 15) * .33, .22); h.rotation.z = (Math.random() - .5) * .5; } }
+    g.position.x = 1.9; return g;
+  }
+  function ui() {
+    if (heart) T.G.remove(heart); if (skin) T.G.remove(skin); heart = mkHeart(); skin = mkSkin(); T.G.add(heart); T.G.add(skin);
+    $('chips').innerHTML = K.chips(Object.keys(TX.k).map(x => [x, esc(t(TX.k[x]))]), k, 'k'); $('eq').textContent = CH[k] + ' ' + t(TX.ch); $('pill').textContent = t(k === 'b' || k === 'm' ? TX.warm : TX.cold);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[k])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[k]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

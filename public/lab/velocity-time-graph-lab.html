@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Velocity-time graph</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img"></svg></div>
+<p class="msg" id="msg"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<p class="safe" id="safe"></p></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Plotting a velocity-time graph', 'Virtual Lab: বেগ-সময় লেখ আঁকা'),
+    k: { c: N('Constant velocity', 'ধ্ৰুৱক বেগ'), a: N('Uniform acceleration', 'সুষম ত্বৰণ'), r: N('Uniform retardation', 'সুষম মন্দন'), j: N('A real journey', 'এটা প্ৰকৃত যাত্ৰা') },
+    msg: {
+      c: N('A horizontal line: the velocity does not change, so the acceleration is zero. The area under the line (a rectangle, v × t) is the displacement.', 'অনুভূমিক ৰেখা: বেগ সলনি নহয়, গতিকে ত্বৰণ শূন্য। ৰেখাৰ তলৰ ক্ষেত্ৰফল (আয়ত, v × t)ই সৰণ।'),
+      a: N('A straight slanting line: the velocity grows by equal amounts in equal times, so the acceleration is uniform. The slope is the acceleration, and the area under the line is the displacement.', 'পোন হেলনীয়া ৰেখা: সমান সময়ত বেগ সমান পৰিমাণে বাঢ়ে, গতিকে ত্বৰণ সুষম। ঢালেই ত্বৰণ, আৰু ৰেখাৰ তলৰ ক্ষেত্ৰফল সৰণ।'),
+      r: N('A line sloping down: the velocity decreases by equal amounts, so there is uniform retardation (negative acceleration). The car comes to rest.', 'তললৈ হেলনীয়া ৰেখা: বেগ সমান পৰিমাণে কমে, গতিকে সুষম মন্দন (ঋণাত্মক ত্বৰণ)। গাড়ী ৰৈ যায়।'),
+      j: N('Speeding up (positive slope), a steady speed (flat), then braking (negative slope). The total area under the graph is the whole displacement: 160 m.', 'দ্ৰুত হোৱা (ধনাত্মক ঢাল), স্থিৰ গতি (চেপেটা), তাৰ পিছত ব্ৰেক (ঋণাত্মক ঢাল)। লেখৰ তলৰ মুঠ ক্ষেত্ৰফল গোটেই সৰণ: ১৬০ m।')
+    },
+    v: N('velocity (m/s)', 'বেগ (m/s)'), tm: N('time (s)', 'সময় (s)'), a: N('acceleration (slope)', 'ত্বৰণ (ঢাল)'), ar: N('area = displacement', 'ক্ষেত্ৰফল = সৰণ'),
+    safe: N('Acceleration = the slope of the velocity-time graph. Displacement = the area under it.', 'ত্বৰণ = বেগ-সময় লেখৰ ঢাল। সৰণ = ইয়াৰ তলৰ ক্ষেত্ৰফল।')
+  };
+  const F = { c: () => 12, a: x => 2 * x, r: x => 20 - 2 * x, j: x => x < 2 ? 10 * x : x < 8 ? 20 : 20 - 10 * (x - 8) };
+  const SL = { c: () => 0, a: () => 2, r: () => -2, j: x => x < 2 ? 10 : x < 8 ? 0 : -10 };
+  let k = 'c';
+  $('ttl').textContent = t(TX.title); $('safe').textContent = t(TX.safe);
+  const X0 = 60, X1 = 380, Y0 = 232, Y1 = 66, gx = x => X0 + x / 10 * (X1 - X0), gy = v => Y0 - v / 25 * (Y0 - Y1);
+  function frame() {
+    let s = '';
+    for (let i = 0; i <= 5; i++) s += `<line x1="${X0}" y1="${gy(i * 5)}" x2="${X1}" y2="${gy(i * 5)}" stroke="var(--ln)" stroke-opacity=".35"/><text x="${X0 - 6}" y="${gy(i * 5) + 4}" text-anchor="end" style="fill:var(--mut);font-size:10px">${i * 5}</text>`;
+    for (let i = 0; i <= 10; i += 2) s += `<line x1="${gx(i)}" y1="${Y0}" x2="${gx(i)}" y2="${Y1}" stroke="var(--ln)" stroke-opacity=".35"/><text x="${gx(i)}" y="${Y0 + 13}" text-anchor="middle" style="fill:var(--mut);font-size:10px">${i}</text>`;
+    s += `<polygon id="ar" fill="var(--cold)" fill-opacity=".3"/><line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="currentColor" stroke-width="2"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 6}" stroke="currentColor" stroke-width="2"/>`;
+    s += `<text x="${(X0 + X1) / 2}" y="${Y0 + 26}" text-anchor="middle" style="fill:var(--tx);font-size:11px;font-weight:700">${esc(t(TX.tm))}</text><text x="12" y="${(Y0 + Y1) / 2}" transform="rotate(-90 12 ${(Y0 + Y1) / 2})" text-anchor="middle" style="fill:var(--tx);font-size:11px;font-weight:700">${esc(t(TX.v))}</text>`;
+    s += `<polyline id="gp" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><circle id="gd" r="5" fill="var(--tx)"/><text id="at" x="${(X0 + X1) / 2}" y="${Y0 - 12}" text-anchor="middle" style="fill:var(--tx);font-size:12px;font-weight:700"></text>`;
+    $('sv').innerHTML = s; $('sv').setAttribute('aria-label', t(TX.title));
+  }
+  function set(p) {
+    const tt = 10 * p, n = Math.max(1, Math.round(p * 80)), pts = []; let area = 0;
+    for (let i = 0; i <= n; i++) { const q = i / n * tt; pts.push([q, F[k](q)]); if (i) area += (pts[i][1] + pts[i - 1][1]) / 2 * (q - pts[i - 1][0]); }
+    $('gp').setAttribute('points', pts.map(a => gx(a[0]) + ',' + gy(a[1])).join(' '));
+    $('ar').setAttribute('points', gx(0) + ',' + gy(0) + ' ' + pts.map(a => gx(a[0]) + ',' + gy(a[1])).join(' ') + ' ' + gx(tt) + ',' + gy(0));
+    const v = F[k](tt), a = SL[k](tt); $('gd').setAttribute('cx', gx(tt)); $('gd').setAttribute('cy', gy(v));
+    $('eq').textContent = 't = ' + tt.toFixed(1) + ' s · v = ' + v.toFixed(1) + ' m/s'; $('pill').textContent = t(TX.a) + ' = ' + (a > 0 ? '+' : '') + a.toFixed(1) + ' m/s²';
+    $('at').textContent = tt > .1 ? t(TX.ar) + ' = ' + area.toFixed(1) + ' m' : '';
+    $('msg').textContent = p >= 1 ? t(TX.msg[k]) : '';
+  }
+  const PL = K.player({ button: 'play', dur: 8, set });
+  function ui() { $('chips').innerHTML = K.chips(['c', 'a', 'r', 'j'].map(x => [x, esc(t(TX.k[x]))]), k, 'k'); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { PL.stop(); k = b.dataset.k; ui(); PL.set(0); PL.label(); } };
+  frame(); ui(); PL.set(0); PL.label();
+})();
+</script></body></html>

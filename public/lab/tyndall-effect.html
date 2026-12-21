@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Tyndall effect</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Tyndall effect', 'Virtual Lab: টিণ্ডাল প্ৰভাৱ'),
+    names: [N('Liquids', 'তৰল'), N('Torch', 'টৰ্চ'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Take three beakers: A with salt solution, B with a little milk in water, C with muddy water.', 'তিনিটা বীকাৰ লোৱা: A ত নিমখৰ দ্ৰৱ, B ত পানীত অলপ গাখীৰ, C ত ঘোলা পানী।'),
+      N('Switch on a torch beside each beaker in a dark room.', 'অন্ধকাৰ কোঠাত প্ৰতিটো বীকাৰৰ কাষত এটা টৰ্চ জ্বলোৱা।'),
+      N('Look from the side: in which beakers can you see the path of the light?', 'কাষৰ পৰা চোৱা: কোনবোৰ বীকাৰত পোহৰৰ পথ দেখা পোৱা যায়?')
+    ],
+    act: [N('Pour the liquids', 'তৰলবোৰ ঢালা'), N('Switch on the torches', 'টৰ্চ জ্বলোৱা'), N('Look from the side', 'কাষৰ পৰা চোৱা'), N('Do it again', 'আকৌ কৰা')],
+    lb: [N('A: salt solution', 'A: নিমখৰ দ্ৰৱ'), N('B: milk (colloid)', 'B: গাখীৰ (কলয়ড)'), N('C: muddy water', 'C: ঘোলা পানী')],
+    safe: N('Safety: do not shine the torch into your eyes. Keep the beakers away from the table edge.', 'সুৰক্ষা: টৰ্চৰ পোহৰ চকুত নপেলাবা। বীকাৰবোৰ টেবুলৰ ধাৰৰ পৰা আঁতৰাই ৰাখা।'),
+    res: N('The light beam is visible in B and C because their particles are big enough to scatter light (Tyndall effect). In the true solution A the particles are too small, so the path of light is not seen. The same effect shows a sunbeam through mist or a forest canopy.', 'B আৰু C ত পোহৰৰ ৰশ্মি দেখা যায় কাৰণ সিহঁতৰ কণাবোৰ পোহৰ বিকিৰণ কৰিব পৰাকৈ ডাঙৰ (টিণ্ডাল প্ৰভাৱ)। প্ৰকৃত দ্ৰৱ A ত কণাবোৰ বৰ সৰু, গতিকে পোহৰৰ পথ দেখা নাযায়। কুঁহিয়াৰ বা বনৰ মাজেৰে অহা সূৰ্যৰ ৰশ্মি দেখাৰ কাৰণো এইটোৱেই।')
+  };
+  let step = 0;
+  const CX = [65, 195, 325], COL = ['#8ec9ff', '#f4f1e8', '#a9835a'];
+  const bk = i => {
+    const cx = CX[i], dots = i === 0 ? '' : Array.from({ length: i === 1 ? 26 : 12 }, (_, j) => { const x = cx - 28 + ((j * 37) % 56), y = 116 + ((j * 53) % 80); return `<circle class="dt${i}" cx="${x}" cy="${y}" r="${i === 1 ? 1.6 : 3.4}" fill="${i === 1 ? '#fff' : '#6d4c2f'}" opacity=".85"/>`; }).join('');
+    return `<clipPath id="c${i}"><path d="M${cx - 35} 90V196a12 12 0 0 0 12 12H${cx + 23}a12 12 0 0 0 12-12V90Z"/></clipPath>
+<g clip-path="url(#c${i})"><rect id="w${i}" x="${cx - 38}" y="110" width="76" height="100" fill="${COL[i]}" fill-opacity="${i === 2 ? .8 : i === 1 ? .9 : .5}" style="transform:translateY(100px);transition:transform 1.2s"/>
+<g id="p${i}" style="opacity:0;transition:opacity .5s">${dots}</g>
+<polygon id="bi${i}" points="${cx - 40},146 ${cx + 40},140 ${cx + 40},166 ${cx - 40},160" fill="#fff6b0" style="opacity:0;transition:opacity .8s"/></g>
+<path d="M${cx - 35} 90V196a12 12 0 0 0 12 12H${cx + 23}a12 12 0 0 0 12-12V90" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="t${i}" style="opacity:0;transition:opacity .5s"><rect x="${cx - 62}" y="146" width="22" height="14" rx="3" fill="#475569"/>
+<polygon points="${cx - 40},146 ${cx - 3},150 ${cx - 3},156 ${cx - 40},160" fill="#fff6b0" opacity=".45"/></g>
+<text x="${cx}" y="236" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:12px">${esc(t(TX.lb[i]))}</text>`;
+  };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<line x1="0" y1="210" x2="400" y2="210" stroke="var(--ln)" stroke-width="2"/>${bk(0)}${bk(1)}${bk(2)}
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[Math.min(step, 2)]); $('act').textContent = t(TX.act[step]); }
+  function pour() { $('act').disabled = true; [0, 1, 2].forEach(i => { $('w' + i).style.transform = 'translateY(0)'; }); setTimeout(() => { $('p1').style.opacity = 1; $('p2').style.opacity = 1; $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function torch() { [0, 1, 2].forEach(i => { $('t' + i).style.opacity = 1; }); step = 2; ui(); }
+  function look() {
+    $('act').disabled = true; $('bi1').style.opacity = .95; $('bi2').style.opacity = .95;
+    document.querySelectorAll('.dt2').forEach((d, j) => { d.style.transition = 'transform 2.5s'; d.style.transform = 'translateY(' + (92 - (+d.getAttribute('cy') - 116) * .3) + 'px)'; });
+    setTimeout(() => { step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }, 2600);
+  }
+  function reset() {
+    step = 0; [0, 1, 2].forEach(i => { $('w' + i).style.transform = 'translateY(100px)'; $('t' + i).style.opacity = 0; $('p' + i).style.opacity = 0; $('bi' + i).style.opacity = 0; });
+    document.querySelectorAll('.dt2').forEach(d => { d.style.transition = 'none'; d.style.transform = ''; }); ui();
+  }
+  $('act').onclick = () => [pour, torch, look, reset][step]();
+  ui();
+})();
+</script></body></html>

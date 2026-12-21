@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Distance and Displacement 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Distance and Displacement 3D', 'দূৰত্ব আৰু সৰণ 3D'),
+    k: { s: N('Straight', 'পোনা'), r: N('Right angle', 'সমকোণ'), b: N('There and back', 'যোৱা আৰু উভতি অহা'), c: N('Circular track', 'বৃত্তাকাৰ পথ') },
+    d: N('Distance', 'দূৰত্ব'), s: N('Displacement', 'সৰণ'),
+    cap: {
+      s: N('Walk from A to B along a straight line. The distance (length of the path) and the displacement (straight line from A) are equal: 40 m.', 'A ৰ পৰা B লৈ পোনে পোনে খোজ কাঢ়া। দূৰত্ব (পথৰ দৈৰ্ঘ্য) আৰু সৰণ (A ৰ পৰা পোনপটীয়া ৰেখা) সমান: ৪০ m।'),
+      r: N('A to B is 40 m east, B to C is 30 m north. Distance = 40 + 30 = 70 m, but the displacement from A to C is only 50 m.', 'A ৰ পৰা B ৪০ m পূবে, B ৰ পৰা C ৩০ m উত্তৰে। দূৰত্ব = ৪০ + ৩০ = ৭০ m, কিন্তু A ৰ পৰা C লৈ সৰণ মাত্ৰ ৫০ m।'),
+      b: N('Go from A to B and come back to A. Distance = 80 m, but displacement = 0, because the final position is the same as the start.', 'A ৰ পৰা B লৈ গৈ A লৈ উভতি আহা। দূৰত্ব = ৮০ m, কিন্তু সৰণ = ০, কাৰণ শেষ অৱস্থান আৰম্ভণিৰ লগত একে।'),
+      c: N('On a circular track of radius 20 m, one full lap is a distance of 2πr ≈ 125.7 m but the displacement is zero. After half a lap the displacement is the diameter, 40 m.', '২০ m ব্যাসাৰ্ধৰ বৃত্তাকাৰ পথত এটা সম্পূৰ্ণ পাক ২πr ≈ ১২৫.৭ m দূৰত্ব কিন্তু সৰণ শূন্য। আধা পাক পিছত সৰণ ব্যাস, ৪০ m।')
+    },
+    h1: N('Distance', 'দূৰত্ব'), h2: N('Displacement', 'সৰণ'),
+    b1: N('The total length of the path travelled. It has only size (a scalar), it is never negative, and it never decreases.', 'ভ্ৰমণ কৰা পথৰ মুঠ দৈৰ্ঘ্য। ইয়াৰ কেৱল মান আছে (স্কেলাৰ), ই কেতিয়াও ঋণাত্মক নহয় আৰু কেতিয়াও কমি নাযায়।'),
+    b2: N('The shortest straight line from the starting point to the final point, with a direction (a vector). It can be zero.', 'আৰম্ভণি বিন্দুৰ পৰা শেষ বিন্দুলৈ আটাইতকৈ চুটি পোনপটীয়া ৰেখা, দিশসহ (ভেক্টৰ)। ই শূন্য হ’ব পাৰে।'),
+    leg: N('Green = start A, blue = turning point B, red = end C. The dashed line is the displacement. 1 unit = 10 m.', 'সেউজীয়া = আৰম্ভণি A, নীলা = মোৰ B, ৰঙা = শেষ C। ডেশ ৰেখা সৰণ। ১ একক = ১০ m।')
+  };
+  const PATHS = {
+    s: [[-2, 0], [2, 0]], r: [[-2, 1], [2, 1], [2, -2]], b: [[-2, 0], [2, 0], [-2, 0]]
+  };
+  let k = 's', p = 0, pos = new THREE.Vector3(), A = new THREE.Vector3(), mk = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 4.8, frame(now) { T.G.rotation.y = K.low ? 0 : .12 * Math.sin(now / 3000); } });
+  T.G.rotation.x = .95;
+  const grid = new THREE.GridHelper(8, 16, 0x94a3b8, 0xcbd5e1); grid.rotation.x = Math.PI / 2; grid.position.z = -.02; T.G.add(grid);   // 'ground', drawn in the x-y plane
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 }), UP = new THREE.Vector3(0, 1, 0);
+  const seg = (m, a, b) => { const d = b.clone().sub(a), L = d.length() || 1e-4; m.position.copy(a.clone().add(b).multiplyScalar(.5)); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UP, d.normalize()); };
+  const runner = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), mt(0xf97316)); T.G.add(runner);
+  const dis = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, 1, 8), mt(0xe11d48)); T.G.add(dis);
+  const pg = new THREE.Group(); T.G.add(pg);
+  const pts = () => k === 'c' ? Array.from({ length: 65 }, (_, i) => [2 * Math.cos(i / 64 * 2 * Math.PI), 2 * Math.sin(i / 64 * 2 * Math.PI)]) : PATHS[k];
+  const V = a => new THREE.Vector3(a[0], a[1], 0);
+  let cum = [], total = 0, P = [];
+  function build() {
+    while (pg.children.length) pg.remove(pg.children[0]);
+    P = pts().map(V); cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + P[i].distanceTo(P[i - 1])); total = cum[cum.length - 1];
+    for (let i = 1; i < P.length; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1, 8), mt(0x3b82f6)); seg(m, P[i - 1], P[i]); pg.add(m); }
+    const ball = (c, v, r) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r || .12, 12, 10), mt(c)); b.position.copy(v); pg.add(b); };
+    ball(0x22c55e, P[0], .16); if (k === 'r') { ball(0x3b82f6, P[1]); ball(0xef4444, P[2], .16); } else if (k === 'b') ball(0x3b82f6, P[1]); else if (k === 's') ball(0xef4444, P[1], .16);
+    A.copy(P[0]); ui(); set(p);
+  }
+  function at(u) { const d = u * total; let i = 1; while (i < P.length - 1 && cum[i] < d) i++; const f = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return P[i - 1].clone().lerp(P[i], Math.max(0, Math.min(1, f))); }
+  function set(v) {
+    p = v; pos = at(v); runner.position.copy(pos); seg(dis, A, pos); dis.visible = pos.distanceTo(A) > .01;
+    const dist = k === 'c' ? 20 * 2 * Math.PI * v : v * total * 10, sd = pos.distanceTo(A) * 10;
+    $('eq').textContent = t(TX.d) + ': ' + dist.toFixed(1) + ' m'; $('pill').textContent = t(TX.s) + ': ' + (sd < .05 ? '0' : sd.toFixed(1)) + ' m';
+  }
+  const PL = K.player({ button: 'play', dur: 9, set });
+  function ui() { $('chips').innerHTML = K.chips(['s', 'r', 'b', 'c'].map(x => [x, esc(t(TX.k[x]))]), k, 'm'); $('cap').textContent = t(TX.cap[k]); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { PL.stop(); k = b.dataset.m; build(); PL.set(0); PL.label(); } };
+  build(); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

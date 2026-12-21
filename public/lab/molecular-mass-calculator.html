@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Molecular mass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Calculating molecular mass', 'Virtual Lab: আণৱিক ভৰ নিৰ্ণয়'),
+    names: [N('Pick', 'বাছনি'), N('Count', 'গণনা'), N('Multiply', 'পূৰণ'), N('Add', 'যোগ')],
+    msg: [
+      N('Pick a substance.', 'এটা পদাৰ্থ বাছি লোৱা।'),
+      N('Count how many atoms of each element are in one molecule.', 'এটা অণুত প্ৰতিটো মৌলৰ কেইটা পৰমাণু আছে গণনা কৰা।'),
+      N('Multiply the number of atoms by the atomic mass of the element.', 'পৰমাণুৰ সংখ্যাক মৌলৰ পাৰমাণৱিক ভৰেৰে পূৰণ কৰা।'),
+      N('Add all the values to get the mass.', 'সকলো মান যোগ কৰি ভৰ উলিওৱা।')
+    ],
+    act: [N('Count the atoms', 'পৰমাণু গণনা কৰা'), N('Multiply by atomic mass', 'পাৰমাণৱিক ভৰেৰে পূৰণ কৰা'), N('Add them up', 'যোগ কৰা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    mm: N('Molecular mass', 'আণৱিক ভৰ'), fu: N('Formula unit mass', 'সূত্ৰ এককৰ ভৰ'),
+    safe: N('Atomic masses used: H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32, Cl = 35.5, Ca = 40 (in u). Ionic compounds like NaCl have a formula unit mass.', 'ব্যৱহৃত পাৰমাণৱিক ভৰ: H = ১, C = ১২, N = ১৪, O = ১৬, Na = ২৩, S = ৩২, Cl = ৩৫.৫, Ca = ৪০ (u ত)। NaCl ৰ দৰে আয়নিক যৌগৰ সূত্ৰ এককৰ ভৰ থাকে।')
+  };
+  const AM = { H: 1, C: 12, N: 14, O: 16, Na: 23, S: 32, Cl: 35.5, Ca: 40 }, COL = { H: '#cbd5e1', C: '#475569', N: '#3b82f6', O: '#ef4444', Na: '#a78bfa', S: '#facc15', Cl: '#22c55e', Ca: '#f97316' };
+  const SUBS = {
+    'H₂O': [['H', 2], ['O', 1]], 'CO₂': [['C', 1], ['O', 2]], 'NH₃': [['N', 1], ['H', 3]], 'CH₄': [['C', 1], ['H', 4]],
+    'NaCl': [['Na', 1], ['Cl', 1], 'ion'], 'CaCO₃': [['Ca', 1], ['C', 1], ['O', 3], 'ion'], 'H₂SO₄': [['H', 2], ['S', 1], ['O', 4]], 'C₆H₁₂O₆': [['C', 6], ['H', 12], ['O', 6]]
+  };
+  let step = 0, k = 'H₂O';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (x, y, s, sz, col, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'start'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  function draw() {
+    const rows = SUBS[k].filter(r => Array.isArray(r)), ion = SUBS[k].includes('ion'); let s = tx(200, 58, k, 30, 'var(--hot)', 'middle'), tot = 0;
+    rows.forEach((r, i) => {
+      const y = 100 + i * 44, el = r[0], n = r[1], v = n * AM[el]; tot += v;
+      s += `<circle cx="34" cy="${y - 6}" r="13" fill="${COL[el]}"/>` + tx(34, y - 1, el, 12, '#111', 'middle');
+      if (step >= 1) { for (let j = 0; j < Math.min(n, 12); j++) s += `<circle cx="${70 + j * 14}" cy="${y - 6}" r="5.5" fill="${COL[el]}"/>`; s += tx(250, y, '× ' + n, 17, 'var(--tx)', 'middle'); }
+      if (step >= 2) s += tx(385, y, n + ' × ' + AM[el] + ' = ' + v, 16, 'var(--cold)', 'end');
+    });
+    if (step >= 3) s += `<line x1="230" y1="${100 + rows.length * 44 - 24}" x2="388" y2="${100 + rows.length * 44 - 24}" stroke="var(--ln)" stroke-width="2"/>` + tx(385, 100 + rows.length * 44 + 4, '= ' + tot + ' u', 24, 'var(--hot)', 'end') + tx(30, 100 + rows.length * 44 + 4, t(ion ? TX.fu : TX.mm), 13, 'var(--mut)');
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(Object.keys(SUBS).map(x => [x, esc(x)]), k, 'k'); K.steps(TX.names, step);
+    $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw();
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Solution, Colloid, Suspension 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="lt"></button><button class="btn" id="wt"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Solution, Colloid and Suspension 3D', 'দ্ৰৱণ, কলয়ড আৰু প্ৰলম্বন 3D'),
+    k: { s: N('Solution', 'প্ৰকৃত দ্ৰৱ'), c: N('Colloid', 'কলয়ড'), p: N('Suspension', 'প্ৰলম্বন') },
+    ex: { s: N('Example: salt in water', 'উদাহৰণ: পানীত নিমখ'), c: N('Example: milk', 'উদাহৰণ: গাখীৰ'), p: N('Example: muddy water', 'উদাহৰণ: ঘোলা পানী') },
+    light: N('💡 Shine light', '💡 পোহৰ দিয়া'), lightOff: N('💡 Light off', '💡 পোহৰ বন্ধ'), wait: N('⏳ Leave for an hour', '⏳ এঘণ্টা এৰি থোৱা'), waitOff: N('↻ Stir again', '↻ আকৌ লুটিওৱা'),
+    cap: {
+      s: N('Solution: the particles are so tiny that they are invisible. They spread evenly, never settle and do not scatter light.', 'প্ৰকৃত দ্ৰৱ: কণাবোৰ ইমান সৰু যে দেখা নাযায়। সিহঁত সমানকৈ বিয়পি থাকে, থিতাপি নল’ৱে আৰু পোহৰ বিকিৰণ নকৰে।'),
+      c: N('Colloid: the particles are bigger, but still do not settle. They scatter a beam of light (Tyndall effect).', 'কলয়ড: কণাবোৰ ডাঙৰ, কিন্তু থিতাপি নল’ৱে। সিহঁতে পোহৰৰ ৰশ্মি বিকিৰণ কৰে (টিণ্ডাল প্ৰভাৱ)।'),
+      p: N('Suspension: the particles are big and visible. They scatter light and settle at the bottom when left alone.', 'প্ৰলম্বন: কণাবোৰ ডাঙৰ আৰু দেখা যায়। সিহঁতে পোহৰ বিকিৰণ কৰে আৰু এৰি থ’লে তলত থিতাপি লয়।')
+    },
+    h1: N('Particle size', 'কণাৰ আকাৰ'), h2: N('Behaviour', 'আচৰণ'),
+    b1: { s: N('Smaller than 1 nm', '১ nm তকৈ সৰু'), c: N('Between 1 nm and 1000 nm', '১ nm আৰু ১০০০ nm ৰ মাজত'), p: N('Larger than 1000 nm', '১০০০ nm তকৈ ডাঙৰ') },
+    b2: {
+      s: N('Clear · no Tyndall effect · no settling · passes through filter paper', 'স্বচ্ছ · টিণ্ডাল প্ৰভাৱ নাই · থিতাপি নলয় · ফিল্টাৰ কাগজৰ মাজেদি যায়'),
+      c: N('Looks uniform · shows Tyndall effect · no settling · passes through filter paper', 'সমসত্ত্ব দেখা যায় · টিণ্ডাল প্ৰভাৱ দেখুৱায় · থিতাপি নলয় · ফিল্টাৰ কাগজৰ মাজেদি যায়'),
+      p: N('Cloudy · shows Tyndall effect · settles · stays on filter paper', 'ঘোলা · টিণ্ডাল প্ৰভাৱ দেখুৱায় · থিতাপি লয় · ফিল্টাৰ কাগজত ৰৈ যায়')
+    },
+    leg: N('Sizes are exaggerated so that you can see them. Glowing particles scatter the light beam.', 'আকাৰ ডাঙৰকৈ দেখুওৱা হৈছে যাতে দেখিব পাৰি। জ্বলি থকা কণাবোৰে পোহৰ বিকিৰণ কৰিছে।')
+  };
+  const BX = 2.2, BY = 1.4, BZ = 1, CFG = { s: { n: 70, r: .07, sp: .55, col: 0x60a5fa }, c: { n: 30, r: .2, sp: .35, col: 0xf5f5f4 }, p: { n: 12, r: .36, sp: .12, col: 0xa1704a } };
+  let mode = 's', light = false, wait = false;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 7, vh: 3.5, frame(now, dt) {
+    T.G.rotation.y = K.low ? 0 : .22 * Math.sin(now / 1700); T.G.rotation.x = K.low ? 0 : .08 * Math.sin(now / 2300);
+    tick(dt);
+  } });
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(BX * 2 + 1.6, .55, .55), new THREE.MeshBasicMaterial({ color: 0xfff3a0, transparent: true, opacity: .28, depthWrite: false }));
+  beam.visible = false; T.G.add(beam);
+  let P = [];
+  function rv(s) { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1); return [s * Math.sin(b) * Math.cos(a), s * Math.cos(b), s * Math.sin(b) * Math.sin(a)]; }
+  function build() {
+    P.forEach(m => T.G.remove(m)); P = []; const c = CFG[mode], geo = new THREE.SphereGeometry(c.r, 12, 9);
+    for (let i = 0; i < c.n; i++) {
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: c.col, roughness: .5, emissive: 0xffe066, emissiveIntensity: 0 }));
+      m.position.set((Math.random() * 2 - 1) * (BX - c.r), (Math.random() * 2 - 1) * (BY - c.r), (Math.random() * 2 - 1) * (BZ - c.r)); m.userData.v = rv(c.sp); T.G.add(m); P.push(m);
+    }
+  }
+  function tick(dt) {
+    const c = CFG[mode], settle = wait && mode === 'p';
+    P.forEach(m => {
+      const p = m.position, v = m.userData.v, l = Math.hypot(v[0], v[1], v[2]) || 1, k = 1 + (c.sp / l - 1) * Math.min(1, dt * 3);
+      for (let i = 0; i < 3; i++) v[i] = v[i] * k + (Math.random() - .5) * c.sp * 4 * dt;
+      if (settle) v[1] -= 2 * dt;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      if (p.x > BX - c.r) { p.x = BX - c.r; v[0] = -Math.abs(v[0]); } else if (p.x < -BX + c.r) { p.x = -BX + c.r; v[0] = Math.abs(v[0]); }
+      if (p.z > BZ - c.r) { p.z = BZ - c.r; v[2] = -Math.abs(v[2]); } else if (p.z < -BZ + c.r) { p.z = -BZ + c.r; v[2] = Math.abs(v[2]); }
+      if (p.y < -BY + c.r) { p.y = -BY + c.r; v[1] = settle ? 0 : Math.abs(v[1]); } else if (p.y > BY - c.r) { p.y = BY - c.r; v[1] = -Math.abs(v[1]); }
+      const hit = light && c.r > .1 && Math.abs(p.y) < .3 && Math.abs(p.z) < .3;   // inside the light beam and big enough to scatter it
+      m.material.emissiveIntensity += ((hit ? 1.2 : 0) - m.material.emissiveIntensity) * Math.min(1, dt * 8);
+    });
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(['s', 'c', 'p'].map(k => [k, esc(t(TX.k[k]))]), mode, 'm');
+    $('cap').textContent = t(TX.cap[mode]) + ' ' + t(TX.ex[mode]);
+    $('lt').textContent = t(light ? TX.lightOff : TX.light); $('wt').textContent = t(wait ? TX.waitOff : TX.wait);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[mode])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[mode]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; wait = false; build(); ui(); } };
+  $('lt').onclick = () => { light = !light; beam.visible = light; ui(); };
+  $('wt').onclick = () => { wait = !wait; if (!wait) build(); ui(); };
+  build(); ui();
+})();
+</script>
+</body></html>

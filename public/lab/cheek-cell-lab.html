@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Human cheek cells</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Human cheek cells', 'Virtual Lab: মানুহৰ গাল কোষ'),
+    names: [N('Scrape', 'আঁচোৰা'), N('Smear', 'লেপন'), N('Stain', 'ৰং'), N('Observe', 'পৰ্যবেক্ষণ'), N('Conclude', 'সিদ্ধান্ত')],
+    msg: [
+      N('Rinse your mouth, then gently scrape the inside of your cheek with a clean ice-cream stick.', 'মুখ ধুই লোৱা, তাৰ পিছত পৰিষ্কাৰ আইচক্ৰীমৰ কাঠিৰে গালৰ ভিতৰফালে লাহেকৈ আঁচুৰা।'),
+      N('Smear what you collected into a drop of water on a clean slide.', 'সংগ্ৰহ কৰা বস্তু পৰিষ্কাৰ শ্লাইডৰ এটোপাল পানীত লেপন কৰা।'),
+      N('Add a drop of methylene blue stain and lower a cover slip.', 'এটোপাল মিথাইলিন ব্লু ৰং দি কভাৰ শ্লিপ নমাই দিয়া।'),
+      N('Look through the microscope on low power, then on high power.', 'অণুবীক্ষণ যন্ত্ৰেৰে প্ৰথমে কম পাৱাৰত, তাৰ পিছত বেছি পাৱাৰত চোৱা।'),
+      N('Compare these cells with the onion peel cells.', 'এই কোষবোৰ পিয়াঁজৰ বাকলিৰ কোষৰ সৈতে তুলনা কৰা।')
+    ],
+    act: [N('Scrape the cheek', 'গাল আঁচুৰা'), N('Smear on the slide', 'শ্লাইডত লেপন কৰা'), N('Stain and cover', 'ৰং দি ঢাকা'), N('Look through the microscope', 'অণুবীক্ষণ যন্ত্ৰেৰে চোৱা'), N('Do it again', 'আকৌ কৰা')],
+    l: { nu: N('nucleus', 'নিউক্লিয়াছ'), mb: N('cell membrane', 'কোষ আৱৰণ'), cy: N('cytoplasm', 'কোষপ্ৰৰস') },
+    safe: N('Safety: use a new clean stick for every person, throw it away after use, and wash your hands. Do not share slides.', 'সুৰক্ষা: প্ৰতিজনৰ বাবে নতুন পৰিষ্কাৰ কাঠি ব্যৱহাৰ কৰা, ব্যৱহাৰৰ পিছত পেলাই দিয়া আৰু হাত ধুবা। শ্লাইড ভাগ-বতৰা নকৰিবা।'),
+    res: N('Cheek cells are flat and irregular in shape. Each has a thin cell membrane, cytoplasm and a blue-stained nucleus, but no cell wall. These are animal cells; plant cells like onion cells have a cell wall.', 'গাল কোষবোৰ চেপেটা আৰু অনিয়মীয়া আকৃতিৰ। প্ৰতিটোত পাতল কোষ আৱৰণ, কোষপ্ৰৰস আৰু নীলা ৰঙৰ নিউক্লিয়াছ থাকে, কিন্তু কোষবেৰ নাই। এইবোৰ প্ৰাণী কোষ; পিয়াঁজৰ কোষৰ দৰে উদ্ভিদ কোষত কোষবেৰ থাকে।')
+  };
+  let step = 0, cells = '';
+  for (let i = 0; i < 20; i++) {
+    const a = i * 2.399, r = 22 + (i % 4) * 20 + (i > 12 ? 30 : 0), x = 200 + r * Math.cos(a) * 1.15, y = 140 + r * Math.sin(a) * .95, rx = 21 + (i * 7) % 11, ry = 15 + (i * 5) % 9, rot = (i * 37) % 180;
+    cells += `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#dbeafe" fill-opacity=".8" stroke="#7aa2c8" stroke-width="1.6"/><circle cx="${x + (i % 3) - 1}" cy="${y}" r="6" fill="#1e3a8a" fill-opacity=".85"/></g>`;
+  }
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="fv"><circle cx="200" cy="140" r="102"/></clipPath></defs>
+<g id="sc"><circle cx="72" cy="150" r="50" fill="#f4c9a5" stroke="#c9936a" stroke-width="3"/><path d="M52 172Q72 190 94 172" fill="none" stroke="#b5654a" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="136" r="4" fill="#5d4037"/><circle cx="88" cy="136" r="4" fill="#5d4037"/>
+<circle id="ck" cx="104" cy="160" r="11" fill="#e57373" fill-opacity=".5" style="opacity:0;transition:opacity .4s"/>
+<rect id="sk" x="170" y="108" width="70" height="7" rx="3" fill="#d7b98a" style="transform:translate(0,0) rotate(-18deg);transform-origin:170px 111px;transition:transform .9s"/>
+<rect x="150" y="192" width="150" height="26" rx="3" fill="#cfe9ff" fill-opacity=".55" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/>
+<ellipse id="sm" cx="225" cy="204" rx="36" ry="7" fill="#fff" fill-opacity=".8" stroke="#bbb" style="opacity:0;transition:opacity .6s"/>
+<ellipse id="st" cx="225" cy="204" rx="36" ry="7" fill="#1e40af" fill-opacity=".55" style="opacity:0;transition:opacity .6s"/>
+<rect id="cs" x="190" y="194" width="70" height="12" rx="2" fill="#fff" fill-opacity=".5" stroke="currentColor" stroke-opacity=".6" stroke-width="2" style="opacity:0;transition:opacity .6s,transform .8s;transform:translateY(-34px)"/></g>
+<g id="fd" style="opacity:0;transition:opacity .8s"><circle cx="200" cy="140" r="104" fill="#fff" stroke="currentColor" stroke-opacity=".7" stroke-width="5"/><g clip-path="url(#fv)">${cells}</g>
+<g style="fill:var(--tx);font-size:11px;font-weight:700"><text x="296" y="90">${esc(t(TX.l.nu))}</text><text x="296" y="170">${esc(t(TX.l.mb))}</text><text x="296" y="215">${esc(t(TX.l.cy))}</text></g>
+<text x="200" y="256" text-anchor="middle" style="fill:var(--mut);font-size:11px">×400</text></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function scrape() { $('act').disabled = true; $('ck').style.opacity = 1; $('sk').style.transform = 'translate(-62px,46px) rotate(-18deg)'; setTimeout(() => { $('sk').style.transform = 'translate(-52px,40px) rotate(-18deg)'; }, 600); setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function smear() { $('sk').style.transform = 'translate(40px,85px) rotate(-8deg)'; $('sm').style.opacity = 1; step = 2; ui(); }
+  function stain() { $('st').style.opacity = 1; $('cs').style.opacity = 1; $('cs').style.transform = 'translateY(0)'; $('sk').style.opacity = 0; step = 3; ui(); }
+  function look() { $('act').disabled = true; $('sc').style.transition = 'opacity .6s'; $('sc').style.opacity = 0; $('fd').style.opacity = 1; setTimeout(() => { step = 4; ui(); $('msg').innerHTML = RES; $('act').disabled = false; }, 1000); }
+  function reset() { step = 0; $('fd').style.opacity = 0; $('sc').style.opacity = 1; ['ck', 'sm', 'st', 'cs'].forEach(i => { $(i).style.opacity = 0; }); $('cs').style.transform = 'translateY(-34px)'; $('sk').style.opacity = 1; $('sk').style.transform = 'translate(0,0) rotate(-18deg)'; ui(); }
+  $('act').onclick = () => [scrape, smear, stain, look, reset][step]();
+  ui();
+})();
+</script></body></html>

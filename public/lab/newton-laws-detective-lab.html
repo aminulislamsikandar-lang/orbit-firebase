@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Laws of motion detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const LAW = {
+    1: N('First law (inertia)', 'প্ৰথম সূত্ৰ (জড়তা)'), 2: N('Second law (F = ma, momentum)', 'দ্বিতীয় সূত্ৰ (F = ma, ভৰবেগ)'), 3: N('Third law (action and reaction)', 'তৃতীয় সূত্ৰ (ক্ৰিয়া আৰু প্ৰতিক্ৰিয়া)'), 4: N('Conservation of momentum', 'ভৰবেগৰ সংৰক্ষণ')
+  };
+  // [law, situation, reason]
+  const Q = [
+    [1, N('A passenger falls backwards when a bus at rest suddenly starts.', 'বিশ্ৰামত থকা বাছ হঠাতে আৰম্ভ হ’লে যাত্ৰী পিছলৈ পৰে।'), N('The body tends to stay at rest while the bus moves: inertia of rest.', 'বাছ লৰিলেও শৰীৰ স্থিৰ থাকিবলৈ বিচাৰে: স্থিৰ জড়তা।')],
+    [1, N('Dust comes out of a carpet when it is beaten with a stick.', 'কাৰ্পেটত লাঠিৰে মাৰিলে ধূলি ওলায়।'), N('The carpet moves but the dust tends to stay at rest: inertia of rest.', 'কাৰ্পেট লৰে কিন্তু ধূলি স্থিৰ থাকিবলৈ বিচাৰে: স্থিৰ জড়তা।')],
+    [1, N('A coin drops into a glass when the card under it is flicked away quickly.', 'তলৰ কাৰ্ডখন খৰকৈ ঠেলি দিলে মুদ্ৰা গিলাছত পৰে।'), N('The coin tends to stay where it is: inertia of rest.', 'মুদ্ৰাটো যিঠাইত আছে তাতেই থাকিবলৈ বিচাৰে: স্থিৰ জড়তা।')],
+    [1, N('Passengers lean forward when a moving bus suddenly brakes.', 'লৰি থকা বাছে হঠাতে ব্ৰেক মাৰিলে যাত্ৰীসকল আগলৈ হেলি পৰে।'), N('The body tends to keep moving: inertia of motion.', 'শৰীৰ লৰি থাকিবলৈ বিচাৰে: গতি জড়তা।')],
+    [2, N('A fielder pulls his hands back while catching a fast cricket ball.', 'দ্ৰুতগতিৰ ক্ৰিকেট বল ধৰোঁতে ফিল্ডাৰে হাত পিছলৈ টানি আনে।'), N('A longer time to stop the ball gives a smaller force: F = Δp ÷ Δt.', 'বল ৰখাবলৈ বেছি সময় লাগিলে বল কম হয়: F = Δp ÷ Δt।')],
+    [2, N('A loaded truck needs a bigger force than an empty one to get the same acceleration.', 'একে ত্বৰণ পাবলৈ বোজাই ট্ৰাকক খালী ট্ৰাকতকৈ বেছি বল লাগে।'), N('F = ma: for the same a, a larger mass needs a larger force.', 'F = ma: একে a ৰ বাবে বেছি ভৰত বেছি বল লাগে।')],
+    [2, N('A high jumper lands on a thick foam bed and is not hurt.', 'উচ্চ জঁপিয়াওতাই ডাঠ ফোমৰ গদিত পৰে আৰু আঘাত নাপায়।'), N('The foam makes the stopping time longer, so the force is smaller.', 'ফোমে ৰখাৰ সময় বেছি কৰে, গতিকে বল কম।')],
+    [2, N('The same push gives a trolley of half the mass twice the acceleration.', 'একে ঠেলাই আধা ভৰৰ ট্ৰলীক দুগুণ ত্বৰণ দিয়ে।'), N('a = F ÷ m: acceleration is inversely proportional to mass.', 'a = F ÷ m: ত্বৰণ ভৰৰ ব্যস্তানুপাতিক।')],
+    [3, N('A gun pushes the bullet forward, and the bullet pushes the gun backward with an equal force.', 'বন্দুকে গুলীক আগলৈ ঠেলে, আৰু গুলীয়ে বন্দুকক সমান বলেৰে পিছলৈ ঠেলে।'), N('Action and reaction are equal and opposite.', 'ক্ৰিয়া আৰু প্ৰতিক্ৰিয়া সমান আৰু বিপৰীত।')],
+    [3, N('A rocket rises by throwing hot gas downwards.', 'ৰকেটে গৰম গেছ তললৈ নিক্ষেপ কৰি ওপৰলৈ উঠে।'), N('The gas pushes the rocket up (reaction) as the rocket pushes the gas down (action).', 'ৰকেটে গেছক তললৈ ঠেলে (ক্ৰিয়া) আৰু গেছে ৰকেটক ওপৰলৈ ঠেলে (প্ৰতিক্ৰিয়া)।')],
+    [3, N('A swimmer pushes the water backwards and moves forward.', 'সাঁতুৰণিয়ে পানীক পিছলৈ ঠেলি আগলৈ আগবাঢ়ে।'), N('The water pushes the swimmer forward: reaction.', 'পানীয়ে সাঁতুৰণিক আগলৈ ঠেলে: প্ৰতিক্ৰিয়া।')],
+    [3, N('When you walk, you push the ground backwards and the ground pushes you forward.', 'খোজ কাঢ়োঁতে তুমি মাটিক পিছলৈ ঠেলা আৰু মাটিয়ে তোমাক আগলৈ ঠেলে।'), N('Action and reaction act on different bodies.', 'ক্ৰিয়া আৰু প্ৰতিক্ৰিয়া বেলেগ বেলেগ বস্তুত কাম কৰে।')],
+    [4, N('Two trolleys collide and stick together. The total momentum before the collision equals the total after it.', 'দুখন ট্ৰলীয়ে ঠোকৰ খাই লগ লাগে। সংঘৰ্ষৰ আগৰ মুঠ ভৰবেগ পিছৰ মুঠ ভৰবেগৰ সমান।'), N('Total momentum is conserved when no external force acts.', 'বাহ্যিক বল ক্ৰিয়া নকৰিলে মুঠ ভৰবেগ সংৰক্ষিত হয়।')],
+    [4, N('Two skaters at rest push each other apart. Their momenta are equal and opposite, so the total stays zero.', 'স্থিৰ হৈ থকা দুজন স্কেটাৰে ইটোৱে সিটোক ঠেলি আঁতৰায়। সিহঁতৰ ভৰবেগ সমান আৰু বিপৰীত, গতিকে মুঠ শূন্যেই থাকে।'), N('The total momentum before (zero) equals the total after.', 'আগৰ মুঠ ভৰবেগ (শূন্য) পিছৰ মুঠৰ সমান।')]
+  ];
+  const TX = {
+    title: N('Virtual Lab: Which law of motion is it?', 'Virtual Lab: এইটো গতিৰ কোনটো সূত্ৰ?'),
+    q: N('Which law or idea explains this?', 'কোনটো সূত্ৰ বা ধাৰণাই ইয়াক ব্যাখ্যা কৰে?'), score: N('Score', 'স্ক’ৰ'),
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite. It is', 'ঠিক নহয়। এইটো'), next: N('Next question', 'পৰৱৰ্তী প্ৰশ্ন'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:')
+  };
+  const ROUND = 10;
+  let order = [], qi = 0, score = 0, answered = false, picked = null;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="bar"><span class="eq" id="eq"></span></div>
+<div class="boxes"><div class="box on" id="card"></div></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips" style="flex-direction:column;align-items:stretch"></div>
+<button class="btn" id="act" style="width:100%"></button>`;
+  const chips = () => K.chips([1, 2, 3, 4].map(k => [k, esc(t(LAW[k]))]), picked, 'k');
+  function newGame() { order = shuffle(Q.map((_, i) => i)).slice(0, ROUND); qi = 0; score = 0; answered = false; picked = null; ui(); }
+  function ui() {
+    const fin = qi >= order.length, q = Q[order[qi]];
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + Math.min(qi, ROUND) + (fin ? '' : '  (' + (qi + 1) + '/' + ROUND + ')');
+    if (fin) { $('card').innerHTML = ''; $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + ROUND + '</b>'; $('chips').innerHTML = ''; $('act').textContent = t(TX.again); $('act').disabled = false; return; }
+    $('card').innerHTML = '<b>' + esc(t(TX.q)) + '</b>' + esc(t(q[1])); $('chips').innerHTML = chips(); $('act').textContent = t(TX.next);
+    if (!answered) { $('msg').textContent = ''; $('act').disabled = true; } else $('act').disabled = false;
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-k]'); if (!b || answered) return; picked = +b.dataset.k; answered = true; const q = Q[order[qi]], ok = picked === q[0]; if (ok) score++;
+    $('msg').innerHTML = (ok ? '<b>' + esc(t(TX.ok)) + '</b> ' : '<b>' + esc(t(TX.no)) + ' ' + esc(t(LAW[q[0]])) + '.</b> ') + esc(t(q[2]));
+    $('chips').innerHTML = chips(); $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1); $('act').disabled = false;
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; picked = null; ui(); };
+  newGame();
+})();
+</script></body></html>

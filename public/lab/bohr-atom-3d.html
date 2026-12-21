@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bohr Atom 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div><input class="ph" id="sl" type="range" min="1" max="20" step="1" value="11"></div>
+<p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const NM = [['H', 'Hydrogen', 'হাইড্ৰ’জেন'], ['He', 'Helium', 'হিলিয়াম'], ['Li', 'Lithium', 'লিথিয়াম'], ['Be', 'Beryllium', 'বেৰিলিয়াম'], ['B', 'Boron', 'বৰন'], ['C', 'Carbon', 'কাৰ্বন'], ['N', 'Nitrogen', 'নাইট্ৰ’জেন'], ['O', 'Oxygen', 'অক্সিজেন'], ['F', 'Fluorine', 'ফ্লুৰিন'], ['Ne', 'Neon', 'নিয়ন'], ['Na', 'Sodium', 'ছডিয়াম'], ['Mg', 'Magnesium', 'মেগনেছিয়াম'], ['Al', 'Aluminium', 'এলুমিনিয়াম'], ['Si', 'Silicon', 'ছিলিকন'], ['P', 'Phosphorus', 'ফছফৰাছ'], ['S', 'Sulphur', 'গন্ধক'], ['Cl', 'Chlorine', 'ক্ল’ৰিন'], ['Ar', 'Argon', 'আৰ্গন'], ['K', 'Potassium', 'পটাছিয়াম'], ['Ca', 'Calcium', 'কেলছিয়াম']];
+  const MASS = [1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 40, 39, 40];
+  const TX = {
+    title: N('Bohr Atom Builder 3D', 'ব’ৰ পৰমাণু নিৰ্মাতা 3D'),
+    z: N('Atomic number', 'পাৰমাণৱিক সংখ্যা'), cfg: N('Electrons in shells K, L, M, N', 'K, L, M, N কক্ষত ইলেক্ট্ৰন'), val: N('valency', 'যোজ্যতা'), aria: N('Atomic number', 'পাৰমাণৱিক সংখ্যা'),
+    cap: N('Drag the slider to build the atoms from H (1) to Ca (20). Red = protons, grey = neutrons, blue = electrons.', 'H (১) ৰ পৰা Ca (২০) লৈ পৰমাণু সজাবলৈ স্লাইডাৰ টানা। ৰঙা = প্ৰ’টন, ধূসৰ = নিউট্ৰন, নীলা = ইলেক্ট্ৰন।'),
+    h1: N('Bohr-Bury rule', 'ব’ৰ-বুৰী নিয়ম'), h2: N('Valency', 'যোজ্যতা'),
+    b1: N('Shells fill in order K, L, M, N. Maximum electrons: K = 2, L = 8, M = 18. The outer shell holds at most 8, and a new shell starts only after the one before is filled (for the first 20 elements).', 'কক্ষবোৰ K, L, M, N ক্ৰমত পূৰ্ণ হয়। সৰ্বাধিক ইলেক্ট্ৰন: K = ২, L = ৮, M = ১৮। বাহিৰৰ কক্ষত সৰ্বাধিক ৮ থাকে, আৰু আগৰ কক্ষ পূৰ্ণ হোৱাৰ পিছতহে নতুন কক্ষ আৰম্ভ হয় (প্ৰথম ২০টা মৌলৰ বাবে)।'),
+    v: { z: N('The outer shell is full, so the atom is stable and its valency is 0.', 'বাহিৰৰ কক্ষ পূৰ্ণ, গতিকে পৰমাণু স্থিৰ আৰু ইয়াৰ যোজ্যতা ০।'), l: N('It has {n} electron(s) in the outer shell. It loses them, so the valency is {v}.', 'বাহিৰৰ কক্ষত {n}টা ইলেক্ট্ৰন আছে। ই সেইবোৰ হেৰুৱায়, গতিকে যোজ্যতা {v}।'), g: N('It has {n} electrons in the outer shell. It needs {v} more to make 8, so the valency is {v}.', 'বাহিৰৰ কক্ষত {n}টা ইলেক্ট্ৰন আছে। ৮ পূৰ্ণ কৰিবলৈ ইয়াক আৰু {v}টা লাগে, গতিকে যোজ্যতা {v}।') },
+    leg: N('Rings are the shells (K, L, M, N from inside). Sizes are not to scale.', 'বলয়বোৰ কক্ষ (ভিতৰৰ পৰা K, L, M, N)। আকাৰ মাপ অনুসৰি নহয়।')
+  };
+  let Z = 11, grp = null, EL = [];
+  const shells = z => { const s = [0, 0, 0, 0]; let r = z; [2, 8, 8, 8].forEach((m, i) => { s[i] = Math.min(m, r); r -= s[i]; }); return s; };
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('cap').textContent = t(TX.cap); $('sl').setAttribute('aria-label', t(TX.aria));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1));
+  const T = K.three($('cv'), { vw: 6, vh: 4.6, frame(now) {
+    if (!grp) return; grp.rotation.y = K.low ? 0 : .25 * Math.sin(now / 2600);
+    EL.forEach(e => { const a = e.a0 + now / 1000 * e.w; e.m.position.set(e.r * Math.cos(a), e.r * Math.sin(a), 0); });
+  } });
+  function build() {
+    if (grp) T.G.remove(grp); grp = new THREE.Group(); grp.rotation.x = .75; T.G.add(grp); EL = [];
+    const A = MASS[Z - 1], R = .1 * Math.cbrt(A) + .06, pg = new THREE.SphereGeometry(.1, 10, 8), pm = new THREE.MeshStandardMaterial({ color: 0xef4444 }), nm = new THREE.MeshStandardMaterial({ color: 0x9ca3af });
+    const nuc = new THREE.Group(); nuc.rotation.x = -.75; grp.add(nuc);
+    for (let i = 0; i < A; i++) { let v; do { v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1); } while (v.length() > 1); const m = new THREE.Mesh(pg, i < Z ? pm : nm); m.position.copy(v.multiplyScalar(R)); nuc.add(m); }
+    const eg = new THREE.SphereGeometry(.09, 10, 8), em = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x0b2a66 }), sh = shells(Z);
+    sh.forEach((c, k) => {
+      if (!c) return; const r = .8 + k * .5;
+      grp.add(new THREE.Mesh(new THREE.TorusGeometry(r, .01, 6, 64), new THREE.MeshBasicMaterial({ color: 0x9aa0a6 })));
+      for (let i = 0; i < c; i++) { const m = new THREE.Mesh(eg, em); grp.add(m); EL.push({ m, r, a0: i * 6.283 / c, w: 1.4 / r }); }
+    });
+    const o = sh.filter(x => x).pop(), full = (Z === 2) || o === 8, v = full ? 0 : o <= 4 ? o : 8 - o, cfgs = sh.filter(x => x).join(', ');
+    $('eq').textContent = NM[Z - 1][0] + ' · ' + t(N(NM[Z - 1][1], NM[Z - 1][2])) + ' · ' + t(TX.z) + ' = ' + Z;
+    $('pill').textContent = cfgs + ' · ' + t(TX.val) + ' = ' + v; $('pill').className = 'pill ' + (v === 0 ? 'ok' : '');
+    const key = v === 0 ? 'z' : o <= 4 ? 'l' : 'g';
+    $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.v[key]).replace('{n}', o).replace(/\{v\}/g, v));
+  }
+  $('sl').oninput = () => { Z = +$('sl').value; build(); };
+  build();
+})();
+</script>
+</body></html>

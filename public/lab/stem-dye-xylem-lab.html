@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Xylem and red ink</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Which tube carries water? (balsam twig in red ink)', 'Virtual Lab: কোনটো নলীয়ে পানী কঢ়িয়ায়? (ৰঙা চিয়াহীত বালছাম ডাল)'),
+    names: [N('Set up', 'সাজু'), N('Twig', 'ডাল'), N('Wait', 'অপেক্ষা'), N('Section', 'টুকুৰা'), N('Conclude', 'সিদ্ধান্ত')],
+    msg: [
+      N('Fill a beaker with water and add a few drops of red ink.', 'বীকাৰত পানী ভৰাই কেইটামান টোপাল ৰঙা চিয়াহী যোগ কৰা।'),
+      N('Cut the end of a fresh balsam twig under water and stand it in the red water.', 'এডাল কেঁচা বালছামৰ ডালৰ আগ পানীৰ তলতে কাটি ৰঙা পানীত থিয় কৰি থোৱা।'),
+      N('Time-lapse: leave it in the sun for a few hours and watch the colour rise.', 'টাইম-লেপ্স: কেইঘণ্টামান ৰ’দত এৰি থৈ ৰং ওপৰলৈ উঠা লক্ষ্য কৰা।'),
+      N('Cut a thin cross-section of the stem and look at it under the microscope.', 'কাণ্ডৰ পাতল প্ৰস্থচ্ছেদ কাটি অণুবীক্ষণ যন্ত্ৰেৰে চোৱা।'),
+      N('Which part of the stem is red?', 'কাণ্ডৰ কোনটো অংশ ৰঙা?')
+    ],
+    act: [N('Add the red ink', 'ৰঙা চিয়াহী দিয়া'), N('Put the twig in', 'ডালডাল ৰখা'), N('Wait 4 hours', '৪ ঘণ্টা অপেক্ষা কৰা'), N('Cut and look', 'কাটি চোৱা'), N('Do it again', 'আকৌ কৰা')],
+    l: { xy: N('red xylem', 'ৰঙা জাইলেম'), ph: N('phloem (not stained)', 'ফ্ল’য়েম (ৰং নলগা)'), co: N('cortex', 'কৰ্টেক্স'), hr: N('h', 'ঘণ্টা') },
+    safe: N('Safety: use a sharp blade carefully, away from your fingers, and ask an adult to help with cutting.', 'সুৰক্ষা: তীক্ষ্ণ ব্লেড সাৱধানে, আঙুলৰ পৰা আঁতৰাই ব্যৱহাৰ কৰা, আৰু কাটিবলৈ ডাঙৰ মানুহৰ সহায় লোৱা।'),
+    res: N('Only the xylem is red. The red water rose through the xylem tubes to the leaves, so xylem carries water and minerals from the roots to the leaves. The phloem and other tissues are not stained.', 'কেৱল জাইলেমহে ৰঙা। ৰঙা পানী জাইলেম নলীৰে পাতলৈ উঠিল, গতিকে জাইলেমে শিপাৰ পৰা পাতলৈ পানী আৰু খনিজ লৱণ কঢ়িয়ায়। ফ্ল’য়েম আৰু আন কলাত ৰং লগা নাই।')
+  };
+  let step = 0;
+  const bundles = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 + .2, c = Math.cos(a), s = Math.sin(a), P = (r, d) => [200 + r * c - d * s, 140 + r * s + d * c]; let g = ''; [[56, -5], [56, 5], [48, 0]].forEach(o => { const q = P(o[0], o[1]); g += `<ellipse cx="${q[0]}" cy="${q[1]}" rx="6" ry="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>`; }); [[68, -4], [68, 4]].forEach(o => { const q = P(o[0], o[1]); g += `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#86efac" stroke="#15803d" stroke-width="1.2"/>`; }); return g; }).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cb"><path d="M135 150V205a12 12 0 0 0 12 12H253a12 12 0 0 0 12-12V150Z"/></clipPath><clipPath id="fv"><circle cx="200" cy="140" r="104"/></clipPath></defs>
+<g id="sc"><g clip-path="url(#cb)"><rect id="wt" x="130" y="165" width="140" height="60" fill="#6ab7ff" fill-opacity=".4" style="transform:translateY(60px);transition:transform 1s"/><rect id="rw" x="130" y="165" width="140" height="60" fill="#dc2626" fill-opacity=".35" style="transform:translateY(60px);transition:transform 1s"/></g>
+<path d="M135 150V205a12 12 0 0 0 12 12H253a12 12 0 0 0 12-12V150" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="tw" style="opacity:0;transition:opacity .6s"><rect x="195" y="52" width="10" height="150" rx="3" fill="#a3d977" stroke="#4d7c0f" stroke-width="2"/><rect id="rd" x="198" y="202" width="4" height="0" fill="#dc2626"/>
+<ellipse cx="165" cy="88" rx="30" ry="12" fill="#4ade80" stroke="#15803d" stroke-width="2" transform="rotate(-25 165 88)"/><ellipse cx="238" cy="72" rx="30" ry="12" fill="#4ade80" stroke="#15803d" stroke-width="2" transform="rotate(25 238 72)"/>
+<path id="v1" d="M140 98L190 82" stroke="#dc2626" stroke-width="2.5" style="opacity:0"/><path id="v2" d="M262 62L210 78" stroke="#dc2626" stroke-width="2.5" style="opacity:0"/></g></g>
+<g id="fd" style="opacity:0;transition:opacity .8s"><circle cx="200" cy="140" r="108" fill="#fff" stroke="currentColor" stroke-opacity=".7" stroke-width="5"/><g clip-path="url(#fv)">
+<circle cx="200" cy="140" r="96" fill="#d9f2c7" stroke="#65a30d" stroke-width="3"/><circle cx="200" cy="140" r="92" fill="none" stroke="#86b36b" stroke-width="1" stroke-dasharray="4 3"/><circle cx="200" cy="140" r="34" fill="#eef9e3" stroke="#bcd8a3"/>${bundles}</g>
+<g style="fill:var(--tx);font-size:11px;font-weight:700"><text x="316" y="84">${esc(t(TX.l.xy))}</text><text x="316" y="120">${esc(t(TX.l.ph))}</text><text x="316" y="196">${esc(t(TX.l.co))}</text></g></g>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.l.hr))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function ink() { $('wt').style.transform = 'translateY(0)'; $('rw').style.transform = 'translateY(0)'; step = 1; ui(); }
+  function twig() { $('tw').style.opacity = 1; step = 2; ui(); }
+  function wait() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 6000;
+    const iv = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / D); $('clock').textContent = '⏩ ' + Math.round(k * 4) + ' ' + t(TX.l.hr); $('rd').setAttribute('y', 202 - 150 * k); $('rd').setAttribute('height', 150 * k); $('v1').style.opacity = Math.max(0, k * 2 - 1); $('v2').style.opacity = Math.max(0, k * 2 - 1);
+      if (k >= 1) { clearInterval(iv); step = 3; ui(); $('act').disabled = false; } }, 60);
+  }
+  function cut() { $('sc').style.transition = 'opacity .6s'; $('sc').style.opacity = 0; $('fd').style.opacity = 1; $('clock').style.opacity = 0; step = 4; ui(); $('msg').innerHTML = RES; }
+  function reset() { step = 0; $('fd').style.opacity = 0; $('sc').style.opacity = 1; $('tw').style.opacity = 0; $('wt').style.transform = 'translateY(60px)'; $('rw').style.transform = 'translateY(60px)'; $('rd').setAttribute('height', 0); $('v1').style.opacity = 0; $('v2').style.opacity = 0; ui(); }
+  $('act').onclick = () => [ink, twig, wait, cut, reset][step]();
+  ui();
+})();
+</script></body></html>

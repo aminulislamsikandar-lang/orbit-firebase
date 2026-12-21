@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Animal Phyla 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Animal Kingdom 3D: the invertebrate phyla', 'প্ৰাণী ৰাজ্য 3D: অমেৰুদণ্ডী পৰ্ব'),
+    k: { p: N('Porifera', 'প’ৰিফেৰা'), c: N('Coelenterata', 'চিলেণ্টেৰাটা'), f: N('Platyhelminthes', 'প্লেটিহেলমিনথিছ'), n: N('Nematoda', 'নেমাট’ডা'), a: N('Annelida', 'এনেলিডা'), r: N('Arthropoda', 'আৰ্থ্ৰ’পডা'), m: N('Mollusca', 'মলাস্কা'), e: N('Echinodermata', 'একাইন’ডাৰ্মাটা') },
+    ex: { p: N('Sponge', 'স্পঞ্জ'), c: N('Hydra', 'হাইড্ৰা'), f: N('Flatworm', 'চেপেটা কৃমি'), n: N('Roundworm', 'গোলাকাৰ কৃমি'), a: N('Earthworm', 'কেঁচু'), r: N('Insect', 'পোক-পৰুৱা'), m: N('Snail', 'শামুক'), e: N('Starfish', 'তৰামাছ') },
+    sym: { p: N('No symmetry', 'প্ৰতিসাম্য নাই'), c: N('Radial symmetry', 'ব্যাসাৰ্ধীয় প্ৰতিসাম্য'), f: N('Bilateral symmetry', 'দ্বিপাৰ্শ্বীয় প্ৰতিসাম্য'), n: N('Bilateral symmetry', 'দ্বিপাৰ্শ্বীয় প্ৰতিসাম্য'), a: N('Bilateral symmetry', 'দ্বিপাৰ্শ্বীয় প্ৰতিসাম্য'), r: N('Bilateral symmetry', 'দ্বিপাৰ্শ্বীয় প্ৰতিসাম্য'), m: N('Bilateral symmetry', 'দ্বিপাৰ্শ্বীয় প্ৰতিসাম্য'), e: N('Radial symmetry', 'ব্যাসাৰ্ধীয় প্ৰতিসাম্য') },
+    h1: N('Key features', 'মূল বৈশিষ্ট্য'), h2: N('Examples', 'উদাহৰণ'),
+    b1: {
+      p: N('"Pore-bearing". Non-motile, attached to a support. The body has pores and canals through which water flows. Cellular level of organisation.', '“ৰন্ধ্ৰযুক্ত”। স্থিৰ, কোনো আধাৰত লাগি থাকে। শৰীৰত ৰন্ধ্ৰ আৰু নলী থাকে যাৰ মাজেদি পানী বয়। কোষীয় স্তৰৰ গঠন।'),
+      c: N('Live in water. The body has a cavity and two layers of cells. Some live alone (Hydra), some in colonies (corals).', 'পানীত থাকে। শৰীৰত এটা গহ্বৰ আৰু দুটা কোষৰ স্তৰ থাকে। কিছুমান অকলে (হাইড্ৰা), কিছুমান দলত (প্ৰবাল)।'),
+      f: N('Flat, leaf-like body. Three layers of cells but no true body cavity. Many are parasites.', 'চেপেটা, পাতৰ দৰে শৰীৰ। তিনিটা কোষৰ স্তৰ কিন্তু প্ৰকৃত দেহ গহ্বৰ নাই। বহুতো পৰজীৱী।'),
+      n: N('Cylindrical, unsegmented body with a false body cavity. Many are parasites that cause disease.', 'চোঙাকৃতি, খণ্ডবিহীন শৰীৰ, মিছা দেহ গহ্বৰযুক্ত। বহুতো ৰোগ কৰা পৰজীৱী।'),
+      a: N('Body divided into many segments (rings) with a true body cavity and organs in each segment. Live in water or on land.', 'শৰীৰ বহুতো খণ্ডত (ৰিং) বিভক্ত, প্ৰকৃত দেহ গহ্বৰ আৰু প্ৰতিটো খণ্ডত অংগ থাকে। পানী বা মাটিত থাকে।'),
+      r: N('The largest phylum. Jointed legs, a hard outer skeleton (exoskeleton) and an open circulatory system.', 'আটাইতকৈ ডাঙৰ পৰ্ব। গাঁঠিযুক্ত ভৰি, কঠিন বাহ্যিক কংকাল (এক্সস্কেলিটন) আৰু মুকলি ৰক্ত সঞ্চালন।'),
+      m: N('Soft body, usually with a hard shell. Little segmentation, a foot for moving, and an open circulatory system.', 'কোমল শৰীৰ, সাধাৰণতে কঠিন খোলাযুক্ত। কম খণ্ডীকৰণ, লৰিবলৈ ভৰি, আৰু মুকলি ৰক্ত সঞ্চালন।'),
+      e: N('"Spiny skinned". Live in the sea, with a skin covered in spines and tube feet that move with water.', '“কাঁইটযুক্ত ছাল”। সাগৰত থাকে, ছাল কাঁইটেৰে ঢকা আৰু পানীৰে লৰা নলীৰ দৰে ভৰি।')
+    },
+    b2: { p: N('Sycon, Spongilla, Euplectella', 'ছাইকন, স্পঞ্জিলা, ইউপ্লেক্টেলা'), c: N('Hydra, sea anemone, jellyfish', 'হাইড্ৰা, সাগৰীয় এনিম’ন, জেলিফিছ'), f: N('Planaria, liver fluke', 'প্লেনেৰিয়া, লিভাৰ ফ্লুক'), n: N('Ascaris, Wuchereria (filaria worm)', 'এস্কেৰিছ, উচেৰেৰিয়া (ফাইলেৰিয়া কৃমি)'), a: N('Earthworm, leech', 'কেঁচু, জোক'), r: N('Prawn, butterfly, housefly, spider, scorpion', 'চিঙৰি, প্ৰজাপতি, মাখি, মকৰা, বিছা'), m: N('Snail, mussel, octopus', 'শামুক, জিনুক, অক্টোপাছ'), e: N('Starfish, sea urchin', 'তৰামাছ, সাগৰীয় ইউৰচিন') },
+    leg: N('Simple models that show the main body plan. Real animals vary a lot.', 'মূল শৰীৰৰ গঠন দেখুওৱা সৰল মডেল। প্ৰকৃত প্ৰাণী বহুত বেলেগ।')
+  };
+  let k = 'p', grp = null, wig = [];
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  const T = K.three($('cv'), { vw: 6, vh: 4.6, frame(now) { if (grp) { grp.rotation.y = now / 3000; grp.rotation.x = .35; } wig.forEach((w, i) => { w.rotation.z = .25 * Math.sin(now / 300 + i * .6); }); } });
+  const mt = (c, o) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, transparent: (o || 1) < 1, opacity: o || 1, side: THREE.DoubleSide });
+  const add = (g, geo, m, x, y, z, sx, sy, sz) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); g.add(e); return e; };
+  const S = r => new THREE.SphereGeometry(r, 14, 10), C = (a, b, h, o) => new THREE.CylinderGeometry(a, b, h, 14, 1, !!o);
+  const tube = (pts, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2]))), 30, r, 6);
+  function make() {
+    const g = new THREE.Group(); wig = [];
+    if (k === 'p') { add(g, C(.55, .8, 1.8, 1), mt(0xfbbf24, .9), 0, 0, 0); add(g, C(.4, .6, 1.7, 1), mt(0x92400e), 0, 0, 0); for (let i = 0; i < 40; i++) { const a = i * 2.4, y = -.85 + (i % 9) * .2, r = .68 - (y + .85) * .12; add(g, S(.045), mt(0x78350f), Math.cos(a) * r, y, Math.sin(a) * r); } }
+    else if (k === 'c') { add(g, C(.14, .18, 1.7), mt(0x86efac), 0, 0, 0); add(g, C(.5, .5, .1), mt(0x4d7c0f), 0, -.85, 0); add(g, S(.2), mt(0xfb923c), 0, .9, 0, 1, .6, 1); for (let i = 0; i < 7; i++) { const a = i * .898, pts = [0, 1, 2, 3].map(j => [Math.cos(a) * (.1 + j * .25), .9 + .35 * Math.sin(j) + j * .08, Math.sin(a) * (.1 + j * .25)]); add(g, tube(pts, .025), mt(0x22c55e), 0, 0, 0); } }
+    else if (k === 'f') { const b = add(g, S(1), mt(0xf9a8d4), 0, 0, 0, 1.9, .07, .55); add(g, S(.06), mt(0x111827), 1.5, .05, .12); add(g, S(.06), mt(0x111827), 1.5, .05, -.12); add(g, S(.2), mt(0xdb2777), .2, .08, 0, 1.2, .3, .6); }
+    else if (k === 'n') { const pts = [0, 1, 2, 3, 4, 5, 6].map(i => [-2 + i * .67, Math.sin(i * .9) * .4, 0]); add(g, tube(pts, .09), mt(0xfcd34d), 0, 0, 0); add(g, S(.1), mt(0xfcd34d), pts[0][0], pts[0][1], 0); add(g, S(.09), mt(0xfcd34d), pts[6][0], pts[6][1], 0); }
+    else if (k === 'a') { for (let i = 0; i < 18; i++) { const x = -2 + i * .23, e = add(g, S(.2), i >= 6 && i <= 8 ? mt(0xf472b6) : mt(0xf87171), x, Math.sin(i * .5) * .3, 0, .6, 1 - (i < 2 ? (2 - i) * .2 : 0), 1); } }
+    else if (k === 'r') { const m = mt(0x57534e); add(g, S(.4), m, 1, 0, 0); add(g, S(.45), m, .3, 0, 0, 1.1, .9, .9); add(g, S(.55), m, -.7, 0, 0, 1.4, .8, .8); [.45, 0, -.55].forEach((x, i) => [-1, 1].forEach(sd => { const l = add(g, tube([[x, -.1, sd * .3], [x + .1, -.5, sd * .65], [x + .1, -.95, sd * .8]], .03), m, 0, 0, 0); })); [1.3, 1.3].forEach((x, i) => add(g, tube([[1.25, .25, (i ? 1 : -1) * .15], [1.6, .7, (i ? 1 : -1) * .35]], .02), m, 0, 0, 0)); [-1, 1].forEach(sd => add(g, S(.5), mt(0xbfdbfe, .55), .1, .5, sd * .6, 1.4, .05, .5)); add(g, S(.1), mt(0x111827), 1.25, .15, .22); add(g, S(.1), mt(0x111827), 1.25, .15, -.22); }
+    else if (k === 'm') { add(g, S(1), mt(0xfde68a), .3, -.4, 0, 1.6, .35, .7); add(g, S(.35), mt(0xfde68a), 1.6, -.2, 0, 1, .8, .8); [.18, -.18].forEach(z => add(g, tube([[1.7, 0, z], [1.9, .45, z * 1.5]], .03), mt(0xfde68a), 0, 0, 0)); for (let i = 0; i < 14; i++) { const a = i * .9, r = .65 * (1 - i / 20); add(g, S(.5 - i * .03), mt(0xb45309), -.1 + Math.cos(a) * r * .55, .2 + i * .05, Math.sin(a) * r * .55); } }
+    else { add(g, S(.45), mt(0xf97316), 0, 0, 0, 1, .45, 1); for (let i = 0; i < 5; i++) { const a = i * 1.2566, ag = new THREE.Group(); ag.rotation.y = -a; g.add(ag); const arm = add(ag, new THREE.ConeGeometry(.28, 1.6, 10), mt(0xf97316), .95, 0, 0, 1, 1, .45); arm.rotation.z = -Math.PI / 2; for (let j = 0; j < 4; j++) add(ag, S(.05), mt(0xfde68a), .4 + j * .35, .12, 0); } }
+    return g;
+  }
+  function ui() {
+    if (grp) T.G.remove(grp); grp = make(); T.G.add(grp);
+    $('chips').innerHTML = K.chips(Object.keys(TX.k).map(x => [x, esc(t(TX.k[x]))]), k, 'k'); $('eq').textContent = t(TX.ex[k]); $('pill').textContent = t(TX.sym[k]);
+    $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1[k])); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2[k]));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; ui(); } };
+  ui();
+})();
+</script>
+</body></html>

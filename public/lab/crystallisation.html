@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Crystallisation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Crystallisation of copper sulphate', 'Virtual Lab: কপাৰ ছালফেটৰ কেলাসন'),
+    names: [N('Dissolve', 'দ্ৰৱীভূত'), N('Heat', 'তাপ'), N('Cool', 'ঠাণ্ডা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Dissolve impure copper sulphate in hot water, stir and filter. The impurities stay on the filter paper.', 'অশুদ্ধ কপাৰ ছালফেট গৰম পানীত দ্ৰৱীভূত কৰি লুটিওৱা আৰু ছেকি লোৱা। অশুদ্ধিবোৰ ফিল্টাৰ কাগজত ৰৈ যায়।'),
+      N('Heat the clear solution to evaporate some water. Stop when a drop on a glass rod leaves thin crystals: the solution is now saturated.', 'পৰিষ্কাৰ দ্ৰৱণটো গৰম কৰি অলপ পানী বাষ্পীভূত কৰা। কাঁচৰ শলাত এটোপাল লৈ পাতল কেলাস দেখিলে ৰখা: দ্ৰৱণটো এতিয়া সম্পৃক্ত।'),
+      N('Cover the beaker and let it cool slowly, undisturbed, for a day.', 'বীকাৰটো ঢাকি এদিন স্থিৰকৈ লাহে লাহে ঠাণ্ডা হ’বলৈ দিয়া।'),
+      N('Look at the bottom of the beaker: what has formed?', 'বীকাৰৰ তলত চোৱা: কি গঠন হৈছে?')
+    ],
+    act: [N('Dissolve and filter', 'দ্ৰৱীভূত কৰি ছেকা'), N('Heat to concentrate', 'গৰম কৰি ঘন কৰা'), N('Cool for a day', 'এদিন ঠাণ্ডা কৰা'), N('Do it again', 'আকৌ কৰা')],
+    l: { fp: N('impurities on the filter paper', 'ফিল্টাৰ কাগজত অশুদ্ধি') },
+    hr: N('h', 'ঘণ্টা'),
+    safe: N('Safety: copper sulphate is harmful if swallowed. Wash your hands afterwards. Heat gently.', 'সুৰক্ষা: কপাৰ ছালফেট গিলিলে ক্ষতিকাৰক। পিছত হাত ধুবা। লাহে লাহে গৰম কৰা।'),
+    res: N('Crystallisation gives pure, regular crystals of copper sulphate. It is better than evaporating to dryness: some solids (like sugar) break down on strong heating, and impurities stay in the solution instead of sticking to the solid.', 'কেলাসনে কপাৰ ছালফেটৰ বিশুদ্ধ, নিয়মীয়া কেলাস দিয়ে। এইটো শুকানলৈকে বাষ্পীভূত কৰাতকৈ ভাল: কিছুমান কঠিন (যেনে চেনি) বেছি গৰম কৰিলে ভাঙি যায়, আৰু অশুদ্ধিবোৰ কঠিনত লাগি নাথাকি দ্ৰৱণতে থাকে।')
+  };
+  let step = 0;
+  const cr = Array.from({ length: 9 }, (_, i) => { const x = 170 + i * 8.5 + (i % 3) * 3, y = 205 - (i % 3) * 3; return `<polygon class="cx" points="${x},${y - 11} ${x + 7},${y - 4} ${x + 4},${y + 3} ${x - 4},${y + 3} ${x - 7},${y - 4}" fill="#2b7de0" stroke="#0f4c9c" stroke-width="1.2" style="transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform 2.4s"/>`; }).join('');
+  const wisp = [0, 1, 2].map(i => `<path class="ws" d="M${185 + i * 15} 128q-5 -8 0 -16q5 -8 0 -16" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round" opacity="0"/>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cb"><path d="M150 100V196a12 12 0 0 0 12 12H238a12 12 0 0 0 12-12V100Z"/></clipPath></defs>
+<g clip-path="url(#cb)"><rect id="sol" x="145" y="210" width="110" height="110" fill="#2b9cf0" fill-opacity=".5" style="transform:translateY(0);transition:transform 1.2s"/></g>
+${cr}${wisp}
+<path d="M150 100V196a12 12 0 0 0 12 12H238a12 12 0 0 0 12-12V100" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="fp" style="opacity:0;transition:opacity .5s"><path d="M290 150L340 150L315 190Z" fill="#f7f3e8" stroke="#b9b29a" stroke-width="1.5"/><circle cx="315" cy="157" r="3" fill="#8d6e63"/><circle cx="308" cy="160" r="2.2" fill="#8d6e63"/><circle cx="322" cy="161" r="2.4" fill="#8d6e63"/>
+<text x="315" y="208" text-anchor="middle" style="fill:var(--mut);font-size:10.5px">${esc(t(TX.l.fp))}</text></g>
+<rect x="175" y="238" width="50" height="9" rx="2" fill="#78909c"/><rect x="194" y="224" width="12" height="15" fill="#90a4ae"/>
+<path id="fl" d="M200 224C190 214 194 206 200 200C206 206 210 214 200 224Z" fill="#ff9800" style="opacity:0;transition:opacity .3s"/>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.hr))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function dissolve() { $('act').disabled = true; $('fp').style.opacity = 1; $('sol').style.transform = 'translateY(-85px)'; setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 1300); }
+  function heat() {
+    $('act').disabled = true; $('fl').style.opacity = 1; const t0 = performance.now(), D = 4500, ws = document.querySelectorAll('.ws');
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D);
+      $('sol').style.transition = 'none'; $('sol').style.transform = 'translateY(' + (-85 + 35 * k) + 'px)'; $('sol').setAttribute('fill-opacity', .5 + .25 * k);
+      ws.forEach((w, i) => w.setAttribute('opacity', k < 1 ? .6 * Math.abs(Math.sin(k * 9 + i)) : 0));
+      if (k >= 1) { clearInterval(iv); $('fl').style.opacity = 0; step = 2; ui(); $('act').disabled = false; }
+    }, 60);
+  }
+  function cool() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 5000;
+    document.querySelectorAll('.cx').forEach((c, i) => { c.style.transitionDelay = (i * .15) + 's'; c.style.transform = 'scale(' + (.7 + (i % 3) * .15) + ')'; });
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D); $('clock').textContent = '⏩ ' + Math.round(k * 24) + ' ' + t(TX.hr); $('sol').setAttribute('fill-opacity', .75 - .3 * k);
+      if (k >= 1) { clearInterval(iv); step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 80);
+  }
+  function reset() {
+    step = 0; $('fp').style.opacity = 0; $('clock').style.opacity = 0; $('sol').style.transition = 'transform 1.2s'; $('sol').style.transform = 'translateY(0)'; $('sol').setAttribute('fill-opacity', .5);
+    document.querySelectorAll('.cx').forEach(c => { c.style.transition = 'none'; c.style.transitionDelay = '0s'; c.style.transform = 'scale(0)'; void c.getBoundingClientRect(); c.style.transition = 'transform 2.4s'; }); ui();
+  }
+  $('act').onclick = () => [dissolve, heat, cool, reset][step]();
+  ui();
+})();
+</script></body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Distance-time graph</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img"></svg></div>
+<p class="msg" id="msg"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<p class="safe" id="safe"></p></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Plotting a distance-time graph', 'Virtual Lab: দূৰত্ব-সময় লেখ আঁকা'),
+    k: { u: N('Uniform speed', 'সুষম দ্ৰুতি'), r: N('At rest', 'স্থিৰ'), a: N('Speeding up', 'দ্ৰুত হৈ থকা'), s: N('Slowing down', 'লেহেমীয়া হৈ থকা') },
+    msg: {
+      u: N('A straight slanting line: equal distances in equal times, so the speed is uniform. The slope of the line (distance ÷ time) is the speed.', 'পোন হেলনীয়া ৰেখা: সমান সময়ত সমান দূৰত্ব, গতিকে দ্ৰুতি সুষম। ৰেখাৰ ঢাল (দূৰত্ব ÷ সময়)ই দ্ৰুতি।'),
+      r: N('A horizontal line: the distance does not change with time, so the object is at rest. The slope is zero.', 'অনুভূমিক ৰেখা: সময়ৰ লগে লগে দূৰত্ব সলনি নহয়, গতিকে বস্তুটো স্থিৰ। ঢাল শূন্য।'),
+      a: N('A curve that gets steeper: more distance is covered every second, so the speed is increasing (non-uniform speed).', 'ক্ৰমান্বয়ে ঠেক হোৱা বক্ৰ: প্ৰতি ছেকেণ্ডত বেছি দূৰত্ব অতিক্ৰম হয়, গতিকে দ্ৰুতি বাঢ়ি আছে (অসুষম দ্ৰুতি)।'),
+      s: N('A curve that flattens: less distance is covered every second, so the speed is decreasing.', 'চেপেটা হৈ যোৱা বক্ৰ: প্ৰতি ছেকেণ্ডত কম দূৰত্ব অতিক্ৰম হয়, গতিকে দ্ৰুতি কমি আছে।')
+    },
+    d: N('distance (m)', 'দূৰত্ব (m)'), tm: N('time (s)', 'সময় (s)'), sp: N('speed (slope)', 'দ্ৰুতি (ঢাল)'),
+    safe: N('Speed = distance ÷ time = the slope of the distance-time graph.', 'দ্ৰুতি = দূৰত্ব ÷ সময় = দূৰত্ব-সময় লেখৰ ঢাল।')
+  };
+  const F = { u: t_ => 10 * t_, r: () => 40, a: t_ => t_ * t_, s: t_ => 20 * t_ - t_ * t_ }, V = { u: () => 10, r: () => 0, a: t_ => 2 * t_, s: t_ => 20 - 2 * t_ };
+  let k = 'u';
+  $('ttl').textContent = t(TX.title); $('safe').textContent = t(TX.safe);
+  const X0 = 60, X1 = 380, Y0 = 232, Y1 = 98, gx = tt => X0 + tt / 10 * (X1 - X0), gy = d => Y0 - d / 100 * (Y0 - Y1);
+  function frame() {
+    let s = `<line x1="30" y1="52" x2="370" y2="52" stroke="var(--ln)" stroke-width="3"/>`;
+    for (let i = 0; i <= 10; i++) s += `<line x1="${30 + i * 34}" y1="46" x2="${30 + i * 34}" y2="58" stroke="var(--ln)" stroke-width="1.5"/>`;
+    for (let i = 0; i <= 5; i++) { s += `<line x1="${X0}" y1="${gy(i * 20)}" x2="${X1}" y2="${gy(i * 20)}" stroke="var(--ln)" stroke-opacity=".35"/><text x="${X0 - 6}" y="${gy(i * 20) + 4}" text-anchor="end" style="fill:var(--mut);font-size:10px">${i * 20}</text>`; }
+    for (let i = 0; i <= 10; i += 2) s += `<line x1="${gx(i)}" y1="${Y0}" x2="${gx(i)}" y2="${Y1}" stroke="var(--ln)" stroke-opacity=".35"/><text x="${gx(i)}" y="${Y0 + 13}" text-anchor="middle" style="fill:var(--mut);font-size:10px">${i}</text>`;
+    s += `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="currentColor" stroke-width="2"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 6}" stroke="currentColor" stroke-width="2"/>`;
+    s += `<text x="${(X0 + X1) / 2}" y="${Y0 + 26}" text-anchor="middle" style="fill:var(--tx);font-size:11px;font-weight:700">${esc(t(TX.tm))}</text><text x="12" y="${(Y0 + Y1) / 2}" transform="rotate(-90 12 ${(Y0 + Y1) / 2})" text-anchor="middle" style="fill:var(--tx);font-size:11px;font-weight:700">${esc(t(TX.d))}</text>`;
+    s += `<polyline id="gp" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><line id="tg" stroke="var(--cold)" stroke-width="2.5" stroke-dasharray="5 3"/><circle id="gd" r="5" fill="var(--tx)"/>`;
+    s += `<g id="car"><rect x="-12" y="36" width="24" height="12" rx="3" fill="#ef4444"/><circle cx="-6" cy="50" r="3.5" fill="#334155"/><circle cx="6" cy="50" r="3.5" fill="#334155"/></g>`;
+    $('sv').innerHTML = s; $('sv').setAttribute('aria-label', t(TX.title));
+  }
+  function set(p) {
+    const tt = 10 * p, pts = []; for (let i = 0; i <= Math.round(p * 60); i++) { const q = i / 60 * 10; pts.push(gx(q) + ',' + gy(F[k](q))); }
+    $('gp').setAttribute('points', pts.join(' ')); const d = F[k](tt), v = V[k](tt);
+    $('gd').setAttribute('cx', gx(tt)); $('gd').setAttribute('cy', gy(d)); $('car').setAttribute('transform', 'translate(' + (30 + d / 100 * 340) + ',0)');
+    const dx = 1.2, y1 = d - v * dx, y2 = d + v * dx; $('tg').setAttribute('x1', gx(tt - dx)); $('tg').setAttribute('y1', gy(y1)); $('tg').setAttribute('x2', gx(tt + dx)); $('tg').setAttribute('y2', gy(y2));
+    $('eq').textContent = 't = ' + tt.toFixed(1) + ' s · d = ' + d.toFixed(1) + ' m'; $('pill').textContent = t(TX.sp) + ' = ' + v.toFixed(1) + ' m/s';
+    $('msg').textContent = p >= 1 ? t(TX.msg[k]) : '';
+  }
+  const PL = K.player({ button: 'play', dur: 8, set });
+  function ui() { $('chips').innerHTML = K.chips(['u', 'r', 'a', 's'].map(x => [x, esc(t(TX.k[x]))]), k, 'k'); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { PL.stop(); k = b.dataset.k; ui(); PL.set(0); PL.label(); } };
+  frame(); ui(); PL.set(0); PL.label();
+})();
+</script></body></html>

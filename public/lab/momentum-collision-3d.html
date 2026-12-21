@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Conservation of Momentum 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div><p class="mut" id="l1" style="margin:2px 0"></p><input class="ph" id="s1" type="range" min="1" max="10" step="1" value="4"></div>
+<div><p class="mut" id="l2" style="margin:2px 0"></p><input class="ph" id="s2" type="range" min="1" max="10" step="1" value="2"></div>
+<div><p class="mut" id="l3" style="margin:2px 0"></p><input class="ph" id="s3" type="range" min="1" max="10" step="1" value="6"></div>
+<div class="bar"><button class="btn" id="go"></button><button class="btn" id="re"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Conservation of Momentum 3D', 'ভৰবেগৰ সংৰক্ষণ 3D'),
+    k: { e: N('Bounce apart', 'ঠোকা খাই আঁতৰি যায়'), s: N('Stick together', 'লগ লাগি যায়') },
+    l1: N('Mass of the red cart m₁', 'ৰঙা গাড়ীৰ ভৰ m₁'), l2: N('Mass of the blue cart m₂', 'নীলা গাড়ীৰ ভৰ m₂'), l3: N('Speed of the red cart u₁', 'ৰঙা গাড়ীৰ দ্ৰুতি u₁'),
+    go: N('▶ Go', '▶ আৰম্ভ কৰা'), stop: N('⏸ Pause', '⏸ বিৰতি'), re: N('Reset', 'পুনৰ'),
+    before: N('Total momentum before', 'সংঘৰ্ষৰ আগৰ মুঠ ভৰবেগ'), after: N('Total momentum after', 'সংঘৰ্ষৰ পিছৰ মুঠ ভৰবেগ'), same: N('equal', 'সমান'),
+    cap: {
+      e: N('The red cart (moving) hits the blue cart (at rest). They bounce apart, but the total momentum after is the same as before.', 'ৰঙা গাড়ী (লৰি থকা) নীলা গাড়ীত (স্থিৰ) ঠোকৰ খায়। সিহঁত ঠোকা খাই আঁতৰি যায়, কিন্তু পিছৰ মুঠ ভৰবেগ আগৰ সমান।'),
+      s: N('The carts stick together after the collision and move with one common velocity. The total momentum is still the same as before.', 'সংঘৰ্ষৰ পিছত গাড়ী দুখন লগ লাগি এটা সাধাৰণ বেগেৰে লৰে। মুঠ ভৰবেগ আগৰ সমানেই থাকে।')
+    },
+    h1: N('Law of conservation of momentum', 'ভৰবেগ সংৰক্ষণৰ সূত্ৰ'),
+    b1: N('The total momentum of two objects is the same before and after a collision, if no external unbalanced force acts on them: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂.', 'বাহ্যিক অসন্তুলিত বল ক্ৰিয়া নকৰিলে সংঘৰ্ষৰ আগত আৰু পিছত দুটা বস্তুৰ মুঠ ভৰবেগ একে: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂।'),
+    leg: N('The blue cart starts at rest. Speeds are shown in m/s; the picture runs slower than real life.', 'নীলা গাড়ীখন স্থিৰ অৱস্থাৰ পৰা আৰম্ভ হয়। দ্ৰুতি m/s ত দেখুওৱা হৈছে; চিত্ৰ প্ৰকৃততকৈ লেহেমীয়া।')
+  };
+  let mode = 'e', m1 = 4, m2 = 2, u1 = 6, run = false, x1, x2, v1, v2, hit = false, resV = null;
+  const w = m => Math.cbrt(m) * .5;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); ['s1', 's2', 's3'].forEach((id, i) => $(id).setAttribute('aria-label', t(TX['l' + (i + 1)])));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('re').textContent = t(TX.re);
+  const T = K.three($('cv'), { vw: 7.6, vh: 3.4, frame(now, dt) { if (run) step(dt); draw(); } });
+  T.G.rotation.x = .5;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const tr = new THREE.Mesh(new THREE.BoxGeometry(7.6, .1, 1.1), mt(0x94a3b8)); tr.position.y = -.65; T.G.add(tr);
+  const c1 = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mt(0xef4444)), c2 = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mt(0x3b82f6)); T.G.add(c1); T.G.add(c2);
+  const f = x => String(Math.round(x * 100) / 100);
+  function reset() { run = false; hit = false; resV = null; x1 = -3; x2 = 0; v1 = u1; v2 = 0; }
+  function after() { if (mode === 'e') return [((m1 - m2) * u1) / (m1 + m2), (2 * m1 * u1) / (m1 + m2)]; const v = (m1 * u1) / (m1 + m2); return [v, v]; }
+  function step(dt) {
+    const k = .45; x1 += v1 * dt * k; x2 += v2 * dt * k;
+    if (!hit && x1 + w(m1) / 2 >= x2 - w(m2) / 2) { hit = true; resV = after(); v1 = resV[0]; v2 = resV[1]; x1 = x2 - w(m2) / 2 - w(m1) / 2 - 1e-3; }
+    if (mode === 's' && hit) { x2 = x1 + w(m1) / 2 + w(m2) / 2; }
+    if (x1 > 3.6 || x2 > 3.6 || x1 < -3.6) run = false;
+  }
+  const base = () => '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1));
+  function draw() {
+    const a = w(m1), b = w(m2); c1.scale.set(a, a, a); c2.scale.set(b, b, b); c1.position.set(x1, -.6 + a / 2, 0); c2.position.set(x2, -.6 + b / 2, 0);
+    const pb = m1 * u1;
+    $('eq').textContent = t(TX.before) + ' = ' + m1 + ' × ' + u1 + ' + ' + m2 + ' × 0 = ' + f(pb) + ' kg·m/s';
+    $('pill').textContent = hit ? t(TX.after) + ' = ' + f(m1 * v1 + m2 * v2) + ' kg·m/s ✔' : '…';
+    $('l1').textContent = t(TX.l1) + ' = ' + m1 + ' kg'; $('l2').textContent = t(TX.l2) + ' = ' + m2 + ' kg'; $('l3').textContent = t(TX.l3) + ' = ' + u1 + ' m/s';
+    $('go').textContent = t(run ? TX.stop : TX.go);
+    $('chips').innerHTML = K.chips(['e', 's'].map(z => [z, esc(t(TX.k[z]))]), mode, 'm'); $('cap').textContent = t(TX.cap[mode]);
+    if (!hit) $('c1').innerHTML = base();
+    if (hit) { const kb = .5 * m1 * u1 * u1, ka = .5 * m1 * v1 * v1 + .5 * m2 * v2 * v2; $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)) + '<br>' + (mode === 'e' ? 'v₁ = ' + f(v1) + ' m/s, v₂ = ' + f(v2) + ' m/s' : 'v = ' + f(v1) + ' m/s') + ' · m₁v₁ + m₂v₂ = ' + f(m1 * v1 + m2 * v2); }
+  }
+  $('s1').oninput = () => { m1 = +$('s1').value; reset(); }; $('s2').oninput = () => { m2 = +$('s2').value; reset(); }; $('s3').oninput = () => { u1 = +$('s3').value; reset(); };
+  $('go').onclick = () => { if (hit && !run && (x1 > 3.5 || x2 > 3.5)) reset(); run = !run; }; $('re').onclick = reset;
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; reset(); } };
+  reset();
+})();
+</script>
+</body></html>

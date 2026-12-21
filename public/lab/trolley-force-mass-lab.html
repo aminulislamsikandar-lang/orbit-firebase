@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Force, mass and acceleration</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Force, mass and acceleration of a trolley', 'Virtual Lab: ট্ৰলীৰ বল, ভৰ আৰু ত্বৰণ'),
+    mode: { f: N('Change the force', 'বল সলনি কৰা'), m: N('Change the mass', 'ভৰ সলনি কৰা') },
+    names: [N('Set up', 'সাজু'), N('Trial 1', 'পৰীক্ষা ১'), N('Trial 2', 'পৰীক্ষা ২'), N('Trial 3', 'পৰীক্ষা ৩'), N('Trial 4', 'পৰীক্ষা ৪'), N('Pattern', 'নিয়ম')],
+    msg: {
+      f: [N('A trolley of 2 kg is pulled along a smooth track by a spring balance. We will pull with four different forces and measure the acceleration.', '২ kg ভৰৰ এখন ট্ৰলী স্প্ৰিং ব্যালেঞ্চেৰে মসৃণ পথত টনা হয়। আমি চাৰিটা বেলেগ বলেৰে টানি ত্বৰণ জুখিম।'), N('Pull with the next force.', 'পৰৱৰ্তী বলেৰে টানা।'), N('Pull with the next force.', 'পৰৱৰ্তী বলেৰে টানা।'), N('Pull with the next force.', 'পৰৱৰ্তী বলেৰে টানা।'), N('Pull with the last force.', 'শেষ বলেৰে টানা।'), N('Look at the last column: a ÷ F is the same every time.', 'শেষৰ স্তম্ভটো চোৱা: a ÷ F প্ৰতিবাৰেই একে।')],
+      m: [N('The pulling force is kept at 6 N. We will load the trolley with different masses and measure the acceleration.', 'টনা বল ৬ N ত ৰখা হৈছে। আমি ট্ৰলীত বেলেগ বেলেগ ভৰ ভৰাই ত্বৰণ জুখিম।'), N('Try the next mass.', 'পৰৱৰ্তী ভৰ চেষ্টা কৰা।'), N('Try the next mass.', 'পৰৱৰ্তী ভৰ চেষ্টা কৰা।'), N('Try the next mass.', 'পৰৱৰ্তী ভৰ চেষ্টা কৰা।'), N('Try the last mass.', 'শেষৰ ভৰ চেষ্টা কৰা।'), N('Look at the last column: a × m is the same every time.', 'শেষৰ স্তম্ভটো চোৱা: a × m প্ৰতিবাৰেই একে।')]
+    },
+    act: [N('Set up the trolley', 'ট্ৰলী সাজু কৰা'), N('Run trial 1', 'পৰীক্ষা ১ চলোৱা'), N('Run trial 2', 'পৰীক্ষা ২ চলোৱা'), N('Run trial 3', 'পৰীক্ষা ৩ চলোৱা'), N('Run trial 4', 'পৰীক্ষা ৪ চলোৱা'), N('Start again', 'আকৌ আৰম্ভ কৰা')],
+    res: { f: N('Acceleration is directly proportional to the force (a ∝ F) when the mass stays the same. Double the force and the acceleration doubles.', 'ভৰ একে থাকিলে ত্বৰণ বলৰ সমানুপাতিক (a ∝ F)। বল দুগুণ কৰিলে ত্বৰণ দুগুণ হয়।'), m: N('Acceleration is inversely proportional to the mass (a ∝ 1/m) when the force stays the same. Double the mass and the acceleration halves.', 'বল একে থাকিলে ত্বৰণ ভৰৰ ব্যস্তানুপাতিক (a ∝ 1/m)। ভৰ দুগুণ কৰিলে ত্বৰণ আধা হয়।') },
+    safe: N('Together these give Newton’s second law: F = ma.', 'দুয়োটা মিলি নিউটনৰ দ্বিতীয় সূত্ৰ দিয়ে: F = ma।'),
+    sb: N('spring balance', 'স্প্ৰিং ব্যালেঞ্চ')
+  };
+  const RUNS = { f: [[2, 2], [4, 2], [6, 2], [8, 2]], m: [[6, 1], [6, 2], [6, 3], [6, 6]] };
+  let step = 0, mode = 'f', anim = null, x = 0;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const f2 = v => String(Math.round(v * 100) / 100);
+  function draw() {
+    const run = step >= 1 && step <= 4 ? RUNS[mode][step - 1] : RUNS[mode][0], F = run[0], m = run[1];
+    let s = `<rect x="20" y="104" width="360" height="8" rx="3" fill="var(--ln)"/><line x1="40" y1="116" x2="40" y2="126" stroke="var(--ln)"/>`;
+    for (let i = 0; i <= 12; i++) s += `<line x1="${40 + i * 24}" y1="112" x2="${40 + i * 24}" y2="120" stroke="var(--ln)" stroke-width="1.2"/>`;
+    const tw = 34 + m * 7;   // the trolley gets longer when heavier
+    s += `<g transform="translate(${40 + x},0)"><rect x="0" y="${84 - (m * 2)}" width="${tw}" height="${20 + m * 2}" rx="4" fill="#3b82f6"/><circle cx="8" cy="108" r="5" fill="#1e293b"/><circle cx="${tw - 8}" cy="108" r="5" fill="#1e293b"/>${tx(tw / 2, 100, m + ' kg', 12, '#fff')}`;
+    s += `<rect x="${tw}" y="92" width="48" height="12" rx="3" fill="#fde68a" stroke="#b45309"/>${tx(tw + 24, 101, F + ' N', 10.5, '#7c2d12')}<path d="M${tw + 48} 98h18" stroke="#f97316" stroke-width="3"/><polygon points="${tw + 66},93 ${tw + 76},98 ${tw + 66},103" fill="#f97316"/></g>`;
+    s += tx(200, 60, esc(t(TX.sb)) + ': ' + F + ' N · ' + (mode === 'f' ? 'm = ' + m + ' kg' : 'F = ' + F + ' N'), 12, 'var(--mut)');
+    const y0 = 152, cx = [30, 90, 170, 260], hd = ['F (N)', 'm (kg)', 'a (m/s²)', mode === 'f' ? 'a ÷ F' : 'a × m'];
+    hd.forEach((h, i) => { if (i < 3 || step >= 5) s += tx(cx[i], y0, h, 12, 'var(--mut)', 'start'); });
+    for (let i = 0; i < 4; i++) { if (step < i + 2) continue; const [F_, m_] = RUNS[mode][i], a = F_ / m_, y = y0 + 20 + i * 20; s += tx(cx[0], y, F_, 14, 'var(--tx)', 'start') + tx(cx[1], y, m_, 14, 'var(--tx)', 'start') + tx(cx[2], y, f2(a), 14, 'var(--hot)', 'start'); if (step >= 5) s += tx(cx[3], y, f2(mode === 'f' ? a / F_ : a * m_), 14, 'var(--cold)', 'start'); }
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(['f', 'm'].map(z => [z, esc(t(TX.mode[z]))]), mode, 'm'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[mode][step]); $('act').textContent = t(TX.act[step]); if (step === 5) $('msg').innerHTML = '<b>' + esc(t(TX.res[mode])) + '</b>'; draw(); }
+  function trial() {
+    if (anim) return;   // one trial at a time
+    const [F, m] = RUNS[mode][step - 1], a = F / m, t0 = performance.now(); $('act').disabled = true; x = 0; anim = setInterval(() => {
+      const tt = Math.min(2, (performance.now() - t0) / 1000); x = Math.min(250, .5 * a * tt * tt * 20); draw();
+      if (tt >= 2) { clearInterval(anim); anim = null; step++; x = 0; $('act').disabled = false; ui(); }
+    }, 40);
+  }
+  $('act').onclick = () => { if (step === 0) { step = 1; x = 0; ui(); } else if (step <= 4) trial(); else { step = 0; x = 0; ui(); } };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b && !$('act').disabled) { clearInterval(anim); anim = null; mode = b.dataset.m; step = 0; x = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

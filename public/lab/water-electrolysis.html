@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Electrolysis of water</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Electrolysis of water', 'Virtual Lab: পানীৰ বৈদ্যুতিক বিশ্লেষণ'),
+    names: [N('Set up', 'সাজু'), N('Battery', 'বেটাৰী'), N('Wait', 'অপেক্ষা'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Fill a beaker with water and add a few drops of acid. Invert two water-filled test tubes over the two electrodes.', 'বীকাৰত পানী ভৰাই কেইটামান টোপাল এছিড যোগ কৰা। দুটা পানীৰে ভৰা পৰীক্ষা নলী দুটা ইলেক্ট্ৰ’ডৰ ওপৰত উলটাই ৰাখা।'),
+      N('Connect the battery to the two electrodes.', 'দুয়োটা ইলেক্ট্ৰ’ডত বেটাৰী সংযোগ কৰা।'),
+      N('Time-lapse: watch the bubbles collect in both tubes for 10 minutes.', 'টাইম-লেপ্স: ১০ মিনিটলৈ দুয়োটা নলীত বুৰবুৰণি গোট খোৱা লক্ষ্য কৰা।'),
+      N('Compare the amount of gas in the two tubes.', 'দুয়োটা নলীত থকা গেছৰ পৰিমাণৰ তুলনা কৰা।')
+    ],
+    act: [N('Set up the cell', 'কোষ সাজু কৰা'), N('Connect the battery', 'বেটাৰী সংযোগ কৰা'), N('Wait 10 minutes', '১০ মিনিট অপেক্ষা কৰা'), N('Do it again', 'আকৌ কৰা')],
+    l: { h: N('H₂ (cathode −)', 'H₂ (কেথ’ড −)'), o: N('O₂ (anode +)', 'O₂ (এন’ড +)'), min: N('min', 'মিনিট'), w: N('water + a little acid', 'পানী + অলপ এছিড') },
+    safe: N('Safety: use dilute acid and a low-voltage battery. Hydrogen burns: keep flames away from the tubes.', 'সুৰক্ষা: লঘু এছিড আৰু কম ভল্টেজৰ বেটাৰী ব্যৱহাৰ কৰা। হাইড্ৰ’জেন জ্বলে: নলীৰ ওচৰত জুই নেৰাখিবা।'),
+    res: N('Water splits into hydrogen and oxygen. The volume of hydrogen is twice that of oxygen (2 : 1) because water, H₂O, has 2 hydrogen atoms for every 1 oxygen atom. By mass, hydrogen : oxygen is 1 : 8 in every sample of water (law of constant proportions).', 'পানী হাইড্ৰ’জেন আৰু অক্সিজেনলৈ বিভাজিত হয়। হাইড্ৰ’জেনৰ আয়তন অক্সিজেনৰ দুগুণ (২ : ১), কাৰণ পানী H₂O ত প্ৰতিটো ১টা অক্সিজেন পৰমাণুৰ বাবে ২টা হাইড্ৰ’জেন পৰমাণু থাকে। ভৰ অনুসৰি, পানীৰ প্ৰতিটো নমুনাতে হাইড্ৰ’জেন : অক্সিজেন = ১ : ৮ (নিৰ্দিষ্ট অনুপাতৰ সূত্ৰ)।')
+  };
+  let step = 0;
+  const XS = [150, 250], H = 120, TOP = 70;
+  const tube = (i) => `<rect id="tw${i}" x="${XS[i] - 18}" y="${TOP}" width="36" height="${H}" fill="#9ec9ff" fill-opacity=".55"/><rect id="tg${i}" x="${XS[i] - 18}" y="${TOP}" width="36" height="0" fill="#f1f5f9" fill-opacity=".9"/>
+<path d="M${XS[i] - 18} ${TOP + H + 10}V${TOP + 8}a18 8 0 0 1 36 0V${TOP + H + 10}" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="2.5"/>
+<rect x="${XS[i] - 3}" y="165" width="6" height="40" fill="${i ? '#94a3b8' : '#64748b'}"/>`;
+  const bub = Array.from({ length: 14 }, (_, i) => `<circle class="bb" data-s="${i % 2}" data-i="${i}" r="2.4" fill="#fff" stroke="#8aa" stroke-width=".8" opacity="0"/>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cb"><path d="M85 135V205a10 10 0 0 0 10 10H305a10 10 0 0 0 10-10V135Z"/></clipPath><clipPath id="ct"><rect x="100" y="60" width="200" height="150"/></clipPath></defs>
+<g id="cell" style="opacity:0;transition:opacity .6s">
+<g clip-path="url(#cb)"><rect x="80" y="135" width="240" height="85" fill="#6ab7ff" fill-opacity=".4"/></g>
+<path d="M85 100V205a10 10 0 0 0 10 10H305a10 10 0 0 0 10-10V100" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+${tube(0)}${tube(1)}${bub}
+<text x="${XS[0]}" y="236" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:12px">${esc(t(TX.l.h))}</text><text x="${XS[1]}" y="236" text-anchor="middle" style="fill:var(--tx);font-weight:700;font-size:12px">${esc(t(TX.l.o))}</text>
+<text x="200" y="168" text-anchor="middle" style="fill:var(--mut);font-size:10.5px">${esc(t(TX.l.w))}</text></g>
+<g id="bt" style="opacity:0;transition:opacity .6s"><rect x="180" y="34" width="40" height="22" rx="3" fill="#475569"/><text x="188" y="50" style="fill:#fff;font-size:13px;font-weight:700">−</text><text x="204" y="50" style="fill:#fff;font-size:13px;font-weight:700">+</text>
+<path d="M180 45H112V200H147M220 45H288V200H253" fill="none" stroke="#e53935" stroke-width="2"/></g>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.l.min))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function setup() { $('cell').style.opacity = 1; step = 1; ui(); }
+  function conn() { $('bt').style.opacity = 1; step = 2; ui(); }
+  function wait() {
+    $('act').disabled = true; $('clock').style.opacity = 1; const t0 = performance.now(), D = 7000, bb = document.querySelectorAll('.bb');
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D), now = performance.now() / 1000;
+      $('clock').textContent = '⏩ ' + Math.round(k * 10) + ' ' + t(TX.l.min);
+      [96, 48].forEach((m, i) => { $('tg' + i).setAttribute('height', m * k); $('tw' + i).setAttribute('y', TOP + m * k); $('tw' + i).setAttribute('height', H - m * k); });
+      bb.forEach(b => { const i = +b.dataset.s, j = +b.dataset.i, u = (now * (i ? .6 : 1.2) + j * .19) % 1, top = TOP + (i ? 48 : 96) * k; b.setAttribute('cx', XS[i] + Math.sin(j * 3 + now * 3) * 9); b.setAttribute('cy', 165 - u * (165 - top - 4)); b.setAttribute('opacity', k < 1 ? .9 : 0); });
+      if (k >= 1) { clearInterval(iv); step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 60);
+  }
+  function reset() {
+    step = 0; ['cell', 'bt', 'clock'].forEach(i => { $(i).style.opacity = 0; });
+    [0, 1].forEach(i => { $('tg' + i).setAttribute('height', 0); $('tw' + i).setAttribute('y', TOP); $('tw' + i).setAttribute('height', H); }); document.querySelectorAll('.bb').forEach(b => b.setAttribute('opacity', 0)); ui();
+  }
+  $('act').onclick = () => [setup, conn, wait, reset][step]();
+  ui();
+})();
+</script></body></html>

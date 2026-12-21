@@ -135,7 +135,124 @@
     { t: 'lb', ic: '🌧️', n: 'Rainwater Harvesting', d: 'Chhat ka paani gaddhe me daalo: groundwater badhta hai, water table upar aata hai. Bina harvesting ke table girta hai.', e: 'Recharge the water table', u: A + 'rainwater-harvesting.html' },
     { t: 'lb', ic: '♻️', n: 'Reduce, Reuse, Recycle (Game)', d: 'Har cheez ke liye sabse achha R chuno: Reduce, Reuse ya Recycle.', e: '3 R’s of waste management', u: A + 'three-rs-game.html' }
   ];
-  const ITEMS = { 'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4, 'c10-science-as|5': CH10_5, 'c10-science|5': CH10_5, 'c10-science-as|6': CH10_6, 'c10-science|6': CH10_6, 'c10-science-as|7': CH10_7, 'c10-science|7': CH10_7, 'c10-science-as|8': CH10_8, 'c10-science|8': CH10_8, 'c10-science-as|9': CH10_9, 'c10-science|9': CH10_9, 'c10-science-as|10': CH10_10, 'c10-science|10': CH10_10, 'c10-science-as|11': CH10_11, 'c10-science|11': CH10_11, 'c10-science-as|12': CH10_12, 'c10-science|12': CH10_12, 'c10-science-as|13': CH10_13, 'c10-science|13': CH10_13, 'c10-science-as|14': CH10_14, 'c10-science|14': CH10_14, 'c10-science-as|15': CH10_15, 'c10-science|15': CH10_15, 'c10-science-as|16': CH10_16, 'c10-science|16': CH10_16 };
+  // Class 9 Science, Chapter 1: Matter in Our Surroundings
+  const CH9_1 = [
+    { t: '3d', ic: '🧊', n: 'States of Matter 3D', d: 'Solid, liquid aur gas chuno: kanon ki jagah, doori aur gati badalti dikhegi. Shape aur volume ka rishta samjho.', e: 'Solid: vibrate · Liquid: slide · Gas: free', u: A + 'states-of-matter-3d.html' },
+    { t: '3d', ic: '🌫️', n: 'Diffusion 3D', d: 'Beech ki deewar hatao aur dekho do alag kan kaise mil jaate hain. Gas, liquid aur solid me speed ki tulna karo.', e: 'Gas > Liquid > Solid (diffusion speed)', u: A + 'diffusion-3d.html' },
+    { t: '3d', ic: '💧', n: 'Evaporation 3D', d: 'Surface ke tez kan bhaap ban kar nikalte hain. Temperature badlo aur dekho baaki liquid thanda kyun hota hai.', e: 'Fast particles leave → liquid cools', u: A + 'evaporation-3d.html' },
+    { t: '3d', ic: '📈', n: 'Heating Curve 3D: Ice → Water → Steam', d: 'Barf ko garam karo aur graph ke saath kan dekho. Melting aur boiling par temperature kyun ruk jata hai?', e: '0 °C (273 K) · 100 °C (373 K)', u: A + 'heating-curve-3d.html' },
+    { t: '3d', ic: '🛢️', n: 'Gas in a Cylinder 3D', d: 'Piston ko dhakelo: gas dabti hai aur kan deewar par zyada takrate hain. LPG aur CNG cylinder me kaise bharte hain.', e: 'Less volume → more hits → more pressure', u: A + 'gas-compression-3d.html' },
+    { t: 'lb', ic: '🟣', n: 'KMnO₄ Crystal in Water', d: 'Thande aur garam paani me KMnO₄ ka crystal daalo aur dekho rang kahan jaldi failta hai.', e: 'Hot water: diffusion is faster', u: A + 'kmno4-diffusion.html' },
+    { t: 'lb', ic: '🌡️', n: 'Melting of Ice', d: 'Barf ko garam karo aur thermometer padho. Pighalte time temperature 0 °C par kyun ruka rehta hai?', e: 'Ice melts at 0 °C (273 K)', u: A + 'ice-melting.html' },
+    { t: 'lb', ic: '☀️', n: 'What Makes Water Evaporate Faster?', d: 'Do bartan me barabar paani: temperature, surface area, hawa aur nami badalkar dekho kaun pehle sookhta hai.', e: 'Heat · Area · Wind ↑ · Humidity ↓', u: A + 'evaporation-factors.html' },
+    { t: 'lb', ic: '♨️', n: 'Sublimation', d: 'NH₄Cl, kapoor ya naphthalene ko garam karo: solid seedha vapour ban kar funnel par wapas solid ban jaata hai.', e: 'Solid ⇌ Vapour (no liquid)', u: A + 'sublimation.html' },
+    { t: 'lb', ic: '💉', n: 'Can We Compress It?', d: 'Syringe me hawa, paani aur chalk ko dabane ki koshish karo aur dekho kaun dabta hai.', e: 'Gas: yes · Liquid: hardly · Solid: no', u: A + 'syringe-compress.html' }
+  ];
+  // Class 9 Science, Chapter 2: Is Matter Around Us Pure?
+  const CH9_2 = [
+    { t: '3d', ic: '⚛️', n: 'Pure Substance vs Mixture 3D', d: 'Element, compound, uniform aur non-uniform mixture chuno aur kanon ka arrangement dekho. Pure substance aur mixture me fark samjho.', e: 'Element · Compound · Mixture', u: A + 'pure-vs-mixture-3d.html' },
+    { t: '3d', ic: '🥛', n: 'Solution, Colloid and Suspension 3D', d: 'Teeno me kan ka size, thitapi (settling) aur torch ki roshni ka asar dekho. Tyndall effect samjho.', e: 'Size: solution < colloid < suspension', u: A + 'solution-colloid-suspension-3d.html' },
+    { t: '3d', ic: '🧂', n: 'Solubility and Saturation 3D', d: 'KNO₃ daalte jao aur dekho kab solution saturated ho jaata hai. Temperature badal kar solubility ka asar dekho.', e: 'Solubility = g in 100 g water', u: A + 'solubility-3d.html' },
+    { t: '3d', ic: '🏭', n: 'Fractional Distillation 3D', d: 'Do liquids ko column me garam karo: kam boiling point wala pehle upar pahunchta hai, dusra wapas girta hai.', e: 'A: 78 °C · B: 100 °C', u: A + 'fractional-distillation-3d.html' },
+    { t: '3d', ic: '🧲', n: 'Mixture vs Compound 3D: Fe + S', d: 'Iron aur sulphur ko magnet se alag karo. Phir garam karke FeS banao aur dekho magnet ab kaam kyun nahi karta.', e: 'Fe + S → FeS', u: A + 'mixture-vs-compound-3d.html' },
+    { t: 'lb', ic: '🔦', n: 'Tyndall Effect', d: 'Namak ke paani, doodh aur ghole paani me torch ki roshni daalo aur dekho kisme roshni ka raasta dikhta hai.', e: 'Colloid & suspension scatter light', u: A + 'tyndall-effect.html' },
+    { t: 'lb', ic: '🖍️', n: 'Paper Chromatography of Ink', d: 'Kaali ya hari chhaapi ko filter paper par chadhao aur dekho alag-alag rang kaise alag hote hain.', e: 'Most soluble dye travels farthest', u: A + 'paper-chromatography.html' },
+    { t: 'lb', ic: '⚗️', n: 'Simple Distillation of Salt Water', d: 'Namkeen paani ko ubaalo, bhaap condenser me thandi karo aur beaker me shuddh paani ikattha karo.', e: 'Salt water → steam → pure water', u: A + 'simple-distillation.html' },
+    { t: 'lb', ic: '🛢️', n: 'Separating Oil and Water', d: 'Separating funnel me tel aur paani ko layers me alag hone do aur stopcock se neeche wali layer nikalo.', e: 'Immiscible liquids: different density', u: A + 'separating-funnel.html' },
+    { t: 'lb', ic: '💎', n: 'Crystallisation of Copper Sulphate', d: 'Ashuddh CuSO₄ ko ghol kar chhaano, ghana karo aur dheere thanda karke shuddh crystal banao.', e: 'Saturated solution → pure crystals', u: A + 'crystallisation.html' }
+  ];
+  // Class 9 Science, Chapter 3: Atoms and Molecules
+  const CH9_3 = [
+    { t: '3d', ic: '⚖️', n: 'Conservation of Mass 3D: 2H₂ + O₂ → 2H₂O', d: 'Hydrogen aur oxygen se paani banta dekho: atoms sirf nayi tarah jud te hain, kam ya zyada nahi hote. Mass pehle aur baad barabar.', e: 'Mass before = mass after', u: A + 'conservation-of-mass-3d.html' },
+    { t: '3d', ic: '📏', n: 'Law of Constant Proportions 3D', d: 'Paani, CO₂ ya NH₃ ke molecules ki sankhya badlo. Mass badalta hai par elements ka ratio hamesha same rehta hai.', e: 'H : O = 1 : 8 in water', u: A + 'constant-proportions-3d.html' },
+    { t: '3d', ic: '🔬', n: 'Atoms and Molecules 3D: Atomicity', d: 'He, O₂, O₃, P₄ aur S₈ ko ghumakar dekho. Ek molecule me kitne atom hain (atomicity) samjho.', e: 'He · O₂ · O₃ · P₄ · S₈', u: A + 'atoms-molecules-3d.html' },
+    { t: '3d', ic: '⚡', n: 'Ion Formation 3D: Na + Cl', d: 'Sodium apna electron chlorine ko deta hai. Na⁺ aur Cl⁻ ban kar ionic bond se NaCl banate hain.', e: 'Na → Na⁺ + e⁻ · Cl + e⁻ → Cl⁻', u: A + 'ion-formation-3d.html' },
+    { t: '3d', ic: '🧮', n: 'Mole Concept 3D', d: 'C, H₂O, NaCl aur O₂ ke mole chuno. Mass alag hai, par 1 mole me kanon ki sankhya same (6.022 × 10²³).', e: '1 mole = 6.022 × 10²³ particles', u: A + 'mole-concept-3d.html' },
+    { t: 'lb', ic: '⚗️', n: 'Is Mass Conserved in a Reaction?', d: 'BaCl₂ aur Na₂SO₄ ko band flask me milao aur balance par mass pehle aur baad me padho.', e: 'BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl', u: A + 'mass-conservation-lab.html' },
+    { t: 'lb', ic: '🔋', n: 'Electrolysis of Water', d: 'Paani me battery lagao. Hydrogen ki volume oxygen se do guna aati hai, to ratio 2 : 1.', e: '2H₂O → 2H₂ + O₂', u: A + 'water-electrolysis.html' },
+    { t: 'lb', ic: '✖️', n: 'Writing Formulae: Criss-cross Method', d: 'Cation aur anion chuno, charge ko cross karo aur sahi chemical formula banao, jaise Ca²⁺ + Cl⁻ → CaCl₂.', e: 'Ca²⁺ + Cl⁻ → CaCl₂', u: A + 'criss-cross-formula.html' },
+    { t: 'lb', ic: '➕', n: 'Calculating Molecular Mass', d: 'H₂O, CO₂, glucose jaise substances ke atoms gino, atomic mass se guna karo aur jod kar molecular mass nikalo.', e: 'H₂O = 2 × 1 + 16 = 18 u', u: A + 'molecular-mass-calculator.html' },
+    { t: 'lb', ic: '🧪', n: 'Mole Calculator', d: 'Mass slider se chuno aur mass se mole aur phir kanon ki sankhya nikalo.', e: 'n = m ÷ M · N = n × 6.022 × 10²³', u: A + 'mole-calculator.html' }
+  ];
+  // Class 9 Science, Chapter 4: Structure of the Atom
+  const CH9_4 = [
+    { t: '3d', ic: '📺', n: 'Cathode Ray Tube 3D: Discovery of the Electron', d: 'Cathode rays ko chalao aur magnet lagao. Ray mud jaati hai, isse pata chala ki ye negative electrons ki dhara hai.', e: 'Cathode rays = electrons (J.J. Thomson)', u: A + 'cathode-ray-tube-3d.html' },
+    { t: '3d', ic: '🍉', n: 'Atomic Models 3D: Thomson, Rutherford, Bohr', d: 'Teeno models ko ghumakar dekho. Har model ka main idea aur uski kami samjho.', e: 'Plum pudding → Nucleus → Shells', u: A + 'atomic-models-3d.html' },
+    { t: '3d', ic: '🥇', n: "Rutherford's Gold Foil Experiment 3D", d: 'Alpha particles ko sone ki patli patti par maaro. Zyadatar seedhe nikalte hain, kuch mudte hain, bahut kam wapas aate hain.', e: 'Atom is mostly empty · tiny dense nucleus', u: A + 'rutherford-scattering-3d.html' },
+    { t: '3d', ic: '🧬', n: 'Bohr Atom Builder 3D (H to Ca)', d: 'Slider se Z 1 se 20 chuno. Nucleus me proton-neutron aur K, L, M, N shells me electrons dekho, saath me valency.', e: 'K = 2 · L = 8 · M = 8 · N', u: A + 'bohr-atom-3d.html' },
+    { t: '3d', ic: '🔀', n: 'Isotopes 3D', d: 'H, C aur Cl ke isotopes chuno. Proton wahi rehte hain, sirf neutron badalte hain, isliye mass number badalta hai.', e: 'Same Z, different A', u: A + 'isotopes-3d.html' },
+    { t: 'lb', ic: '🪮', n: 'Charged Particles in Matter', d: 'Comb ko baalon par ragdo aur kaagaz ke tukdon ke paas lao. Comb charged ho kar tukde kheench leti hai.', e: 'Rubbing moves electrons', u: A + 'static-charge-comb.html' },
+    { t: 'lb', ic: '🎯', n: 'Filling the Electron Shells', d: 'Element chuno aur K, L, M, N shells ko step-by-step bharo. Electron configuration aur valency nikalo.', e: 'Na: 2, 8, 1', u: A + 'electron-configuration-lab.html' },
+    { t: 'lb', ic: '🔗', n: 'Finding Valency', d: 'Bahari shell ke electrons ginkar octet rule lagao aur valency aur ban ne wala ion nikalo, jaise Na → Na⁺.', e: 'Valency = electrons lost, gained or shared', u: A + 'valency-finder-lab.html' },
+    { t: 'lb', ic: '🔢', n: 'Counting Protons, Electrons and Neutrons', d: 'Atom ya ion chuno aur Z aur A se proton, electron aur neutron ginkar net charge check karo.', e: 'n = A − Z · e = Z − charge', u: A + 'particle-counter-lab.html' },
+    { t: 'lb', ic: '📊', n: 'Average Atomic Mass from Isotopes', d: 'Cl, B, C ya Cu ke isotopes ka natural abundance dekho aur average atomic mass nikalo, jaise Cl ka 35.5 u.', e: '(A₁ × % + A₂ × %) ÷ 100', u: A + 'isotope-average-mass-lab.html' }
+  ];
+  // Class 9 Science, Chapter 5: The Fundamental Unit of Life
+  const CH9_5 = [
+    { t: '3d', ic: '🐾', n: 'Animal Cell 3D', d: 'Nucleus, mitochondria, ER, Golgi aur lysosome par tap karo. Har organelle ka kaam aur 3D shape dekho.', e: 'Nucleus · Mitochondria · ER · Golgi · Lysosome', u: A + 'animal-cell-3d.html' },
+    { t: '3d', ic: '🌿', n: 'Plant Cell 3D', d: 'Cell wall, bada vacuole aur chloroplast dekho. Plant cell animal cell se kaise alag hai samjho.', e: 'Cell wall · Vacuole · Chloroplast', u: A + 'plant-cell-3d.html' },
+    { t: '3d', ic: '🧱', n: 'Plasma Membrane 3D', d: 'Lipid bilayer aur protein channels dekho. O₂, paani, glucose aur bade protein me se kaun paar hota hai?', e: 'Selectively permeable membrane', u: A + 'plasma-membrane-3d.html' },
+    { t: '3d', ic: '💦', n: 'Osmosis 3D', d: 'Hypotonic, isotonic aur hypertonic solution me animal aur plant cell dekho. Cell phoolti hai, ya sikudti hai.', e: 'Water: high → low concentration', u: A + 'osmosis-3d.html' },
+    { t: '3d', ic: '🦠', n: 'Prokaryotic vs Eukaryotic Cell 3D', d: 'Bacteria ke nucleoid aur eukaryotic cell ke asli nucleus ki tulna karo, size ke fark ke saath.', e: 'Nucleoid vs true nucleus', u: A + 'prokaryote-eukaryote-3d.html' },
+    { t: 'lb', ic: '🧅', n: 'Onion Peel under the Microscope', d: 'Pyaaz ka chhilka utaaro, rang lagao aur microscope se cell wall aur nucleus dekho.', e: 'Plant cell: cell wall + nucleus', u: A + 'onion-peel-lab.html' },
+    { t: 'lb', ic: '👄', n: 'Human Cheek Cells', d: 'Gaal ke cells ko slide par lagao, methylene blue se rang do aur microscope me dekho.', e: 'Animal cell: no cell wall', u: A + 'cheek-cell-lab.html' },
+    { t: 'lb', ic: '🍇', n: 'Osmosis with Raisins', d: 'Kishmish ko saaf paani aur gaadhe namak ke ghol me daalo aur 2 ghante baad dekho kaun phoolta hai.', e: 'Pure water: swell · Salt: shrink', u: A + 'osmosis-raisins-lab.html' },
+    { t: 'lb', ic: '🔬', n: 'Plasmolysis in Plant Cells', d: 'Patte ke cells me namak ka ghol daalo: cell ka ras cell wall se alag ho jaata hai. Phir paani se wapas theek karo.', e: 'Hypertonic solution → plasmolysis', u: A + 'plasmolysis-lab.html' },
+    { t: 'lb', ic: '🕵️', n: 'Organelle Detective', d: 'Kaam padho aur batao kaun sa organelle hai. 9 sawaal, score ke saath.', e: 'Match the organelle to its function', u: A + 'organelle-detective-lab.html' }
+  ];
+  // Class 9 Science, Chapter 6: Tissues
+  const CH9_6 = [
+    { t: '3d', ic: '🌱', n: 'Meristematic Tissue 3D', d: 'Apical, lateral aur intercalary meristem chuno aur dekho paudha lambai, motai ya patte ki lambai me kaise badhta hai.', e: 'Apical: length · Lateral: girth', u: A + 'meristem-3d.html' },
+    { t: '3d', ic: '🪵', n: 'Plant Tissues 3D: Stem Cross-section', d: 'Tane ke cross-section me epidermis, parenchyma, collenchyma, sclerenchyma, xylem aur phloem par tap karo.', e: 'Simple · Complex · Protective tissues', u: A + 'plant-tissues-3d.html' },
+    { t: '3d', ic: '💧', n: 'Xylem and Phloem 3D', d: 'Xylem se paani upar jaata hai aur phloem se khana patte se neeche. Transpiration se paani kheencha jaata hai.', e: 'Xylem: water ↑ · Phloem: food ↕', u: A + 'xylem-phloem-3d.html' },
+    { t: '3d', ic: '🧫', n: 'Epithelial Tissue 3D', d: 'Squamous, cuboidal, columnar, ciliated aur glandular epithelium dekho. Har ek kahan milta hai aur kya karta hai.', e: 'Squamous · Cuboidal · Columnar · Ciliated', u: A + 'epithelial-tissue-3d.html' },
+    { t: '3d', ic: '💪', n: 'Muscle Tissue 3D', d: 'Skeletal, smooth aur cardiac muscle ke fibres dekho aur contract karke dekho, chhote aur mote ho jaate hain.', e: 'Striated vs unstriated · voluntary vs involuntary', u: A + 'muscle-tissue-3d.html' },
+    { t: 'lb', ic: '🍃', n: 'Stomata in a Leaf', d: 'Patte ki epidermis microscope me dekho. Paani me stomata khule rehte hain, namak ke ghol me guard cells sikud kar band kar dete hain.', e: 'Guard cells: turgid → open', u: A + 'stomata-lab.html' },
+    { t: 'lb', ic: '🩸', n: 'Which Tube Carries Water?', d: 'Balsam ki daali ko laal syahi me rakho aur dekho xylem laal ho jaata hai. Cross-section me sirf xylem rangta hai.', e: 'Xylem carries water up', u: A + 'stem-dye-xylem-lab.html' },
+    { t: 'lb', ic: '🔴', n: 'Blood: a Fluid Connective Tissue', d: 'Taiyaar blood slide microscope me dekho aur RBC, WBC, platelets aur plasma par tap karke pehchano.', e: 'RBC · WBC · Platelets · Plasma', u: A + 'blood-slide-lab.html' },
+    { t: 'lb', ic: '🕵️', n: 'Tissue Detective', d: 'Description padho aur batao kaun sa tissue hai. 15 tissues me se 10 sawaal, 4 options aur score ke saath.', e: 'Plant and animal tissues quiz', u: A + 'tissue-detective-lab.html' },
+    { t: 'lb', ic: '🧠', n: 'Neuron and Nerve Impulse', d: 'Neuron ke hisse label karo, stimulus do aur dekho impulse dendrite se axon tak jaakar muscle ko sikodta hai.', e: 'Dendrite → cell body → axon', u: A + 'neuron-tissue-lab.html' }
+  ];
+  // Class 9 Science, Chapter 7: Diversity in Living Organisms
+  const CH9_7 = [
+    { t: '3d', ic: '🪜', n: 'Classification Hierarchy 3D', d: 'Kingdom se species tak 7 levels ki seedhi par chadho. Insan, bagh ya aam ke naam har level par dekho aur samjho kaise group chhota hota jaata hai.', e: 'Kingdom → Phylum → Class → Order → Family → Genus → Species', u: A + 'classification-hierarchy-3d.html' },
+    { t: '3d', ic: '🌍', n: 'Five Kingdoms 3D', d: 'Monera, Protista, Fungi, Plantae aur Animalia ka ek-ek model ghumakar dekho. Cell ka type aur khana kaise milta hai samjho.', e: 'Monera · Protista · Fungi · Plantae · Animalia', u: A + 'five-kingdoms-3d.html' },
+    { t: '3d', ic: '🌲', n: 'Plant Kingdom 3D', d: 'Algae, moss, fern, pine aur phool wale paudhe ko dekho. Kisme jad, tana, patta, vascular tissue aur beej hain.', e: 'Thallophyta · Bryophyta · Pteridophyta · Gymnosperms · Angiosperms', u: A + 'plant-kingdom-3d.html' },
+    { t: '3d', ic: '🐙', n: 'Animal Kingdom 3D: Invertebrate Phyla', d: 'Sponge se starfish tak 8 phyla ke model dekho. Symmetry, body plan aur examples samjho.', e: 'Porifera · Coelenterata · Annelida · Arthropoda · Mollusca ...', u: A + 'animal-phyla-3d.html' },
+    { t: '3d', ic: '🐸', n: 'Vertebrate Classes 3D: Heart and Skin', d: 'Machhli, ubhayachar, sarisrip, pakshi aur stanpayi ke dil ke chambers aur skin ka covering dekho.', e: '2 · 3 · 3 · 4 · 4 chambers', u: A + 'vertebrate-classes-3d.html' },
+    { t: 'lb', ic: '🔑', n: 'Identify an Animal with a Key', d: 'Ek anjaan janwar chuno aur yes/no sawaalon wali dichotomous key se uska group pata karo.', e: 'Dichotomous key', u: A + 'dichotomous-key-lab.html' },
+    { t: 'lb', ic: '🏷️', n: 'Writing a Scientific Name', d: 'Genus aur species ko sahi tarah likho: genus capital se, species small letter se, aur italic ya underline ke saath.', e: 'Homo sapiens', u: A + 'binomial-name-lab.html' },
+    { t: 'lb', ic: '🌾', n: 'Monocot or Dicot?', d: 'Beej, patta, jad aur phool dekho aur paudhe ko monocot ya dicot me daalo.', e: '1 vs 2 cotyledons', u: A + 'monocot-dicot-lab.html' },
+    { t: 'lb', ic: '🪜', n: 'Build the Taxonomy Ladder', d: 'Insan, bagh, billi ya aam ke 7 naam sahi kram me tap karo aur seedhi poori karo.', e: 'Biggest group first', u: A + 'taxonomy-ladder-lab.html' },
+    { t: 'lb', ic: '🕵️', n: 'Kingdom Detective', d: 'Clue padho aur batao kaun sa kingdom ya group hai. 18 groups me se 10 sawaal, score ke saath.', e: 'Kingdoms, plant groups, animal groups', u: A + 'kingdom-detective-lab.html' }
+  ];
+  // Class 9 Science, Chapter 8: Motion
+  const CH9_8 = [
+    { t: '3d', ic: '📏', n: 'Distance and Displacement 3D', d: 'Seedhe, sameekon, aana-jaana aur gol track par chalo. Distance aur displacement ke fark ko live dekho.', e: 'Distance ≥ displacement', u: A + 'distance-displacement-3d.html' },
+    { t: '3d', ic: '🚗', n: 'Speed and Velocity 3D', d: 'Same speed, alag velocity: gol track par gaadi ki speed wahi rehti hai par velocity ki disha badalti rehti hai.', e: 'Speed = distance ÷ time · Velocity = displacement ÷ time', u: A + 'speed-velocity-3d.html' },
+    { t: '3d', ic: '🏎️', n: 'Acceleration 3D', d: 'Acceleration aur shuruaati speed slider se badlo aur dekho gaadi tez hoti hai, ruki rehti hai ya dheemi hoti hai.', e: 'a = (v − u) ÷ t', u: A + 'acceleration-3d.html' },
+    { t: '3d', ic: '🧮', n: 'Equations of Motion 3D', d: 'u, a aur t chuno aur teeno equations se v aur s nikalte dekho. Gaadi usi position par pahunchti hai.', e: 'v = u + at · s = ut + ½at² · v² = u² + 2as', u: A + 'equations-of-motion-3d.html' },
+    { t: '3d', ic: '🔄', n: 'Uniform Circular Motion 3D', d: 'Gol ghumti gend ki velocity aur acceleration ke teer dekho. Speed wahi, par velocity badalti hai.', e: 'a = v² ÷ r towards the centre', u: A + 'circular-motion-3d.html' },
+    { t: 'lb', ic: '📈', n: 'Distance-Time Graph', d: 'Gaadi chalate hue live distance-time graph banta dekho. Slope hi speed hai.', e: 'Slope = speed', u: A + 'distance-time-graph-lab.html' },
+    { t: 'lb', ic: '📉', n: 'Velocity-Time Graph', d: 'Velocity-time graph ki slope se acceleration aur neeche ke area se displacement nikalo.', e: 'Slope = a · Area = displacement', u: A + 'velocity-time-graph-lab.html' },
+    { t: 'lb', ic: '🛣️', n: 'Average Speed of a Journey', d: 'Alag-alag hisson wali yatra chuno aur kul distance ÷ kul time se average speed nikalo.', e: 'Average speed = total distance ÷ total time', u: A + 'average-speed-lab.html' },
+    { t: 'lb', ic: '⛰️', n: 'A Ball on a Slope (Galileo)', d: 'Dhalan par gend chhodo, 4 nishaan par time naapo aur dekho s ÷ t² hamesha same rehta hai.', e: 's ∝ t²', u: A + 'inclined-plane-lab.html' },
+    { t: 'lb', ic: '🕵️', n: 'Graph Detective', d: 'Distance-time aur velocity-time graph dekho aur batao gaadi kaise chal rahi hai. 10 sawaal, score ke saath.', e: 'Read the graph', u: A + 'graph-detective-lab.html' }
+  ];
+  // Class 9 Science, Chapter 9: Force and Laws of Motion
+  const CH9_9 = [
+    { t: '3d', ic: '⚖️', n: 'Balanced and Unbalanced Forces 3D', d: 'Bayen aur dayen taraf ka bal slider se badlo. Barabar bal par block ruka rehta hai, alag bal par tez hota hai.', e: 'Net force = 0 → no change', u: A + 'forces-balance-3d.html' },
+    { t: '3d', ic: '🚌', n: 'Inertia 3D (First Law)', d: 'Bus ke yatri, card par rakha sikka aur bhaari-halka block dekho. Inertia kab dikhti hai samjho.', e: 'Inertia of rest and of motion', u: A + 'inertia-3d.html' },
+    { t: '3d', ic: '🧱', n: "Newton's Second Law 3D: F = ma", d: 'Bal aur mass slider se badlo aur grey reference block se race dekho. Zyada bal ya kam mass se acceleration zyada.', e: 'F = ma · p = mv', u: A + 'second-law-3d.html' },
+    { t: '3d', ic: '🚀', n: "Newton's Third Law 3D", d: 'Do skater, bandook aur goli, aur rocket: har jagah bal ki jodi barabar aur ulti dikhti hai.', e: 'Action = −Reaction', u: A + 'third-law-3d.html' },
+    { t: '3d', ic: '💥', n: 'Conservation of Momentum 3D', d: 'Do gaadiyon ko takrao: tak ke baad ya chipak kar. Takkar ke pehle aur baad ka kul momentum barabar rehta hai.', e: 'm₁u₁ + m₂u₂ = m₁v₁ + m₂v₂', u: A + 'momentum-collision-3d.html' },
+    { t: 'lb', ic: '🛒', n: 'Force, Mass and Acceleration of a Trolley', d: 'Trolley ko alag bal aur alag mass ke saath kheencho aur table me dekho a ∝ F aur a ∝ 1/m.', e: 'a ∝ F · a ∝ 1/m', u: A + 'trolley-force-mass-lab.html' },
+    { t: 'lb', ic: '🎈', n: 'Balloon Rocket', d: 'Gubbare ko ud kar string par chhodo. Hawa peeche, gubbara aage: action-reaction. Bada gubbara zyada door jaata hai.', e: 'Action and reaction', u: A + 'balloon-rocket-lab.html' },
+    { t: 'lb', ic: '🪙', n: 'Inertia of a Coin on a Card', d: 'Card ko jhatke se hataao to sikka gilas me girta hai. Dheere kheencho to sikka saath chala jaata hai.', e: 'Inertia of rest', u: A + 'card-coin-inertia-lab.html' },
+    { t: 'lb', ic: '🏏', n: 'Catching a Fast Cricket Ball', d: 'Haath peeche kheenchne se ball rukne me zyada time lagta hai aur bal 10 guna kam lagta hai.', e: 'F = Δp ÷ Δt', u: A + 'cricket-catch-lab.html' },
+    { t: 'lb', ic: '🕵️', n: 'Which Law of Motion?', d: 'Sthiti padho aur batao pehla, doosra, teesra niyam ya momentum conservation. 14 me se 10 sawaal.', e: 'Laws of motion quiz', u: A + 'newton-laws-detective-lab.html' }
+  ];
+  const ITEMS = { 'c9-science-as|1': CH9_1, 'c9-science|1': CH9_1, 'c9-science-as|2': CH9_2, 'c9-science|2': CH9_2, 'c9-science-as|3': CH9_3, 'c9-science|3': CH9_3, 'c9-science-as|4': CH9_4, 'c9-science|4': CH9_4, 'c9-science-as|5': CH9_5, 'c9-science|5': CH9_5, 'c9-science-as|6': CH9_6, 'c9-science|6': CH9_6, 'c9-science-as|7': CH9_7, 'c9-science|7': CH9_7, 'c9-science-as|8': CH9_8, 'c9-science|8': CH9_8, 'c9-science-as|9': CH9_9, 'c9-science|9': CH9_9,  'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4, 'c10-science-as|5': CH10_5, 'c10-science|5': CH10_5, 'c10-science-as|6': CH10_6, 'c10-science|6': CH10_6, 'c10-science-as|7': CH10_7, 'c10-science|7': CH10_7, 'c10-science-as|8': CH10_8, 'c10-science|8': CH10_8, 'c10-science-as|9': CH10_9, 'c10-science|9': CH10_9, 'c10-science-as|10': CH10_10, 'c10-science|10': CH10_10, 'c10-science-as|11': CH10_11, 'c10-science|11': CH10_11, 'c10-science-as|12': CH10_12, 'c10-science|12': CH10_12, 'c10-science-as|13': CH10_13, 'c10-science|13': CH10_13, 'c10-science-as|14': CH10_14, 'c10-science|14': CH10_14, 'c10-science-as|15': CH10_15, 'c10-science|15': CH10_15, 'c10-science-as|16': CH10_16, 'c10-science|16': CH10_16 };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => { const u = g.orbitUser ? g.orbitUser() : null; return (u && u.uid) || ''; };

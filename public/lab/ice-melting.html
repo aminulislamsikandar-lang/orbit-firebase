@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Melting ice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Melting of ice', 'Virtual Lab: বৰফ গলন'),
+    names: [N('Ice', 'বৰফ'), N('Burner', 'বাৰ্ণাৰ'), N('Heat', 'তাপ'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Put crushed ice in a beaker and dip a thermometer in it. The reading is below 0 °C.', 'বীকাৰত থেতেলা বৰফ ভৰাই থাৰ্ম’মিটাৰ ডুবাই দিয়া। পাঠ ০ °C তকৈ কম।'),
+      N('Light the burner under the beaker.', 'বীকাৰৰ তলত বাৰ্ণাৰ জ্বলোৱা।'),
+      N('Time-lapse: heat for 30 minutes and watch the thermometer.', 'টাইম-লেপ্স: ৩০ মিনিট গৰম কৰি থাৰ্ম’মিটাৰ লক্ষ্য কৰা।'),
+      N('Look at the graph: what happened to the temperature while the ice was melting?', 'গ্ৰাফ চোৱা: বৰফ গলি থকাৰ সময়ত উষ্ণতাৰ কি হ’ল?')
+    ],
+    act: [N('Add ice and thermometer', 'বৰফ আৰু থাৰ্ম’মিটাৰ দিয়া'), N('Light the burner', 'বাৰ্ণাৰ জ্বলোৱা'), N('Heat for 30 minutes', '৩০ মিনিট গৰম কৰা'), N('Do it again', 'আকৌ কৰা')],
+    ph: { a: N('Ice warms up to 0 °C', 'বৰফ ০ °C লৈ গৰম হৈছে'), b: N('Melting: temperature stays at 0 °C (273 K)', 'গলি আছে: উষ্ণতা ০ °C (২৭৩ K) তে থাকে'), c: N('All ice melted: water warms up', 'সম্পূৰ্ণ বৰফ গলিল: পানী গৰম হৈছে') },
+    tm: N('time', 'সময়'), min: N('min', 'মিনিট'),
+    safe: N('Safety: the burner and hot beaker can burn you. Handle with tongs and keep long hair tied back.', 'সুৰক্ষা: বাৰ্ণাৰ আৰু গৰম বীকাৰে পুৰিব পাৰে। চিমটাৰে ধৰা আৰু দীঘল চুলি বান্ধি ৰাখা।'),
+    res: N('Ice melts at 0 °C (273 K). While it melts, the temperature stays at 0 °C even though we keep heating. The heat is used to break the attraction between particles (latent heat of fusion). Only after all the ice has melted does the temperature rise.', 'বৰফ ০ °C (২৭৩ K) ত গলে। গলি থকাৰ সময়ত তাপ দি থাকিলেও উষ্ণতা ০ °C তে থাকে। তাপ কণাবোৰৰ মাজৰ আকৰ্ষণ ভাঙিবলৈ ব্যৱহাৰ হয় (গলনৰ লীন তাপ)। সকলো বৰফ গলাৰ পিছতহে উষ্ণতা বাঢ়ে।')
+  };
+  let step = 0, pts = [];
+  const tempOf = p => p < .12 ? -5 + 5 * p / .12 : p < .68 ? 0 : 15 * (p - .68) / .32;
+  const GX = p => 225 + p * 160, GY = v => 215 - (v + 10) / 30 * 155;
+  const ice = [[62, 150], [88, 160], [100, 128], [72, 126]].map((c, j) => `<rect class="ic" id="ic${j}" x="${c[0]}" y="${c[1]}" width="26" height="26" rx="4" fill="#d7f0ff" stroke="#7bb6d9" stroke-width="2" opacity="0"/>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cb"><path d="M55 80V196a12 12 0 0 0 12 12H133a12 12 0 0 0 12-12V80Z"/></clipPath></defs>
+<g clip-path="url(#cb)"><rect id="wt" x="50" y="208" width="100" height="0" fill="#6ab7ff" fill-opacity=".5"/>${ice}</g>
+<path d="M55 80V196a12 12 0 0 0 12 12H133a12 12 0 0 0 12-12V80" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<rect x="117" y="52" width="7" height="124" rx="3" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="2" id="th" style="opacity:0"/>
+<g id="mer" style="opacity:0"><circle cx="120.5" cy="180" r="7" fill="#e53935"/><rect id="mc" x="118.5" y="120" width="4" height="56" fill="#e53935"/></g>
+<text id="tt" x="120" y="44" text-anchor="middle" style="opacity:0;fill:var(--tx);font-weight:700;font-size:14px">0 °C</text>
+<rect x="88" y="228" width="24" height="8" rx="2" fill="#78909c"/><rect x="95" y="212" width="10" height="17" fill="#90a4ae"/>
+<path id="fl" d="M100 211 C92 202 95 193 100 187 C105 193 108 202 100 211Z" fill="#ff9800" style="opacity:0;transition:opacity .3s"/>
+<line x1="225" y1="60" x2="225" y2="215" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><line x1="225" y1="215" x2="388" y2="215" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<line x1="225" y1="${GY(0)}" x2="388" y2="${GY(0)}" stroke="var(--cold)" stroke-dasharray="4 4"/>
+<text x="219" y="${GY(0) + 4}" text-anchor="end" style="fill:var(--mut);font-size:11px">0</text>
+<text x="225" y="52" style="fill:var(--mut);font-size:11px">°C</text><text x="388" y="232" text-anchor="end" style="fill:var(--mut);font-size:11px">${esc(t(TX.tm))}</text>
+<polyline id="gp" points="" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>
+<circle id="gd" r="5" cx="225" cy="${GY(-5)}" fill="var(--tx)" style="opacity:0"/>
+</svg><span class="zl" id="clock" style="right:8px;font-size:12px;text-transform:none;opacity:0;transition:opacity .3s">⏩ 0 ${esc(t(TX.min))}</span></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function show(p) {   // p = 0..1 of the heating time
+    const v = tempOf(p), fm = Math.max(0, Math.min(1, (p - .12) / .56));
+    $('mc').setAttribute('y', 176 - ((v + 10) / 30) * 100 - 4); $('mc').setAttribute('height', ((v + 10) / 30) * 100 + 4);
+    $('tt').textContent = (Math.round(v * 10) / 10) + ' °C';
+    for (let j = 0; j < 4; j++) $('ic' + j).setAttribute('opacity', Math.max(0, Math.min(1, (1 - fm) * 4 - j)));
+    const lvl = 8 + 62 * fm; $('wt').setAttribute('y', 208 - lvl); $('wt').setAttribute('height', lvl);
+    $('clock').textContent = '⏩ ' + Math.round(p * 30) + ' ' + t(TX.min);
+    pts.push(GX(p) + ',' + GY(v)); $('gp').setAttribute('points', pts.join(' ')); $('gd').setAttribute('cx', GX(p)); $('gd').setAttribute('cy', GY(v));
+    $('msg').textContent = t(p < .12 ? TX.ph.a : p < .68 ? TX.ph.b : TX.ph.c);
+  }
+  function addIce() {
+    $('act').disabled = true; $('th').style.opacity = 1; $('mer').style.opacity = 1; $('tt').style.opacity = 1;
+    for (let j = 0; j < 4; j++) $('ic' + j).setAttribute('opacity', 1);
+    $('wt').setAttribute('y', 200); $('wt').setAttribute('height', 8); $('mc').setAttribute('y', 176 - (5 / 30 * 100 + 4)); $('mc').setAttribute('height', 5 / 30 * 100 + 4); $('tt').textContent = '-5 °C';
+    setTimeout(() => { $('act').disabled = false; step = 1; ui(); }, 600);
+  }
+  function light() { $('fl').style.opacity = 1; $('gd').style.opacity = 1; step = 2; ui(); }
+  function heat() {
+    $('act').disabled = true; $('clock').style.opacity = 1; pts = []; const t0 = performance.now(), D = 9000;
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D); show(k);
+      if (k >= 1) { clearInterval(iv); step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 60);
+  }
+  function reset() {
+    step = 0; pts = []; $('gp').setAttribute('points', ''); $('gd').style.opacity = 0; $('fl').style.opacity = 0; $('clock').style.opacity = 0;
+    ['th', 'mer', 'tt'].forEach(i => { $(i).style.opacity = 0; }); for (let j = 0; j < 4; j++) $('ic' + j).setAttribute('opacity', 0);
+    $('wt').setAttribute('height', 0); ui();
+  }
+  $('act').onclick = () => [addIce, light, heat, reset][step]();
+  ui();
+})();
+</script></body></html>

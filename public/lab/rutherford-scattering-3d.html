@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rutherford Scattering 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="go"></button><button class="btn" id="re"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Rutherford’s Gold Foil Experiment 3D', 'ৰাডাৰফৰ্ডৰ সোণৰ পাত পৰীক্ষা 3D'),
+    go: N('▶ Fire alpha particles', '▶ আলফা কণা নিক্ষেপ কৰা'), stop: N('⏸ Pause', '⏸ বিৰতি'), re: N('Reset', 'পুনৰ'),
+    fired: N('Fired', 'নিক্ষেপ'), st: N('straight', 'পোনে'), df: N('deflected', 'বঙ্কা'), bk: N('bounced back', 'উভতি আহিল'),
+    cap: {
+      a: N('A beam of fast, positive alpha particles is aimed at a very thin gold foil. A screen around it shows where they land.', 'দ্ৰুতগতিৰ ধনাত্মক আলফা কণাৰ ৰশ্মি অতি পাতল সোণৰ পাতত নিক্ষেপ কৰা হয়। চাৰিওফালৰ পৰ্দাই কণাবোৰ ক’ত পৰিল দেখুৱায়।'),
+      b: N('Most particles go straight through, a few are deflected, and very few bounce back.', 'বেছিভাগ কণা পোনে ওলাই যায়, কেইটামান বঙ্কা হয় আৰু অতি কম কণা উভতি আহে।')
+    },
+    h1: N('What Rutherford saw', 'ৰাডাৰফৰ্ডে কি দেখিলে'), h2: N('What he concluded', 'তেওঁৰ সিদ্ধান্ত'),
+    b1: N('Most alpha particles passed straight · some were deflected by small angles · about 1 in 12000 turned back.', 'বেছিভাগ আলফা কণা পোনে গ’ল · কিছুমান সৰু কোণত বঙ্কা হ’ল · প্ৰায় ১২০০০ ৰ ১টা উভতি আহিল।'),
+    b2: N('Most of the atom is empty space. The positive charge and mass are packed in a tiny, dense nucleus at the centre.', 'পৰমাণুৰ বেছিভাগ খালী ঠাই। ধনাত্মক আধান আৰু ভৰ কেন্দ্ৰৰ এটা অতি সৰু, ঘন নিউক্লিয়াছত গোট খাই আছে।'),
+    leg: N('Orange = alpha particles, gold dots = nuclei. The real number bouncing back is far smaller than shown here.', 'কমলা = আলফা কণা, সোণালী বিন্দু = নিউক্লিয়াছ। প্ৰকৃততে উভতি অহা সংখ্যা ইয়াত দেখুওৱাতকৈ বহুত কম।')
+  };
+  let run = false, n = 0, cS = 0, cD = 0, cB = 0, acc = 0, mk = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 8, vh: 4.4, frame(now, dt) { tick(dt); } });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2, .02, 6, 80), new THREE.MeshBasicMaterial({ color: 0x9aa0a6 })); T.G.add(ring);
+  const foil = new THREE.Mesh(new THREE.BoxGeometry(.12, 2.8, .8), new THREE.MeshStandardMaterial({ color: 0xfacc15, transparent: true, opacity: .35 })); T.G.add(foil);
+  const ng = new THREE.SphereGeometry(.05, 8, 6), nm = new THREE.MeshBasicMaterial({ color: 0xb45309 }), NY = [];
+  for (let i = -3; i <= 3; i++) { const y = i * .4, m = new THREE.Mesh(ng, nm); m.position.set(0, y, 0); T.G.add(m); NY.push(y); }
+  const src = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .5), new THREE.MeshStandardMaterial({ color: 0x64748b })); src.position.set(-3.9, 0, 0); T.G.add(src);
+  const ag = new THREE.SphereGeometry(.07, 8, 6), am = new THREE.MeshBasicMaterial({ color: 0xfb923c }), A = [];
+  const sg = new THREE.SphereGeometry(.045, 6, 4), sm = new THREE.MeshBasicMaterial({ color: 0xfb923c }), SP = [];
+  for (let i = 0; i < 160; i++) { const m = new THREE.Mesh(sg, sm); m.visible = false; T.G.add(m); SP.push(m); }
+  function fire() {
+    const r = Math.random(), m = new THREE.Mesh(ag, am); let kind = 'S', y = (Math.random() * 2 - 1) * 1.2, tg = (Math.random() - .5) * .03, close = 0;
+    if (r > .985) { kind = 'B'; close = (Math.random() - .5) * .05; tg = Math.PI * (Math.random() < .5 ? 1 : -1) * (.72 + Math.random() * .25); }
+    else if (r > .88) { kind = 'D'; close = (Math.random() < .5 ? 1 : -1) * (.06 + Math.random() * .12); tg = -Math.sign(close) * (.2 + Math.random() * .9); }
+    if (kind !== 'S') y = NY[Math.floor(Math.random() * NY.length)] + close;
+    m.position.set(-3.7, y, 0); m.userData = { a: 0, tg, kind, past: false, sp: 3.6 }; T.G.add(m); A.push(m);
+  }
+  function tick(dt) {
+    if (run) { acc += dt; while (acc > .16) { acc -= .16; fire(); } }
+    for (let i = A.length - 1; i >= 0; i--) {
+      const m = A[i], u = m.userData, p = m.position;
+      if (u.kind === 'D' && p.x > -.25) u.a += (u.tg - u.a) * Math.min(1, dt * 5);
+      if (u.kind === 'B' && p.x > -.5) { u.a += (u.tg - u.a) * Math.min(1, dt * 4); u.sp = Math.max(1.6, u.sp - dt * 2); }
+      if (u.kind === 'S') u.a += (u.tg - u.a) * Math.min(1, dt * 3);
+      p.x += Math.cos(u.a) * u.sp * dt; p.y += Math.sin(u.a) * u.sp * dt;
+      if (p.x > -.45) u.past = true;
+      if (u.past && Math.hypot(p.x, p.y) >= 2) {
+        const s = SP[mk++ % SP.length], l = Math.hypot(p.x, p.y); s.position.set(p.x / l * 2, p.y / l * 2, 0); s.visible = true;
+        n++; if (u.kind === 'S') cS++; else if (u.kind === 'D') cD++; else cB++;
+        T.G.remove(m); A.splice(i, 1); ui();
+      } else if (Math.abs(p.x) > 5 || Math.abs(p.y) > 4) { T.G.remove(m); A.splice(i, 1); }
+    }
+  }
+  function ui() {
+    const pc = x => n ? Math.round(x / n * 100) : 0;
+    $('eq').textContent = t(TX.fired) + ': ' + n; $('pill').textContent = t(TX.st) + ' ' + pc(cS) + '% · ' + t(TX.df) + ' ' + pc(cD) + '% · ' + t(TX.bk) + ' ' + cB;
+    $('go').textContent = t(run ? TX.stop : TX.go); $('re').textContent = t(TX.re); $('cap').textContent = t(n > 25 ? TX.cap.b : TX.cap.a);
+  }
+  $('go').onclick = () => { run = !run; ui(); };
+  $('re').onclick = () => { n = cS = cD = cB = 0; A.forEach(m => T.G.remove(m)); A.length = 0; SP.forEach(s => { s.visible = false; }); ui(); };
+  ui();
+})();
+</script>
+</body></html>

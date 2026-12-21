@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Uniform Circular Motion 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div><p class="mut" id="lr" style="margin:2px 0"></p><input class="ph" id="sr" type="range" min="10" max="30" step="5" value="20"></div>
+<div><p class="mut" id="lv" style="margin:2px 0"></p><input class="ph" id="sv" type="range" min="5" max="25" step="1" value="15"></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Uniform Circular Motion 3D', 'সুষম বৃত্তীয় গতি 3D'),
+    m: { b: N('Both arrows', 'দুয়োটা কাঁড়'), v: N('Velocity only', 'কেৱল বেগ'), a: N('Acceleration only', 'কেৱল ত্বৰণ') },
+    lr: N('Radius r', 'ব্যাসাৰ্ধ r'), lv: N('Speed v', 'দ্ৰুতি v'), T: N('Time for one lap T', 'এক পাকৰ সময় T'), ac: N('acceleration', 'ত্বৰণ'),
+    cap: {
+      b: N('The speed is constant, but the velocity (orange) always points along the tangent, so its direction keeps changing. The acceleration (green) points to the centre.', 'দ্ৰুতি ধ্ৰুৱক, কিন্তু বেগ (কমলা) সদায় স্পৰ্শকৰ দিশত থাকে, গতিকে ইয়াৰ দিশ সলনি হৈ থাকে। ত্বৰণ (সেউজীয়া) কেন্দ্ৰৰ ফালে।'),
+      v: N('Velocity only: the arrow is always tangent to the circle. It turns as the ball moves, so the velocity changes even at constant speed.', 'কেৱল বেগ: কাঁড়ডাল সদায় বৃত্তৰ স্পৰ্শক। বল লৰিলে ই ঘূৰে, গতিকে ধ্ৰুৱক দ্ৰুতিতো বেগ সলনি হয়।'),
+      a: N('Acceleration only: it always points to the centre of the circle. Without it the ball would fly off along a straight tangent.', 'কেৱল ত্বৰণ: ই সদায় বৃত্তৰ কেন্দ্ৰৰ ফালে। ইয়াৰ অবিহনে বলটো পোনপটীয়া স্পৰ্শকেৰে উৰি যাব।')
+    },
+    h1: N('Why is it accelerated motion?', 'ইয়াক ত্বৰিত গতি কিয় বোলে?'), h2: N('Speed and one lap', 'দ্ৰুতি আৰু এক পাক'),
+    b1: N('The speed is constant but the direction changes all the time, so the velocity changes. Changing velocity means acceleration. Examples: a stone whirled on a string, the Moon around the Earth, an athlete on a circular track.', 'দ্ৰুতি ধ্ৰুৱক কিন্তু দিশ সদায় সলনি হয়, গতিকে বেগ সলনি হয়। বেগ সলনি হোৱা মানেই ত্বৰণ। উদাহৰণ: সূতাত বান্ধি ঘূৰোৱা শিল, পৃথিৱীৰ চাৰিওফালে চন্দ্ৰ, বৃত্তাকাৰ পথত দৌৰা এথলিট।'),
+    b2: N('In one lap the distance is 2πr, so v = 2πr ÷ T. A larger radius or a smaller speed makes a longer lap time.', 'এক পাকত দূৰত্ব 2πr, গতিকে v = 2πr ÷ T। ব্যাসাৰ্ধ বেছি বা দ্ৰুতি কম হ’লে এক পাকৰ সময় বেছি।'),
+    leg: N('1 unit = 10 m. The orange arrow is the velocity and the green arrow is the acceleration v² ÷ r.', '১ একক = ১০ m। কমলা কাঁড়ডাল বেগ আৰু সেউজীয়া কাঁড়ডাল ত্বৰণ v² ÷ r।')
+  };
+  let mode = 'b', rm = 20, v = 15, ang = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('sr').setAttribute('aria-label', t(TX.lr)); $('sv').setAttribute('aria-label', t(TX.lv));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 5.4, frame(now, dt) { tick(dt); } });
+  T.G.rotation.x = .9;
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  let ring = null; const ball = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), mt(0xef4444)); T.G.add(ball);
+  const centre = new THREE.Mesh(new THREE.SphereGeometry(.08, 10, 8), mt(0x64748b)); T.G.add(centre);
+  const stringL = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1, 6), mt(0x94a3b8)); T.G.add(stringL);
+  const av = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1, 0xf97316, .2, .14), aa = new THREE.ArrowHelper(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(), 1, 0x16a34a, .2, .14); T.G.add(av); T.G.add(aa);
+  const UP = new THREE.Vector3(0, 1, 0);
+  function track() { if (ring) T.G.remove(ring); ring = new THREE.Mesh(new THREE.TorusGeometry(rm / 10, .02, 6, 80), mt(0x94a3b8)); T.G.add(ring); }
+  function tick(dt) {
+    ang += (v / rm) * dt; const R = rm / 10, c = Math.cos(ang), s = Math.sin(ang), p = new THREE.Vector3(R * c, R * s, 0);
+    ball.position.copy(p); const d = p.clone().negate(), L = d.length(); stringL.position.copy(p.clone().multiplyScalar(.5)); stringL.scale.y = L; stringL.quaternion.setFromUnitVectors(UP, d.normalize());
+    av.position.copy(p); av.setDirection(new THREE.Vector3(-s, c, 0)); av.setLength(v * .07, .2, .14); av.visible = mode !== 'a';
+    aa.position.copy(p); aa.setDirection(new THREE.Vector3(-c, -s, 0)); aa.setLength(Math.min(1.4, v * v / rm * .1), .2, .14); aa.visible = mode !== 'v';
+  }
+  function ui() {
+    const Tm = 2 * Math.PI * rm / v;
+    $('chips').innerHTML = K.chips(['b', 'v', 'a'].map(x => [x, esc(t(TX.m[x]))]), mode, 'm'); $('cap').textContent = t(TX.cap[mode]);
+    $('lr').textContent = t(TX.lr) + ' = ' + rm + ' m'; $('lv').textContent = t(TX.lv) + ' = ' + v + ' m/s';
+    $('eq').textContent = t(TX.T) + ' = ' + Tm.toFixed(1) + ' s'; $('pill').textContent = t(TX.ac) + ' = ' + (v * v / rm).toFixed(1) + ' m/s²';
+  }
+  $('sr').oninput = () => { rm = +$('sr').value; track(); ui(); }; $('sv').oninput = () => { v = +$('sv').value; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; ui(); } };
+  track(); ui();
+})();
+</script>
+</body></html>

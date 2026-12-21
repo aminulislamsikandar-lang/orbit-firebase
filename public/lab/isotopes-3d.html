@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Isotopes 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(d => SUPD[+d]).join('');
+  // symbol, Z, A, name, use
+  const ISO = [
+    ['H', 1, 1, N('Protium', 'প্ৰ’টিয়াম'), N('The common hydrogen: no neutron at all.', 'সাধাৰণ হাইড্ৰ’জেন: কোনো নিউট্ৰন নাই।')],
+    ['H', 1, 2, N('Deuterium', 'ডিউটেৰিয়াম'), N('Heavy water (D₂O) is used in nuclear reactors.', 'গধুৰ পানী (D₂O) নিউক্লীয় ৰিয়েক্টৰত ব্যৱহাৰ হয়।')],
+    ['H', 1, 3, N('Tritium', 'ট্ৰাইটিয়াম'), N('A rare, radioactive form of hydrogen.', 'হাইড্ৰ’জেনৰ এক বিৰল, তেজস্ক্ৰিয় ৰূপ।')],
+    ['C', 6, 12, N('Carbon-12', 'কাৰ্বন-১২'), N('The standard used to measure atomic masses.', 'পাৰমাণৱিক ভৰ জোখাৰ মানদণ্ড।')],
+    ['C', 6, 14, N('Carbon-14', 'কাৰ্বন-১৪'), N('Radioactive; used to find the age of ancient objects.', 'তেজস্ক্ৰিয়; পুৰণি বস্তুৰ বয়স উলিয়াবলৈ ব্যৱহাৰ হয়।')],
+    ['Cl', 17, 35, N('Chlorine-35', 'ক্ল’ৰিন-৩৫'), N('About 75% of chlorine atoms. Together with Cl-37 it gives the average mass 35.5 u.', 'ক্ল’ৰিন পৰমাণুৰ প্ৰায় ৭৫%। Cl-৩৭ ৰ সৈতে গড় ভৰ ৩৫.৫ u দিয়ে।')],
+    ['Cl', 17, 37, N('Chlorine-37', 'ক্ল’ৰিন-৩৭'), N('About 25% of chlorine atoms.', 'ক্ল’ৰিন পৰমাণুৰ প্ৰায় ২৫%।')]
+  ];
+  const TX = {
+    title: N('Isotopes 3D', 'সমস্থানিক (Isotopes) 3D'),
+    z: N('protons', 'প্ৰ’টন'), n: N('neutrons', 'নিউট্ৰন'), e: N('electrons', 'ইলেক্ট্ৰন'),
+    cap: N('Same number of protons, different number of neutrons. Compare the isotopes of one element: the nucleus changes, the electrons stay the same.', 'প্ৰ’টনৰ সংখ্যা একে, নিউট্ৰনৰ সংখ্যা বেলেগ। এটা মৌলৰ সমস্থানিকবোৰ তুলনা কৰা: নিউক্লিয়াছ সলনি হয়, ইলেক্ট্ৰন একে থাকে।'),
+    h1: N('Isotopes', 'সমস্থানিক'), h2: N('This isotope', 'এই সমস্থানিক'),
+    b1: N('Atoms of the same element with the same atomic number but different mass numbers. They have the same chemical properties.', 'একে মৌলৰ একে পাৰমাণৱিক সংখ্যা কিন্তু বেলেগ ভৰ সংখ্যা থকা পৰমাণু। সিহঁতৰ ৰাসায়নিক ধৰ্ম একে।'),
+    leg: N('Mass number A = protons + neutrons. Red = proton, grey = neutron, blue = electron.', 'ভৰ সংখ্যা A = প্ৰ’টন + নিউট্ৰন। ৰঙা = প্ৰ’টন, ধূসৰ = নিউট্ৰন, নীলা = ইলেক্ট্ৰন।')
+  };
+  let k = 0, grp = null, EL = [];
+  const shells = z => { const s = [0, 0, 0]; let r = z; [2, 8, 8].forEach((m, i) => { s[i] = Math.min(m, r); r -= s[i]; }); return s; };
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('cap').textContent = t(TX.cap);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1));
+  const T = K.three($('cv'), { vw: 6, vh: 4.2, frame(now) {
+    if (!grp) return; grp.rotation.y = K.low ? 0 : .3 * Math.sin(now / 2600);
+    EL.forEach(e => { const a = e.a0 + now / 1000 * e.w; e.m.position.set(e.r * Math.cos(a), e.r * Math.sin(a), 0); });
+  } });
+  function build() {
+    if (grp) T.G.remove(grp); grp = new THREE.Group(); grp.rotation.x = .7; T.G.add(grp); EL = [];
+    const [sym, Z, A, nm, use] = ISO[k], R = .1 * Math.cbrt(A) + .06, pg = new THREE.SphereGeometry(.1, 10, 8), pm = new THREE.MeshStandardMaterial({ color: 0xef4444 }), nmat = new THREE.MeshStandardMaterial({ color: 0x9ca3af });
+    const nuc = new THREE.Group(); nuc.rotation.x = -.7; grp.add(nuc);
+    for (let i = 0; i < A; i++) { let v; do { v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1); } while (v.length() > 1); const m = new THREE.Mesh(pg, i < Z ? pm : nmat); m.position.copy(v.multiplyScalar(R)); nuc.add(m); }
+    const eg = new THREE.SphereGeometry(.09, 10, 8), em = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x0b2a66 });
+    shells(Z).forEach((c, s) => {
+      if (!c) return; const r = .8 + s * .55;
+      grp.add(new THREE.Mesh(new THREE.TorusGeometry(r, .01, 6, 64), new THREE.MeshBasicMaterial({ color: 0x9aa0a6 })));
+      for (let i = 0; i < c; i++) { const m = new THREE.Mesh(eg, em); grp.add(m); EL.push({ m, r, a0: i * 6.283 / c, w: 1.4 / r }); }
+    });
+    $('chips').innerHTML = K.chips(ISO.map((x, i) => [i, sup(x[2]) + x[0]]), k, 'i');
+    $('eq').textContent = sup(A) + sym + ' · ' + t(nm); $('pill').textContent = 'Z = ' + Z + ' · A = ' + A;
+    $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + Z + ' ' + esc(t(TX.z)) + ' · ' + (A - Z) + ' ' + esc(t(TX.n)) + ' · ' + Z + ' ' + esc(t(TX.e)) + '. ' + esc(t(use));
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-i]'); if (b) { k = +b.dataset.i; build(); } };
+  build();
+})();
+</script>
+</body></html>

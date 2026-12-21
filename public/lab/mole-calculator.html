@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Mole calculator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: From mass to moles to particles', 'Virtual Lab: ভৰৰ পৰা ম’ল আৰু কণালৈ'),
+    names: [N('Mass', 'ভৰ'), N('Molar mass', 'ম’লাৰ ভৰ'), N('Moles', 'ম’ল'), N('Particles', 'কণা')],
+    msg: [
+      N('Choose a substance and set its mass with the slider.', 'এটা পদাৰ্থ বাছি স্লাইডাৰেৰে ইয়াৰ ভৰ ঠিক কৰা।'),
+      N('Find the molar mass: it equals the atomic or molecular mass in grams per mole.', 'ম’লাৰ ভৰ উলিওৱা: ই গ্ৰাম প্ৰতি ম’লত পাৰমাণৱিক বা আণৱিক ভৰৰ সমান।'),
+      N('Number of moles = given mass ÷ molar mass.', 'ম’লৰ সংখ্যা = দিয়া ভৰ ÷ ম’লাৰ ভৰ।'),
+      N('Number of particles = number of moles × 6.022 × 10²³.', 'কণাৰ সংখ্যা = ম’লৰ সংখ্যা × ৬.০২২ × ১০²³।')
+    ],
+    act: [N('Find the molar mass', 'ম’লাৰ ভৰ উলিওৱা'), N('Find the moles', 'ম’ল উলিওৱা'), N('Find the particles', 'কণা উলিওৱা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    sub: { c: [N('Carbon (C)', 'কাৰ্বন (C)'), 12, N('atoms', 'পৰমাণু'), 'C'], w: [N('Water (H₂O)', 'পানী (H₂O)'), 18, N('molecules', 'অণু'), 'H₂O'], o: [N('Oxygen (O₂)', 'অক্সিজেন (O₂)'), 32, N('molecules', 'অণু'), 'O₂'], n: [N('Common salt (NaCl)', 'সাধাৰণ নিমখ (NaCl)'), 58.5, N('formula units', 'সূত্ৰ একক'), 'NaCl'] },
+    ms: N('Mass', 'ভৰ'), mm: N('Molar mass', 'ম’লাৰ ভৰ'), aria: N('Mass in grams', 'গ্ৰামত ভৰ'),
+    safe: N('Avogadro number = 6.022 × 10²³ per mole.', 'আভোগাড্ৰ’ সংখ্যা = ৬.০২২ × ১০²³ প্ৰতি ম’ল।')
+  };
+  let step = 0, k = 'w', g = 36;
+  const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sup = n => String(n).split('').map(d => d === '-' ? '⁻' : SUPD[+d]).join('');
+  const sci = x => { if (x === 0) return '0'; const e = Math.floor(Math.log10(x)); return (x / Math.pow(10, e)).toFixed(2) + ' × 10' + sup(e); };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div><input class="ph" id="sl" type="range" min="1" max="200" step="1" value="${g}"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  $('sl').setAttribute('aria-label', t(TX.aria));
+  const tx = (y, s, sz, col) => `<text x="200" y="${y}" text-anchor="middle" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  function draw() {
+    const S = TX.sub[k], M = S[1], n = g / M, N_ = n * 6.022e23; let s = tx(70, esc(t(TX.ms)) + ' = ' + g + ' g  (' + S[3] + ')', 26);
+    if (step >= 1) s += tx(112, esc(t(TX.mm)) + ' = ' + M + ' g/mol', 22, 'var(--cold)');
+    if (step >= 2) s += tx(158, 'n = ' + g + ' ÷ ' + M + ' = ' + (Math.round(n * 1000) / 1000) + ' mol', 26, 'var(--hot)');
+    if (step >= 3) s += tx(204, 'N = ' + (Math.round(n * 1000) / 1000) + ' × 6.022 × 10' + sup(23), 18) + tx(238, '= ' + sci(N_) + ' ' + esc(t(S[2])), 24, 'var(--hot)');
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(Object.keys(TX.sub).map(x => [x, esc(t(TX.sub[x][0]))]), k, 'k'); K.steps(TX.names, step);
+    $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw();
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; ui(); };
+  $('sl').oninput = () => { g = +$('sl').value; draw(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

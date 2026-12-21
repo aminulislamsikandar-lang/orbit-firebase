@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Organelle detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const O = {
+    wall: [N('Cell wall', 'কোষবেৰ'), N('A rigid outer layer of cellulose that gives shape and protection.', 'সেলুলোজৰ কঠিন বাহ্যিক স্তৰ, যিয়ে আকৃতি আৰু সুৰক্ষা দিয়ে।')],
+    mem: [N('Cell membrane', 'কোষ আৱৰণ'), N('Controls what enters and leaves the cell.', 'কোষলৈ সোমোৱা আৰু ওলোৱা পদাৰ্থ নিয়ন্ত্ৰণ কৰে।')],
+    nuc: [N('Nucleus', 'কোষকেন্দ্ৰ'), N('The control centre that holds the DNA.', 'নিয়ন্ত্ৰণ কেন্দ্ৰ, য’ত DNA থাকে।')],
+    mit: [N('Mitochondria', 'মাইট’কণ্ড্ৰিয়া'), N('The powerhouse that releases energy from food as ATP.', 'শক্তিঘৰ, যিয়ে খাদ্যৰ পৰা ATP ৰূপত শক্তি মুকলি কৰে।')],
+    er: [N('ER', 'ER'), N('A network of membranes that makes proteins and fats and carries materials.', 'পটলৰ জালিকা, যিয়ে প্ৰ’টিন আৰু চৰ্বি বনায় আৰু পদাৰ্থ কঢ়িয়ায়।')],
+    gol: [N('Golgi', 'গলজী'), N('Packs and sends out substances made in the ER, and makes lysosomes.', 'ER ত তৈয়াৰ হোৱা পদাৰ্থ পেক কৰি পঠায় আৰু লাইছ’জোম বনায়।')],
+    lys: [N('Lysosome', 'লাইছ’জোম'), N('The suicide bag: enzymes digest waste and worn-out parts.', 'আত্মঘাতী মোনা: উৎসেচকে বৰ্জ্য আৰু জুৰণি অংশ হজম কৰে।')],
+    vac: [N('Vacuole', 'ৰিক্ত স্থান'), N('Stores water, food and wastes, and keeps the cell firm.', 'পানী, খাদ্য আৰু বৰ্জ্য জমা কৰে আৰু কোষ টান ৰাখে।')],
+    chl: [N('Chloroplast', 'ক্ল’ৰ’প্লাষ্ট'), N('Contains chlorophyll and makes food by photosynthesis.', 'ক্ল’ৰ’ফিল থাকে আৰু সালোকসংশ্লেষণৰ দ্বাৰা খাদ্য বনায়।')]
+  };
+  const TX = {
+    title: N('Virtual Lab: Organelle detective', 'Virtual Lab: অংগাণু গোয়েন্দা'),
+    q: N('Which part does this job?', 'এই কামটো কোনটো অংশই কৰে?'), score: N('Score', 'স্ক’ৰ'),
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite. The answer is', 'ঠিক নহয়। উত্তৰ হ’ল'),
+    next: N('Next question', 'পৰৱৰ্তী প্ৰশ্ন'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:'),
+    note: N('A generic cell is drawn, with parts from both plant and animal cells.', 'এটা সাধাৰণ কোষ অংকন কৰা হৈছে, য’ত উদ্ভিদ আৰু প্ৰাণী দুয়োটা কোষৰে অংশ আছে।')
+  };
+  let order = [], qi = 0, score = 0, answered = false, picked = null;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<g class="pt" data-k="wall"><rect x="50" y="46" width="300" height="196" rx="22" fill="#d9f0c4" fill-opacity=".5" stroke="#4d7c0f" stroke-width="7"/></g>
+<g class="pt" data-k="mem"><rect x="60" y="56" width="280" height="176" rx="16" fill="#b6dcf5" fill-opacity=".25" stroke="#0e7490" stroke-width="2.5"/></g>
+<g class="pt" data-k="vac"><ellipse cx="248" cy="168" rx="58" ry="40" fill="#60a5fa" fill-opacity=".55" stroke="#2563eb" stroke-width="2"/></g>
+<g class="pt" data-k="nuc"><circle cx="128" cy="108" r="34" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/><circle cx="136" cy="114" r="11" fill="#4c1d95"/></g>
+<g class="pt" data-k="er"><path d="M176 84q14-12 28 0t28 0M176 98q14-12 28 0t28 0M176 112q14-12 28 0t28 0" fill="none" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/></g>
+<g class="pt" data-k="mit"><ellipse cx="102" cy="190" rx="24" ry="11" fill="#fb923c" stroke="#c2410c" stroke-width="2" transform="rotate(-18 102 190)"/><ellipse cx="296" cy="96" rx="22" ry="10" fill="#fb923c" stroke="#c2410c" stroke-width="2" transform="rotate(22 296 96)"/></g>
+<g class="pt" data-k="gol"><path d="M150 214q22-12 44 0M150 205q22-12 44 0M150 196q22-12 44 0M150 187q22-12 44 0" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/></g>
+<g class="pt" data-k="lys"><circle cx="82" cy="146" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><circle cx="318" cy="132" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="2"/></g>
+<g class="pt" data-k="chl"><ellipse cx="225" cy="70" rx="18" ry="9" fill="#22c55e" stroke="#15803d" stroke-width="2"/><ellipse cx="300" cy="206" rx="17" ry="9" fill="#22c55e" stroke="#15803d" stroke-width="2" transform="rotate(25 300 206)"/><ellipse cx="86" cy="76" rx="17" ry="9" fill="#22c55e" stroke="#15803d" stroke-width="2" transform="rotate(-20 86 76)"/></g>
+<text id="an" x="200" y="266" text-anchor="middle" style="fill:var(--hot);font-size:14px;font-weight:700"></text>
+</svg></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips"></div>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.note))}</p>`;
+  function newGame() { order = shuffle(Object.keys(O)); qi = 0; score = 0; answered = false; picked = null; ui(); }
+  function paint() {
+    const cur = order[qi], fin = qi >= order.length;
+    document.querySelectorAll('.pt').forEach(g => { g.style.transition = 'opacity .4s'; g.style.opacity = answered && !fin ? (g.dataset.k === cur ? 1 : .2) : 1; });
+    $('an').textContent = answered && !fin ? t(O[cur][0]) : '';
+  }
+  function ui() {
+    const fin = qi >= order.length, cur = order[qi];
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + qi + (fin ? '' : '  (' + (qi + 1) + '/' + order.length + ')');
+    $('pill').textContent = ''; $('pill').style.display = 'none';
+    $('chips').innerHTML = fin ? '' : K.chips(Object.keys(O).map(k => [k, esc(t(O[k][0]))]), picked, 'k');
+    if (fin) { $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + order.length + '</b>'; $('act').textContent = t(TX.again); }
+    else if (!answered) { $('msg').innerHTML = '<b>' + esc(t(TX.q)) + '</b> ' + esc(t(O[cur][1])); $('act').textContent = t(TX.next); $('act').disabled = true; }
+    else { $('act').disabled = false; }
+    if (fin) $('act').disabled = false; paint();
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-k]'); if (!b || answered) return; picked = b.dataset.k; answered = true; const cur = order[qi], ok = picked === cur; if (ok) score++;
+    $('msg').innerHTML = ok ? '<b>' + esc(t(TX.ok)) + '</b> ' + esc(t(O[cur][0])) : '<b>' + esc(t(TX.no)) + '</b> ' + esc(t(O[cur][0])) + '.';
+    $('chips').innerHTML = K.chips(Object.keys(O).map(k => [k, esc(t(O[k][0]))]), picked, 'k'); $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1); $('act').disabled = false; paint();
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; picked = null; ui(); };
+  newGame();
+})();
+</script></body></html>

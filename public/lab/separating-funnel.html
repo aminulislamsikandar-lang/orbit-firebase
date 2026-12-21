@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Separating funnel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Separating oil and water', 'Virtual Lab: তেল আৰু পানী পৃথক কৰা'),
+    names: [N('Pour', 'ঢালা'), N('Settle', 'থিতাপি'), N('Separate', 'পৃথক'), N('Observe', 'পৰ্যবেক্ষণ')],
+    msg: [
+      N('Pour a mixture of oil and water into the separating funnel. The stopcock is closed.', 'পৃথকীকৰণ ফানেলত তেল আৰু পানীৰ মিশ্ৰণ ঢালা। ষ্টপক’ক বন্ধ আছে।'),
+      N('Let the funnel stand without shaking. Watch what happens to the two liquids.', 'নজোকাৰি ফানেলটো ৰাখি দিয়া। দুয়োটা তৰলৰ কি হয় লক্ষ্য কৰা।'),
+      N('Open the stopcock slowly. Close it as soon as the lower layer has run out.', 'ষ্টপক’ক লাহে লাহে খোলা। তলৰ স্তৰ ওলাই যোৱাৰ লগে লগে বন্ধ কৰা।'),
+      N('Look at the funnel and the beaker: which liquid is where?', 'ফানেল আৰু বীকাৰ চোৱা: কোনটো তৰল ক’ত আছে?')
+    ],
+    act: [N('Pour the mixture', 'মিশ্ৰণ ঢালা'), N('Let it stand', 'ৰাখি দিয়া'), N('Open the stopcock', 'ষ্টপক’ক খোলা'), N('Do it again', 'আকৌ কৰা')],
+    l: { oil: N('Oil (lighter): top', 'তেল (পাতল): ওপৰত'), wat: N('Water (denser): bottom', 'পানী (ঘন): তলত'), sc: N('stopcock', 'ষ্টপক’ক') },
+    safe: N('Safety: hold the funnel steady in the stand. Do not shake it with the stopcock open.', 'সুৰক্ষা: ফানেলটো ষ্টেণ্ডত স্থিৰকৈ ধৰি ৰাখা। ষ্টপক’ক খোলা থাকোঁতে জোকাৰিব নালাগে।'),
+    res: N('Oil and water do not mix (they are immiscible). They form layers because they have different densities: the lighter oil floats on water. The separating funnel lets the denser liquid run out through the stopcock and leaves the other behind.', 'তেল আৰু পানী মিহলি নহয় (অমিশ্ৰণীয়)। ঘনত্ব বেলেগ হোৱাৰ বাবে সিহঁতে স্তৰ গঠন কৰে: পাতল তেল পানীৰ ওপৰত ওপঙি থাকে। পৃথকীকৰণ ফানেলে ঘন তৰলটো ষ্টপক’কৰ মাজেদি উলিয়াই আনটো ৰাখি দিয়ে।')
+  };
+  let step = 0;
+  const FUN = 'M150 60H250L206 170V196H194V170Z';
+  const rnd = (i, m) => (i * 9301 + 49297) % 233280 / 233280 * m;
+  const mix = Array.from({ length: 40 }, (_, i) => { const y = 92 + rnd(i + 3, 108), w = (y - 60) / 110 * 0; return `<circle cx="${165 + rnd(i * 7 + 1, 70)}" cy="${y}" r="${3 + rnd(i + 11, 3)}" fill="${i % 2 ? '#f2c94c' : '#6ab7ff'}" opacity=".85"/>`; }).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<defs><clipPath id="cf"><path d="${FUN}"/></clipPath></defs>
+<rect x="116" y="56" width="5" height="212" fill="#8d6e63"/><rect x="92" y="264" width="120" height="6" rx="2" fill="#8d6e63"/>
+<path d="M121 118H162" stroke="#8d6e63" stroke-width="4"/>
+<g clip-path="url(#cf)"><g id="mx" style="opacity:0;transition:opacity .5s">${mix}</g>
+<g id="ly" style="opacity:0;transition:opacity 1.8s"><rect id="oil" x="140" y="90" width="120" height="40" fill="#f2c94c" fill-opacity=".85"/><rect id="wtr" x="140" y="130" width="120" height="80" fill="#6ab7ff" fill-opacity=".6"/></g></g>
+<path d="${FUN}" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="3"/>
+<rect x="188" y="190" width="24" height="9" rx="2" fill="#475569"/><rect id="kn" x="212" y="192" width="14" height="5" rx="2" fill="#475569" style="transform-origin:212px 194px;transition:transform .4s"/>
+<rect id="dr" x="199" y="199" width="2" height="0" fill="#6ab7ff"/>
+<clipPath id="cb"><path d="M168 222V258a8 8 0 0 0 8 8H224a8 8 0 0 0 8-8V222Z"/></clipPath>
+<g clip-path="url(#cb)"><rect id="bw" x="164" y="266" width="72" height="0" fill="#6ab7ff" fill-opacity=".6"/></g>
+<path d="M168 222V258a8 8 0 0 0 8 8H224a8 8 0 0 0 8-8V222" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="3"/>
+<g id="lb" style="opacity:0;transition:opacity .8s"><text x="262" y="${112}" style="fill:var(--tx);font-size:11px">${esc(t(TX.l.oil))}</text><text x="262" y="${160}" style="fill:var(--tx);font-size:11px">${esc(t(TX.l.wat))}</text></g>
+<text x="232" y="198" style="fill:var(--mut);font-size:11px">${esc(t(TX.l.sc))}</text>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function pour() { $('mx').style.opacity = 1; step = 1; ui(); }
+  function settle() { $('act').disabled = true; $('mx').style.opacity = 0; $('ly').style.opacity = 1; $('lb').style.opacity = 1; setTimeout(() => { $('act').disabled = false; step = 2; ui(); }, 2000); }
+  function drain() {
+    $('act').disabled = true; $('kn').style.transform = 'rotate(90deg)'; const t0 = performance.now(), D = 4000;
+    const iv = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / D), s = 60 * k;
+      $('oil').setAttribute('y', 90 + s); $('wtr').setAttribute('y', 130 + s); $('wtr').setAttribute('height', Math.max(0, 60 - s));
+      $('bw').setAttribute('y', 266 - 30 * k); $('bw').setAttribute('height', 30 * k);
+      $('dr').setAttribute('height', k < 1 ? 266 - 30 * k - 199 : 0);
+      if (k >= 1) { clearInterval(iv); $('kn').style.transform = ''; step = 3; ui(); $('act').disabled = false; $('msg').innerHTML = RES; }
+    }, 50);
+  }
+  function reset() {
+    step = 0; $('mx').style.opacity = 0; $('ly').style.opacity = 0; $('lb').style.opacity = 0;
+    $('oil').setAttribute('y', 90); $('wtr').setAttribute('y', 130); $('wtr').setAttribute('height', 80); $('bw').setAttribute('height', 0); $('dr').setAttribute('height', 0); ui();
+  }
+  $('act').onclick = () => [pour, settle, drain, reset][step]();
+  ui();
+})();
+</script></body></html>

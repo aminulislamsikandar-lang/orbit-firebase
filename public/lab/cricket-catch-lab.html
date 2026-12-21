@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Catching a cricket ball</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Catching a fast cricket ball', 'Virtual Lab: দ্ৰুতগতিৰ ক্ৰিকেট বল ধৰা'),
+    mode: { s: N('Hands stay stiff', 'হাত টান ৰখা'), g: N('Hands give a little', 'হাত অলপ পিছুৱাই দিয়া'), b: N('Hands move back', 'হাত পিছলৈ টানি আনা') },
+    names: [N('Ball', 'বল'), N('Momentum', 'ভৰবেগ'), N('Catch', 'ধৰা'), N('Force', 'বল')],
+    msg: [
+      N('A cricket ball of mass 0.16 kg comes at the fielder at 25 m/s. How hard will it hit the hands?', '০.১৬ kg ভৰৰ এটা ক্ৰিকেট বল ২৫ m/s বেগেৰে ফিল্ডাৰৰ ফালে আহি আছে। ই হাতত কিমান জোৰেৰে লাগিব?'),
+      N('First find the momentum of the ball: p = m × v.', 'প্ৰথমে বলৰ ভৰবেগ উলিওৱা: p = m × v।'),
+      N('Catch the ball. The time taken to stop it depends on how the hands move.', 'বল ধৰা। ইয়াক ৰখাবলৈ লোৱা সময় হাতৰ গতিৰ ওপৰত নিৰ্ভৰ কৰে।'),
+      N('The force on the hands = change in momentum ÷ time taken: F = Δp ÷ Δt.', 'হাতত লগা বল = ভৰবেগৰ পৰিৱৰ্তন ÷ লোৱা সময়: F = Δp ÷ Δt।')
+    ],
+    act: [N('Find the momentum', 'ভৰবেগ উলিওৱা'), N('Catch the ball', 'বল ধৰা'), N('Find the force', 'বল উলিওৱা'), N('Try another way', 'আন এটা উপায় চেষ্টা কৰা')],
+    bar: N('force on the hands', 'হাতত লগা বল'), dt: N('time to stop', 'ৰখাবলৈ লোৱা সময়'),
+    safe: N('That is why fielders pull their hands back when they catch a fast ball, and why a high jumper lands on a soft mat.', 'সেইবাবেই ফিল্ডাৰে দ্ৰুতগতিৰ বল ধৰোঁতে হাত পিছলৈ টানি আনে, আৰু উচ্চ জঁপিয়াওতাই কোমল গদিত পৰে।'),
+    res: N('The momentum lost is the same (4 kg·m/s) every time. A longer stopping time gives a smaller force. Moving the hands back makes the stop 10 times longer, so the force is 10 times smaller and the catch does not hurt.', 'হেৰুওৱা ভৰবেগ প্ৰতিবাৰেই একে (৪ kg·m/s)। ৰখাবলৈ বেছি সময় লাগিলে বল কম হয়। হাত পিছলৈ টানিলে ৰখাত ১০ গুণ বেছি সময় লাগে, গতিকে বল ১০ গুণ কম আৰু ধৰোঁতে বিষ নাপায়।')
+  };
+  const DT = { s: .01, g: .05, b: .1 }, P = .16 * 25;
+  let step = 0, mode = 's', anim = null, u = 0;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  function draw() {
+    const back = { s: 4, g: 22, b: 58 }[mode], hx = 300 + (u > 0 ? back * Math.min(1, Math.max(0, (u - .72) / .28)) : 0), bx = u <= .72 ? 50 + 250 * (u / .72) : 300 + back * Math.min(1, (u - .72) / .28);
+    let s = `<line x1="20" y1="140" x2="385" y2="140" stroke="var(--ln)" stroke-opacity=".4" stroke-dasharray="6 5"/>`;
+    s += `<g transform="translate(${hx},0)"><rect x="6" y="112" width="26" height="56" rx="12" fill="#f4c9a5" stroke="#c9936a" stroke-width="2.5"/><path d="M20 168 v36" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/></g>`;
+    s += `<circle cx="${bx}" cy="140" r="11" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M${bx - 8} 135q8 6 16 0" fill="none" stroke="#fecaca" stroke-width="1.5"/>`;
+    if (step >= 0) s += tx(60, 104, '0.16 kg · 25 m/s', 11, 'var(--mut)');
+    if (step >= 1) s += tx(200, 70, 'p = m × v = 0.16 × 25 = ' + P + ' kg·m/s', 15, 'var(--cold)');
+    if (step >= 2) s += tx(200, 188, esc(t(TX.dt)) + ' = ' + DT[mode] + ' s', 14, 'var(--tx)');
+    if (step >= 3) { const F = P / DT[mode]; s += tx(200, 90, 'F = Δp ÷ Δt = ' + P + ' ÷ ' + DT[mode] + ' = ' + F.toFixed(0) + ' N', 16, 'var(--hot)') + `<rect x="60" y="214" width="280" height="14" rx="6" fill="none" stroke="var(--ln)"/><rect x="60" y="214" width="${280 * F / 400}" height="14" rx="6" fill="var(--hot)"/>` + tx(200, 244, esc(t(TX.bar)) + ': ' + F.toFixed(0) + ' N', 11, 'var(--mut)'); }
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(['s', 'g', 'b'].map(z => [z, esc(t(TX.mode[z]))]), mode, 'm'); K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); if (step === 3) $('msg').innerHTML = '<b>' + esc(t(TX.res)) + '</b>'; draw(); }
+  function catchIt() { if (anim) return; $('act').disabled = true; const t0 = performance.now(); u = 0; clearInterval(anim); anim = setInterval(() => { u = Math.min(1, (performance.now() - t0) / 2200); draw(); if (u >= 1) { clearInterval(anim); anim = null; step = 2; $('act').disabled = false; ui(); } }, 35); }
+  $('act').onclick = () => { if (step === 0) { step = 1; ui(); } else if (step === 1) catchIt(); else if (step === 2) { step = 3; ui(); } else { step = 0; u = 0; ui(); } };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b && !$('act').disabled) { clearInterval(anim); mode = b.dataset.m; step = 0; u = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

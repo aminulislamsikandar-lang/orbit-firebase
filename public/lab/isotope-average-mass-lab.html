@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Average atomic mass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Average atomic mass from isotopes', 'Virtual Lab: সমস্থানিকৰ পৰা গড় পাৰমাণৱিক ভৰ'),
+    names: [N('Element', 'মৌল'), N('Isotopes', 'সমস্থানিক'), N('Abundance', 'প্ৰাচুৰ্য'), N('Average', 'গড়')],
+    msg: [
+      N('Pick an element. Its atoms are not all identical: they are a mixture of isotopes.', 'এটা মৌল বাছি লোৱা। ইয়াৰ সকলো পৰমাণু একে নহয়: সিহঁত সমস্থানিকৰ মিশ্ৰণ।'),
+      N('Here are the two isotopes. They have the same number of protons but different masses.', 'ইয়াত দুটা সমস্থানিক আছে। সিহঁতৰ প্ৰ’টন সংখ্যা একে কিন্তু ভৰ বেলেগ।'),
+      N('This is how much of each isotope is found in nature. Move the slider to see how the average would change.', 'প্ৰকৃতিত প্ৰতিটো সমস্থানিক যিমান পোৱা যায় সেয়া ইয়াত। গড় কেনেকৈ সলনি হয় চাবলৈ স্লাইডাৰ সৰকোৱা।'),
+      N('Average atomic mass = sum of (mass × percentage) ÷ 100.', 'গড় পাৰমাণৱিক ভৰ = (ভৰ × শতাংশ) ৰ যোগফল ÷ ১০০।')
+    ],
+    act: [N('Show the isotopes', 'সমস্থানিক দেখুওৱা'), N('Show natural abundance', 'প্ৰাকৃতিক প্ৰাচুৰ্য দেখুওৱা'), N('Calculate the average', 'গড় উলিওৱা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    ab: N('Percentage of the lighter isotope', 'পাতল সমস্থানিকৰ শতাংশ'), aria: N('Abundance of the lighter isotope', 'পাতল সমস্থানিকৰ প্ৰাচুৰ্য'),
+    nat: N('natural abundance', 'প্ৰাকৃতিক প্ৰাচুৰ্য'),
+    safe: N('The atomic masses in the periodic table, like 35.5 for chlorine, are averages for this reason.', 'এই কাৰণতে পৰ্যায় সাৰণীৰ পাৰমাণৱিক ভৰ, যেনে ক্ল’ৰিনৰ ৩৫.৫, গড় মান।')
+  };
+  const D = { Cl: [17, 35, 37, 75], B: [5, 10, 11, 20], C: [6, 12, 13, 98.9], Cu: [29, 63, 65, 69.2] };
+  const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(d => SUPD[+d]).join('');
+  let step = 0, k = 'Cl', pct = D.Cl[3];
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<div id="slw"><input class="ph" id="sl" type="range" min="0" max="100" step="0.5" value="${pct}"></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  $('sl').setAttribute('aria-label', t(TX.aria));
+  const tx = (x, y, s, sz, col, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const fmt = x => String(Math.round(x * 100) / 100);
+  function draw() {
+    const [Z, a, b, nat] = D[k], q = 100 - pct, avg = (a * pct + b * q) / 100; let s = tx(200, 52, k + '  (Z = ' + Z + ')', 22, 'var(--hot)');
+    if (step >= 1) s += `<circle cx="110" cy="112" r="30" fill="#3b82f6"/><circle cx="290" cy="112" r="34" fill="#f59e0b"/>` + tx(110, 118, sup(a) + k, 17, '#fff') + tx(290, 118, sup(b) + k, 17, '#fff') + tx(110, 160, (Z) + 'p + ' + (a - Z) + 'n', 12) + tx(290, 160, (Z) + 'p + ' + (b - Z) + 'n', 12);
+    if (step >= 2) s += `<rect x="50" y="176" width="${3 * pct}" height="22" fill="#3b82f6"/><rect x="${50 + 3 * pct}" y="176" width="${3 * q}" height="22" fill="#f59e0b"/>` + tx(50 + 1.5 * pct, 192, fmt(pct) + '%', 12, '#fff') + tx(50 + 3 * pct + 1.5 * q, 192, fmt(q) + '%', 12, '#fff');
+    if (step >= 2) s += tx(200, 214, esc(t(TX.nat)) + ': ' + nat + '% / ' + fmt(100 - nat) + '%', 11, 'var(--mut)');
+    if (step >= 3) s += tx(200, 244, '(' + a + ' × ' + fmt(pct) + ' + ' + b + ' × ' + fmt(q) + ') ÷ 100 = ' + fmt(avg) + ' u', 15, 'var(--hot)');
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(Object.keys(D).map(x => [x, esc(x)]), k, 'k'); K.steps(TX.names, step);
+    $('slw').style.display = step >= 2 ? '' : 'none'; $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); draw();
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; if (step === 2) { pct = D[k][3]; $('sl').value = pct; } ui(); };
+  $('sl').oninput = () => { pct = +$('sl').value; draw(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; pct = D[k][3]; $('sl').value = pct; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

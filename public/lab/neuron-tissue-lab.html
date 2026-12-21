@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Neuron and nerve impulse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Neuron, the unit of nervous tissue', 'Virtual Lab: নিউৰন, স্নায়ু কলাৰ একক'),
+    names: [N('Neuron', 'নিউৰন'), N('Stimulus', 'উদ্দীপনা'), N('Impulse', 'স্পন্দন'), N('Response', 'সঁহাৰি')],
+    msg: [
+      N('A neuron is a long cell with branches (dendrites), a cell body with the nucleus, and a long fibre called the axon. Label its parts.', 'নিউৰন হৈছে শাখাযুক্ত (ডেণ্ড্ৰাইট), নিউক্লিয়াছযুক্ত কোষদেহ আৰু এক্সন নামৰ দীঘল তন্তুযুক্ত দীঘল কোষ। ইয়াৰ অংশবোৰ লেবেল কৰা।'),
+      N('A stimulus, such as a touch or a prick, hits the ends of the dendrites.', 'স্পৰ্শ বা খোঁচৰ দৰে উদ্দীপনা ডেণ্ড্ৰাইটৰ আগত লাগে।'),
+      N('The signal travels as an electrical impulse: dendrite, cell body, then along the axon.', 'সংকেতটো বৈদ্যুতিক স্পন্দন হিচাপে ডেণ্ড্ৰাইট, কোষদেহ আৰু তাৰ পিছত এক্সনেৰে যায়।'),
+      N('The impulse reaches the end of the axon and makes the muscle contract.', 'স্পন্দন এক্সনৰ শেষত পাই পেশী সংকুচিত কৰে।')
+    ],
+    act: [N('Label the parts', 'অংশবোৰ লেবেল কৰা'), N('Give a stimulus', 'উদ্দীপনা দিয়া'), N('Send the impulse', 'স্পন্দন পঠিওৱা'), N('Do it again', 'আকৌ কৰা')],
+    l: { de: N('dendrites', 'ডেণ্ড্ৰাইট'), cb: N('cell body', 'কোষদেহ'), nu: N('nucleus', 'নিউক্লিয়াছ'), ax: N('axon', 'এক্সন'), my: N('myelin sheath', 'মাইলিন আৱৰণ'), te: N('axon terminals', 'এক্সন প্ৰান্ত'), mu: N('muscle', 'পেশী'), st: N('stimulus', 'উদ্দীপনা') },
+    safe: N('Neurons are the longest cells in the body: some run from the spine to the toes. Nervous tissue lets the body feel and respond quickly.', 'নিউৰনবোৰ শৰীৰৰ আটাইতকৈ দীঘল কোষ: কিছুমান মেৰুদণ্ডৰ পৰা ভৰিৰ আঙুলিলৈকে যায়। স্নায়ু কলাই শৰীৰক অনুভৱ কৰিবলৈ আৰু দ্ৰুতভাৱে সঁহাৰি দিবলৈ দিয়ে।'),
+    res: N('Nervous tissue is made of neurons. They receive stimuli and carry messages as impulses, from the dendrites through the cell body and along the axon, so that the body can respond, for example by moving a muscle.', 'স্নায়ু কলা নিউৰনেৰে গঠিত। ইহঁতে উদ্দীপনা গ্ৰহণ কৰে আৰু বাৰ্তা স্পন্দন হিচাপে ডেণ্ড্ৰাইটৰ পৰা কোষদেহ হৈ এক্সনেৰে কঢ়িয়ায়, যাতে শৰীৰে সঁহাৰি দিব পাৰে, যেনে পেশী লৰাই।')
+  };
+  let step = 0, anim = null;
+  const PATH = [[36, 100], [88, 126], [110, 140], [140, 140], [318, 140], [346, 126]];
+  const LEN = PATH.slice(1).map((p, i) => Math.hypot(p[0] - PATH[i][0], p[1] - PATH[i][1])), TOT = LEN.reduce((a, b) => a + b, 0);
+  const at = u => { let d = u * TOT, i = 0; while (i < LEN.length - 1 && d > LEN[i]) { d -= LEN[i]; i++; } const a = PATH[i], b = PATH[i + 1], f = Math.min(1, d / LEN[i]); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+  const myel = [0, 1, 2, 3, 4].map(i => `<rect x="${152 + i * 33}" y="130" width="26" height="20" rx="9" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>`).join('');
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}">
+<g stroke="#7c3aed" stroke-width="4" stroke-linecap="round" fill="none"><path d="M88 126L36 100M88 126L40 134M88 128L56 168M100 120L70 84M36 100L22 90M36 100L26 112M40 134L24 140M40 134L30 150"/></g>
+<circle cx="112" cy="140" r="28" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/><circle cx="112" cy="140" r="10" fill="#6d28d9"/>
+<line x1="140" y1="140" x2="318" y2="140" stroke="#7c3aed" stroke-width="4"/>${myel}
+<g stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"><path d="M318 140L346 126M318 140L348 140M318 140L346 154"/></g>
+<rect id="ms" x="352" y="112" width="40" height="56" rx="10" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5" style="transform-box:fill-box;transform-origin:center;transition:transform .6s"/>
+<path id="tr" d="M${PATH.map(p => p.join(' ')).join('L')}" pathLength="1" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" style="opacity:.9"/>
+<circle id="pu" r="8" fill="#fde047" stroke="#ca8a04" stroke-width="2.5" cx="36" cy="100" style="opacity:0"/>
+<text id="sti" x="22" y="78" style="font-size:26px;opacity:0;transition:opacity .4s">⚡</text>
+<g id="lb" style="opacity:0;transition:opacity .6s;fill:var(--tx);font-size:11px;font-weight:700"><text x="30" y="188">${esc(t(TX.l.de))}</text><text x="112" y="196" text-anchor="middle">${esc(t(TX.l.cb))}</text><text x="112" y="132" text-anchor="middle" style="fill:#fff;font-size:9px">${esc(t(TX.l.nu))}</text>
+<text x="190" y="116">${esc(t(TX.l.ax))}</text><text x="236" y="176" text-anchor="middle">${esc(t(TX.l.my))}</text><text x="300" y="196">${esc(t(TX.l.te))}</text><text x="372" y="96" text-anchor="middle">${esc(t(TX.l.mu))}</text></g>
+</svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const RES = '<b>' + esc(t(TX.res)) + '</b>';
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); }
+  function label() { $('lb').style.opacity = 1; step = 1; ui(); }
+  function stim() { $('sti').style.opacity = 1; step = 2; ui(); }
+  function send() {
+    $('act').disabled = true; const t0 = performance.now(), D = 3200; $('pu').style.opacity = 1; clearInterval(anim);
+    anim = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / D), q = at(k); $('pu').setAttribute('cx', q[0]); $('pu').setAttribute('cy', q[1]); $('tr').setAttribute('stroke-dashoffset', 1 - k);
+      if (k >= 1) { clearInterval(anim); $('pu').style.opacity = 0; $('ms').style.transform = 'scale(.7,1.18)'; step = 3; ui(); $('msg').innerHTML = RES; $('act').disabled = false; } }, 40);
+  }
+  function reset() { clearInterval(anim); step = 0; $('lb').style.opacity = 0; $('sti').style.opacity = 0; $('pu').style.opacity = 0; $('tr').setAttribute('stroke-dashoffset', 1); $('ms').style.transform = ''; ui(); }
+  $('act').onclick = () => [label, stim, send, reset][step]();
+  ui();
+})();
+</script></body></html>

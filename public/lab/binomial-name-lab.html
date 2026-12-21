@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Scientific names</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const ORG = {
+    h: [N('Human', 'মানুহ'), 'Homo', 'sapiens'], t: [N('Tiger', 'বাঘ'), 'Panthera', 'tigris'], l: [N('Lion', 'সিংহ'), 'Panthera', 'leo'],
+    m: [N('Mango', 'আম'), 'Mangifera', 'indica'], n: [N('Neem', 'নিম'), 'Azadirachta', 'indica'], u: [N('Tulsi (holy basil)', 'তুলসী'), 'Ocimum', 'sanctum']
+  };
+  const TX = {
+    title: N('Virtual Lab: Writing a scientific name', 'Virtual Lab: বৈজ্ঞানিক নাম লিখা'),
+    names: [N('Organism', 'জীৱ'), N('Genus', 'গণ'), N('Species', 'প্ৰজাতি'), N('Format', 'বিন্যাস')],
+    msg: [
+      N('Pick an organism. Every organism has a two-part scientific name (binomial nomenclature), the same all over the world.', 'এটা জীৱ বাছি লোৱা। প্ৰতিটো জীৱৰ দুটা অংশযুক্ত বৈজ্ঞানিক নাম (দ্বিপদ নামকৰণ) থাকে, গোটেই বিশ্বতে একে।'),
+      N('The first part is the genus name. It always begins with a capital letter.', 'প্ৰথম অংশটো গণৰ নাম। ই সদায় ডাঙৰ আখৰেৰে আৰম্ভ হয়।'),
+      N('The second part is the species name. It always begins with a small letter.', 'দ্বিতীয় অংশটো প্ৰজাতিৰ নাম। ই সদায় সৰু আখৰেৰে আৰম্ভ হয়।'),
+      N('Format the name. In print it is written in italics; when handwritten, the genus and the species are underlined separately.', 'নামটো বিন্যাস কৰা। ছপা অৱস্থাত ইটালিকছত লিখা হয়; হাতেৰে লিখিলে গণ আৰু প্ৰজাতি পৃথকে ৰেখাংকিত কৰা হয়।')
+    ],
+    act: [N('Write the genus', 'গণ লিখা'), N('Write the species', 'প্ৰজাতি লিখা'), N('Format the name', 'নাম বিন্যাস কৰা'), N('Try another', 'আন এটা চেষ্টা কৰা')],
+    gen: N('genus', 'গণ'), spe: N('species', 'প্ৰজাতি'), pr: N('printed', 'ছপা'), hw: N('handwritten', 'হাতেৰে লিখা'),
+    cm: N('Names in many languages cause confusion, so scientists use one scientific name for each species.', 'বহুতো ভাষাত নাম থাকিলে বিভ্ৰান্তি হয়, গতিকে বিজ্ঞানীয়ে প্ৰতিটো প্ৰজাতিৰ বাবে এটাই বৈজ্ঞানিক নাম ব্যৱহাৰ কৰে।'),
+    same: N('Same genus: they are closely related.', 'একে গণ: সিহঁত ওচৰ সম্পৰ্কীয়।'), sameSp: N('Same species name, different genus: they are different organisms.', 'একে প্ৰজাতিৰ নাম, বেলেগ গণ: সিহঁত বেলেগ জীৱ।')
+  };
+  let step = 0, k = 'h';
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe" id="safe"></p>`;
+  const tx = (x, y, s, sz, col, extra) => `<text x="${x}" y="${y}" text-anchor="middle" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700;${extra || ''}">${s}</text>`;
+  function draw() {
+    const [nm, g, sp] = ORG[k]; let s = tx(200, 56, esc(t(nm)), 22, 'var(--mut)');
+    if (step >= 1) s += tx(step >= 2 ? 130 : 200, 128, g, 44, 'var(--hot)') + tx(step >= 2 ? 130 : 200, 152, esc(t(TX.gen)), 12, 'var(--mut)');
+    if (step >= 2) s += tx(280, 128, sp, 44, 'var(--cold)') + tx(280, 152, esc(t(TX.spe)), 12, 'var(--mut)');
+    if (step >= 3) {
+      s += tx(200, 196, '<tspan font-style="italic">' + g + ' ' + sp + '</tspan>', 30, 'var(--tx)') + tx(200, 214, esc(t(TX.pr)), 11, 'var(--mut)');
+      const wg = g.length * 13.5, wsp = sp.length * 13.5, xg = 200 - (wsp + 14) / 2, xs = 200 + (wg + 14) / 2;   // genus and species are underlined one by one
+      s += tx(xg, 244, g, 24) + tx(xs, 244, sp, 24) + `<line x1="${xg - wg / 2}" y1="251" x2="${xg + wg / 2}" y2="251" stroke="var(--hot)" stroke-width="2.5"/><line x1="${xs - wsp / 2}" y1="251" x2="${xs + wsp / 2}" y2="251" stroke="var(--cold)" stroke-width="2.5"/>` + tx(200, 268, esc(t(TX.hw)), 11, 'var(--mut)');
+    }
+    $('sv').innerHTML = s;
+  }
+  function ui() {
+    const [nm, g, sp] = ORG[k];
+    $('chips').innerHTML = K.chips(Object.keys(ORG).map(x => [x, esc(t(ORG[x][0]))]), k, 'k'); K.steps(TX.names, step);
+    $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]);
+    let note = t(TX.cm);
+    if (step === 3) { const same = Object.keys(ORG).find(x => x !== k && ORG[x][1] === g), sameSp = Object.keys(ORG).find(x => x !== k && ORG[x][2] === sp); if (same) note = t(TX.same) + ' ' + g + ' ' + sp + ' & ' + g + ' ' + ORG[same][2] + '.'; else if (sameSp) note = t(TX.sameSp) + ' (' + g + ' ' + sp + ' & ' + ORG[sameSp][1] + ' ' + sp + ')'; }
+    $('safe').textContent = note; draw();
+  }
+  $('act').onclick = () => { step = step >= 3 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-k]'); if (b) { k = b.dataset.k; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

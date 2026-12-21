@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Osmosis 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div><div class="chips" id="chips2"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Osmosis 3D', 'আসৃতি (Osmosis) 3D'),
+    med: { h: N('Hypotonic (pure water)', 'হাইপ’টনিক (বিশুদ্ধ পানী)'), i: N('Isotonic', 'আইছ’টনিক'), y: N('Hypertonic (strong salt)', 'হাইপাৰটনিক (গাঢ় নিমখ)') },
+    cell: { a: N('Animal cell', 'প্ৰাণী কোষ'), p: N('Plant cell', 'উদ্ভিদ কোষ') },
+    in: N('Water inside the cell', 'কোষৰ ভিতৰৰ পানী'), net: { h: N('water moves IN', 'পানী ভিতৰলৈ যায়'), i: N('no net movement', 'নিট গতি নাই'), y: N('water moves OUT', 'পানী বাহিৰলৈ যায়') },
+    cap: {
+      ah: N('Pure water outside has more water than the cell. Water moves in by osmosis, so the animal cell swells.', 'বাহিৰৰ বিশুদ্ধ পানীত কোষতকৈ বেছি পানী আছে। আসৃতিৰে পানী ভিতৰলৈ যায়, গতিকে প্ৰাণী কোষ ফুলে।'),
+      ai: N('Same concentration inside and outside. Water moves equally both ways, so the cell keeps its size.', 'ভিতৰ আৰু বাহিৰৰ ঘনত্ব একে। পানী দুয়োফালে সমানে যায়, গতিকে কোষৰ আকাৰ একে থাকে।'),
+      ay: N('The strong salt solution has less water. Water moves out by osmosis, so the animal cell shrinks.', 'গাঢ় নিমখৰ দ্ৰৱত পানী কম। আসৃতিৰে পানী বাহিৰলৈ যায়, গতিকে প্ৰাণী কোষ সৰু হয়।'),
+      ph: N('Water enters and the cell becomes firm (turgid). The cell wall stops it from bursting.', 'পানী সোমায় আৰু কোষ টান (স্ফীত) হয়। কোষবেৰে ইয়াক ফাটি যোৱাৰ পৰা ৰক্ষা কৰে।'),
+      pi: N('Same concentration inside and outside, so the cell stays as it is.', 'ভিতৰ আৰু বাহিৰৰ ঘনত্ব একে, গতিকে কোষ যেনে আছিল তেনেই থাকে।'),
+      py: N('Water leaves and the membrane pulls away from the cell wall. This is plasmolysis.', 'পানী ওলাই যায় আৰু আৱৰণ কোষবেৰৰ পৰা আঁতৰি আহে। ইয়াকে প্লাজমলাইছিছ বোলে।')
+    },
+    h1: N('Osmosis', 'আসৃতি'), h2: N('Hypo, iso, hyper', 'হাইপ’, আইছ’, হাইপাৰ'),
+    b1: N('The net movement of water through a selectively permeable membrane, from where water is more concentrated to where it is less.', 'বৰ্জনক্ষম পাৰগম্য আৱৰণৰ মাজেদি পানীৰ নিট গতি, বেছি পানী থকা ঠাইৰ পৰা কম পানী থকা ঠাইলৈ।'),
+    b2: N('Hypotonic: less solute outside, the cell gains water. Isotonic: equal. Hypertonic: more solute outside, the cell loses water.', 'হাইপ’টনিক: বাহিৰত দ্ৰব্য কম, কোষে পানী পায়। আইছ’টনিক: সমান। হাইপাৰটনিক: বাহিৰত দ্ৰব্য বেছি, কোষে পানী হেৰুৱায়।'),
+    leg: N('Blue = water, orange = dissolved salt (cannot cross the membrane).', 'নীলা = পানী, কমলা = দ্ৰৱীভূত নিমখ (আৱৰণ পাৰ হ’ব নোৱাৰে)।')
+  };
+  const TGT = { a: { h: 1.4, i: 1.0, y: .68 }, p: { h: 1.15, i: 1.0, y: .66 } }, PASS = { h: [.85, .15], i: [.5, .5], y: [.15, .85] };   // chance to enter / to leave when a water particle meets the membrane
+  const BX = 2.5, BY = 1.55, BZ = 1.0;
+  let med = 'h', ct = 'a', R = 1.0, W = [], S = [], acc = 0;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7, vh: 4.4, frame(now, dt) { T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 3000); tick(dt); } });
+  T.G.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BX * 2, BY * 2, BZ * 2)), new THREE.LineBasicMaterial({ color: 0x9aa0a6 })));
+  const memM = new THREE.MeshStandardMaterial({ color: 0x14b8a6, transparent: true, opacity: .25, depthWrite: false }), mem = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), memM); T.G.add(mem);
+  const wall = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.5, 2.5, 2.5)), new THREE.LineBasicMaterial({ color: 0x4d7c0f })); T.G.add(wall);
+  const wallF = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.5, 2.5), new THREE.MeshBasicMaterial({ color: 0x65a30d, transparent: true, opacity: .1, depthWrite: false })); T.G.add(wallF);
+  const nuc = new THREE.Mesh(new THREE.SphereGeometry(.3, 14, 10), new THREE.MeshStandardMaterial({ color: 0x8b5cf6 })); T.G.add(nuc);
+  const wg = new THREE.SphereGeometry(.065, 8, 6), wm = new THREE.MeshStandardMaterial({ color: 0x3b82f6 }), sg = new THREE.SphereGeometry(.11, 8, 6), sm = new THREE.MeshStandardMaterial({ color: 0xf97316 });
+  const rv = s => { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1); return [s * Math.sin(b) * Math.cos(a), s * Math.cos(b), s * Math.sin(b) * Math.sin(a)]; };
+  function rnd(inside, rad) { for (;;) { const p = new THREE.Vector3((Math.random() * 2 - 1) * (BX - .1), (Math.random() * 2 - 1) * (BY - .1), (Math.random() * 2 - 1) * (BZ - .1)); const d = p.length(); if (inside ? d < rad * .85 : d > rad * 1.15) return p; } }
+  function build() {
+    W.forEach(m => T.G.remove(m)); S.forEach(m => T.G.remove(m)); W = []; S = []; R = 1;
+    const n0 = med === 'i' ? 10 : 26;   // isotonic: start at the equal-concentration balance
+    for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(wg, wm); m.position.copy(rnd(i < n0, 1)); m.userData.v = rv(.9); m.userData.in = m.position.length() < 1; T.G.add(m); W.push(m); }
+    const ns = [8, med === 'h' ? 0 : med === 'i' ? 8 : 40];
+    for (let i = 0; i < ns[0] + ns[1]; i++) { const inside = i < ns[0], m = new THREE.Mesh(sg, sm); m.position.copy(rnd(inside, 1)); m.userData.v = rv(.5); m.userData.in = inside; T.G.add(m); S.push(m); }
+    wall.visible = wallF.visible = ct === 'p'; ui();
+  }
+  function tick(dt) {
+    R += (TGT[ct][med] - R) * Math.min(1, dt * .7); mem.scale.setScalar(R); nuc.scale.setScalar(Math.max(.7, Math.min(1.2, R)));
+    const pr = PASS[med];
+    W.forEach(m => {
+      const p = m.position, v = m.userData.v, old = p.clone();
+      for (let i = 0; i < 3; i++) v[i] += (Math.random() - .5) * 3 * dt; const l = Math.hypot(v[0], v[1], v[2]) || 1; for (let i = 0; i < 3; i++) v[i] *= .9 / l;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      const inside = p.length() < R;
+      if (inside !== m.userData.in) { if (Math.random() < (inside ? pr[0] : pr[1])) m.userData.in = inside; else { p.copy(old); v[0] *= -1; v[1] *= -1; v[2] *= -1; } }
+      wall_(p, v);
+    });
+    S.forEach(m => {
+      const p = m.position, v = m.userData.v, old = p.clone();
+      for (let i = 0; i < 3; i++) v[i] += (Math.random() - .5) * 2 * dt; const l = Math.hypot(v[0], v[1], v[2]) || 1; for (let i = 0; i < 3; i++) v[i] *= .45 / l;
+      p.x += v[0] * dt; p.y += v[1] * dt; p.z += v[2] * dt;
+      if ((p.length() < R) !== m.userData.in) { p.copy(old); v[0] *= -1; v[1] *= -1; v[2] *= -1; }
+      wall_(p, v);
+    });
+    acc += dt; if (acc > .4) { acc = 0; ui(); }
+  }
+  function wall_(p, v) { if (Math.abs(p.x) > BX - .1) { p.x = Math.sign(p.x) * (BX - .1); v[0] *= -1; } if (Math.abs(p.y) > BY - .1) { p.y = Math.sign(p.y) * (BY - .1); v[1] *= -1; } if (Math.abs(p.z) > BZ - .1) { p.z = Math.sign(p.z) * (BZ - .1); v[2] *= -1; } }
+  function ui() {
+    $('chips').innerHTML = K.chips(['h', 'i', 'y'].map(x => [x, esc(t(TX.med[x]))]), med, 'm'); $('chips2').innerHTML = K.chips(['a', 'p'].map(x => [x, esc(t(TX.cell[x]))]), ct, 'c');
+    $('eq').textContent = t(TX.in) + ': ' + W.filter(m => m.userData.in).length; $('pill').textContent = t(TX.net[med]); $('cap').textContent = t(TX.cap[ct + med]);
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { med = b.dataset.m; build(); } };
+  $('chips2').onclick = e => { const b = e.target.closest && e.target.closest('[data-c]'); if (b) { ct = b.dataset.c; build(); } };
+  build();
+})();
+</script>
+</body></html>

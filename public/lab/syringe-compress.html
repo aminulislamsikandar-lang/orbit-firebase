@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Compressibility</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250"></svg></div>
+<div><input class="ph" id="sl" type="range" min="0" max="100" step="1" value="0"></div>
+<p class="msg" id="msg"></p>
+<p class="safe" id="safe"></p></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N, svgEl } = K;
+  const TX = {
+    title: N('Virtual Lab: Can we compress it?', 'Virtual Lab: ইয়াক সংকুচিত কৰিব পাৰিনে?'),
+    mat: { a: N('Air (gas)', 'বায়ু (গেছ)'), w: N('Water (liquid)', 'পানী (তৰল)'), s: N('Chalk (solid)', 'চক (কঠিন)') },
+    vol: N('Volume', 'আয়তন'), push: N('Push the plunger', 'প্লাঞ্জাৰ ঠেলা'),
+    stuck: N('Cannot push further!', 'আৰু ঠেলিব নোৱাৰি!'), ok: N('Compressing', 'সংকুচিত হৈছে'),
+    msg: {
+      a: N('Air is easily compressed: the plunger moves a long way in, because gas particles have a lot of empty space between them.', 'বায়ু সহজে সংকুচিত হয়: প্লাঞ্জাৰ বহু দূৰলৈকে সোমায়, কাৰণ গেছৰ কণাবোৰৰ মাজত বহুত খালী ঠাই থাকে।'),
+      w: N('Water can hardly be compressed: its particles are already close together, so the plunger stops almost at once.', 'পানী প্ৰায় সংকুচিত নহয়: ইয়াৰ কণাবোৰ আগৰ পৰাই ওচৰে-পাঁজৰে থাকে, গতিকে প্লাঞ্জাৰ প্ৰায় লগে লগে ৰৈ যায়।'),
+      s: N('A solid cannot be compressed: its particles are packed tightly, so the plunger does not move.', 'কঠিন সংকুচিত নহয়: ইয়াৰ কণাবোৰ ঠেকাঠেকিকৈ থাকে, গতিকে প্লাঞ্জাৰ নুঠে।')
+    },
+    safe: N('Note: use a syringe without a needle, with the nozzle sealed. Push slowly.', 'টোকা: জেপ নথকা চিৰিঞ্জ ব্যৱহাৰ কৰা আৰু নজলটো বন্ধ কৰা। লাহে লাহে ঠেলা।')
+  };
+  const MAXP = { a: 85, w: 3, s: 0 }, X0 = 92, L0 = 238;
+  let m = 'a', L = L0, tried = false, stuck = false;
+  $('ttl').textContent = t(TX.title); $('safe').textContent = t(TX.safe); $('sl').setAttribute('aria-label', t(TX.push));
+  const D = {
+    a: Array.from({ length: 14 }, () => ({ u: Math.random(), v: Math.random(), su: .08 + Math.random() * .22, sv: .2 + Math.random() * .5 })),
+    w: Array.from({ length: 48 }, (_, i) => ({ c: i % 16, r: Math.floor(i / 16), ph: Math.random() * 6.28 })),
+    s: Array.from({ length: 48 }, (_, i) => ({ c: i % 16, r: Math.floor(i / 16), ph: Math.random() * 6.28 }))
+  };
+  const tri = x => { x = ((x % 2) + 2) % 2; return x < 1 ? x : 2 - x; };
+  $('sv').innerHTML = `<rect id="fill" x="${X0}" y="116" width="${L0}" height="48" fill="#6ab7ff" fill-opacity=".35" style="opacity:0"/>
+<g id="dots"></g><g id="chalk"></g>
+<rect x="68" y="133" width="24" height="14" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/>
+<rect x="${X0 - 2}" y="114" width="${L0 + 6}" height="52" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>
+<g id="tk" stroke="currentColor" stroke-opacity=".4" stroke-width="2"></g>
+<rect id="pl" x="${X0 + L0}" y="114" width="8" height="52" rx="2" fill="#64748b"/>
+<line id="rd" x1="${X0 + L0 + 8}" y1="140" x2="${X0 + L0 + 58}" y2="140" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+<rect id="hd" x="${X0 + L0 + 58}" y="118" width="8" height="44" rx="3" fill="#64748b"/>`;
+  const dg = $('dots'); const cs = [];
+  for (let i = 0; i < 48; i++) { const c = svgEl('circle', { r: 4, cx: 0, cy: 0 }); dg.appendChild(c); cs.push(c); }
+  for (let j = 0; j < 8; j++) $('tk').appendChild(svgEl('line', { x1: X0 + 20 + j * 28, y1: 114, x2: X0 + 20 + j * 28, y2: 121 }));
+  function draw(now) {
+    const q = D[m], tt = now / 1000;
+    cs.forEach((c, i) => {
+      if (i >= q.length) { c.setAttribute('opacity', 0); return; }
+      const d = q[i]; let x, y;
+      if (m === 'a') { x = X0 + 8 + tri(d.u + tt * d.su) * (L - 16); y = 122 + tri(d.v + tt * d.sv) * 36; c.setAttribute('r', 3.6); c.setAttribute('fill', '#94a3b8'); }
+      else { const a = m === 'w' ? 1.6 : .5; x = X0 + 8 + d.c * (L - 16) / 15 + Math.sin(tt * 4 + d.ph) * a; y = 128 + d.r * 15 + Math.cos(tt * 4 + d.ph * 1.3) * a; c.setAttribute('r', 4.2); c.setAttribute('fill', m === 'w' ? '#3b82f6' : '#a1887f'); }
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('opacity', 1);
+    });
+    requestAnimationFrame(draw);
+  }
+  function place() {
+    $('pl').setAttribute('x', X0 + L); $('rd').setAttribute('x1', X0 + L + 8); $('rd').setAttribute('x2', X0 + L + 58); $('hd').setAttribute('x', X0 + L + 58);
+    $('fill').setAttribute('width', L); $('fill').style.opacity = m === 'w' ? 1 : 0;
+    const vp = Math.round(L / L0 * 100);
+    $('eq').textContent = t(TX.vol) + ': ' + vp + '%';
+    $('pill').textContent = t(stuck ? TX.stuck : TX.ok); $('pill').className = 'pill ' + (stuck ? 'bad' : 'ok'); $('pill').style.display = tried ? '' : 'none';
+  }
+  function ui() {
+    $('chips').innerHTML = K.chips(['a', 'w', 's'].map(k => [k, esc(t(TX.mat[k]))]), m, 'm'); $('msg').textContent = t(TX.msg[m]);
+  }
+  $('sl').oninput = () => { const v = +$('sl').value, e = Math.min(v, MAXP[m]); tried = v > 0; stuck = v > e || (e >= MAXP[m] && v > 0); $('sl').value = e; L = L0 * (1 - .75 * e / 100); place(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { m = b.dataset.m; $('sl').value = 0; L = L0; tried = stuck = false; ui(); place(); } };
+  ui(); place(); requestAnimationFrame(draw);
+})();
+</script></body></html>
