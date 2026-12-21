@@ -1999,6 +1999,8 @@ const MV_TF_SHORT = [
 
 const MV_POW_RE = /\^|\bpowers?\b|\bsquares?\b|\bcubes?\b|\u0918\u093E\u0924/i;   // ^ (superscripts are already turned into ^ by prepQuestion)
 const mvKind = raw => ({ pow: MV_POW_RE.test(raw), tf: MV.isTrueFalse(raw) });
+// A question with a variable (p(x), x^2, 3x - 4, x = 5): such a video is not a number-line video.
+const MV_ALGEBRA_RE = /(?:^|[^A-Za-z])[a-z]\s*(?:\^|\()|(?:^|[^A-Za-z])[a-z]\s*[-+\u2212=]\s*[\dA-Za-z(]|\d[a-z]\b/i;
 
 const MV_POWER_RECIPE = `POWERS (this question has a power)
 - Powers ARE supported here. Write a power with ^ in the board lines, for example (-1)^103 or 2^5. The base is a whole number or a bracketed whole-number expression. The exponent is a plain whole number from 0 to 200. Every result must have at most 15 digits.
@@ -2019,11 +2021,12 @@ const MV_TF_RECIPE = `TRUE / FALSE (the question is a statement like "<expressio
 ${JSON.stringify(MV_TF_SHORT)}
 - If the statement uses <, >, ≠, letters or several statements, reply unsupported (for several statements do the first one only).`;
 
-const MV_SYSTEM = `You make detailed whiteboard maths videos for school students (Class 6-8, Assam, textbook style). A student pastes ONE textbook question; you reply with the video plan.
+const MV_SYSTEM = `You make detailed whiteboard maths videos for school students (Class 6-10, Assam, textbook style). A student pastes ONE textbook question; you reply with the video plan.
 Reply with ONE JSON object only. No markdown, no commentary.
 
-If the question is not a school maths question, or it cannot be solved with plain number arithmetic (only numbers, + - × ÷ and brackets; no letters or variables, no geometry figures), reply exactly:
+If the text is not a school maths question at all, reply exactly:
 {"unsupported": true, "reason": "<one short Hinglish sentence in Roman letters>"}
+Every real school maths question IS supported, up to Class 10. Plain number questions (only numbers, + - × ÷ and brackets; no letters or variables, no geometry figures) use pure-number board lines. Questions with letters, factors, polynomials, geometry and other topics follow the LETTERS section below; never reply unsupported for them.
 If the question has several parts (i), (ii)..., make the video for the first part only.
 
 Otherwise reply with a plan in this exact shape. Here is one complete, valid example (for (-8) + 5). Copy its style, depth and level of detail:
@@ -2034,7 +2037,7 @@ FIELDS
 - Spoken style (say.hi): friendly Hinglish written in Devanagari, using English words for maths: प्लस, माइनस, इनटू, इक्वल टू, क्वेश्चन, आंसर, जंप, स्टेप. Write every number as an English number-word in Devanagari (वन, टू, थ्री, फोर, फाइव, सिक्स, सेवन, एट, नाइन, टेन, इलेवन, ट्वेल्व...). Never use digits in say.hi. Say "क्वेश्चन", never "सवाल".
 - Each cap/say/title text is at most 140 characters. "say" = 1 or 2 short sentences.
 - "lines": 1 to 6 short strings (each at most 60 characters) shown on the board; with a number line use at most 4 lines. highlight = zero-based indexes of lines to emphasise (use [] if none).
-- Maths lines are checked by a program, so they must be pure numeric: first line is the expression, later working lines start with "=" and must have exactly the same value. Use + - × ÷ and brackets only; no words, units or letters in a line. Words belong in cap/say.
+- For plain number questions, maths lines are checked by a program, so they must be pure numeric: first line is the expression, later working lines start with "=" and must have exactly the same value. Use + - × ÷ and brackets only; no words, units or letters in a line. Words belong in cap/say.
 - Put the final result in the LAST step: "note": "Answer: <number>", and it must match the working.
 
 HOW MUCH DETAIL (very important)
@@ -2050,6 +2053,14 @@ NUMBER LINE (use it whenever every number involved fits between -20 and 20)
   * a ÷ b: ask how many jumps of size b take us from 0 to a; hop that many times. Also check by multiplication in a line.
   * Several terms: go left to right, one hop per term.
 - If the numbers do not fit in -20..20, skip the number line and explain with "lines" and pen cues only.
+
+LETTERS section: LETTERS, FACTORS, POLYNOMIALS, GEOMETRY AND OTHER CLASS 10 TOPICS (these ARE supported)
+- If the question has letters or variables (x, p(x)), asks for prime factors, HCF or LCM, or is about polynomials, equations, geometry, trigonometry and similar, still make the full video: 6 to 9 steps, the same JSON shape, never "unsupported".
+- Board lines are then short normal maths text. Letters, brackets and ^ for powers are allowed, for example "p(x) = x^2 - 3x - 4", then "p(2) = 2^2 - 3 × 2 - 4", then "= 4 - 6 - 4", then "= -6". The program checks only the pure-number lines, so work out every value carefully yourself.
+- Prime factors: show repeated division by the smallest prime, one division per line (for example 140 ÷ 2 = 70), then the product line "140 = 2 × 2 × 5 × 7".
+- Several values (for example p(2), p(0), p(-1), p(4)): one value per step, and say in the last step which of them are zeroes if the question asks.
+- Do NOT use "numberline" for these questions unless every number really fits between -20 and 20 and the line helps.
+- The "note" of the last step is "Answer: <value or short result>".
 
 PEN / ARROW CUES ("cues", at most 8 per step; each cue has exactly one key; they run in order while the voice speaks)
 - {"point": {"line": 0, "word": "text that appears in that line"}}: the pen underlines that word. Without "word" the whole line is underlined.
@@ -2102,7 +2113,7 @@ function mvQuality(plan, raw) {
   const reach = nums.length && !MV_POW_RE.test(raw) ? (mult ? nums.reduce((a, b) => a * b, 1) : nums.reduce((a, b) => a + b, 0)) : 99;   // power questions: never demand a number line (exponents are not multiplied like numbers)
   const nl = steps.filter(s => s.anim && s.anim.numberline).length;
   const cues = steps.reduce((n, s) => n + (((s.anim || {}).cues) || []).length, 0);
-  if (reach <= 20 && nl < 3) out.push('Use the number line (anim.numberline) in at least 3 steps; the numbers are small enough.');
+  if (reach <= 20 && nl < 3 && !MV_ALGEBRA_RE.test(raw)) out.push('Use the number line (anim.numberline) in at least 3 steps; the numbers are small enough.');
   if (cues < 4) out.push('Add more pen/arrow cues (anim.cues: point, hop, dot) so something moves in most steps.');
   return out;
 }
@@ -2206,8 +2217,7 @@ app.post('/api/mathvideo/generate', async (req, res) => {
     if (!plan) { mvBad('Video', r); prompt += '\n\nYour last reply was not valid JSON. Reply with the JSON object only.'; lastErrors = ['not valid JSON']; continue; }
     if (plan.unsupported) {
       const out = { unsupported: true, reason: String(plan.reason || 'Is type ka video abhi nahi ban sakta.').slice(0, 200) };
-      MV_CACHE.set(norm, out);
-      return res.json(out);
+      return res.json(out);   // not cached: one wrong "unsupported" from the AI must not stick to this question
     }
     mvFix(plan);
     plan.id = 'ask-' + crypto.createHash('sha1').update(norm).digest('hex').slice(0, 20);
@@ -2257,8 +2267,13 @@ const SCI_SYSTEM = `You make short whiteboard science videos for school students
 Reply with ONE JSON object only. No markdown, no commentary.
 
 The message also gives the chapter name and the textbook notes. Explain ONLY from those notes (and plain school-level science that agrees with them). Never invent facts, names, dates or numbers. If the notes do not cover something, keep it general and simple.
-If the question needs a drawing, diagram, graph, map, experiment table or an activity to do (for example "draw", "label the diagram", "observe and note", "fill the table"), or it has options to choose from, reply exactly:
+If the text is not a school science question at all, reply exactly:
 {"unsupported": true, "reason": "<one short Hinglish sentence in Roman letters>"}
+Every real science question IS supported: "difference between A and B", "draw / label the diagram", tables, activities and questions with options too. Make the video by explaining the answer in words on the board; never reply unsupported for them.
+- Diagram: name the labelled parts one by one, one line per part (the video explains it in words, it does not draw).
+- "Difference between A and B" or a table: one point per step, with two board lines such as "A: ..." and "B: ...".
+- Activity or experiment: what we do, what we observe, what it shows.
+- Options: explain which option is correct and why (from the notes), and say the answer in the last step.
 If the question has several parts (i), (ii)..., make the video for the first part only.
 
 Otherwise reply with a plan in this exact shape. Here is one complete, valid example (a different question). Copy its style, depth and level of detail:
@@ -2329,8 +2344,7 @@ app.post('/api/sciencevideo/generate', async (req, res) => {
     if (!plan) { mvBad('Video', r); prompt += '\n\nYour last reply was not valid JSON. Reply with the JSON object only.'; lastErrors = ['not valid JSON']; continue; }
     if (plan.unsupported) {
       const out = { unsupported: true, reason: String(plan.reason || 'Is type ka video abhi nahi ban sakta.').slice(0, 200) };
-      MV_CACHE.set(norm, out);
-      return res.json(out);
+      return res.json(out);   // not cached: one wrong "unsupported" from the AI must not stick to this question
     }
     plan.type = 'science';
     mvFix(plan);

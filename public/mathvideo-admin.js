@@ -143,7 +143,7 @@
     var lastNote = plan.steps[plan.steps.length - 1].anim.note || "";
     var tfNote = /answer\s*:\s*(true|false)\b/i.exec(lastNote);
     var tf = !!(tfNote || (qinfo && qinfo.tf));
-    var ref = null, claim = null, skipped = 0;
+    var ref = null, claim = null, skipped = 0, late = [];   // late: checks that only make sense when EVERY line is a pure number (an algebra plan has several values)
     plan.steps.forEach(function (st, si) {
       st.anim.lines.forEach(function (ln, li) {
         var s = ln.trim(), lead = s.charAt(0) === "=", where = "Step " + (si + 1) + ", line " + (li + 1) + ": ";
@@ -161,18 +161,20 @@
         }
         if (ref === null && !lead) ref = vals[0];
         else if (lead && ref !== null && !same(ref, vals[0]))
-          errors.push(where + "value badal gayi (" + ln + ") — expected " + ref);
+          late.push(where + "value badal gayi (" + ln + ") — expected " + ref);
       });
     });
     if (!tf) {
       var m = /answer\s*:\s*([-−]?[\d,]+(?:\.\d+)?)/i.exec(lastNote);
       if (m && ref !== null) {
         var ans = parseFloat(m[1].replace("−", "-").replace(/,/g, ""));
-        if (!same(ans, ref)) errors.push("Last note ka answer (" + m[1] + ") working se match nahi karta (" + ref + ")");
+        if (!same(ans, ref)) late.push("Last note ka answer (" + m[1] + ") working se match nahi karta (" + ref + ")");
       }
+      (skipped ? warnings : errors).push.apply(skipped ? warnings : errors, late);   // letters/algebra in the plan: only a warning
       return skipped;
     }
     /* ---- True / False ---- */
+    late.forEach(function (x) { errors.push(x); });
     if (ref === null) { errors.push("True/False: pehli line me aisi expression chahiye jiska maths verify ho sake (jaise \"(-1)^103 + (-1)^104 = 0\")"); return skipped; }
     if (qinfo && qinfo.tf && qinfo.left !== null) {
       if (!same(ref, qinfo.left)) errors.push("Plan ka left side (" + ref + ") question ke left side (" + qinfo.left + ") se match nahi karta");
