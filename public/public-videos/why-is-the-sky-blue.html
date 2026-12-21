@@ -2,44 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why is the sky blue?</title>
 <style>
-:root{--bg:#f4f5f6;--fg:#161b20;--muted:#6d7780;--panel:#e6e9ec;--ac:#2f78c4;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1114;--fg:#e8ecef;--muted:#8a949c;--panel:#1a2026;--ac:#6fb0f0}}
-:root[data-theme="dark"]{--bg:#0e1114;--fg:#e8ecef;--muted:#8a949c;--panel:#1a2026;--ac:#6fb0f0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
-main{width:min(100%,440px);padding:14px;display:flex;flex-direction:column;gap:12px}
-.stage{position:relative;aspect-ratio:9/13;border-radius:22px;overflow:hidden;background:#0a1428}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+.stage{position:relative;aspect-ratio:16/9;background:#0a1428;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .err{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:#cfd8e0;font-size:15px;line-height:1.6}
-.cap{background:var(--panel);border-radius:18px;padding:16px 20px;font-size:clamp(16px,4.4vw,19px);line-height:1.6;min-height:5.6em;display:grid;align-items:center}
-.dots{display:flex;gap:5px}
-.dots button{flex:1;height:5px;border:0;border-radius:3px;background:var(--muted);opacity:.3;padding:0;cursor:pointer}
-.dots button.on{background:var(--ac);opacity:1}
-.ctl{display:flex;justify-content:center;gap:12px}
-.ctl button{width:50px;height:50px;border:0;border-radius:50%;background:var(--panel);color:var(--fg);display:grid;place-items:center;cursor:pointer}
-.ctl .main{background:var(--ac);color:var(--bg);width:58px;height:58px}
-.ctl button:focus-visible,.dots button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.sl{display:none}.off .sl{display:block}
-.note{font-size:12px;color:var(--muted);text-align:center;min-height:1.4em}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
 </style>
 </head>
 <body>
-<main>
+<div id="w">
 <div class="stage" id="st"><canvas id="gl"></canvas><canvas id="ov"></canvas><div class="err" id="er">This animation needs WebGL, which this browser or device does not support.</div></div>
-<div class="cap" id="cap"></div>
-<div class="dots" id="dots"></div>
-<div class="ctl">
-<button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-<button id="pl" class="main" aria-label="Play"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5l11 7-11 7z"/></svg></button>
-<button id="nx" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-<button id="vo" aria-label="Voice"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 010 6"/><path class="sl" d="M3 3l18 18"/></svg></button>
+<div id="cap" aria-live="polite"></div>
+<div id="bar"><button id="pp">Pause</button><input id="sl" type="range" min="0" max="1" step="0.01" value="0" aria-label="Video position"><button id="rp">Play again</button></div>
 </div>
-<div class="note" id="nt"></div>
-</main>
 <script>
 /* Scene JSON. e=sun elevation (deg), p=camera pitch, y=yaw, c=cloud cover, r=sun speed, pan=yaw drift, o=overlay (1 prism, 2 scattering) */
 const S=[
@@ -126,7 +110,7 @@ void main(){
  col+=(h21(gl_FragCoord.xy+uT)-0.5)/255.0;
  gl_FragColor=vec4(col,1.0);
 }`;
-const $=id=>document.getElementById(id),cv=$("gl"),oc=$("ov"),st=$("st"),cap=$("cap"),dots=$("dots"),pl=$("pl"),nt=$("nt"),X=oc.getContext("2d");
+const $=id=>document.getElementById(id),cv=$("gl"),oc=$("ov"),st=$("st"),cap=$("cap"),pp=$("pp"),rp=$("rp"),sl=$("sl"),X=oc.getContext("2d");
 let gl=null,U={};
 try{gl=cv.getContext("webgl",{antialias:false});
  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
@@ -139,9 +123,9 @@ try{gl=cv.getContext("webgl",{antialias:false});
 }catch(e){gl=null;console.error(e);$("er").style.display="grid"}
 function size(){const w=st.clientWidth,h=st.clientHeight;cv.width=Math.max(2,w*.62|0);cv.height=Math.max(2,h*.62|0);oc.width=w*1.5|0;oc.height=h*1.5|0;if(gl)gl.viewport(0,0,cv.width,cv.height)}
 addEventListener("resize",size);size();
-let i=0,ended=false,playing=false,voice=true,timer=0,tok=0,hv=null,T=0,sT=0,pan=0,rate=1.2,m=0;
+let i=0,playing=true,T=0,sT=0,pan=0,rate=1.2,m=0,pos=0;
 const cur={e:52,p:.95,y:.2,c:.15},tg={e:52,p:.95,y:.2,c:.15};
-function ov(t){const w=oc.width,h=oc.height,k=w/360,cx=w/2,cy=h*.47;X.clearRect(0,0,w,h);if(!m)return;
+function ov(t){const w=oc.width,h=oc.height,k=Math.min(w/360,h/520)*1.0,cx=w/2,cy=h*.47;X.clearRect(0,0,w,h);if(!m)return;
  X.fillStyle="rgba(5,10,24,.86)";X.fillRect(0,0,w,h);X.lineCap="round";X.font=(13*k)+"px system-ui,sans-serif";X.textAlign="center";
  if(m==1){const a=Math.min(1,t*.7);
   X.strokeStyle="#fff";X.lineWidth=5*k;X.beginPath();X.moveTo(0,cy);X.lineTo(cx-20*k,cy);X.stroke();
@@ -163,25 +147,19 @@ function frame(now){const dt=Math.min(.05,(now-last)/1e3);last=now;T+=dt;
  cur.e+=(tg.e-cur.e)*ke;cur.p+=(tg.p-cur.p)*k;cur.c+=(tg.c-cur.c)*k;
  if(pan)cur.y+=pan*dt;else cur.y+=(tg.y-cur.y)*k;
  if(gl){gl.uniform2f(U.uR,cv.width,cv.height);gl.uniform1f(U.uT,T);gl.uniform1f(U.uE,cur.e*Math.PI/180);gl.uniform1f(U.uP,cur.p);gl.uniform1f(U.uY,cur.y);gl.uniform1f(U.uC,cur.c);gl.drawArrays(gl.TRIANGLES,0,3)}
+ if(playing){pos=Math.min(TOT,pos+dt);if(pos>=TOT)playing=false;const n=sceneAt(pos);if(n!=i){i=n;draw()}sl.value=pos;upd()}
  ov(T-sT);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-S.forEach((_,n)=>{const b=document.createElement("button");b.setAttribute("aria-label","Scene "+(n+1));b.onclick=()=>show(n);dots.appendChild(b)});
-function pick(){const v=speechSynthesis.getVoices();hv=v.find(x=>/^en[-_](US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;nt.textContent=hv?"":"No English voice found, captions only."}
-if(window.speechSynthesis){speechSynthesis.onvoiceschanged=pick;pick()}else nt.textContent="Voice is not supported here, captions only.";
-function draw(){const s=S[i];cap.textContent=s.t;[...dots.children].forEach((b,n)=>b.classList.toggle("on",n==i));
+const D=S.map(x=>Math.max(5,x.t.length*.075)),TOT=D.reduce((a,b)=>a+b,0),ST=D.map((_,n)=>D.slice(0,n).reduce((a,b)=>a+b,0));   // seconds per scene, from the caption length
+sl.max=TOT;
+function sceneAt(p){let n=0;while(n<S.length-1&&p>=ST[n+1])n++;return n}
+function draw(){const s=S[i];cap.textContent=s.t;
  if(s.e!==undefined){tg.e=s.e;tg.p=s.p;tg.y=s.y;tg.c=s.c}
  rate=s.r||1.2;pan=s.pan||0;m=s.o||0;sT=T}
-function say(){clearTimeout(timer);const s=S[i],me=++tok;
- if(voice&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(s.t);u.lang="en-US";if(hv)u.voice=hv;u.rate=.95;u.onend=()=>{if(me==tok&&playing)timer=setTimeout(next,600)};u.onerror=u.onend;speechSynthesis.speak(u)}
- else timer=setTimeout(()=>{if(me==tok&&playing)next()},Math.max(5000,s.t.length*75))}
-function stop(){tok++;clearTimeout(timer);if(window.speechSynthesis)speechSynthesis.cancel()}
-function show(n){stop();i=n;draw();if(playing)say()}
-function next(){if(i<S.length-1)show(i+1);else{playing=false;ended=true;stop();ui()}}
-function ui(){$("pi").innerHTML=playing?'<path d="M8 5v14M16 5v14"/>':'<path d="M8 5l11 7-11 7z"/>';pl.setAttribute("aria-label",playing?"Pause":"Play")}
-pl.onclick=()=>{if(playing){playing=false;stop()}else{playing=true;if(ended){i=0;ended=false}draw();say()}ui()};
-$("nx").onclick=()=>{if(i<S.length-1)show(i+1)};
-$("pv").onclick=()=>{if(i>0)show(i-1)};
-$("vo").onclick=function(){voice=!voice;this.classList.toggle("off",!voice);if(playing)show(i)};
+function upd(){pp.textContent=playing?"Pause":"Play"}
+pp.onclick=()=>{if(pos>=TOT){pos=0;i=0;draw()}playing=!playing;upd()};
+rp.onclick=()=>{pos=0;i=0;draw();playing=true;upd()};
+sl.oninput=()=>{pos=+sl.value;const n=sceneAt(pos);if(n!=i){i=n;draw()}};
 draw();
 </script>
 </body>

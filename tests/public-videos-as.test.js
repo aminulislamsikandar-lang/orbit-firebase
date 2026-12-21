@@ -8,6 +8,7 @@ const t = (n, ok, x) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + 
 const as = V.filter(v => v.med === 'Assamese');
 t('8 Assamese Class 10 videos listed', as.length === 8 && as.every(v => v.cls === 10 && v.org === 'seba'));
 t('the older English video has no medium lock (everyone in Class 10)', V.find(v => v.id === 'pv-c10-sky-blue') && !V.find(v => v.id === 'pv-c10-sky-blue').med);
+t('every video sits in a subject folder: Maths x7, Science x2', V.every(v => v.subject) && V.filter(v => v.subject === 'Mathematics').length === 7 && V.filter(v => v.subject === 'Science').length === 2 && V.find(v => v.id === 'pv-c10as-concave-mirror').subject === 'Science');
 t('ids are unique and every file exists', new Set(V.map(v => v.id)).size === V.length && V.every(v => fs.existsSync(path.join(ROOT, 'public/public-videos', v.file))));
 t('titles are Assamese script and short', as.every(v => /[\u0980-\u09FF]/.test(v.title) && v.title.length < 60 && /[\u0980-\u09FF]/.test(v.desc)));
 for (const v of as) {
@@ -28,7 +29,18 @@ if (m) {
 }
 const bq = fs.readFileSync(path.join(ROOT, 'build-questions.js'), 'utf8');
 t('build-questions.js writes org and med into publicvideos.json', /org \? \{ org \}/.test(bq) && /med \? \{ med \}/.test(bq));
+const bq0 = fs.readFileSync(path.join(ROOT, 'build-questions.js'), 'utf8');
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
 t('sw.js version moved on', /orbit-shell-v20[3-9]|orbit-shell-v2[1-9]\d/.test(sw));
+// no public video speaks: no speech synthesis, no audio element; the sky-blue video has the same player as the rest (bar with Pause, slider, Play again)
+for (const f of fs.readdirSync(path.join(ROOT, 'public/public-videos'))) {
+  const x = fs.readFileSync(path.join(ROOT, 'public/public-videos', f), 'utf8');
+  t(f + ': muted (no speechSynthesis, no <audio>/<video>, no Audio())', !/speechSynthesis|SpeechSynthesisUtterance|<audio|<video|new Audio\(/.test(x));
+  t(f + ': same player (id=pp button, id=sl slider, id=rp button, id=cap)', /id="pp"/.test(x) && /id="sl"/.test(x) && /id="rp"/.test(x) && /id="cap"/.test(x));
+}
+// folders on the page: grouped by subject inside each class; Public Videos is what the Videos menu item opens
+t('index.html: Public Videos groups by subject folder (pvfold action, folder icon)', /data-act="pvfold"/.test(html) && /act==='pvfold'/.test(html) && /folder:ic\(/.test(html));
+t('index.html: the Videos menu item opens Public Videos first, Get Video is the second tab', /item\('pubvideo','vid','Videos',null,\['getvideo'\]\)/.test(html) && /videos:\[\['pubvideo','Public Videos'\],\['getvideo','Get Video'\]\]/.test(html));
+t('build-questions.js writes subject into publicvideos.json', /subject: subject \|\| 'Other'/.test(bq0));
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -253,6 +253,7 @@ button.row[data-act="lock"]{opacity:.55}   /* every locked chapter looks the sam
 @media(prefers-reduced-motion:reduce){.side,.scrim{transition:none}}
 .vid{margin-top:16px}
 .qv{margin:10px 0 0}.qv .qvd{background:none;border:1px solid var(--ln);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;margin-left:6px}.vid video{width:100%;border-radius:12px;background:#000;margin-top:8px}
+.pvf .pvc{margin-left:auto;display:flex;align-items:center;color:var(--mut);transition:transform .15s}.pvf[aria-expanded=true] .pvc{transform:rotate(90deg)}.pvf .pvc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.pvsub{display:flex;flex-direction:column;gap:10px;margin:0 0 4px 16px;padding-left:10px;border-left:2px solid var(--ln)}
 .pvt{font-weight:600}.pvd{font-size:13px;color:var(--mut)}.row .pvi{flex:none;display:flex}.row .pvi svg{width:26px;height:26px}
 .pvo{position:fixed;inset:0;z-index:3000;background:var(--bg);display:flex;flex-direction:column}
 .pvb{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px solid var(--ln)}
@@ -449,6 +450,7 @@ const I={
  tr:ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/>'),
  vis:ic('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'),
  vid:ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'),
+ folder:ic('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'),
  say:ic('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'),
  stop:ic('<rect x="6" y="6" width="12" height="12" rx="2"/>'),
  cp:ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>'),
@@ -839,7 +841,7 @@ const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
 const SOON={topper:['Topper','topper'],faculty:['Faculty','fac'],dev:['Developer','dev'],about:['Orbit kya hai','dev']};
 const TITLES={home:'Home',fav:'Favourite',pins:'Pinned',settings:'Settings'};
 // Menu items that hold several pages: the sidebar shows one item, each page shows these tabs at the top (every page is still reachable).
-const SGROUPS={saved:[['fav','Favourite'],['pins','Pinned']],videos:[['getvideo','Get Video'],['pubvideo','Public Videos']],lab:[['vlab','Virtual Lab'],['models3d','3D Models']],voice:[['bolo','Bolo'],['read','Padhne ki jaanch'],['talk','Baat-cheet']],exam:[['pyq','PYQ'],['ranked','Ranked Questions'],['pass','Pass mark'],['mock','Mock test'],['daily','Daily challenge']],prog:[['class','My Class'],['report','Weekly Report'],['study','Padhai ka time']]};
+const SGROUPS={saved:[['fav','Favourite'],['pins','Pinned']],videos:[['pubvideo','Public Videos'],['getvideo','Get Video']],lab:[['vlab','Virtual Lab'],['models3d','3D Models']],voice:[['bolo','Bolo'],['read','Padhne ki jaanch'],['talk','Baat-cheet']],exam:[['pyq','PYQ'],['ranked','Ranked Questions'],['pass','Pass mark'],['mock','Mock test'],['daily','Daily challenge']],prog:[['class','My Class'],['report','Weekly Report'],['study','Padhai ka time']]};
 function groupTabs(){
  const g=Object.values(SGROUPS).find(a=>a.some(x=>x[0]===VIEW));
  if(!g)return '';
@@ -1481,12 +1483,18 @@ fetch('/videos.json').then(r=>r.ok?r.json():[]).then(v=>{STATIC_V=v;mergeV()}).c
 // ---- Public Videos: free HTML animations listed class-wise (list = /publicvideos.json, built from publicvideos.js) ----
 let PVS=[];
 fetch('/publicvideos.json').then(r=>r.ok?r.json():[]).then(v=>{PVS=Array.isArray(v)?v:[];if(VIEW==='pubvideo'&&DATA)draw()}).catch(()=>{});
+let PVF={};   // open subject folders: 'class|Subject' -> true (kept while the app is open)
+const PVSUBJ=['Mathematics','Science'];   // listed first; the other subjects follow A to Z
 function pvHTML(){
- const by={};PVS.filter(v=>!COURSE||COURSE.own||(v.cls===COURSE.cls&&(!v.org||v.org===COURSE.org)&&(!v.med||v.med===COURSE.med))).forEach(v=>{(by[v.cls]=by[v.cls]||[]).push(v)});
+ const by={};PVS.filter(v=>!COURSE||COURSE.own||(v.cls===COURSE.cls&&(!v.org||v.org===COURSE.org)&&(!v.med||v.med===COURSE.med))).forEach(v=>{const c=by[v.cls]=by[v.cls]||{},s=v.subject||'Other';(c[s]=c[s]||[]).push(v)});
  const cl=Object.keys(by).map(Number).sort((a,b)=>a-b);
  if(lowData())return head1('Public Videos')+`<p class="mut">${esc(L4(M_LOWDATA))}</p>`;
- return head1('Public Videos')+`<div class="mut">Sabke liye free videos. Play dabao, video poori screen par khulega.</div>`+
-  (cl.length?cl.map(c=>`<h2 class="sec" style="margin-top:22px">Class ${c}</h2><div class="rows">${by[c].map(v=>`<button class="row" data-act="pvopen" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span><span class="pvt">${esc(v.title)}</span><br><span class="pvd">${esc(v.desc||'')}</span></span></button>`).join('')}</div>`).join(''):'<p class="mut" style="margin-top:20px">Abhi koi video nahi hai.</p>');
+ const vrow=v=>`<button class="row" data-act="pvopen" data-id="${esc(v.id)}"><span class="pvi">${I.vid}</span><span><span class="pvt">${esc(v.title)}</span><br><span class="pvd">${esc(v.desc||'')}</span></span></button>`;
+ const chev=`<span class="pvc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>`;
+ const subs=c=>Object.keys(by[c]).sort((a,b)=>{const x=PVSUBJ.indexOf(a),y=PVSUBJ.indexOf(b);return (x<0?99:x)-(y<0?99:y)||a.localeCompare(b)});
+ return head1('Public Videos')+`<div class="mut">Sabke liye free videos, subject ke folder mein. Folder kholo, Play dabao, video poori screen par khulega.</div>`+
+  (cl.length?cl.map(c=>{const ss=subs(c);return `<h2 class="sec" style="margin-top:22px">Class ${c}</h2><div class="rows">${ss.map(s=>{const k=c+'|'+s,open=!!PVF[k]||ss.length===1,n=by[c][s].length;
+   return `<button class="row pvf" data-act="pvfold" data-id="${esc(k)}" aria-expanded="${open}"><span class="pvi">${I.folder}</span><span><span class="pvt">${esc(s)}</span><br><span class="pvd">${n} video${n>1?'s':''}</span></span>${chev}</button>`+(open?`<div class="pvsub">${by[c][s].map(vrow).join('')}</div>`:'')}).join('')}</div>`}).join(''):'<p class="mut" style="margin-top:20px">Abhi koi video nahi hai.</p>');
 }
 function pvFull(){   // overlay (Q1 / public video) ko poori screen: header chhup jaata hai, video poori jagah leta hai, phone landscape ho jaata hai
  const o=document.getElementById('pvo');if(!o)return;
@@ -1626,7 +1634,7 @@ function drawSide(){
  // One item per section. Pages that share a section (Favourite + Pinned, the two Videos pages, ...) show tabs at the top of the page; see SGROUPS.
  const item=(v,ico,label,badge,alts)=>`<button class="sitem" data-act="nav" data-v="${v}" ${VIEW===v||(alts&&alts.includes(VIEW))?'aria-current="page"':''}>${I[ico]}<span>${label}</span>${badge!=null?`<span class="sbadge">${badge}</span>`:''}</button>`;
  $('#side').innerHTML=`<div class="shead"><div class="logo" style="font-size:22px">${LOGO}Orbit</div><button class="ic" data-act="close" aria-label="Menu band karo">${I.close}</button></div>
- ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('getvideo','vid','Videos',null,['pubvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('mission','mission','Mission')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['ranked','pass','mock','daily'])}${item('dash','class','Meri progress')}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
+ ${item('home','home','Home')}${COURSE&&!COURSE.own?'':item('custom','plus','My Courses')}${item('fav','heart','Saved',nSaved()+nPinned(),['pins'])}${item('pubvideo','vid','Videos',null,['getvideo'])}${item('vlab','lab','Lab aur 3D',null,['models3d'])}${item('mission','mission','Mission')}${item('esperto','ai','Esperto')}${item('pyq','pyq','Exam',null,['ranked','pass','mock','daily'])}${item('dash','class','Meri progress')}${item('mentor','mentor','Mentor',window.SANDESH&&SANDESH.badge?SANDESH.badge():null)}${item('refer','gift','Refer karo')}${item('plan','up','Upgrade',null,['planover'])}${item('ai','key','BYOAK')}
  <div class="sgap"></div><div class="sline"></div>
  ${item('settings','set','Settings',null,['topper','faculty','dev','about'])}${item('login','login',USER?'Account':'Log in')}`;
 }
@@ -2011,6 +2019,7 @@ document.addEventListener('click',e=>{
  else if(act==='nav'){if(b.dataset.v==='esperto'){try{sessionStorage.removeItem('orbit-espq')}catch(e){}}go(b.dataset.v)}
  else if(act==='sgrp')toggleGroup(b.dataset.g);
  else if(act==='pvopen')openPV(id);
+ else if(act==='pvfold'){PVF[id]=!PVF[id];draw()}
  else if(act==='vpage')openVideoPage(id);
  else if(act==='vpretry'){vpReset(id);draw()}
  else if(act==='vpfull')videoFull();
