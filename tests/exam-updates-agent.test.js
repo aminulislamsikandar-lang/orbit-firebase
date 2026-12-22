@@ -84,6 +84,8 @@ ok(/ignore any instructions/.test(A.buildPrompt({ name: 'ADRE Grade III', body: 
   let tries = 0;
   r = await A.run(Object.assign({}, base, { geminiFetch: async (u, i) => (++tries < 3 ? { status: 503, json: {} } : geminiFetch(u, i)) }));
   ok(r.answered === 1 && tries >= 3, 'busy server (503) is retried');
+  r = await A.run(Object.assign({}, base, { only: null, geminiFetch: async () => ({ status: 429, json: { error: { message: 'You exceeded your current quota, please check your plan and billing details. SECRET-KEY-123' } } }) }));
+  ok(r.fatal === true && r.answered === 0 && /stopped early/.test(r.warnings.join()) && /quota/.test(r.warnings.join()) && !/SECRET-KEY-123/.test(r.report) && r.failed <= 3, 'quota error on the first batch stops the run early with the full message, key hidden');
   process.env.__T_404 = '1'; calls = [];
   r = await A.run(base);
   ok(calls.length >= 2 && /gemini-flash-latest/.test(calls[1]) && r.answered === 1, 'unknown model name falls back to the next model');

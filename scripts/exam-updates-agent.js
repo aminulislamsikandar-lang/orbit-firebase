@@ -94,18 +94,19 @@ async function fetchPage(url) {
   } finally { clearTimeout(t); }
 }
 
-// One question to Gemini, with retries for busy/limit errors and a fallback to the next model name if one is unknown.
+// One question to Gemini. A busy / over-limit answer (429, 5xx) is tried twice per model name, then the next model name is tried; an unknown
+// model (404) or a model that rejects the request (400) goes straight to the next name. A bad key / no permission stops everything.
 async function askGemini(o, prompt) {
-  let lastErr = 'no model tried';
+  const errs = [];
   for (const model of o.models) {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
       let r;
       try {
         r = await o.geminiFetch(API + encodeURIComponent(model) + ':generateContent', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': o.key },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0 } })
         });
-      } catch (e) { lastErr = model + ': ' + (e.name === 'AbortError' ? 'timed out' : e.message); await o.sleep(o.retryMs * (attempt + 1)); continue; }
+      } catch (e) { errs.push(model + ': ' + (e.name === 'AbortError' ? 'timed out' : e.message)); if (attempt === 0) await o.sleep(o.retryMs); continue; }
       const j = r.json || {};
       if (r.status === 200) {
         const cand = (j.candidates || [])[0] || {};
@@ -113,14 +114,17 @@ async function askGemini(o, prompt) {
         const gm = cand.groundingMetadata || {};
         return { text, chunks: (gm.groundingChunks || []).map((c) => c.web).filter(Boolean), queries: gm.webSearchQueries || [], model };
       }
-      const msg = (j.error && j.error.message) ? String(j.error.message) : '';
-      lastErr = model + ': HTTP ' + r.status + (msg ? ' ' + msg.slice(0, 120) : '');
-      if (r.status === 404) break;                                        // unknown model name: try the next one
-      if (r.status === 400 || r.status === 401 || r.status === 403) { const e = new Error(lastErr.replace(o.key, '***')); e.fatal = true; throw e; }   // bad key / not allowed: do not hammer
-      await o.sleep(o.retryMs * (attempt + 1) * 2);                       // 429 / 5xx: wait and retry
+      const msg = String((j.error && j.error.message) || '').replace(/\s+/g, ' ').slice(0, 260);
+      const line = model + ': HTTP ' + r.status + (msg ? ' ' + msg : '');
+      if (r.status === 401 || r.status === 403 || (r.status === 400 && /api key|permission|not valid|billing/i.test(msg))) {
+        const e = new Error(line.split(o.key).join('***')); e.fatal = true; throw e;   // bad key / not allowed: do not hammer
+      }
+      errs.push(line);
+      if (r.status === 404 || r.status === 400) break;                    // unknown model / request not accepted for this model: next name
+      if (attempt === 0) await o.sleep(o.retryMs * 2);                    // 429 / 5xx: wait once, then try again
     }
   }
-  throw new Error(lastErr.replace(o.key, '***'));
+  throw new Error(errs.join(' | ').split(o.key).join('***'));
 }
 
 // Opens one lead from here. Returns { ok, why, dateOk, kind }.
@@ -179,6 +183,7 @@ async function run(opt) {
       catch (e) { replies[i + j] = { err: e }; o.log('failed ' + ex.slug); }
     }));
     if (replies.slice(i, i + par).some((r) => r && r.err && r.err.fatal)) res.fatal = true;
+    else if (i === 0 && replies.slice(0, par).filter(Boolean).every((r) => r.err)) { res.fatal = true; res.warnings.push('every request of the first batch failed, so the run stopped early instead of waiting for all exams (see the errors below: usually the API quota or the model name)'); }
     await o.sleep(o.delay);
   }
 
