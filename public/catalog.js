@@ -19,7 +19,7 @@
     halimon: { 3: [['c3-social-as', 'Social Science']], 7: [['c7-english'], ['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths'], ['c7-maths-as'], ['c7-science'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-english'], ['c8-social-as', 'Social Science']] },
     adarsha: { 3: [['c3-computer', 'Computer']] },
     adre: { 19: [['adre-gk', 'General Knowledge'], ['adre-maths', 'Mathematics'], ['adre-reasoning', 'Reasoning'], ['adre-english', 'English Language'], ['adre-as-gk', 'General Knowledge'], ['adre-as-maths', 'Mathematics'], ['adre-as-reasoning', 'Reasoning'], ['adre-as-english', 'English Language'], ['adre-bn-gk', 'General Knowledge'], ['adre-bn-maths', 'Mathematics'], ['adre-bn-reasoning', 'Reasoning'], ['adre-bn-english', 'English Language']] },
-    ssc: { 19: [['ssc-cgl-maths', 'Quantitative Aptitude'], ['ssc-cgl-reasoning', 'Reasoning']] },
+    ssc: { 19: [['ssc-cgl-maths', 'Quantitative Aptitude'], ['ssc-cgl-reasoning', 'Reasoning'], ['ssc-cgl-gk', 'General Awareness']] },
     ajb: { 7: [['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths-as'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-social-ajb', 'Social Science']] }
   };
   const mediums = ['Assamese', 'English'];

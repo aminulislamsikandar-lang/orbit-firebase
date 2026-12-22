@@ -1,0 +1,1202 @@
+[
+ {
+  "no": 1,
+  "title": "Ancient and Medieval History",
+  "items": [
+   {
+    "q": "Who founded the Maurya Empire?",
+    "o": [
+     "Ashoka",
+     "Chandragupta Maurya",
+     "Bindusara",
+     "Harshavardhana"
+    ],
+    "a": 1,
+    "e": "Chandragupta Maurya founded the empire around 321 BCE with the help of Chanakya (Kautilya).",
+    "l": "easy"
+   },
+   {
+    "q": "After which war did Emperor Ashoka give up violence and embrace Buddhism?",
+    "o": [
+     "Battle of Hydaspes",
+     "Battle of Plassey",
+     "Battle of Tarain",
+     "Kalinga War"
+    ],
+    "a": 3,
+    "e": "The bloodshed of the Kalinga War (about 261 BCE) changed Ashoka.",
+    "l": "easy"
+   },
+   {
+    "q": "The Harappan site Dholavira is located in which state?",
+    "o": [
+     "Gujarat",
+     "Punjab",
+     "Rajasthan",
+     "Haryana"
+    ],
+    "a": 0,
+    "e": "Dholavira is in the Kutch district of Gujarat.",
+    "l": "medium"
+   },
+   {
+    "q": "Which Gupta ruler is called the “Napoleon of India” by the historian V. A. Smith?",
+    "o": [
+     "Chandragupta I",
+     "Skandagupta",
+     "Samudragupta",
+     "Kumaragupta"
+    ],
+    "a": 2,
+    "e": "Samudragupta was a great conqueror, so Smith compared him to Napoleon.",
+    "l": "medium"
+   },
+   {
+    "q": "The ancient book “Arthashastra” was written by:",
+    "o": [
+     "Kalidasa",
+     "Panini",
+     "Banabhatta",
+     "Kautilya"
+    ],
+    "a": 3,
+    "e": "The Arthashastra, a treatise on statecraft, is attributed to Kautilya (Chanakya).",
+    "l": "easy"
+   },
+   {
+    "q": "The First Battle of Panipat (1526) was fought between Babur and:",
+    "o": [
+     "Hemu",
+     "Ibrahim Lodi",
+     "Rana Sanga",
+     "Sher Shah Suri"
+    ],
+    "a": 1,
+    "e": "Babur defeated Ibrahim Lodi at Panipat and laid the foundation of the Mughal Empire.",
+    "l": "easy"
+   },
+   {
+    "q": "The construction of the Qutub Minar was begun by:",
+    "o": [
+     "Iltutmish",
+     "Alauddin Khilji",
+     "Qutb-ud-din Aibak",
+     "Balban"
+    ],
+    "a": 2,
+    "e": "Aibak began it; Iltutmish completed it.",
+    "l": "medium"
+   },
+   {
+    "q": "The Red Fort in Delhi was built by the Mughal emperor:",
+    "o": [
+     "Shah Jahan",
+     "Jahangir",
+     "Akbar",
+     "Aurangzeb"
+    ],
+    "a": 0,
+    "e": "Shah Jahan built the Red Fort (Lal Qila) in the mid-17th century.",
+    "l": "easy"
+   },
+   {
+    "q": "Vasco da Gama reached the Indian port of Calicut in:",
+    "o": [
+     "1453",
+     "1498",
+     "1492",
+     "1526"
+    ],
+    "a": 1,
+    "e": "He arrived at Calicut in 1498 after sailing round the Cape of Good Hope.",
+    "l": "easy"
+   },
+   {
+    "q": "Which battle of 1757 laid the foundation of British rule in India?",
+    "o": [
+     "Battle of Buxar",
+     "Battle of Wandiwash",
+     "Battle of Panipat",
+     "Battle of Plassey"
+    ],
+    "a": 3,
+    "e": "Robert Clive defeated Siraj-ud-Daulah at Plassey in 1757.",
+    "l": "easy"
+   },
+   {
+    "q": "Who founded the Sikh religion?",
+    "o": [
+     "Guru Nanak",
+     "Guru Arjan",
+     "Guru Gobind Singh",
+     "Guru Tegh Bahadur"
+    ],
+    "a": 0,
+    "e": "Guru Nanak Dev is the founder and first Guru of Sikhism.",
+    "l": "easy"
+   },
+   {
+    "q": "The Brihadeeswara Temple at Thanjavur was built by the Chola king:",
+    "o": [
+     "Rajendra I",
+     "Vijayalaya",
+     "Rajaraja I",
+     "Kulottunga I"
+    ],
+    "a": 2,
+    "e": "Rajaraja I built it in the early 11th century.",
+    "l": "medium"
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "title": "Modern History and Freedom Struggle",
+  "items": [
+   {
+    "q": "The Indian National Congress was founded in 1885 with the help of:",
+    "o": [
+     "Lord Ripon",
+     "Dadabhai Naoroji",
+     "W. C. Banerjee",
+     "A. O. Hume"
+    ],
+    "a": 3,
+    "e": "Allan Octavian Hume helped found it; W. C. Banerjee was its first president.",
+    "l": "easy"
+   },
+   {
+    "q": "The Jallianwala Bagh massacre took place in:",
+    "o": [
+     "1915",
+     "1919",
+     "1922",
+     "1930"
+    ],
+    "a": 1,
+    "e": "General Dyer ordered the firing at Amritsar on 13 April 1919.",
+    "l": "easy"
+   },
+   {
+    "q": "Gandhiji’s Dandi March (Salt Satyagraha) began in:",
+    "o": [
+     "1919",
+     "1922",
+     "1930",
+     "1942"
+    ],
+    "a": 2,
+    "e": "It started on 12 March 1930 from Sabarmati Ashram.",
+    "l": "easy"
+   },
+   {
+    "q": "The Quit India Movement was launched in:",
+    "o": [
+     "1942",
+     "1940",
+     "1930",
+     "1946"
+    ],
+    "a": 0,
+    "e": "It began in August 1942 with the call “Do or Die”.",
+    "l": "easy"
+   },
+   {
+    "q": "“Swaraj is my birthright and I shall have it” was said by:",
+    "o": [
+     "Gopal Krishna Gokhale",
+     "Bal Gangadhar Tilak",
+     "Lala Lajpat Rai",
+     "Bipin Chandra Pal"
+    ],
+    "a": 1,
+    "e": "Tilak gave this slogan.",
+    "l": "easy"
+   },
+   {
+    "q": "Who was the first Governor-General of independent India?",
+    "o": [
+     "C. Rajagopalachari",
+     "Lord Linlithgow",
+     "Lord Wavell",
+     "Lord Mountbatten"
+    ],
+    "a": 3,
+    "e": "Lord Mountbatten held the post from August 1947; C. Rajagopalachari followed him in 1948.",
+    "l": "medium"
+   },
+   {
+    "q": "The Partition of Bengal in 1905 was carried out by:",
+    "o": [
+     "Lord Curzon",
+     "Lord Dalhousie",
+     "Lord Ripon",
+     "Lord Minto"
+    ],
+    "a": 0,
+    "e": "Lord Curzon was the Viceroy at that time.",
+    "l": "easy"
+   },
+   {
+    "q": "The Non-Cooperation Movement was withdrawn after the incident at:",
+    "o": [
+     "Bardoli",
+     "Kakori",
+     "Chauri Chaura",
+     "Champaran"
+    ],
+    "a": 2,
+    "e": "After violence at Chauri Chaura (1922), Gandhiji suspended the movement.",
+    "l": "medium"
+   },
+   {
+    "q": "Who revived the Indian National Army (Azad Hind Fauj) in 1943 and led it?",
+    "o": [
+     "Rash Behari Bose",
+     "Bhagat Singh",
+     "Mohan Singh",
+     "Subhas Chandra Bose"
+    ],
+    "a": 3,
+    "e": "Subhas Chandra Bose took over the INA leadership in Singapore in 1943.",
+    "l": "medium"
+   },
+   {
+    "q": "The Revolt of 1857 started at:",
+    "o": [
+     "Delhi",
+     "Meerut",
+     "Lucknow",
+     "Kanpur"
+    ],
+    "a": 1,
+    "e": "It began with the sepoys at Meerut on 10 May 1857.",
+    "l": "easy"
+   },
+   {
+    "q": "Who is known as the “Frontier Gandhi”?",
+    "o": [
+     "Sardar Patel",
+     "Maulana Azad",
+     "Khan Abdul Ghaffar Khan",
+     "Syed Ahmed Khan"
+    ],
+    "a": 2,
+    "e": "Khan Abdul Ghaffar Khan led the Khudai Khidmatgar movement.",
+    "l": "medium"
+   },
+   {
+    "q": "The Simon Commission was boycotted in India because:",
+    "o": [
+     "It had no Indian member",
+     "It raised taxes",
+     "It banned the Congress",
+     "It wanted to partition India"
+    ],
+    "a": 0,
+    "e": "All members were British, so Indians said it was an insult.",
+    "l": "medium"
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "title": "Indian Polity",
+  "items": [
+   {
+    "q": "The Constitution of India came into effect on:",
+    "o": [
+     "15 August 1947",
+     "26 January 1950",
+     "26 November 1949",
+     "2 October 1950"
+    ],
+    "a": 1,
+    "e": "It was adopted on 26 November 1949 and came into force on 26 January 1950.",
+    "l": "easy"
+   },
+   {
+    "q": "Who was the Chairman of the Drafting Committee of the Indian Constitution?",
+    "o": [
+     "Dr. Rajendra Prasad",
+     "Sardar Patel",
+     "Jawaharlal Nehru",
+     "Dr. B. R. Ambedkar"
+    ],
+    "a": 3,
+    "e": "Dr. B. R. Ambedkar chaired the Drafting Committee.",
+    "l": "easy"
+   },
+   {
+    "q": "The Fundamental Rights are given in which part of the Constitution?",
+    "o": [
+     "Part III",
+     "Part II",
+     "Part IV",
+     "Part V"
+    ],
+    "a": 0,
+    "e": "Part III (Articles 12 to 35) deals with Fundamental Rights.",
+    "l": "easy"
+   },
+   {
+    "q": "Article 21 of the Constitution protects:",
+    "o": [
+     "Right to equality",
+     "Freedom of speech",
+     "Right to life and personal liberty",
+     "Right to property"
+    ],
+    "a": 2,
+    "e": "Article 21: no person shall be deprived of life or personal liberty except by law.",
+    "l": "easy"
+   },
+   {
+    "q": "The minimum age to become the President of India is:",
+    "o": [
+     "25 years",
+     "30 years",
+     "40 years",
+     "35 years"
+    ],
+    "a": 3,
+    "e": "A candidate must be at least 35 years old.",
+    "l": "easy"
+   },
+   {
+    "q": "The term of the Lok Sabha is:",
+    "o": [
+     "4 years",
+     "5 years",
+     "6 years",
+     "7 years"
+    ],
+    "a": 1,
+    "e": "It is five years unless dissolved earlier.",
+    "l": "easy"
+   },
+   {
+    "q": "The Governor of a state is appointed by:",
+    "o": [
+     "The Chief Minister",
+     "The Prime Minister",
+     "The President",
+     "The Chief Justice"
+    ],
+    "a": 2,
+    "e": "The President appoints the Governor.",
+    "l": "easy"
+   },
+   {
+    "q": "How many Fundamental Duties are there in the Constitution at present?",
+    "o": [
+     "11",
+     "10",
+     "8",
+     "12"
+    ],
+    "a": 0,
+    "e": "There are 11 Fundamental Duties (the eleventh was added in 2002).",
+    "l": "medium"
+   },
+   {
+    "q": "The ex-officio Chairman of the Rajya Sabha is:",
+    "o": [
+     "The Speaker",
+     "The Vice-President",
+     "The President",
+     "The Prime Minister"
+    ],
+    "a": 1,
+    "e": "The Vice-President of India is the ex-officio Chairman.",
+    "l": "easy"
+   },
+   {
+    "q": "The Right to Education is provided by Article:",
+    "o": [
+     "19",
+     "32",
+     "23",
+     "21A"
+    ],
+    "a": 3,
+    "e": "Article 21A gives free and compulsory education to children aged 6 to 14.",
+    "l": "medium"
+   },
+   {
+    "q": "The words “Socialist” and “Secular” were added to the Preamble by the:",
+    "o": [
+     "42nd Amendment",
+     "24th Amendment",
+     "44th Amendment",
+     "52nd Amendment"
+    ],
+    "a": 0,
+    "e": "The 42nd Amendment (1976) added them.",
+    "l": "medium"
+   },
+   {
+    "q": "A Money Bill can be introduced only in the:",
+    "o": [
+     "Rajya Sabha",
+     "Either House",
+     "Lok Sabha",
+     "Joint sitting"
+    ],
+    "a": 2,
+    "e": "A Money Bill can be introduced only in the Lok Sabha.",
+    "l": "medium"
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "title": "Geography",
+  "items": [
+   {
+    "q": "The longest river of India (by length within India) is:",
+    "o": [
+     "Brahmaputra",
+     "Godavari",
+     "Yamuna",
+     "Ganga"
+    ],
+    "a": 3,
+    "e": "The Ganga is about 2,525 km long and is the longest river of India.",
+    "l": "medium"
+   },
+   {
+    "q": "The highest mountain peak in India is:",
+    "o": [
+     "Nanda Devi",
+     "Kangchenjunga",
+     "Mount Everest",
+     "Annapurna"
+    ],
+    "a": 1,
+    "e": "Kangchenjunga (8,586 m) is the highest peak in India.",
+    "l": "medium"
+   },
+   {
+    "q": "The largest state of India by area is:",
+    "o": [
+     "Madhya Pradesh",
+     "Maharashtra",
+     "Rajasthan",
+     "Uttar Pradesh"
+    ],
+    "a": 2,
+    "e": "Rajasthan has the largest area.",
+    "l": "easy"
+   },
+   {
+    "q": "The Tropic of Cancer passes through how many Indian states?",
+    "o": [
+     "8",
+     "7",
+     "6",
+     "9"
+    ],
+    "a": 0,
+    "e": "It passes through 8 states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.",
+    "l": "hard"
+   },
+   {
+    "q": "The capital of Assam is:",
+    "o": [
+     "Guwahati",
+     "Dispur",
+     "Jorhat",
+     "Silchar"
+    ],
+    "a": 1,
+    "e": "Dispur, in Guwahati, is the capital of Assam.",
+    "l": "easy"
+   },
+   {
+    "q": "The largest desert in India is:",
+    "o": [
+     "Sahara",
+     "Kutch",
+     "Gobi",
+     "Thar"
+    ],
+    "a": 3,
+    "e": "The Thar Desert is in Rajasthan.",
+    "l": "easy"
+   },
+   {
+    "q": "Chilika Lake, the largest coastal lagoon in India, is in:",
+    "o": [
+     "Odisha",
+     "Andhra Pradesh",
+     "Tamil Nadu",
+     "West Bengal"
+    ],
+    "a": 0,
+    "e": "It is in Odisha, along the Bay of Bengal.",
+    "l": "medium"
+   },
+   {
+    "q": "The planet closest to the Sun is:",
+    "o": [
+     "Venus",
+     "Earth",
+     "Mercury",
+     "Mars"
+    ],
+    "a": 2,
+    "e": "Mercury is the nearest planet to the Sun.",
+    "l": "easy"
+   },
+   {
+    "q": "The largest ocean in the world is the:",
+    "o": [
+     "Atlantic",
+     "Indian",
+     "Arctic",
+     "Pacific"
+    ],
+    "a": 3,
+    "e": "The Pacific Ocean is the largest and deepest.",
+    "l": "easy"
+   },
+   {
+    "q": "The Brahmaputra is known in Tibet as:",
+    "o": [
+     "Jamuna",
+     "Tsangpo",
+     "Siang",
+     "Padma"
+    ],
+    "a": 1,
+    "e": "In Tibet it is the Tsangpo; in Arunachal Pradesh it is the Siang; in Bangladesh it is the Jamuna.",
+    "l": "medium"
+   },
+   {
+    "q": "The smallest Indian state by area is:",
+    "o": [
+     "Sikkim",
+     "Tripura",
+     "Goa",
+     "Manipur"
+    ],
+    "a": 2,
+    "e": "Goa is the smallest by area.",
+    "l": "easy"
+   },
+   {
+    "q": "The Hirakud Dam is built on the river:",
+    "o": [
+     "Mahanadi",
+     "Godavari",
+     "Krishna",
+     "Narmada"
+    ],
+    "a": 0,
+    "e": "Hirakud, in Odisha, is on the Mahanadi.",
+    "l": "medium"
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "title": "Indian Economy",
+  "items": [
+   {
+    "q": "The headquarters of the Reserve Bank of India is in:",
+    "o": [
+     "New Delhi",
+     "Mumbai",
+     "Kolkata",
+     "Chennai"
+    ],
+    "a": 1,
+    "e": "The RBI is headquartered in Mumbai.",
+    "l": "easy"
+   },
+   {
+    "q": "The Reserve Bank of India was established in:",
+    "o": [
+     "1921",
+     "1949",
+     "1947",
+     "1935"
+    ],
+    "a": 3,
+    "e": "The RBI began working on 1 April 1935.",
+    "l": "medium"
+   },
+   {
+    "q": "The Goods and Services Tax (GST) was implemented from:",
+    "o": [
+     "1 July 2017",
+     "1 April 2016",
+     "1 April 2018",
+     "1 January 2019"
+    ],
+    "a": 0,
+    "e": "GST came into force on 1 July 2017.",
+    "l": "easy"
+   },
+   {
+    "q": "The Planning Commission was replaced by:",
+    "o": [
+     "Finance Commission",
+     "SEBI",
+     "NITI Aayog",
+     "Election Commission"
+    ],
+    "a": 2,
+    "e": "NITI Aayog replaced it on 1 January 2015.",
+    "l": "easy"
+   },
+   {
+    "q": "GDP stands for:",
+    "o": [
+     "Grand Domestic Product",
+     "General Domestic Production",
+     "Gross Development Plan",
+     "Gross Domestic Product"
+    ],
+    "a": 3,
+    "e": "GDP is the Gross Domestic Product.",
+    "l": "easy"
+   },
+   {
+    "q": "The Reserve Bank of India was nationalised in:",
+    "o": [
+     "1935",
+     "1949",
+     "1955",
+     "1969"
+    ],
+    "a": 1,
+    "e": "It was nationalised on 1 January 1949.",
+    "l": "medium"
+   },
+   {
+    "q": "The repo rate is the rate at which:",
+    "o": [
+     "Banks lend to the public",
+     "The RBI borrows from banks",
+     "The RBI lends to commercial banks",
+     "Banks lend to each other"
+    ],
+    "a": 2,
+    "e": "Repo is the rate at which the RBI lends short-term to banks against securities.",
+    "l": "medium"
+   },
+   {
+    "q": "Agriculture belongs to which sector of the economy?",
+    "o": [
+     "Primary",
+     "Secondary",
+     "Tertiary",
+     "Quaternary"
+    ],
+    "a": 0,
+    "e": "Agriculture, mining and fishing are primary-sector activities.",
+    "l": "easy"
+   },
+   {
+    "q": "The financial year in India runs from:",
+    "o": [
+     "1 January to 31 December",
+     "1 April to 31 March",
+     "1 July to 30 June",
+     "1 October to 30 September"
+    ],
+    "a": 1,
+    "e": "The financial year is 1 April to 31 March.",
+    "l": "easy"
+   },
+   {
+    "q": "Who is known as the father of the Green Revolution in India?",
+    "o": [
+     "Verghese Kurien",
+     "C. Subramaniam",
+     "Norman Borlaug",
+     "M. S. Swaminathan"
+    ],
+    "a": 3,
+    "e": "M. S. Swaminathan led the Green Revolution in India. (Borlaug is the father of the world Green Revolution.)",
+    "l": "medium"
+   },
+   {
+    "q": "India follows which type of economic system?",
+    "o": [
+     "Mixed",
+     "Socialist",
+     "Capitalist",
+     "Communist"
+    ],
+    "a": 0,
+    "e": "India has a mixed economy with both public and private sectors.",
+    "l": "easy"
+   },
+   {
+    "q": "The Union Budget is presented in Parliament by the:",
+    "o": [
+     "President",
+     "Governor of the RBI",
+     "Finance Minister",
+     "Prime Minister only"
+    ],
+    "a": 2,
+    "e": "The Union Finance Minister presents it in the Lok Sabha.",
+    "l": "easy"
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "title": "General Science: Physics",
+  "items": [
+   {
+    "q": "The SI unit of force is:",
+    "o": [
+     "Joule",
+     "Pascal",
+     "Watt",
+     "Newton"
+    ],
+    "a": 3,
+    "e": "Force is measured in newtons (N).",
+    "l": "easy"
+   },
+   {
+    "q": "The speed of light in a vacuum is about:",
+    "o": [
+     "3 × 10⁶ m/s",
+     "3 × 10⁸ m/s",
+     "3 × 10¹⁰ m/s",
+     "3 × 10⁵ m/s"
+    ],
+    "a": 1,
+    "e": "It is about 3 × 10⁸ metres per second.",
+    "l": "easy"
+   },
+   {
+    "q": "The law of gravitation was given by:",
+    "o": [
+     "Galileo",
+     "Einstein",
+     "Newton",
+     "Kepler"
+    ],
+    "a": 2,
+    "e": "Isaac Newton gave the universal law of gravitation.",
+    "l": "easy"
+   },
+   {
+    "q": "The SI unit of electric current is:",
+    "o": [
+     "Ampere",
+     "Volt",
+     "Ohm",
+     "Coulomb"
+    ],
+    "a": 0,
+    "e": "Current is measured in amperes (A).",
+    "l": "easy"
+   },
+   {
+    "q": "Sound travels fastest in:",
+    "o": [
+     "Air",
+     "Steel",
+     "Water",
+     "Vacuum"
+    ],
+    "a": 1,
+    "e": "Sound is fastest in solids such as steel; it cannot travel in a vacuum.",
+    "l": "easy"
+   },
+   {
+    "q": "Which lens is used to correct short-sightedness (myopia)?",
+    "o": [
+     "Convex",
+     "Bifocal",
+     "Cylindrical",
+     "Concave"
+    ],
+    "a": 3,
+    "e": "A concave lens spreads rays so the image falls on the retina.",
+    "l": "medium"
+   },
+   {
+    "q": "The SI unit of frequency is:",
+    "o": [
+     "Hertz",
+     "Decibel",
+     "Newton",
+     "Tesla"
+    ],
+    "a": 0,
+    "e": "Frequency is measured in hertz (Hz).",
+    "l": "easy"
+   },
+   {
+    "q": "Which colour of visible light has the longest wavelength?",
+    "o": [
+     "Violet",
+     "Green",
+     "Red",
+     "Yellow"
+    ],
+    "a": 2,
+    "e": "Red has the longest and violet the shortest wavelength.",
+    "l": "easy"
+   },
+   {
+    "q": "According to Ohm’s law, voltage is equal to:",
+    "o": [
+     "Current ÷ resistance",
+     "Current + resistance",
+     "Resistance ÷ current",
+     "Current × resistance"
+    ],
+    "a": 3,
+    "e": "V = I × R.",
+    "l": "easy"
+   },
+   {
+    "q": "A stretched spring stores:",
+    "o": [
+     "Heat energy",
+     "Potential energy",
+     "Sound energy",
+     "Nuclear energy"
+    ],
+    "a": 1,
+    "e": "Elastic potential energy is stored in a stretched spring.",
+    "l": "medium"
+   },
+   {
+    "q": "A generator converts:",
+    "o": [
+     "Electrical energy into mechanical energy",
+     "Chemical energy into heat",
+     "Mechanical energy into electrical energy",
+     "Light into sound"
+    ],
+    "a": 2,
+    "e": "A generator turns mechanical energy into electrical energy.",
+    "l": "easy"
+   },
+   {
+    "q": "The SI unit of power is:",
+    "o": [
+     "Watt",
+     "Joule",
+     "Newton",
+     "Pascal"
+    ],
+    "a": 0,
+    "e": "Power is measured in watts (W).",
+    "l": "easy"
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "title": "General Science: Chemistry and Biology",
+  "items": [
+   {
+    "q": "The chemical formula of water is:",
+    "o": [
+     "CO₂",
+     "H₂O",
+     "O₂",
+     "NaCl"
+    ],
+    "a": 1,
+    "e": "Water has two hydrogen atoms and one oxygen atom.",
+    "l": "easy"
+   },
+   {
+    "q": "The atomic number of carbon is:",
+    "o": [
+     "4",
+     "12",
+     "8",
+     "6"
+    ],
+    "a": 3,
+    "e": "Carbon has 6 protons.",
+    "l": "easy"
+   },
+   {
+    "q": "The most abundant gas in the Earth’s atmosphere is:",
+    "o": [
+     "Nitrogen",
+     "Oxygen",
+     "Carbon dioxide",
+     "Argon"
+    ],
+    "a": 0,
+    "e": "Nitrogen is about 78%.",
+    "l": "easy"
+   },
+   {
+    "q": "The chemical name of common salt is:",
+    "o": [
+     "Calcium chloride",
+     "Sodium carbonate",
+     "Sodium chloride",
+     "Potassium chloride"
+    ],
+    "a": 2,
+    "e": "Common salt is NaCl, sodium chloride.",
+    "l": "easy"
+   },
+   {
+    "q": "The pH of pure water at room temperature is:",
+    "o": [
+     "0",
+     "5",
+     "14",
+     "7"
+    ],
+    "a": 3,
+    "e": "Pure water is neutral, with pH 7.",
+    "l": "easy"
+   },
+   {
+    "q": "Which vitamin is made in the skin in sunlight?",
+    "o": [
+     "Vitamin A",
+     "Vitamin D",
+     "Vitamin C",
+     "Vitamin K"
+    ],
+    "a": 1,
+    "e": "Sunlight helps the skin make vitamin D.",
+    "l": "easy"
+   },
+   {
+    "q": "The “powerhouse of the cell” is the:",
+    "o": [
+     "Nucleus",
+     "Ribosome",
+     "Mitochondria",
+     "Golgi body"
+    ],
+    "a": 2,
+    "e": "Mitochondria release energy through respiration.",
+    "l": "easy"
+   },
+   {
+    "q": "Scurvy is caused by a deficiency of:",
+    "o": [
+     "Vitamin C",
+     "Vitamin B",
+     "Vitamin A",
+     "Vitamin D"
+    ],
+    "a": 0,
+    "e": "Lack of vitamin C causes scurvy.",
+    "l": "easy"
+   },
+   {
+    "q": "The universal blood donor group is:",
+    "o": [
+     "AB positive",
+     "O negative",
+     "A negative",
+     "B positive"
+    ],
+    "a": 1,
+    "e": "O negative red cells can be given to almost anyone.",
+    "l": "medium"
+   },
+   {
+    "q": "The number of bones in an adult human body is:",
+    "o": [
+     "196",
+     "226",
+     "216",
+     "206"
+    ],
+    "a": 3,
+    "e": "An adult has 206 bones.",
+    "l": "easy"
+   },
+   {
+    "q": "During photosynthesis, plants take in:",
+    "o": [
+     "Carbon dioxide",
+     "Nitrogen",
+     "Oxygen",
+     "Hydrogen"
+    ],
+    "a": 0,
+    "e": "Plants take in carbon dioxide and release oxygen.",
+    "l": "easy"
+   },
+   {
+    "q": "The hardest natural substance is:",
+    "o": [
+     "Iron",
+     "Quartz",
+     "Diamond",
+     "Granite"
+    ],
+    "a": 2,
+    "e": "Diamond is the hardest natural substance.",
+    "l": "easy"
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "title": "Static GK, Computers and Assam",
+  "items": [
+   {
+    "q": "The national animal of India is the:",
+    "o": [
+     "Lion",
+     "Leopard",
+     "Elephant",
+     "Tiger"
+    ],
+    "a": 3,
+    "e": "The Bengal tiger is the national animal.",
+    "l": "easy"
+   },
+   {
+    "q": "The national flower of India is the:",
+    "o": [
+     "Rose",
+     "Lotus",
+     "Marigold",
+     "Jasmine"
+    ],
+    "a": 1,
+    "e": "The lotus is the national flower.",
+    "l": "easy"
+   },
+   {
+    "q": "“Gitanjali” was written by:",
+    "o": [
+     "Premchand",
+     "Bankim Chandra Chatterjee",
+     "Rabindranath Tagore",
+     "Sarojini Naidu"
+    ],
+    "a": 2,
+    "e": "Rabindranath Tagore wrote it and won the Nobel Prize for literature in 1913.",
+    "l": "easy"
+   },
+   {
+    "q": "The first Prime Minister of India was:",
+    "o": [
+     "Jawaharlal Nehru",
+     "Sardar Patel",
+     "Lal Bahadur Shastri",
+     "Rajendra Prasad"
+    ],
+    "a": 0,
+    "e": "Jawaharlal Nehru took office on 15 August 1947.",
+    "l": "easy"
+   },
+   {
+    "q": "Kaziranga National Park in Assam is famous for the:",
+    "o": [
+     "Asiatic lion",
+     "One-horned rhinoceros",
+     "Snow leopard",
+     "Blackbuck"
+    ],
+    "a": 1,
+    "e": "Kaziranga has the largest population of the one-horned rhino.",
+    "l": "easy"
+   },
+   {
+    "q": "The capital of Japan is:",
+    "o": [
+     "Beijing",
+     "Seoul",
+     "Bangkok",
+     "Tokyo"
+    ],
+    "a": 3,
+    "e": "Tokyo is the capital of Japan.",
+    "l": "easy"
+   },
+   {
+    "q": "The Taj Mahal is located in:",
+    "o": [
+     "Agra",
+     "Delhi",
+     "Jaipur",
+     "Lucknow"
+    ],
+    "a": 0,
+    "e": "It is in Agra, Uttar Pradesh.",
+    "l": "easy"
+   },
+   {
+    "q": "Bihu is the main festival of:",
+    "o": [
+     "Kerala",
+     "Punjab",
+     "Assam",
+     "Gujarat"
+    ],
+    "a": 2,
+    "e": "Bihu is the famous festival of Assam.",
+    "l": "easy"
+   },
+   {
+    "q": "CPU stands for:",
+    "o": [
+     "Control Processing User",
+     "Central Program Unit",
+     "Computer Personal Unit",
+     "Central Processing Unit"
+    ],
+    "a": 3,
+    "e": "CPU is the Central Processing Unit, the brain of the computer.",
+    "l": "easy"
+   },
+   {
+    "q": "The largest planet of the Solar System is:",
+    "o": [
+     "Saturn",
+     "Jupiter",
+     "Neptune",
+     "Earth"
+    ],
+    "a": 1,
+    "e": "Jupiter is the largest planet.",
+    "l": "easy"
+   },
+   {
+    "q": "“Wings of Fire” is the autobiography of:",
+    "o": [
+     "Homi Bhabha",
+     "Vikram Sarabhai",
+     "A. P. J. Abdul Kalam",
+     "C. V. Raman"
+    ],
+    "a": 2,
+    "e": "A. P. J. Abdul Kalam wrote “Wings of Fire”.",
+    "l": "easy"
+   },
+   {
+    "q": "Majuli, the world’s largest river island, lies in the river:",
+    "o": [
+     "Brahmaputra",
+     "Ganga",
+     "Barak",
+     "Teesta"
+    ],
+    "a": 0,
+    "e": "Majuli is in the Brahmaputra in Assam.",
+    "l": "medium"
+   }
+  ]
+ }
+]

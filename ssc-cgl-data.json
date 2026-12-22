@@ -19,23 +19,23 @@
     "q": "If 35% of a number is 70, the number is:",
     "o": [
      "150",
-     "200",
+     "180",
      "250",
-     "180"
+     "200"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Number = 70 × 100/35 = 200.",
     "l": "easy"
    },
    {
     "q": "A price is raised by 25% and then reduced by 20%. The net change is:",
     "o": [
-     "5% increase",
      "No change",
+     "5% increase",
      "5% decrease",
      "10% decrease"
     ],
-    "a": 1,
+    "a": 0,
     "e": "1.25 × 0.80 = 1.00, so the final price equals the original price.",
     "l": "medium"
    },
@@ -43,11 +43,11 @@
     "q": "After a 12% rise, a salary becomes ₹33,600. The original salary was:",
     "o": [
      "₹28,000",
-     "₹30,000",
      "₹29,500",
+     "₹30,000",
      "₹31,000"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Original = 33,600 / 1.12 = ₹30,000.",
     "l": "medium"
    },
@@ -55,11 +55,11 @@
     "q": "8 is what percent of 40?",
     "o": [
      "15%",
-     "20%",
+     "16%",
      "25%",
-     "16%"
+     "20%"
     ],
-    "a": 1,
+    "a": 3,
     "e": "(8/40) × 100 = 20%.",
     "l": "easy"
    },
@@ -79,23 +79,23 @@
     "q": "A student scoring 40% fails by 20 marks. Scoring 50% he gets 40 marks more than the pass mark. The maximum marks are:",
     "o": [
      "500",
-     "600",
      "650",
+     "600",
      "700"
     ],
-    "a": 1,
+    "a": 2,
     "e": "0.4M + 20 = 0.5M − 40, so 0.1M = 60 and M = 600.",
     "l": "hard"
    },
    {
     "q": "If A is 25% more than B, then B is ____ less than A.",
     "o": [
-     "25%",
      "20%",
+     "25%",
      "15%",
      "30%"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Let B = 100, A = 125. B is less by 25/125 × 100 = 20%.",
     "l": "medium"
    },
@@ -103,11 +103,11 @@
     "q": "The side of a square is increased by 10%. Its area increases by:",
     "o": [
      "10%",
-     "20%",
      "21%",
+     "20%",
      "25%"
     ],
-    "a": 2,
+    "a": 1,
     "e": "1.1² = 1.21, so the area goes up by 21%.",
     "l": "easy"
    },
@@ -115,23 +115,23 @@
     "q": "In an election 60% of voters voted. The winner got 55% of the votes cast and won by 2,400 votes. The number of voters on the list is:",
     "o": [
      "36,000",
-     "40,000",
+     "48,000",
      "42,000",
-     "48,000"
+     "40,000"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Margin = 10% of votes cast = 2,400, so votes cast = 24,000. Voters = 24,000 / 0.6 = 40,000.",
     "l": "hard"
    },
    {
     "q": "The price of sugar rises by 20%. To keep the spending the same, consumption must fall by:",
     "o": [
-     "15%",
      "16 2/3%",
+     "15%",
      "20%",
      "25%"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Reduction = 20/120 × 100 = 16 2/3%.",
     "l": "medium"
    },
@@ -139,11 +139,11 @@
     "q": "If 30% of x = 45% of y, then x : y is:",
     "o": [
      "2 : 3",
-     "3 : 2",
      "4 : 3",
+     "3 : 2",
      "9 : 4"
     ],
-    "a": 1,
+    "a": 2,
     "e": "x/y = 45/30 = 3/2.",
     "l": "medium"
    }
@@ -157,11 +157,11 @@
     "q": "Divide ₹2,100 in the ratio 2 : 3 : 5. The largest share is:",
     "o": [
      "₹840",
-     "₹1,050",
+     "₹1,260",
      "₹630",
-     "₹1,260"
+     "₹1,050"
     ],
-    "a": 1,
+    "a": 3,
     "e": "5/10 × 2,100 = ₹1,050.",
     "l": "easy"
    },
@@ -181,23 +181,23 @@
     "q": "The average of the first 10 even natural numbers is:",
     "o": [
      "10",
-     "11",
      "12",
+     "11",
      "10.5"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Sum = 2 + 4 + … + 20 = 110. Average = 110/10 = 11.",
     "l": "easy"
    },
    {
     "q": "The average of 6 numbers is 18 and the average of 4 of them is 15. The average of the other two is:",
     "o": [
-     "21",
      "24",
+     "21",
      "27",
      "30"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Total 108 − 60 = 48, and 48/2 = 24.",
     "l": "medium"
    },
@@ -217,11 +217,11 @@
     "q": "The mean proportional between 9 and 16 is:",
     "o": [
      "11",
-     "12",
+     "13",
      "12.5",
-     "13"
+     "12"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Mean proportional = √(9 × 16) = √144 = 12.",
     "l": "easy"
    },
@@ -241,11 +241,11 @@
     "q": "The average age of 5 students is 14. When a new student joins, the average becomes 15. The new student’s age is:",
     "o": [
      "18",
-     "20",
      "22",
+     "20",
      "24"
     ],
-    "a": 1,
+    "a": 2,
     "e": "New total = 15 × 6 = 90. Old total = 70. Age = 20.",
     "l": "medium"
    },
@@ -253,11 +253,11 @@
     "q": "The ages of a father and son are in the ratio 7 : 3 and their sum is 60 years. The father’s age is:",
     "o": [
      "36",
-     "42",
+     "48",
      "45",
-     "48"
+     "42"
     ],
-    "a": 1,
+    "a": 3,
     "e": "One part = 60/10 = 6, so the father is 7 × 6 = 42 years.",
     "l": "easy"
    },
@@ -277,23 +277,23 @@
     "q": "A 40-litre mixture has milk and water in the ratio 3 : 2. The quantity of water is:",
     "o": [
      "12 L",
-     "16 L",
      "20 L",
+     "16 L",
      "24 L"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Water = 2/5 × 40 = 16 litres.",
     "l": "easy"
    },
    {
     "q": "If x/y = 5/7, the value of (x + y)/(y − x) is:",
     "o": [
-     "5",
      "6",
+     "5",
      "7",
      "12"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Take x = 5 and y = 7: (12)/(2) = 6.",
     "l": "medium"
    }
@@ -319,23 +319,23 @@
     "q": "An article is sold at a 10% loss for ₹540. Its cost price was:",
     "o": [
      "₹580",
-     "₹600",
+     "₹650",
      "₹594",
-     "₹650"
+     "₹600"
     ],
-    "a": 1,
+    "a": 3,
     "e": "CP = 540 / 0.9 = ₹600.",
     "l": "easy"
    },
    {
     "q": "An item is marked ₹1,000 and sold at a 15% discount. The selling price is:",
     "o": [
-     "₹800",
      "₹850",
+     "₹800",
      "₹880",
      "₹900"
     ],
-    "a": 1,
+    "a": 0,
     "e": "1,000 × 0.85 = ₹850.",
     "l": "easy"
    },
@@ -343,11 +343,11 @@
     "q": "Two successive discounts of 20% and 10% are equal to a single discount of:",
     "o": [
      "30%",
-     "28%",
      "25%",
+     "28%",
      "27%"
     ],
-    "a": 1,
+    "a": 2,
     "e": "0.8 × 0.9 = 0.72, so the discount is 28%.",
     "l": "medium"
    },
@@ -355,11 +355,11 @@
     "q": "An article sold for ₹480 gives a 20% profit. To earn a 30% profit it must be sold for:",
     "o": [
      "₹500",
-     "₹520",
+     "₹560",
      "₹540",
-     "₹560"
+     "₹520"
     ],
-    "a": 1,
+    "a": 3,
     "e": "CP = 480/1.2 = 400. 400 × 1.3 = ₹520.",
     "l": "medium"
    },
@@ -378,24 +378,24 @@
    {
     "q": "An article is marked 40% above its cost and sold after a 25% discount. The profit percent is:",
     "o": [
-     "5%",
-     "10%",
      "15%",
+     "10%",
+     "5%",
      "0%"
     ],
-    "a": 0,
+    "a": 2,
     "e": "1.4 × 0.75 = 1.05, so the profit is 5%.",
     "l": "medium"
    },
    {
     "q": "The cost price of 12 pens equals the selling price of 10 pens. The profit percent is:",
     "o": [
-     "16 2/3%",
      "20%",
+     "16 2/3%",
      "25%",
      "10%"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Selling price per pen = 12/10 = 1.2 times cost, so the profit is 20%.",
     "l": "medium"
    },
@@ -415,23 +415,23 @@
     "q": "A shopkeeper uses a 900 g weight instead of 1 kg but sells at cost price. His gain percent is:",
     "o": [
      "10%",
-     "11 1/9%",
+     "9%",
      "12%",
-     "9%"
+     "11 1/9%"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Gain = 100/900 × 100 = 11 1/9%.",
     "l": "hard"
    },
    {
     "q": "A sells to B at a 25% profit, and B sells to C at a 20% profit. C pays ₹1,800. What did A pay?",
     "o": [
-     "₹1,100",
      "₹1,200",
+     "₹1,100",
      "₹1,250",
      "₹1,350"
     ],
-    "a": 1,
+    "a": 0,
     "e": "A’s cost = 1,800 / (1.25 × 1.2) = 1,800/1.5 = ₹1,200.",
     "l": "medium"
    },
@@ -439,11 +439,11 @@
     "q": "The cost price of 15 articles equals the selling price of 20 articles. The loss percent is:",
     "o": [
      "20%",
-     "25%",
      "30%",
+     "25%",
      "33 1/3%"
     ],
-    "a": 1,
+    "a": 2,
     "e": "SP per article = 15/20 = 0.75 of CP, so the loss is 25%.",
     "l": "medium"
    }
@@ -457,11 +457,11 @@
     "q": "The simple interest on ₹6,000 at 5% per year for 4 years is:",
     "o": [
      "₹1,000",
-     "₹1,200",
+     "₹1,800",
      "₹1,500",
-     "₹1,800"
+     "₹1,200"
     ],
-    "a": 1,
+    "a": 3,
     "e": "SI = 6,000 × 5 × 4/100 = ₹1,200.",
     "l": "easy"
    },
@@ -481,23 +481,23 @@
     "q": "The compound interest on ₹10,000 at 10% per year for 2 years is:",
     "o": [
      "₹2,000",
-     "₹2,100",
      "₹2,200",
+     "₹2,100",
      "₹2,500"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Amount = 10,000 × 1.21 = 12,100, so CI = ₹2,100.",
     "l": "easy"
    },
    {
     "q": "At simple interest a sum doubles in 8 years. The rate per year is:",
     "o": [
-     "10%",
      "12.5%",
+     "10%",
      "15%",
      "8%"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Interest = principal in 8 years, so rate = 100/8 = 12.5%.",
     "l": "medium"
    },
@@ -517,23 +517,23 @@
     "q": "A sum of money amounts to ₹5,750 in 3 years at 5% simple interest. The sum is:",
     "o": [
      "₹4,800",
-     "₹5,000",
+     "₹5,250",
      "₹5,100",
-     "₹5,250"
+     "₹5,000"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Amount = P × 1.15, so P = 5,750/1.15 = ₹5,000.",
     "l": "medium"
    },
    {
     "q": "The amount on ₹8,000 at 5% compound interest for 2 years is:",
     "o": [
-     "₹8,800",
      "₹8,820",
+     "₹8,800",
      "₹8,840",
      "₹8,900"
     ],
-    "a": 1,
+    "a": 0,
     "e": "8,000 × 1.05 × 1.05 = ₹8,820.",
     "l": "easy"
    },
@@ -541,11 +541,11 @@
     "q": "At simple interest a sum becomes three times itself in 10 years. The rate per year is:",
     "o": [
      "15%",
-     "20%",
      "25%",
+     "20%",
      "30%"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Interest = 2 × principal in 10 years, so rate = 200/10 = 20%.",
     "l": "medium"
    },
@@ -553,11 +553,11 @@
     "q": "₹4,000 is invested for 1 year at 10% per year, compounded half-yearly. The amount is:",
     "o": [
      "₹4,400",
-     "₹4,410",
+     "₹4,440",
      "₹4,420",
-     "₹4,440"
+     "₹4,410"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Half-yearly rate 5%: 4,000 × 1.05² = ₹4,410.",
     "l": "medium"
    },
@@ -577,23 +577,23 @@
     "q": "The amount of ₹625 at 4% compound interest for 2 years is:",
     "o": [
      "₹670",
-     "₹676",
      "₹680",
+     "₹676",
      "₹650"
     ],
-    "a": 1,
+    "a": 2,
     "e": "625 × 1.04 × 1.04 = 676.",
     "l": "easy"
    },
    {
     "q": "The simple interest on a sum for 2 years at 10% per year is ₹600. The compound interest on the same sum is:",
     "o": [
-     "₹610",
      "₹630",
+     "₹610",
      "₹640",
      "₹660"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Principal = 3,000. CI = 3,000 × 0.21 = ₹630.",
     "l": "medium"
    }
@@ -619,23 +619,23 @@
     "q": "A and B together finish a job in 12 days. A alone takes 20 days. B alone takes:",
     "o": [
      "25 days",
-     "30 days",
+     "36 days",
      "32 days",
-     "36 days"
+     "30 days"
     ],
-    "a": 1,
+    "a": 3,
     "e": "1/12 − 1/20 = 1/30.",
     "l": "medium"
    },
    {
     "q": "6 men finish a job in 12 days. 4 men would finish it in:",
     "o": [
-     "16 days",
      "18 days",
+     "16 days",
      "20 days",
      "24 days"
     ],
-    "a": 1,
+    "a": 0,
     "e": "Man-days = 72. 72/4 = 18 days.",
     "l": "easy"
    },
@@ -643,11 +643,11 @@
     "q": "A pipe fills a tank in 12 hours and another empties it in 18 hours. If both are open, the tank fills in:",
     "o": [
      "30 hours",
-     "36 hours",
      "40 hours",
+     "36 hours",
      "48 hours"
     ],
-    "a": 1,
+    "a": 2,
     "e": "1/12 − 1/18 = 1/36.",
     "l": "medium"
    },
@@ -655,11 +655,11 @@
     "q": "A speed of 54 km/h in metres per second is:",
     "o": [
      "12 m/s",
-     "15 m/s",
+     "20 m/s",
      "18 m/s",
-     "20 m/s"
+     "15 m/s"
     ],
-    "a": 1,
+    "a": 3,
     "e": "54 × 5/18 = 15 m/s.",
     "l": "easy"
    },
@@ -679,11 +679,11 @@
     "q": "A man walking at 5 km/h reaches the office 10 minutes late. At 6 km/h he is 10 minutes early. The distance is:",
     "o": [
      "8 km",
-     "10 km",
      "12 km",
+     "10 km",
      "15 km"
     ],
-    "a": 1,
+    "a": 2,
     "e": "d/5 − d/6 = 20/60, so d/30 = 1/3 and d = 10 km.",
     "l": "hard"
    },
@@ -715,23 +715,23 @@
     "q": "Two trains 100 m and 150 m long run towards each other at 60 km/h and 40 km/h. They cross in:",
     "o": [
      "8 s",
-     "9 s",
+     "12 s",
      "10 s",
-     "12 s"
+     "9 s"
     ],
-    "a": 1,
+    "a": 3,
     "e": "Relative speed = 100 km/h = 250/9 m/s. Time = 250 ÷ (250/9) = 9 s.",
     "l": "hard"
    },
    {
     "q": "A is twice as efficient as B. Together they finish a job in 18 days. A alone takes:",
     "o": [
-     "24 days",
      "27 days",
+     "24 days",
      "30 days",
      "36 days"
     ],
-    "a": 1,
+    "a": 0,
     "e": "B’s rate x, A’s 2x, 3x = 1/18 so x = 1/54. A’s rate = 1/27.",
     "l": "medium"
    },
@@ -739,11 +739,11 @@
     "q": "A car goes at 45 km/h for 2 hours and then at 60 km/h for 3 hours. Its average speed is:",
     "o": [
      "52 km/h",
-     "54 km/h",
      "52.5 km/h",
+     "54 km/h",
      "55 km/h"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Distance = 90 + 180 = 270 km in 5 hours = 54 km/h.",
     "l": "medium"
    }
@@ -756,12 +756,12 @@
    {
     "q": "If a + b = 7 and ab = 12, then a² + b² is:",
     "o": [
-     "25",
+     "37",
      "26",
      "24",
-     "37"
+     "25"
     ],
-    "a": 0,
+    "a": 3,
     "e": "a² + b² = (a + b)² − 2ab = 49 − 24 = 25.",
     "l": "easy"
    },
@@ -781,23 +781,23 @@
     "q": "The solution of 3x − 7 = 11 is:",
     "o": [
      "5",
-     "6",
      "7",
+     "6",
      "8"
     ],
-    "a": 1,
+    "a": 2,
     "e": "3x = 18, x = 6.",
     "l": "easy"
    },
    {
     "q": "If a − b = 2 and ab = 15, then a² + b² is:",
     "o": [
-     "30",
      "34",
+     "30",
      "36",
      "19"
     ],
-    "a": 1,
+    "a": 0,
     "e": "a² + b² = (a − b)² + 2ab = 4 + 30 = 34.",
     "l": "easy"
    },
@@ -817,23 +817,23 @@
     "q": "If x = 3 and y = 2, then x² + xy + y² is:",
     "o": [
      "17",
-     "19",
+     "25",
      "21",
-     "25"
+     "19"
     ],
-    "a": 1,
+    "a": 3,
     "e": "9 + 6 + 4 = 19.",
     "l": "easy"
    },
    {
     "q": "The larger root of x² − 5x + 6 = 0 is:",
     "o": [
-     "2",
      "3",
+     "2",
      "5",
      "6"
     ],
-    "a": 1,
+    "a": 0,
     "e": "x² − 5x + 6 = (x − 2)(x − 3), so the roots are 2 and 3.",
     "l": "easy"
    },
@@ -841,23 +841,23 @@
     "q": "If 2x + 3y = 12 and x − y = 1, then x + y is:",
     "o": [
      "4",
-     "5",
      "6",
+     "5",
      "7"
     ],
-    "a": 1,
+    "a": 2,
     "e": "x = y + 1 gives 5y + 2 = 12, so y = 2 and x = 3. Sum = 5.",
     "l": "medium"
    },
    {
     "q": "If a + b = 5 and ab = 6, then a³ + b³ is:",
     "o": [
-     "35",
+     "30",
      "65",
      "25",
-     "30"
+     "35"
     ],
-    "a": 0,
+    "a": 3,
     "e": "a³ + b³ = (a + b)³ − 3ab(a + b) = 125 − 90 = 35.",
     "l": "medium"
    },
@@ -920,10 +920,10 @@
     "o": [
      "45°",
      "60°",
-     "90°",
-     "180°"
+     "180°",
+     "90°"
     ],
-    "a": 2,
+    "a": 3,
     "e": "The angle subtended by a diameter on the circle is a right angle.",
     "l": "easy"
    },
@@ -943,11 +943,11 @@
     "q": "The area of a circle of radius 7 cm (π = 22/7) is:",
     "o": [
      "144 cm²",
-     "154 cm²",
      "308 cm²",
+     "154 cm²",
      "44 cm²"
     ],
-    "a": 1,
+    "a": 2,
     "e": "22/7 × 7 × 7 = 154.",
     "l": "easy"
    },
@@ -955,23 +955,23 @@
     "q": "The circumference of a circle of radius 14 cm (π = 22/7) is:",
     "o": [
      "44 cm",
-     "88 cm",
+     "154 cm",
      "176 cm",
-     "154 cm"
+     "88 cm"
     ],
-    "a": 1,
+    "a": 3,
     "e": "2 × 22/7 × 14 = 88.",
     "l": "easy"
    },
    {
     "q": "The diagonal of a rectangle 12 cm long and 5 cm wide is:",
     "o": [
-     "13 cm",
      "15 cm",
+     "13 cm",
      "17 cm",
      "11 cm"
     ],
-    "a": 0,
+    "a": 1,
     "e": "√(144 + 25) = √169 = 13.",
     "l": "easy"
    },
@@ -979,23 +979,23 @@
     "q": "The volume of a cylinder with radius 7 cm and height 10 cm (π = 22/7) is:",
     "o": [
      "1,440 cm³",
-     "1,540 cm³",
      "3,080 cm³",
+     "1,540 cm³",
      "770 cm³"
     ],
-    "a": 1,
+    "a": 2,
     "e": "22/7 × 49 × 10 = 1,540.",
     "l": "medium"
    },
    {
     "q": "The total surface area of a cube of edge 5 cm is:",
     "o": [
-     "125 cm²",
      "150 cm²",
+     "125 cm²",
      "100 cm²",
      "75 cm²"
     ],
-    "a": 1,
+    "a": 0,
     "e": "6 × 5² = 150.",
     "l": "easy"
    },
@@ -1015,23 +1015,23 @@
     "q": "The centroid of a triangle divides each median in the ratio:",
     "o": [
      "1 : 1",
-     "2 : 1",
+     "3 : 2",
      "3 : 1",
-     "3 : 2"
+     "2 : 1"
     ],
-    "a": 1,
+    "a": 3,
     "e": "The centroid is 2/3 of the way along the median from the vertex.",
     "l": "easy"
    },
    {
     "q": "The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:",
     "o": [
-     "60°",
-     "70°",
      "80°",
+     "70°",
+     "60°",
      "90°"
     ],
-    "a": 2,
+    "a": 0,
     "e": "One part = 180/9 = 20°. Largest = 4 × 20° = 80°.",
     "l": "easy"
    },
@@ -1039,11 +1039,11 @@
     "q": "The curved surface area of a cone with radius 3 cm and height 4 cm is:",
     "o": [
      "12π cm²",
-     "15π cm²",
      "20π cm²",
+     "15π cm²",
      "24π cm²"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Slant height = 5. CSA = π × r × l = π × 3 × 5 = 15π.",
     "l": "medium"
    }
@@ -1056,12 +1056,12 @@
    {
     "q": "The value of sin 30° is:",
     "o": [
-     "1/2",
+     "1/√2",
      "√3/2",
      "1",
-     "1/√2"
+     "1/2"
     ],
-    "a": 0,
+    "a": 3,
     "e": "This is a standard value: sin 30° = 1/2.",
     "l": "easy"
    },
@@ -1081,23 +1081,23 @@
     "q": "The value of sin²θ + cos²θ is:",
     "o": [
      "0",
-     "1",
      "2",
+     "1",
      "tan θ"
     ],
-    "a": 1,
+    "a": 2,
     "e": "It is the basic identity: sin²θ + cos²θ = 1.",
     "l": "easy"
    },
    {
     "q": "The value of sin 60° cos 30° + cos 60° sin 30° is:",
     "o": [
-     "1/2",
-     "3/4",
      "1",
+     "3/4",
+     "1/2",
      "√3/2"
     ],
-    "a": 2,
+    "a": 0,
     "e": "(√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1 (this is sin 90°).",
     "l": "medium"
    },
@@ -1117,11 +1117,11 @@
     "q": "From a point 30 m from the foot of a tower, the angle of elevation of its top is 45°. The height of the tower is:",
     "o": [
      "15 m",
-     "30 m",
+     "60 m",
      "30√3 m",
-     "60 m"
+     "30 m"
     ],
-    "a": 1,
+    "a": 3,
     "e": "tan 45° = height/30 = 1, so the height is 30 m.",
     "l": "easy"
    },
@@ -1141,11 +1141,11 @@
     "q": "The value of sec²θ − tan²θ is:",
     "o": [
      "0",
-     "1",
      "−1",
+     "1",
      "sec θ"
     ],
-    "a": 1,
+    "a": 2,
     "e": "It is a standard identity: sec²θ − tan²θ = 1.",
     "l": "easy"
    },
@@ -1153,23 +1153,23 @@
     "q": "60 degrees in radians is:",
     "o": [
      "π/6",
-     "π/3",
+     "2π/3",
      "π/2",
-     "2π/3"
+     "π/3"
     ],
-    "a": 1,
+    "a": 3,
     "e": "60 × π/180 = π/3.",
     "l": "easy"
    },
    {
     "q": "cos(90° − θ) is equal to:",
     "o": [
-     "sin θ",
      "cos θ",
+     "sin θ",
      "tan θ",
      "−sin θ"
     ],
-    "a": 0,
+    "a": 1,
     "e": "For complementary angles, cos(90° − θ) = sin θ.",
     "l": "easy"
    },
@@ -1188,12 +1188,12 @@
    {
     "q": "In a pie chart a sector represents 20% of the total. The angle of that sector at the centre is:",
     "o": [
-     "60°",
      "72°",
+     "60°",
      "80°",
      "90°"
     ],
-    "a": 1,
+    "a": 0,
     "e": "20% of 360° = 72°.",
     "l": "easy"
    }

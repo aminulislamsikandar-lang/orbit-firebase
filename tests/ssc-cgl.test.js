@@ -7,7 +7,7 @@ const CAT = require('../public/catalog.js');
 const win = {}; new Function('window', read('public/adre-bank.js'))(win); new Function('window', read('public/ssc-bank.js'))(win);
 assert(win.ADRE_BANK['adre-maths|2'], 'adre bank must survive the ssc bank');
 let n = 0;
-[['ssc-cgl-maths', 'maths', 'M'], ['ssc-cgl-reasoning', 'reasoning', 'R']].forEach(([id, base, badge]) => {
+[['ssc-cgl-maths', 'maths', 'M'], ['ssc-cgl-reasoning', 'reasoning', 'R'], ['ssc-cgl-gk', 'gk', 'G']].forEach(([id, base, badge]) => {
   const c = courses.find(x => x.id === id);
   assert(c && c.class === 19 && c.exam === 'SSC CGL' && c.base === base && c.badge === badge && c.medium === 'English', id + ' missing or wrong');
   assert.strictEqual(c.chapters.length, 8, id);
@@ -20,9 +20,12 @@ let n = 0;
   });
   assert(CAT.idsFor({ org: 'ssc', cls: 19, med: 'English' }, courses).includes(id), id + ' not in catalog');
 });
-assert.strictEqual(n, 192);
+assert.strictEqual(n, 288);
 const ids = courses.flatMap(c => c.chapters.flatMap(ch => (ch.sections || []).flatMap(s => s.questions.map(q => q.id))));
 assert.strictEqual(new Set(ids).size, ids.length, 'duplicate question ids');
+const pos = [0, 0, 0, 0]; Object.values(win.ADRE_BANK).forEach(b => b.forEach(x => { if (x.q) pos[x.a]++; }));
+const ssc = Object.keys(win.ADRE_BANK).filter(k => k.startsWith('ssc-')).flatMap(k => win.ADRE_BANK[k]); const sp = [0, 0, 0, 0]; ssc.forEach(x => sp[x.a]++);
+assert(Math.max(...sp) <= ssc.length * 0.4 && Math.min(...sp) >= ssc.length * 0.1, 'correct answers are bunched on one option: ' + sp);
 assert(!JSON.stringify(pub).includes('Answer key and working (SSC'), 'answer key leaked to students');
 assert(CAT.orgIds().includes('ssc') && CAT.validLock({ org: 'ssc', cls: 19, med: 'English' }) && !CAT.validLock({ org: 'ssc', cls: 19, med: 'Assamese' }));
 assert(/org == 'ssc'[\s\S]{0,120}cls == 19[\s\S]{0,80}'English'/.test(read('firestore.rules')) && read('firestore.rules').includes("'adre', 'ssc'"));

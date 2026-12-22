@@ -1,6 +1,6 @@
-// SSC CGL (Combined Graduate Level) Tier-I practice courses: Quantitative Aptitude and General Intelligence and Reasoning. Original practice
+// SSC CGL (Combined Graduate Level) Tier-I practice courses: Quantitative Aptitude, General Intelligence and Reasoning, and General Awareness. Original practice
 // questions written to the official SSC syllabus. They sit in the "Custom" group, under Ready-made courses (English).
-// Sources: ssc-cgl-data.json (maths) and ssc-cgl-reasoning-data.json. The same questions go to public/ssc-bank.js for the chapter Test
+// Sources: ssc-cgl-data.json (maths), ssc-cgl-reasoning-data.json and ssc-cgl-gk-data.json. The same questions go to public/ssc-bank.js for the chapter Test
 // (keep them in step; tests/ssc-cgl.test.js checks it). `context` is hidden from students and only sent to the AI (answer key and working).
 const OPT = 'ABCD';
 const make = (id, subject, paper, base, badge, short, data) => ({
@@ -13,5 +13,6 @@ const make = (id, subject, paper, base, badge, short, data) => ({
 });
 module.exports = [
   make('ssc-cgl-maths', 'SSC CGL Quantitative Aptitude', 'Quantitative Aptitude', 'maths', 'M', 'sm', require('./ssc-cgl-data.json')),
-  make('ssc-cgl-reasoning', 'SSC CGL Reasoning', 'General Intelligence and Reasoning', 'reasoning', 'R', 'sr', require('./ssc-cgl-reasoning-data.json'))
+  make('ssc-cgl-reasoning', 'SSC CGL Reasoning', 'General Intelligence and Reasoning', 'reasoning', 'R', 'sr', require('./ssc-cgl-reasoning-data.json')),
+  make('ssc-cgl-gk', 'SSC CGL General Awareness', 'General Awareness (static GK)', 'gk', 'G', 'sg', require('./ssc-cgl-gk-data.json'))
 ];
