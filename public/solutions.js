@@ -33,6 +33,7 @@
   const rich = s => fracs(esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'))
     .replace(/\n( *)/g, (m, sp) => '<br>' + '&nbsp;'.repeat(sp.length));
   const ladder = rows => '<table>' + (rows || []).map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
+  const figHTML = (svg, cap) => '<div style="text-align:center;margin:10px 0">' + String(svg || '').replace(/^<svg /, '<svg style="max-width:100%;height:auto" ') + (cap ? '<p style="color:#555;font-size:13px;margin:2px 0 0">' + rich(cap) + '</p>' : '') + '</div>';
   function block(b) {
     if (!b) return '';
     if (b.t === 'p') return '<p>' + rich(b.x) + '</p>';
@@ -46,14 +47,16 @@
       const td = c => '<td style="border:1px solid #cdd6d0;padding:4px 10px;text-align:center">' + rich(c) + '</td>';
       return '<div style="overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;margin:0 auto"><tr>' + (b.head || []).map(th).join('') + '</tr>' + (b.rows || []).map(r => '<tr>' + r.map(td).join('') + '</tr>').join('') + '</table></div>';
     }
+    if (b.t === 'fig') return figHTML(b.svg, b.cap);   // a drawn diagram (plain SVG kept in the data), centred, never wider than the page
     if (b.t === 'ladder') return '<div class="w">' + (b.cols || []).map(ladder).join('') + (b.eq ? '<div class="eq">' + rich(b.eq) + '</div>' : '') + '</div>';
     return '';
   }
   const blocks = a => (a || []).map(block).join('');
   function body(s) {
     if (!s) return '';
-    if (s.parts) return s.parts.map(p => '<section><h3>' + rich(p.h || '') + '</h3>' + blocks(p.blocks) + '</section>').join('') + (s.tail ? '<section>' + blocks(s.tail) + '</section>' : '');
-    return '<section>' + blocks(s.blocks) + '</section>';
+    const lead = (Array.isArray(s.fig) ? s.fig : s.fig ? [s.fig] : []).map(v => figHTML(v)).join('');   // s.fig: the diagram(s) that belong to the whole question, shown before the working
+    if (s.parts) return lead + s.parts.map(p => '<section><h3>' + rich(p.h || '') + '</h3>' + blocks(p.blocks) + '</section>').join('') + (s.tail ? '<section>' + blocks(s.tail) + '</section>' : '');
+    return lead + '<section>' + blocks(s.blocks) + '</section>';
   }
   // Same look as the approved preview pages (Exercise 1.1 Q1-Q4). The last rule only leaves room under the text for the minimise button.
   const PAGE_CSS = 'body{margin:0;background:#f4f6f5;color:#161616;font:16px/1.7 "Noto Sans Bengali",system-ui,sans-serif}main{max-width:640px;margin:auto;padding:16px}\n'

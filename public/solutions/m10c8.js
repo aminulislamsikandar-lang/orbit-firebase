@@ -23,7 +23,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (i) sin A = {{7|25}}, cos A = {{24|25}} ; (ii) sin C = {{24|25}}, cos C = {{7|25}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 290 130\" width=\"290\" height=\"130\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"73,86 217,86 217,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"209,86 209,78 217,78\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"65.2\" y=\"97.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"224.8\" y=\"97.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"224.8\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"99,86 99,85.5 99,85.1 99,84.6 98.9,84.2 98.9,83.7 98.9,83.2 98.8,82.8 98.7,82.3 98.7,81.9 98.6,81.4 98.5,81 98.4,80.5 98.3,80.1 98.2,79.6 98.1,79.2 98,78.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"116.6\" y=\"83.3\" font-size=\"11\" text-anchor=\"middle\">A</text><text x=\"225\" y=\"69\" font-size=\"11\" text-anchor=\"start\">BC = 7 cm</text><text x=\"145\" y=\"102\" font-size=\"11\" text-anchor=\"middle\">AB = 24 cm</text><text x=\"137\" y=\"61\" font-size=\"11\" text-anchor=\"end\">AC = 25 cm</text></svg>"
  },
  "m10c8-a2": {
   "ex": "অনুশীলনী 8.1",
@@ -46,7 +47,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: tan P – cot R = 0"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 220 250\" width=\"220\" height=\"250\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"72.1,34 72.1,216 147.9,216\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"72.1,207 81.1,207 81.1,216\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"72.1\" y=\"27\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"64.3\" y=\"227.8\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"155.7\" y=\"227.8\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"64.1\" y=\"129\" font-size=\"11\" text-anchor=\"end\">12 cm</text><text x=\"118\" y=\"123\" font-size=\"11\" text-anchor=\"start\">13 cm</text></svg>"
  },
  "m10c8-a3": {
   "ex": "অনুশীলনী 8.1",
@@ -65,7 +67,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: cos A = {{√7|4}}, tan A = {{3|√7}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 180\" width=\"250\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"84.4,136 165.6,136 165.6,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"157.6,136 157.6,128 165.6,128\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"76.7\" y=\"147.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"173.3\" y=\"147.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"173.3\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"110.4,136 110.4,134.6 110.3,133.2 110.1,131.9 109.8,130.5 109.5,129.2 109.1,127.9 108.7,126.6 108.1,125.3 107.5,124.1 106.9,122.9 106.1,121.7 105.3,120.6 104.5,119.5 103.6,118.4 102.6,117.4 101.6,116.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"124.5\" y=\"121.4\" font-size=\"11\" text-anchor=\"middle\">A</text><text x=\"173.6\" y=\"94\" font-size=\"11\" text-anchor=\"start\">3k</text><text x=\"125\" y=\"152\" font-size=\"11\" text-anchor=\"middle\">√7 k</text><text x=\"117\" y=\"86\" font-size=\"11\" text-anchor=\"end\">4k</text></svg>"
  },
  "m10c8-a4": {
   "ex": "অনুশীলনী 8.1",
@@ -84,7 +87,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: sin A = {{15|17}}, sec A = {{17|8}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 200 230\" width=\"200\" height=\"230\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"62.1,186 137.9,186 137.9,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"129.9,186 129.9,178 137.9,178\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"54.4\" y=\"197.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"145.6\" y=\"197.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"145.6\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"88.1,186 88.1,184.2 87.9,182.5 87.6,180.8 87.2,179.1 86.7,177.4 86,175.7 85.3,174.2 84.4,172.6 83.5,171.1 82.4,169.7 81.3,168.4 80,167.2 78.7,166 77.3,164.9 75.9,163.9 74.4,163.1\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"99.9\" y=\"166.9\" font-size=\"11\" text-anchor=\"middle\">A</text><text x=\"145.9\" y=\"119\" font-size=\"11\" text-anchor=\"start\">15k</text><text x=\"100\" y=\"202\" font-size=\"11\" text-anchor=\"middle\">8k</text><text x=\"92\" y=\"111\" font-size=\"11\" text-anchor=\"end\">17k</text></svg>"
  },
  "m10c8-a5": {
   "ex": "অনুশীলনী 8.1",
@@ -103,7 +107,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: sin θ = {{5|13}}, cos θ = {{12|13}}, tan θ = {{5|12}}, cot θ = {{12|5}}, cosec θ = {{13|5}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 150\" width=\"270\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"60.6,106 209.4,106 209.4,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"201.4,106 201.4,98 209.4,98\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"52.8\" y=\"117.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"217.2\" y=\"117.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"217.2\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"86.6,106 86.6,105.4 86.6,104.7 86.5,104.1 86.5,103.4 86.4,102.8 86.3,102.2 86.2,101.5 86.1,100.9 86,100.3 85.8,99.6 85.6,99 85.5,98.4 85.3,97.8 85.1,97.2 84.8,96.6 84.6,96\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"103.7\" y=\"100.9\" font-size=\"11\" text-anchor=\"middle\">θ</text><text x=\"217.4\" y=\"79\" font-size=\"11\" text-anchor=\"start\">5k</text><text x=\"135\" y=\"122\" font-size=\"11\" text-anchor=\"middle\">12k</text><text x=\"127\" y=\"71\" font-size=\"11\" text-anchor=\"end\">13k</text></svg>"
  },
  "m10c8-a6": {
   "ex": "অনুশীলনী 8.1",
@@ -163,7 +168,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 190\" width=\"250\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"80.4,146 169.6,146 169.6,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"161.6,146 161.6,138 169.6,138\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"72.6\" y=\"157.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"177.4\" y=\"157.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"177.4\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"106.4,146 106.3,144.6 106.2,143.2 106,141.9 105.8,140.5 105.5,139.2 105.1,137.8 104.6,136.5 104.1,135.3 103.4,134 102.8,132.8 102,131.6 101.2,130.5 100.4,129.4 99.5,128.4 98.5,127.4 97.5,126.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"120.4\" y=\"131.3\" font-size=\"11\" text-anchor=\"middle\">θ</text><text x=\"177.6\" y=\"99\" font-size=\"11\" text-anchor=\"start\">8k</text><text x=\"125\" y=\"162\" font-size=\"11\" text-anchor=\"middle\">7k</text><text x=\"117\" y=\"91\" font-size=\"11\" text-anchor=\"end\">√113 k</text></svg>"
  },
  "m10c8-a8": {
   "ex": "অনুশীলনী 8.1",
@@ -213,7 +219,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (i) 1 ; (ii) 0"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 290 140\" width=\"290\" height=\"140\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"100,96 190,96 190,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"182,96 182,88 190,88\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"92.2\" y=\"107.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"197.8\" y=\"107.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"197.8\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"126,96 126,95.1 125.9,94.3 125.8,93.5 125.7,92.6 125.6,91.8 125.5,90.9 125.3,90.1 125.1,89.3 124.8,88.5 124.6,87.6 124.3,86.8 124,86.1 123.6,85.3 123.3,84.5 122.9,83.7 122.5,83\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"142.5\" y=\"88.1\" font-size=\"11\" text-anchor=\"middle\">A</text><text x=\"198\" y=\"74\" font-size=\"11\" text-anchor=\"start\">BC = k</text><text x=\"145\" y=\"112\" font-size=\"11\" text-anchor=\"middle\">AB = √3 k</text><text x=\"137\" y=\"66\" font-size=\"11\" text-anchor=\"end\">AC = 2k</text></svg>"
  },
  "m10c8-a10": {
   "ex": "অনুশীলনী 8.1",
@@ -232,7 +239,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: sin P = {{12|13}}, cos P = {{5|13}}, tan P = {{12|5}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 290 150\" width=\"290\" height=\"150\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"75.4,46 75.4,104 214.6,104\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"75.4,96 83.4,96 83.4,104\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"75.4\" y=\"39\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"67.6\" y=\"115.8\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"222.4\" y=\"115.8\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"67.4\" y=\"79\" font-size=\"11\" text-anchor=\"end\">PQ = 5</text><text x=\"145\" y=\"120\" font-size=\"11\" text-anchor=\"middle\">QR = x</text><text x=\"151\" y=\"69\" font-size=\"11\" text-anchor=\"start\">PR = 25 − x</text></svg>"
  },
  "m10c8-a11": {
   "ex": "অনুশীলনী 8.1",
@@ -1005,7 +1013,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (b) {{√3|2}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 130\" width=\"250\" height=\"130\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"88.6,86 161.4,86 161.4,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"153.4,86 153.4,78 161.4,78\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"80.8\" y=\"97.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"169.2\" y=\"97.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"169.2\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"114.6,86 114.6,85.1 114.6,84.3 114.5,83.5 114.4,82.6 114.3,81.8 114.1,80.9 113.9,80.1 113.7,79.3 113.5,78.5 113.2,77.6 113,76.8 112.6,76.1 112.3,75.3 111.9,74.5 111.6,73.7 111.1,73\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"131.1\" y=\"78.1\" font-size=\"11\" text-anchor=\"middle\">θ</text><text x=\"169.4\" y=\"69\" font-size=\"11\" text-anchor=\"start\">1</text><text x=\"125\" y=\"102\" font-size=\"11\" text-anchor=\"middle\">√3</text><text x=\"117\" y=\"61\" font-size=\"11\" text-anchor=\"end\">2</text></svg>"
  },
  "m10c8-x2": {
   "ex": "উদাহৰণ",
@@ -1097,6 +1106,7 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: sin θ + cos θ = {{7|5}}"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 240 170\" width=\"240\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"65.3,126 174.7,126 174.7,44\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"166.7,126 166.7,118 174.7,118\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"57.6\" y=\"137.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"182.4\" y=\"137.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"182.4\" y=\"40.2\" font-size=\"12\" text-anchor=\"middle\">C</text><polyline points=\"91.3,126 91.3,125 91.2,123.9 91.1,122.9 91,121.8 90.8,120.8 90.6,119.8 90.3,118.8 90,117.8 89.6,116.8 89.3,115.8 88.8,114.9 88.4,113.9 87.9,113 87.3,112.1 86.7,111.2 86.1,110.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"107.1\" y=\"115.6\" font-size=\"11\" text-anchor=\"middle\">θ</text><text x=\"182.7\" y=\"89\" font-size=\"11\" text-anchor=\"start\">3k</text><text x=\"120\" y=\"142\" font-size=\"11\" text-anchor=\"middle\">4k</text><text x=\"112\" y=\"81\" font-size=\"11\" text-anchor=\"end\">5k</text></svg>"
  }
 });

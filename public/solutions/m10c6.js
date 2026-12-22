@@ -103,6 +103,10 @@ Object.assign(window.SOLN_DATA, {
     "h": "(i) AD = 1.5, DB = 3, AE = 1",
     "blocks": [
      {
+      "t": "fig",
+      "svg": "<svg viewBox=\"0 0 240 200\" width=\"240\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"151.8,30 65.9,170 174.1,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"123.2\" y1=\"76.7\" x2=\"159.2\" y2=\"76.7\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"137.9,78.9 141.2,76.7 137.9,74.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"154.3\" y=\"23.3\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"58.1\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"181.9\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"113.2\" y=\"80.7\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"169.2\" y=\"80.7\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"129.5\" y=\"57.3\" font-size=\"10\" text-anchor=\"end\">1.5 cm</text><text x=\"86.5\" y=\"127.3\" font-size=\"10\" text-anchor=\"end\">3 cm</text><text x=\"163.5\" y=\"57.3\" font-size=\"10\" text-anchor=\"start\">1 cm</text></svg>"
+     },
+     {
       "t": "p",
       "x": "DE ∥ BC, গতিকে মূল সমানুপাতিকতা উপপাদ্য (BPT) অনুসৰি,\n{{AD|DB}} = {{AE|EC}}\nবা, {{1.5|3}} = {{1|EC}}\nবা, EC = {{3 × 1|1.5}} = 2"
      },
@@ -115,6 +119,10 @@ Object.assign(window.SOLN_DATA, {
    {
     "h": "(ii) DB = 7.2, AE = 1.8, EC = 5.4",
     "blocks": [
+     {
+      "t": "fig",
+      "svg": "<svg viewBox=\"0 0 260 200\" width=\"260\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"156.7,30 43.3,170 216.7,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"128.3\" y1=\"65\" x2=\"171.7\" y2=\"65\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"146.7,67.3 150,65 146.7,62.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"158.7\" y=\"23.2\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"35.6\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"224.4\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"118.9\" y=\"65.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"181.1\" y=\"65.6\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"71.8\" y=\"123.5\" font-size=\"10\" text-anchor=\"end\">7.2 cm</text><text x=\"172.2\" y=\"41.5\" font-size=\"10\" text-anchor=\"start\">1.8 cm</text><text x=\"202.2\" y=\"121.5\" font-size=\"10\" text-anchor=\"start\">5.4 cm</text></svg>"
+     },
      {
       "t": "p",
       "x": "DE ∥ BC, গতিকে {{AD|DB}} = {{AE|EC}}\nবা, {{AD|7.2}} = {{1.8|5.4}} = {{1|3}}\nবা, AD = {{7.2|3}} = 2.4"
@@ -194,7 +202,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(1) আৰু (2) ৰ পৰা, {{AM|AB}} = {{AN|AD}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 200\" width=\"260\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"50,104.8 139.6,28 210,95.2 139.6,172\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"50\" y1=\"104.8\" x2=\"210\" y2=\"95.2\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"122\" y1=\"100.5\" x2=\"90.3\" y2=\"70.2\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"122\" y1=\"100.5\" x2=\"90.3\" y2=\"135\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"39\" y=\"109.4\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"140.3\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"221\" y=\"98.5\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"140.3\" y=\"187\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"83.2\" y=\"67.2\" font-size=\"12\" text-anchor=\"middle\">M</text><text x=\"83.2\" y=\"146.1\" font-size=\"12\" text-anchor=\"middle\">N</text><text x=\"122\" y=\"94.5\" font-size=\"12\" text-anchor=\"middle\">L</text></svg>"
  },
  "m10c6-b4": {
   "ex": "অনুশীলনী 6.2",
@@ -217,7 +226,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(1) আৰু (2) ৰ পৰা, {{BF|FE}} = {{BE|EC}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"90.6,28 39.4,162 220.6,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"67.5\" y1=\"88.3\" x2=\"139.1\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"90.6\" y1=\"28\" x2=\"139.1\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"67.5\" y1=\"88.3\" x2=\"94.2\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"87.5\" y=\"21.4\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"31.6\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"228.4\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"58.1\" y=\"88.9\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"139.1\" y=\"176\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"94.2\" y=\"176\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-b5": {
   "ex": "অনুশীলনী 6.2",
@@ -240,7 +250,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "△PQR ত E, PQ ৰ ওপৰত আৰু F, PR ৰ ওপৰত আৰু {{PE|EQ}} = {{PF|FR}}, গতিকে BPT ৰ বিপৰীত উপপাদ্য অনুসৰি EF ∥ QR (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 200\" width=\"260\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"130,28 40.5,172 219.5,172\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"133.1\" x2=\"40.5\" y2=\"172\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"133.1\" x2=\"219.5\" y2=\"172\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"28\" x2=\"130\" y2=\"133.1\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"80.5\" x2=\"85.2\" y2=\"100\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"80.5\" x2=\"174.8\" y2=\"100\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"85.2\" y1=\"100\" x2=\"174.8\" y2=\"100\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"130\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"32.7\" y=\"183.8\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"227.3\" y=\"183.8\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"75.4\" y=\"102.3\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"184.6\" y=\"102.3\" font-size=\"12\" text-anchor=\"middle\">F</text><text x=\"140.9\" y=\"83\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"139.5\" y=\"142.6\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-b6": {
   "ex": "অনুশীলনী 6.2",
@@ -263,7 +274,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "△OQR ত B, OQ ৰ ওপৰত আৰু C, OR ৰ ওপৰত আৰু {{OB|BQ}} = {{OC|CR}}, গতিকে BPT ৰ বিপৰীত উপপাদ্য অনুসৰি BC ∥ QR (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 200\" width=\"260\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"130,28 40.5,172 219.5,172\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"121.4\" x2=\"130\" y2=\"28\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"121.4\" x2=\"40.5\" y2=\"172\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"121.4\" x2=\"219.5\" y2=\"172\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"74.7\" x2=\"85.2\" y2=\"146.7\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"74.7\" x2=\"174.8\" y2=\"146.7\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"85.2\" y1=\"146.7\" x2=\"174.8\" y2=\"146.7\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"130\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"32.7\" y=\"183.8\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"227.3\" y=\"183.8\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"139.4\" y=\"122\" font-size=\"12\" text-anchor=\"middle\">O</text><text x=\"120.3\" y=\"76.1\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"78.9\" y=\"157.1\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"181.1\" y=\"157.1\" font-size=\"12\" text-anchor=\"middle\">C</text></svg>"
  },
  "m10c6-b7": {
   "ex": "অনুশীলনী 6.2",
@@ -282,7 +294,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে E, AC ৰ মধ্যবিন্দু। অৰ্থাৎ ৰেখাডালে তৃতীয় বাহুক সমদ্বিখণ্ডিত কৰে। (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"102.4,28 39.4,162 220.6,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"100.2\" y=\"21.2\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"29.7\" y=\"171.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"230.7\" y=\"170.5\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"70.9\" y1=\"95\" x2=\"161.5\" y2=\"95\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"112.9,97.3 116.2,95 112.9,92.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"126.7,164.3 130,162 126.7,159.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"61.5\" y=\"95.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"170.9\" y=\"95.6\" font-size=\"12\" text-anchor=\"middle\">E</text><line x1=\"90.3\" y1=\"63.2\" x2=\"83\" y2=\"59.8\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"58.7\" y1=\"130.2\" x2=\"51.5\" y2=\"126.8\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"133.9\" y1=\"57.7\" x2=\"127.9\" y2=\"62.9\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"136\" y1=\"60.1\" x2=\"130\" y2=\"65.3\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"193\" y1=\"124.7\" x2=\"187\" y2=\"129.9\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"195.1\" y1=\"127.1\" x2=\"189.1\" y2=\"132.3\" stroke=\"#111\" stroke-width=\"1.2\"/></svg>"
  },
  "m10c6-b8": {
   "ex": "অনুশীলনী 6.2",
@@ -305,7 +318,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে ত্ৰিভুজৰ দুটা বাহুৰ মধ্যবিন্দু সংযোগী ৰেখাখণ্ড তৃতীয় বাহুৰ সমান্তৰাল। (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"102.4,28 39.4,162 220.6,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"100.2\" y=\"21.2\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"29.7\" y=\"171.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"230.7\" y=\"170.5\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"70.9\" y1=\"95\" x2=\"161.5\" y2=\"95\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"112.9,97.3 116.2,95 112.9,92.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"126.7,164.3 130,162 126.7,159.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"61.5\" y=\"95.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"170.9\" y=\"95.6\" font-size=\"12\" text-anchor=\"middle\">E</text><line x1=\"90.3\" y1=\"63.2\" x2=\"83\" y2=\"59.8\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"58.7\" y1=\"130.2\" x2=\"51.5\" y2=\"126.8\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"133.9\" y1=\"57.7\" x2=\"127.9\" y2=\"62.9\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"136\" y1=\"60.1\" x2=\"130\" y2=\"65.3\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"193\" y1=\"124.7\" x2=\"187\" y2=\"129.9\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"195.1\" y1=\"127.1\" x2=\"189.1\" y2=\"132.3\" stroke=\"#111\" stroke-width=\"1.2\"/></svg>"
  },
  "m10c6-b9": {
   "ex": "অনুশীলনী 6.2",
@@ -336,7 +350,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "বা, {{AO|BO}} = {{CO|DO}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 180\" width=\"270\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"30,37.5 240,37.5 187.5,142.5 82.5,142.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"37.5\" x2=\"187.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"37.5\" x2=\"82.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"131.7,39.8 135,37.5 131.7,35.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"131.7,144.8 135,142.5 131.7,140.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22.2\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"247.8\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"195.3\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"74.7\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"135\" y=\"100.5\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-b10": {
   "ex": "অনুশীলনী 6.2",
@@ -367,7 +382,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "এযোৰ বিপৰীত বাহু সমান্তৰাল, গতিকে ABCD এটা ট্ৰেপিজিয়াম। (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 180\" width=\"270\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"30,37.5 240,37.5 187.5,142.5 82.5,142.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"37.5\" x2=\"187.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"37.5\" x2=\"82.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"131.7,39.8 135,37.5 131.7,35.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"131.7,144.8 135,142.5 131.7,140.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22.2\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"247.8\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"195.3\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"74.7\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"135\" y=\"100.5\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-c2": {
   "ex": "অনুশীলনী 6.3",
@@ -394,7 +410,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: ∠DOC = 55°, ∠DCO = 55°, ∠OAB = 55°"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 200\" width=\"260\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"90.7\" y1=\"34\" x2=\"198.5\" y2=\"34\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"192.2,37 198.5,34 192.2,31\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><polyline points=\"97,31 90.7,34 97,37\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"65.2\" y1=\"166\" x2=\"175.9\" y2=\"166\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"169.6,169 175.9,166 169.6,163\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><polyline points=\"71.5,163 65.2,166 71.5,169\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"83.8\" y1=\"166\" x2=\"176.2\" y2=\"34\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"157.4\" y1=\"166\" x2=\"109.3\" y2=\"34\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"102.3\" y=\"30.9\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"183.3\" y=\"30.9\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"76\" y=\"177.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"165.1\" y=\"177.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"132.2\" y=\"89.9\" font-size=\"12\" text-anchor=\"middle\">O</text><polyline points=\"116.2,52.8 117.6,52.2 118.9,51.5 120.3,50.7 121.5,49.9 122.7,48.9 123.8,47.8 124.8,46.7 125.7,45.5 126.5,44.2 127.3,42.8 127.9,41.5 128.4,40 128.8,38.5 129.1,37 129.3,35.5 129.3,34\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"137.2\" y=\"57\" font-size=\"10\" text-anchor=\"middle\">70°</text><polyline points=\"136.6,109.1 138.3,108.4 139.8,107.4 141.1,106.3 142.3,105 143.4,103.5 144.2,102 144.7,100.3 145.1,98.6 145.2,96.8 145.1,95 144.7,93.3 144.1,91.6 143.3,90.1 142.2,88.6 141,87.3 139.7,86.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"162.2\" y=\"114.9\" font-size=\"10\" text-anchor=\"start\">125°</text></svg>"
  },
  "m10c6-c3": {
   "ex": "অনুশীলনী 6.3",
@@ -413,7 +430,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "সদৃশ ত্ৰিভুজৰ অনুৰূপ বাহুবোৰ সমানুপাতিক, গতিকে {{OA|OC}} = {{OB|OD}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 180\" width=\"270\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"30,37.5 240,37.5 187.5,142.5 82.5,142.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"37.5\" x2=\"187.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"37.5\" x2=\"82.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"131.7,39.8 135,37.5 131.7,35.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"131.7,144.8 135,142.5 131.7,140.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22.2\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"247.8\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"195.3\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"74.7\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"135\" y=\"100.5\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-c5": {
   "ex": "অনুশীলনী 6.3",
@@ -432,7 +450,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "AA নীতি অনুসৰি △RPQ ~ △RTS (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"91.6,28 40.4,162 229.6,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"160.6\" y1=\"95\" x2=\"131.8\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"85.9,42.9 87,43.3 88.2,43.6 89.3,43.8 90.5,44 91.6,44 92.8,44 94,43.8 95.1,43.6 96.2,43.3 97.3,43 98.4,42.5 99.4,42 100.4,41.4 101.4,40.7 102.3,40 103.1,39.1\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"145.8,162 145.8,161 145.7,160 145.5,159 145.2,158 144.9,157 144.5,156.1 144.1,155.2 143.5,154.3 142.9,153.5 142.3,152.7 141.6,151.9 140.8,151.3 140,150.6 139.2,150.1 138.3,149.6 137.4,149.1\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"91.6\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"32.6\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"237.4\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"169\" y=\"91.9\" font-size=\"12\" text-anchor=\"middle\">S</text><text x=\"131.8\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">T</text></svg>"
  },
  "m10c6-c6": {
   "ex": "অনুশীলনী 6.3",
@@ -455,7 +474,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "SAS নীতি অনুসৰি △ADE ~ △ABC (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 240 200\" width=\"240\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"120,30 34.4,170 205.6,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"81.5\" y1=\"93\" x2=\"158.5\" y2=\"93\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"34.4\" y1=\"170\" x2=\"158.5\" y2=\"93\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"205.6\" y1=\"170\" x2=\"81.5\" y2=\"93\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"120\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"26.7\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"213.3\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"72.1\" y=\"93.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"167.9\" y=\"93.6\" font-size=\"12\" text-anchor=\"middle\">E</text></svg>"
  },
  "m10c6-c7": {
   "ex": "অনুশীলনী 6.3",
@@ -514,7 +534,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 200\" width=\"270\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"35,170 235,170 103,30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"35\" y1=\"170\" x2=\"140.9\" y2=\"70.2\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"103\" y1=\"30\" x2=\"103\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"103,162 111,162 111,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"135.1,75.7 129.6,69.8 135.4,64.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"27.2\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"242.8\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"103\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"103\" y=\"184\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"149.5\" y=\"69.2\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"99.6\" y=\"100.5\" font-size=\"12\" text-anchor=\"middle\">P</text></svg>"
  },
  "m10c6-c8": {
   "ex": "অনুশীলনী 6.3",
@@ -533,7 +554,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "AA নীতি অনুসৰি △ABE ~ △CFB (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 280 190\" width=\"280\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"46.9,162 195.8,162 233.1,87.6 84.2,87.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"84.2\" y1=\"87.6\" x2=\"113.9\" y2=\"28\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"195.8\" y1=\"162\" x2=\"113.9\" y2=\"28\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"39.2\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"203.6\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"244.1\" y=\"91.6\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"74.6\" y=\"86.1\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"108.4\" y=\"22.5\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"150.3\" y=\"80.6\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-c9": {
   "ex": "অনুশীলনী 6.3",
@@ -566,7 +588,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"43.3,160 216.7,160 216.7,30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"110.3\" y1=\"160\" x2=\"110.3\" y2=\"109.8\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"208.7,160 208.7,152 216.7,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"102.3,160 102.3,152 110.3,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"35.6\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"224.4\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"216.7\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"110.3\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">M</text><text x=\"105.3\" y=\"105.1\" font-size=\"12\" text-anchor=\"middle\">P</text></svg>"
  },
  "m10c6-c10": {
   "ex": "অনুশীলনী 6.3",
@@ -612,7 +635,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 180\" width=\"300\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"22,132.7 109.5,132.7 52.1,67\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"52.1\" y1=\"67\" x2=\"61.6\" y2=\"132.7\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"164.2,132.7 278,132.7 203.3,47.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"203.3\" y1=\"47.3\" x2=\"215.8\" y2=\"132.7\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"52.1\" y=\"60\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"14.2\" y=\"144.4\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"117.3\" y=\"144.4\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"61.6\" y=\"147.7\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"203.3\" y=\"40.3\" font-size=\"12\" text-anchor=\"middle\">G</text><text x=\"156.4\" y=\"144.4\" font-size=\"12\" text-anchor=\"middle\">F</text><text x=\"285.8\" y=\"144.4\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"215.8\" y=\"147.7\" font-size=\"12\" text-anchor=\"middle\">H</text></svg>"
  },
  "m10c6-c11": {
   "ex": "অনুশীলনী 6.3",
@@ -631,7 +655,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "AA নীতি অনুসৰি △ABD ~ △ECF (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 200\" width=\"270\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"170,30 125.8,170 214.2,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"55.8\" y1=\"170\" x2=\"125.8\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"55.8\" y1=\"170\" x2=\"199.8\" y2=\"124.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"170,162 178,162 178,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"192.2,126.9 189.8,119.3 197.4,116.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"170\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"125.8\" y=\"184\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"222\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"175\" y=\"182.7\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"48\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"209.2\" y=\"125.1\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-c12": {
   "ex": "অনুশীলনী 6.3",
@@ -658,7 +683,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "SAS নীতি অনুসৰি △ABC ~ △PQR (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"63.4,58.8 22,141.5 109.9,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"63.4\" y1=\"58.8\" x2=\"66\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"213.4,48.5 161.6,141.5 278,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"213.4\" y1=\"48.5\" x2=\"219.8\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"63.4\" y=\"51.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"14.2\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"117.7\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"66\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"213.4\" y=\"41.5\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"153.9\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"285.8\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"219.8\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">M</text></svg>"
  },
  "m10c6-c13": {
   "ex": "অনুশীলনী 6.3",
@@ -681,7 +707,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "বা, CA² = CB · CD (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 180\" width=\"260\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"104.5,39 28,141 232,141\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"101.8\" y=\"32.3\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"17.7\" y=\"148.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"242.5\" y=\"148.2\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"104.5\" y1=\"39\" x2=\"101.3\" y2=\"141\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"96.1,50.2 97.2,51 98.4,51.6 99.6,52.1 100.9,52.5 102.2,52.8 103.6,53 104.9,53 106.3,52.9 107.6,52.7 108.9,52.3 110.1,51.8 111.3,51.2 112.5,50.5 113.6,49.7 114.5,48.8 115.4,47.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"113.3,141 113.3,139.8 113.1,138.7 112.8,137.6 112.4,136.5 112,135.4 111.4,134.5 110.7,133.5 109.9,132.6 109.1,131.9 108.2,131.2 107.2,130.5 106.2,130 105.1,129.6 104,129.3 102.8,129.1 101.7,129\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"101.3\" y=\"156\" font-size=\"12\" text-anchor=\"middle\">D</text></svg>"
  },
  "m10c6-c14": {
   "ex": "অনুশীলনী 6.3",
@@ -720,7 +747,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "SAS নীতি অনুসৰি △ABC ~ △PQR (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"63.4,58.8 22,141.5 109.9,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"63.4\" y1=\"58.8\" x2=\"66\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"213.4,48.5 161.6,141.5 278,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"213.4\" y1=\"48.5\" x2=\"219.8\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"63.4\" y=\"51.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"14.2\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"117.7\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"66\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"213.4\" y=\"41.5\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"153.9\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"285.8\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"219.8\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">M</text></svg>"
  },
  "m10c6-c15": {
   "ex": "অনুশীলনী 6.3",
@@ -739,7 +767,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: টাৱাৰটোৰ উচ্চতা 42 মিটাৰ"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"30,88.0 30,160 78.0,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"38,160 38,152 30,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><line x1=\"30\" y1=\"160\" x2=\"30\" y2=\"88.0\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"25\" y=\"128.0\" font-size=\"11\" text-anchor=\"end\">6 m</text><text x=\"54.0\" y=\"176\" font-size=\"11\" text-anchor=\"middle\">4 m</text><line x1=\"10\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.2\"/><polygon points=\"130,8.800000000000011 130,160 230.8,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"160\" x2=\"130\" y2=\"8.800000000000011\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"125\" y=\"88.4\" font-size=\"11\" text-anchor=\"end\">h</text><text x=\"180.4\" y=\"176\" font-size=\"11\" text-anchor=\"middle\">28 m</text></svg>"
  },
  "m10c6-c16": {
   "ex": "অনুশীলনী 6.3",
@@ -762,7 +791,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে {{AB|PQ}} = {{AD|PM}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"63.4,58.8 22,141.5 109.9,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"63.4\" y1=\"58.8\" x2=\"66\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"213.4,48.5 161.6,141.5 278,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"213.4\" y1=\"48.5\" x2=\"219.8\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"63.4\" y=\"51.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"14.2\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"117.7\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"66\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"213.4\" y=\"41.5\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"153.9\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"285.8\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"219.8\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">M</text></svg>"
  },
  "m10c6-d1": {
   "ex": "অনুশীলনী 6.4",
@@ -781,7 +811,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: BC = 11.2 ছে.মি."
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 170\" width=\"300\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"50.8,63.2 24,132.9 109.8,132.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"48.3\" y=\"56.5\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"14.6\" y=\"142.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"119.7\" y=\"141.7\" font-size=\"12\" text-anchor=\"middle\">C</text><polygon points=\"194.9,37.1 158,132.9 276,132.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"192.4\" y=\"30.4\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"148.7\" y=\"142.7\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"285.9\" y=\"141.7\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-d2": {
   "ex": "অনুশীলনী 6.4",
@@ -800,7 +831,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: ar(△AOB) : ar(△COD) = 4 : 1"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 180\" width=\"270\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"30,37.5 240,37.5 187.5,142.5 82.5,142.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"37.5\" x2=\"187.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"37.5\" x2=\"82.5\" y2=\"142.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"131.7,39.8 135,37.5 131.7,35.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"131.7,144.8 135,142.5 131.7,140.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"22.2\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"247.8\" y=\"33.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"195.3\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"74.7\" y=\"154.3\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"135\" y=\"100.5\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-d3": {
   "ex": "অনুশীলনী 6.4",
@@ -823,7 +855,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(1) আৰু (2) ৰ পৰা, {{ar(△ABC)|ar(△DBC)}} = {{AO|DO}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"30,45 230,35.9 211.8,154.1 48.2,149.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"45\" x2=\"211.8\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"48.2\" y1=\"149.5\" x2=\"230\" y2=\"35.9\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"22.2\" y=\"41.2\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"237.8\" y=\"32.1\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"219.6\" y=\"165.9\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"40.4\" y=\"161.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"124.6\" y=\"94.8\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-d4": {
   "ex": "অনুশীলনী 6.4",
@@ -842,7 +875,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "SSS নীতি অনুসৰি △ABC ≅ △DEF (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 170\" width=\"300\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"50.8,63.2 24,132.9 109.8,132.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"48.3\" y=\"56.5\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"14.6\" y=\"142.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"119.7\" y=\"141.7\" font-size=\"12\" text-anchor=\"middle\">C</text><polygon points=\"194.9,37.1 158,132.9 276,132.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"192.4\" y=\"30.4\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"148.7\" y=\"142.7\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"285.9\" y=\"141.7\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-d5": {
   "ex": "অনুশীলনী 6.4",
@@ -865,7 +899,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: ar(△DEF) : ar(△ABC) = 1 : 4"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"105.2,28 45.7,162 224.3,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"102.8\" y=\"21.3\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"36.1\" y=\"171.4\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"234.4\" y=\"170.5\" font-size=\"12\" text-anchor=\"middle\">C</text><polygon points=\"75.4,95 135,162 164.8,95\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"66\" y=\"95.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"135\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"174.2\" y=\"95.6\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-d6": {
   "ex": "অনুশীলনী 6.4",
@@ -888,7 +923,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(1) আৰু (2) ৰ পৰা, {{ar(△ABC)|ar(△PQR)}} = ({{AD|PM}})² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"63.4,58.8 22,141.5 109.9,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"63.4\" y1=\"58.8\" x2=\"66\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"213.4,48.5 161.6,141.5 278,141.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"213.4\" y1=\"48.5\" x2=\"219.8\" y2=\"141.5\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"63.4\" y=\"51.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"14.2\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"117.7\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"66\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"213.4\" y=\"41.5\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"153.9\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"285.8\" y=\"153.3\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"219.8\" y=\"155.5\" font-size=\"12\" text-anchor=\"middle\">M</text></svg>"
  },
  "m10c6-d7": {
   "ex": "অনুশীলনী 6.4",
@@ -915,7 +951,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে ar(△ABE) = {{1|2}} ar(△ACF) (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 220\" width=\"270\" height=\"220\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"110.6,129.3 187.6,129.3 187.6,52.2 110.6,52.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"110.6,129.3 187.6,129.3 149.1,196\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"110.6,129.3 187.6,52.2 82.4,24\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"102.8\" y=\"141\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"195.4\" y=\"141\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"195.4\" y=\"48.4\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"107.5\" y=\"44.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"149.1\" y=\"211\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"74.6\" y=\"20.2\" font-size=\"12\" text-anchor=\"middle\">F</text></svg>"
  },
  "m10c6-d8": {
   "ex": "অনুশীলনী 6.4",
@@ -934,7 +971,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (c) 4 : 1"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"130,28 52.6,162 207.4,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"130\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"43.1\" y=\"171.5\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"216.9\" y=\"171.5\" font-size=\"12\" text-anchor=\"middle\">C</text><polygon points=\"52.6,162 130,162 91.3,95\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\"/><text x=\"130\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"81.8\" y=\"93.5\" font-size=\"12\" text-anchor=\"middle\">E</text></svg>"
  },
  "m10c6-d9": {
   "ex": "অনুশীলনী 6.4",
@@ -1041,7 +1079,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "বা, PM² = QM · MR (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 180\" width=\"260\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"101.4,41 28,139 232,139\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"101.4\" y=\"34\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"20.2\" y=\"150.7\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"239.8\" y=\"150.7\" font-size=\"12\" text-anchor=\"middle\">R</text><line x1=\"101.4\" y1=\"41\" x2=\"101.4\" y2=\"139\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"96.6,47.4 103,52.2 107.8,45.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"101.4,132 108.4,132 108.4,139\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"101.4\" y=\"154\" font-size=\"12\" text-anchor=\"middle\">M</text></svg>"
  },
  "m10c6-e3": {
   "ex": "অনুশীলনী 6.5",
@@ -1087,7 +1126,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 190\" width=\"250\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"38.3,160 211.7,160 211.7,30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"211.7\" y1=\"160\" x2=\"149.3\" y2=\"76.8\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"203.7,160 203.7,152 211.7,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"153.5,82.4 159.1,78.2 154.9,72.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"30.6\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"219.4\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"219.4\" y=\"26.2\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"142.2\" y=\"73.7\" font-size=\"12\" text-anchor=\"middle\">C</text></svg>"
  },
  "m10c6-e4": {
   "ex": "অনুশীলনী 6.5",
@@ -1106,7 +1146,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "কিন্তু BC = AC, গতিকে AB² = AC² + AC² = 2AC² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 230 180\" width=\"230\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"177,152 53,28 53,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"62,152 62,143 53,143\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><line x1=\"115\" y1=\"148\" x2=\"115\" y2=\"156\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"49\" y1=\"90\" x2=\"57\" y2=\"90\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"184.8\" y=\"163.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"53\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"45.2\" y=\"163.8\" font-size=\"12\" text-anchor=\"middle\">C</text></svg>"
  },
  "m10c6-e5": {
   "ex": "অনুশীলনী 6.5",
@@ -1125,7 +1166,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে △ABC এটা সমকোণী ত্ৰিভুজ (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 230 180\" width=\"230\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"177,152 53,28 53,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"62,152 62,143 53,143\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><line x1=\"115\" y1=\"148\" x2=\"115\" y2=\"156\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"49\" y1=\"90\" x2=\"57\" y2=\"90\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"184.8\" y=\"163.8\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"53\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"45.2\" y=\"163.8\" font-size=\"12\" text-anchor=\"middle\">C</text></svg>"
  },
  "m10c6-e6": {
   "ex": "অনুশীলনী 6.5",
@@ -1144,7 +1186,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: প্ৰতিডাল উচ্চতা = a√3"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 190\" width=\"250\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"125,28 47.6,162 202.4,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"125\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"39.9\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"210.1\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"125\" y1=\"28\" x2=\"125\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"125,154 133,154 133,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"125\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"86.3\" y=\"178\" font-size=\"11\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"163.7\" y=\"178\" font-size=\"11\" text-anchor=\"middle\" font-style=\"italic\">a</text><line x1=\"89.8\" y1=\"97\" x2=\"82.9\" y2=\"93\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"167.1\" y1=\"93\" x2=\"160.2\" y2=\"97\" stroke=\"#111\" stroke-width=\"1.2\"/></svg>"
  },
  "m10c6-e7": {
   "ex": "অনুশীলনী 6.5",
@@ -1171,7 +1214,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "AB² + BC² + CD² + DA² = 4AB² = 4 × ({{AC²|4}} + {{BD²|4}}) = AC² + BD² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 170\" width=\"260\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"41.5,85 130,26 218.5,85 130,144\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"41.5\" y1=\"85\" x2=\"218.5\" y2=\"85\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"26\" x2=\"130\" y2=\"144\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"137,85 137,78 130,78\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"29.5\" y=\"89\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"130\" y=\"19\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"230.5\" y=\"89\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"130\" y=\"160\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"122.2\" y=\"96.8\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-e8": {
   "ex": "অনুশীলনী 6.5",
@@ -1216,7 +1260,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 200\" width=\"270\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"100,30 57.2,170 212.8,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"123.3\" y1=\"119.4\" x2=\"123.3\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"123.3\" y1=\"119.4\" x2=\"152.9\" y2=\"95.6\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"123.3\" y1=\"119.4\" x2=\"77\" y2=\"105.3\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"123.3,164 129.3,164 129.3,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"148.2,99.4 144.4,94.7 149.1,91\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"82.7,107 81,112.8 75.2,111\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"100\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"49.4\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"220.6\" y=\"181.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"123.3\" y=\"184\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"161.5\" y=\"94.6\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"68.3\" y=\"104.3\" font-size=\"12\" text-anchor=\"middle\">F</text><text x=\"121.6\" y=\"113.6\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-e9": {
   "ex": "অনুশীলনী 6.5",
@@ -1235,7 +1280,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: জখলাৰ ভৰি দেৱালৰ তলৰ পৰা 6 মিটাৰ দূৰত আছে।"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 200\" width=\"250\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62\" y1=\"170\" x2=\"209\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"83\" y1=\"170\" x2=\"83\" y2=\"30\" stroke=\"#111\" stroke-width=\"3\"/><line x1=\"83\" y1=\"30\" x2=\"188\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.8\"/><polyline points=\"83,162 91,162 91,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"76\" y=\"104\" font-size=\"11\" text-anchor=\"end\">8 m</text><text x=\"143.5\" y=\"96\" font-size=\"11\" text-anchor=\"start\">10 m</text><text x=\"135.5\" y=\"186\" font-size=\"11\" text-anchor=\"middle\" font-style=\"italic\">x</text></svg>"
  },
  "m10c6-e10": {
   "ex": "অনুশীলনী 6.5",
@@ -1254,7 +1300,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: খুটাৰ তলৰ পৰা 6√7 মিটাৰ (প্ৰায় 15.87 মিটাৰ) দূৰত খুঁটা সোমাব লাগিব।"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 200\" width=\"250\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"58.6\" y1=\"170\" x2=\"200.7\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"67.9\" y1=\"170\" x2=\"67.9\" y2=\"30\" stroke=\"#111\" stroke-width=\"3\"/><line x1=\"67.9\" y1=\"30\" x2=\"191.4\" y2=\"170\" stroke=\"#111\" stroke-width=\"1.8\"/><polyline points=\"67.9,162 75.9,162 75.9,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"60.9\" y=\"104\" font-size=\"11\" text-anchor=\"end\">18 m</text><text x=\"137.7\" y=\"96\" font-size=\"11\" text-anchor=\"start\">24 m</text><text x=\"129.7\" y=\"186\" font-size=\"11\" text-anchor=\"middle\" font-style=\"italic\">x</text></svg>"
  },
  "m10c6-e11": {
   "ex": "অনুশীলনী 6.5",
@@ -1273,7 +1320,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: বিমান দুখনৰ মাজৰ দূৰত্ব 300√61 কি.মি. (প্ৰায় 2343 কি.মি.)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"181.6\" y1=\"141.6\" x2=\"181.6\" y2=\"34\" stroke=\"#111\" stroke-width=\"1.8\"/><line x1=\"181.6\" y1=\"141.6\" x2=\"52.5\" y2=\"141.6\" stroke=\"#111\" stroke-width=\"1.8\"/><line x1=\"181.6\" y1=\"34\" x2=\"52.5\" y2=\"141.6\" stroke=\"#111\" stroke-width=\"1.8\"/><polyline points=\"181.6,133.6 173.6,133.6 173.6,141.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"190.1\" y=\"154.1\" font-size=\"12\" text-anchor=\"middle\">O</text><text x=\"181.6\" y=\"27\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"40.5\" y=\"145.6\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"189.6\" y=\"91.8\" font-size=\"10\" text-anchor=\"start\">1500 km</text><text x=\"117.1\" y=\"157.6\" font-size=\"10\" text-anchor=\"middle\">1800 km</text><text x=\"127.1\" y=\"81.8\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\">d</text></svg>"
  },
  "m10c6-e12": {
   "ex": "অনুশীলনী 6.5",
@@ -1292,7 +1340,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: খুটা দুটাৰ ওপৰৰ মূৰ দুটাৰ মাজৰ দূৰত্ব 13 মিটাৰ"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 280 200\" width=\"280\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"56\" y1=\"160\" x2=\"224\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"68\" y1=\"160\" x2=\"68\" y2=\"88\" stroke=\"#111\" stroke-width=\"3\"/><line x1=\"212\" y1=\"160\" x2=\"212\" y2=\"28\" stroke=\"#111\" stroke-width=\"3\"/><line x1=\"68\" y1=\"88\" x2=\"212\" y2=\"28\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"68\" y1=\"88\" x2=\"212\" y2=\"88\" stroke=\"#111\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/><text x=\"61\" y=\"128\" font-size=\"10\" text-anchor=\"end\">6 m</text><text x=\"219\" y=\"98\" font-size=\"10\" text-anchor=\"start\">11 m</text><text x=\"140\" y=\"176\" font-size=\"10\" text-anchor=\"middle\">12 m</text><text x=\"206\" y=\"62\" font-size=\"10\" text-anchor=\"end\">5 m</text><text x=\"136\" y=\"50\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\">d</text></svg>"
  },
  "m10c6-e13": {
   "ex": "অনুশীলনী 6.5",
@@ -1315,7 +1364,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(3) আৰু (4) ৰ পৰা, AE² + BD² = AB² + DE² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"37.9,28 222.1,162 37.9,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"37.9\" y1=\"28\" x2=\"117.4\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"222.1\" y1=\"162\" x2=\"37.9\" y2=\"107.6\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"37.9\" y1=\"107.6\" x2=\"117.4\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"37.9,154 45.9,154 45.9,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"37.9\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"229.9\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"30.1\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"26.9\" y=\"111.6\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"117.4\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">E</text></svg>"
  },
  "m10c6-e14": {
   "ex": "অনুশীলনী 6.5",
@@ -1342,7 +1392,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "বা, 2AB² = 2AC² + BC² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 180\" width=\"260\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"80,35 30,145 230,145\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"80\" y1=\"35\" x2=\"80\" y2=\"145\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"80,137 88,137 88,145\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"80\" y=\"28\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"22.2\" y=\"156.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"237.8\" y=\"156.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"80\" y=\"159\" font-size=\"12\" text-anchor=\"middle\">D</text></svg>"
  },
  "m10c6-e15": {
   "ex": "অনুশীলনী 6.5",
@@ -1369,7 +1420,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "বা, 9AD² = 7a² = 7AB² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"130,28 52.6,162 207.4,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"130\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"44.9\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"215.1\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"130\" y1=\"28\" x2=\"104.2\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"130\" y1=\"28\" x2=\"130\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/><polyline points=\"130,155 137,155 137,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"104.2\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"136\" y=\"176.4\" font-size=\"12\" text-anchor=\"middle\">E</text></svg>"
  },
  "m10c6-e16": {
   "ex": "অনুশীলনী 6.5",
@@ -1388,7 +1440,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "বা, 4h² = 3a² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 190\" width=\"250\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"125,28 47.6,162 202.4,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"125\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"39.9\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"210.1\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"125\" y1=\"28\" x2=\"125\" y2=\"162\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"125,154 133,154 133,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"125\" y=\"177\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"78.3\" y=\"93\" font-size=\"12\" text-anchor=\"end\" font-style=\"italic\">a</text><text x=\"132\" y=\"99\" font-size=\"12\" text-anchor=\"start\" font-style=\"italic\">h</text></svg>"
  },
  "m10c6-e17": {
   "ex": "অনুশীলনী 6.5",
@@ -1434,7 +1487,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(3) ব্যৱহাৰ কৰি, {{QS|SR}} = {{PQ|PR}} (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"98.4,30 33.4,160 236.6,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"98.4\" y1=\"30\" x2=\"121.6\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"98.4\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"25.7\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">Q</text><text x=\"244.3\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">R</text><text x=\"121.6\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">S</text><polyline points=\"91.3,44.3 91.9,44.6 92.4,44.8 93,45.1 93.7,45.3 94.3,45.4 94.9,45.6 95.5,45.7 96.1,45.8 96.8,45.9 97.4,46 98.1,46 98.7,46 99.3,46 100,45.9 100.6,45.9 101.2,45.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"102.3,51.7 103.2,51.5 104,51.3 104.9,51 105.7,50.8 106.5,50.5 107.3,50.1 108.1,49.8 108.9,49.4 109.7,48.9 110.4,48.5 111.1,48 111.9,47.4 112.5,46.9 113.2,46.3 113.8,45.7 114.5,45.1\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/></svg>"
  },
  "m10c6-f2": {
   "ex": "অনুশীলনী 6.6",
@@ -1471,7 +1525,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"44,160 226,160 226,30\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"226\" y1=\"160\" x2=\"164.5\" y2=\"73.9\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"164.5\" y1=\"73.9\" x2=\"164.5\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"164.5\" y1=\"73.9\" x2=\"226\" y2=\"73.9\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"218,160 218,152 226,152\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"168,78.8 172.9,75.3 169.4,70.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"158.5,160 158.5,154 164.5,154\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"226,67.9 220,67.9 220,73.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"36.2\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"233.8\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"226\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"159.5\" y=\"69.3\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"164.5\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">M</text><text x=\"236\" y=\"77.9\" font-size=\"12\" text-anchor=\"middle\">N</text></svg>"
  },
  "m10c6-f3": {
   "ex": "অনুশীলনী 6.6",
@@ -1494,7 +1549,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(2) ক (1) ত বহুৱাই, AC² = AB² + BC² + 2BC · BD (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"36.4\" y1=\"160\" x2=\"233.6\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"36.4\" y1=\"30\" x2=\"36.4\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"36.4\" y1=\"30\" x2=\"103.6\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"36.4\" y1=\"30\" x2=\"233.6\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"36.4,152 44.4,152 44.4,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"117.6,160 117.5,158.2 117.2,156.5 116.6,154.8 115.8,153.1 114.8,151.6 113.7,150.3 112.4,149.1 110.9,148 109.3,147.2 107.6,146.6 105.9,146.2 104.1,146 102.3,146.1 100.5,146.3 98.8,146.8 97.2,147.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"36.4\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"28.6\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"103.6\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"241.4\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">C</text></svg>"
  },
  "m10c6-f4": {
   "ex": "অনুশীলনী 6.6",
@@ -1517,7 +1573,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "(2) ক (1) ত বহুৱাই, AC² = AB² + BC² – 2BC · BD (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"144,30 36.4,160 233.6,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"144\" y1=\"30\" x2=\"144\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"144,152 152,152 152,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"52.4,160 52.4,159.1 52.3,158.2 52.2,157.4 52,156.5 51.8,155.7 51.5,154.8 51.2,154 50.9,153.2 50.5,152.4 50,151.6 49.5,150.9 49,150.2 48.5,149.5 47.9,148.9 47.2,148.3 46.6,147.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"144\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"28.6\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"241.4\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"144\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">D</text></svg>"
  },
  "m10c6-f5": {
   "ex": "অনুশীলনী 6.6",
@@ -1567,7 +1624,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"101.5,30 38.5,160 231.5,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"101.5\" y1=\"30\" x2=\"101.5\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"101.5\" y1=\"30\" x2=\"135\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"101.5,152 109.5,152 109.5,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"101.5\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"30.8\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"239.2\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"101.5\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">M</text><text x=\"140\" y=\"172.7\" font-size=\"12\" text-anchor=\"middle\">D</text></svg>"
  },
  "m10c6-f6": {
   "ex": "অনুশীলনী 6.6",
@@ -1594,7 +1652,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে AB² + BC² + CD² + DA² = BD² + AC² (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 170\" width=\"270\" height=\"170\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"28,127.8 199.2,127.8 242,42.2 70.8,42.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"127.8\" x2=\"242\" y2=\"42.2\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"199.2\" y1=\"127.8\" x2=\"70.8\" y2=\"42.2\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"20.2\" y=\"139.6\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"207\" y=\"139.6\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"249.8\" y=\"38.4\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"63\" y=\"38.4\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"135\" y=\"100\" font-size=\"12\" text-anchor=\"middle\">O</text></svg>"
  },
  "m10c6-f7": {
   "ex": "অনুশীলনী 6.6",
@@ -1627,7 +1686,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 250 210\" width=\"250\" height=\"210\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><circle cx=\"125\" cy=\"105\" r=\"82.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"44.1\" y1=\"87.8\" x2=\"205.9\" y2=\"87.8\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"63.5\" y1=\"160.4\" x2=\"122.1\" y2=\"22.3\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"44.1\" y1=\"87.8\" x2=\"63.5\" y2=\"160.4\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"122.1\" y1=\"22.3\" x2=\"205.9\" y2=\"87.8\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"33.3\" y=\"89.5\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"216.7\" y=\"89.5\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"55.3\" y=\"171.7\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"121.7\" y=\"15.3\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"99.8\" y=\"101.3\" font-size=\"12\" text-anchor=\"middle\">P</text></svg>"
  },
  "m10c6-f8": {
   "ex": "অনুশীলনী 6.6",
@@ -1660,7 +1720,8 @@ Object.assign(window.SOLN_DATA, {
      }
     ]
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 290 210\" width=\"290\" height=\"210\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><circle cx=\"167.2\" cy=\"105\" r=\"80.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"33.8\" y1=\"185.9\" x2=\"195.9\" y2=\"29.3\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"33.8\" y1=\"185.9\" x2=\"242.9\" y2=\"133.8\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"90.6\" y1=\"131\" x2=\"114\" y2=\"165.9\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"195.9\" y1=\"29.3\" x2=\"242.9\" y2=\"133.8\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"26\" y=\"197.7\" font-size=\"12\" text-anchor=\"middle\">P</text><text x=\"83\" y=\"128.6\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"200.9\" y=\"24.7\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"110.6\" y=\"179.3\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"251.5\" y=\"142.8\" font-size=\"12\" text-anchor=\"middle\">D</text></svg>"
  },
  "m10c6-f9": {
   "ex": "অনুশীলনী 6.6",
@@ -1691,7 +1752,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "গতিকে AD, ∠BAC ৰ সমদ্বিখণ্ডক (প্ৰমাণিত)"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"100.3,30 35.3,160 234.7,160\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"100.3\" y1=\"30\" x2=\"122.5\" y2=\"160\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"100.3\" y=\"23\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"27.6\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"242.4\" y=\"171.8\" font-size=\"12\" text-anchor=\"middle\">C</text><text x=\"122.5\" y=\"174\" font-size=\"12\" text-anchor=\"middle\">D</text></svg>"
  },
  "m10c6-f10": {
   "ex": "অনুশীলনী 6.6",
@@ -1718,7 +1780,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: সূতাৰ দীঘ 3 মিটাৰ ; 12 ছেকেণ্ডৰ পিছত ফ্লাইটো তাইৰ পৰা প্ৰায় 2.79 মিটাৰ আনুভূমিক দূৰত্বত থাকিব।"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"12.8\" y1=\"150\" x2=\"318.8\" y2=\"150\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"23\" y1=\"154.1\" x2=\"36.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"57\" y1=\"154.1\" x2=\"70.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"91\" y1=\"154.1\" x2=\"104.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"125\" y1=\"154.1\" x2=\"138.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"159\" y1=\"154.1\" x2=\"172.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"193\" y1=\"154.1\" x2=\"206.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"227\" y1=\"154.1\" x2=\"240.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"261\" y1=\"154.1\" x2=\"274.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"295\" y1=\"154.1\" x2=\"308.6\" y2=\"154.1\" stroke=\"#111\" stroke-width=\"1\"/><line x1=\"40\" y1=\"88.8\" x2=\"40\" y2=\"150\" stroke=\"#111\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/><polyline points=\"37,143.7 40,150 43,143.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><polyline points=\"43,95.1 40,88.8 37,95.1\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"46\" y=\"123.4\" font-size=\"10\" text-anchor=\"start\">1.8 m</text><line x1=\"40\" y1=\"88.8\" x2=\"121.6\" y2=\"150\" stroke=\"#111\" stroke-width=\"1.2\"/><line x1=\"40\" y1=\"88.8\" x2=\"162.4\" y2=\"116\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"165.8\" cy=\"97.3\" r=\"7.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"165.8\" y1=\"104.8\" x2=\"165.8\" y2=\"139.8\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"165.8\" y1=\"139.8\" x2=\"157.3\" y2=\"150\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"165.8\" y1=\"139.8\" x2=\"174.3\" y2=\"150\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"165.8\" y1=\"112.6\" x2=\"162.4\" y2=\"116\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"148.8\" y1=\"150\" x2=\"196.4\" y2=\"150\" stroke=\"#111\" stroke-width=\"2.5\"/><circle cx=\"121.6\" cy=\"150\" r=\"3\" fill=\"#111\"/><line x1=\"40\" y1=\"165.3\" x2=\"121.6\" y2=\"165.3\" stroke=\"#111\" stroke-width=\"1\"/><polyline points=\"115.3,168.3 121.6,165.3 115.3,162.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><polyline points=\"46.3,162.3 40,165.3 46.3,168.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"80.8\" y=\"179.3\" font-size=\"10\" text-anchor=\"middle\">2.4 m</text><line x1=\"121.6\" y1=\"165.3\" x2=\"162.4\" y2=\"165.3\" stroke=\"#111\" stroke-width=\"1\"/><polyline points=\"156.1,168.3 162.4,165.3 156.1,162.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><polyline points=\"127.9,162.3 121.6,165.3 127.9,168.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"142\" y=\"179.3\" font-size=\"10\" text-anchor=\"middle\">1.2 m</text></svg>"
  },
  "m10c6-x1": {
   "ex": "উদাহৰণ",
@@ -1750,7 +1813,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (b) 4.5 ছে.মি."
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 260 190\" width=\"260\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"130,28 50.8,162 209.2,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"130\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"41.2\" y=\"171.4\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"218.8\" y=\"171.4\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"98.3\" y1=\"81.6\" x2=\"161.7\" y2=\"81.6\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"126.7,83.9 130,81.6 126.7,79.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><polyline points=\"126.7,164.3 130,162 126.7,159.7\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"88.9\" y=\"82.2\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"171.1\" y=\"82.2\" font-size=\"12\" text-anchor=\"middle\">E</text><text x=\"106.2\" y=\"54.8\" font-size=\"10\" text-anchor=\"end\">4 cm</text><text x=\"66.6\" y=\"121.8\" font-size=\"10\" text-anchor=\"end\">6 cm</text><text x=\"153.8\" y=\"54.8\" font-size=\"10\" text-anchor=\"start\">3 cm</text></svg>"
  },
  "m10c6-x3": {
   "ex": "উদাহৰণ",
@@ -1770,7 +1834,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (b) 7.2 ছে.মি."
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 270 190\" width=\"270\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polygon points=\"45.7,28 45.7,162 224.3,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"45.7\" y=\"21\" font-size=\"12\" text-anchor=\"middle\">A</text><text x=\"37.9\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">B</text><text x=\"232.1\" y=\"173.8\" font-size=\"12\" text-anchor=\"middle\">C</text><line x1=\"45.7\" y1=\"162\" x2=\"110\" y2=\"76.2\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"45.7,153 54.7,153 54.7,162\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><polyline points=\"105.8,81.8 100.2,77.6 104.4,72\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.1\"/><text x=\"115.5\" y=\"70.7\" font-size=\"12\" text-anchor=\"middle\">D</text><text x=\"37.7\" y=\"99\" font-size=\"10\" text-anchor=\"end\">9 cm</text><text x=\"135\" y=\"178\" font-size=\"10\" text-anchor=\"middle\">12 cm</text><text x=\"143\" y=\"91\" font-size=\"10\" text-anchor=\"start\">15 cm</text></svg>"
  },
  "m10c6-x4": {
   "ex": "উদাহৰণ",
@@ -1786,7 +1851,8 @@ Object.assign(window.SOLN_DATA, {
     "t": "ans",
     "x": "উত্তৰ: (c) 9 মিটাৰ"
    }
-  ]
+  ],
+  "fig": "<svg viewBox=\"0 0 300 180\" width=\"300\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"10\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"#111\" stroke-width=\"1.2\"/><polygon points=\"40,114 40,150 100,150\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"114\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"34\" y=\"136\" font-size=\"11\" text-anchor=\"end\">1.5 m</text><text x=\"70\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">2 m</text><polygon points=\"150,30 150,150 270,150\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"30\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"144\" y=\"94\" font-size=\"12\" font-style=\"italic\" text-anchor=\"end\">h</text><text x=\"210\" y=\"166\" font-size=\"11\" text-anchor=\"middle\">12 m</text></svg>"
  },
  "m10c6-x5": {
   "ex": "উদাহৰণ",
