@@ -24,7 +24,7 @@ const mon = (s) => MONTHS[s.toLowerCase().slice(0, s.toLowerCase().startsWith('s
 function validYmd(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
 const iso = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 // Returns { date: 'YYYY-MM-DD', ambiguous: bool } or null. 03-04-2025 is read as dd-mm-yyyy (Indian style) and flagged.
-function parseDate(text, today) {
+function collectDates(text, today) {
   const t = String(text || '');
   const cands = [];
   let m;
@@ -35,9 +35,9 @@ function parseDate(text, today) {
   const r3 = /\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b/g;
   while ((m = r3.exec(t))) { const mo = mon(m[1]); if (mo && validYmd(+m[3], mo, +m[2])) cands.push({ date: iso(+m[3], mo, +m[2]), ambiguous: false }); }
   const limit = new Date((today ? Date.parse(today) : Date.now()) + 86400000).toISOString().slice(0, 10);
-  const good = cands.filter((c) => c.date <= limit);
-  return good.length ? good[0] : null;
+  return cands.filter((c) => c.date <= limit);
 }
+function parseDate(text, today) { const good = collectDates(text, today); return good.length ? good[0] : null; }
 
 // All links on a page with their text and (if any) the date text right after the link, before the next link.
 function extractLinks(html, baseUrl) {
@@ -212,7 +212,7 @@ function makeReport(r) {
   return L.join('\n');
 }
 
-module.exports = { parseDate, extractLinks, classify, routeExams, hostOk, robotsAllows, run, makeReport };
+module.exports = { UA, sleep, defaultFetch, collectDates, strip, parseDate, extractLinks, classify, routeExams, hostOk, robotsAllows, run, makeReport };
 
 if (require.main === module) {
   const a = process.argv.slice(2), val = (n, d) => { const i = a.indexOf(n); return i >= 0 && a[i + 1] ? a[i + 1] : d; };

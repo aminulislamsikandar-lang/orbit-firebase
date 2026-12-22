@@ -1,6 +1,7 @@
 name: Exam updates check
 
-# Twice a day (08:00 and 18:00 IST) the checker opens the official notice pages in seo-content/exam-sources.json and, if it
+# Twice a day (08:00 and 18:00 IST) the checker opens the official notice pages in seo-content/exam-sources.json and, if GEMINI_API_KEY
+# is set, an AI search agent looks for notices of every exam in exam-data.js (the script verifies each link). If it
 # finds new notices, opens ONE pull request ("exam-updates-bot") with draft entries for seo-content/exam-updates.json.
 # Nothing goes live until a person checks the drafts against the official notices and merges. GitHub can delay scheduled runs.
 on:
@@ -28,8 +29,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run the checker
+      - name: Run the checker (official pages)
+        id: scrape
+        continue-on-error: true
         run: node scripts/exam-updates-check.js --write --report "$RUNNER_TEMP/report.md"
+      - name: Run the AI search agent (Gemini + Google Search)
+        id: agent
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          touch "$RUNNER_TEMP/report.md"
+          node scripts/exam-updates-agent.js --write --report "$RUNNER_TEMP/report.md"
+      - name: Fail the run if both checks failed
+        if: steps.scrape.outcome == 'failure' && steps.agent.outcome == 'failure'
+        run: |
+          echo "::error::Both the page checker and the AI search failed. See the two steps above (a blocked site and a missing GEMINI_API_KEY are the usual reasons)."
+          exit 1
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ github.token }}

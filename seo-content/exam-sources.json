@@ -1,15 +1,41 @@
 {
-  "allowHosts": ["sebaonline.org"],
+  "allowHosts": [
+    "sebaonline.org",
+    "ac.in"
+  ],
   "sources": [
     {
       "name": "assam-gov-latest-updates",
       "url": "https://assam.gov.in/latest-updates-list-page",
-      "include": ["recruitment commission", "slrc", "class iii", "class-iii", "class iv", "class-iv", "adre", "grade iii", "grade iv"],
+      "include": [
+        "recruitment commission",
+        "slrc",
+        "class iii",
+        "class-iii",
+        "class iv",
+        "class-iv",
+        "adre",
+        "grade iii",
+        "grade iv"
+      ],
       "exclude": [],
       "routes": [
-        { "match": "class[\\s-]*[il1]{3}\\b|grade[\\s-]*[il1]{3}\\b", "exam": "adre-grade-3" },
-        { "match": "class[\\s-]*iv\\b|grade[\\s-]*iv\\b", "exam": "adre-grade-4" }
+        {
+          "match": "class[\\s-]*[il1]{3}\\b|grade[\\s-]*[il1]{3}\\b",
+          "exam": "adre-grade-3"
+        },
+        {
+          "match": "class[\\s-]*iv\\b|grade[\\s-]*iv\\b",
+          "exam": "adre-grade-4"
+        }
       ]
     }
-  ]
+  ],
+  "agent": {
+    "enabled": true,
+    "days": 45,
+    "maxDrafts": 25,
+    "maxExams": 40,
+    "models": []
+  }
 }

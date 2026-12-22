@@ -33,3 +33,19 @@ Add a source in `exam-sources.json` with the OFFICIAL page that lists that exam'
 Many government sites block foreign servers, and GitHub's runners are outside India. The run then shows a warning ("HTTP 403" or
 "fetch failed") and, if every source fails, turns red. Then run the same script from your own computer: Windows Task Scheduler,
 twice a day, action `node scripts\exam-updates-check.js --write` in this folder, then commit `seo-content/` and open the PR yourself.
+
+## AI search agent (Gemini + Google Search)
+Besides reading the official pages, `scripts/exam-updates-agent.js` asks Gemini (with Google Search) once per exam in `exam-data.js`:
+"which notices were published in the last 45 days on official sites?". The AI only finds LEADS. The script then checks each lead itself:
+https on an official host, Gemini really used search sources from the same site, the link opens (robots.txt respected), and for an
+HTML page the notice title is on the page. A date is written only if the AI's date is printed on the opened page. A PDF is not read,
+so it is drafted without a date. Anything that fails goes to "Needs a person" in the PR and never into `exam-updates.json`.
+
+One-time setup (never send the key to anyone, not even to Claude):
+1. Get a key at https://aistudio.google.com/apikey
+2. GitHub repo > Settings > Secrets and variables > Actions > New repository secret. Name `GEMINI_API_KEY`, value = the key.
+3. Actions > "Exam updates check" > Run workflow. The first run of the agent only remembers links (baseline), like the page checker.
+Without the secret the agent is skipped with a warning and the page checker still runs. Tune it in `exam-sources.json` under `"agent"`
+(`enabled`, `days`, `maxDrafts`, `maxExams`, `models`). Model names change over time: set a repository variable or edit `models` if
+Google retires one (the script also tries `gemini-flash-latest`). Search grounding is billed per search query after the free monthly
+allowance; 17 exams x 2 runs a day is about 1000 queries a month. Official hosts: `*.gov.in`, `*.nic.in`, and `allowHosts` (includes `ac.in`).
