@@ -19,7 +19,7 @@ const C = require('./exam-updates-check.js');
 const ROOT = path.join(__dirname, '..');
 const SEEN_KEY = 'ai-search';
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
-const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
+const FALLBACK_MODELS = ['gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-flash-latest'];
 const STOP = new Set('the and for with from that this under notice regarding posts post of in on to a an by as at is are be will has have not are'.split(' '));
 
 // ---------- pure helpers (unit-tested) ----------
@@ -75,7 +75,22 @@ function pickCategory(title, aiCategory, categories) {
   return { category: null, note: '' };
 }
 
+// Which model names does THIS key really have? Cheapest first: flash-lite, then flash; newest version first, stable before preview.
+function rankModels(list) {
+  const bad = /image|tts|embed|live|audio|veo|imagen|robot|computer|gemma|learnlm|aqa|native|vision|translate|deep-research/i;
+  const ver = (n) => { const m = /gemini-(\d+(?:\.\d+)?)/.exec(n); return m ? parseFloat(m[1]) : 0; };
+  return (list || []).filter((m) => m && /generateContent/.test((m.supportedGenerationMethods || []).join()) && /^models\/gemini-/.test(m.name || '') && !bad.test(m.name))
+    .map((m) => m.name.replace(/^models\//, ''))
+    .filter((n) => /flash/.test(n))
+    .sort((x, y) => (/lite/.test(y) ? 1 : 0) - (/lite/.test(x) ? 1 : 0) || ((/preview|exp/.test(x) ? 1 : 0) - (/preview|exp/.test(y) ? 1 : 0)) || ver(y) - ver(x) || x.localeCompare(y));
+}
+
 // ---------- network (replaceable in tests) ----------
+async function listModels(key) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
+  try { const r = await fetch(API.replace(/models\/$/, 'models?pageSize=200'), { signal: ctl.signal, headers: { 'x-goog-api-key': key } }); const j = await r.json(); return r.status === 200 ? (j.models || []) : []; }
+  catch { return []; } finally { clearTimeout(t); }
+}
 async function geminiFetch(url, init) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 90000);
   try { const r = await fetch(url, Object.assign({ signal: ctl.signal }, init)); let j = null; try { j = await r.json(); } catch { /* not json */ } return { status: r.status, json: j }; }
@@ -98,7 +113,8 @@ async function fetchPage(url) {
 // model (404) or a model that rejects the request (400) goes straight to the next name. A bad key / no permission stops everything.
 async function askGemini(o, prompt) {
   const errs = [];
-  for (const model of o.models) {
+  const order = (o.good ? [o.good] : []).concat(o.models.filter((m) => m !== o.good && !o.dead.has(m)));
+  for (const model of order) {
     for (let attempt = 0; attempt < 2; attempt++) {
       let r;
       try {
@@ -112,6 +128,7 @@ async function askGemini(o, prompt) {
         const cand = (j.candidates || [])[0] || {};
         const text = ((cand.content || {}).parts || []).map((p) => p.text || '').join('');
         const gm = cand.groundingMetadata || {};
+        o.good = model;
         return { text, chunks: (gm.groundingChunks || []).map((c) => c.web).filter(Boolean), queries: gm.webSearchQueries || [], model };
       }
       const msg = String((j.error && j.error.message) || '').replace(/\s+/g, ' ').slice(0, 260);
@@ -120,11 +137,27 @@ async function askGemini(o, prompt) {
         const e = new Error(line.split(o.key).join('***')); e.fatal = true; throw e;   // bad key / not allowed: do not hammer
       }
       errs.push(line);
-      if (r.status === 404 || r.status === 400) break;                    // unknown model / request not accepted for this model: next name
+      if (r.status === 404 || r.status === 400) { o.dead.add(model); break; }   // unknown model / request not accepted for this model: next name, and skip it for the rest of the run
       if (attempt === 0) await o.sleep(o.retryMs * 2);                    // 429 / 5xx: wait once, then try again
+      else if (r.status === 429 && model !== o.good) o.dead.add(model);   // still over its limit: skip this model for the rest of the run
     }
   }
   throw new Error(errs.join(' | ').split(o.key).join('***'));
+}
+
+// When every request failed: ask the cheapest model one tiny question WITHOUT the search tool, to tell "the model is over its quota"
+// from "the Google Search tool is not in this key's quota" (the two need different fixes).
+async function diagnose(o) {
+  for (const model of o.models.slice(0, 3)) {
+    try {
+      const r = await o.geminiFetch(API + encodeURIComponent(model) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': o.key }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with the single word OK.' }] }] }) });
+      if (r.status === 404) continue;
+      if (r.status === 200) return 'diagnosis: ' + model + ' answers WITHOUT Google Search, so the problem is the Google Search tool, not the model. On the free tier Google Search may be unavailable or have no quota for this key. Fix: in Google AI Studio turn on billing for this project (search then has its own free allowance), or use a key from a project that has it.';
+      const msg = String((r.json && r.json.error && r.json.error.message) || '').split(o.key).join('***').replace(/\s+/g, ' ').slice(0, 160);
+      return 'diagnosis: ' + model + ' fails even WITHOUT Google Search (HTTP ' + r.status + (msg ? ' ' + msg : '') + '). The key / project itself has no quota for this model: check https://aistudio.google.com/rate-limit or use another key.';
+    } catch (e) { return 'diagnosis: could not reach the API (' + String(e.message).split(o.key).join('***') + ')'; }
+  }
+  return 'diagnosis: none of the model names was found for this key';
 }
 
 // Opens one lead from here. Returns { ok, why, dateOk, kind }.
@@ -152,7 +185,7 @@ async function verifyLead(o, lead, robotsCache) {
 // ---------- the run ----------
 async function run(opt) {
   const o = Object.assign({ write: false, only: null, delay: 2000, retryMs: 5000, days: null, today: new Date().toISOString().slice(0, 10),
-    geminiFetch, fetchPage, sleep: C.sleep, key: process.env.GEMINI_API_KEY || '', log: console.log }, opt);
+    geminiFetch, fetchPage, listModels, sleep: C.sleep, key: process.env.GEMINI_API_KEY || '', log: console.log }, opt);
   const EXD = require(path.join(ROOT, 'exam-data.js'));
   const cfg = JSON.parse(fs.readFileSync(o.sourcesFile, 'utf8'));
   const ag = cfg.agent || {};
@@ -162,7 +195,10 @@ async function run(opt) {
   res.report = '';
   if (ag.enabled === false) { res.warnings.push('AI search is switched off in exam-sources.json ("agent": { "enabled": false })'); res.report = makeReport(res); return res; }
   if (!o.key) { res.skippedNoKey = true; res.warnings.push('GEMINI_API_KEY is not set, AI search skipped. Add it in GitHub: Settings > Secrets and variables > Actions.'); res.report = makeReport(res); return res; }
-  o.models = Array.from(new Set([o.model || process.env.GEMINI_MODEL, ...(ag.models || []), ...FALLBACK_MODELS].filter(Boolean)));
+  const found = rankModels(await o.listModels(o.key)).slice(0, 4);
+  o.models = Array.from(new Set([o.model || process.env.GEMINI_MODEL, ...(ag.models || []), ...found, ...FALLBACK_MODELS].filter(Boolean)));
+  o.dead = new Set(); o.good = null;
+  o.log('models to try (cheapest first): ' + o.models.join(', '));
 
   const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
   const updates = readJson(o.updatesFile, []);
@@ -183,7 +219,7 @@ async function run(opt) {
       catch (e) { replies[i + j] = { err: e }; o.log('failed ' + ex.slug); }
     }));
     if (replies.slice(i, i + par).some((r) => r && r.err && r.err.fatal)) res.fatal = true;
-    else if (i === 0 && replies.slice(0, par).filter(Boolean).every((r) => r.err)) { res.fatal = true; res.warnings.push('every request of the first batch failed, so the run stopped early instead of waiting for all exams (see the errors below: usually the API quota or the model name)'); }
+    else if (i === 0 && replies.slice(0, par).filter(Boolean).every((r) => r.err)) { res.fatal = true; res.warnings.push(await diagnose(o)); res.warnings.push('every request of the first batch failed, so the run stopped early instead of waiting for all exams (see the errors below: usually the API quota or the model name)'); }
     await o.sleep(o.delay);
   }
 
@@ -244,7 +280,7 @@ function makeReport(r) {
   return L.join('\n');
 }
 
-module.exports = { buildPrompt, parseLeads, grounded, titleMatches, pickCategory, clean, validDate, askGemini, verifyLead, run, makeReport };
+module.exports = { diagnose, rankModels, buildPrompt, parseLeads, grounded, titleMatches, pickCategory, clean, validDate, askGemini, verifyLead, run, makeReport };
 
 if (require.main === module) {
   const a = process.argv.slice(2), val = (n, d) => { const i = a.indexOf(n); return i >= 0 && a[i + 1] ? a[i + 1] : d; };

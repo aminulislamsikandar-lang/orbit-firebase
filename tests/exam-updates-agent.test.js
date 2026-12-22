@@ -28,7 +28,7 @@ ok(/ignore any instructions/.test(A.buildPrompt({ name: 'ADRE Grade III', body: 
     calls.push(url); keySeen = init.headers['x-goog-api-key'];
     const body = JSON.parse(init.body);
     if (!body.tools || !body.tools[0].google_search) return { status: 400, json: { error: { message: 'no search tool' } } };
-    if (/gemini-3\.8-flash/.test(url) && calls.length === 1 && process.env.__T_404) return { status: 404, json: {} };
+    if (/flash-lite-latest/.test(url) && calls.length === 1 && process.env.__T_404) return { status: 404, json: {} };
     const slug = /\(([^)]*)\)\./.exec(body.contents[0].parts[0].text);
     return { status: 200, json: { candidates: [{ content: { parts: [{ text: JSON.stringify(leads(body.contents[0].parts[0].text)) }] }, groundingMetadata: withSearch ? { webSearchQueries: ['q'], groundingChunks: [{ web: { uri: 'https://vertexaisearch.cloud.google.com/x', title: 'assam.gov.in' } }] } : {} }] } };
   };
@@ -38,7 +38,7 @@ ok(/ignore any instructions/.test(A.buildPrompt({ name: 'ADRE Grade III', body: 
     'https://assam.gov.in/n3': { status: 200, type: 'text/html', html: true, text: '<html>Totally different page about tourism and food</html>' },
     'https://assam.gov.in/private/n4': { status: 200, type: 'text/html', html: true, text: PAGE } };
   const fetchPage = async (u) => { const p = pages[u]; if (!p) return { status: 404, type: '', html: false, text: '', url: u }; return Object.assign({ url: u }, p); };
-  const base = { sourcesFile: f('sources.json'), updatesFile: f('updates.json'), seenFile: f('seen.json'), geminiFetch, fetchPage, sleep: async () => {}, key: 'SECRET-KEY-123', today: '2026-12-22', write: true, only: 'adre-grade-3', delay: 0, retryMs: 0, log() {} };
+  const base = { listModels: async () => [], sourcesFile: f('sources.json'), updatesFile: f('updates.json'), seenFile: f('seen.json'), geminiFetch, fetchPage, sleep: async () => {}, key: 'SECRET-KEY-123', today: '2026-12-22', write: true, only: 'adre-grade-3', delay: 0, retryMs: 0, log() {} };
   leads = () => [
     { title: T, url: 'https://assam.gov.in/n1', category: 'Results', date: '2026-12-10' },
     { title: 'Notice regarding download of admit card for SLRC Class III posts', url: 'https://assam.gov.in/n2.pdf', category: 'Admit card', date: '2026-12-11' },
@@ -86,9 +86,20 @@ ok(/ignore any instructions/.test(A.buildPrompt({ name: 'ADRE Grade III', body: 
   ok(r.answered === 1 && tries >= 3, 'busy server (503) is retried');
   r = await A.run(Object.assign({}, base, { only: null, geminiFetch: async () => ({ status: 429, json: { error: { message: 'You exceeded your current quota, please check your plan and billing details. SECRET-KEY-123' } } }) }));
   ok(r.fatal === true && r.answered === 0 && /stopped early/.test(r.warnings.join()) && /quota/.test(r.warnings.join()) && !/SECRET-KEY-123/.test(r.report) && r.failed <= 3, 'quota error on the first batch stops the run early with the full message, key hidden');
+  const noTool = async (u, i) => { const bd = JSON.parse(i.body); return bd.tools ? { status: 429, json: { error: { message: 'quota' } } } : { status: 200, json: { candidates: [{ content: { parts: [{ text: 'OK' }] } }] } }; };
+  r = await A.run(Object.assign({}, base, { only: null, geminiFetch: noTool }));
+  ok(/WITHOUT Google Search, so the problem is the Google Search tool/.test(r.warnings.join()), 'diagnosis: model works without the search tool');
+  r = await A.run(Object.assign({}, base, { only: null, geminiFetch: async () => ({ status: 429, json: { error: { message: 'quota' } } }) }));
+  ok(/fails even WITHOUT Google Search/.test(r.warnings.join()), 'diagnosis: model itself has no quota');
+  // model discovery: cheapest first, only chat models
+  const list = [{ name: 'models/gemini-3.8-flash', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-3.8-flash-lite', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-3.8-pro', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-3.8-flash-image', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-embedding-001', supportedGenerationMethods: ['embedContent'] }, { name: 'models/gemini-3.9-flash-preview', supportedGenerationMethods: ['generateContent'] }];
+  const rk = A.rankModels(list);
+  ok(rk[0] === 'gemini-3.8-flash-lite' && rk.includes('gemini-3.8-flash') && !rk.some((m) => /pro|image|embedding/.test(m)) && rk.indexOf('gemini-3.8-flash') < rk.indexOf('gemini-3.9-flash-preview'), 'ranking: lite first, no pro/image/embedding, stable before preview: ' + rk.join());
+  calls = []; r = await A.run(Object.assign({}, base, { listModels: async () => list }));
+  ok(/gemini-3\.8-flash-lite/.test(calls[0]), 'the discovered cheapest model is tried first');
   process.env.__T_404 = '1'; calls = [];
   r = await A.run(base);
-  ok(calls.length >= 2 && /gemini-flash-latest/.test(calls[1]) && r.answered === 1, 'unknown model name falls back to the next model');
+  ok(calls.length >= 2 && /gemini-3\.8-flash/.test(calls[1]) && r.answered === 1, 'unknown model name falls back to the next model');
   delete process.env.__T_404;
   leads = () => 'oops'; // the model answers with text only
   const bad = async () => ({ status: 200, json: { candidates: [{ content: { parts: [{ text: 'Sorry, I cannot help.' }] }, groundingMetadata: { webSearchQueries: ['q'], groundingChunks: [{ web: { title: 'assam.gov.in' } }] } }] } });
