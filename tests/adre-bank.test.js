@@ -2,7 +2,7 @@
 const assert = require('assert');
 const { courses } = require('../questions.js');
 const pub = require('../questions-public.js');
-const ADRE = courses.filter(c => c.class === 19);
+const ADRE = courses.filter(c => c.class === 19 && c.exam === 'ADRE');
 assert.strictEqual(ADRE.length, 12);
 ADRE.forEach(c => c.chapters.forEach(ch => assert(!ch.locked, c.id + ' ch' + ch.no + ' still locked')));
 const win = {}; new Function('window', require('fs').readFileSync(__dirname + '/../public/adre-bank.js', 'utf8'))(win);
