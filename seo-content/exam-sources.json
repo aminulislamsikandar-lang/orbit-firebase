@@ -1,0 +1,15 @@
+{
+  "allowHosts": ["sebaonline.org"],
+  "sources": [
+    {
+      "name": "assam-gov-latest-updates",
+      "url": "https://assam.gov.in/latest-updates-list-page",
+      "include": ["recruitment commission", "slrc", "class iii", "class-iii", "class iv", "class-iv", "adre", "grade iii", "grade iv"],
+      "exclude": [],
+      "routes": [
+        { "match": "class[\\s-]*[il1]{3}\\b|grade[\\s-]*[il1]{3}\\b", "exam": "adre-grade-3" },
+        { "match": "class[\\s-]*iv\\b|grade[\\s-]*iv\\b", "exam": "adre-grade-4" }
+      ]
+    }
+  ]
+}

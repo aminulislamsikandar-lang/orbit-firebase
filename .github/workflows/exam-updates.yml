@@ -1,0 +1,51 @@
+name: Exam updates check
+
+# Twice a day (08:00 and 18:00 IST) the checker opens the official notice pages in seo-content/exam-sources.json and, if it
+# finds new notices, opens ONE pull request ("exam-updates-bot") with draft entries for seo-content/exam-updates.json.
+# Nothing goes live until a person checks the drafts against the official notices and merges. GitHub can delay scheduled runs.
+on:
+  schedule:
+    - cron: '30 2,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: exam-updates-bot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check official pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the checker
+        run: node scripts/exam-updates-check.js --write --report "$RUNNER_TEMP/report.md"
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- seo-content/exam-updates.json seo-content/exam-updates-seen.json; then
+            echo "No new notices, nothing to do."
+            exit 0
+          fi
+          git config user.name "orbit-exam-updates-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B exam-updates-bot
+          git add seo-content/exam-updates.json seo-content/exam-updates-seen.json
+          git commit -m "Exam updates: draft entries from official pages (review before merging)"
+          git push --force origin exam-updates-bot
+          if [ -n "$(gh pr list --head exam-updates-bot --state open --json number --jq '.[0].number')" ]; then
+            gh pr edit exam-updates-bot --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --base main --head exam-updates-bot --title "Exam updates: review drafts" --body-file "$RUNNER_TEMP/report.md"
+          fi
