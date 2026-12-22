@@ -1,1 +1,21 @@
-{}
+{
+  "assam-gov-latest-updates": {
+    "baseline": "2026-12-22",
+    "urls": [
+      "https://assam.gov.in/sites/default/files/2025-11/SLRC_ClassIV_04112025_notice_allocation_department_0.pdf",
+      "https://assam.gov.in/sites/default/files/2025-10/notice%20result%202025%20sd.pdf",
+      "https://assam.gov.in/sites/default/files/2025-10/Notice%20No.%2095%20dated%2008.10.2025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/Notice%20on%2019%20Jun%202025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/Driving%20Skill%20Test%20Notice%2C%20dtd.%2030.05.25.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/Stenography%20Skill%20Test%20Notice%20dtd%2030.05.2025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/computer%20skill%20test%20notice%20dtd%2030.05.2025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-03/Notice%20Sd%20copy.pdf",
+      "https://assam.gov.in/sites/default/files/2025-03/NOTICE%20DTD.%2005-03-2025.pdf",
+      "https://assam.gov.in/sites/default/files/2024-12/Press%20Release%20dated%2016122024%20sd%20copy.pdf",
+      "https://assam.gov.in/sites/default/files/2024-11/Notice%20regarding%20Downloading%20of%20soft%20copy%20of%20%20OMR%20Answer%20sheet%20for%20class%20IV%20post%20held%20on%2027th%20October%2C%202024_0.pdf",
+      "https://assam.gov.in/scheme-page/894",
+      "https://assam.gov.in/sites/default/files/2024-10/Notice%20regarding%20download%20admit%20card%20of%20SLRC%20Class-IV%20posts.pdf",
+      "https://assam.gov.in/sites/default/files/2024-10/SLRC_ClassIV_021024_Notice_for_Admit_Card_Download%20%281%29.pdf"
+    ]
+  }
+}
