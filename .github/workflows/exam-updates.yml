@@ -21,7 +21,7 @@ jobs:
   check:
     name: Check official pages
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +36,7 @@ jobs:
       - name: Run the AI search agent (Gemini + Google Search)
         id: agent
         continue-on-error: true
+        timeout-minutes: 22
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |

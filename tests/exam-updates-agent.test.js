@@ -92,6 +92,17 @@ ok(/ignore any instructions/.test(A.buildPrompt({ name: 'ADRE Grade III', body: 
   const bad = async () => ({ status: 200, json: { candidates: [{ content: { parts: [{ text: 'Sorry, I cannot help.' }] }, groundingMetadata: { webSearchQueries: ['q'], groundingChunks: [{ web: { title: 'assam.gov.in' } }] } }] } });
   r = await A.run(Object.assign({}, base, { geminiFetch: bad }));
   ok(r.drafts.length === 0 && /not a JSON list/.test(r.warnings.join()), 'non-JSON reply is ignored');
+  // all exams, asked a few at a time; and a spent time budget stops asking (and says so)
+  const total = require('../exam-data.js').GROUPS.flatMap((g) => g.exams).length;
+  leads = () => [];
+  fs.writeFileSync(f('seen.json'), JSON.stringify({ 'ai-search': { baseline: '2026-12-01', urls: [] } }));
+  let inflight = 0, peak = 0;
+  const slow = async (u, i) => { inflight++; peak = Math.max(peak, inflight); await new Promise((r) => setTimeout(r, 5)); inflight--; return geminiFetch(u, i); };
+  r = await A.run(Object.assign({}, base, { only: null, geminiFetch: slow }));
+  ok(r.asked === total && r.answered === total && peak > 1 && peak <= 3, 'every exam is asked, at most 3 at a time: ' + r.asked + '/' + total + ' peak ' + peak);
+  fs.writeFileSync(f('sources.json'), JSON.stringify({ allowHosts: [], agent: { enabled: true, maxMinutes: 0 }, sources: [] }));
+  r = await A.run(Object.assign({}, base, { only: null }));
+  ok(r.asked === 0 && /time budget used up/.test(r.warnings.join()), 'a spent time budget stops asking and says so');
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(n + ' passed, 0 failed');
 })().catch((e) => { console.log('FAIL: ' + e.stack); console.log('0 passed, 1 failed'); process.exit(1); });

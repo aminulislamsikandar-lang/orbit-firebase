@@ -10,7 +10,7 @@
 // Anything that fails a check is listed for a person ("Needs a person") and never written to exam-updates.json.
 // Nothing goes live by itself: drafts go into the review pull request, like the other bot.
 //
-// Usage: node scripts/exam-updates-agent.js [--write] [--report file.md] [--only <exam-slug>] [--delay 4000] [--days 45]
+// Usage: node scripts/exam-updates-agent.js [--write] [--report file.md] [--only <exam-slug>] [--delay 2000] [--days 45]
 // Needs the environment variable GEMINI_API_KEY (a GitHub Actions secret). The key is sent in a request header, never printed.
 // Optional: GEMINI_MODEL (first model to try). Exit codes: 0 ok, 1 every AI request failed, 3 no key (skipped).
 'use strict';
@@ -147,7 +147,7 @@ async function verifyLead(o, lead, robotsCache) {
 
 // ---------- the run ----------
 async function run(opt) {
-  const o = Object.assign({ write: false, only: null, delay: 4000, retryMs: 5000, days: null, today: new Date().toISOString().slice(0, 10),
+  const o = Object.assign({ write: false, only: null, delay: 2000, retryMs: 5000, days: null, today: new Date().toISOString().slice(0, 10),
     geminiFetch, fetchPage, sleep: C.sleep, key: process.env.GEMINI_API_KEY || '', log: console.log }, opt);
   const EXD = require(path.join(ROOT, 'exam-data.js'));
   const cfg = JSON.parse(fs.readFileSync(o.sourcesFile, 'utf8'));
@@ -170,15 +170,29 @@ async function run(opt) {
   const robotsCache = {}, newUrls = [];
   const wanted = new Set();
 
-  for (const ex of exams) {
+  // Phase 1: ask Gemini, a few exams at a time (a grounded answer takes 10-40 s, so one by one would be too slow).
+  const par = ag.parallel || 3, deadline = Date.now() + (ag.maxMinutes != null ? ag.maxMinutes : 18) * 60000, replies = new Array(exams.length);
+  for (let i = 0; i < exams.length && !res.fatal; i += par) {
+    if (Date.now() >= deadline) { res.warnings.push('time budget used up: ' + exams.slice(i).map((x) => x.slug).join(', ') + ' were not asked this run'); break; }
+    await Promise.all(exams.slice(i, i + par).map(async (ex, j) => {
+      try { replies[i + j] = { ans: await askGemini(o, buildPrompt(ex, o.today, days)) }; o.log('asked ' + ex.slug); }
+      catch (e) { replies[i + j] = { err: e }; o.log('failed ' + ex.slug); }
+    }));
+    if (replies.slice(i, i + par).some((r) => r && r.err && r.err.fatal)) res.fatal = true;
+    await o.sleep(o.delay);
+  }
+
+  // Phase 2: check the leads of every answer, one exam after the other.
+  for (let k = 0; k < exams.length; k++) {
+    const ex = exams[k], rp = replies[k];
+    if (!rp) continue;
     res.asked++;
-    let ans;
-    try { ans = await askGemini(o, buildPrompt(ex, o.today, days)); }
-    catch (e) { res.failed++; res.warnings.push(ex.slug + ': AI request failed (' + e.message + ')'); if (e.fatal) { res.fatal = true; break; } await o.sleep(o.delay); continue; }
+    if (rp.err) { res.failed++; res.warnings.push(ex.slug + ': AI request failed (' + rp.err.message + ')'); continue; }
+    const ans = rp.ans;
     res.answered++;
     const leads = parseLeads(ans.text);
-    if (leads === null) { res.warnings.push(ex.slug + ': the AI reply was not a JSON list, ignored'); await o.sleep(o.delay); continue; }
-    if (!ans.queries.length || !ans.chunks.length) { if (leads.length) res.warnings.push(ex.slug + ': the AI gave ' + leads.length + ' link(s) without using Google Search sources, all ignored'); await o.sleep(o.delay); continue; }
+    if (leads === null) { res.warnings.push(ex.slug + ': the AI reply was not a JSON list, ignored'); continue; }
+    if (!ans.queries.length || !ans.chunks.length) { if (leads.length) res.warnings.push(ex.slug + ': the AI gave ' + leads.length + ' link(s) without using Google Search sources, all ignored'); continue; }
     for (const l of leads) {
       const url = l.url;
       if (known.has(url) || have.has(url) || wanted.has(ex.slug + ' ' + url)) continue;
@@ -198,7 +212,6 @@ async function run(opt) {
       const notes = [cat.note, v.dateOk ? '' : (l.date ? 'AI says ' + l.date + ' but the date was not confirmed on the page, so it is NOT written' : 'no date found, add publishedAt from the notice'), v.kind === 'file' ? 'PDF not read: confirm the title in the file' : 'AI search lead, page opened and title found'].filter(Boolean);
       res.drafts.push(Object.assign(e, { _note: notes.join('; ') }));
     }
-    await o.sleep(o.delay);
   }
 
   if (first && !res.fatal && res.answered) { res.baselined.push('ai-search (' + newUrls.length + ' links remembered, none drafted)'); res.manual = []; }
@@ -231,7 +244,7 @@ module.exports = { buildPrompt, parseLeads, grounded, titleMatches, pickCategory
 if (require.main === module) {
   const a = process.argv.slice(2), val = (n, d) => { const i = a.indexOf(n); return i >= 0 && a[i + 1] ? a[i + 1] : d; };
   run({
-    write: a.includes('--write'), only: val('--only', null), delay: Number(val('--delay', 4000)), days: Number(val('--days', 0)) || null,
+    write: a.includes('--write'), only: val('--only', null), delay: Number(val('--delay', 2000)), days: Number(val('--days', 0)) || null,
     sourcesFile: path.join(ROOT, 'seo-content', 'exam-sources.json'),
     updatesFile: path.join(ROOT, 'seo-content', 'exam-updates.json'),
     seenFile: path.join(ROOT, 'seo-content', 'exam-updates-seen.json'),
