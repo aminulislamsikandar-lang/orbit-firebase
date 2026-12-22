@@ -58,7 +58,8 @@ function renderSolution(entry, label) {
   if (entry.parts) h += entry.parts.map(p => '<h4>' + inline(p.h) + '</h4>' + blocks(p.blocks)).join('');
   if (Array.isArray(entry.tail)) h += blocks(entry.tail);
   if (!h) return '';
-  return '<div class="sol" lang="as"><p class="sl"><strong>' + esc(label || 'সমাধান') + '</strong></p>' + h + '</div>';
+  const en = entry.lang === 'en';   // English-medium solutions (Class 9 Advanced Maths): English label, lang="en"
+  return '<div class="sol" lang="' + (en ? 'en' : 'as') + '"><p class="sl"><strong>' + esc(label || (en ? 'Solution' : 'সমাধান')) + '</strong></p>' + h + '</div>';
 }
 
 // Plain text of a solution (for word counts and tests): all tags removed.

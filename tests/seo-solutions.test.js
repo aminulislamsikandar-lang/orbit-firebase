@@ -40,7 +40,7 @@ const text = h => SOL.toText(h.replace(/<style.*?<\/style>|<script.*?<\/script>/
 const m10 = P.filter(x => x.url.startsWith('/class-10/mathematics-assamese-medium/'));
 t('Class 10 Maths (Assamese medium) has 14 chapter pages', m10.length === 14, m10.length);
 const solDivs = m10.reduce((n, x) => n + (x.h.match(/<div class="sol" lang="as">/g) || []).length, 0);
-t('every ready-made Class 10 Maths solution is printed (one block per solved question)', solDivs === ids.length, solDivs + ' of ' + ids.length);
+t('every ready-made Class 10 Maths solution is printed (one block per solved question)', solDivs === ids.filter(i => /^m10c/.test(i)).length, solDivs + ' of ' + ids.filter(i => /^m10c/.test(i)).length);
 const c1 = m10.find(x => x.url.endsWith('/real-numbers/')), c1t = text(c1.h);
 t('chapter 1 page prints the real solution text of question 1 (140 = 2² × 5 × 7)', c1t.includes('140 = 2² × 5 × 7'));
 t('a solved question appears together with its question text (same list item)', /<li id="m10c1-a1"><p lang="as">[^<]+<\/p>(<ul>.*?<\/ul>)?<div class="sol"/s.test(c1.h));

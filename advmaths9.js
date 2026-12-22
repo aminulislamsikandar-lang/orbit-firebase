@@ -654,7 +654,7 @@ module.exports = {
       {
        "id": "am9en4-42-1",
        "no": 1,
-       "text": "Prove that: (i) (x+y+z)³ = (y+z−x)³+(z+x−y)³+(x+y−z)³+24xyz (ii) 27(a+b+c)³−(2a+b)³−(2b+c)³−(2c+a)³ = 3(a+2b+3c)(b+2c+3a)(c+2a+3b) (iii) (2a−b−c)³+(2b−c−a)³+(2c−a−b)³+3(a+b−2c)(2b+c−2a)(c+a−b) = 0 (iv) (a+2b)³+(b+2c)³+(c+2a)³+3(a+3b+2c)(b+3c+2a)(c+3a+2b) = 27(a+b+c)³ (v) (x−2y)³+(2y−3z)³+(3z−x)³ = 3(x−2y)(2y−3z)(3z−x) (vi) 8a³−3(a−b)(a+c)(2a+b−c) = (a+b)³+(a−c)³+(c−b)³ (vii) (2a+b+c)³+(a+2b+c)³+(a+b+2c)³ = 64(a+b+c)³−3(3a+3b+2c)(3a+2b+3c)(2a+3b+3c)",
+       "text": "Prove that: (i) (x+y+z)³ = (y+z−x)³+(z+x−y)³+(x+y−z)³+24xyz (ii) 27(a+b+c)³−(2a+b)³−(2b+c)³−(2c+a)³ = 3(a+2b+3c)(b+2c+3a)(c+2a+3b) (iii) (2a−b−c)³+(2b−c−a)³+(2c−a)³+3(a+b−2c)(2b+c−2a)(c+a−b) = b³ (iv) (a+2b)³+(b+2c)³+(c+2a)³+3(a+3b+2c)(b+3c+2a)(c+3a+2b) = 27(a+b+c)³ (v) (x−2y)³+(2y−3z)³+(3z−x)³ = 3(x−2y)(2y−3z)(3z−x) (vi) 8a³−3(a−b)(a+c)(2a+b−c) = (a+b)³+(a−c)³+(c−b)³ (vii) (2a+b+c)³+(a+2b+c)³+(a+b+2c)³ = 64(a+b+c)³−3(3a+3b+2c)(3a+2b+3c)(2a+3b+3c)",
        "video": "factorization identities class 9 maths"
       },
       {
@@ -785,7 +785,7 @@ module.exports = {
      ]
     }
    ],
-   "context": "Chapter 4: Special Product and Factorization (Class 9 Advanced Mathematics, SEBA, English medium). Exercises 4.2 and 4.3. Answer in simple English and show every step.\nIdentities: (a+b+c)³ = a³+b³+c³+3(a+b)(b+c)(c+a). If a+b+c = 0 then a³+b³+c³ = 3abc. a³+b³+c³−3abc = (a+b+c)(a²+b²+c²−ab−bc−ca). (a+b+c)(ab+bc+ca)−abc = (a+b)(b+c)(c+a). a²(b−c)+b²(c−a)+c²(a−b) = −(a−b)(b−c)(c−a). a³(b−c)+b³(c−a)+c³(a−b) = −(a−b)(b−c)(c−a)(a+b+c).\nCorrections to the book: 4.2 Q1(iii) and 4.3 Q3(ii) are misprinted (corrected in the question text). 4.2 Q6(v): abc = 236 and ab+bc+ca = 67.5."
+   "context": "Chapter 4: Special Product and Factorization (Class 9 Advanced Mathematics, SEBA, English medium). Exercises 4.2 and 4.3. Answer in simple English and show every step.\nIdentities: (a+b+c)³ = a³+b³+c³+3(a+b)(b+c)(c+a). If a+b+c = 0 then a³+b³+c³ = 3abc. a³+b³+c³−3abc = (a+b+c)(a²+b²+c²−ab−bc−ca). (a+b+c)(ab+bc+ca)−abc = (a+b)(b+c)(c+a). a²(b−c)+b²(c−a)+c²(a−b) = −(a−b)(b−c)(c−a). a³(b−c)+b³(c−a)+c³(a−b) = −(a−b)(b−c)(c−a)(a+b+c).\nCorrections to the book: 4.3 Q3(ii) is misprinted (corrected in the question text). 4.2 Q4(vii) correct factors are (a−2b)(3c−2b)(3c+a). 4.2 Q6(v): abc = 236 and ab+bc+ca = 67.5."
   },
   {
    "no": 5,
@@ -1186,6 +1186,12 @@ module.exports = {
        "no": 6,
        "text": "Express using the symbol Σ: (i) 2+4+6+8+10+12 (ii) 1+3+5+7+9+11+13+15 (iii) 1−2+3−4+5−6+7−8 (iv) a+(a+d)+(a+2d)+(a+3d)",
        "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-61-7",
+       "no": 7,
+       "text": "In each of the following, the first term and the relation between uₙ and uₙ₋₁ are given. Find the first four terms of each sequence: (i) U₁ = 1, Uₙ = 2Uₙ₋₁ (ii) U₁ = −1, Uₙ = Uₙ₋₁/n, (n ≥ 2) (iii) U₁ = 1, Uₙ − 3 = Uₙ₋₁ (iv) U₁ = U₂ = 2, Uₙ = Uₙ₋₁ − 1, (n > 2) (v) U₁ = 3, U₂ = 2, Uₙ = ½(Uₙ₋₁ + Uₙ₋₂) (vi) U₁ = 0, Uₙ = (1 − n)² + Uₙ₋₁",
+       "video": "arithmetic geometric progression class 9 maths"
       }
      ]
     },
@@ -1195,7 +1201,7 @@ module.exports = {
       {
        "id": "am9en6-62-1",
        "no": 1,
-       "text": "Choose the arithmetic progressions: (i) 4, 8, 12, 16, 20, … (ii) 5/2, 3/2, 1/2, −1/2, −3/2, … (iii) 1², 2², 3², 4², 5², … (iv) −2⅔, −21/10, −8/5, −11/10, −3/5, … (v) 1−2x, 1+x, 1, 1−x, −1−2x, … (vi) 0.8, 2.8, 3.8, 5.8, 4.8, … (vii) 0, 3, 8, 15, 24, … (viii) 4, 7, 10, 13, 16, …",
+       "text": "Choose the arithmetic progressions: (i) 4, 8, 12, 16, 20, … (ii) 5/2, 3/2, 1/2, −1/2, −3/2, … (iii) 1², 2², 3², 4², 5², … (iv) −2 3/5, −21/10, −8/5, −11/10, −3/5, … (v) 1−2x, 1+x, 1, 1−x, −1−2x, … (vi) 0.8, 2.8, 3.8, 5.8, 4.8, … (vii) 0, 3, 8, 15, 24, … (viii) 4, 7, 10, 13, 16, …",
        "video": "arithmetic geometric progression class 9 maths"
       },
       {
@@ -1279,7 +1285,7 @@ module.exports = {
       {
        "id": "am9en6-62-15",
        "no": 15,
-       "text": "In an AP, if the mth term is n times the nth term, find its (m+n)th term.",
+       "text": "In an AP, if m times the mth term is equal to n times the nth term, find its (m+n)th term.",
        "video": "arithmetic geometric progression class 9 maths"
       },
       {
@@ -1297,7 +1303,79 @@ module.exports = {
       {
        "id": "am9en6-62-18",
        "no": 18,
-       "text": "In an AP, Sₙ = n²P and Sₘ = m²P (m ≠ n). Show that Sₚ = p³.",
+       "text": "In an AP, Sₙ = n²p and Sₘ = m²p (m ≠ n). Show that Sₚ = p³.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-19",
+       "no": 19,
+       "text": "The measures of the three angles of a triangle are in AP. If the measure of the biggest angle is twice the measure of the smallest angle, find the angles of the triangle.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-20",
+       "no": 20,
+       "text": "The ratio of the sums to n terms of two arithmetic progressions is (7n + 1) : (4n + 27). Find the ratio of their 11th terms.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-21",
+       "no": 21,
+       "text": "In an AP, prove that tₚ + tₚ₊₂q = 2tₚ₊q.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-22",
+       "no": 22,
+       "text": "In an AP, if the mth term is n and the nth term is m, find the pth and the (m+n)th terms of the AP.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-23",
+       "no": 23,
+       "text": "If α and β are the pth and qth terms of an AP, show that the sum of the first (p+q) terms of the AP is ½(p+q)(α + β + (α − β)/(p − q)).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-24",
+       "no": 24,
+       "text": "If the first, second and nth terms of an AP are a, b and l respectively, show that n = (2a − b − l)/(a − b) and Sₙ = (a + l)(2a − b − l)/(2(a − b)).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-25",
+       "no": 25,
+       "text": "If in an AP, T_q = 2T_p and T_r = 2T_q, prove that 2p − 3q + r = 0 (here T_p, T_q, T_r are the pth, qth and rth terms).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-26",
+       "no": 26,
+       "text": "The first term and common difference of an AP are a and d. In another AP the first term and the common difference are a′ and d′. If Sₘ = S′ₘ, prove that m = 1 + 2(a − a′)/(d′ − d) (Sₘ and S′ₘ are the sums to m terms of the two series).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-27",
+       "no": 27,
+       "text": "In three arithmetic progressions the first terms are the same and the common differences are 2, 4 and 6. If the sums of n terms of the three series are S₁, S₂, S₃, show that 2S₂ = S₁ + S₃.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-28",
+       "no": 28,
+       "text": "(i) Find the sum of the natural numbers lying between 250 and 1000 which are divisible by 3. (ii) Find the sum of the integers lying between 1 and 100 which are divisible by 2 or 5.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-29",
+       "no": 29,
+       "text": "If the sum of the first n even natural numbers is S₁ and the sum of the first n odd natural numbers is S₂, prove that n·S₁ = (n + 1)S₂.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-62-30",
+       "no": 30,
+       "text": "A man has borrowed Rs. 4050 on the condition of repaying in monthly instalments. He paid Rs. 200 as the first instalment, and in each of the remaining instalments he paid Rs. 25 more than the preceding instalment. Find the number of instalments needed to repay the whole amount.",
        "video": "arithmetic geometric progression class 9 maths"
       }
      ]
@@ -1356,7 +1434,97 @@ module.exports = {
       {
        "id": "am9en6-63-9",
        "no": 9,
-       "text": "(a) If b is the GM of a and c, prove (a²−b²)(b²+c²) = (b²−c²)(a²+b²). (b) If a, b, c are in GP, prove 1/(a+b), 1/(b+b), 1/(b+c) are in AP.",
+       "text": "(a) If b is the GM of a and c, prove (a²−b²)(b²+c²) = (b²−c²)(a²+b²). (b) If a, b, c are in GP, prove 1/(a+b), 1/(b+b), 1/(b+c) are in AP. (c) If a, b, c form an AP and b, c, a form a GP, prove that a = 2bc/(b + c).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-10",
+       "no": 10,
+       "text": "If a, b, c, d are in GP, show that the following expressions are also in GP: (i) (a − b)², (b − c)², (c − d)² (ii) a² + b², b² + c², c² + d² (iii) 1/(a² + b²), 1/(b² + c²), 1/(c² + d²) (iv) abc − a², acd − b², bd² − c²",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-11",
+       "no": 11,
+       "text": "If in a GP the pth, qth and rth terms are x, y and z respectively, show that x^(q−r) · y^(r−p) · z^(p−q) = 1.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-12",
+       "no": 12,
+       "text": "G₁ and G₂ are the two GMs between two numbers and A is the AM of those two numbers. Show that 2A = G₁²/G₂ + G₂²/G₁.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-13",
+       "no": 13,
+       "text": "If the (p+q)th and the (p−q)th terms of a GP are m and n respectively, find its pth term.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-14",
+       "no": 14,
+       "text": "The product of 8 geometric means between 8 and 1/64 is P. Again, G is the GM between 8 and 1/64. Show that P = G⁸.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-15",
+       "no": 15,
+       "text": "Show that the product of m geometric means between a and b is (ab)^(m/2).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-16",
+       "no": 16,
+       "text": "In a GP the sums of n, 2n and 3n terms are S₁, S₂ and S₃ respectively. Prove that S₁, S₂ − S₁ and S₃ − S₂ are in GP.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-17",
+       "no": 17,
+       "text": "If S_p and S′_p are the sums of the series 1 + r^p + r^(2p) + … (to infinity) and 1 − r^p + r^(2p) − … (to infinity), prove that S_p + S′_p = 2S_(2p).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-18",
+       "no": 18,
+       "text": "Divide 63 into three parts in such a way that they form a GP and the product of the first two parts is equal to 3/4 times the third part.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-19",
+       "no": 19,
+       "text": "The numbers A, B, C lie between 2 and 18. 2, A, B form an AP and B, C, 18 form a GP. If A + B + C = 25, find A, B, C.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-20",
+       "no": 20,
+       "text": "The sum of two terms is 100. Their AM and GM are A and G respectively. If A : G = 5 : 4, find the two terms.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-21",
+       "no": 21,
+       "text": "Show that in a GP the product of the two rth terms, one from the beginning and the other from the end, is equal to the product of the first term and the last term.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-22",
+       "no": 22,
+       "text": "a, b, c are in GP. If x is the AM of a and b, and y is the AM of b and c, prove that (i) a/x + c/y = 2 (ii) 1/x + 1/y = 2/b.",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-23",
+       "no": 23,
+       "text": "If the pth, qth and rth terms of an AP are in GP, show that the common ratio of the GP is (r − q)/(q − p).",
+       "video": "arithmetic geometric progression class 9 maths"
+      },
+      {
+       "id": "am9en6-63-24",
+       "no": 24,
+       "text": "Determine a quadratic equation in x such that the AM and the GM of its two roots are A and G respectively.",
        "video": "arithmetic geometric progression class 9 maths"
       }
      ]
@@ -1397,7 +1565,7 @@ module.exports = {
      ]
     }
    ],
-   "context": "Chapter 6: Sequence and Series (Class 9 Advanced Mathematics, SEBA, English medium). Exercises 6.1 to 6.4. Answer in simple English and show every step.\nAP: tₙ = a+(n−1)d, Sₙ = n/2 [2a+(n−1)d] = n/2 (a+l). Arithmetic means: d = (b−a)/(m+1). GP: tₙ = arⁿ⁻¹, Sₙ = a(rⁿ−1)/(r−1) for r ≠ 1, S∞ = a/(1−r) if |r| < 1. Geometric mean of a and b is √(ab); AM ≥ GM. Σr = n(n+1)/2, Σr² = n(n+1)(2n+1)/6, Σr³ = [n(n+1)/2]².\nNotes on the book: in 6.2 Q18 the constant P and the term index p are confused; with Sₙ = n²P the answer is Sₚ = p²P (equal to p³ only when the constant equals p), so explain this. In 6.3 Q4(iii) the series is 1+1/10+1/100+…, sum 10/9. In 6.3 Q9(b) read the denominators as a+b, 2b, b+c. In 6.4 Q3 and 6.1 Q3(iii) the index letter is mixed (r or n); use the same letter."
+   "context": "Chapter 6: Sequence and Series (Class 9 Advanced Mathematics, SEBA, English medium). Exercises 6.1 to 6.4. Answer in simple English and show every step.\nAP: tₙ = a+(n−1)d, Sₙ = n/2 [2a+(n−1)d] = n/2 (a+l). Arithmetic means: d = (b−a)/(m+1). GP: tₙ = arⁿ⁻¹, Sₙ = a(rⁿ−1)/(r−1) for r ≠ 1, S∞ = a/(1−r) if |r| < 1. Geometric mean of a and b is √(ab); AM ≥ GM. Σr = n(n+1)/2, Σr² = n(n+1)(2n+1)/6, Σr³ = [n(n+1)/2]².\nNotes on the book: in 6.2 Q18 the constant P and the term index p are confused; with Sₙ = n²P the answer is Sₚ = p²P (equal to p³ only when the constant equals p), so explain this. In 6.3 Q4(iii) the series is 1+1/10+1/100+…, sum 10/9. In 6.3 Q9(b) read the denominators as a+b, 2b, b+c. In 6.4 Q3 and 6.1 Q3(iii) the index letter is mixed (r or n); use the same letter. In 6.3 Q10(iv) the third term is printed as bd² − ac²; it must be bd² − c² for the three terms to be in GP (misprint), so solve it that way and say so."
   },
   {
    "no": 7,

@@ -101,7 +101,7 @@
     if (!s) return '';
     return '<!doctype html><html lang="as"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc((s.ex || '') + ' Q' + (s.no || '')) + '</title>'
       + '<link href="https://fonts.googleapis.com/css2?family=' + (s.lang === 'ar' ? 'Noto+Naskh+Arabic:wght@400;700&family=' : '') + 'Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"><style>' + PAGE_CSS + (s.lang === 'ar' ? AR_CSS : '') + '</style>'
-      + '<main><div class="card"><h2>' + (s.title ? esc(s.title) : esc(s.ex || '') + ' · প্ৰশ্ন ' + esc(s.no || '')) + '</h2><p><b>' + esc(s.q || '') + '</b></p>' + (s.qa ? '<p class="ar" dir="rtl">' + esc(s.qa) + '</p>' : '') + '<p class="sol">' + esc(s.lbl || 'সমাধান:') + '</p>' + body(s) + '</div></main></html>';
+      + '<main><div class="card"><h2>' + (s.title ? esc(s.title) : esc(s.ex || '') + (s.lang === 'en' ? ' · Question ' : ' · প্ৰশ্ন ') + esc(s.no || '')) + '</h2><p><b>' + esc(s.q || '') + '</b></p>' + (s.qa ? '<p class="ar" dir="rtl">' + esc(s.qa) + '</p>' : '') + '<p class="sol">' + esc(s.lbl || (s.lang === 'en' ? 'Solution:' : 'সমাধান:')) + '</p>' + body(s) + '</div></main></html>';
   }
   const FULL = {};   // id -> its full-screen layer (kept after minimise so reopening is instant and keeps the scroll position)
   let current = null;
@@ -383,7 +383,7 @@
     P.snap = snap;
     if (snap.url) { P.img.src = snap.url; P.img.style.display = 'block'; }
     P.send.disabled = false; P.send.style.opacity = '1';
-    askAI(id, AUTO);
+    askAI(id, (data()[id] || {}).lang === 'en' ? 'Explain this part in simple English.' : AUTO);
   }
 
   function open(id) {
