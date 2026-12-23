@@ -1,9 +1,10 @@
 name: Exam updates check
 
-# Twice a day (08:00 and 18:00 IST) the checker opens the official notice pages in seo-content/exam-sources.json and, if GEMINI_API_KEY
-# is set, an AI search agent looks for notices of every exam in exam-data.js (the script verifies each link). If it
-# finds new notices, opens ONE pull request ("exam-updates-bot") with draft entries for seo-content/exam-updates.json.
-# Nothing goes live until a person checks the drafts against the official notices and merges. GitHub can delay scheduled runs.
+# Twice a day (08:00 and 18:00 IST) the checker opens the official notice pages in seo-content/exam-sources.json.
+# New notices are PUBLISHED AUTOMATICALLY: the entries are committed to main and the site is deployed (needs the FIREBASE_SERVICE_ACCOUNT secret).
+# Only a title taken from the official page, its link, a category from fixed keywords and a date that is printed on the page are ever used; nothing is guessed.
+# Safety net: if one run finds more than MAX_AUTO new notices (a page layout change would do that), nothing is published and ONE pull request is opened for a person.
+# The optional AI search (Gemini + Google Search) is switched off in exam-sources.json because Google Search has no free quota. GitHub can delay scheduled runs.
 on:
   schedule:
     - cron: '30 2,12 * * *'
@@ -22,6 +23,8 @@ jobs:
     name: Check official pages
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      FB_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +36,7 @@ jobs:
         id: scrape
         continue-on-error: true
         run: node scripts/exam-updates-check.js --write --report "$RUNNER_TEMP/report.md"
-      - name: Run the AI search agent (Gemini + Google Search)
+      - name: Run the AI search agent (only if switched on in exam-sources.json)
         id: agent
         continue-on-error: true
         timeout-minutes: 22
@@ -42,27 +45,56 @@ jobs:
         run: |
           touch "$RUNNER_TEMP/report.md"
           node scripts/exam-updates-agent.js --write --report "$RUNNER_TEMP/report.md"
-      - name: Fail the run if both checks failed
-        if: steps.scrape.outcome == 'failure' && steps.agent.outcome == 'failure'
+      - name: Show the report on the run page
+        if: always()
         run: |
-          echo "::error::Both the page checker and the AI search failed. See the two steps above (a blocked site and a missing GEMINI_API_KEY are the usual reasons)."
+          touch "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail the run if no official page could be read
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "::error::The page checker failed: no official page could be read (a blocked site is the usual reason). See the 'Run the checker' step and the report above."
           exit 1
-      - name: Open or update the pull request
+      - name: Publish new notices (or open a review PR if something looks off)
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
+          MAX_AUTO: '25'
         run: |
+          echo "deploy=false" >> "$GITHUB_OUTPUT"
           if git diff --quiet -- seo-content/exam-updates.json seo-content/exam-updates-seen.json; then
             echo "No new notices, nothing to do."
             exit 0
           fi
+          NEW=$(node -e "const fs=require('fs'),cp=require('child_process');const rd=s=>{try{const v=JSON.parse(s);return Array.isArray(v)?v:[]}catch(e){return []}};const a=rd(cp.execSync('git show HEAD:seo-content/exam-updates.json',{encoding:'utf8'}));const b=rd(fs.readFileSync('seo-content/exam-updates.json','utf8'));console.log(Math.max(0,b.length-a.length))")
+          echo "New notices in this run: $NEW (auto-publish limit: $MAX_AUTO)"
           git config user.name "orbit-exam-updates-bot"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -B exam-updates-bot
-          git add seo-content/exam-updates.json seo-content/exam-updates-seen.json
-          git commit -m "Exam updates: draft entries from official pages (review before merging)"
-          git push --force origin exam-updates-bot
-          if [ -n "$(gh pr list --head exam-updates-bot --state open --json number --jq '.[0].number')" ]; then
-            gh pr edit exam-updates-bot --body-file "$RUNNER_TEMP/report.md"
+          if [ "$NEW" -le "$MAX_AUTO" ]; then
+            git add seo-content/exam-updates.json seo-content/exam-updates-seen.json
+            git commit -m "Exam updates: $NEW new notice(s) from official pages [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            if [ "$NEW" -gt 0 ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; fi
           else
-            gh pr create --base main --head exam-updates-bot --title "Exam updates: review drafts" --body-file "$RUNNER_TEMP/report.md"
+            echo "::warning::$NEW new notices in one run is more than $MAX_AUTO. Nothing was published; a review pull request was opened instead."
+            git checkout -B exam-updates-bot
+            git add seo-content/exam-updates.json seo-content/exam-updates-seen.json
+            git commit -m "Exam updates: $NEW draft entries from official pages (review before merging)"
+            git push --force origin exam-updates-bot
+            if [ -n "$(gh pr list --head exam-updates-bot --state open --json number --jq '.[0].number')" ]; then
+              gh pr edit exam-updates-bot --body-file "$RUNNER_TEMP/report.md"
+            else
+              gh pr create --base main --head exam-updates-bot --title "Exam updates: review drafts" --body-file "$RUNNER_TEMP/report.md"
+            fi
           fi
+      - uses: google-github-actions/auth@v2
+        if: steps.publish.outputs.deploy == 'true' && env.FB_SA != ''
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Deploy hosting
+        if: steps.publish.outputs.deploy == 'true' && env.FB_SA != ''
+        run: npx --yes firebase-tools@latest deploy --only hosting --project orbitai-9feb8 --non-interactive
+      - name: Deploy skipped (no FIREBASE_SERVICE_ACCOUNT secret)
+        if: steps.publish.outputs.deploy == 'true' && env.FB_SA == ''
+        run: echo "::warning::New notices were saved to main, but the site was NOT deployed because the FIREBASE_SERVICE_ACCOUNT secret is missing. Add it (docs/EXAM-UPDATES-BOT.md) or run firebase deploy yourself."

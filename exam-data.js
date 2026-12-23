@@ -23,7 +23,7 @@ const GROUPS = [
     { slug: 'assam-cooperative-bank', name: 'Assam Cooperative Bank', body: 'Apex Bank recruitment', note: 'Notification and merit lists', desc: 'Latest Assam Cooperative Apex Bank recruitment notices and merit lists.' } ] },
   { name: 'Teaching and entrance', blurb: 'Eligibility tests and admission exams.', exams: [
     { slug: 'assam-tet', name: 'Assam TET', body: 'Teacher Eligibility Test', note: 'Eligibility for teaching posts', desc: 'Latest Assam Teacher Eligibility Test (TET) notices: notification, exam dates, admit card and results.' },
-    { slug: 'assam-cee', name: 'Assam CEE', body: 'Combined Entrance Examination', note: 'Admission to undergraduate courses', desc: 'Latest Assam Combined Entrance Examination (CEE) notices: application, exam dates, admit card and results.' } ] },
+    { slug: 'assam-cee', name: 'Assam CEE', body: 'Assam Science and Technology University', note: 'B.Tech admission in Assam', desc: 'Latest Assam Combined Entrance Examination (CEE) notices from ASTU: application, exam dates, admit card and results for B.Tech admission in Assam.' } ] },
   { name: 'Universities', blurb: 'Semester exams, routines and results.', exams: [
     { slug: 'gauhati-university', name: 'Gauhati University', body: 'Exam routine and results', note: 'Semester and annual exams', desc: 'Latest Gauhati University exam routines, notices and results.' },
     { slug: 'dibrugarh-university', name: 'Dibrugarh University', body: 'Exam routine and results', note: 'Semester and annual exams', desc: 'Latest Dibrugarh University exam routines, notices and results.' } ] }

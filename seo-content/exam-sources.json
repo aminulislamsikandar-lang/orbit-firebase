@@ -1,7 +1,9 @@
 {
   "allowHosts": [
+    "ac.in",
+    "centralselectionboard.com",
     "sebaonline.org",
-    "ac.in"
+    "slprbassam.in"
   ],
   "sources": [
     {
@@ -29,10 +31,163 @@
           "exam": "adre-grade-4"
         }
       ]
+    },
+    {
+      "name": "seba-notices",
+      "url": "https://sebaonline.org/",
+      "include": [],
+      "exclude": [],
+      "routes": [
+        {
+          "match": "hslc|class[\\s-]*x\\b|high school leaving",
+          "exam": "hslc-class-10"
+        },
+        {
+          "match": "\\btet\\b|teacher eligibility",
+          "exam": "assam-tet"
+        }
+      ]
+    },
+    {
+      "name": "ahsec-notices",
+      "url": "https://ahsec.assam.gov.in/",
+      "exam": "hs-class-12",
+      "include": [
+        " hs ",
+        "hs final",
+        "higher secondary",
+        "xii",
+        "class 12",
+        "class-12",
+        "ahsec"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "apsc-notices",
+      "url": "https://apsc.gov.in/",
+      "include": [],
+      "exclude": [],
+      "routes": [
+        {
+          "match": "combined competitive|\\bcce\\b",
+          "exam": "apsc-cce"
+        },
+        {
+          "match": "home guard|forest",
+          "exam": "forest-and-home-guard"
+        },
+        {
+          "match": "\\b(jaa|jdo)\\b|junior administrative|junior development|research assistant|assistant engineer|assistant professor|medical officer",
+          "exam": "apsc-other-posts"
+        }
+      ]
+    },
+    {
+      "name": "slprb-notices",
+      "url": "https://slprbassam.in/",
+      "include": [],
+      "exclude": [],
+      "routes": [
+        {
+          "match": "constable|unarmed branch|armed branch",
+          "exam": "assam-police-constable"
+        },
+        {
+          "match": "sub[\\s-]*inspector|\\bsi\\b",
+          "exam": "assam-police-si"
+        }
+      ]
+    },
+    {
+      "name": "dme-notices",
+      "url": "https://dme.assam.gov.in/",
+      "exam": "dme-assam",
+      "include": [
+        "recruitment",
+        "grade",
+        "advertisement",
+        "examination",
+        "admit",
+        "result",
+        "interview"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "gauhati-university-notices",
+      "url": "https://www.gauhati.ac.in/",
+      "exam": "gauhati-university",
+      "include": [
+        "exam",
+        "result",
+        "routine",
+        "admit",
+        "semester",
+        "notification"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "dibrugarh-university-notices",
+      "url": "https://dibru.ac.in/",
+      "exam": "dibrugarh-university",
+      "include": [
+        "exam",
+        "result",
+        "routine",
+        "admit",
+        "semester",
+        "notification"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "assam-tet-ssa",
+      "url": "https://ssa.assam.gov.in/",
+      "exam": "assam-tet",
+      "include": [
+        "tet",
+        "eligibility test"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "astu-cee",
+      "url": "https://astu.ac.in/",
+      "exam": "assam-cee",
+      "include": [
+        "cee",
+        "combined entrance"
+      ],
+      "exclude": []
+    },
+    {
+      "name": "gauhati-high-court-recruitment",
+      "url": "https://ghconline.gov.in/index.php/recruitment-notices",
+      "exam": "gauhati-high-court",
+      "include": [],
+      "exclude": [
+        "archive"
+      ]
+    },
+    {
+      "name": "btc-central-selection-board",
+      "url": "https://www.centralselectionboard.com/",
+      "exam": "btr-grade-3-4",
+      "include": [
+        "grade",
+        "recruitment",
+        "admit",
+        "result",
+        "notice",
+        "advertisement"
+      ],
+      "exclude": []
     }
   ],
   "agent": {
-    "enabled": true,
+    "enabled": false,
     "days": 45,
     "maxDrafts": 25,
     "maxExams": 40,

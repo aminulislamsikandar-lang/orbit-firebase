@@ -16,7 +16,7 @@ const UA = 'OrbitExamUpdatesBot/1.0 (+https://orbittutorial.web.app; checks publ
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- pure helpers (unit-tested) ----------
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&ndash;|&mdash;|&#821[12];/g, '\u2013').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const strip = (h) => decode(h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
@@ -39,9 +39,19 @@ function collectDates(text, today) {
 }
 function parseDate(text, today) { const good = collectDates(text, today); return good.length ? good[0] : null; }
 
+// Many government pages write the notice as plain text followed by a short link like "(View)" or "(Download)".
+// For such a link the text before it (inside the same list item / paragraph / row) is used as its title.
+const GENERIC_LINK = /^\(?\s*(?:view|download|apply(?: now| online| here)?|click here|here|details?|more|read more|pdf|notice|link|open|notification|advertisement)\s*\)?\.?$/i;
+function contextBefore(html, idx) {
+  const chunk = html.slice(Math.max(0, idx - 700), idx);
+  const cut = Math.max(...['</a>', '</li>', '</p>', '</tr>', '</div>', '<li', '<p', '<br', '<tr', '<td'].map((t) => chunk.lastIndexOf(t)));
+  let t = strip(cut >= 0 ? chunk.slice(cut) : chunk).replace(/[\s\-\u2013\u2014:(\[]+$/, '');
+  if (t.length > 250) t = t.slice(t.length - 250).replace(/^\S*\s/, '');
+  return t;
+}
 // All links on a page with their text and (if any) the date text right after the link, before the next link.
 function extractLinks(html, baseUrl) {
-  const out = [], seen = new Set();
+  const out = [], seen = new Set(), ctxSeen = new Set();
   const re = /<a\s[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi;
   const hits = [];
   let m;
@@ -54,7 +64,9 @@ function extractLinks(html, baseUrl) {
     if (seen.has(url)) return;
     seen.add(url);
     const next = hits[i + 1] ? hits[i + 1].start : Math.min(html.length, h.end + 400);
-    out.push({ url, text: strip(h.inner), after: strip(html.slice(h.end, Math.min(next, h.end + 400))) });
+    let text = strip(h.inner);
+    if (text.length < 12 || GENERIC_LINK.test(text)) { const c = contextBefore(html, h.start); if (c.length >= 12 && !ctxSeen.has(c)) { ctxSeen.add(c); text = c; } }
+    out.push({ url, text, after: strip(html.slice(h.end, Math.min(next, h.end + 400))) });
   });
   return out;
 }
@@ -174,6 +186,7 @@ async function run(opt) {
         const d = parseDate(l.text + ' ' + l.after, o.today);
         for (const ex of exams) {
           const e = { exam: ex, category: cat, title: l.text, sourceUrl: l.url, sourceName: new URL(l.url).hostname.replace(/^www\./, '') };
+          e.addedAt = o.today;   // the day the bot first saw it (used for ordering); publishedAt is only set when the page prints a date
           if (d) e.publishedAt = d.date;
           res.drafts.push(Object.assign(e, { _note: d ? (d.ambiguous ? 'date read as dd-mm-yyyy, please confirm' : '') : 'no date found, add publishedAt from the notice' }));
         }

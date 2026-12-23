@@ -262,16 +262,19 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
 out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1>' + learnList.join('') }));
 // ---- Exam updates: /exam-updates/ hub + one page per exam (exam-data.js). Updates come from seo-content/exam-updates.json. ----
 const EXD = require('./exam-data.js');
+// Ordering and age use addedAt (the day the bot first saw a notice) and fall back to publishedAt; entries older than 180 days are not shown.
+const exKey = u => String(u.addedAt || u.publishedAt || '');
 const EXU = (() => {
   let a = []; try { a = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-content', 'exam-updates.json'), 'utf8')) } catch (e) {}
   const slugs = new Set(EXD.GROUPS.flatMap(g => g.exams.map(x => x.slug)));
   return (Array.isArray(a) ? a : []).filter(u => u && slugs.has(u.exam) && u.title && /^https:\/\//.test(u.sourceUrl || '') && EXD.CATEGORIES.includes(u.category))
-    .sort((x, y) => String(y.publishedAt || '').localeCompare(String(x.publishedAt || '')));
+    .filter(u => { const k = exKey(u), cut = new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10); return !k || k >= cut })
+    .sort((x, y) => exKey(y).localeCompare(exKey(x)));
 })();
 const XCSS = ':root{--ac:#8a5200;--cb:#f6f3ec;--ln:#d8d2c4;--mut:#555}@media(prefers-color-scheme:dark){:root{--ac:#ffb454;--cb:#171716;--ln:#2e2e2b;--mut:#b4b4ae}}body{max-width:1100px;padding:16px 20px 32px}.xk{color:var(--ac);font-size:12px;font-weight:600;letter-spacing:.06em;margin:0}.xg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding:0;list-style:none}.xg li{margin:0}.xc{display:flex;flex-direction:column;gap:6px;min-height:132px;height:100%;padding:20px;border:1px solid var(--ln);border-radius:16px;background:var(--cb);color:inherit;text-decoration:none;box-sizing:border-box}a.xc:hover{border-color:var(--ac)}.xc h3{margin:0;font-size:1.2rem;line-height:1.25}.xc p{margin:0;color:var(--mut);font-size:.9rem}.xc .go{margin-top:auto;font-weight:600;font-size:.9rem;color:inherit}.xs{width:100%;max-width:520px;min-height:48px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--cb);color:inherit;font:inherit;box-sizing:border-box}.xu{margin:12px 0;padding:18px;border:1px solid var(--ln);border-radius:14px;background:var(--cb)}.xu h3{margin:6px 0;font-size:1.1rem}.xd{display:inline-block;padding:3px 10px;border-radius:8px;background:rgba(255,180,84,.16);font-size:.85rem}.xm{color:var(--mut);font-size:.85rem}';
 const exUpdate = (u, showExam) => { const ex = EXD.GROUPS.flatMap(g => g.exams).find(x => x.slug === u.exam);
   return '<article class="xu"><p class="xk">' + esc(showExam ? ex.name.toUpperCase() + ' · ' : '') + esc(u.category.toUpperCase()) + '</p><h3>' + esc(u.title) + '</h3><p>' + (u.keyDate ? '<span class="xd">' + esc(u.keyDate) + '</span> ' : '') +
-    '<a href="' + esc(u.sourceUrl) + '" rel="noopener nofollow">Source: ' + esc(u.sourceName || u.sourceUrl.replace(/^https:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (u.publishedAt ? ' <span class="xm">· <time datetime="' + esc(u.publishedAt) + '">' + esc(u.publishedAt) + '</time></span>' : '') + '</p></article>'; };
+    '<a href="' + esc(u.sourceUrl) + '" rel="noopener nofollow">Source: ' + esc(u.sourceName || u.sourceUrl.replace(/^https:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (u.publishedAt ? ' <span class="xm">· <time datetime="' + esc(u.publishedAt) + '">' + esc(u.publishedAt) + '</time></span>' : (u.addedAt ? ' <span class="xm">· Added <time datetime="' + esc(u.addedAt) + '">' + esc(u.addedAt) + '</time></span>' : '')) + '</p></article>'; };
 const exNote = '<p class="xm">Updates are collected from official websites. Always confirm dates and details on the source link.</p>';
 let exPages = 0;
 for (const g of EXD.GROUPS) for (const x of g.exams) {
@@ -279,8 +282,8 @@ for (const g of EXD.GROUPS) for (const x of g.exams) {
   out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Orbit AI Tutor', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
     ld: crumbs([['Orbit', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
     body: '<nav><a href="/">Orbit</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
-      (ups.length ? ups.map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Orbit checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
-  if (ups.length) add(url, '0.7', ups[0].publishedAt || null);
+      (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Orbit checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
+  if (ups.length) add(url, '0.7', exKey(ups[0]) || null);
   exPages++;
 }
 const exCards = EXD.GROUPS.map(g => '<h2>' + esc(g.name) + '</h2><p class="xm">' + esc(g.blurb) + '</p><ul class="xg">' + g.exams.map(x => '<li data-x="' + esc((x.name + ' ' + x.body + ' ' + x.note).toLowerCase()) + '"><a class="xc" href="/exam-updates/' + x.slug + '/"><span class="xk">' + esc(x.body.toUpperCase()) + '</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.note) + '</p><span class="go">View updates →</span></a></li>').join('') + '</ul>').join('');
@@ -291,7 +294,7 @@ out('/exam-updates/', page({ title: 'Assam Exams List and Updates – HSLC, HS, 
     '<p><input id="xs" class="xs" type="search" placeholder="Search an exam, for example ADRE" aria-label="Search exams"></p>' +
     (EXU.length ? '<h2>Latest updates</h2>' + EXU.slice(0, 10).map(u => exUpdate(u, true)).join('') : '') + exCards + exNote +
     '<script>(function(){var i=document.getElementById("xs");if(!i)return;i.addEventListener("input",function(){var q=i.value.toLowerCase();document.querySelectorAll("[data-x]").forEach(function(e){e.hidden=!!q&&e.getAttribute("data-x").indexOf(q)<0})})})()</script>' }));
-add('/exam-updates/', '0.8', EXU.length ? EXU[0].publishedAt : LM.gitDate('exam-data.js'));
+add('/exam-updates/', '0.8', EXU.length ? (exKey(EXU[0]) || LM.gitDate('exam-data.js')) : LM.gitDate('exam-data.js'));
 add('/', '1.0', LM.gitDate('public/index.html'));
 add('/learn/', '0.9', LM.newest(Object.values(classes).flat().map(x => x.date)));
 add('/notes/', '0.7', LM.gitDate('freenotes.js'));

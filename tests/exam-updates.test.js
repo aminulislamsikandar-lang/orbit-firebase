@@ -17,6 +17,7 @@ try {
   fs.writeFileSync(upd, JSON.stringify([
     { exam: 'adre-grade-3', category: 'Admit card', title: 'Test notice', keyDate: 'Exam: 12 Feb', sourceUrl: 'https://example.gov.in/n', sourceName: 'example.gov.in', publishedAt: '2027-01-17' },
     { exam: 'adre-grade-4', category: 'Results', title: 'No https source', sourceUrl: 'http://x', publishedAt: '2027-01-18' },
+    { exam: 'adre-grade-3', category: 'Notification', title: 'Undated notice', sourceUrl: 'https://example.gov.in/u', addedAt: '2027-02-01' },
     { exam: 'no-such-exam', category: 'Results', title: 'Unknown exam', sourceUrl: 'https://x.in', publishedAt: '2027-01-18' }]));
   cp.execFileSync(process.execPath, [path.join(root, 'build-seo.js')], { cwd: root, stdio: 'ignore' });
   const hub = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'index.html'), 'utf8');
@@ -27,6 +28,7 @@ try {
   ok(/content="index, follow"/.test(a3) && a3.includes('Source: example.gov.in'), 'an exam with a valid update is indexable and shows its source');
   ok(/content="noindex, follow"/.test(a4) && !a4.includes('No https source'), 'an update without an https source is dropped, so that exam page stays noindex');
   ok(!hub.includes('Unknown exam'), 'an update for an unknown exam is dropped');
+  ok(hub.indexOf('Undated notice') > 0 && hub.indexOf('Undated notice') < hub.indexOf('Test notice') && a3.includes('Added <time datetime="2027-02-01"'), 'a notice with only addedAt is ordered by that day and shows "Added" instead of a notice date');
   ok(fs.readFileSync(path.join(root, 'public', 'sitemap-main.xml'), 'utf8').includes('/exam-updates/adre-grade-3/'), 'an exam page with updates is in the sitemap');
 } finally {
   if (keep === null) fs.unlinkSync(upd); else fs.writeFileSync(upd, keep);
