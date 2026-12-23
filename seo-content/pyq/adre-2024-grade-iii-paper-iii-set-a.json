@@ -1,0 +1,1922 @@
+{
+ "id": "adre-2024-grade-iii-paper-iii-set-a",
+ "exam": "ADRE 2.0 (SLRC Assam)",
+ "grade": "Grade III",
+ "paper": "Paper III (HSSLC level)",
+ "year": 2024,
+ "examDate": "2024-09-15",
+ "set": "A",
+ "title": "ADRE 2024 Grade III Paper III (HSSLC) Set A",
+ "minutes": 180,
+ "marks": 150,
+ "negativeMarking": 0.25,
+ "totalQuestionsInPaper": 150,
+ "paperLanguages": [
+  "English",
+  "Assamese",
+  "Bengali",
+  "Bodo",
+  "Hindi"
+ ],
+ "source": {
+  "paperPdf": "https://jobassam.in/wp-content/uploads/question-papers/adre/2024/grade-iii/Paper-III-Set-A.pdf",
+  "answerKeyPdf": "https://jobassam.in/wp-content/uploads/question-papers/adre/2024/grade-iii/Paper-III-Answer-Key.pdf",
+  "note": "Both PDFs are copies hosted by a job-news site. They carry the SLRC-2024 paper (booklet code A) and the SLRC answer key marked FINAL. Not yet compared with the copy on the official SLRC/ASSEB portal.",
+  "officialVerified": false
+ },
+ "sections": {
+  "ss_gk": {
+   "name": "Social Studies and General Knowledge",
+   "paperQuestionNos": "1-60",
+   "note": "The paper does not label Social Studies and General Knowledge separately; the 30 + 30 split is unverified."
+  },
+  "reasoning": {
+   "name": "Logical Reasoning and Mental Ability",
+   "paperQuestionNos": "61-80"
+  },
+  "maths": {
+   "name": "General Mathematics",
+   "paperQuestionNos": "81-115",
+   "included": false,
+   "note": "Not included yet: formulas and fractions are lost in the PDF text and need the printed page."
+  },
+  "english": {
+   "name": "General English",
+   "paperQuestionNos": "116-150"
+  }
+ },
+ "notIncluded": [
+  {
+   "no": 30,
+   "why": "Image question (identify the badminton player); needs the figure. Official key: B."
+  },
+  {
+   "no": "81-115",
+   "why": "Mathematics, see sections.maths. Official key for Q115 is printed as 'AB' (two options accepted)."
+  }
+ ],
+ "officialKey": {
+  "1": "B",
+  "2": "C",
+  "3": "D",
+  "4": "A",
+  "5": "B",
+  "6": "D",
+  "7": "C",
+  "8": "A",
+  "9": "D",
+  "10": "C",
+  "11": "B",
+  "12": "A",
+  "13": "A",
+  "14": "B",
+  "15": "C",
+  "16": "D",
+  "17": "A",
+  "18": "D",
+  "19": "C",
+  "20": "B",
+  "21": "C",
+  "22": "A",
+  "23": "B",
+  "24": "D",
+  "25": "D",
+  "26": "C",
+  "27": "B",
+  "28": "A",
+  "29": "A",
+  "30": "B",
+  "31": "C",
+  "32": "D",
+  "33": "A",
+  "34": "B",
+  "35": "C",
+  "36": "A",
+  "37": "D",
+  "38": "C",
+  "39": "A",
+  "40": "B",
+  "41": "C",
+  "42": "C",
+  "43": "A",
+  "44": "B",
+  "45": "D",
+  "46": "A",
+  "47": "B",
+  "48": "D",
+  "49": "C",
+  "50": "A",
+  "51": "B",
+  "52": "D",
+  "53": "B",
+  "54": "C",
+  "55": "A",
+  "56": "A",
+  "57": "C",
+  "58": "D",
+  "59": "B",
+  "60": "A",
+  "61": "A",
+  "62": "C",
+  "63": "D",
+  "64": "B",
+  "65": "B",
+  "66": "C",
+  "67": "D",
+  "68": "A",
+  "69": "A",
+  "70": "A",
+  "71": "B",
+  "72": "B",
+  "73": "D",
+  "74": "C",
+  "75": "D",
+  "76": "C",
+  "77": "A",
+  "78": "D",
+  "79": "D",
+  "80": "B",
+  "81": "B",
+  "82": "A",
+  "83": "C",
+  "84": "A",
+  "85": "B",
+  "86": "D",
+  "87": "B",
+  "88": "C",
+  "89": "C",
+  "90": "B",
+  "91": "B",
+  "92": "C",
+  "93": "C",
+  "94": "A",
+  "95": "C",
+  "96": "D",
+  "97": "D",
+  "98": "D",
+  "99": "C",
+  "100": "C",
+  "101": "C",
+  "102": "A",
+  "103": "B",
+  "104": "C",
+  "105": "D",
+  "106": "B",
+  "107": "D",
+  "108": "A",
+  "109": "C",
+  "110": "D",
+  "111": "C",
+  "112": "B",
+  "113": "D",
+  "114": "A",
+  "115": "AB",
+  "116": "A",
+  "117": "C",
+  "118": "D",
+  "119": "B",
+  "120": "B",
+  "121": "C",
+  "122": "A",
+  "123": "C",
+  "124": "D",
+  "125": "C",
+  "126": "C",
+  "127": "A",
+  "128": "D",
+  "129": "B",
+  "130": "C",
+  "131": "D",
+  "132": "A",
+  "133": "B",
+  "134": "B",
+  "135": "D",
+  "136": "C",
+  "137": "A",
+  "138": "B",
+  "139": "D",
+  "140": "B",
+  "141": "C",
+  "142": "B",
+  "143": "D",
+  "144": "A",
+  "145": "A",
+  "146": "C",
+  "147": "D",
+  "148": "B",
+  "149": "D",
+  "150": "C"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What was the last capital of Ahom Kingdom?",
+   "o": [
+    "Charaideo",
+    "Jorhat",
+    "Rangpur",
+    "Garhgaon"
+   ],
+   "a": 1,
+   "e": "Charaideo, Garhgaon and Rangpur were earlier Ahom capitals; Jorhat came last."
+  },
+  {
+   "no": 2,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What was the name of Srimanta Sankardeva’s grandmother?",
+   "o": [
+    "Aidew Aita",
+    "Jakoimoti",
+    "Kherxuti",
+    "Soirindhri"
+   ],
+   "a": 2,
+   "e": "Khersuti (Kherxuti) brought him up after his parents died early."
+  },
+  {
+   "no": 3,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who was known as the ‘Lion of Mysore’ ?",
+   "o": [
+    "Adil Shah",
+    "Hyder Ali",
+    "Krishnaraja Wodeyar",
+    "Tipu Sultan"
+   ],
+   "a": 3,
+   "e": "Tipu Sultan, ruler of Mysore, was called the Tiger/Lion of Mysore."
+  },
+  {
+   "no": 4,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which State of India has Jallianwala Bagh?",
+   "o": [
+    "Punjab",
+    "Haryana",
+    "Rajasthan",
+    "Uttar Pradesh"
+   ],
+   "a": 0,
+   "e": "Jallianwala Bagh is in Amritsar, Punjab."
+  },
+  {
+   "no": 5,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following countries was a part of the Axis Group during the World War II?",
+   "o": [
+    "England",
+    "Japan",
+    "France",
+    "Soviet Union"
+   ],
+   "a": 1,
+   "e": "The Axis powers were Germany, Italy and Japan."
+  },
+  {
+   "no": 6,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The ruins of Angkor Wat are in which country?",
+   "o": [
+    "New Zealand",
+    "Indonesia",
+    "Vietnam",
+    "Cambodia"
+   ],
+   "a": 3,
+   "e": "Angkor Wat is a temple complex in Cambodia."
+  },
+  {
+   "no": 7,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following countries does Assam share international borders with?",
+   "o": [
+    "Bhutan and China",
+    "China and Bangladesh",
+    "Bangladesh and Bhutan",
+    "Myanmar and Bangladesh"
+   ],
+   "a": 2,
+   "e": "Assam borders only Bhutan and Bangladesh internationally."
+  },
+  {
+   "no": 8,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "If an airplane is flying directly from Chennai towards Guwahati, in which direction is it flying?",
+   "o": [
+    "From South to East",
+    "From East to West",
+    "From West to East",
+    "From North to East"
+   ],
+   "a": 0,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 9,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the Westernmost State of India?",
+   "o": [
+    "Rajasthan",
+    "Punjab",
+    "Maharashtra",
+    "Gujarat"
+   ],
+   "a": 3,
+   "e": "Gujarat lies furthest west."
+  },
+  {
+   "no": 10,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following peaks does not belong to the Himalayas?",
+   "o": [
+    "Annapurna",
+    "Kangto",
+    "Anamudi",
+    "Kamet"
+   ],
+   "a": 2,
+   "e": "Anamudi is in the Western Ghats (Kerala)."
+  },
+  {
+   "no": 11,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The Great Barrier Reef is located in the seas near which continent?",
+   "o": [
+    "North America",
+    "Australia",
+    "Africa",
+    "Europe"
+   ],
+   "a": 1,
+   "e": "It lies off the coast of Queensland, Australia."
+  },
+  {
+   "no": 12,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is a mountain range of South America?",
+   "o": [
+    "Andes",
+    "Karakoram",
+    "Alps",
+    "Caucasus"
+   ],
+   "a": 0,
+   "e": "The Andes run along the west of South America."
+  },
+  {
+   "no": 13,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The giant waves caused by volcanic eruptions or earthquakes under the sea are known as",
+   "o": [
+    "tsunami",
+    "cyclone",
+    "blizzard",
+    "landslide"
+   ],
+   "a": 0,
+   "e": "Undersea quakes and eruptions push water up, creating tsunamis."
+  },
+  {
+   "no": 14,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who is the Chairman of the Rajya Sabha?",
+   "o": [
+    "The Prime Minister",
+    "The Vice President",
+    "The Speaker of the Lok Sabha",
+    "The President"
+   ],
+   "a": 1,
+   "e": "The Vice President is the ex-officio Chairman of the Rajya Sabha."
+  },
+  {
+   "no": 15,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who administers the Oath of Office to the President of India?",
+   "o": [
+    "The Prime Minister",
+    "The Chief Justice of the Delhi High Court",
+    "The Chief Justice of the Supreme Court",
+    "The Speaker of the Lok Sabha"
+   ],
+   "a": 2,
+   "e": "The Chief Justice of India administers it."
+  },
+  {
+   "no": 16,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following musical instruments of Assam is usually made of bamboo?",
+   "o": [
+    "Doba",
+    "Mridanga",
+    "Dotara",
+    "Toka"
+   ],
+   "a": 3,
+   "e": "The toka is a bamboo clapper; the others use skin or wood."
+  },
+  {
+   "no": 17,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Where is the Tocklai Tea Research Centre located?",
+   "o": [
+    "Jorhat",
+    "Lakhimpur",
+    "Tinsukia",
+    "Dhemaji"
+   ],
+   "a": 0,
+   "e": "Tocklai is near Jorhat."
+  },
+  {
+   "no": 18,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The Gita Press, a unit of Govind Bhawan Karyalaya, is located in which State?",
+   "o": [
+    "Uttarakhand",
+    "Himachal Pradesh",
+    "Maharashtra",
+    "Uttar Pradesh"
+   ],
+   "a": 3,
+   "e": "Gita Press is in Gorakhpur, Uttar Pradesh."
+  },
+  {
+   "no": 19,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "An hour during a day’s session when questions/issues may be raised without prior notice in the Indian Parliament is called",
+   "o": [
+    "Freedom Hour",
+    "Lunch Hour",
+    "Zero Hour",
+    "Party Hour"
+   ],
+   "a": 2,
+   "e": "Zero Hour starts right after Question Hour."
+  },
+  {
+   "no": 20,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who is the Chairman of NITI Aayog?",
+   "o": [
+    "The Finance Minister",
+    "The Prime Minister",
+    "The Governor of the Reserve Bank of India",
+    "The Vice President"
+   ],
+   "a": 1,
+   "e": "The Prime Minister chairs NITI Aayog."
+  },
+  {
+   "no": 21,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The Numaligarh Refinery is in which district of Assam?",
+   "o": [
+    "Sivasagar",
+    "Jorhat",
+    "Golaghat",
+    "Dibrugarh"
+   ],
+   "a": 2,
+   "e": "Numaligarh is in Golaghat district."
+  },
+  {
+   "no": 22,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The international festival ‘Kullu Dussehra’ is celebrated in which State?",
+   "o": [
+    "Himachal Pradesh",
+    "Uttarakhand",
+    "Uttar Pradesh",
+    "Haryana"
+   ],
+   "a": 0,
+   "e": "Kullu is in Himachal Pradesh."
+  },
+  {
+   "no": 23,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The Bering Strait separates which two landmasses?",
+   "o": [
+    "Australia and New Zealand",
+    "The USA and Russia",
+    "South Africa and Madagascar",
+    "Japan and China"
+   ],
+   "a": 1,
+   "e": "It lies between Alaska (USA) and Russia."
+  },
+  {
+   "no": 24,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who wrote the lyrics of ‘Alakananda’, sung by Shankuraj Konwar?",
+   "o": [
+    "Tonmoy Krypton",
+    "Sannidhya Bhuyan",
+    "Joi Barua",
+    "Maitrayee Patar"
+   ],
+   "a": 3,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 25,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The real name of crime thriller writer Ranju Hazarika is",
+   "o": [
+    "Satyanath Bora",
+    "Pabitra Kumar Deka",
+    "Hiren Gohain",
+    "Kumud Chandra Hazarika"
+   ],
+   "a": 3,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 26,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who wrote the children’s book Xanta-Xista Hrista-Pusta Mahadusto?",
+   "o": [
+    "Nabakanta Barua",
+    "Hiren Bhattacharyya",
+    "Bhabendra Nath Saikia",
+    "Arup Kumar Dutta"
+   ],
+   "a": 2,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 27,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Kanchipuram Saree is produced in which State?",
+   "o": [
+    "Kerala",
+    "Tamil Nadu",
+    "Karnataka",
+    "Telangana"
+   ],
+   "a": 1,
+   "e": "Kanchipuram is a town in Tamil Nadu."
+  },
+  {
+   "no": 28,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who among the following was a famous painter?",
+   "o": [
+    "Vincent van Gogh",
+    "John Lennon",
+    "Bob Marley",
+    "Marlon Brando"
+   ],
+   "a": 0,
+   "e": "Lennon and Marley were musicians, Brando an actor."
+  },
+  {
+   "no": 29,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "In which sport do Tania Choudhury and Nayanmoni Saikia from Assam represent India?",
+   "o": [
+    "Lawn Bowls",
+    "Badminton",
+    "Carrom",
+    "Judo"
+   ],
+   "a": 0,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 31,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "In which sport did India not win a medal at 2020 Tokyo Olympics?",
+   "o": [
+    "Boxing",
+    "Weightlifting",
+    "Taekwondo",
+    "Wrestling"
+   ],
+   "a": 2,
+   "e": "India won medals in boxing, weightlifting and wrestling, not taekwondo."
+  },
+  {
+   "no": 32,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The Diamond League is an annual series of competitions in which area?",
+   "o": [
+    "Swimming",
+    "Badminton",
+    "Gymnastics",
+    "Track and Field Events"
+   ],
+   "a": 3,
+   "e": "It is the top one-day athletics series."
+  },
+  {
+   "no": 33,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the incorrectly matched pair.",
+   "o": [
+    "Stefan Edberg : Cricket",
+    "Björn Borg : Lawn Tennis",
+    "Tiger Woods : Golf",
+    "Cristiano Ronaldo : Football"
+   ],
+   "a": 0,
+   "e": "Stefan Edberg was a tennis player."
+  },
+  {
+   "no": 34,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Where is the National War Memorial located?",
+   "o": [
+    "Srinagar",
+    "New Delhi",
+    "Tawang",
+    "Amritsar"
+   ],
+   "a": 1,
+   "e": "It stands near India Gate, New Delhi."
+  },
+  {
+   "no": 35,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is the Mission Basundhara of the Government of Assam related to?",
+   "o": [
+    "Fishery and livelihood",
+    "Women empowerment",
+    "Land records and land revenues",
+    "Digital education"
+   ],
+   "a": 2,
+   "e": "Mission Basundhara deals with land records and revenue."
+  },
+  {
+   "no": 36,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following organizations is not in the business of commercial vehicles?",
+   "o": [
+    "Larsen & Toubro",
+    "Mahindra & Mahindra",
+    "Force Motors",
+    "Tata Motors"
+   ],
+   "a": 0,
+   "e": "L&T is mainly an engineering and construction company."
+  },
+  {
+   "no": 37,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "If the pH of a liquid is 5·0, then the liquid is",
+   "o": [
+    "alkaline in nature",
+    "neutral in nature",
+    "liquid metal",
+    "acidic in nature"
+   ],
+   "a": 3,
+   "e": "pH below 7 means acidic."
+  },
+  {
+   "no": 38,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who is the Vice President of India, as on 1st of January, 2024?",
+   "o": [
+    "Gulab Chand Kataria",
+    "Ram Nath Kovind",
+    "Jagdeep Dhankhar",
+    "Rajnath Singh"
+   ],
+   "a": 2,
+   "e": "Jagdeep Dhankhar held the office on that date."
+  },
+  {
+   "no": 39,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following belongs to Class I category of lever?",
+   "o": [
+    "Scissor",
+    "Wheelbarrow",
+    "Human arm",
+    "Stapler"
+   ],
+   "a": 0,
+   "e": "In a scissor the fulcrum sits between effort and load."
+  },
+  {
+   "no": 40,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The National Flag of which country has a white cross over red background?",
+   "o": [
+    "Brazil",
+    "Switzerland",
+    "The United States of America",
+    "Japan"
+   ],
+   "a": 1,
+   "e": "The flag of Switzerland."
+  },
+  {
+   "no": 41,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is considered as the earliest compilation?",
+   "o": [
+    "Yajurveda",
+    "Atharvaveda",
+    "Rigveda",
+    "Samaveda"
+   ],
+   "a": 2,
+   "e": "The Rigveda is the oldest Veda."
+  },
+  {
+   "no": 42,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following places was a part of the Indus Valley Civilization?",
+   "o": [
+    "Machilipatnam",
+    "Babylon",
+    "Mohenjo-daro",
+    "Byzantine"
+   ],
+   "a": 2,
+   "e": "Mohenjo-daro was a major Indus city."
+  },
+  {
+   "no": 43,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who among the following was involved in the Battle of Waterloo?",
+   "o": [
+    "Napoleon Bonaparte",
+    "Czar Nicholas",
+    "Adolf Hitler",
+    "George Washington"
+   ],
+   "a": 0,
+   "e": "Napoleon was defeated at Waterloo in 1815."
+  },
+  {
+   "no": 44,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Bhairabkunda is a trijunction of which of the following?",
+   "o": [
+    "Assam, Bhutan, China",
+    "Assam, Bhutan, Arunachal Pradesh",
+    "Assam, Bhutan, Sikkim",
+    "Assam, Sikkim, Arunachal Pradesh"
+   ],
+   "a": 1,
+   "e": "Bhairabkunda is where Assam, Bhutan and Arunachal Pradesh meet."
+  },
+  {
+   "no": 45,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is generally salty in taste?",
+   "o": [
+    "Snowflake",
+    "Rainwater",
+    "Flowing river water",
+    "Seawater"
+   ],
+   "a": 3,
+   "e": "Seawater holds dissolved salts."
+  },
+  {
+   "no": 46,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following mountain ranges is in North-East India?",
+   "o": [
+    "Barail Range",
+    "Shivalik Range",
+    "Satpura Range",
+    "Aravalli Range"
+   ],
+   "a": 0,
+   "e": "The Barail range is in Assam and Nagaland."
+  },
+  {
+   "no": 47,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following statements is incorrect?",
+   "o": [
+    "Lakshadweep is a Union Territory of India.",
+    "Maldives is a Union Territory of India.",
+    "Andaman and Nicobar Islands is a Union Territory of India.",
+    "Puducherry is a Union Territory of India."
+   ],
+   "a": 1,
+   "e": "Maldives is an independent country."
+  },
+  {
+   "no": 48,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The Equator, the Tropic of Capricorn and the Tropic of Cancer pass through which continent?",
+   "o": [
+    "Asia",
+    "Australia",
+    "South America",
+    "Africa"
+   ],
+   "a": 3,
+   "e": "Only Africa is crossed by all three lines."
+  },
+  {
+   "no": 49,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is an island State of the United States of America?",
+   "o": [
+    "Madagascar",
+    "Canary Islands",
+    "Hawaii",
+    "Greenland"
+   ],
+   "a": 2,
+   "e": "Hawaii is an island State of the USA."
+  },
+  {
+   "no": 50,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Sudden burst into the open of hot water and vapour from deep underground is termed as",
+   "o": [
+    "geyser",
+    "volcano",
+    "tornado",
+    "tsunami"
+   ],
+   "a": 0,
+   "e": "A geyser erupts hot water and steam."
+  },
+  {
+   "no": 51,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is not a component of the Constitution of India?",
+   "o": [
+    "The Directive Principles of State Policy",
+    "The Directive Rights of the Centre",
+    "The Fundamental Rights",
+    "The Fundamental Duties"
+   ],
+   "a": 1,
+   "e": "There is no such part as 'Directive Rights of the Centre'."
+  },
+  {
+   "no": 52,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "A continuous rise in the price level is called",
+   "o": [
+    "stagflation",
+    "deflation",
+    "hyperinflation",
+    "inflation"
+   ],
+   "a": 3,
+   "e": "A sustained rise in prices is inflation."
+  },
+  {
+   "no": 53,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What does DAY stand for in the National Rural Livelihoods Mission (DAY-NRLM)?",
+   "o": [
+    "District Availability Yojana",
+    "Deendayal Antyodaya Yojana",
+    "Deendayal Ayurvedic Yojana",
+    "District Achievement Yojana"
+   ],
+   "a": 1,
+   "e": "DAY = Deendayal Antyodaya Yojana."
+  },
+  {
+   "no": 54,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following novels was written by Padma Shri Rongbong Terang?",
+   "o": [
+    "Mrityunjay",
+    "Oximot Jar Heral Xeema",
+    "Rongmilir Hanhi",
+    "Miri Jiyori"
+   ],
+   "a": 2,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 55,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is not a Central Armed Police Force of India?",
+   "o": [
+    "Indian Coast Guard (ICG)",
+    "Sashastra Seema Bal (SSB)",
+    "National Security Guard (NSG)",
+    "Central Industrial Security Force (CISF)"
+   ],
+   "a": 0,
+   "e": "The Coast Guard is under the Ministry of Defence, not a CAPF."
+  },
+  {
+   "no": 56,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the chemical symbol for silver?",
+   "o": [
+    "Ag",
+    "Si",
+    "Sv",
+    "Au"
+   ],
+   "a": 0,
+   "e": "Ag comes from the Latin 'argentum'."
+  },
+  {
+   "no": 57,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Who is the President of the USA, as on 1st of January, 2024?",
+   "o": [
+    "Barack Obama",
+    "Donald Trump",
+    "Joe Biden",
+    "Rishi Sunak"
+   ],
+   "a": 2,
+   "e": "Joe Biden held the office on that date."
+  },
+  {
+   "no": 58,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following is considered as the powerhouse of an animal cell?",
+   "o": [
+    "Nucleus",
+    "Golgi apparatus",
+    "Ribosome",
+    "Mitochondria"
+   ],
+   "a": 3,
+   "e": "Mitochondria release most of the cell's energy."
+  },
+  {
+   "no": 59,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following countries does not have a seashore?",
+   "o": [
+    "China",
+    "Afghanistan",
+    "Myanmar",
+    "Iran"
+   ],
+   "a": 1,
+   "e": "Afghanistan is landlocked."
+  },
+  {
+   "no": 60,
+   "section": "ss_gk",
+   "marks": 1,
+   "type": "mcq",
+   "q": "The world’s largest island Greenland is a part of which of the following countries?",
+   "o": [
+    "Denmark",
+    "Sweden",
+    "Canada",
+    "Iceland"
+   ],
+   "a": 0,
+   "e": "Greenland is an autonomous territory of Denmark."
+  },
+  {
+   "no": 61,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Consider the four numbers given here :\nI. 376 II. 629 III. 921 IV. 397\nIf the digits of each number are arranged in ascending order, which new number would be the smallest?",
+   "o": [
+    "III",
+    "II",
+    "I",
+    "IV"
+   ],
+   "a": 0,
+   "e": "The new numbers are 367, 269, 129 and 379, so 129 (III) is smallest."
+  },
+  {
+   "no": 62,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Find the odd one out.",
+   "o": [
+    "Sparrow",
+    "Crow",
+    "Bat",
+    "Peacock"
+   ],
+   "a": 2,
+   "e": "The bat is a mammal; the rest are birds."
+  },
+  {
+   "no": 63,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Pointing to Sarat in a photograph, Malini said, “His brother’s father is the only son of my grandfather”. How is Malini related to Sarat?",
+   "o": [
+    "Aunt",
+    "Grandmother",
+    "Mother",
+    "Sister"
+   ],
+   "a": 3,
+   "e": "Sarat's brother's father is Sarat's father, who is also Malini's father."
+  },
+  {
+   "no": 64,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "If ROBOTICS is coded as OROBITSC, then PROJECTS would be coded as",
+   "o": [
+    "ROPEJTSC",
+    "RPJOCEST",
+    "RPJOECST",
+    "ROJPCEST"
+   ],
+   "a": 1,
+   "e": "Letters are swapped in pairs: RO→OR, BO→OB, TI→IT, CS→SC, so PR→RP, OJ→JO, EC→CE, TS→ST."
+  },
+  {
+   "no": 65,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "In a zoo, the lion’s cage is towards the East of tiger’s cage. At the exact South of the lion’s cage, there is bear’s cage, which is towards the West of cheetah’s cage. In which direction is the tiger’s cage from the cheetah’s cage?",
+   "o": [
+    "South-East",
+    "North-West",
+    "South-West",
+    "East"
+   ],
+   "a": 1,
+   "e": "Cheetah is 2 east and 1 south of the tiger, so the tiger is north-west of it."
+  },
+  {
+   "no": 66,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "At what speed should a car travel on a highway to reach a destination 12 km away in 15 minutes?",
+   "o": [
+    "64 kmph",
+    "84 kmph",
+    "48 kmph",
+    "36 kmph"
+   ],
+   "a": 2,
+   "e": "12 km in a quarter hour = 12 × 4 = 48 kmph."
+  },
+  {
+   "no": 67,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which word would be the last in a standard English dictionary?",
+   "o": [
+    "ADVERSE",
+    "ADVENT",
+    "ADVENTURE",
+    "ADVERTISE"
+   ],
+   "a": 3,
+   "e": "After ADVE, the next letters R-T come last, so ADVERTISE."
+  },
+  {
+   "no": 68,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the correctly spelt word.",
+   "o": [
+    "Moderator",
+    "Moredator",
+    "Modarator",
+    "Moderetor"
+   ],
+   "a": 0,
+   "e": "Moderator is the correct spelling."
+  },
+  {
+   "no": 69,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following words cannot be made using the letters of MENDICANT?",
+   "o": [
+    "MEDICAL",
+    "MEDIAN",
+    "DETAIN",
+    "ANCIENT"
+   ],
+   "a": 0,
+   "e": "MENDICANT has no L, so MEDICAL is impossible."
+  },
+  {
+   "no": 70,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "At the Youth Parliament, certain number of country representatives sit in a linear row and all are facing the audience. Only ten persons sit to the left of Estonia. Fiji sits eighth to the left of Estonia. Angola sits fourth to the right of Bahrain. Canada sits to the immediate left of Denmark, and Denmark is the third from the extreme right end of the row. The number of countries between Estonia and Denmark is same as Bahrain and Estonia. Only six countries sit between Angola and Canada. In total, how many countries are seated at the Youth Parliament?",
+   "o": [
+    "19",
+    "21",
+    "32",
+    "17"
+   ],
+   "a": 0,
+   "e": "Estonia is 11th from the left. With 19 seats Denmark is 17th and Canada 16th; Bahrain 5th, Angola 9th, six seats between Angola and Canada, and five between Bahrain-Estonia and Estonia-Denmark."
+  },
+  {
+   "no": 71,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which option is similar to Pencil : Student : School?",
+   "o": [
+    "Mouse : Eat : Biscuit",
+    "Computer : Officer : Bank",
+    "Pen : Writer : Book",
+    "Cash : Shopkeeper : Goods"
+   ],
+   "a": 1,
+   "e": "Tool : user : place, as pencil : student : school."
+  },
+  {
+   "no": 72,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "If REAR = 42, TEAR = 44 and DEAR = 28, then which of the following sets is incorrectly paired?",
+   "o": [
+    "PEAR = 40",
+    "FEAR = 32",
+    "BEAR = 26",
+    "GEAR = 31"
+   ],
+   "a": 1,
+   "e": "Each word is the sum of its letter positions; FEAR = 6+5+1+18 = 30, not 32."
+  },
+  {
+   "no": 73,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Find the best option to fill in the last term :\nCIRCLE : GEOMETRY :: POETRY : ?",
+   "o": [
+    "CHAPTER",
+    "BOOKS",
+    "PROSE",
+    "LANGUAGE"
+   ],
+   "a": 3,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 74,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the pair with the same relationship as Child : Vaccination.",
+   "o": [
+    "Fever : Medicine",
+    "Food : Cooking",
+    "Plant : Pesticide",
+    "Animals : Food"
+   ],
+   "a": 2,
+   "e": "Vaccination protects a child before illness, as a pesticide protects a plant."
+  },
+  {
+   "no": 75,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following words would not fit correctly in the sentence?\nThe person died of a ——— hit on his head.",
+   "o": [
+    "lethal",
+    "fatal",
+    "deadly",
+    "subtle"
+   ],
+   "a": 3,
+   "e": "Lethal, fatal and deadly all mean causing death; subtle does not."
+  },
+  {
+   "no": 76,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What would be the correct sequence of the following words as per the standard English dictionary?\n1. Royal 2. Regal 3. Renal 4. Rebel",
+   "o": [
+    "1, 2, 3, 4",
+    "4, 3, 2, 1",
+    "4, 2, 3, 1",
+    "4, 3, 1, 2"
+   ],
+   "a": 2,
+   "e": "Alphabetical order: Rebel, Regal, Renal, Royal."
+  },
+  {
+   "no": 77,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Select the appropriate number to correctly continue the sequence 27, 30, 37, 50, ?, 98.",
+   "o": [
+    "69",
+    "73",
+    "81",
+    "91"
+   ],
+   "a": 0,
+   "review": "answer is the official key; we have not independently checked the working"
+  },
+  {
+   "no": 78,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Pallavi claims to be taller than Jyoti, but Smita who is taller than Pallavi knows that Pallavi is wrong. Which of the following can be said about their height?",
+   "o": [
+    "Pallavi is definitely shorter than Jyoti",
+    "Pallavi and Jyoti are of the same height",
+    "Smita is the tallest of the three",
+    "Cannot be determined"
+   ],
+   "a": 3,
+   "e": "Pallavi is not taller than Jyoti, but she may be shorter or equal; Smita vs Jyoti is unknown."
+  },
+  {
+   "no": 79,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "At a college function, Romola pointed out to an actor and said, “He is my mother-in-law’s only son’s nephew”. How is the actor’s mother related to Romola?",
+   "o": [
+    "Aunt",
+    "Daughter",
+    "Niece",
+    "Sister-in-law"
+   ],
+   "a": 3,
+   "e": "Mother-in-law's only son is Romola's husband; his sister is the actor's mother, Romola's sister-in-law."
+  },
+  {
+   "no": 80,
+   "section": "reasoning",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Find the best option to fill in the third term :\nGravity : Newton :: ? : Copernicus",
+   "o": [
+    "Blood circulation",
+    "Heliocentric system",
+    "Rocket",
+    "Radioactivity"
+   ],
+   "a": 1,
+   "e": "Newton proposed gravity; Copernicus proposed the heliocentric system."
+  },
+  {
+   "no": 116,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the adverb in the following sentence :\nHe could not go deep into the forest.",
+   "o": [
+    "Deep",
+    "Go",
+    "He",
+    "Into"
+   ],
+   "a": 0,
+   "e": "'Deep' tells how far he could go, so it is an adverb here."
+  },
+  {
+   "no": 117,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "From the list below, identify the antonym of ‘cheap’.",
+   "o": [
+    "Price",
+    "Poor",
+    "Expensive",
+    "Rice"
+   ],
+   "a": 2,
+   "e": "Opposite of cheap is expensive."
+  },
+  {
+   "no": 118,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the synonym of ‘furious’?",
+   "o": [
+    "Laughter",
+    "Witch",
+    "Impure",
+    "Angry"
+   ],
+   "a": 3,
+   "e": "Furious means very angry."
+  },
+  {
+   "no": 119,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the incorrectly spelt word.",
+   "o": [
+    "Square",
+    "Parpendicular",
+    "Diagonal",
+    "Triangle"
+   ],
+   "a": 1,
+   "e": "The correct word is 'perpendicular'."
+  },
+  {
+   "no": 120,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Give one-word substitution for ‘a person who loots and plunders ships’.",
+   "o": [
+    "Robber",
+    "Pirate",
+    "Dacoit",
+    "Looter"
+   ],
+   "a": 1,
+   "e": "A sea robber is a pirate."
+  },
+  {
+   "no": 121,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is meant by ‘to get the green signal’ ?",
+   "o": [
+    "To stop others",
+    "To go away",
+    "To get permission",
+    "To get the keys of a car"
+   ],
+   "a": 2,
+   "e": "A green signal means permission to go ahead."
+  },
+  {
+   "no": 122,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Fill in the blank :\nLokesh can jump very _____.",
+   "o": [
+    "high",
+    "higher",
+    "highest",
+    "tall"
+   ],
+   "a": 0,
+   "e": "'Very' needs the plain adverb 'high'."
+  },
+  {
+   "no": 123,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the collective noun for ‘fish’?",
+   "o": [
+    "Swarm",
+    "Pack",
+    "School",
+    "Herd"
+   ],
+   "a": 2,
+   "e": "A group of fish is a school."
+  },
+  {
+   "no": 124,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Fill in the correct conjunctions in the following :\n_____ Reshma _____ Padma knew the directions, and now they are lost.",
+   "o": [
+    "Either, or",
+    "Both, and",
+    "Not only, but also",
+    "Neither, nor"
+   ],
+   "a": 3,
+   "e": "They are lost, so neither knew the way."
+  },
+  {
+   "no": 125,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following punctuation marks is called ‘apostrophe’ ?",
+   "o": [
+    "(-)",
+    "(/)",
+    "(’ )",
+    "(:)"
+   ],
+   "a": 2,
+   "e": "The apostrophe is the raised comma-like mark."
+  },
+  {
+   "no": 126,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following means similar to ‘elevated’ ?",
+   "o": [
+    "Topped",
+    "Wished",
+    "Promoted",
+    "Transferred"
+   ],
+   "a": 2,
+   "e": "Elevated can mean raised in rank, i.e. promoted."
+  },
+  {
+   "no": 127,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is meant by ‘to create a ruckus’ ?",
+   "o": [
+    "Make loud noise",
+    "An artistic work",
+    "Produce music",
+    "Bake a cake"
+   ],
+   "a": 0,
+   "e": "A ruckus is a noisy disturbance."
+  },
+  {
+   "no": 128,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following sentences is correct?",
+   "o": [
+    "She had not coming to the wedding.",
+    "She is not come to the wedding.",
+    "She did not coming to the wedding.",
+    "She is not coming to the wedding."
+   ],
+   "a": 3,
+   "e": "Only the present continuous 'is not coming' is grammatical."
+  },
+  {
+   "no": 129,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the correct option :\nWe _____ the National Anthem every morning at school.",
+   "o": [
+    "sanged",
+    "sing",
+    "sings",
+    "singed"
+   ],
+   "a": 1,
+   "e": "Plural subject 'We' takes the base form 'sing'."
+  },
+  {
+   "no": 130,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following pronouns refers to ‘myself’ ?",
+   "o": [
+    "We",
+    "They",
+    "I",
+    "You"
+   ],
+   "a": 2,
+   "e": "'Myself' refers back to the speaker, 'I'."
+  },
+  {
+   "no": 131,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the incorrectly spelt word.",
+   "o": [
+    "Damsel",
+    "Wicked",
+    "Volcano",
+    "Mountein"
+   ],
+   "a": 3,
+   "e": "The correct spelling is 'mountain'."
+  },
+  {
+   "no": 132,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the correctly spelt word.",
+   "o": [
+    "Mongrel",
+    "Marval",
+    "Martal",
+    "Middel"
+   ],
+   "a": 0,
+   "e": "Mongrel is correct; marvel and middle are the right forms of the others."
+  },
+  {
+   "no": 133,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the preposition in the following sentence :\nThe cat was sleeping under the cot.",
+   "o": [
+    "Sleeping",
+    "Under",
+    "Cot",
+    "Was"
+   ],
+   "a": 1,
+   "e": "'Under' links 'cot' to the verb."
+  },
+  {
+   "no": 134,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the incorrect set.",
+   "o": [
+    "Bad : Worse : Worst",
+    "Poor : Poorest : Poorer",
+    "Rich : Richer : Richest",
+    "Good : Better : Best"
+   ],
+   "a": 1,
+   "e": "The order should be Poor : Poorer : Poorest."
+  },
+  {
+   "no": 135,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the verb in the following sentence :\nNeeraj ran very fast.",
+   "o": [
+    "Very",
+    "Neeraj",
+    "Fast",
+    "Ran"
+   ],
+   "a": 3,
+   "e": "'Ran' is the action word."
+  },
+  {
+   "no": 136,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which word of the following is an example of pronoun?",
+   "o": [
+    "Again",
+    "Pink",
+    "They",
+    "Speed"
+   ],
+   "a": 2,
+   "e": "'They' stands in for a noun."
+  },
+  {
+   "no": 137,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What would be the antonym of ‘friend’ ?",
+   "o": [
+    "Foe",
+    "Unfriend",
+    "Dislike",
+    "Buddy"
+   ],
+   "a": 0,
+   "e": "Foe is the standard opposite of friend."
+  },
+  {
+   "no": 138,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "From the list below, identify the synonym of ‘lament’.",
+   "o": [
+    "Sad",
+    "Mourn",
+    "Copied",
+    "Molecule"
+   ],
+   "a": 1,
+   "e": "To lament is to mourn."
+  },
+  {
+   "no": 139,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which word is incorrectly spelt?",
+   "o": [
+    "Basically",
+    "Essentially",
+    "Primarily",
+    "Varbally"
+   ],
+   "a": 3,
+   "e": "The correct spelling is 'verbally'."
+  },
+  {
+   "no": 140,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Give one-word substitution for ‘life history of a person written by another person’.",
+   "o": [
+    "Autobiography",
+    "Biography",
+    "Monograph",
+    "Bigamy"
+   ],
+   "a": 1,
+   "e": "Written by someone else = biography; by oneself = autobiography."
+  },
+  {
+   "no": 141,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What does ‘in a nutshell’ mean?",
+   "o": [
+    "Peanuts and almonds",
+    "Very tough explanation",
+    "Expressed in short",
+    "Important discussion"
+   ],
+   "a": 2,
+   "e": "The idiom means in a few words."
+  },
+  {
+   "no": 142,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Fill in the blank :\nTuhin ran _____ than Zubin to win the race.",
+   "o": [
+    "fast",
+    "faster",
+    "fastest",
+    "fasting"
+   ],
+   "a": 1,
+   "e": "'Than' needs the comparative 'faster'."
+  },
+  {
+   "no": 143,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the collective noun for ‘dogs’.",
+   "o": [
+    "Gang",
+    "Herd",
+    "Team",
+    "Pack"
+   ],
+   "a": 3,
+   "e": "A group of dogs is a pack."
+  },
+  {
+   "no": 144,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following punctuation marks is called ‘hyphen’?",
+   "o": [
+    "(-)",
+    "(/)",
+    "(’ )",
+    "(:)"
+   ],
+   "a": 0,
+   "e": "The hyphen is the short dash (-)."
+  },
+  {
+   "no": 145,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "What is the opposite of ‘sorrow’?",
+   "o": [
+    "Joy",
+    "Happy",
+    "Laugh",
+    "Beauty"
+   ],
+   "a": 0,
+   "e": "Joy is the noun opposite; 'happy' is an adjective."
+  },
+  {
+   "no": 146,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which of the following means ‘to get rid of a problem’ ?",
+   "o": [
+    "To hammer it out",
+    "To get to the bottom of",
+    "To get the monkey off one’s back",
+    "To get the acts together"
+   ],
+   "a": 2,
+   "e": "The idiom for being freed from a burden."
+  },
+  {
+   "no": 147,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the grammatically incorrect sentence.",
+   "o": [
+    "I want to go home now.",
+    "I wish to go home now.",
+    "I shall go home now.",
+    "I went to go home now."
+   ],
+   "a": 3,
+   "e": "'Went to go' mixes a past verb with an infinitive."
+  },
+  {
+   "no": 148,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Choose the correct option :\nIs your brother _____ to the gym?",
+   "o": [
+    "gone",
+    "going",
+    "go",
+    "went"
+   ],
+   "a": 1,
+   "e": "'Is ... going' is the present continuous."
+  },
+  {
+   "no": 149,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Which pronoun is used for ‘non-living thing’ ?",
+   "o": [
+    "I",
+    "We",
+    "Us",
+    "It"
+   ],
+   "a": 3,
+   "e": "'It' is used for things."
+  },
+  {
+   "no": 150,
+   "section": "english",
+   "marks": 1,
+   "type": "mcq",
+   "q": "Identify the incorrectly spelt word.",
+   "o": [
+    "Monkey",
+    "Moniker",
+    "Matress",
+    "Molten"
+   ],
+   "a": 2,
+   "e": "The correct spelling is 'mattress'."
+  }
+ ]
+}
