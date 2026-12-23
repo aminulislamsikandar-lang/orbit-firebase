@@ -29,6 +29,7 @@ function courseFiles(course) {
   const re = new RegExp("\\bid:\\s*['\"]" + course.id.replace(/[^A-Za-z0-9_-]/g, '') + "['\"]");
   const hit = sources.filter(s => re.test(s.t)).map(s => s.n);
   if (hit.length) return hit;
+  if (course.exam === 'SSC CHSL') return ['chsl.js'];
   return course.class === 19 ? ['adre.js', 'adre-more.js', 'adre-more-data.json'] : [];   // ADRE courses are generated from these files
 }
 

@@ -567,7 +567,13 @@ function adreProfile(course) {
   const note = '\n- This is an ADRE exam question (multiple choice most of the time): give the correct option first, then one or two lines of reason. If the chapter notes carry an answer key, it is the source of truth.';
   return { ...P, answer: bn(fix(P.answer)) + note, tr: fix(P.tr), vis: fix(P.vis), more: bn(fix(P.more)), kinds: Object.fromEntries(Object.entries(P.kinds).map(([k, v]) => [k, fix(v)])) };
 }
-const baseProfileFor = course => course.exam ? adreProfile(course) : course.custom ? CUSTOM.customProfile(course.class, course.subject, course.sourceLang || 'English')
+// SSC CHSL: the same helper, worded for the SSC exam.
+function chslProfile(course) {
+  const P = adreProfile(course);
+  const fix = t => String(t || '').replace(/Assam Direct Recruitment Examination, Grade III and IV/g, 'SSC CHSL Tier-I').replace(/General Knowledge \(Assam and India\)/g, 'General Awareness').replace(/ADRE/g, 'SSC CHSL');
+  return { ...P, answer: fix(P.answer), tr: fix(P.tr), vis: fix(P.vis), more: fix(P.more), kinds: Object.fromEntries(Object.entries(P.kinds).map(([k, v]) => [k, fix(v)])) };
+}
+const baseProfileFor = course => course.exam === 'SSC CHSL' ? chslProfile(course) : course.exam ? adreProfile(course) : course.custom ? CUSTOM.customProfile(course.class, course.subject, course.sourceLang || 'English')
   : course.subject === 'Assamese' ? assameseProfile(course.class)
   : isEnglish(course) ? englishProfile(course.class)
   : course.subject === 'Hindi' ? hindiProfile(course.class)
@@ -993,7 +999,7 @@ app.post('/api/exam-test', async (req, res) => {
   const b = req.body || {};
   if (!userKeyOf(req)) return res.status(403).json({ code: 'need_parent_key', error: 'AI se naye sawaal ke liye BYOAK mein parent ki Gemini key lagani hogi.' });
   const hit = RECALL.findChapter(QUIZ, String(b.course || ''), b.ch);
-  if (!hit || !hit.course.exam || !RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye option sirf ADRE ke chapters ke liye hai.' });
+  if (!hit || !hit.course.exam || !RECALL.isReady(hit.ch)) return res.status(400).json({ error: 'Ye option sirf exam (ADRE, SSC CHSL) ke chapters ke liye hai.' });
   if (!(await guardAI(req, res))) return;
   const r = await QZ.generate({ course: hit.course, ch: hit.ch, level: 'medium', n: 5, ask: (system, prompt) => geminiFor(req, system, prompt, { json: true, temperature: 0.6, maxTokens: 4000, reqMs: 40000, budgetMs: 58000 }) });
   if (!r.ok) { const e = QUIZ_ERR[r.code]; return e ? res.status(e[0]).json({ error: e[1], code: r.code }) : res.status(502).json({ error: failMsgFor(req, r.status), code: r.code }); }

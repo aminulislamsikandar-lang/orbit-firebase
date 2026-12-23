@@ -93,7 +93,7 @@ for (const c of Q.courses) {
     const lang = langOf(ch.sections.flatMap(s => s.questions.map(q => q.text)));
     const ld = [crumbs([['Orbit', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
       '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description: desc, url: SITE + url, inLanguage: lang,
-      educationalLevel: c.class === 19 ? 'ADRE (teacher recruitment exam)' : clsName, learningResourceType: answered ? 'Exercise questions with solutions' : (mcqN ? 'Exercise questions with practice MCQs' : 'Exercise questions'),
+      educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : 'ADRE (teacher recruitment exam)') : clsName, learningResourceType: answered ? 'Exercise questions with solutions' : (mcqN ? 'Exercise questions with practice MCQs' : 'Exercise questions'),
       teaches: names.en || names.as, isAccessibleForFree: true, provider: ORG,
       isPartOf: { '@type': 'Course', name: cName, url: SITE + cBase }
     }, lm ? { dateModified: lm } : {})];
@@ -121,7 +121,7 @@ for (const c of Q.courses) {
   const cLd = [crumbs([['Orbit', '/'], [clsName, clsBase], [cName, cBase]]), Object.assign({
     '@context': 'https://schema.org', '@type': 'Course', name: cName, description: cDesc, url: SITE + cBase, provider: ORG,
     inLanguage: langOf(chs.flatMap(h => h.sections.flatMap(s => s.questions.map(q => q.text)))), isAccessibleForFree: true,
-    educationalLevel: c.class === 19 ? 'ADRE (teacher recruitment exam)' : clsName
+    educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : 'ADRE (teacher recruitment exam)') : clsName
   }, cDate ? { dateModified: cDate } : {})];
   out(cBase, page({ title: cTitle, desc: cDesc, url: cBase, ld: cLd, body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a></nav><h1>' + esc(cName) + '</h1>' +
     '<p>' + chs.length + ' chapters and ' + cQ + ' textbook questions' + (cSol ? ', with ready-made solutions for ' + cSol + ' of them' : '') + '. Free on Orbit AI Tutor.</p><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Orbit</a>' +
@@ -150,7 +150,7 @@ const STATIC = {};
 const learnList = [];
 for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
   const list = classes[k], url = '/class-' + k + '/', cm = META.classMeta(k, list.length, list.reduce((n, x) => n + x.nQ, 0)), d = LM.newest(list.map(x => x.date));
-  const nm = k === 19 ? 'ADRE' : 'Class ' + k;
+  const nm = k === 19 ? 'ADRE and SSC CHSL' : 'Class ' + k;
   out(url, page({ title: uniq(seenTitle, cm.title, '[hub]', url), desc: uniq(seenDesc, cm.desc, '(hub)', url), url, ld: crumbs([['Orbit', '/'], [nm, url]]),
     body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(k === 9 || k === 10 ? 'SEBA ' + nm : nm) + ': subjects and chapters</h1><ul>' + list.map(x => x.link).join('') + '</ul>' +
       (k === 10 ? '<p><a href="/seba-class-10-notes/">SEBA Class 10 notes in English and Assamese</a></p>' : '') +

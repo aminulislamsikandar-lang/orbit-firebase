@@ -9,7 +9,7 @@ const CLASS_AS = { 2: 'দ্বিতীয়', 3: 'তৃতীয়', 6: '�
 
 const subShort = c => SUBJECT_SHORT[c.subject] || c.subject;
 const isAdre = c => c.class === 19;
-const classLabel = c => isAdre(c) ? 'ADRE' : 'Class ' + c.class;
+const classLabel = c => isAdre(c) ? (c.exam === 'SSC CHSL' ? c.exam : 'ADRE') : 'Class ' + c.class;
 // SEBA is named only for Classes 9 and 10 (the SEBA / HSLC years); other classes stay plain "Class N".
 const isAjb = c => /-ajb$/.test(c.id || '');
 const boardLabel = c => (c.class === 9 || c.class === 10) ? 'SEBA ' + classLabel(c) : (isAjb(c) ? 'AJB ' : '') + classLabel(c);
@@ -77,7 +77,7 @@ function courseMeta(c, nChapters, answered, total) {
 
 // Class hub page (/class-N/).
 function classMeta(cls, subjects, questions) {
-  const c = { class: cls }, name = cls === 19 ? 'ADRE' : 'Class ' + cls, pre = (cls === 9 || cls === 10) ? 'SEBA ' + name : name;
+  const c = { class: cls }, name = cls === 19 ? 'ADRE and SSC CHSL' : 'Class ' + cls, pre = (cls === 9 || cls === 10) ? 'SEBA ' + name : name;
   const asCls = CLASS_AS[cls];
   const title = pick([pre + ' Question Answer, Notes and AI Tutor' + (asCls ? ' | ' + asCls + ' শ্ৰেণী' : ''), pre + ' Questions, Notes and AI Tutor', pre + ' Study Material']);
   const desc = clip(pre + ': ' + subjects + ' subjects with chapter-wise textbook questions (' + questions + ' in total) and a free AI study helper, for students in Assam.', MAX_DESC);

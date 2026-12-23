@@ -9,9 +9,9 @@
   const groups = [
     { t: 'Boards', items: [{ id: 'seba', name: 'SEBA', sub: 'Assam board' }, { id: 'cbse', name: 'CBSE', sub: 'Central board' }, { id: 'ajb', name: 'AJB', sub: 'Assam Jatiya Bidyalay' }] },
     { t: 'Schools', items: [{ id: 'nashib', name: 'Nashib Ali Academy' }, { id: 'popular', name: 'Popular Academy' }, { id: 'halimon', name: 'Halimon Nessa Academy' }, { id: 'adarsha', name: 'Adarsha Jatiya Bidiyaloy' }] },
-    { t: 'Ready-made courses', inCustom: true, items: [{ id: 'adre', name: 'ADRE', sub: 'Assam recruitment exam' }, { id: 'ssc', name: 'SSC CGL', sub: 'All-India recruitment exam' }] }
+    { t: 'Ready-made courses', inCustom: true, items: [{ id: 'adre', name: 'ADRE', sub: 'Assam recruitment exam' }, { id: 'ssc', name: 'SSC CGL', sub: 'All-India recruitment exam' }, { id: 'chsl', name: 'SSC CHSL', sub: 'Tier-I practice' }] }
   ];
-  const classes = { seba: [9, 10], cbse: [9, 10], ajb: [1, 2, 3, 4, 5, 6, 7, 8], nashib: [2, 6, 7, 8, 9, 10], popular: [6, 7, 8, 9, 10], halimon: [3, 6, 7, 8, 9, 10], adarsha: [3], adre: [EXAM_CLASS], ssc: [EXAM_CLASS] };
+  const classes = { seba: [9, 10], cbse: [9, 10], ajb: [1, 2, 3, 4, 5, 6, 7, 8], nashib: [2, 6, 7, 8, 9, 10], popular: [6, 7, 8, 9, 10], halimon: [3, 6, 7, 8, 9, 10], adarsha: [3], adre: [EXAM_CLASS], ssc: [EXAM_CLASS], chsl: [EXAM_CLASS] };
   const content = {
     seba: { 10: [['c10-science', 'General Science'], ['c10-maths', 'Mathematics'], ['c10-social', 'Social Science'], ['c10-science-as', 'General Science'], ['c10-english', 'First Flight'], ['c10-english-as', 'First Flight'], ['c10-grammar', 'English Grammar'], ['c10-grammar-as', 'English Grammar'], ['c10-maths-en', 'Mathematics'], ['c10-arabic-as', 'Arabic'], ['c10-assamese', 'Assamese'], ['c10-advmaths-en', 'Advanced Maths']], 9: [['c9-science-as', 'General Science'], ['c9-maths-as', 'Mathematics'], ['c9-social-as', 'Social Science'], ['c9-english', 'English'], ['c9-english-as', 'English'], ['c9-grammar', 'English Grammar'], ['c9-grammar-as', 'English Grammar'], ['c9-assamese-as', 'Assamese'], ['c9-arabic-as', 'Arabic'], ['c9-science', 'General Science'], ['c9-maths', 'Mathematics'], ['c9-advmaths-en', 'Advanced Maths'], ['c9-advmaths-as', 'Advanced Maths'], ['c9-social', 'Social Science']] },
     nashib: { 2: [['c2-assamese', 'Assamese']], 6: [['c6-english', 'English'], ['c6-grammar', 'English Grammar'], ['c6-social', 'Social Science'], ['c6-science', 'General Science'], ['c6-hindi', 'Hindi'], ['c6-assamese', 'Assamese'], ['c6-arabic', 'Arabic'], ['c6-maths']], 7: [['c7-english'], ['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths'], ['c7-maths-as'], ['c7-science'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']] },
@@ -20,10 +20,11 @@
     adarsha: { 3: [['c3-computer', 'Computer']] },
     adre: { 19: [['adre-gk', 'General Knowledge'], ['adre-maths', 'Mathematics'], ['adre-reasoning', 'Reasoning'], ['adre-english', 'English Language'], ['adre-as-gk', 'General Knowledge'], ['adre-as-maths', 'Mathematics'], ['adre-as-reasoning', 'Reasoning'], ['adre-as-english', 'English Language'], ['adre-bn-gk', 'General Knowledge'], ['adre-bn-maths', 'Mathematics'], ['adre-bn-reasoning', 'Reasoning'], ['adre-bn-english', 'English Language']] },
     ssc: { 19: [['ssc-cgl-maths', 'Quantitative Aptitude'], ['ssc-cgl-reasoning', 'Reasoning'], ['ssc-cgl-gk', 'General Awareness']] },
+    chsl: { 19: [['chsl-gi', 'General Intelligence'], ['chsl-ga', 'General Awareness'], ['chsl-qa', 'Quantitative Aptitude'], ['chsl-en', 'English Language']] },
     ajb: { 7: [['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths-as'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-social-ajb', 'Social Science']] }
   };
   const mediums = ['Assamese', 'English'];
-  const orgMediums = { adre: ['English', 'Assamese', 'Bengali'], ssc: ['English'] };   // exam courses also come in Bengali; school boards keep the two above
+  const orgMediums = { adre: ['English', 'Assamese', 'Bengali'], ssc: ['English'], chsl: ['English'] };   // exam courses also come in Bengali; school boards keep the two above
   const mediumsOf = org => orgMediums[org] || mediums;
   // Class numbers: 1-12 = school classes. 13-18 = college / university years (only for courses a student adds themselves).
   const MAX_CLASS = 18;
