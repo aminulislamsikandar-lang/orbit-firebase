@@ -23,7 +23,7 @@ service cloud.firestore {
                 && request.resource.data.med == 'English')
               || (request.resource.data.org == 'chsl'   // SSC CHSL: same pseudo class 19, English only
                 && request.resource.data.cls == 19
-                && request.resource.data.med == 'English')
+                && request.resource.data.med == 'English'))
           && request.resource.data.at is number)
         || (request.resource.data.keys().hasOnly(['own', 'at'])   // "my school or college is not in the list": the student adds their own courses
           && request.resource.data.own == true
