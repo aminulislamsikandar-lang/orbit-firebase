@@ -1,1 +1,75 @@
-{}
+{
+  "assam-gov-latest-updates": {
+    "baseline": "2026-12-23",
+    "urls": [
+      "https://assam.gov.in/sites/default/files/2025-11/SLRC_ClassIV_04112025_notice_allocation_department_0.pdf",
+      "https://assam.gov.in/sites/default/files/2025-10/notice%20result%202025%20sd.pdf",
+      "https://assam.gov.in/sites/default/files/2025-10/Notice%20No.%2095%20dated%2008.10.2025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/Notice%20on%2019%20Jun%202025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/Driving%20Skill%20Test%20Notice%2C%20dtd.%2030.05.25.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/Stenography%20Skill%20Test%20Notice%20dtd%2030.05.2025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-06/computer%20skill%20test%20notice%20dtd%2030.05.2025.pdf",
+      "https://assam.gov.in/sites/default/files/2025-03/Notice%20Sd%20copy.pdf",
+      "https://assam.gov.in/sites/default/files/2025-03/NOTICE%20DTD.%2005-03-2025.pdf",
+      "https://assam.gov.in/sites/default/files/2024-12/Press%20Release%20dated%2016122024%20sd%20copy.pdf",
+      "https://assam.gov.in/sites/default/files/2024-11/Notice%20regarding%20Downloading%20of%20soft%20copy%20of%20%20OMR%20Answer%20sheet%20for%20class%20IV%20post%20held%20on%2027th%20October%2C%202024_0.pdf",
+      "https://assam.gov.in/scheme-page/894",
+      "https://assam.gov.in/sites/default/files/2024-10/Notice%20regarding%20download%20admit%20card%20of%20SLRC%20Class-IV%20posts.pdf",
+      "https://assam.gov.in/sites/default/files/2024-10/SLRC_ClassIV_021024_Notice_for_Admit_Card_Download%20%281%29.pdf"
+    ]
+  },
+  "seba-notices": {
+    "baseline": "2026-12-23",
+    "urls": []
+  },
+  "dme-notices": {
+    "baseline": "2026-12-23",
+    "urls": []
+  },
+  "gauhati-university-notices": {
+    "baseline": "2026-12-23",
+    "urls": [
+      "https://gauhati.ac.in/centres/petc/",
+      "https://gauhati.ac.in/admissions/notifications/",
+      "https://gauhati.ac.in/examinations/notifications/",
+      "https://gauhati.ac.in/students/",
+      "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf",
+      "https://gauhati.ac.in/wp-content/uploads/2026/10/Election_Notification_10-2026.pdf",
+      "https://gauhati.ac.in/wp-content/uploads/2026/10/Election_Notification_11-2026.pdf",
+      "https://sites.google.com/a/gauhati.ac.in/notifications/notifications/general",
+      "https://sites.google.com/a/gauhati.ac.in/notifications/college",
+      "https://sites.google.com/gauhati.ac.in/internal-notifications",
+      "https://sites.google.com/a/gauhati.ac.in/notifications/examination",
+      "https://gauhati.ac.in/notices/examination/"
+    ]
+  },
+  "dibrugarh-university-notices": {
+    "baseline": "2026-12-23",
+    "urls": [
+      "https://www.dibru.ac.in/categories/notification-for-colleges",
+      "https://dibruexam.in/"
+    ]
+  },
+  "assam-tet-ssa": {
+    "baseline": "2026-12-23",
+    "urls": []
+  },
+  "astu-cee": {
+    "baseline": "2026-12-23",
+    "urls": [
+      "https://astu.ac.in/?page_id=41890",
+      "https://astu.ac.in/?page_id=40100"
+    ]
+  },
+  "btc-central-selection-board": {
+    "baseline": "2026-12-23",
+    "urls": [
+      "https://www.centralselectionboard.com/2026/10/15/notice-regarding-written-examination-for-the-posts-of-forester-1-and-forest-guard/",
+      "https://www.centralselectionboard.com/2026/09/29/notice-regarding-cancellation-of-incomplete-recruitment-processes-for-the-recruitment-year-2024-25/",
+      "https://www.centralselectionboard.com/2026/08/17/result-for-the-physical-fitness-test-for-the-posts-of-forester-1-and-forest-guard/",
+      "https://www.centralselectionboard.com/2026/08/17/notice-regarding-result-of-physical-fitness-test-pft-for-the-posts-of-forester-i-and-forest-guard-under-forest-department/",
+      "https://www.centralselectionboard.com/2026/06/18/notice-regarding-physical-fitness-test-pft-for-the-posts-of-forester-i-and-forest-guard-under-forest-department-btc/",
+      "https://www.centralselectionboard.com/admit-cum-call-letter-for-forster-i-and-forest-guard/"
+    ]
+  }
+}
