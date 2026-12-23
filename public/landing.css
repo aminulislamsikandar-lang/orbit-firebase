@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@600;700;800&display=swap');
 .lpg.lpv{--bg:#fdf4e1;--tx:#111;--mut:#3b362f;--card:#fff;--ln:#111;--ac:#111;--acbg:#fed74b;--acln:#111;--sc:#fed74b;background:var(--sc);color:#111}
 html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
 .lpv .lp-bar,.lpv .lp-dock{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--sc);transition:background .25s;padding:0 12px}
@@ -9,8 +10,7 @@ html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
 .lpv .logo{font:700 18px 'Baloo 2',sans-serif;color:#111;text-decoration:none;white-space:nowrap}
 .lpv .lp-r{display:flex;gap:8px}
 .lpv section.lp-scene{box-sizing:border-box;height:100vh;height:100svh;max-width:none;margin:0;padding:calc(64px + env(safe-area-inset-top,0px)) 0 calc(76px + env(safe-area-inset-bottom,0px));scroll-snap-align:start;overflow:hidden}
-.lpv .lp-scene video{display:block;width:100%;height:100%;object-fit:contain}
-@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lpv .lp-scene+.lp-scene video{animation:lpin linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lpv .lp-scene+.lp-scene>*{animation:lpin linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
 @keyframes lpin{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}
 .lpv [popover]{box-sizing:border-box;width:min(640px,calc(100% - 24px));max-height:75vh;overflow:auto;border:3px solid #111;border-radius:20px;background:#fdf4e1;color:#111;box-shadow:6px 6px 0 #111;padding:16px}
 .lpv [popover] section{padding:0;margin:0 0 20px}
@@ -22,7 +22,6 @@ html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
 @media(max-width:400px){.lpv .logo{font-size:15px}.lpv .lp-b{padding:0 11px;font-size:14px}}
 .lpv .lp-scene~.lp-scene{padding-top:calc(172px + env(safe-area-inset-top,0px))}
 .lpv .lp-scene[data-v=hero]{transition:padding .8s}.lpv.done .lp-scene[data-v=hero]{padding-top:calc(172px + env(safe-area-inset-top,0px))}
-.lpv .lp-win{position:fixed;z-index:4;transition:left .8s,top .8s,width .8s,height .8s,opacity .5s .4s;pointer-events:none}
 .lpv .lp-term{position:fixed;z-index:4;left:50%;top:30svh;width:min(560px,calc(100% - 24px));box-sizing:border-box;background:#fdf4e1;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;opacity:0;visibility:hidden;transform:translate(-50%,24px) scale(.92);transition:top .6s cubic-bezier(.2,.8,.2,1),opacity .4s,transform .5s,visibility .4s}
 .lpv .lp-term.on,.lpv .lp-term.dock{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .lpv .lp-term.dock{top:calc(66px + env(safe-area-inset-top,0px))}
@@ -36,9 +35,74 @@ html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
 .lpv .lp-term input:focus{outline:2px solid #fe6fa4;border-radius:8px}
 .lpv .lp-term ul{list-style:none;margin:0;padding:0;max-height:34svh;overflow:auto}
 .lpv .lp-term li>*{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-top:2px solid #111;background:none;padding:12px 14px;color:#111;font:500 15px Hind,sans-serif;text-decoration:none;text-transform:capitalize;cursor:pointer}
-.lpv .lp-es{display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%;max-width:640px;margin:0 auto;padding:0 12px;box-sizing:border-box}
-.lpv .lp-es p{margin:0;text-align:center;font:700 22px 'Baloo 2',sans-serif}
-.lpv .lp-stage{position:relative;aspect-ratio:4/3;max-height:calc(100% - 50px);width:100%;border:3px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111;background-size:100% 100%;overflow:hidden}
-.lpv .lp-stage img{position:absolute;height:auto;transition:left 1s,top 1s,width 1s,opacity .6s}
-@media(prefers-reduced-motion:no-preference){.lpv .lp-stage img.fly{animation:lpfly 1.6s ease-in-out infinite alternate}}
-@keyframes lpfly{to{margin-top:-4%}}
+
+/* HTML scenes: .bd is the 720x1030 artboard of the original clip, sizes are in cqw of it */
+.lpv .sc{position:relative;width:100%;height:100%;container-type:size;overflow:hidden;font-family:Poppins,'Baloo 2',sans-serif;color:#111}
+.lpv .sc-window{background:radial-gradient(#111a 1.5px,#0000 2.5px) 0 0/32px 32px #6de6b6;background-image:radial-gradient(#1112 2.5px,#0000 3px)}
+.lpv .sc-title{background:#fed74b}.lpv .sc-robot{background:#fe6fa4}
+.lpv .sc-orbit{background:linear-gradient(#1111 1px,#0000 1px) 0 0/32px 32px,linear-gradient(90deg,#1111 1px,#0000 1px) 0 0/32px 32px #fdf4e1}
+.lpv .sc-laptop{background:radial-gradient(#1112 2.5px,#0000 3px) 0 0/32px 32px #fed74b}
+.lpv .bd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,69.9cqh);aspect-ratio:720/1030;container-type:inline-size}
+.lpv .bd *,.lpv .lp-ghost *{box-sizing:border-box}
+.lpv .bd div,.lpv .lp-ghost div{position:absolute}
+.lpv .win{left:8.5cqw;top:6.5cqw;width:82cqw;height:81cqw;background:#fdf4e1;border:1cqw solid #111;border-radius:5cqw;box-shadow:2cqw 2cqw 0 #111;rotate:-1.6deg;font-size:1px}
+.lpv .wh{left:0;right:0;top:0;height:11cqw;background:#fed74b;border-bottom:1cqw solid #111;border-radius:4cqw 4cqw 0 0;display:flex;align-items:center;gap:2cqw;padding:0 3cqw}
+.lpv .wh i{width:3.6cqw;height:3.6cqw;border:.6cqw solid #111;border-radius:50%;background:#fe6fa4}.lpv .wh i+i{background:#fed74b}.lpv .wh i+i+i{background:#6de6b6}
+.lpv .wh b{margin-left:13cqw;font-size:4cqw}
+.lpv .pill{border:.8cqw solid #111;border-radius:99px;font-weight:700;text-align:center;white-space:nowrap}
+.lpv .pk{background:#fe6fa4}.lpv .dk{background:#111;color:#fdf4e1}
+.lpv .welcome{left:3cqw;top:15cqw;font-size:4cqw;padding:.6cqw 3cqw}
+.lpv .big{font-family:'Archivo Black','Poppins',sans-serif;font-weight:900;line-height:1;white-space:nowrap;text-shadow:1.1cqw 1.1cqw 0 #fe6fa4}
+.lpv .t1{left:4cqw;top:29cqw;font-size:17cqw}.lpv .t2{left:4cqw;top:49cqw;font-size:17cqw}
+.lpv .big span,.lpv .name span,.lpv .prompt span{animation:lpshow 0s both}
+.lpv .start{left:4cqw;bottom:-3cqw;width:44cqw;padding:1cqw;background:#fed74b;border:.8cqw solid #111;border-radius:99px;box-shadow:1.2cqw 1.2cqw 0 #111;text-align:center;font-size:4.5cqw;font-weight:700;animation-delay:1.8s!important}
+.lpv .pop{animation:lppop .5s cubic-bezier(.2,1.6,.4,1) both}
+.lpv .ttl{left:0;right:0;top:25cqw;text-align:center;font-size:21cqw}
+.lpv .tut{left:29cqw;top:55cqw;width:42cqw;font-size:6.5cqw;padding:1.5cqw;animation-delay:.2s}
+.lpv .star{width:14cqw;height:14cqw;background:#111;clip-path:polygon(50% 0,63% 34%,98% 35%,70% 57%,80% 92%,50% 71%,20% 92%,30% 57%,2% 35%,37% 34%);animation:lpspin 6s linear infinite}
+.lpv .star::after{content:"";position:absolute;inset:1.2cqw;background:#fe6fa4;clip-path:inherit}
+.lpv .s1{left:75cqw;top:4cqw}.lpv .s2{left:6cqw;top:0;width:9cqw;height:9cqw}.lpv .s2::after{background:#fed74b}.lpv .s3{left:85cqw;top:7cqw;width:8cqw;height:8cqw}.lpv .s3::after{background:#6de6b6}
+.lpv .spark{left:10cqw;top:97cqw;width:13cqw;height:13cqw;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:lpspin 4s linear infinite}
+.lpv .dot{width:8.4cqw;height:8.4cqw;border:.8cqw solid #111;border-radius:50%;animation:lpfloat 1.6s ease-in-out infinite alternate}
+.lpv .blue{background:#5b8cff}.lpv .dot.blue{left:79cqw;top:100cqw}.lpv .yl{left:93cqw;top:70cqw;width:6cqw;height:6cqw;background:#fed74b}
+.lpv .ring{left:50cqw;top:46cqw;border:.7cqw solid #fff6;border-radius:50%;translate:-50% -50%;animation:lpring 2.4s ease-in-out infinite alternate}
+.lpv .r1{width:69cqw;height:69cqw}.lpv .r2{width:110cqw;height:110cqw}.lpv .r3{width:152cqw;height:152cqw}
+.lpv .bot{inset:0;animation:lpbot .7s cubic-bezier(.2,1.4,.4,1) both}
+.lpv .head{left:30cqw;top:18cqw;width:40cqw;height:32cqw;border:1cqw solid #111;border-radius:48%;background:linear-gradient(100deg,#fff 40%,#b9bfc8)}
+.lpv .face{left:3.5cqw;top:2.5cqw;width:31cqw;height:25cqw;border-radius:46%;background:#1c222b}
+.lpv .face i{position:absolute;left:8cqw;top:9cqw;width:4.6cqw;height:4.6cqw;border-radius:50%;background:#9fd8ff;animation:lpblink 2.5s infinite}.lpv .face i+i{left:18.5cqw}
+.lpv .face b{position:absolute;left:12cqw;top:17cqw;width:7cqw;height:1.3cqw;border-radius:1cqw;background:#9fd8ff}
+.lpv .cap{left:27cqw;top:9cqw;width:46cqw;height:11cqw;background:#1c222b;clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}
+.lpv .capb{left:35cqw;top:15cqw;width:30cqw;height:7cqw;background:#111;border-radius:0 0 3cqw 3cqw}
+.lpv .tas{left:66cqw;top:15cqw;width:.8cqw;height:9cqw;background:#111}.lpv .tas::after{content:"";position:absolute;left:-1.3cqw;bottom:-2cqw;width:3.4cqw;height:3.4cqw;border-radius:50%;background:#fe6fa4}
+.lpv .ear{top:29cqw;width:5cqw;height:10cqw;border:.8cqw solid #111;border-radius:2cqw;background:#b9bfc8}.lpv .e1{left:27cqw}.lpv .e2{left:68cqw}
+.lpv .neck{left:45cqw;top:47cqw;width:10cqw;height:6cqw;background:#b9bfc8;border:.8cqw solid #111}
+.lpv .arm{top:51cqw;width:6cqw;height:22cqw;border:.8cqw solid #111;border-radius:3cqw;background:radial-gradient(circle at 50% 88%,#fff 2.4cqw,#b9bfc8 2.6cqw)}.lpv .a1{left:33cqw}.lpv .a2{left:61cqw}
+.lpv .body{left:36cqw;top:51cqw;width:28cqw;height:26cqw;background:radial-gradient(circle at 50% 28%,#fe6fa4 1cqw,#111 1.2cqw 1.4cqw,#fff 1.6cqw 2.4cqw,#111 2.6cqw 2.8cqw,#0000 3cqw),linear-gradient(100deg,#fff 45%,#c3c9d1);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.lpv .base{left:36cqw;top:78cqw;width:28cqw;height:6cqw;border-radius:50%;background:#111;border:.6cqw solid #7aa}
+.lpv .prompt{left:8cqw;top:89cqw;width:83cqw;height:11.5cqw;display:flex;align-items:center;padding:0 5cqw;background:#fdf4e1;border:.9cqw solid #111;border-radius:99px;box-shadow:1.5cqw 1.5cqw 0 #111;font-size:5cqw;font-weight:700;white-space:pre;animation-delay:.5s}
+.lpv .prompt em{width:2.8cqw;height:5.5cqw;margin-left:.8cqw;background:#fe6fa4;animation:lpblink2 .8s steps(1) infinite}
+.lpv .lg{left:40cqw;top:36cqw;width:21cqw;height:20cqw;background:#fed74b;border:1.1cqw solid #111;border-radius:4.5cqw;box-shadow:1.6cqw 1.6cqw 0 #111}
+.lpv .pl{left:50%;top:50%;width:40%;height:40%;border-radius:50%;background:#111;translate:-50% -50%}
+.lpv .pl::after{content:"";position:absolute;left:-30%;top:25%;width:160%;height:50%;border:.7cqw solid #111;border-radius:50%;rotate:-25deg}
+.lpv .ob{left:0;right:0;top:61cqw;text-align:center;font-size:17cqw;animation-delay:.25s}
+.lpv .pro{left:27cqw;top:86cqw;width:45cqw;font-size:8cqw;padding:1cqw;box-shadow:1.4cqw 1.4cqw 0 #111;animation-delay:.6s}
+.lpv .slide{inset:0;animation:lpslide .8s cubic-bezier(.2,1,.3,1) both}
+.lpv .scr{left:28cqw;top:28cqw;width:44cqw;height:31cqw;background:#fdf4e1;border:1.1cqw solid #111;border-radius:3cqw;box-shadow:1.6cqw 1.6cqw 0 #111}
+.lpv .deck{left:24cqw;top:59cqw;width:53cqw;height:4.6cqw;background:#fe6fa4;border:.9cqw solid #111;border-radius:99px;box-shadow:1.4cqw 1.4cqw 0 #111}
+.lpv .orb{left:14cqw;top:8cqw;width:14cqw;height:14cqw;border-radius:50%;background:#5b8cff;border:.7cqw solid #111}
+.lpv .pl.blue{left:49%;width:30cqw;height:14cqw;background:none;animation:lpfloat 1.2s ease-in-out infinite alternate}.lpv .pl.blue::after{left:10%;width:80%}
+.lpv .mini{left:11cqw;top:70cqw;width:12cqw;height:12cqw;border-radius:3cqw;background:#fdf4e1;animation-delay:.7s}
+.lpv .name{left:25cqw;top:72cqw;font-size:7.4cqw;font-weight:800;white-space:pre}
+.lpv .wave{left:25cqw;top:83cqw;width:72cqw;height:2.4cqw;background:radial-gradient(circle at 50% 100%,#0000 45%,#fe6fa4 47% 70%,#0000 72%) 0 0/7cqw 100%}
+.lpv .bd.lp-ghost{position:fixed;z-index:4;transform:none;aspect-ratio:auto;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .4s .5s;pointer-events:none}
+.lpv .lp-ghost *{animation:none!important}
+@keyframes lpshow{from{opacity:0}to{opacity:1}}
+@keyframes lppop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes lpspin{to{rotate:360deg}}
+@keyframes lpfloat{to{margin-top:3%}}
+@keyframes lpring{to{scale:1.1}}
+@keyframes lpbot{from{opacity:0;translate:0 20%;scale:.6}}
+@keyframes lpslide{from{opacity:0;translate:60% 0}}
+@keyframes lpblink{0%,92%,100%{scale:1}95%{scale:1 .1}}
+@keyframes lpblink2{50%{opacity:0}}

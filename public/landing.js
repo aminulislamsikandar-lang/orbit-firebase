@@ -1,10 +1,58 @@
-// Landing videos: play only the visible scene, match the bars to its colour. Re-attaches after every re-render.
+// Landing scenes are plain HTML/CSS animations (no video files). Only the visible scene runs.
 (function(){
-  var seen, io, pos = 0, sound = false, done = false, pages, anim, step = 0;
+  var seen, io, done = false, pages, sound = false, clock = 0, timer;
+  var audio = new Audio(); audio.preload = 'none';
   function el(tag, props, kids){
     var n = Object.assign(document.createElement(tag), props || {});
     (kids || []).forEach(function(k){ n.append(k); });
     return n;
+  }
+  function d(c, kids, text){ var n = el('div', { className: c }, kids); if (text) n.textContent = text; return n; }
+  function typed(text, delay, gap){
+    return text.split('').map(function(ch, i){ var s = el('span', { textContent: ch }); s.style.animationDelay = (delay + i * gap) + 's'; return s; });
+  }
+  var SCENES = {
+    window: ['#6de6b6', function(){ return [d('win', [
+      d('wh', [el('i'), el('i'), el('i'), el('b', { textContent: 'orbit.app' })]),
+      d('pill pk welcome pop', null, 'Welcome to Orbit AI'),
+      d('big t1', typed('ORBIT', .5, .12)), d('big t2', typed('TUTOR', 1.15, .12)),
+      d('start pop', null, 'START ▶')])]; }],
+    title: ['#fed74b', function(){ return [d('big ttl pop', null, 'ORBIT'), d('pill dk tut pop', null, 'AI TUTOR'), d('star s1'), d('spark'), d('dot blue')]; }],
+    robot: ['#fe6fa4', function(){ return [d('ring r1'), d('ring r2'), d('ring r3'), d('star s2'), d('star s3'), d('dot yl'),
+      d('bot', [d('neck'), d('ear e1'), d('ear e2'), d('head', [d('face', [el('i'), el('i'), el('b')])]), d('cap'), d('capb'), d('tas'), d('arm a1'), d('arm a2'), d('body'), d('base')]),
+      d('prompt pop', [el('b', { textContent: '> ' })].concat(typed('orbit', 1, .15), [el('em')]))]; }],
+    orbit: ['#fdf4e1', function(){ return [d('lg pop', [d('pl')]), d('big ob pop', null, 'ORBIT'), d('pill pk pro pop', null, 'PRO MAX')]; }],
+    laptop: ['#fed74b', function(){ return [d('lap slide', [d('scr', [d('orb'), d('pl blue')]), d('deck')]), d('lg mini pop', [d('pl')]), d('name', typed('Orbit AI Tutor', 1.1, .08)), d('wave')]; }]
+  };
+  // Same timing as the sound track
+  var HERO = [['window', 0], ['title', 2.8], ['robot', 3.55], ['orbit', 5.75], ['laptop', 8.3]], LOOP = 2.8, END = 12.8;
+  function show(box, name){
+    if (box.dataset.s === name) return;
+    box.dataset.s = name;
+    box.style.background = '';
+    var sc = d('sc sc-' + name, [d('bd', SCENES[name][1]())]);
+    sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'Orbit AI Tutor');
+    box.replaceChildren(sc);
+  }
+  function tint(box, c){ var p = box.closest('.lpv'); if (p) p.style.setProperty('--sc', c); }
+  function hero(box){
+    var i = HERO.length - 1; while (clock < HERO[i][1]) i--;
+    show(box, HERO[i][0]); if (box.dataset.on) tint(box, SCENES[HERO[i][0]][0]);
+  }
+  function run(box){
+    clearInterval(timer);
+    var last = Date.now();
+    timer = setInterval(function(){
+      if (!box.isConnected) return clearInterval(timer);
+      var now = Date.now(), dt = (now - last) / 1000; last = now;
+      if (!box.dataset.on || document.hidden) { audio.pause(); return; }
+      if (box.dataset.hold) return;
+      clock += dt;
+      if (clock >= END) { clock = LOOP; if (sound) audio.currentTime = LOOP; }
+      if (sound && audio.paused) { audio.currentTime = clock; audio.play().catch(function(){}); }
+      if (!done && clock >= 2.6) { box.dataset.hold = 1; setTimeout(function(){ if (!done && box.isConnected) morph(box); else delete box.dataset.hold; }, 1000); return; }
+      hero(box);
+    }, 100);
   }
   function term(root){
     var t = document.createElement('div'); t.className = 'lp-term';
@@ -24,6 +72,7 @@
       var q = input.value.toLowerCase().replace(/class\s*(\d+)/, 'class $1').trim();
       if (!q) { list.replaceChildren(); return; }
       load().then(function(all){
+        if (q !== input.value.toLowerCase().replace(/class\s*(\d+)/, 'class $1').trim()) return;
         var words = q.split(/\s+/), hit = all.filter(function(p){ var n = ' ' + p.name + ' '; return words.every(function(w){ return /^\d+$/.test(w) ? n.indexOf(' ' + w + ' ') >= 0 : n.indexOf(w) >= 0; }); }).slice(0, 6);
         var rows = hit.map(function(p){ return el('li', null, [el('a', { href: p.path, textContent: p.name })]); });
         if (!rows.length) { var more = el('button', { type: 'button', textContent: 'No match. Open free notes' }); more.dataset.act = 'freeopen'; rows = [el('li', null, [more])]; }
@@ -32,7 +81,8 @@
     }
     input.oninput = search;
     input.onfocus = function(){ t.classList.add('dock'); load(); };
-    input.onblur = place;
+    input.onblur = function(){ setTimeout(function(){ if (!t.contains(document.activeElement)) { list.replaceChildren(); place(); } }, 250); };
+    input.onkeydown = function(e){ if (e.key === 'Escape') { input.value = ''; list.replaceChildren(); input.blur(); } };
     form.onsubmit = function(e){ e.preventDefault(); var a = list.querySelector('a'); if (a) location.href = a.href; };
     place();
   }
@@ -42,86 +92,51 @@
     t.classList.toggle('dock', done); t.classList.toggle('on', done);
     t.parentNode.classList.toggle('done', done);
   }
-  // The video's own orbit.app window (its last typed frame) shrinks into the search box
-  function morph(v){
-    var root = v.closest('.lpv'), r = v.getBoundingClientRect(), k = Math.min(r.width / 720, r.height / 1030);
-    var img = el('img', { className: 'lp-win', src: '/landing/window-box.jpg', alt: '' });
-    function box(x, y, w, h){ img.style.left = x + 'px'; img.style.top = y + 'px'; img.style.width = w + 'px'; img.style.height = h + 'px'; }
-    box(r.left + (r.width - 720 * k) / 2 + 50 * k, r.top + (r.height - 1030 * k) / 2 + 40 * k, 646 * k, 612 * k);
-    root.appendChild(img);
+  // The orbit.app window of the first scene shrinks into the search box
+  function morph(box){
+    var root = box.closest('.lpv'), win = box.querySelector('.win');
     done = true; place();
-    var t = root.querySelector('.lp-term');
+    if (!win) { delete box.dataset.hold; return; }
+    var r = win.getBoundingClientRect(), a = win.parentNode.getBoundingClientRect();
+    var t = root.querySelector('.lp-term'), w = t.offsetWidth, h = t.offsetHeight;
+    var top = parseFloat(getComputedStyle(root.querySelector('.lp-bar')).height) + 2;
+    var ghost = d('bd lp-ghost', [win.cloneNode(true)]);
+    ghost.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;transform-origin:' + (r.left - a.left) + 'px ' + (r.top - a.top) + 'px';
+    root.appendChild(ghost); win.style.visibility = 'hidden';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      var w = t.offsetWidth; box((innerWidth - w) / 2, parseFloat(getComputedStyle(root.querySelector('.lp-bar')).height) + 2, w, t.offsetHeight); img.style.opacity = 0;
+      ghost.style.transform = 'translate(' + ((innerWidth - w) / 2 - r.left) + 'px,' + (top - r.top) + 'px) scale(' + w / r.width + ',' + h / r.height + ')';
+      ghost.style.opacity = 0;
     }); });
-    setTimeout(function(){ img.remove(); if (v.dataset.on) v.play().catch(function(){}); }, 1000);
+    setTimeout(function(){ ghost.remove(); delete box.dataset.hold; }, 1000);
   }
   addEventListener('scroll', place, { passive: true });
-  // Esperto picture animation, drawn from the app's own scenes in esperto-anim.js
-  function esperto(box){
-    var stage = el('div', { className: 'lp-stage' }), els = {};
-    box.replaceChildren(el('div', { className: 'lp-es' }, [el('p', { textContent: 'Esperto explains with pictures' }), stage]));
-    function draw(){
-      var st = window.ESPERTO_ANIMS[0].steps[step];
-      stage.style.backgroundImage = 'url("' + window.ESPERTO_ANIM_BG(st.bg) + '")';
-      var keep = {};
-      st.items.forEach(function(i){
-        var el = els[i[0]], o = i[5] || {};
-        if (!el) { el = els[i[0]] = new Image(); el.alt = ''; stage.appendChild(el); }
-        el.src = '/esperto-anim/' + i[1] + '.webp'; keep[i[0]] = 1;
-        el.style.cssText = 'left:' + i[2] + '%;top:' + i[3] + '%;width:' + i[4] + '%;opacity:1;transform:translate(-50%,-100%)' + (o.fl ? ' scaleX(-1)' : '');
-        el.className = o.fly ? 'fly' : '';
-      });
-      for (var k in els) if (!keep[k]) els[k].style.opacity = 0;
-    }
-    function start(){
-      step = 0; draw(); clearInterval(anim);
-      anim = setInterval(function(){ if (!stage.isConnected) return clearInterval(anim); if (box.dataset.on) { step = (step + 1) % window.ESPERTO_ANIMS[0].steps.length; draw(); } }, 2600);
-    }
-    if (window.ESPERTO_ANIMS) return start();
-    var sc = document.createElement('script'); sc.src = '/esperto-anim.js'; sc.onload = start; document.head.appendChild(sc);
-  }
-  function colour(v){
-    var t = v.currentTime, c = v.dataset.c;
-    if (!c) c = t < 2.8 ? '#6de6b6' : t < 3.55 ? '#fed74b' : t < 5.75 ? '#fe6fa4' : t < 8.3 ? '#fdf4e1' : '#fed74b';
-    var p = v.closest('.lpv'); if (p) p.style.setProperty('--sc', c);
-  }
   function attach(){
     var root = document.querySelector('.lpv'); if (root === seen) return;
-    seen = root; if (io) io.disconnect(); if (!root) return;
+    seen = root; if (io) io.disconnect(); clearInterval(timer); audio.pause(); if (!root) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done = true;
     io = new IntersectionObserver(function(list){ list.forEach(function(e){
-      var v = e.target;
-      if (v.tagName !== 'VIDEO') { if (e.isIntersecting) { v.dataset.on = 1; var p = v.closest('.lpv'); p.style.setProperty('--sc', v.dataset.c); } else delete v.dataset.on; return; }
-      if (e.intersectionRatio > .55) { v.dataset.on = 1; if (!v.dataset.hold || done) v.play().catch(function(){ if (!v.dataset.c) { done = true; place(); } }); colour(v); }
-      else { delete v.dataset.on; v.pause(); }
+      var box = e.target, n = box.dataset.v;
+      if (e.intersectionRatio > .55) {
+        box.dataset.on = 1;
+        if (n === 'hero') hero(box);
+        else { if (SCENES[n]) { delete box.dataset.s; show(box, n); } tint(box, box.dataset.c); }
+      } else { delete box.dataset.on; if (n === 'hero') audio.pause(); }
     }); }, { threshold: [0, .56] });
     root.querySelectorAll('.lp-scene').forEach(function(box){
-      var n = box.dataset.v;
-      if (n === 'esperto') { esperto(box); io.observe(box); return; }
-      var v = document.createElement('video');
-      v.src = '/landing/' + n + '.mp4'; v.poster = '/landing/' + n + '.jpg'; v.loop = v.playsInline = true;
-      v.preload = n === 'hero' ? 'auto' : 'none'; v.setAttribute('aria-label', 'Orbit AI Tutor');
-      if (box.dataset.c) v.dataset.c = box.dataset.c;
-      box.replaceChildren(v);
-      v.muted = true;
-      v.ontimeupdate = function(){
-        if (v.dataset.on) colour(v); if (v.dataset.c) return; pos = v.currentTime;
-        if (!done && !v.dataset.hold && pos >= 2.4) { v.dataset.hold = 1; v.pause(); setTimeout(function(){ if (!done && v.isConnected) morph(v); else v.play().catch(function(){}); }, 1200); }
-      };
-      if (!v.dataset.c) {
-        v.muted = !sound; v.loop = false; if (pos) v.currentTime = pos;
-        v.onended = function(){ v.currentTime = 2.8; v.play().catch(function(){}); };
-        v.onerror = function(){ done = true; place(); };
-      }
-      io.observe(v);
+      var n = box.dataset.v; delete box.dataset.on; delete box.dataset.s; delete box.dataset.hold;
+      if (n === 'hero') { show(box, 'window'); run(box); }
+      else show(box, n);
+      io.observe(box);
     });
     term(root);
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-sound]'); if (!b) return;
-    var v = document.querySelector('.lpv video'); sound = v.muted; v.muted = !sound;
-    b.textContent = sound ? '🔊' : '🔇';
-    if (sound) { v.scrollIntoView(); v.play().catch(function(){}); }
+    sound = !sound; b.textContent = sound ? '🔊' : '🔇';
+    if (!sound) return audio.pause();
+    if (!audio.src) audio.src = '/landing/sound.m4a';
+    var h = document.querySelector('.lp-scene[data-v=hero]'); if (h) h.scrollIntoView();
+    audio.currentTime = clock; audio.play().catch(function(){});
   });
   new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
   attach();
