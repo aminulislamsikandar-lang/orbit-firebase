@@ -1,8 +1,8 @@
-/* vsave.js - "Save in Orbit": a download arrow in the control bar of the recorded lesson videos (<video data-vo="...">).
+/* vsave.js - "Save in Jonaki": a download arrow in the control bar of the recorded lesson videos (<video data-vo="...">).
  *
  * The student taps the arrow: the video is fetched from the private Backblaze bucket (with a FRESH short-lived link from the server, so the
- * normal login / subscription check still runs) and kept INSIDE Orbit (the browser's IndexedDB). No mp4 file is created on the phone, so there
- * is nothing to forward on WhatsApp. Next time the student opens that video, Orbit plays the saved copy: it works without internet and it
+ * normal login / subscription check still runs) and kept INSIDE Jonaki (the browser's IndexedDB). No mp4 file is created on the phone, so there
+ * is nothing to forward on WhatsApp. Next time the student opens that video, Jonaki plays the saved copy: it works without internet and it
  * does not use Backblaze bandwidth. Tap the check mark to delete the saved copy.
  *
  * It does NOT replace anything: vplayer.js only asks VSave.bind(video, button) for one extra button, index.html's openVideo() asks
@@ -136,7 +136,7 @@
     if (st.s === "busy") { ic = "stop"; text = st.pct + "%"; label = "Save ruko (cancel)"; }
     else if (st.s === "saved") { ic = "ok"; text = "Saved"; label = "Saved video hatao" + (st.size ? " (" + fmtMb(st.size) + ")" : ""); }
     else if (st.msg) { text = st.msg; label = st.msg; }
-    else { label = "Video Orbit mein save karo (bina internet ke chalegi)"; }
+    else { label = "Video Jonaki mein save karo (bina internet ke chalegi)"; }
     while (btn.firstChild) btn.removeChild(btn.firstChild);
     btn.appendChild(icon(ic));
     if (text) { var sp = doc.createElement("span"); sp.textContent = text; btn.appendChild(sp); }

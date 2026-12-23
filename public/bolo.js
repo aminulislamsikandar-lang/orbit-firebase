@@ -1,6 +1,6 @@
 // public/bolo.js - Bolo screen: the child speaks (A to Z, tables, poems), the browser's speech recognition listens, bolo-core.js checks it.
 // index.html calls BOLO.viewHTML() for the "Bolo" page. Normally no server and no AI cost. Only with the parent's Gemini key AND the parent's tick (Task 28) the child's short clip goes to the AI (/api/bolo/check) for the sahi / dobara check.
-// Privacy: normally Orbit never records, uploads or stores audio or the recognised text. The one exception is Byanjan "Saath me bolo" and only when the parent ticks it (Parent ke liye): the child's voice is then recorded and sent to the parent's phone and deleted after 2 hours (bolorec.js). Nothing is recognised. Only "sahi / dobara" marks, time used and the parent's settings are kept, on THIS device (per account).
+// Privacy: normally Jonaki never records, uploads or stores audio or the recognised text. The one exception is Byanjan "Saath me bolo" and only when the parent ticks it (Parent ke liye): the child's voice is then recorded and sent to the parent's phone and deleted after 2 hours (bolorec.js). Nothing is recognised. Only "sahi / dobara" marks, time used and the parent's settings are kept, on THIS device (per account).
 (function () {
   'use strict';
   const g = window, C = g.BOLO_CORE;
@@ -483,19 +483,19 @@
     g.BYANJANPIC.start({ sens: load().set.vol, code: linked() ? g.KIDLINK.kidCode() : '', api: g.api, redraw: () => { if (onScreen()) redraw(); }, alive: () => onScreen() && st.mode === 'byanjanpic' });
   }
 
-  // "Jahaz" (Orbit Jahaz, public/jahaz-game.js): a tile like the others; the button opens the game full screen inside an iframe (srcdoc, DOM nodes only), its back arrow closes it.
+  // "Jahaz" (Jonaki Jahaz, public/jahaz-game.js): a tile like the others; the button opens the game full screen inside an iframe (srcdoc, DOM nodes only), its back arrow closes it.
   function jahazClose() { const f = document.getElementById('blJahaz'); if (f && f.parentNode) f.parentNode.removeChild(f); }
   function jahazOpen() {
     if (document.getElementById('blJahaz') || !g.JAHAZ_HTML) return;
     reset(); stopSay();
     const f = document.createElement('iframe');
-    f.setAttribute('sandbox', 'allow-scripts'); f.id = 'blJahaz'; f.srcdoc = g.JAHAZ_HTML || ''; f.title = 'Orbit Jahaz';   // sandboxed like the animation viewer: the game cannot touch Orbit's data
+    f.setAttribute('sandbox', 'allow-scripts'); f.id = 'blJahaz'; f.srcdoc = g.JAHAZ_HTML || ''; f.title = 'Jonaki Jahaz';   // sandboxed like the animation viewer: the game cannot touch Jonaki's data
     f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2000;background:#eef2f6';
     document.body.appendChild(f);
   }
   window.addEventListener('message', e => { const f = document.getElementById('blJahaz'); if (f && e.source === f.contentWindow && e.data === 'orbit-jahaz-close') jahazClose(); });
   function jahazCard() {
-    return '<div class="card" style="text-align:center"><div style="font-size:22px;font-weight:700">Orbit Jahaz</div><p class="mut">Jo akshar ya number bole, jahaz ko usi raste se nikaalo.</p><button class="btn" data-bl="jahazopen" style="min-height:56px;font-size:18px">Jahaz khelo</button></div>';
+    return '<div class="card" style="text-align:center"><div style="font-size:22px;font-weight:700">Jonaki Jahaz</div><p class="mut">Jo akshar ya number bole, jahaz ko usi raste se nikaalo.</p><button class="btn" data-bl="jahazopen" style="min-height:56px;font-size:18px">Jahaz khelo</button></div>';
   }
 
   // "A–Z সাথে বলো" (ABC saath me bolo): the same thing for the 26 English letters, its own screen and recorder in public/abcsaath.js; the same Start rules (mic switch, parent's tick when joined, practice when not joined).
@@ -530,7 +530,7 @@
     const big = it.big.length > 5 ? 'font-size:44px' : it.big.length > 3 ? 'font-size:60px' : 'font-size:104px';
     const bigHTML = by && g.BYANJAN_VIDEO ? g.BYANJAN_VIDEO.stageHTML(it, C.PLACES) : `<div class="bl-big" style="${big}">${esc(it.big)}</div>`;
     const micOff = !s.set.mic;
-    const aiAsk = (hasKey() || freeAs()) && CAN_REC && !aiTick() ? '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px"><input type="checkbox" id="blAiOk" style="margin-top:3px"><span>Parent ki ijazat: AI se jaanch ke liye bachhe ki awaaz Gemini ko jayegi (Orbit save nahi karta). Tick na ho to phone khud check karega.</span></label>' : '';
+    const aiAsk = (hasKey() || freeAs()) && CAN_REC && !aiTick() ? '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px"><input type="checkbox" id="blAiOk" style="margin-top:3px"><span>Parent ki ijazat: AI se jaanch ke liye bachhe ki awaaz Gemini ko jayegi (Jonaki save nahi karta). Tick na ho to phone khud check karega.</span></label>' : '';
     const msg = by && !recOn() ? 'Suno, mukh ki taraf dekho, phir khud bolo. Bol diya to "Maine bol diya" dabao.' : micOff ? 'Parent ne mic band kiya hai. Parent section se allow karo.' : st.busy ? (aiOn() ? 'AI sun raha hai...' : 'Awaaz check ho rahi hai...') : recOn() && st.listening ? 'Sun raha hoon... bolo, phir mic dobara dabao' : aiOn() ? 'Mic dabao aur bolo (AI check karega)' : localMatch() ? (by ? 'Mic dabao aur letter bolo' : 'Mic dabao aur bolo: letter aur shabd, jaise "ক, কল"') : !SR ? 'Is browser mein sunne ka feature nahi hai. Chrome ya Edge use karo, ya neeche khud check karo.' : st.listening ? 'Sun raha hoon... bolo' : 'Mic dabao aur bolo';
     const self = (by && !recOn()) || (!by && !SR && !recOn() && !micOff) || ((asv || by) && (st.asMiss || 0) >= 2) ? `<div class="bl-two"><button class="btn" data-bl="self" data-v="1">${ICON.ok}<span>Maine bol diya</span></button><button class="btn bl-sec" data-bl="self" data-v="0">${ICON.redo}<span>Dobara bolunga</span></button></div>` : '';
     const skip = `<button class="bl-skip" data-bl="next" aria-label="Aage" ${last ? 'disabled' : ''}>${ICON.next}</button>`;
@@ -553,7 +553,7 @@
       ? `<div style="display:block"><label class="mut" for="blPin">PIN hatane ke liye PIN dobara daalo</label><input id="blPin" class="bl-fld" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 number"><button class="btn bl-sec bl-go" data-bl="pin" data-v="remove">PIN hatao</button></div>`
       : `<div style="display:block"><label class="mut" for="blPin">Parent PIN (optional): bachha limit na badal sake</label><input id="blPin" class="bl-fld" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 number"><button class="btn bl-sec bl-go" data-bl="pin" data-v="set">PIN lagao</button></div>`) : '';
     return `<details class="card bl-par" id="blPar" ${st.parOpen ? 'open' : ''}><summary>Parent ke liye</summary><div>
-      <p class="mut" style="margin:0 0 10px">Orbit awaaz record ya save nahi karta, na bheje hua text. Sirf "sahi / dobara" ke nishaan, time aur ye settings is phone par rehti hain. Chrome mein sunne ka kaam browser ki voice service karti hai, isliye internet chahiye.</p>
+      <p class="mut" style="margin:0 0 10px">Jonaki awaaz record ya save nahi karta, na bheje hua text. Sirf "sahi / dobara" ke nishaan, time aur ye settings is phone par rehti hain. Chrome mein sunne ka kaam browser ki voice service karti hai, isliye internet chahiye.</p>
       <div class="bl-row"><span>Aaj Bolo chala</span><b id="blTm">${C.fmtTime(d.sec)}</b></div>
       <div class="bl-row"><label for="blLim">Roz ki limit</label><b id="blLimV">${limTxt(s.set.limit)}</b></div>
       <input id="blLim" type="range" min="5" max="${MAXLIM}" step="5" value="${s.set.limit}" style="width:100%" ${edit ? '' : 'disabled'}>

@@ -1,4 +1,4 @@
-// Orbit Virtual Lab (Task 53): two small experiments that run in the browser, no server, no images.
+// Jonaki Virtual Lab (Task 53): two small experiments that run in the browser, no server, no images.
 //   1. Simple pendulum (Physics)   2. Acid-base indicators (Chemistry, Class 10 Acids, Bases and Salts)
 // index.html calls VLAB.viewHTML() to draw the page and VLAB.mount(root) after drawing. Text follows the child's language (ST.tlang).
 (function (g) {

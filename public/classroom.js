@@ -1,4 +1,4 @@
-// Orbit Task 48: "My Class". A teacher makes a class (6-character code) and gives homework (a chapter + a due date). A student joins with the code,
+// Jonaki Task 48: "My Class". A teacher makes a class (6-character code) and gives homework (a chapter + a due date). A student joins with the code,
 // sees the homework on Home and in My Class, and marks it done. The teacher sees who did it. Only a name and done flags are kept (DPDP).
 // Data lives in Firestore (window.CLOUD.classes, see firestore.rules). Screen code is plain DOM like recall.js.
 (function (g) {

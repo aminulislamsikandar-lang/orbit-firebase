@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://orbittutorial.web.app/sitemap.xml
+Sitemap: https://jonakiai.in/sitemap.xml

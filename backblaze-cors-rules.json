@@ -2,6 +2,8 @@
   {
     "corsRuleName": "orbit-video-boost",
     "allowedOrigins": [
+      "https://jonakiai.in",
+      "https://www.jonakiai.in",
       "https://orbittutorial.web.app",
       "https://orbitai-9feb8.web.app"
     ],
@@ -25,6 +27,8 @@
   {
     "corsRuleName": "orbit-admin-upload",
     "allowedOrigins": [
+      "https://jonakiai.in",
+      "https://www.jonakiai.in",
       "https://orbittutorial.web.app",
       "https://orbitai-9feb8.web.app"
     ],

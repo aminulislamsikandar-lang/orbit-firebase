@@ -128,7 +128,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 <body>
 <div class="app">
   <header>
-    <div class="brand">Esperto<small>Orbit live tutor</small></div>
+    <div class="brand">Esperto<small>Jonaki live tutor</small></div>
     <div class="hr">
       <span id="timer">00:00</span>
       <button class="iconbtn" id="gear" aria-label="Settings">
@@ -183,7 +183,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
   <div class="f">
     <label for="key">Gemini API key (AI Studio)</label>
     <input id="key" type="password" autocomplete="off" placeholder="Paste your key">
-    <div class="hint">The key stays only in this device. It is never sent to Orbit servers. Audio goes to Google.</div>
+    <div class="hint">The key stays only in this device. It is never sent to Jonaki servers. Audio goes to Google.</div>
   </div>
   <div class="row">
     <div class="f"><label for="voice">Esperto voice</label><select id="voice"></select></div>
@@ -256,7 +256,7 @@ fill($('selSubject'),SUBJECTS,store.get('subject','Science'));
 fill($('selLang'),LANGS,store.get('lang','auto'));
 fill($('voice'),VOICES,store.get('voice','Kore'));
 ['selClass','selSubject','selLang'].forEach(id=>$(id).addEventListener('change',()=>store.set(id.slice(3).toLowerCase(),$(id).value)));
-/* Class lock: when the Orbit account already has the student's class (Course lock), Esperto uses it and the picker cannot be opened.
+/* Class lock: when the Jonaki account already has the student's class (Course lock), Esperto uses it and the picker cannot be opened.
    No class known yet (guest, slow net, own-course account): the picker stays open as before. */
 function accountClass(){try{const f=window.parent!==window&&window.parent.orbitClass;const c=f?+f():0;return c>=1&&c<=12?c:0}catch(e){return 0}}
 function accountMedium(){try{const f=window.parent!==window&&window.parent.orbitMedium;return f?String(f()||''):''}catch(e){return ''}}
@@ -388,7 +388,7 @@ if(MBP&&/assames/i.test(MBP.medium||ESPQ.course||'')){$('selLang').value='Assame
 function questionLines(){
   if(!ESPQ)return [];
   return [
-    'The student opened you from this textbook question in the Orbit app'+(ESPQ.label||ESPQ.course?(' ('+[ESPQ.label,ESPQ.course].filter(Boolean).join(', ')+')'):'')+':\n"""\n'+ESPQ.text+'\n"""',
+    'The student opened you from this textbook question in the Jonaki app'+(ESPQ.label||ESPQ.course?(' ('+[ESPQ.label,ESPQ.course].filter(Boolean).join(', ')+')'):'')+':\n"""\n'+ESPQ.text+'\n"""',
     'Do NOT greet and do NOT introduce yourself. Start speaking right away about this exact question: say in one short sentence which question you are looking at, then give the first small hint or ask one small guiding question about its first part. Guide step by step, hints before answers; give the full answer only if the student is stuck or asks again. Stay on this question until the student asks for something else.'
   ];
 }
@@ -404,7 +404,7 @@ function buildPrompt(){
     :'Speak in '+lang+'. Keep other languages only for technical words.';
   if(pack){
     return [
-      'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a '+(pack.generic?'school':'young school')+' student.',
+      'You are Esperto, a friendly robot teacher of the Jonaki learning app. You talk live by voice with a '+(pack.generic?'school':'young school')+' student.',
       pack.prompt(studentName(pack)),
       pack.generic?langRule:'',
       ...qLines(),
@@ -416,7 +416,7 @@ function buildPrompt(){
     ].filter(l=>l&&!(MBP&&/show_on_board/.test(l))).join('\n');
   }
   return [
-    'You are Esperto, a friendly robot teacher of the Orbit learning app. You talk live by voice with a school student.',
+    'You are Esperto, a friendly robot teacher of the Jonaki learning app. You talk live by voice with a school student.',
     'Student: Class '+cls+', subject '+sub+', Assam board (SEBA) syllabus.',
     langRule,
     ...qLines(),

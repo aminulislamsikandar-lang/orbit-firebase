@@ -1,4 +1,4 @@
-// public/bolo-core.js - pure helpers for Orbit Bolo ("speak and learn" for small children): what to say, and did the child say it?
+// public/bolo-core.js - pure helpers for Jonaki Bolo ("speak and learn" for small children): what to say, and did the child say it?
 // No DOM, no network. The browser loads it as window.BOLO_CORE; tests/bolo.test.js loads it with require().
 (function (root, factory) {
   const api = factory();

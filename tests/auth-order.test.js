@@ -35,8 +35,8 @@ const post = (base, p, body, headers = {}) => fetch(base + p, { method: 'POST', 
     t('a fake token -> 401', r.status === 401, 'got ' + r.status);
     r = await fetch(S.base + '/api/ping'); t('/api/ping stays public', r.status === 200);
     r = await fetch(S.base + '/api/questions'); t('/api/questions stays public', r.status === 200);
-    r = await fetch(S.base + '/api/answer', { method: 'OPTIONS', headers: { Origin: 'https://orbittutorial.web.app', 'Access-Control-Request-Method': 'POST' } });
-    t('CORS preflight still answers 204 without a login', r.status === 204 && r.headers.get('access-control-allow-origin') === 'https://orbittutorial.web.app', 'got ' + r.status);
+    r = await fetch(S.base + '/api/answer', { method: 'OPTIONS', headers: { Origin: 'https://jonakiai.in', 'Access-Control-Request-Method': 'POST' } });
+    t('CORS preflight still answers 204 without a login', r.status === 204 && r.headers.get('access-control-allow-origin') === 'https://jonakiai.in', 'got ' + r.status);
     r = await fetch(S.base + '/api/answer', { method: 'OPTIONS', headers: { Origin: 'https://evil.example', 'Access-Control-Request-Method': 'POST' } });
     t('a foreign origin gets no CORS header', !r.headers.get('access-control-allow-origin'));
     r = await post(S.base, '/csp-report', JSON.stringify({ 'csp-report': { 'violated-directive': 'x' } }), { 'Content-Type': 'application/csp-report' });

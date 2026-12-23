@@ -1,5 +1,5 @@
 // The free plan in a fake browser (jsdom): the lock follows the POSITION of a chapter in its list (so a course whose first chapter is numbered 2 still opens it),
-// the "free time over" and "Orbit Plus" pages open as app views, and the old sheet is used when the app can not open a view (Kid mode).
+// the "free time over" and "Jonaki Plus" pages open as app views, and the old sheet is used when the app can not open a view (Kid mode).
 // Real public/plan.js, a fake server answer. Skipped when jsdom is not installed. Run: node tests/plan-dom.test.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -12,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // opts: state (server answer), noGo (the app has no orbitGo), blockGo (orbitGo does nothing, like Kid mode)
 function boot(opts) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
   const w = dom.window, app = () => w.document.getElementById('app');
   w.AbortSignal = { timeout() { return undefined; } };   // the call timeout is not what is tested here
   const state = Object.assign({ on: true, plus: false, tier: 'lite', keyLimit: 1, left: 300, seconds: 1200, chapters: 1, pay: { enabled: true, rupees: 99, days: 365, prices: { pro: { monthly: 199, yearly: 1990 }, promax: { monthly: 499, yearly: 4990 }, ultra: { monthly: 999, yearly: 9990 } } } }, opts.state || {});
@@ -80,7 +80,7 @@ const locks = A => [...A.w.document.querySelectorAll('button.row')].map(r => r.g
   t('time over: the corner shows Free 00:00', A.w.document.getElementById('plan-timer').textContent === 'Free 00:00', A.w.document.getElementById('plan-timer').textContent);
   t('time over page shows once (not again every second)', A.went.filter(v => v === 'planover').length === 1, A.went.join());
   A.w.document.querySelector('[data-plan="plans"]').click();
-  t('Upgrade on the time over page opens the Upgrade page with the four plans', A.went[A.went.length - 1] === 'plan' && /Orbit Lite/.test(A.app().textContent) && /Orbit Pro Max/.test(A.app().textContent) && /Orbit Ultra Pro Max/.test(A.app().textContent) && /Add up to 3 AI keys/.test(A.app().textContent));
+  t('Upgrade on the time over page opens the Upgrade page with the four plans', A.went[A.went.length - 1] === 'plan' && /Jonaki Lite/.test(A.app().textContent) && /Jonaki Pro Max/.test(A.app().textContent) && /Jonaki Ultra Pro Max/.test(A.app().textContent) && /Add up to 3 AI keys/.test(A.app().textContent));
   const paid = []; A.w.OrbitPay = { start(o) { paid.push(o); } };
   A.app().innerHTML = A.w.PLAN.viewHTML('plan');
   A.w.document.querySelector('[data-plan="buy"][data-tier="pro"]').click();

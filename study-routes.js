@@ -1,5 +1,5 @@
 'use strict';
-// Orbit "Padhai ka time" stage 2: the routes behind the parent link and the father's alerts.
+// Jonaki "Padhai ka time" stage 2: the routes behind the parent link and the father's alerts.
 // make({ db, webpush, env, now }) returns plain async handlers  (req) => ({ status, body })  with req = { uid, query, body, headers }.
 // server.js turns them into Express routes. db = Firestore (firebase-admin) or null, webpush = configured web-push or null. Nothing here needs Express,
 // so tests/study-routes.test.js runs them against a small in-memory Firestore.

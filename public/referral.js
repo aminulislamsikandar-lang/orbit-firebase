@@ -108,12 +108,12 @@
     if (S.msg) box.appendChild(h('div', 'rf-msg' + (S.bad ? ' rf-err' : ''), S.msg, { role: 'status' }));
 
     var a = h('div', 'rf-card');
-    a.appendChild(h('h3', null, 'Dost ko Orbit batao, ' + rs(m.per) + ' pao'));
-    a.appendChild(h('p', 'mut', 'Dost aapka code lagakar Orbit ka subscription le, to aapko ' + rs(m.per) + ' milte hain' + (m.mode === 'first' ? ' (uske pehle payment par).' : ' (uske har payment par).')));
+    a.appendChild(h('h3', null, 'Dost ko Jonaki batao, ' + rs(m.per) + ' pao'));
+    a.appendChild(h('p', 'mut', 'Dost aapka code lagakar Jonaki ka subscription le, to aapko ' + rs(m.per) + ' milte hain' + (m.mode === 'first' ? ' (uske pehle payment par).' : ' (uske har payment par).')));
     a.appendChild(h('div', 'rf-code', m.code));
     var r1 = h('div', 'rf-row');
     r1.appendChild(btn('Code copy karo', function () { copy(m.code, 'Code'); }, 'btn'));
-    var w = h('a', 'btn', 'WhatsApp par bhejo', { href: 'https://wa.me/?text=' + encodeURIComponent('Orbit AI Tutor se padho! Mera referral code: ' + m.code + '\n' + link), target: '_blank', rel: 'noopener' });
+    var w = h('a', 'btn', 'WhatsApp par bhejo', { href: 'https://wa.me/?text=' + encodeURIComponent('Jonaki AI se padho! Mera referral code: ' + m.code + '\n' + link), target: '_blank', rel: 'noopener' });
     r1.appendChild(w); a.appendChild(r1);
     a.appendChild(btn('Link copy karo', function () { copy(link, 'Link'); }, 'btn'));
     box.appendChild(a);
@@ -138,10 +138,10 @@
     r2.appendChild(btn('UPI ID save karo', function () { act('/api/ref/upi', { upi: (S.upi != null ? S.upi : m.upi).trim() }, function () { S.upi = null; say('UPI ID save ho gayi.'); }); }, 'btn', S.busy));
     u.appendChild(r2);
     if (m.claim) {
-      u.appendChild(h('p', null, 'Ye payout code Orbit ko WhatsApp par bhejo (' + rs(m.claim.net) + ', 24 ghante tak chalega):'));
+      u.appendChild(h('p', null, 'Ye payout code Jonaki ko WhatsApp par bhejo (' + rs(m.claim.net) + ', 24 ghante tak chalega):'));
       u.appendChild(h('div', 'rf-code', m.claim.code));
       var r3 = h('div', 'rf-row'); r3.appendChild(btn('Code copy karo', function () { copy(m.claim.code, 'Payout code'); }));
-      r3.appendChild(h('a', 'btn', 'WhatsApp par bhejo', { href: wa('Orbit payout code: ' + m.claim.code), target: '_blank', rel: 'noopener' }));
+      r3.appendChild(h('a', 'btn', 'WhatsApp par bhejo', { href: wa('Jonaki payout code: ' + m.claim.code), target: '_blank', rel: 'noopener' }));
       u.appendChild(r3);
     } else {
       u.appendChild(btn('Paisa maango (' + rs(m.ready) + ')', function () { act('/api/ref/claim', {}, function () { say('Payout code ban gaya. Use WhatsApp par bhejo.'); }); }, 'btn', S.busy || m.ready <= 0 || !m.upi));

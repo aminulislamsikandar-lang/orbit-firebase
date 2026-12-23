@@ -10,7 +10,7 @@ const tick = (ms = 40) => new Promise(r => setTimeout(r, ms));
 
 function boot(opt) {
   opt = opt || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
   const w = dom.window, calls = [], pays = [];
   w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){document.getElementById("app").innerHTML=BOLO.viewHTML()}');
   w.orbitRedraw = () => w.eval('draw()');

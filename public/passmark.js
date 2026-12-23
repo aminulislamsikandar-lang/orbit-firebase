@@ -71,7 +71,7 @@
     h += '<div style="margin-top:10px"><b>Tayyar: ' + ready + ' marks</b> <span class="mut">(pass ke liye 30)</span></div>';
     h += '<div class="pmbar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="' + Math.min(ready, 30) + '"><span style="width:' + Math.min(100, Math.round(ready * 100 / 30)) + '%"></span></div>';
     if (!asOnly) h += '<p class="mut" style="font-size:13px;margin:0">MCQ: ' + mc + ' / ' + sub.mcq + ' marks tayyar · Descriptive: ' + ds + ' / ' + sub.desc + ' marks tayyar</p>';
-    h += '<p class="mut" style="font-size:13px;margin:8px 0 0">Answers Orbit ne khud solve kiye hain, official answer key nahi hai. ' + (lang === 'as' ? 'Assamese answers bhi exam se pehle apne teacher se ek baar dekh lo. ' : '') + 'Sawaal pichhle saalon ke papers se hain, exam mein wahi aayenge iski guarantee nahi.</p>';
+    h += '<p class="mut" style="font-size:13px;margin:8px 0 0">Answers Jonaki ne khud solve kiye hain, official answer key nahi hai. ' + (lang === 'as' ? 'Assamese answers bhi exam se pehle apne teacher se ek baar dekh lo. ' : '') + 'Sawaal pichhle saalon ke papers se hain, exam mein wahi aayenge iski guarantee nahi.</p>';
     const groups = [], mcqItems = items.filter(isMcq);
     if (mcqItems.length) groups.push(['MCQ (1 mark ke)', mcqItems]);
     [...new Set(items.filter(it => !isMcq(it)).map(it => it.m))].sort((a, b) => a - b).forEach(m => groups.push([markWord(m) + ' ke sawaal', items.filter(it => !isMcq(it) && it.m === m)]));

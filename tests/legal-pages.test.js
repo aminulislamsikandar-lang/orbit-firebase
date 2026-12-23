@@ -14,7 +14,7 @@ t('refund page: unlock problems, double payment, how long a refund takes, full r
 t('refund page: gives a way to reach us', /href="\/contact\/"/.test(refund));
 t('terms: paid video lessons, one-time, Razorpay, link to Refunds', /Paid video lessons/.test(terms) && /one-time payment/.test(terms) && /Razorpay/.test(terms) && /\/refund\//.test(terms));
 t('terms: no longer says the whole service is free', !/provided free and/.test(terms));
-t('privacy: says Razorpay handles payments, Orbit never stores card or UPI details, and what it does keep', /Razorpay/.test(priv) && /never sees or stores your card, UPI or bank details/.test(priv) && /payment id/.test(priv));
+t('privacy: says Razorpay handles payments, Jonaki never stores card or UPI details, and what it does keep', /Razorpay/.test(priv) && /never sees or stores your card, UPI or bank details/.test(priv) && /payment id/.test(priv));
 t('privacy: Razorpay is in the list of helpers', /Razorpay \(payments\)/.test(priv));
 t('faq no longer says there is no payment', !/no payment or subscription today/.test(seo) && /Some video lessons are paid/.test(seo));
 t('Refunds link is in the website footer and in the app footer', /<a href="\/refund\/">Refunds<\/a>/.test(seo) && /<a href="\/refund\/">Refunds<\/a>/.test(html));

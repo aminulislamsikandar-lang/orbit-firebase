@@ -12,7 +12,7 @@ const wait = () => new Promise(r => setTimeout(r, 15));
 
 function boot(opts) {
   opts = opts || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, ticks = [], mrs = [], calls = [], st = { tracksStopped: 0, denied: false, reply: null, fail: null };
   w.setInterval = fn => { ticks.push(fn); return ticks.length; };
   w.clearInterval = id => { ticks[id - 1] = null; };

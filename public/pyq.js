@@ -56,7 +56,7 @@
       if (S.perr[paper.id]) return h + '<p class="err" role="alert">' + esc(S.perr[paper.id]) + '</p>';
       if (!p) return h + '<p class="mut">Paper load ho raha hai…</p>';
       h += '<p class="mut" style="margin:0 0 6px">SEBA HSLC (Class 10) ' + esc(p.year) + ' · ' + esc(p.minutes) + ' min · ' + esc(p.marks) + ' marks · same paper Assamese aur English medium ke liye</p>';
-      h += '<p class="mut" style="font-size:13px;margin:0 0 8px">Is paper ka official answer key nahi hai. Answers Orbit ne khud solve kiye hain, exam se pehle apne teacher se verify karo.</p>';
+      h += '<p class="mut" style="font-size:13px;margin:0 0 8px">Is paper ka official answer key nahi hai. Answers Jonaki ne khud solve kiye hain, exam se pehle apne teacher se verify karo.</p>';
       return h + p.questions.map(q => qHTML(p, q)).join('');
     }
     if (sub) {
@@ -88,7 +88,7 @@
     h += t.refs.map(r => refHTML(sub.id, r)).join('');
     return h + t.samples.map((x, n) => {
       const sk = 's|' + k + '|' + n;
-      return '<div class="card pyqq pyqs"><div class="pyqh"><b>Sample question</b><span class="mut">' + esc(mk) + (mk === 1 ? ' mark' : ' marks') + '</span></div><p class="mut" style="font-size:13px;margin:2px 0 0">Orbit ne banaya hai, paper me nahi aaya.</p><p dir="auto" style="white-space:pre-wrap;margin:8px 0">' + esc(x.q) + '</p>'
+      return '<div class="card pyqq pyqs"><div class="pyqh"><b>Sample question</b><span class="mut">' + esc(mk) + (mk === 1 ? ' mark' : ' marks') + '</span></div><p class="mut" style="font-size:13px;margin:2px 0 0">Jonaki ne banaya hai, paper me nahi aaya.</p><p dir="auto" style="white-space:pre-wrap;margin:8px 0">' + esc(x.q) + '</p>'
         + (S.shown[sk] ? '<div class="pyqe"><b>Model answer</b><p style="white-space:pre-wrap;margin:6px 0 0">' + esc(x.a) + '</p></div>' : '<button class="btn" data-px="show" data-k="' + esc(sk) + '">Answer dikhao</button>') + '</div>';
     }).join('');
   }
@@ -103,7 +103,7 @@
       return h + S.rk.subjects.map(s => '<button class="card" style="display:block;width:100%;text-align:left;border:0;color:inherit;cursor:pointer" data-px="rsubj" data-k="' + esc(s.id) + '"><b>' + esc(s.name) + '</b><div class="mut">' + s.papers.length + ' papers se</div></button>').join('');
     }
     h += '<button class="btn" data-px="rback">Wapas</button><h2 style="margin:12px 0 2px;font-size:20px">' + esc(sub.name) + '</h2>';
-    h += '<p class="mut" style="font-size:13px;margin:0 0 8px">Sirf ' + sub.papers.length + ' papers (' + esc(sub.papers.map(id => id.slice(-4)).sort().join(', ')) + ') ke pattern se andaza hai, guarantee nahi. Answers Orbit ne khud banaye hain, official key nahi.</p>';
+    h += '<p class="mut" style="font-size:13px;margin:0 0 8px">Sirf ' + sub.papers.length + ' papers (' + esc(sub.papers.map(id => id.slice(-4)).sort().join(', ')) + ') ke pattern se andaza hai, guarantee nahi. Answers Jonaki ne khud banaye hain, official key nahi.</p>';
     sub.papers.forEach(loadPaper);
     const bad = sub.papers.find(id => S.perr[id]);
     if (bad) return h + '<p class="err" role="alert">' + esc(S.perr[bad]) + '</p>';

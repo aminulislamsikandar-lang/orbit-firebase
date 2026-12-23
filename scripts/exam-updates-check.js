@@ -12,7 +12,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const UA = 'OrbitExamUpdatesBot/1.0 (+https://orbittutorial.web.app; checks public notice pages twice a day)';
+const UA = 'JonakiExamUpdatesBot/1.0 (+https://jonakiai.in; checks public notice pages twice a day)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- pure helpers (unit-tested) ----------

@@ -13,7 +13,7 @@ const tick = (ms = 30) => new Promise(r => setTimeout(r, ms));
 async function boot({ stored, cache, getFails, hash = '', uid = 'u1' }) {
   const box = { stored: stored || null, setCalls: 0, clearCalls: 0 };
   const dom = new JSDOM(html, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/' + hash, pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/' + hash, pretendToBeVisual: true,
     beforeParse(w) {
       w.ORBIT_PAUSED = [];   // these tests walk every screen, so no button is paused here (see tests/paused-buttons.test.js)
       w.eval(read('public/catalog.js'));

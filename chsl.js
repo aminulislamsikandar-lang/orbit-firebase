@@ -1,5 +1,5 @@
 // SSC CHSL (Combined Higher Secondary Level) Tier-I practice courses, English medium. They sit in the "Custom" group.
-// All questions are ORIGINAL practice questions written for Orbit (not previous year questions, not copied).
+// All questions are ORIGINAL practice questions written for Jonaki (not previous year questions, not copied).
 // Each row: [question, [4 options], index of the right option, short explanation].
 // `context` holds the answer key: hidden from students on the page, used by the AI. The same rows feed public/chsl-bank.js (chapter Test).
 const DATA = [

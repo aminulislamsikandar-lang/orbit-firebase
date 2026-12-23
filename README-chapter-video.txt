@@ -1,4 +1,4 @@
-Orbit: admin "Chapter video add karo" (one-shot video for a whole chapter)
+Jonaki: admin "Chapter video add karo" (one-shot video for a whole chapter)
 Built on orbit-firebase main 8dcd409. v2: Revision section (chapter 0) bhi chapter video le sakta hai; sw.js v132.
 
 Files (copy over the repo, same paths): public/chmenu.js, public/qvideo.js, public/index.html, public/sw.js (v131),

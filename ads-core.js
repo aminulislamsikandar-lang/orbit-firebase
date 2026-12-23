@@ -12,5 +12,5 @@ function adSlot(cfg, cls, first) {
 }
 const slotOk = cfg => enabled(cfg) && SLOT_RE.test(cfg.slot || '');
 const privacyAds = cfg => slotOk(cfg)
-  ? '<li><b>Ads on public pages:</b> the public study pages of Class 9 and above (the pages you can open without signing in) show ads from Google AdSense. Google and its partners may use cookies to show and measure ads. You can manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. There are no ads inside the Orbit app after sign-in, in Kid mode, or on pages for Class 8 and below.</li>' : '';
+  ? '<li><b>Ads on public pages:</b> the public study pages of Class 9 and above (the pages you can open without signing in) show ads from Google AdSense. Google and its partners may use cookies to show and measure ads. You can manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. There are no ads inside the Jonaki app after sign-in, in Kid mode, or on pages for Class 8 and below.</li>' : '';
 module.exports = { slotOk, enabled, classOk, adsTxt, adSlot, privacyAds };

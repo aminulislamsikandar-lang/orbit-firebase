@@ -61,9 +61,9 @@ let FSDB = null;
     console.error('[limits] FIREBASE_SERVICE_ACCOUNT is not set: daily limits are kept in memory (they restart when Render restarts) and the course lock is NOT checked. Set REQUIRE_FIRESTORE=true to make this a startup error.');
   }
 }
-// Allowed browser origins (exact match). A trailing slash in ALLOWED_ORIGINS is ignored. If the variable is empty, the two default Orbit domains are used,
+// Allowed browser origins (exact match). A trailing slash in ALLOWED_ORIGINS is ignored. If the variable is empty, the default domains (jonakiai.in, www.jonakiai.in and the old orbittutorial hosting addresses) are used,
 // so a missing or mistyped env var can not block every request. A blocked origin is logged once, so Render logs show why a browser got a CORS error.
-const DEFAULT_ORIGINS = ['https://orbittutorial.web.app', 'https://orbittutorial.firebaseapp.com'];
+const DEFAULT_ORIGINS = ['https://jonakiai.in', 'https://www.jonakiai.in', 'https://orbittutorial.web.app', 'https://orbittutorial.firebaseapp.com'];
 const ENV_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim().replace(/\/+$/, '')).filter(Boolean);
 const ORIGINS = ENV_ORIGINS.length ? ENV_ORIGINS : DEFAULT_ORIGINS;
 const BLOCKED_SEEN = new Set();
@@ -649,7 +649,7 @@ const FALLBACK = {
     key: () => (process.env.OPENROUTER_API_KEY || '').trim(),
     models: () => csv(process.env.OPENROUTER_MODELS, 'deepseek/deepseek-v4-flash:free,openrouter/free'),
     maxTok: 8192,
-    headers: { 'X-Title': 'Orbit AI Tutor' }
+    headers: { 'X-Title': 'Jonaki AI' }
   }
 };
 async function fallbackChat(system, prompt, opts, deadline, lastStatus) {
@@ -1483,8 +1483,8 @@ app.post('/api/visual', async (req, res) => {
 // ---- one picture under the answer (Wikipedia + Wikimedia Commons, optional Pexels) ---------------
 // Only for Science. The server searches Commons with words from the question, keeps the best match and remembers it,
 // so the search runs once per question, not once per student. No good match = {} and the app shows nothing.
-// Optional Render env vars: PEXELS_API_KEY (extra photo source) and WIKI_UA: a contact for Wikimedia, e.g. "OrbitTutor/1.0 (you@example.com)".
-const WIKI_UA = process.env.WIKI_UA || 'OrbitTutor/1.0 (school tutor app, Assam India)';
+// Optional Render env vars: PEXELS_API_KEY (extra photo source) and WIKI_UA: a contact for Wikimedia, e.g. "JonakiAI/1.0 (you@example.com)".
+const WIKI_UA = process.env.WIKI_UA || 'JonakiAI/1.0 (school tutor app, Assam India)';
 const IMG_CACHE = new Map();     // question id -> {url,page,title,by,lic,licUrl} or null (no good picture)
 const IMG_PENDING = new Map();   // question id -> promise (two students asking at once share one search)
 const imgLimiter = createLimiter(40, 60000);   // picture searches per minute per student
@@ -2546,4 +2546,4 @@ const ASK_QUOTA = LIMITS.createStoredQuota({ db: FSDB, kind: 'ask', max: ASK_FRE
 setInterval(() => { ASK_QUOTA.prune(); ANIME_QUOTA.prune(); }, 3600000).unref();
 require('./ask-routes').mount(app, { QUIZ, geminiFor, failMsgFor, userKeyOf, limited, rateKey, quotas: { ask: ASK_QUOTA, anime: ANIME_QUOTA }, max: { ask: ASK_FREE_DAILY, anime: ANIME_FREE_DAILY }, isAdmin: isAdminReq, lockOf, hasDb: !!FSDB, haveKeys: () => KEYS.length > 0, videoModels: VIDEO_MODELS });
 
-app.listen(PORT, () => console.log('Orbit AI tutor running on port ' + PORT));
+app.listen(PORT, () => console.log('Jonaki AI tutor running on port ' + PORT));

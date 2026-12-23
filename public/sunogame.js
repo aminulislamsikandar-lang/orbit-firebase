@@ -1,4 +1,4 @@
-// Orbit Suno Game: three listening games for the Bolo page (topic chip "Suno Game") with the teacher's real recordings of the Assamese byanjan.
+// Jonaki Suno Game: three listening games for the Bolo page (topic chip "Suno Game") with the teacher's real recordings of the Assamese byanjan.
 //   Jodi milao (press the speaker, then pick the same letter), Girte letters (the teacher says a letter, catch it before it falls), Kram lagao (tap the letters in the order you heard them).
 // It lives inside the Bolo page: bolo.js calls SUNO.viewHTML() to draw it, SUNO.mount(root) after the page is drawn, SUNO.leave() when the child goes elsewhere.
 // Voice: the same clips as the Byanjan topic (public/audio/byanjan/NN.mp3). Only the 25 clean clips are used: the clips of ঙ ঞ ণ ন (and the later ones) also say the name of the letter.
@@ -70,7 +70,7 @@
   }
   function stopVoice() { sid++; try { if (cur) cur.pause(); } catch (e) { /* ignore */ } cur = null; }
 
-  // ---- look: Orbit's green buttons; the Dhaar band is the ::before of .sg-nudge ----
+  // ---- look: Jonaki's green buttons; the Dhaar band is the ::before of .sg-nudge ----
   const CSS = '.sg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}'
     + '.sg-tab{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 16px;font-weight:700}.sg-tab[aria-selected=true]{background:#16a34a;color:#fff;border-color:#16a34a}'
     + '.sg-c{background:var(--card);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 1px 0 var(--ln)}'

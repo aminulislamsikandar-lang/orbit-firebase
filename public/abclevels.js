@@ -1,4 +1,4 @@
-// Orbit ABC Levels: the ABC letters learnt level by level (easy to hard). A child plays a level of 10 questions, gets a score and stars,
+// Jonaki ABC Levels: the ABC letters learnt level by level (easy to hard). A child plays a level of 10 questions, gets a score and stars,
 // and the next level opens only after the pass mark of the level before it.
 // It lives inside the Bolo page as the "ABC Levels" topic: bolo.js calls ABCLV.viewHTML() to draw it, ABCLV.mount(root) after the page is drawn, ABCLV.leave() when the child goes elsewhere.
 // Needs no network and no library. The voice is the same phone voice as ABC Games (best natural female English voice of the phone) and every phrase is waited for until it has finished, so nothing is cut off.

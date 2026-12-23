@@ -1,4 +1,4 @@
-// Orbit 123 (numbers): the shared core of "123 Levels" (numlevels.js) and "123 Games" (numgames.js), the same way ABC Levels / ABC Games work.
+// Jonaki 123 (numbers): the shared core of "123 Levels" (numlevels.js) and "123 Games" (numgames.js), the same way ABC Levels / ABC Games work.
 // It holds the question rules (small pure functions, the random source can be injected so tests can check every question has exactly one right answer),
 // the phone voice (the SAME voice code as ABC Levels / ABC Games: best natural English voice, each phrase once, the next step runs only after the voice has finished, so nothing is cut off),
 // the tiny DOM helpers and the style. Needs no network and no library.

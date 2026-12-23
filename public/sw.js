@@ -1,7 +1,7 @@
-// Orbit service worker: keeps the app page, its scripts and the question lists so chapters open offline.
+// Jonaki service worker: keeps the app page, its scripts and the question lists so chapters open offline.
 // API calls (/api/*) are never cached here; answers are stored by the page itself.
 // robots.txt, sitemap.xml and the Google verification file are NOT touched: they always go to the server.
-const SHELL = 'orbit-shell-v217'; /* landing */
+const SHELL = 'orbit-shell-v218'; /* landing */
 const FONTS = 'orbit-fonts-v1';
 const ASSETS = 'orbit-assets-v1';
 const LVIDEOS = 'orbit-lvideos-v1';   // lesson videos a student has watched (filled by public/lessonvideos.js, never cleared on an app update)
@@ -107,7 +107,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
-  const title = String(d.title || 'Orbit').slice(0, 80);
+  const title = String(d.title || 'Jonaki').slice(0, 80);
   e.waitUntil(self.registration.showNotification(title, {
     body: String(d.body || '').slice(0, 240), icon: '/icon-192.png', badge: '/icon-192.png',
     tag: String(d.tag || 'orbit-study').slice(0, 40), renotify: true, data: { url: '/#study' }   // always the app's own page, never an address from the message

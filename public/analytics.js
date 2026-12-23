@@ -1,4 +1,4 @@
-/* analytics.js - Google Analytics 4 + Microsoft Clarity for Orbit Tutorial.
+/* analytics.js - Google Analytics 4 + Microsoft Clarity for Jonaki AI.
  *
  * SETUP: paste your two IDs below, deploy hosting. While an ID is empty, that tool is simply not loaded.
  *   GA4_ID      GA4 > Admin > Data streams > your web stream > "Measurement ID" (looks like G-ABC123XYZ9)
@@ -20,7 +20,7 @@
 (function (g) {
   "use strict";
   var GA4_ID = "G-4ML4HZNZCQ";   // GA4 Measurement ID (property orbitai-9feb8)
-  var CLARITY_ID = "zbdsqya72b";   // Clarity project "Orbit Tutorial"
+  var CLARITY_ID = "zbdsqya72b";   // Clarity project "Jonaki AI"
 
   var LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === "file:";
   var started = false, off = LOCAL || !!g.ORBIT_TWA, last = "", queue = [], pendingLogin = false;

@@ -191,7 +191,7 @@
   function promptLines(pack) {
     const N = pack.steps.length;
     return [
-      'MATHS BOARD MODE. The student opened this exact textbook question in the Orbit app: """' + pack.question + '""" (' + (pack.label || '') + ').',
+      'MATHS BOARD MODE. The student opened this exact textbook question in the Jonaki app: """' + pack.question + '""" (' + (pack.label || '') + ').',
       'A prepared and CHECKED solution of ' + N + ' steps is shown on a big board with an animated diagram; your robot face is small on top. Do not greet. Do not solve or calculate on your own: follow the prepared solution below, it is correct.',
       'How to teach: say in one short sentence what the question asks. Then for each step call show_step(n) at the moment you start it (the card and the drawing appear and animate by themselves), and explain it in your own spoken words in 2 to 4 short sentences: what we do and why. Do not read the board word by word. Then check with ONE tiny question or wait for the student to react, and move to the next step only when they are ready. Never call show_step with a number above ' + N + '.',
       'If the student did not understand a step, explain that same step again in a different, simpler way (you may call show_step with the same number to replay the drawing). If the student asks a doubt, answer it, then continue where you were. Never ask the student to press anything, everything moves when you call show_step.',

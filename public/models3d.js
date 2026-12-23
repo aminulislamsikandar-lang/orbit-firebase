@@ -1,4 +1,4 @@
-// Orbit 3D Models (Task 52): cell, solar system and electric circuit. Drag to rotate. Needs no library and no download:
+// Jonaki 3D Models (Task 52): cell, solar system and electric circuit. Drag to rotate. Needs no library and no download:
 // a tiny perspective renderer on a 2D canvas, so it stays light on slow phones. Labels follow the child's language (ST.tlang).
 // index.html calls M3D.viewHTML() to draw the page and M3D.mount(root) after drawing.
 (function (g) {

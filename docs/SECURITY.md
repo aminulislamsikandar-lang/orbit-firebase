@@ -1,6 +1,6 @@
-# Orbit security notes
+# Jonaki security notes
 
-Orbit's students are children. The most sensitive things in the app are the **parent's Gemini key** and the **students' own text**. This page says what protects them, how to read the reports, and what is still open.
+Jonaki's students are children. The most sensitive things in the app are the **parent's Gemini key** and the **students' own text**. This page says what protects them, how to read the reports, and what is still open.
 
 ## What is in place
 
@@ -26,7 +26,7 @@ Orbit's students are children. The most sensitive things in the app are the **pa
 The policy is **Report-Only**: the browser reports what it *would* block, nothing breaks. Reports arrive at `POST /csp-report` on the API server and appear in the Render logs as one line each:
 
 ```
-CSP violation: connect-src blocked=https://example.com/x page=https://orbittutorial.web.app/
+CSP violation: connect-src blocked=https://example.com/x page=https://jonakiai.in/
 ```
 
 1. Deploy. Use the app normally for about a week (login, videos, answers, the parent page, analytics).
@@ -53,7 +53,7 @@ Please tell the project admin directly (do not post a key, a token or a student'
 
 ## Bolo "Saath me bolo" recording (the one place audio is stored)
 
-Everywhere else Orbit never stores a child's voice. Bolo "সাথে বলো" (Saath me bolo) is the exception, and only when the parent ticks it (Bolo > Parent ke liye, or on the parent's phone in Kid mode):
+Everywhere else Jonaki never stores a child's voice. Bolo "সাথে বলো" (Saath me bolo) is the exception, and only when the parent ticks it (Bolo > Parent ke liye, or on the parent's phone in Kid mode):
 
 - The child's phone records the mic from the first letter to the last. Nothing is recognised; only the sound level is measured (`public/bolorec.js`). A letter with no sound is a red alert in the parent's report. The screen and the recorder are in `public/saath.js` (letters and timings in `public/saath-core.js`); the upload is `BOLOREC.send` in `public/bolorec.js`.
 - The recording goes to `/api/bolo/rec/upload`. Only the child's own login for that code may upload (`kidLinks/{code}.kidUid`). Only a parent who joined that code may list or play it (`kidLinks/{code}/parents/{uid}`). The code alone is not enough.

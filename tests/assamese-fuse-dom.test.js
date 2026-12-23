@@ -27,7 +27,7 @@ BY.forEach((it, i) => { REF[it.audio.split('?')[0]] = buf(voice(word3(i), 120, 1
 
 function boot(o) {
   o = o || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
   const w = dom.window, log = { sr: 0, srLangs: [], api: [] };
   w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){document.getElementById("app").innerHTML=BOLO.viewHTML()}');
   // the browser's recogniser: 'yes' = hears the item, 'no' = hears another word, 'silent' = hears nothing, 'throws' = can not start, 'nolang' = has no Assamese engine, 'hang' = never answers

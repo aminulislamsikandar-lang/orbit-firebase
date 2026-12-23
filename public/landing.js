@@ -13,16 +13,16 @@
   }
   var SCENES = {
     window: ['#6de6b6', function(){ return [d('win', [
-      d('wh', [el('i'), el('i'), el('i'), el('b', { textContent: 'orbit.app' })]),
-      d('pill pk welcome pop', null, 'Welcome to Orbit AI'),
-      d('big t1', typed('ORBIT', .5, .12)), d('big t2', typed('TUTOR', 1.15, .12)),
+      d('wh', [el('i'), el('i'), el('i'), el('b', { textContent: 'jonakiai.in' })]),
+      d('pill pk welcome pop', null, 'Welcome to Jonaki AI'),
+      d('big t1', typed('JONAKI', .5, .12)), d('big t2', typed('AI', 1.3, .12)),
       d('start pop', null, 'START ▶')])]; }],
-    title: ['#fed74b', function(){ return [d('big ttl pop', null, 'ORBIT'), d('pill dk tut pop', null, 'AI TUTOR'), d('star s1'), d('spark'), d('dot blue')]; }],
+    title: ['#fed74b', function(){ return [d('big ttl pop', null, 'JONAKI'), d('pill dk tut pop', null, 'AI'), d('star s1'), d('spark'), d('dot blue')]; }],
     robot: ['#fe6fa4', function(){ return [d('ring r1'), d('ring r2'), d('ring r3'), d('star s2'), d('star s3'), d('dot yl'),
       d('bot', [d('neck'), d('ear e1'), d('ear e2'), d('head', [d('face', [el('i'), el('i'), el('b')])]), d('cap'), d('capb'), d('tas'), d('arm a1'), d('arm a2'), d('body'), d('base')]),
       d('prompt pop', [el('b', { textContent: '> ' })].concat(typed('orbit', 1, .15), [el('em')]))]; }],
     orbit: ['#fdf4e1', function(){ return [d('lg pop', [d('pl')]), d('big ob pop', null, 'ORBIT'), d('pill pk pro pop', null, 'PRO MAX')]; }],
-    laptop: ['#fed74b', function(){ return [d('lap slide', [d('scr', [d('orb'), d('pl blue')]), d('deck')]), d('lg mini pop', [d('pl')]), d('name', typed('Orbit AI Tutor', 1.1, .08)), d('wave')]; }]
+    laptop: ['#fed74b', function(){ return [d('lap slide', [d('scr', [d('orb'), d('pl blue')]), d('deck')]), d('lg mini pop', [d('pl')]), d('name', typed('Jonaki AI', 1.1, .08)), d('wave')]; }]
   };
   // Same timing as the sound track
   var HERO = [['window', 0], ['title', 2.8], ['robot', 3.55], ['orbit', 5.75], ['laptop', 8.3]], LOOP = 2.8, END = 12.8;
@@ -31,7 +31,7 @@
     box.dataset.s = name;
     box.style.background = '';
     var sc = d('sc sc-' + name, [d('bd', SCENES[name][1]())]);
-    sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'Orbit AI Tutor');
+    sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'Jonaki AI');
     box.replaceChildren(sc);
   }
   function tint(box, c){ var p = box.closest('.lpv'); if (p) p.style.setProperty('--sc', c); }
@@ -58,7 +58,7 @@
     var t = document.createElement('div'); t.className = 'lp-term';
     var input = el('input', { type: 'search', placeholder: 'Search chapter or subject', autocomplete: 'off', ariaLabel: 'Search chapter or subject' });
     var list = el('ul'), form = el('form', { role: 'search' }, [el('span', { textContent: '>' }), input]);
-    t.append(el('div', { className: 'lp-th' }, [el('i'), el('i'), el('i'), el('b', { textContent: 'orbit.app' })]), form, list);
+    t.append(el('div', { className: 'lp-th' }, [el('i'), el('i'), el('i'), el('b', { textContent: 'jonakiai.in' })]), form, list);
     root.appendChild(t);
     input.setAttribute('aria-label', 'Search chapter or subject');
     function load(){

@@ -37,7 +37,7 @@ let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (e) { /* skipped
 if (!JSDOM) { console.log('SKIP  jsdom not installed (npm i -D jsdom) - Suno Game click tests not run'); console.log(n + ' passed, 0 failed'); process.exit(0); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
   const w = dom.window, played = [];
   w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){var a=document.getElementById("app");a.innerHTML=BOLO.viewHTML();if(window.SUNO)SUNO.mount(a)}');
   Object.defineProperty(w, 'crypto', { value: require('crypto').webcrypto, configurable: true }); w.TextEncoder = TextEncoder;

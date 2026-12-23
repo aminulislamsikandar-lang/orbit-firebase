@@ -253,7 +253,7 @@ async function clientTests() {
     async unsaveRef(id) { log.unsaved.push(id); saved.delete(id); }
   });
   function boot(pending) {
-    const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/' + (pending ? '?cc=' + pending : '') });
+    const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/' + (pending ? '?cc=' + pending : '') });
     const w = dom.window;
     w.eval(`var DATA={courses:[{id:'c7-science',class:7,subject:'Science',chapters:[]}]},IDX={},VIEW='home',NAV={page:'home'},I={back:'<b>back</b>'},ANS={},CACHE={},TRC={},MRC={},TR={},MR={},VIS={},OPEN={},SAVED={},
       CATALOG={groups:[{t:'Boards',items:[{id:'seba',name:'SEBA'}]}],classes:{seba:[9,10]},content:{seba:{10:[['c10-science','General Science']]}}},
@@ -426,7 +426,7 @@ async function clientTests() {
 
   // sharing
   b.click('[data-cc=shareon]'); await flush(b);
-  t('share: switching it on stores shared = true and shows a link with the document id', store[id1].shared === true && b.d.querySelector('.ccl').value === 'https://orbittutorial.web.app/?cc=' + id1 && /sirf dekh sakte hain/.test(b.txt()));
+  t('share: switching it on stores shared = true and shows a link with the document id', store[id1].shared === true && b.d.querySelector('.ccl').value === 'https://jonakiai.in/?cc=' + id1 && /sirf dekh sakte hain/.test(b.txt()));
   t('share: WhatsApp link carries the course link', /wa\.me\/\?text=.*%3Fcc%3D/.test(b.d.querySelector('a[href^="https://wa.me/"]').getAttribute('href')));
   b.click('[data-cc=shareoff]'); await flush(b);
   t('share: switching it off stores shared = false', store[id1].shared === false && !b.d.querySelector('.ccl'));
@@ -488,7 +488,7 @@ async function clientTests() {
   // offline: saved copy is used before the cloud answers, other student's copy is dropped
   const dom2 = boot(); dom2.w.localStorage.setItem('orbit_custom_v1', JSON.stringify({ uid: 'u1', own: [{ id: 'offl1xxxxxxxxxxxxxxx', ownerId: 'u1', org: 'Offline School', medium: 'English', class: 6, subject: 'Maths', lang: 'English', shared: false, updatedAt: 1, chapters: [{ no: 1, title: 'Integers', questions: [{ k: 'qq1111', label: '', text: 'Add -3 and 5.', parts: [], options: [] }] }] }], shared: [] }));
   t('offline: nothing leaks before login (state starts empty in a fresh page)', dom2.w.CUSTOM.state.own.length === 0);
-  const dom3 = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/' });
+  const dom3 = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/' });
   dom3.window.localStorage.setItem('orbit_custom_v1', JSON.stringify({ uid: 'u1', own: [{ id: 'offl1xxxxxxxxxxxxxxx', ownerId: 'u1', org: 'Offline School', medium: 'English', class: 6, subject: 'Maths', lang: 'English', shared: false, updatedAt: 1, chapters: [{ no: 1, title: 'Integers', questions: [{ k: 'qq1111', label: '', text: 'Add -3 and 5.', parts: [], options: [] }] }] }], shared: [] }));
   dom3.window.eval(`var DATA={courses:[]},IDX={},VIEW='home',NAV={page:'home'},I={},CATALOG={groups:[],classes:{},content:{}};function draw(){}`);
   dom3.window.eval(js); dom3.window.CUSTOM.apply();

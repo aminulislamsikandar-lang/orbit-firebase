@@ -87,7 +87,7 @@ const ms = x => x && x.toMillis ? x.toMillis() : 0;
   w = world();
   r = await w.pay.quote({ uid: 'c1', body: { plan: 'classes', coupon: 'early-50 xyz' } });
   t('quote with the right code (any case, dashes): Rs 119', r.status === 200 && r.body.amount === 11900 && r.body.list === 49900 && r.body.coupon === 'code');
-  // the coupon belongs to Kid and to Orbit Pro (monthly); it never makes Pro yearly, Pro Max or Ultra Pro Max cheaper
+  // the coupon belongs to Kid and to Jonaki Pro (monthly); it never makes Pro yearly, Pro Max or Ultra Pro Max cheaper
   for (const [tier, period] of [['pro', 'yearly'], ['promax', 'monthly'], ['promax', 'yearly'], ['ultra', 'monthly'], ['ultra', 'yearly']]) {
     const rr = await w.pay.quote({ uid: 'u1', body: { plan: 'classes', tier, period, coupon: 'EARLY50XYZ' } });
     t('quote: the coupon code is refused for ' + tier + ' ' + period + ' (400 coupon_not_here)', rr.status === 400 && rr.body.code === 'coupon_not_here');

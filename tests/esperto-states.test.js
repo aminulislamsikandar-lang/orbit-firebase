@@ -12,7 +12,7 @@ t('ting only once after the greeting and after a long silence', /tingDone=true;t
 t('child texts are Assamese', /এতিয়া ক\\'বা!/.test(H) && /অলপ ৰ\\'বা…/.test(H) && /মই ভাবি আছোঁ…/.test(H) && /শুনা…/.test(H));
 t('mic button changes colour with the state', /#mic\[data-s=listening\]\{background:#22c55e/.test(H) && /#mic\[data-s=speaking\]\{background:#3b82f6/.test(H));
 t('reduced motion keeps colour and words but stops the pulse', /prefers-reduced-motion:reduce\)\{#mic\[data-s=listening\]::after\{animation:none/.test(H));
-t('class lock: reads the class from the Orbit account and leaves the picker open when none', /window\.parent\.orbitClass/.test(H) && /sel\.disabled=true/.test(H) && /if\(!c\)\{if\(sel\.disabled\)/.test(H));
+t('class lock: reads the class from the Jonaki account and leaves the picker open when none', /window\.parent\.orbitClass/.test(H) && /sel\.disabled=true/.test(H) && /if\(!c\)\{if\(sel\.disabled\)/.test(H));
 t('profile.js (loaded by index.html) exposes orbitClass from COURSE', /g\.orbitClass = function \(\) \{ try \{ return COURSE && \+COURSE\.cls > 0 \? \+COURSE\.cls : 0;/.test(rd('public/profile.js')) && /<script src="\/profile\.js"><\/script>/.test(I));
 t('old class picker list and welcome call are still there', /const CLASSES=\[3,/.test(H) && /\nshowWelcome\(\);/.test(H));
 t('service worker cache moved up', Number((/orbit-shell-v(\d+)/.exec(SW) || [])[1]) >= 133);

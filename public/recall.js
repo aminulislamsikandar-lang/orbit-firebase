@@ -55,7 +55,7 @@
 
   const st = { key: '', type: 'concept', text: '', busy: false, err: '', res: null, left: null, quotaFor: '', syncFor: '', topic: '', genBusy: false, genErr: '', queue: [], genMsg: '' };
 
-  // ---- Voice: the student's answer is recorded in the browser and sent to the AI (Gemini) with the request. Orbit does not save it. ----
+  // ---- Voice: the student's answer is recorded in the browser and sent to the AI (Gemini) with the request. Jonaki does not save it. ----
   // The clip lives in memory only until Evaluate is done (or the student removes it). Hindi, English, Assamese and Bengali can be spoken.
   const CAN = !!(g.navigator && g.navigator.mediaDevices && g.navigator.mediaDevices.getUserMedia && g.MediaRecorder);
   const MAX_REC = 120;                                    // seconds: a recording stops by itself here
@@ -288,7 +288,7 @@
       <label class="mut" for="rcType" style="display:block;margin-top:10px">Sawaal ka type</label><select id="rcType" style="${field}">${Object.keys(TYPES).map(k => `<option value="${k}" ${k === st.type ? 'selected' : ''}>${TYPES[k]}</option>`).join('')}</select>
       <p class="mut" style="margin:6px 0 0;font-size:12.5px">Marks: ${Object.keys(CRIT).map(k => CRIT[k] + ' ' + w[k]).join(', ')}.</p>
       <label class="mut" style="display:block;margin-top:10px">Aapka jawab: bolo ya likho</label>
-      ${hasKey() && mode() === 'ai' && CAN && !voiceOk() ? `<label style="display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:13.5px"><input type="checkbox" id="rcVoiceOk" style="margin-top:3px"><span>Parent ki ijazat hai: meri awaaz ki chhoti recording AI (Google Gemini) ko bheji jayegi. Orbit ise save nahi karta.</span></label>` : ''}
+      ${hasKey() && mode() === 'ai' && CAN && !voiceOk() ? `<label style="display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:13.5px"><input type="checkbox" id="rcVoiceOk" style="margin-top:3px"><span>Parent ki ijazat hai: meri awaaz ki chhoti recording AI (Google Gemini) ko bheji jayegi. Jonaki ise save nahi karta.</span></label>` : ''}
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
         <button class="btn" data-rc="${rc.on ? 'stop' : 'rec'}" style="margin:0" ${st.busy || (!canRec() && !rc.on) ? 'disabled' : ''} aria-pressed="${rc.on}">${rc.on ? 'Stop' : rc.clip ? 'Dobara record' : 'Record Voice'}</button>
         <select id="rcLang" aria-label="Bolne ki language" style="padding:9px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit" ${rc.on ? 'disabled' : ''}>${Object.keys(LANGS).map(k => `<option value="${k}" ${rc.lang === k ? 'selected' : ''}>${LANGS[k]}</option>`).join('')}</select>
@@ -307,7 +307,7 @@
       <textarea id="rcText" rows="6" maxlength="1500" placeholder="Ya yahan likho: explain everything you remember..." style="${field}">${esc(st.text)}</textarea>
       <button class="btn" data-rc="go" ${st.busy || blocked || !st.key ? 'disabled' : ''}>${st.busy ? 'Evaluate ho raha hai...' : 'Evaluate My Knowledge'}</button>
       ${st.err ? `<p class="err" role="status" style="margin:10px 0 0">${esc(st.err)}</p>` : ''}
-      <p class="mut" style="margin:10px 0 0;font-size:12.5px">${mode() === 'text' ? 'Browser bole hue ko text mein badalta hai (Chrome ye kaam Google ki service se karta hai). Sirf wahi text AI ko jata hai. Orbit awaaz save nahi karta, sirf score aapke account mein yaad rakhta hai.' : 'Aapka likha text ya bolne ki recording AI ko jati hai taaki wo check kare. Orbit recording save nahi karta, sirf score aapke account mein yaad rakhta hai.'} Naam, school ya phone number nahi bheje jate.</p></div>`;
+      <p class="mut" style="margin:10px 0 0;font-size:12.5px">${mode() === 'text' ? 'Browser bole hue ko text mein badalta hai (Chrome ye kaam Google ki service se karta hai). Sirf wahi text AI ko jata hai. Jonaki awaaz save nahi karta, sirf score aapke account mein yaad rakhta hai.' : 'Aapka likha text ya bolne ki recording AI ko jati hai taaki wo check kare. Jonaki recording save nahi karta, sirf score aapke account mein yaad rakhta hai.'} Naam, school ya phone number nahi bheje jate.</p></div>`;
   }
 
   function trackerCard(hist) {

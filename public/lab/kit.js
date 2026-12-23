@@ -1,4 +1,4 @@
-// Orbit lab kit (public/lab/kit.js). public/lab3d.js puts window.ORBIT = { lang: 'as' | 'en', low } in front of this file (the course's medium).
+// Jonaki lab kit (public/lab/kit.js). public/lab3d.js puts window.ORBIT = { lang: 'as' | 'en', low } in front of this file (the course's medium).
 (function (g) {
   'use strict';
   const O = g.ORBIT || {}, lang = O.lang === 'as' ? 'as' : 'en', low = !!O.low;

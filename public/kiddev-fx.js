@@ -10,7 +10,7 @@
  *     room, so the card never covers anything. It never takes a tap and it is shown at once.
  *   - ONE sound at a time, made with the Web Audio API (no files, no network). Music and effects are never played together: the music is faded out for an effect.
  *   - QUIET rule: no SOUND (the card still shows at once, a skipped sound is not delayed) while the child's mic is listening or a recording runs, while any voice / audio / video plays, while the Jahaz game is open
- *   or the page is hidden, so the recogniser never hears Orbit's own sounds.
+ *   or the page is hidden, so the recogniser never hears Jonaki's own sounds.
  *   - Stars are counted at once; only the pop-up waits.
  * Stored (this phone only): orbit_kiddev_fx_v1 = { stars, music }.
  */

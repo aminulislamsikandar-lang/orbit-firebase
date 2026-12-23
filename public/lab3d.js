@@ -1,7 +1,7 @@
 // public/lab3d.js - "Lab aur 3D" for a chapter: 3D models and virtual-lab prototypes the chapter menu (public/chmenu.js) opens on its own page (NAV.page 'chlab').
 // ITEMS is the list per chapter, keyed "<course id>|<chapter no>". To add a new prototype later, push one more object into that chapter's list:
 //   { t: '3d' | 'lb', ic: emoji, n: name, d: one line, e: equation or topic, u: link of the prototype }
-// u is a path inside Orbit such as /lab/mg-ribbon.html (the prototype's single HTML file, copied into public/lab/). It opens INSIDE the app in an iframe (Kholo -> viewer with a Wapas button), never as an outside link.
+// u is a path inside Jonaki such as /lab/mg-ribbon.html (the prototype's single HTML file, copied into public/lab/). It opens INSIDE the app in an iframe (Kholo -> viewer with a Wapas button), never as an outside link.
 // An item with u '' shows "Jaldi aa raha hai" (disabled) until its HTML file is added.
 // The "Dekha" ticks stay on this phone (localStorage orbit.lab3d.<uid>), like the Chapter test results.
 (function () {
@@ -261,7 +261,7 @@
   const writeSeen = o => { try { g.localStorage.setItem(KEY + uid(), JSON.stringify(o)); } catch (e) { /* storage blocked */ } };
   const S = { flt: 'all', open: null, txt: {}, ld: {} };   // txt: fetched lab HTML by path, ld: paths being fetched
   const okUrl = u => /^\/lab\/[A-Za-z0-9._-]+\.html$/.test(u || '');
-  // The lab page is shown with srcdoc plus a tiny script that tells this page its height (postMessage), so the frame grows to its content and has NO scrollbar of its own: only the Orbit page scrolls.
+  // The lab page is shown with srcdoc plus a tiny script that tells this page its height (postMessage), so the frame grows to its content and has NO scrollbar of its own: only the Jonaki page scrolls.
   const FIT = '<style>html,body{overflow:hidden!important}</style><script>(function(){function s(){var h=Math.ceil(document.body.getBoundingClientRect().height);parent.postMessage({orbitLabH:h},"*")}addEventListener("load",s);addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setInterval(s,500);s()})()<\/script>';
   const withFit = t => /<\/body>/i.test(t) ? t.replace(/<\/body>/i, FIT + '</body>') : t + FIT;
   // The lab page is a sandboxed srcdoc, so it cannot see the app's theme or language. Copy them in: the theme variables (light, dark, kid mode), the child's language and the low-data switch. public/lab/kit.css and kit.js use them.

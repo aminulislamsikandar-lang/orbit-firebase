@@ -1,5 +1,5 @@
-// Orbit Task 47: weekly report for the parent on WhatsApp. The student's own device builds a short report from the student's own data
-// (days studied + Recall results of the last 7 days) and opens WhatsApp with the message already typed (wa.me link). Nothing is sent by Orbit:
+// Jonaki Task 47: weekly report for the parent on WhatsApp. The student's own device builds a short report from the student's own data
+// (days studied + Recall results of the last 7 days) and opens WhatsApp with the message already typed (wa.me link). Nothing is sent by Jonaki:
 // the student or parent presses Send. The parent's number is kept only on this device, only after the parent's OK, and is never shown to anyone else.
 (function (g) {
   'use strict';
@@ -40,7 +40,7 @@
     Object.keys(last).forEach(k => { const e = { title: (o.titleOf ? o.titleOf(k) : k), t: Math.round(last[k]) }; (e.t >= STRONG ? strong : e.t < WEAK ? weak : mid).push(e); });
     const fmt = (a, asc) => a.sort((x, y) => asc ? x.t - y.t : y.t - x.t).slice(0, 4).map(e => e.title + ' (' + e.t + '%)').join(', ');
     const name = String(o.name || '').trim().split(/\s+/)[0] || 'Bachha';
-    const L = ['Orbit: ' + name + ' ki hafte ki padhai', 'Padha: ' + studied.size + '/7 din', 'Recall check: ' + week.length + ' (' + Object.keys(last).length + ' chapter)'];
+    const L = ['Jonaki: ' + name + ' ki hafte ki padhai', 'Padha: ' + studied.size + '/7 din', 'Recall check: ' + week.length + ' (' + Object.keys(last).length + ' chapter)'];
     if (strong.length) L.push('Pakka hua: ' + fmt(strong));
     if (mid.length) L.push('Theek hai, thoda aur: ' + fmt(mid));
     if (weak.length) L.push('Dobara dekhna hai: ' + fmt(weak, true));
@@ -58,7 +58,7 @@
   function viewHTML() {
     const r = current(), hasPhone = !!S.phone;
     return `<h1 style="font-size:26px;margin-top:14px">Weekly Report</h1>
-      <p class="mut">Pichhle 7 din ki tumhari padhai ki chhoti report. Ye sirf tumhare apne data se banti hai. Orbit khud kuch nahi bhejta: WhatsApp khulega, tum Send dabaoge.</p>
+      <p class="mut">Pichhle 7 din ki tumhari padhai ki chhoti report. Ye sirf tumhare apne data se banti hai. Jonaki khud kuch nahi bhejta: WhatsApp khulega, tum Send dabaoge.</p>
       ${S.err ? `<p class="err" role="status">${esc(S.err)}</p>` : ''}${S.msg ? `<p role="status" style="margin:10px 0 0">${esc(S.msg)}</p>` : ''}
       <div class="card"><pre id="wkText" style="white-space:pre-wrap;font:inherit;margin:0">${esc(r.text)}</pre></div>
       <div class="card">

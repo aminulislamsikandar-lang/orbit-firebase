@@ -1,4 +1,4 @@
-// Orbit "Warp" loader: green stars streaming out of the centre, drawn on a transparent canvas so it takes the app's own background.
+// Jonaki "Warp" loader: green stars streaming out of the centre, drawn on a transparent canvas so it takes the app's own background.
 // index.html uses WARP.block(text, size) wherever the app waits for the AI. One animation loop draws every canvas.warp on the page
 // (the page redraws its HTML often, so the loop looks the canvases up on every frame) and stops by itself when none is left.
 (function (g) {

@@ -1,6 +1,6 @@
-# Orbit: Google Play Store (Trusted Web Activity)
+# Jonaki: Google Play Store (Trusted Web Activity)
 
-Orbit is a PWA, so the Play Store app is a thin Android shell (Trusted Web Activity, TWA) that opens https://orbittutorial.web.app full screen. No second code base: every `firebase deploy` updates the app too.
+Jonaki is a PWA, so the Play Store app is a thin Android shell (Trusted Web Activity, TWA) that opens https://jonakiai.in full screen. No second code base: every `firebase deploy` updates the app too.
 
 ## Rules that apply today (checked 20 Nov 2026)
 - New apps and updates must target **Android 16 (API 36)**: Bubblewrap **1.25.0 or newer** (this repo's config was written for the current 1.27.x).
@@ -10,14 +10,14 @@ Orbit is a PWA, so the Play Store app is a thin Android shell (Trusted Web Activ
 ## Decisions only the owner can make (they cannot be changed later or are costly to change)
 1. **Package name** `app.web.orbittutorial` (in `android/twa-manifest.json`). It can never be changed after the first upload.
 2. **Account type**: personal (12-tester test) or organization.
-3. **Target age** in Play Console. Orbit has Class 6 students (about 11-12) and Bolo for small children. If the audience includes children **under 13**, the Play *Families policy* applies (no persistent-ID analytics, no session recording, a privacy policy that covers children, ads only from certified networks). That is why the Android app turns **Google Analytics and Microsoft Clarity off** (`window.ORBIT_TWA`, `public/analytics.js`). The website keeps them.
+3. **Target age** in Play Console. Jonaki has Class 6 students (about 11-12) and Bolo for small children. If the audience includes children **under 13**, the Play *Families policy* applies (no persistent-ID analytics, no session recording, a privacy policy that covers children, ads only from certified networks). That is why the Android app turns **Google Analytics and Microsoft Clarity off** (`window.ORBIT_TWA`, `public/analytics.js`). The website keeps them.
 4. **Money**: if the app ever charges for digital content (courses, locked chapters), Play requires Google Play Billing. Free means nothing to do.
 
 ## One-time setup (PowerShell, Node 18+ and JDK 17 needed; Bubblewrap offers to download the Android SDK)
 ```powershell
 npm i -g @bubblewrap/cli
 cd android
-bubblewrap init --manifest=https://orbittutorial.web.app/manifest.webmanifest
+bubblewrap init --manifest=https://jonakiai.in/manifest.webmanifest
 #   accept the answers from twa-manifest.json; when it asks for a signing key choose "create new" (orbit-upload.keystore, alias orbit-upload)
 bubblewrap build          # makes app-release-bundle.aab  (upload this) and app-release-signed.apk (test on a phone)
 bubblewrap fingerprint    # prints the SHA-256 of the signing key
@@ -32,12 +32,12 @@ bubblewrap fingerprint    # prints the SHA-256 of the signing key
    "target": { "namespace": "android_app", "package_name": "app.web.orbittutorial",
                "sha256_cert_fingerprints": ["AA:BB:...:SIGNING_KEY", "CC:DD:...:UPLOAD_KEY"] } }]
 ```
-3. `firebase deploy --only hosting`, then open https://orbittutorial.web.app/.well-known/assetlinks.json to see it.
+3. `firebase deploy --only hosting`, then open https://jonakiai.in/.well-known/assetlinks.json to see it.
 
 ## Test on a real phone before uploading (these are the three risks)
 - **Google login** inside the app (it uses redirect there). If it comes back not logged in, the fix is a same-domain `authDomain`; tell the developer.
 - **Microphone** for Bolo: the permission prompt appears and recording works.
-- **Back button** and opening Orbit links from WhatsApp.
+- **Back button** and opening Jonaki links from WhatsApp.
 
 ## Play Console checklist
 - Store listing: name, short (80 chars) and full description, **512x512 icon**, **1024x500 feature graphic**, at least 2 phone screenshots.

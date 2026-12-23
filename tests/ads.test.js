@@ -17,7 +17,7 @@ t('on: Class 8 and below get NO ad (children under 13)', [1, 2, 3, 6, 7, 8].ever
 t('on: unit needs a numeric slot id', A.adSlot({ ...on, slot: '' }, 10, true) === '' && A.adSlot({ ...on, slot: 'x"><b>' }, 10, true) === '');
 t('on: ad is labelled "Advertisement"', /aria-label="Advertisement"/.test(A.adSlot(on, 10, true)) && />Advertisement</.test(A.adSlot(on, 10, true)));
 t('ads.txt line is the AdSense format', A.adsTxt(on) === 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n');
-t('on: privacy page says there are no ads in the app, Kid mode or Class 8 and below', /no ads inside the Orbit app/.test(A.privacyAds(on)) && /Class 8 and below/.test(A.privacyAds(on)));
+t('on: privacy page says there are no ads in the app, Kid mode or Class 8 and below', /no ads inside the Jonaki app/.test(A.privacyAds(on)) && /Class 8 and below/.test(A.privacyAds(on)));
 t('build-seo adds ads only to indexable (rich) chapter pages', (seo.match(/if \(rich\) b \+= AD\.adSlot/g) || []).length === 2);
 t('the app and service worker never load AdSense', !/googlesyndication|adsbygoogle/.test(idx) && !/googlesyndication|adsbygoogle/.test(sw));
 t('generated ads.txt is git-ignored', /^public\/ads\.txt$/m.test(ign));

@@ -75,7 +75,7 @@ const ok = { id: 'c7-q1', image: 'A'.repeat(500), mime: 'image/jpeg' };
   // ================= browser part =================
   let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (e) {}
   if (!JSDOM) { console.log('SKIP  jsdom not installed (npm i -D jsdom) - answer check page tests not run'); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); }
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, apiCalls = []; let reply = null, fail2 = null;
   w.api = async (p, body) => { apiCalls.push({ p, body }); if (fail2) throw new Error(fail2); return reply; };
   w.errMsg = e => 'ERR:' + e.message;

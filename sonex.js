@@ -1,5 +1,5 @@
 'use strict';
-/* sonex.js - Sonex Labs text-to-speech for Orbit (server side only; the API key never leaves Render).
+/* sonex.js - Sonex Labs text-to-speech for Jonaki (server side only; the API key never leaves Render).
  *
  * Env (Render): SONEX_API_KEY, SONEX_BASE_URL (default https://api.sonexlabs.com), SONEX_DEFAULT_VOICE_ID.
  *

@@ -10,7 +10,7 @@ let pass = 0, fail = 0;
 const t = (n, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + n + (extra ? '  ' + extra : '')); } };
 const tick = (ms = 40) => new Promise(r => setTimeout(r, ms));
 async function boot(size) {
-  const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+  const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.eval(read('public/catalog.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));

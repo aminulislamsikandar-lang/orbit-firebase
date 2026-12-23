@@ -57,7 +57,7 @@ let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (e) {}
 if (!JSDOM) { console.log('SKIP  jsdom not installed - ABC Levels DOM tests not run'); console.log(n + ' passed, 0 failed'); process.exit(0); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function boot(auto, store) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, spoken = [], pend = [];
   w.setTimeout = (fn, ms) => { const t = setTimeout(fn, ms >= 3000 ? 60000 : 0); t.unref && t.unref(); return t; };   // short delays run at once; the 8 s voice safety timer stays pending
   w.clearTimeout = clearTimeout; w.orbitLang = () => 'en';
@@ -131,7 +131,7 @@ function answer(b) {
   ok(/\u2605 \d+ \/ 18/.test(b.app.textContent), 'total stars out of 18');
   // inside the real Bolo page: two new topic chips, each draws its own page and is stopped when the child changes topic
   {
-    const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+    const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
     const w = dom.window, rd = f => read(f);
     w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){var a=document.getElementById("app");a.innerHTML=BOLO.viewHTML();if(window.ABC)ABC.mount(a);if(window.ABCLV)ABCLV.mount(a)}');
     w.speechSynthesis = { cancel() {}, speak() {}, getVoices: () => [], addEventListener() {} }; w.SpeechSynthesisUtterance = function (t) { this.text = t; };

@@ -1,4 +1,4 @@
-// Orbit: Faculty and Developer pages, plus a hidden admin panel to add, edit and delete people.
+// Jonaki: Faculty and Developer pages, plus a hidden admin panel to add, edit and delete people.
 // The PIN below only opens the panel. The real lock is firestore.rules: only the admin Google account can save.
 (function () {
   var CACHE_KEY = 'orbit_people_v1';
@@ -64,7 +64,7 @@
     }).join('');
     return '<h1 style="font-size:26px;margin-top:14px">' + (g === 'faculty' ? 'Faculty' : 'Developer') + '</h1>' +
       '<div class="tm-grid">' + cards + '</div>' +
-      '<div class="tm-ver"><button type="button" data-tact="pin">Orbit v1.0</button></div>';
+      '<div class="tm-ver"><button type="button" data-tact="pin">Jonaki v1.0</button></div>';
   };
 
   window.onPeople = function (list) {

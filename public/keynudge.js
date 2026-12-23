@@ -1,4 +1,4 @@
-// public/keynudge.js  -  "AI key lagao" reminder for Orbit.
+// public/keynudge.js  -  "AI key lagao" reminder for Jonaki.
 // A student must add an AI key (BYOAK, see parent-key.js) to use AI answers. Until a key is added, a small sheet appears:
 // first 3 minutes after the app opens, then every 5 minutes. It has a how-to video (/key-video.mp4), the steps, "Key lagao" and "Baad mein".
 // It never interrupts: not while a video plays, not while the student types, not on exam / AI / login / plan pages, not on top of another dialog,

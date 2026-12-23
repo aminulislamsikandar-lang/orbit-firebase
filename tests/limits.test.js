@@ -180,7 +180,7 @@ const mk = (db, kind, max) => L.createStoredQuota({ db, kind, max, now, log: sil
   else {
     const rsrc = read('public/recall.js');
     const boot = (uid, cloud, local) => {
-      const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+      const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
       const w = dom.window, sets = [];
       w.scrollTo = () => {}; w.go = () => {}; w.api = async () => { throw new Error('no api here'); };
       w.fetch = async () => ({ ok: true, json: async () => ({ left: 1 }) });

@@ -1,4 +1,4 @@
-// Orbit 123 Games: number games for young children, built like ABC Games (a menu of games inside the Bolo page, topic "123 Games").
+// Jonaki 123 Games: number games for young children, built like ABC Games (a menu of games inside the Bolo page, topic "123 Games").
 //   Number Match, Before and After, Even or Odd, Table Time, Right Sign   - a round of 8 questions, a picture or number and 2 to 4 answers
 //   Balloon Pop, Memory Match, Tap in Order, Fast Math                      - small action games with a score
 // bolo.js calls NUMG.viewHTML() to draw the page, NUMG.mount(root) after drawing and NUMG.leave() when the child goes elsewhere.

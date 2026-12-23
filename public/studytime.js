@@ -1,5 +1,5 @@
-// Orbit "Padhai ka time" (study time), stage 1. A parent sets a daily study time once (name, time, minutes, days, which chapter); the child's phone
-// then reminds the child at that time (while Orbit is open) and runs a study session with a timer. Parent section is behind a 4-digit PIN.
+// Jonaki "Padhai ka time" (study time), stage 1. A parent sets a daily study time once (name, time, minutes, days, which chapter); the child's phone
+// then reminds the child at that time (while Jonaki is open) and runs a study session with a timer. Parent section is behind a 4-digit PIN.
 // The plan is kept on this device (localStorage) and, when the child is logged in, a copy on the server so a parent can link his own phone with a one-time code,
 // change the plan from there and get a push notification when the child has not started (stage 2: study-routes.js on the server, push handler in sw.js).
 //   STUDY.viewHTML()  string for the "Padhai ka time" page    STUDY.setUser(u)    STUDY.leave()    STUDY._t  pure helpers (tests)
@@ -151,7 +151,7 @@
     checkRing(now);
   }
 
-  // ---- ring: shown only while Orbit is open. (Reminders while Orbit is closed need push notifications: stage 2.) ----
+  // ---- ring: shown only while Jonaki is open. (Reminders while Jonaki is closed need push notifications: stage 2.) ----
   let audio = null, ringTimer = 0, ringStop = 0, missTimer = 0;
   function beep() {
     try { const A = g.AudioContext || g.webkitAudioContext; if (!A) return; audio = audio || new A(); const o = audio.createOscillator(), v = audio.createGain();
@@ -238,7 +238,7 @@
  <p class="mut" style="margin:12px 0 0">${esc(weekLine())}</p>
  <div style="border-top:1px solid var(--ln);margin-top:12px;padding-top:10px"><label class="mut" for="spPinIn">Parent PIN (optional, 4 number): bachha time na badal sake</label><input id="spPinIn" inputmode="numeric" maxlength="4" autocomplete="off" style="${field}">
  <div style="margin-top:8px"><button class="btn alt" data-sp="setpin" style="margin:0 8px 0 0">PIN lagao</button>${hasPin() ? '<button class="btn alt" data-sp="rmpin" style="margin:0">PIN hatao</button>' : ''}</div>${S.pinMsg ? `<p class="mut" role="status">${esc(S.pinMsg)}</p>` : ''}</div>
- <p class="mut" style="margin:12px 0 0;font-size:12.5px">Ye time sirf is phone par save hota hai. Reminder tabhi bajta hai jab Orbit khula ho. Orbit sirf tap aur samay ginta hai, camera ya mic nahi chalata.</p>
+ <p class="mut" style="margin:12px 0 0;font-size:12.5px">Ye time sirf is phone par save hota hai. Reminder tabhi bajta hai jab Jonaki khula ho. Jonaki sirf tap aur samay ginta hai, camera ya mic nahi chalata.</p>
  </div></details>`;
   }
   // ---- tutor questions during the session (kidbank.js): big buttons, one question at a time. Every tap is a "response" the parent can trust. ----
@@ -290,7 +290,7 @@
     if (!S.uid) return top + '<p class="mut" style="margin:6px 0 0">Iske liye pehle Google se log in karo.</p></div>';
     const live = NET.code && NET.expiresAt > Date.now();
     return `${top}<p class="mut" style="margin:6px 0">${NET.linked ? NET.linked + ' parent jude hain.' : 'Abhi koi parent juda nahi hai.'} Bachha time par shuru na kare to parent ke phone par notification jayegi.</p>
- ${live ? `<div style="font-size:34px;letter-spacing:6px;font-weight:700;margin:8px 0" role="status" aria-label="Code ${esc(NET.code.split('').join(' '))}">${esc(NET.code)}</div><p class="mut" style="margin:0 0 8px">15 minute tak chalega. Father ke phone par Orbit kholo, Padhai ka time mein "Main parent hoon" mein ye code daalo.</p>` : ''}
+ ${live ? `<div style="font-size:34px;letter-spacing:6px;font-weight:700;margin:8px 0" role="status" aria-label="Code ${esc(NET.code.split('').join(' '))}">${esc(NET.code)}</div><p class="mut" style="margin:0 0 8px">15 minute tak chalega. Father ke phone par Jonaki kholo, Padhai ka time mein "Main parent hoon" mein ye code daalo.</p>` : ''}
  <button class="btn alt" data-sp="mklink" style="margin:0 8px 0 0">${live ? 'Naya code' : 'Parent ko jodo'}</button>${NET.linked ? '<button class="btn alt" data-sp="unlinkall" style="margin:0">Sab parent hatao</button>' : ''}
  ${NET.lerr ? `<p class="err" role="alert">${esc(NET.lerr)}</p>` : ''}${NET.lmsg ? `<p class="mut" role="status">${esc(NET.lmsg)}</p>` : ''}</div>`;
   }
@@ -327,7 +327,7 @@
   function dadCard() {            // on the FATHER's phone: join with the code, switch notifications on, see the children
     const o = NET.dadOpen ? ' open' : '', head = `<details class="card" id="spDad"${o}><summary>Main parent hoon (bachhe ka alert)</summary><div>`;
     if (!S.uid) return head + '<p class="mut">Iske liye pehle Google se log in karo.</p></div></details>';
-    const NOTE = { unsupported: 'Is browser mein notification nahi hai. Android par Chrome use karo. iPhone par Orbit ko Home Screen par jodo.', denied: 'Notification band hai. Browser ki settings mein Orbit ke liye allow karo.' };
+    const NOTE = { unsupported: 'Is browser mein notification nahi hai. Android par Chrome use karo. iPhone par Jonaki ko Home Screen par jodo.', denied: 'Notification band hai. Browser ki settings mein Jonaki ke liye allow karo.' };
     const pushUi = NET.push === 'on' ? '<p style="margin:6px 0">Is phone par notification chalu hai.</p><button class="btn alt" data-sp="poff" style="margin:0">Notification band karo</button>'
       : NOTE[NET.push] ? `<p class="mut" style="margin:6px 0">${esc(NOTE[NET.push])}</p>` : '<button class="btn" data-sp="pon" style="margin:6px 0 0">Is phone par notification chalu karo</button>';
     spStyle();
@@ -337,7 +337,7 @@
  <div style="border-top:1px solid var(--ln);margin-top:12px;padding-top:10px"><b>Notification</b><div>${pushUi}</div></div>
  <div style="border-top:1px solid var(--ln);margin-top:12px;padding-top:10px"><b>Mere bachhe</b>${kids}</div>
  ${NET.derr ? `<p class="err" role="alert">${esc(NET.derr)}</p>` : ''}${NET.dmsg ? `<p class="mut" role="status">${esc(NET.dmsg)}</p>` : ''}
- <p class="mut" style="margin:10px 0 0;font-size:12.5px">Aapko din mein zyada se zyada 2 notification milengi: bachha time par shuru na kare, aur jab padhai poori ho. Orbit camera ya mic nahi chalata.</p></div></details>`;
+ <p class="mut" style="margin:10px 0 0;font-size:12.5px">Aapko din mein zyada se zyada 2 notification milengi: bachha time par shuru na kare, aur jab padhai poori ho. Jonaki camera ya mic nahi chalata.</p></div></details>`;
   }
   function viewHTML() {
     if (S.uid) { pullPlan(false); loadKids(false); if (NET.push === 'unknown') pushState().then(redraw); }
@@ -385,7 +385,7 @@
       else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)) NET.derr = 'Time sahi nahi hai.';
       else if (d.on && !d.days.length) NET.derr = 'Kam se kam ek din chuno.';
       else if (!d.subj.length) NET.derr = 'Kam se kam ek vishay chuno.';
-      else { try { await api('POST', 'plan', { child: c.id, plan: { ...c.plan, on: d.on, time: d.time, mins: d.mins, days: d.days, cls: d.cls, subj: d.subj } }); NET.pd = null; NET.dmsg = 'Bachhe ke phone par naya time agli baar Orbit kholte hi lag jayega.'; await loadKids(true); } catch (x) { fail(x); } }
+      else { try { await api('POST', 'plan', { child: c.id, plan: { ...c.plan, on: d.on, time: d.time, mins: d.mins, days: d.days, cls: d.cls, subj: d.subj } }); NET.pd = null; NET.dmsg = 'Bachhe ke phone par naya time agli baar Jonaki kholte hi lag jayega.'; await loadKids(true); } catch (x) { fail(x); } }
     }
     else if (a === 'pleave') { try { await api('POST', 'unlink', { child: b.dataset.id }); NET.dmsg = 'Bachha hata diya.'; await loadKids(true); } catch (x) { fail(x); } }
     else if (a === 'cls' && S.draft) S.draft.cls = +v;

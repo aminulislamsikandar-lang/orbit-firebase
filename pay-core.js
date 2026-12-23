@@ -1,4 +1,4 @@
-// pay-core.js - Razorpay payment helpers for Orbit (pure functions, no Express, no Firebase), so tests/pay.test.js can run them directly.
+// pay-core.js - Razorpay payment helpers for Jonaki (pure functions, no Express, no Firebase), so tests/pay.test.js can run them directly.
 // One payment unlocks every non-free video for PAY_DAYS days: the server writes subscriptions/<uid>.until, which server.js hasAccess() already reads.
 'use strict';
 const crypto = require('crypto'), CP = require('./coupon-core');
@@ -13,7 +13,7 @@ const num = (v, min, max, dflt) => { const n = Number(v); return Number.isFinite
 // Render env: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, PAY_AMOUNT_RUPEES (default 99), PAY_DAYS (default 365), RAZORPAY_WEBHOOK_SECRET (the webhook's own secret, not the Key Secret).
 // Two plans: Classes (PAY_AMOUNT_RUPEES; writes subscriptions/<uid>.until) and Kid (PAY_KID_AMOUNT_RUPEES, default = the Classes price; writes subscriptions/<uid>.kidUntil). One does not open the other.
 // Secret coupon (see coupon-core.js): COUPON_CODE (min 6 letters/digits; empty = no coupon), COUPON_RUPEES (default 119), COUPON_PROMAX_RUPEES (optional: the coupon price of Pro Max monthly; empty = no coupon on Pro Max), COUPON_MAX (people, default 50), COUPON_GRACE_DAYS (default 7).
-// Classes plans (Orbit Pro / Pro Max / Ultra Pro Max), each monthly (30 days) or yearly (365 days): PAY_PRO_MONTHLY_RUPEES (199), PAY_PRO_YEARLY_RUPEES (1990), PAY_PROMAX_MONTHLY_RUPEES (499), PAY_PROMAX_YEARLY_RUPEES (4990),
+// Classes plans (Jonaki Pro / Pro Max / Ultra Pro Max), each monthly (30 days) or yearly (365 days): PAY_PRO_MONTHLY_RUPEES (199), PAY_PRO_YEARLY_RUPEES (1990), PAY_PROMAX_MONTHLY_RUPEES (499), PAY_PROMAX_YEARLY_RUPEES (4990),
 // PAY_ULTRA_MONTHLY_RUPEES (999), PAY_ULTRA_YEARLY_RUPEES (9990). Yearly = 10 months' price (about 17% off). The browser only names a tier and a period; the price is decided here.
 // Referral (see referral-core.js): REF_AMOUNT_RUPEES (fixed reward for the referrer, default 50, 0 = referral off), REF_MODE (every = on every payment of the friend, first = only the first), REF_HOLD_DAYS (days before a reward can be paid out, default 0).
 function readConfig(env) {

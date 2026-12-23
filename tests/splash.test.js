@@ -1,4 +1,4 @@
-// Orbit start screen (the logo with a satellite going round, "Orbit khul raha hai..."): shown from the first paint, removed when the app
+// Jonaki start screen (the logo with a satellite going round, "Jonaki khul raha hai..."): shown from the first paint, removed when the app
 // knows the login state (busy.js endBoot -> ORBIT_SPLASH.done()), and always removed by a 12 s safety timer.
 // The behaviour part runs the inline script of index.html in a tiny fake DOM (no jsdom needed). Run: node tests/splash.test.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -12,7 +12,7 @@ const sw = fs.readFileSync(path.join(ROOT, 'public', 'sw.js'), 'utf8');
 const bi = html.indexOf('<body>');
 const si = html.indexOf('id="splash"');
 t('the start screen is the first thing inside <body>, before the app container', bi > 0 && si > bi && si < html.indexOf('id="app"') && html.slice(bi + 6, si).replace(/<!--[\s\S]*?-->/g, '').trim() === '<div');
-t('it uses the app theme colours (light and dark), covers the whole screen and has the Orbit text', /#splash\{[^}]*position:fixed;inset:0;[^}]*background:var\(--bg\);color:var\(--tx\)/.test(html) && /Orbit khul raha hai<span class="sp-d">/.test(html));
+t('it uses the app theme colours (light and dark), covers the whole screen and has the Jonaki text', /#splash\{[^}]*position:fixed;inset:0;[^}]*background:var\(--bg\);color:var\(--tx\)/.test(html) && /Jonaki khul raha hai<span class="sp-d">/.test(html));
 t('the logo is the planet + tilted ring + ONE satellite dot (no tail)', /id="sp-sat"/.test(html) && !/class="sp-t"/.test(html) && /rotate\(-25 24 24\)/.test(html));
 t('the satellite goes once round the ring in 1.5 seconds', /DUR=1\.5,/.test(html));
 t('reduced-motion users get no animation', /prefers-reduced-motion:reduce\)\{\.sp-d\{animation:none/.test(html) && /prefers-reduced-motion: reduce/.test(html));

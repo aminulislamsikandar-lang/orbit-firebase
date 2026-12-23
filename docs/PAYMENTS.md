@@ -1,4 +1,4 @@
-# Razorpay payments (Orbit)
+# Razorpay payments (Jonaki)
 
 One payment unlocks every non-free video for `PAY_DAYS` days. The server (never the browser) makes the order, checks the payment signature and
 writes `subscriptions/<uid>.until`, the same document `hasAccess()` in `server.js` already reads.
@@ -54,7 +54,7 @@ Refund from the Razorpay Dashboard (Transactions > the payment > Refund). When t
 | `KID_FREE_SECONDS` | free play per day without the Kid plan | `600` (10 minutes) |
 | `KID_FREE_MODES` | topics open without the Kid plan (ids of the Bolo topic chips) | `alpha,abclv,numg` |
 
-**Secret coupon.** Choose a long random code (at least 10 characters; it is the only thing between a stranger and the discount, and every wrong guess costs him one of ~10 requests a minute). The student opens the price box (menu *Videos unlock karo* / *Orbit Plus* / the Parent card of Kid mode), types the code and presses *Lagao*: the price shows Rs 119. The server decides every amount; the browser never sends one. The first `COUPON_MAX` people get it: a slot is **held for one hour** while the person pays, counted when the payment is confirmed. A person who used the coupon **keeps Rs 119 on every renewal** as long as he renews without a gap longer than `COUPON_GRACE_DAYS`; after a longer gap the price is the list price again and the code does not work for him any more. The coupon works on both plans (the same person on both plans uses one slot). The code itself is never stored: Firestore only holds a hash (`coupons/<hash>`, `couponUsers/<uid>`). A refund does not give the slot back (so refund-and-buy-again can not be used to collect slots). To stop the coupon, empty `COUPON_CODE`; people who already used it keep their price.
+**Secret coupon.** Choose a long random code (at least 10 characters; it is the only thing between a stranger and the discount, and every wrong guess costs him one of ~10 requests a minute). The student opens the price box (menu *Videos unlock karo* / *Jonaki Plus* / the Parent card of Kid mode), types the code and presses *Lagao*: the price shows Rs 119. The server decides every amount; the browser never sends one. The first `COUPON_MAX` people get it: a slot is **held for one hour** while the person pays, counted when the payment is confirmed. A person who used the coupon **keeps Rs 119 on every renewal** as long as he renews without a gap longer than `COUPON_GRACE_DAYS`; after a longer gap the price is the list price again and the code does not work for him any more. The coupon works on both plans (the same person on both plans uses one slot). The code itself is never stored: Firestore only holds a hash (`coupons/<hash>`, `couponUsers/<uid>`). A refund does not give the slot back (so refund-and-buy-again can not be used to collect slots). To stop the coupon, empty `COUPON_CODE`; people who already used it keep their price.
 
 **Referral and coupon together:** the referrer's reward is the fixed `REF_AMOUNT_RUPEES` (Rs 50) on every payment, with or without the coupon (never more than 60% of the payment). At the coupon price you keep Rs 119 - 50 = Rs 69 before Razorpay's fee.
 
@@ -99,7 +99,7 @@ Turn Test Mode off in Razorpay, make Live keys, replace the two Render variables
 - A confirmed-but-not-yet-unlocked payment (tab closed, bad network) is saved in the browser and confirmed again at the next app start.
 
 
-## Orbit plans: Lite, Pro, Pro Max, Ultra Pro Max (monthly or yearly)
+## Jonaki plans: Lite, Pro, Pro Max, Ultra Pro Max (monthly or yearly)
 
 All three paid plans are bought with Razorpay. The browser only names a `tier` (`pro`, `promax`, `ultra`) and a `period` (`monthly`, `yearly`); the server decides the price and the days
 (monthly = 30 days, yearly = 365 days). No tier given = Pro monthly. The tier is written to `subscriptions/<uid>.tier` together with `until`.
@@ -115,5 +115,5 @@ Yearly is 10 months' price (about 17% off). `PAY_AMOUNT_RUPEES` no longer sets t
 - Pro = everything of Pro Max except Mentor; Pro Max = the former Pro; Ultra Pro Max = the former Pro Max (unlimited own AI keys and the extras).
 - A lower plan can not be bought while a higher one is running (409 `higher_plan`). An upgrade starts today: the days left of the lower plan are not carried over.
 - A late payment for a lower plan (webhook) never takes a running higher plan away: its days are added and the tier stays.
-- The secret coupon (`COUPON_CODE`, `COUPON_RUPEES`) works for the Kid plan and Orbit Pro monthly only. Set `COUPON_RUPEES` to the price you want Pro monthly to cost with the code. Optional `COUPON_PROMAX_RUPEES` (e.g. `269`) gives the same code a price on **Pro Max monthly**; empty = no coupon on Pro Max. Pro and Pro Max keep separate coupon records and renewal prices (`couponUsers.prices.videos` and `.videos_promax`); one person still uses one coupon place.
+- The secret coupon (`COUPON_CODE`, `COUPON_RUPEES`) works for the Kid plan and Jonaki Pro monthly only. Set `COUPON_RUPEES` to the price you want Pro monthly to cost with the code. Optional `COUPON_PROMAX_RUPEES` (e.g. `269`) gives the same code a price on **Pro Max monthly**; empty = no coupon on Pro Max. Pro and Pro Max keep separate coupon records and renewal prices (`couponUsers.prices.videos` and `.videos_promax`); one person still uses one coupon place.
 - Admin "Set plan" can set Pro, Pro Max or Ultra Pro Max. A subscription with no tier counts as Pro.

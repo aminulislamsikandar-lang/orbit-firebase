@@ -51,7 +51,7 @@ function makeCloud() {
   return { C, db, as: u => { me = u; } };
 }
 function boot(cloud) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, navs = [], gos = []; let draws = 0;
   w.CLOUD = { classes: cloud.C }; w.navTo = n => navs.push(n); w.go = v => gos.push(v); w.confirm = () => true; w.scrollTo = () => {};
   w.eval('var VIEW="class",NAV={page:"home"},USER={uid:"u1",name:"Rina Das"},CATALOG={groups:[{t:"Schools",items:[{id:"nashib",name:"Nashib Ali Academy"}]}],classes:{nashib:[7]}},DATA={courses:[{id:"c7-science",class:7,subject:"Science",medium:"English",chapters:[{no:1,title:"Nutrition in Plants"},{no:2,title:"Locked one",locked:true}]},{id:"cc-x",custom:true,class:7,subject:"Mine",chapters:[{no:1,title:"x"}]}]};function draw(){ document.getElementById("app").innerHTML = window.CLASSROOM.viewHTML() + "<div id=home>" + window.CLASSROOM.homeHTML() + "</div>"; window.__d = (window.__d||0)+1; }');

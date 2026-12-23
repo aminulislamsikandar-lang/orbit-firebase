@@ -17,7 +17,7 @@ const COURSES = [
 
 function boot(o) {
   o = o || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, db = { docs: (o.docs || []).map(d => JSON.parse(JSON.stringify(d))), reads: 0, fail: !!o.cloudFail };
   w.orbitUser = () => (o.user === null ? null : { uid: 'u1', email: 'a@b.c' });
   w.orbitCourses = () => (o.courses === undefined ? COURSES : o.courses);

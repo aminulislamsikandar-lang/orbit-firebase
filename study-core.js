@@ -1,5 +1,5 @@
 'use strict';
-// Orbit "Padhai ka time" stage 2: the plain rules behind the parent alerts (no Firebase, no network, so they can be tested alone).
+// Jonaki "Padhai ka time" stage 2: the plain rules behind the parent alerts (no Firebase, no network, so they can be tested alone).
 //  - a plan is cleaned the same way as in public/studytime.js (tests keep the two in step)
 //  - "today" is always counted in Indian time (IST, +5:30)
 //  - a parent gets at most TWO pushes per child per day: "study time passed and not started" (10 minutes grace, only inside a 3 hour window) and "done"
@@ -65,7 +65,7 @@ function needsAlert(doc, ms) {
   return n.min >= at + GRACE_MIN && n.min <= at + GRACE_MIN + WINDOW_MIN;
 }
 const who = name => (name && String(name).trim()) || 'Bachha';
-const alertPayload = plan => ({ title: 'Padhai ka time', body: who(plan.name) + ' ka padhai ka time ' + fmtClock(plan.time) + ' ho gaya, abhi tak Orbit mein shuru nahi hua (ya phone offline hai).', tag: 'study-alert', url: '/#study' });
+const alertPayload = plan => ({ title: 'Padhai ka time', body: who(plan.name) + ' ka padhai ka time ' + fmtClock(plan.time) + ' ho gaya, abhi tak Jonaki mein shuru nahi hua (ya phone offline hai).', tag: 'study-alert', url: '/#study' });
 const donePayload = (plan, mins, q, ok) => ({ title: 'Padhai poori hui', body: who(plan.name) + ' ne aaj ' + (mins > 0 ? mins + ' minute ' : '') + 'padhai poori ki' + (q > 0 ? ', ' + q + ' sawaal mein ' + ok + ' sahi.' : '.'), tag: 'study-done', url: '/#study' });
 
 function safeEq(a, b) {

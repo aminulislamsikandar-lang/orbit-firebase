@@ -42,7 +42,7 @@ t('the catalog row has the subject name and AJB is a board next to SEBA and CBSE
   const QDATA = JSON.parse(JSON.stringify(PUBLIC));
   const tick = (ms = 30) => new Promise(r => setTimeout(r, ms));
   const dom = new JSDOM(page, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.eval(read('public/catalog.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));

@@ -1,9 +1,9 @@
-// public/parent-key.js  -  Parent-assisted BYOK (BYOAK) for Orbit: the key + consent logic and the "BYOAK" page (sidebar item).
-// Several keys can be added (Lite 1, Pro 3, Pro Max 3, Ultra Pro Max up to 20; the limit comes from PLAN.state.keyLimit). Orbit tries them in turn when one runs out of quota.
+// public/parent-key.js  -  Parent-assisted BYOK (BYOAK) for Jonaki: the key + consent logic and the "BYOAK" page (sidebar item).
+// Several keys can be added (Lite 1, Pro 3, Pro Max 3, Ultra Pro Max up to 20; the limit comes from PLAN.state.keyLimit). Jonaki tries them in turn when one runs out of quota.
 // Loaded in index.html (after cloud.js). index.html calls PARENT_KEY.setUser(uid) on login / logout and PARENT_KEY.viewHTML() for the page.
 //
 // The Gemini keys live ONLY on this device, saved PER LOGGED-IN ACCOUNT (a second student on the same phone never sees or uses it).
-// They are sent to the Orbit server in the X-User-Key (first key) and X-User-Keys (the others, comma separated) headers on AI calls and are never stored or logged there.
+// They are sent to the Jonaki server in the X-User-Key (first key) and X-User-Keys (the others, comma separated) headers on AI calls and are never stored or logged there.
 (function () {
   'use strict';
   const g = window;
@@ -32,12 +32,12 @@
     'Neeche ka button dabakar Google ka page kholein. Apne (parent ke) Gmail se login karein.',
     '"Create API key" dabayein. Naya project banane ko kahe to bana lein.',
     'Jo lamba code aaye, "Copy" dabayein.',
-    'Bacche ke phone par Orbit kholein: Menu > BYOAK. Wahan key paste karein.'
+    'Bacche ke phone par Jonaki kholein: Menu > BYOAK. Wahan key paste karein.'
   ];
   const WARN = [
     'Billing (paise wala option) on mat karein. Free key hi kaafi hai. Free key ki roz ki limit hoti hai; poori ho jaye to kal tak ruk jayein.',
     'Ye key kisi ke saath share mat karein (WhatsApp group mein bhi nahi).',
-    'Keys sirf is phone par rehti hain, Orbit ke database mein nahi. "Hatayein" se kabhi bhi hata sakte hain. Chahein to Google AI Studio se key delete bhi kar dein.'
+    'Keys sirf is phone par rehti hain, Jonaki ke database mein nahi. "Hatayein" se kabhi bhi hata sakte hain. Chahein to Google AI Studio se key delete bhi kar dein.'
   ];
   const ytId = s => { s = String(s || '').trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ''); };
 
@@ -147,7 +147,7 @@
     uid: '',
     _mem: [],                                               // keys of a student who did not tick "remember": memory only, gone when the tab closes
     st: { lang: 'hi', consent: false, remember: true, key: '', show: false, busy: false, msg: '', err: false, adding: false },
-    CONSENT_TEXT: 'Main (parent) samajhta/samajhti hoon: bacche ka jawab (likha hua text, ya bolne par uski chhoti awaaz recording) Google ko bheja jayega taaki AI use check kare. Orbit awaaz save nahi karta, sirf text aur score save karta hai. Google ki free key par bheja gaya text ya awaaz Google apne product behtar banane ke liye use kar sakta hai. Isliye bacche ka naam, school ya phone number kabhi nahi bheja jata.',
+    CONSENT_TEXT: 'Main (parent) samajhta/samajhti hoon: bacche ka jawab (likha hua text, ya bolne par uski chhoti awaaz recording) Google ko bheja jayega taaki AI use check kare. Jonaki awaaz save nahi karta, sirf text aur score save karta hai. Google ki free key par bheja gaya text ya awaaz Google apne product behtar banane ke liye use kar sakta hai. Isliye bacche ka naam, school ya phone number kabhi nahi bheja jata.',
     CONSENT_VERSION,
     STEPS, WARN, ERR, GOOGLE_LINK,
 
@@ -258,7 +258,7 @@
         const r = await PK.withRelay(() => g.fetch((g.ORBIT_API || '') + '/api/byok/test', { method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok, 'X-User-Key': key }, body: '{}' }), [key]);
         const j = await r.json().catch(() => ({}));
-        return r.ok ? { ok: true, msg: 'Key sahi hai. Ab Orbit mein AI check chalega.' } : { ok: false, busy: !ERR[j.code] || j.code === 'busy', msg: ERR[j.code] || ERR.busy };
+        return r.ok ? { ok: true, msg: 'Key sahi hai. Ab Jonaki mein AI check chalega.' } : { ok: false, busy: !ERR[j.code] || j.code === 'busy', msg: ERR[j.code] || ERR.busy };
       } catch (e) { return { ok: false, msg: ERR.net }; }
     },
 
@@ -271,11 +271,11 @@
     // WhatsApp "Parent ko bhejo" button (opens WhatsApp with a ready message).
     whatsappUrl() {
       const link = g.location.origin + '/?parent-setup=1';
-      const msg = 'Namaste. Mera bachha Orbit mein AI se apna jawab check karega. Iske liye ek free Google key chahiye, 5 minute lagenge. Is link par video aur steps hain: ' + link;
+      const msg = 'Namaste. Mera bachha Jonaki mein AI se apna jawab check karega. Iske liye ek free Google key chahiye, 5 minute lagenge. Is link par video aur steps hain: ' + link;
       return 'https://wa.me/?text=' + encodeURIComponent(msg);
     },
 
-    // The page is a normal Orbit screen (follows light / dark theme). Sidebar: go('ai'). Parents without a login see the guide only (?parent-setup=1).
+    // The page is a normal Jonaki screen (follows light / dark theme). Sidebar: go('ai'). Parents without a login see the guide only (?parent-setup=1).
     openPage() { if (typeof g.go === 'function') g.go('ai'); },
 
     videoHTML(lang) {
@@ -290,13 +290,13 @@
       const s = PK.st, guest = !PK.uid, has = PK.has(), connected = !guest && has && !s.adding, off = s.busy ? 'disabled' : '';
       const note = s.msg ? `<p class="pk-note ${s.err ? 'bad' : 'ok'}" role="status">${ic(s.err ? 'info' : 'check', 18)}<span>${esc(s.msg)}</span></p>` : '';
       const link = `<a class="pk-btn pri" href="${GOOGLE_LINK}" target="_blank" rel="noopener">Gemini API key page kholein${ic('ext', 18)}</a>`;
-      const trust = [['phone', 'Key sirf is phone par', 'Orbit ke database mein save nahi hoti.'], ['nobill', 'Billing on mat karein', 'Free key kaafi hai. Roz ki limit poori ho to kal tak ruk jayein.'], ['trash', 'Kabhi bhi hata sakte hain', 'Share mat karein, WhatsApp group mein bhi nahi. Chahein to Google AI Studio se key delete bhi kar dein.']];
+      const trust = [['phone', 'Key sirf is phone par', 'Jonaki ke database mein save nahi hoti.'], ['nobill', 'Billing on mat karein', 'Free key kaafi hai. Roz ki limit poori ho to kal tak ruk jayein.'], ['trash', 'Kabhi bhi hata sakte hain', 'Share mat karein, WhatsApp group mein bhi nahi. Chahein to Google AI Studio se key delete bhi kar dein.']];
       const trustHTML = `<div class="pk-card pk-trust">${trust.map(([i, h, p]) => `<div class="pk-row">${ic(i, 22)}<div><b>${h}</b><span>${p}</span></div></div>`).join('')}</div>`;
       const steps3 = [['Key banayi', 'done'], ['Paste karein', 'now'], ['Connect', 'next']];
       const stepper = `<ol class="pk-prog" aria-label="Progress">${steps3.map(([t, st], i) => `<li class="${st}"><span class="dot">${st === 'done' ? ic('check', 16) : i + 1}</span><span class="lb">${t}</span></li>`).join('')}</ol>`;
       let head = '', top = '';
       if (guest) {
-        head = `<h1>Bacche ke phone par key lagani hai</h1><p class="pk-sub">Key bacche ke phone par Orbit mein paste hoti hai (Menu &gt; BYOAK). Neeche key banane ke steps hain. Ye page kholne ke liye login ki zaroorat nahi.</p>`;
+        head = `<h1>Bacche ke phone par key lagani hai</h1><p class="pk-sub">Key bacche ke phone par Jonaki mein paste hoti hai (Menu &gt; BYOAK). Neeche key banane ke steps hain. Ye page kholne ke liye login ki zaroorat nahi.</p>`;
         top = `<div class="pk-card pk-pad"><h2>Bacche ka account</h2><p class="pk-sub" style="margin:0">Key lagane ke liye is phone par bacche ke account se log in karein.</p>
           <button class="pk-btn pri" data-act="login">Is phone par bacche ke account se log in karein</button></div>${trustHTML}`;
       } else if (connected) {
@@ -307,19 +307,19 @@
         const more = PK.canAdd()
           ? `<button class="pk-btn sec" data-pk="add" ${off}>${ic('plus', 18)}Aur key jodein</button>`
           : `<div class="pk-card pk-pad"><p class="pk-sub" style="margin:0">${esc(PK.limitMsg())}</p>${PK.tier() === 'ultra' ? '' : '<button class="pk-btn pri" data-pk="upgrade">Upgrade dekhein</button>'}</div>`;
-        top = `<div class="pk-card pk-pad"><div class="pk-stat"><span class="badge">${ic('check', 22)}</span><div><h1>Gemini connected</h1><p>Ab Orbit mein AI check aapki key se chalega.</p></div></div>
+        top = `<div class="pk-card pk-pad"><div class="pk-stat"><span class="badge">${ic('check', 22)}</span><div><h1>Gemini connected</h1><p>Ab Jonaki mein AI check aapki key se chalega.</p></div></div>
             <div class="pk-meter"><div class="lbl"><b>${n} / ${lim} keys</b><span>${PK.key() ? 'Sirf is phone par save hain' : 'Sirf is tab mein hain (tab band hote hi hat jayengi)'}</span></div><div class="bar" role="img" aria-label="${n} of ${lim} keys used"><i style="width:${pct}%"></i></div></div></div>
           <div class="pk-card pk-keys">${rows}</div>${note}${more}
           <div class="pk-foot"><button class="pk-lnk bad" data-pk="off" ${off}>${ic('trash', 18)}Saari keys is phone se hatayein</button><p>Chahein to Google AI Studio se key delete bhi kar dein.</p></div>`;
       } else {
         const adding = has;
-        head = `<h1>${adding ? 'Aur key jodein' : 'Apni free Gemini key lagao'}</h1><p class="pk-sub">Is key se Orbit ke AI answers aapki key par chalenge. Ye kaam bacche ke parent ya guardian ka hai, 5 minute lagte hain.</p>${stepper}`;
+        head = `<h1>${adding ? 'Aur key jodein' : 'Apni free Gemini key lagao'}</h1><p class="pk-sub">Is key se Jonaki ke AI answers aapki key par chalenge. Ye kaam bacche ke parent ya guardian ka hai, 5 minute lagte hain.</p>${stepper}`;
         top = `${trustHTML}<div class="pk-card pk-pad">
           <label class="pk-lab" for="pkKey">Gemini API key</label>
           <div class="pk-field">${ic('key', 20)}<input id="pkKey" data-clarity-mask="true" type="${s.show ? 'text' : 'password'}" value="${esc(s.key)}" placeholder="AIza..." aria-label="Gemini API key" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pk-eye" data-pk="show" aria-pressed="${s.show}" aria-label="${s.show ? 'Key chhupao' : 'Key dikhao'}">${ic(s.show ? 'eyeoff' : 'eye', 20)}<span class="pk-sr">Dikhao</span></button></div>
           <div class="pk-consent"><div class="t">${ic('lock', 18)}Parent ki sahmati</div><p>${esc(PK.CONSENT_TEXT)}</p>
             <label class="pk-chk"><input type="checkbox" data-pk="cons" ${s.consent ? 'checked' : ''}><span>Haan, main parent hoon aur sahmat hoon</span></label></div>
-          <label class="pk-chk sm"><input type="checkbox" data-pk="rem" ${s.remember ? 'checked' : ''}><span>Is device par yaad rakho (keys sirf is phone par rahengi, Orbit ke database mein nahi). Shared phone par tick hata dein.</span></label>
+          <label class="pk-chk sm"><input type="checkbox" data-pk="rem" ${s.remember ? 'checked' : ''}><span>Is device par yaad rakho (keys sirf is phone par rahengi, Jonaki ke database mein nahi). Shared phone par tick hata dein.</span></label>
           <div class="pk-acts"><button class="pk-btn pri" data-pk="go" ${off || (s.consent ? '' : 'disabled')}>${s.busy ? 'Check ho raha hai…' : 'Connect karein'}</button><button class="pk-btn sec" data-pk="test" ${off}>Test key</button></div>
           ${s.consent ? '' : '<p class="pk-hint">Connect karne se pehle parent wala box tick karein.</p>'}${note}
           ${adding ? '<button class="pk-lnk" data-pk="cancel">Rehne dein, nayi key nahi jodni</button>' : ''}</div>

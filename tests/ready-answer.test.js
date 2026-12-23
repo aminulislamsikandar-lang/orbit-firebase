@@ -121,7 +121,7 @@ function fakeDb(seed = {}) {
   const tick = (ms = 30) => new Promise(rr => setTimeout(rr, ms));
   const fetches = []; let listReply = { ids: ['rd-a1'] }, readyReply = { status: 200, body: { answer: 'Ready text **one**' } }, listFails = false;
   const dom = new JSDOM(page, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.eval(read('public/catalog.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));

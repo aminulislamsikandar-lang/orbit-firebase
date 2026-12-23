@@ -6,15 +6,15 @@ const ROOT = path.join(__dirname, '..');
 const VB = require(path.join(ROOT, 'public/vboost.js'));
 let pass = 0, fail = 0;
 function t(name, ok, extra) { if (ok) { pass++; console.log('PASS  ' + name); } else { fail++; console.log('FAIL  ' + name + (extra ? '  -> ' + extra : '')); } }
-const base = 'https://orbittutorial.web.app/';
+const base = 'https://jonakiai.in/';
 const b2 = 'https://orbit-bucket.s3.us-west-004.backblazeb2.com/v/ch1.mp4?X-Amz-Signature=abc';
 
 t('default boost is 3x', VB.gainValue(undefined) === 3 && VB.DEFAULT_GAIN === 3);
 t('custom boost is used but capped at 6x, junk and below 1 go back to 3x', VB.gainValue(2) === 2 && VB.gainValue(50) === 6 && VB.gainValue('x') === 3 && VB.gainValue(0.5) === 3 && VB.gainValue(-1) === 3);
 t('slider level: 1x to 4x, junk or below 1 uses the fallback, above 4 is cut to 4', VB.levelValue(2.5, 3) === 2.5 && VB.levelValue(9, 3) === 4 && VB.levelValue('x', 3) === 3 && VB.levelValue(0.5, 3) === 3 && VB.levelValue(1, 3) === 1 && VB.LEVEL_MAX === 4);
 t('Backblaze link is another site', VB.isCross(b2, base) === true);
-t('own file and blob: are not another site', VB.isCross('/public-videos/a.mp4', base) === false && VB.isCross('blob:https://orbittutorial.web.app/1234', base) === false);
-t('garbage src is not treated as cross-site', VB.isCross('', 'https://orbittutorial.web.app/') === false || VB.isCross('', base) === false);
+t('own file and blob: are not another site', VB.isCross('/public-videos/a.mp4', base) === false && VB.isCross('blob:https://jonakiai.in/1234', base) === false);
+t('garbage src is not treated as cross-site', VB.isCross('', 'https://jonakiai.in/') === false || VB.isCross('', base) === false);
 t('another-site video WITHOUT crossorigin must NOT go through Web Audio (it would play silence)', VB.safeToBoost(b2, null, base) === false && VB.safeToBoost(b2, '', base) === false);
 t('another-site video loaded with crossorigin=anonymous may be boosted', VB.safeToBoost(b2, 'anonymous', base) === true);
 t('same-site video can always be boosted', VB.safeToBoost('/public-videos/a.mp4', null, base) === true);

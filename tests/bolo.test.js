@@ -1,4 +1,4 @@
-// Orbit Bolo: matching of what the child says (bolo-core.js), screen wiring, and privacy rules of the page (bolo.js).
+// Jonaki Bolo: matching of what the child says (bolo-core.js), screen wiring, and privacy rules of the page (bolo.js).
 // Run: node tests/bolo.test.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

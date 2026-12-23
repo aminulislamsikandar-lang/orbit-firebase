@@ -67,7 +67,7 @@ function cloudFor(db, uid) {
 
 async function boot(db, uid, { role } = {}) {
   const dom = new JSDOM(html, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.ORBIT_PAUSED = [];   // these tests walk every screen, so no button is paused here (see tests/paused-buttons.test.js)
       w.eval(read('public/catalog.js'));

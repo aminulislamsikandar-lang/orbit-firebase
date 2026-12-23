@@ -67,7 +67,7 @@ function cloudFor(db, uid) {
 
 async function boot(db, uid, { role } = {}) {
   const dom = new JSDOM(html, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.ORBIT_PAUSED = [];   // these tests walk every screen, so no button is paused here (see tests/paused-buttons.test.js)
       w.eval(read('public/catalog.js'));
@@ -133,7 +133,7 @@ async function boot(db, uid, { role } = {}) {
   t('a wrong code is refused with a message and nothing is locked', /code nahi mila/.test(par.app()) && !db.course.par1);
   par.d.getElementById('kidCode').value = code.toLowerCase(); par.click('[data-act=kidjoin]'); await tick(150);
   t('a right code (any case, with the dash) connects and locks the account to Kid mode', db.parents[code.replace('-', '')].par1 && JSON.stringify(db.course.par1) === '{"kid":true}');
-  t('the parent sees the child by first name, online time, and no menu', /Rahul/.test(par.app()) && /Aaj Orbit khula raha/.test(par.app()) && !par.d.querySelector('[data-act=menu]') && !par.d.querySelector('[data-bl=mode]'));
+  t('the parent sees the child by first name, online time, and no menu', /Rahul/.test(par.app()) && /Aaj Jonaki khula raha/.test(par.app()) && !par.d.querySelector('[data-act=menu]') && !par.d.querySelector('[data-bl=mode]'));
 
   // 5. The child's day reaches the parent.
   kid.w.eval("BOLO.summary()"); await kid.w.KIDLINK._push(); await tick(50);
@@ -149,7 +149,7 @@ async function boot(db, uid, { role } = {}) {
 
   // 6. The parent screen has no limit slider any more: it shows the online time. The mic switch still goes to the child's phone.
   t('the parent screen has no "Roz ki limit" slider', !par.d.querySelector('[data-kl-lim]') && !/Roz ki limit/.test(par.app()));
-  t('the parent screen shows online minutes instead', /min online/.test(par.app()) && /Aaj Orbit khula raha/.test(par.app()));
+  t('the parent screen shows online minutes instead', /min online/.test(par.app()) && /Aaj Jonaki khula raha/.test(par.app()));
   const mic = par.d.querySelector('[data-kl-mic]'); mic.checked = false; mic.dispatchEvent(new par.w.Event('change', { bubbles: true })); await tick(100);
   t('the mic switch is saved too, and the limit that was there stays', db.sets[code.replace('-', '')].mic === false && db.sets[code.replace('-', '')].limit === 10);
   await kid.w.KIDLINK._pull(); await tick(50);
@@ -200,7 +200,7 @@ async function boot(db, uid, { role } = {}) {
   t('the approved mentor now has a WhatsApp report button', !!men.d.querySelector('[data-kl=mwa]'));
   men.click('[data-kl=mwa]');
   const txt = opened ? decodeURIComponent(opened.u.split('?text=')[1] || '') : '';
-  t('the button opens wa.me on the parent\'s number with a ready report (nothing is sent by Orbit)', opened && opened.u.startsWith('https://wa.me/919876543210?text=') && opened.f === 'noopener' && /Rahul/.test(txt) && /Sahi jawab: 3, dobara karne wale: 1/.test(txt) && /Ab tak kul sahi: 9/.test(txt) && /Online time: \d+ min/.test(txt), txt);
+  t('the button opens wa.me on the parent\'s number with a ready report (nothing is sent by Jonaki)', opened && opened.u.startsWith('https://wa.me/919876543210?text=') && opened.f === 'noopener' && /Rahul/.test(txt) && /Sahi jawab: 3, dobara karne wale: 1/.test(txt) && /Ab tak kul sahi: 9/.test(txt) && /Online time: \d+ min/.test(txt), txt);
   par.click('[data-kl=wadel]'); await tick(200);
   men.click('[data-kl=mrefresh]'); await tick(150);
   t('the parent removes the number: the mentor loses the button', !db.wa[kcode] && !men.d.querySelector('[data-kl=mwa]'));
@@ -359,10 +359,10 @@ async function boot(db, uid, { role } = {}) {
   t('a child who is fine has no alert', !men.d.querySelector('.md-flag') && /0Dhyanchahiye/.test(men.d.querySelector(".md-hero").textContent.replace(/\s+/g, "")));
   db.pres[kcode] = { on: false, at: Date.now() - 3 * 86400000, day: today, sec: 0 };
   men.click('[data-kl=mrefresh]'); await tick(200);
-  t('3 days away shows a red alert and counts in the overview', !!men.d.querySelector('.md-flag.r') && /3 din se Orbit par nahi aaya/.test(men.app()) && !!men.d.querySelector('.md-stats .md-warn'));
+  t('3 days away shows a red alert and counts in the overview', !!men.d.querySelector('.md-flag.r') && /3 din se Jonaki par nahi aaya/.test(men.app()) && !!men.d.querySelector('.md-stats .md-warn'));
   db.pres[kcode] = { on: false, at: Date.now() - 30 * 3600000, day: today, sec: 0 };
   men.click('[data-kl=mrefresh]'); await tick(200);
-  t('yesterday shows an amber alert', !!men.d.querySelector('.md-flag.a') && /Kal se Orbit par nahi aaya/.test(men.app()));
+  t('yesterday shows an amber alert', !!men.d.querySelector('.md-flag.a') && /Kal se Jonaki par nahi aaya/.test(men.app()));
   db.pres[kcode] = nowPres;
   const sum0 = db.sums[kcode]; db.sums[kcode] = { day: today, sec: 60, ok: 2, redo: 6, total: 9, at: Date.now() };
   men.click('[data-kl=mrefresh]'); await tick(200);

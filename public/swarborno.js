@@ -1,4 +1,4 @@
-// Orbit Swar-borno: the Assamese vowels (অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ) with the teacher's recording, a picture and a word for each one.
+// Jonaki Swar-borno: the Assamese vowels (অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ) with the teacher's recording, a picture and a word for each one.
 // It is a topic (chip "স্বৰ-বৰ্ণ") on the Bolo page, so Kid mode shows it too: bolo.js calls SWAR.viewHTML() to draw the page, SWAR.mount(root) after drawing and SWAR.leave() when the child goes elsewhere.
 // "Sab sunao" plays the whole recording and the picture changes by itself exactly when each vowel is said; tapping one vowel plays only that one.
 // The recording (public/swar/swar.mp3, 11 vowels with a pause between) is cut by time: LET[i][3] and LET[i][4] are the start and end second of vowel i (found from the pauses of the recording, tests/swarborno.test.js checks them).

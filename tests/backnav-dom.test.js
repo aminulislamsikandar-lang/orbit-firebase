@@ -1,4 +1,4 @@
-// Phone Back button in the real index.html (jsdom): a fresh visit has Orbit's own Home under the first page, so Back never jumps to the browser homepage.
+// Phone Back button in the real index.html (jsdom): a fresh visit has Jonaki's own Home under the first page, so Back never jumps to the browser homepage.
 // On Home, the first Back shows a message and stays; a second Back within 2.5 s lets the browser leave.
 // Needs jsdom (CI installs it). Run: node tests/backnav-dom.test.js
 let JSDOM; try { ({ JSDOM } = require('jsdom')); } catch (e) { console.log('SKIP jsdom is not installed'); process.exit(0); }
@@ -13,7 +13,7 @@ const tick = (ms = 40) => new Promise(r => setTimeout(r, ms));
 
 async function boot(savedNav) {
   const dom = new JSDOM(html, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.eval(read('public/catalog.js'));
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
@@ -33,7 +33,7 @@ const msg = w => [...w.document.querySelectorAll('[role=status]')].map(e => e.te
   let w = await boot(null);
   t('fresh visit: Home is on top of a guard entry', w.history.length === 2 && w.history.state && w.history.state.nav && w.history.state.nav.page === 'home', 'len=' + w.history.length);
   w.history.back(); await tick();
-  t('Back on Home shows the exit message and stays in Orbit', /Back dabao/.test(msg(w)) && page(w) === 'home', msg(w));
+  t('Back on Home shows the exit message and stays in Jonaki', /Back dabao/.test(msg(w)) && page(w) === 'home', msg(w));
   t('after the message Home is the top entry again', w.history.state && w.history.state.nav && w.history.state.nav.page === 'home');
   let backs = 0; const origBack = w.history.back.bind(w.history); w.history.back = () => { backs++; origBack(); };
   w.history.back(); await tick();
@@ -50,7 +50,7 @@ const msg = w => [...w.document.querySelectorAll('[role=status]')].map(e => e.te
   w2.history.back(); await tick();
   t('Back 2 lands on Home', w2.history.state && w2.history.state.nav && w2.history.state.nav.page === 'home');
   w2.history.back(); await tick();
-  t('Back 3 stays in Orbit with the exit message', /Back dabao/.test(msg(w2)) && page(w2) === 'home');
+  t('Back 3 stays in Jonaki with the exit message', /Back dabao/.test(msg(w2)) && page(w2) === 'home');
 
   // 3. Reload keeps the stack that already exists (no second seeding).
   const w3 = await boot(null);

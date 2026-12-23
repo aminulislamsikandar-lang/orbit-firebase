@@ -20,7 +20,7 @@ const quizDocs = ch => ['easy', 'medium', 'hard'].map(l => ({ course: 'c7-maths-
 
 async function open(opts = {}) {
   const dom = new JSDOM(page, {
-    runScripts: 'dangerously', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true,
+    runScripts: 'dangerously', url: 'https://jonakiai.in/', pretendToBeVisual: true,
     beforeParse(w) {
       w.eval(read('public/catalog.js')); w.eval(read('public/chmenu-core.js')); w.eval(read('public/quiz.js')); w.eval(read('public/chmenu.js')); w.eval(read('public/chpractice.js'));
       if (opts.key) w.PARENT_KEY = { has: () => true, headers: () => ({}), setUser() {}, viewHTML: () => '' };

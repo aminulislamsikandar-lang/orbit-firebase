@@ -8,7 +8,7 @@ const src = read('public/weekly.js'), H = read('public/index.html'), RC = read('
 t('wired: Weekly Report view, sidebar item, icon, setUser, script, chapter-open day mark', /VIEW==='report'\)body=window\.WEEKLY/.test(H) && /\['report','Weekly Report'\]/.test(H) && /\n report:ic\(/.test(H) && /WEEKLY\.setUser\(u\)/.test(H) && /src="\/report\.js"/.test(H) && /n\.page==='chapter'&&window\.WEEKLY\)WEEKLY\.mark\(\)/.test(H));
 t('wired: a Recall check marks the day and sends the chapter score to the joined classes; RECALL exposes history()', /g\.WEEKLY\.mark\(\)/.test(RC) && /g\.CLASSROOM\.score\(p\[0\], \+p\[1\], j\.total\)/.test(RC) && /history: \(\) => read\(\)\.slice\(\)/.test(RC));
 t('privacy: the number stays on the device (localStorage only), never sent to a server', !/fetch\(|api\(|CLOUD/.test(src) && /localStorage/.test(src));
-t('privacy: nothing is sent by Orbit, only a wa.me link is opened', /wa\.me\//.test(src) && /g\.open\(url, '_blank', 'noopener'\)/.test(src));
+t('privacy: nothing is sent by Jonaki, only a wa.me link is opened', /wa\.me\//.test(src) && /g\.open\(url, '_blank', 'noopener'\)/.test(src));
 t('no emoji, no Premium word', !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(src) && !/premium/i.test(src));
 
 const g = { localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} }, document: { addEventListener() {} } };
@@ -24,11 +24,11 @@ let r = T.build({ now, name: 'Rina Das', studied: [d(0), d(2), d(9)], hist: [
   { k: 'c7-science|1', t: 40, at: now - 3 * DAY }, { k: 'c7-science|1', t: 82.4, at: now - 1 * DAY },
   { k: 'c7-science|2', t: 30, at: now - 2 * DAY }, { k: 'c7-maths|3', t: 60, at: now - 5 * DAY }, { k: 'c7-science|2', t: 99, at: now - 20 * DAY }], titleOf: title });
 t('report: days = studied days in the last 7 + Recall days, older days ignored', r.daysStudied === 5 && /Padha: 5\/7 din/.test(r.text), r.text);
-t('report: first line has only the first name', /^Orbit: Rina ki hafte ki padhai/.test(r.text) && !/Das/.test(r.text));
+t('report: first line has only the first name', /^Jonaki: Rina ki hafte ki padhai/.test(r.text) && !/Das/.test(r.text));
 t('report: uses the latest score of each chapter this week; old checks are ignored', /Pakka hua: Science Ch 1 Nutrition \(82%\)/.test(r.text) && /Dobara dekhna hai: Science Ch 2 Heat \(30%\)/.test(r.text) && /Theek hai, thoda aur: Maths Ch 3 Fractions \(60%\)/.test(r.text) && r.checks === 4);
 t('report: a weak chapter gets the "padhwa do" advice', /Kamzor chapter ko is hafte ek baar aur padhwa do/.test(r.text));
 r = T.build({ now, name: '', studied: [], hist: [], titleOf: title });
-t('empty week: says no study, first-name fallback', /Padha: 0\/7 din/.test(r.text) && /Is hafte padhai nahi hui/.test(r.text) && /^Orbit: Bachha ki/.test(r.text));
+t('empty week: says no study, first-name fallback', /Padha: 0\/7 din/.test(r.text) && /Is hafte padhai nahi hui/.test(r.text) && /^Jonaki: Bachha ki/.test(r.text));
 r = T.build({ now, name: 'A', studied: [d(0)], hist: [{ k: 'c7-science|1', t: 90, at: now - DAY }], titleOf: title });
 t('good week: no weak line, praise only', !/Dobara dekhna/.test(r.text) && /Shabash! Roz thoda thoda/.test(r.text));
 const many = Array.from({ length: 9 }, (_, i) => ({ k: 'x|' + i, t: 90 - i, at: now - DAY }));
@@ -39,7 +39,7 @@ let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (e) {}
 if (!JSDOM) { console.log('SKIP  jsdom not installed - Weekly Report screen tests not run'); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); }
 const wait = () => new Promise(r => setTimeout(r, 10));
 function boot(hist) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, opened = []; w.open = (u, a, b) => opened.push({ u, a, b });
   w.RECALL = { history: () => hist || [] };
   w.eval('var VIEW="report",USER={uid:"u1",name:"Rina Das"},DATA={courses:[{id:"c7-science",class:7,subject:"Science",chapters:[{no:1,title:"Nutrition"}]}]};function draw(){document.getElementById("app").innerHTML=window.WEEKLY.viewHTML();}');
@@ -50,7 +50,7 @@ function boot(hist) {
 (async () => {
   const hist = [{ k: 'c7-science|1', t: 85, at: Date.now() }];
   let a = boot(hist);
-  t('screen: report preview, consent box and Orbit-sends-nothing note', /Rina ki hafte ki padhai/.test(a.app()) && /Science Ch 1 Nutrition \(85%\)/.test(a.app()) && /Orbit khud kuch nahi bhejta/.test(a.app()) && !!a.d.getElementById('wkOk'));
+  t('screen: report preview, consent box and Jonaki-sends-nothing note', /Rina ki hafte ki padhai/.test(a.app()) && /Science Ch 1 Nutrition \(85%\)/.test(a.app()) && /Jonaki khud kuch nahi bhejta/.test(a.app()) && !!a.d.getElementById('wkOk'));
   a.w.WEEKLY.mark(); a.w.eval('draw()');
   t('screen: opening a chapter counts as a study day (stored as a date only)', /Padha: 1\/7 din/.test(a.app()) && /^\["\d{4}-\d{2}-\d{2}"\]$/.test(a.w.localStorage.getItem('orbit.study.u1')));
   a.click('[data-wk=send]');

@@ -32,7 +32,7 @@
     };
   }
   var SUBS = { lite: "Build a daily study habit", pro: "All chapters, no daily limit", promax: "Complete learning, no limits", ultra: "The most complete way to learn" };
-  var NAMES = { lite: "Orbit Lite", pro: "Orbit Pro", promax: "Orbit Pro Max", ultra: "Orbit Ultra Pro Max" }, SHORT = { pro: "Pro", promax: "Pro Max", ultra: "Ultra Pro Max" };
+  var NAMES = { lite: "Jonaki Lite", pro: "Jonaki Pro", promax: "Jonaki Pro Max", ultra: "Jonaki Ultra Pro Max" }, SHORT = { pro: "Pro", promax: "Pro Max", ultra: "Ultra Pro Max" };
   var ORDER = ["lite", "pro", "promax", "ultra"];
   function rank(t) { var i = ORDER.indexOf(t); return i < 0 ? 0 : i; }
   function money(n) { n = Math.round(Number(n) || 0); try { return n.toLocaleString("en-IN"); } catch (e) { return String(n); } }

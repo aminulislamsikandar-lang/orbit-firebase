@@ -9,7 +9,7 @@ const tick = (ms = 20) => new Promise(r => setTimeout(r, ms));
 
 function boot(opt) {
   opt = opt || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { url: 'https://orbittutorial.web.app/' + (opt.search || ''), runScripts: 'outside-only', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { url: 'https://jonakiai.in/' + (opt.search || ''), runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window, calls = [];
   w.CLOUD = { token: async () => opt.noLogin ? null : 'tok' };
   w.go = v => { w.__went = v; };
@@ -37,7 +37,7 @@ const find = (b, re) => btns(b).find(x => re.test(x.textContent));
   await open(b);
   t('opening the screen applies the stored code once, then clears it', b.calls.filter(c => c.path === '/api/ref/apply').length === 1 && b.calls[0].body.code === 'ABCD2345' && b.w.localStorage.getItem('orbit_ref') === null);
   t('the code, the share buttons and the numbers show', /ABCD2345/.test(txt(b)) && !!find(b, /WhatsApp par bhejo/) && !!find(b, /Link copy/) && /\u20B950/.test(txt(b)) && /\u20B9100/.test(txt(b)) && /3 din baad/.test(txt(b)));
-  t('the WhatsApp share link carries the code and the ?ref= link', (() => { const a = Array.from(b.app.querySelectorAll('a.btn')).find(x => /WhatsApp/.test(x.textContent)); const u = decodeURIComponent(a.getAttribute('href')); return /^https:\/\/wa\.me\/\?text=/.test(a.getAttribute('href')) && u.includes('ABCD2345') && u.includes('https://orbittutorial.web.app/?ref=ABCD2345'); })());
+  t('the WhatsApp share link carries the code and the ?ref= link', (() => { const a = Array.from(b.app.querySelectorAll('a.btn')).find(x => /WhatsApp/.test(x.textContent)); const u = decodeURIComponent(a.getAttribute('href')); return /^https:\/\/wa\.me\/\?text=/.test(a.getAttribute('href')) && u.includes('ABCD2345') && u.includes('https://jonakiai.in/?ref=ABCD2345'); })());
   t('no admin box for a normal student', !/Payout \(sirf admin\)/.test(txt(b)));
   t('"every payment" wording', /har payment par/.test(txt(b)));
   t('the payout button is on and shows the amount (UPI saved, Rs 100 ready)', (() => { const x = find(b, /Paisa maango/); return !!x && !x.disabled && /\u20B9100/.test(x.textContent); })());

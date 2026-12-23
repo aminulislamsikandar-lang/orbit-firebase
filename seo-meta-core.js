@@ -71,7 +71,7 @@ function courseMeta(c, nChapters, answered, total) {
   cands.push(P + mk + ' ' + tail, P0 + mk + ' ' + tail, P0 + mk + ' Questions', P + ' ' + tail);
   const title = pick(cands);
   let desc = P + (isAsMedium(c) && !isAdre(c) ? ' (Assamese medium)' : '') + ': ' + nChapters + ' chapters with ' + total + ' textbook questions' +
-    (answered > 0 ? ', and ready-made solutions for ' + answered + ' of them' : '') + '. Free on Orbit AI Tutor.';
+    (answered > 0 ? ', and ready-made solutions for ' + answered + ' of them' : '') + '. Free on Jonaki AI.';
   return { title, desc: clip(desc, MAX_DESC) };
 }
 

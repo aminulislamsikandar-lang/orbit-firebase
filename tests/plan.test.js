@@ -92,7 +92,7 @@ const P = require('../plan-core.js');
   const PRICES = { pro: { monthly: 199, yearly: 1990 }, promax: { monthly: 499, yearly: 4990 }, ultra: { monthly: 999, yearly: 9990 } };
   const st = { seconds: 1200, chapters: 1, plus: false, tier: 'lite', pay: { enabled: true, rupees: 99, days: 365, prices: PRICES }, email: 'a@b.com', canPay: true };
   const pl = txt(C._t.plansHTML(st));
-  ['Choose the right plan for your child', 'Orbit Lite', 'Orbit Pro', 'Orbit Pro Max', 'Orbit Ultra Pro Max', 'Most popular', 'Rs 0', 'free forever', 'Monthly', 'Yearly', 'Save 17%',
+  ['Choose the right plan for your child', 'Jonaki Lite', 'Jonaki Pro', 'Jonaki Pro Max', 'Jonaki Ultra Pro Max', 'Most popular', 'Rs 0', 'free forever', 'Monthly', 'Yearly', 'Save 17%',
     'Rs 199', 'Rs 499', 'Rs 999', 'per month', 'Rs 166', 'Rs 416', 'Rs 833', 'billed annually: Rs 1,990', 'billed annually: Rs 4,990', 'billed annually: Rs 9,990',
     'First chapter of every course', '20 minutes of study per day', 'Bolo: letters, tables and poems, fully free', 'Add 1 AI key of your own (BYOAK)',
     'Everything in Lite', 'All chapters', 'No daily time limit', 'Add up to 3 AI keys of your own (BYOAK)', 'Mentor',

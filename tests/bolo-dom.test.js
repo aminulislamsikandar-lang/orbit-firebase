@@ -1,4 +1,4 @@
-// Orbit Bolo in a fake browser (jsdom): real clicks, a fake speech recogniser, daily limit, PIN, mic off. Skipped when jsdom is not installed.
+// Jonaki Bolo in a fake browser (jsdom): real clicks, a fake speech recogniser, daily limit, PIN, mic off. Skipped when jsdom is not installed.
 // Run: node tests/bolo-dom.test.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -10,7 +10,7 @@ const rd = f => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
 
 function boot(opts) {
   opts = opts || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
   const w = dom.window;
   w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){document.getElementById("app").innerHTML=BOLO.viewHTML()}');
   const heard = { next: ['a for apple'], started: 0, aborted: 0 }, spoken = [];

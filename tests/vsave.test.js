@@ -1,4 +1,4 @@
-/* Tests for public/vsave.js ("Save in Orbit" arrow under the recorded lesson videos).
+/* Tests for public/vsave.js ("Save in Jonaki" arrow under the recorded lesson videos).
  * Run: node tests/vsave.test.js
  */
 const fs = require('fs'), path = require('path');
@@ -43,10 +43,10 @@ else (async () => {
     return { open() { const r = {}; setTimeout(() => { r.result = { createObjectStore() {}, transaction() { const tx = {}; tx.objectStore = () => store(tx); return tx; } }; r.onupgradeneeded && r.onupgradeneeded(); r.onsuccess && r.onsuccess(); }, 0); return r; }, data };
   }
   function page(fetchImpl, over) {
-    const d = new JSDOM('<!doctype html><body></body>', { url: 'https://orbittutorial.web.app/', runScripts: 'outside-only', pretendToBeVisual: true });
+    const d = new JSDOM('<!doctype html><body></body>', { url: 'https://jonakiai.in/', runScripts: 'outside-only', pretendToBeVisual: true });
     const w = d.window, idb = fakeIDB();
     w.indexedDB = idb; w.fetch = fetchImpl; w.confirm = () => true;
-    w.URL.createObjectURL = () => 'blob:https://orbittutorial.web.app/fake-' + Math.random().toString(16).slice(2); w.URL.revokeObjectURL = () => {};
+    w.URL.createObjectURL = () => 'blob:https://jonakiai.in/fake-' + Math.random().toString(16).slice(2); w.URL.revokeObjectURL = () => {};
     w.orbitVideoUrl = async () => 'https://b2.example/v.mp4?sig=1';
     Object.assign(w, over || {});
     w.eval(SRC);
@@ -104,7 +104,7 @@ else (async () => {
   {  // opt-out and no IndexedDB
     const { w } = page(server(1000)); const v = video(w, 'o1'); v.setAttribute('data-vs-off', ''); const b = w.document.createElement('button');
     t('data-vs-off: no button is bound', w.VSave.bind(v, b) === false);
-    const d = new JSDOM('<!doctype html><body></body>', { url: 'https://orbittutorial.web.app/', runScripts: 'outside-only' }).window; d.eval(SRC);
+    const d = new JSDOM('<!doctype html><body></body>', { url: 'https://jonakiai.in/', runScripts: 'outside-only' }).window; d.eval(SRC);
     const v2 = d.document.createElement('video'); v2.setAttribute('data-vo', 'n1');
     t('no IndexedDB: bind returns false and nothing breaks', d.VSave.bind(v2, d.document.createElement('button')) === false);
   }

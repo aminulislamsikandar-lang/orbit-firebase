@@ -1,4 +1,4 @@
-// Class 3 Computer, English medium (Adarsha Jatiya Bidiyaloy). Chapters 1-6 from the "Class 3 Computer - Orbit Tutorial Notes" (textbook pages 5-65).
+// Class 3 Computer, English medium (Adarsha Jatiya Bidiyaloy). Chapters 1-6 from the "Class 3 Computer - Jonaki AI Notes" (textbook pages 5-65).
 // Question ids start with k3c<chapter>- so they never clash with other courses. `context` is hidden from students and only sent to the AI; notes are in our own words.
 // The notes had the exercise ANSWERS but not every question's wording. Only questions whose full text is known are listed here:
 // True/False statements, MCQ options, "Guess who I am" riddles and the picture questions (identify the tools, Ms Word window parts) are left out until the book photos are supplied; their answer keys stay in `context`.

@@ -53,7 +53,7 @@ let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (x) { /* ignore 
 if (!JSDOM) { console.log('SKIP  jsdom not installed - busy DOM tests not run'); console.log(n + ' passed, 0 failed'); process.exit(0); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function boot(fetchImpl, extra) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window; w.ORBIT_API = 'https://api.example.org'; w.fetch = fetchImpl;
   if (extra) extra(w);
   w.eval(src);
@@ -104,7 +104,7 @@ function boot(fetchImpl, extra) {
   w.fetch('https://firestore.googleapis.com/x'); w.fetch('https://fonts.gstatic.com/a'); w.fetch('https://api.example.org/api/ping'); w.fetch('/api/ping');
   w.fetch('/api/answer', { headers: { 'X-No-Busy': '1' } });
   ok(seen === 5 && w.BUSY._count() === 0, 'other sites, ping, analytics-style calls and X-No-Busy are not tracked');
-  const t = w.fetch('https://api.example.org/api/answer'); ok(w.BUSY._count() === 1, 'the Orbit API server is tracked'); await t;
+  const t = w.fetch('https://api.example.org/api/answer'); ok(w.BUSY._count() === 1, 'the Jonaki API server is tracked'); await t;
 
   // cloud calls
   w = boot(async () => ({ ok: true }), win => { win.CLOUD = { course: { get: () => new Promise(r => { win.__rel = r; }), set: async () => 1 }, token: () => new Promise(r => { win.__tk = r; }), newId: () => 'abc', login: () => new Promise(() => {}) }; });

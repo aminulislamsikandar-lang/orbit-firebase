@@ -1,4 +1,4 @@
-# Orbit AI Tutor (Firebase version)
+# Jonaki AI (Firebase version)
 
 - Website (`public/`) -> Firebase Hosting (free Spark plan)
 - Google login -> Firebase Authentication
@@ -59,7 +59,7 @@ A chapter can have `lesson` (paragraphs; for Class 8 English they are read from 
 
 ## Faculty and Developer pages (admin panel)
 - Menu → Faculty / Developer show the people. Photos are stored (auto-resized, ~30-50 KB) in the Firestore collection `people`, so no Firebase Storage is needed.
-- Admin panel: on the Faculty or Developer page, click the small "Orbit v1.0" button at the bottom, then type the PIN (nothing appears on screen). The panel opens with Add, Edit, Delete.
+- Admin panel: on the Faculty or Developer page, click the small "Jonaki v1.0" button at the bottom, then type the PIN (nothing appears on screen). The panel opens with Add, Edit, Delete.
 - The PIN only opens the panel. Saving works only for the admin Google account written in `firestore.rules` (replace `ADMIN_EMAIL_HERE`), then run `firebase deploy --only firestore:rules,hosting`.
 
 ## Class 6 Hindi (Nashib Ali Academy, English medium)

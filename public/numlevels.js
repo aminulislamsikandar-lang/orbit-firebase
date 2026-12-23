@@ -1,4 +1,4 @@
-// Orbit 123 Levels: numbers learnt level by level (easy to hard), built exactly like ABC Levels. A child plays a level of 10 questions, gets a score and stars,
+// Jonaki 123 Levels: numbers learnt level by level (easy to hard), built exactly like ABC Levels. A child plays a level of 10 questions, gets a score and stars,
 // and the next level opens only after the pass mark of the level before it.
 // It lives inside the Bolo page as the "123 Levels" topic: bolo.js calls NUMLV.viewHTML() to draw it, NUMLV.mount(root) after the page is drawn, NUMLV.leave() when the child goes elsewhere.
 // Shared rules, voice (same as ABC) and style are in numcore.js. Best scores are kept on the phone (localStorage), like ABC Levels.

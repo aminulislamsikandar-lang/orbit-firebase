@@ -1,5 +1,5 @@
-// Orbit "Busy" indicator: the student must always be able to tell "loading" from "hung".
-// While anything is waiting on the network (any fetch to Orbit's own server, any cloud call) this shows
+// Jonaki "Busy" indicator: the student must always be able to tell "loading" from "hung".
+// While anything is waiting on the network (any fetch to Jonaki's own server, any cloud call) this shows
 //   1. a thin moving bar at the top of the screen, and
 //   2. a small pill at the bottom: what is loading + a seconds counter that keeps ticking (a ticking counter proves the app is alive).
 // After 8 s the pill says the server may be waking up; after 30 s it tells the student to check the internet or refresh.
@@ -8,7 +8,7 @@
 //   BUSY.begin(label) -> end()      manual start/stop for anything else
 //   BUSY.track(promise, label)      shows the loader until the promise settles
 //   BUSY.wrapCloud()                wraps every promise-returning window.CLOUD method (called once from index.html)
-//   BUSY.endBoot()                  the first-start "Orbit khul raha hai" entry ends when login state is known (this also removes the start screen, #splash in index.html)
+//   BUSY.endBoot()                  the first-start "Jonaki khul raha hai" entry ends when login state is known (this also removes the start screen, #splash in index.html)
 (function (g) {
   'use strict';
   const doc = g.document;
@@ -17,7 +17,7 @@
   const N = (hing, en) => ({ hing, en });
   const TX = {
     load: N('Load ho raha hai', 'Loading'),
-    boot: N('Orbit khul raha hai', 'Orbit is starting'),
+    boot: N('Jonaki khul raha hai', 'Jonaki is starting'),
     answer: N('Answer ban raha hai', 'Making the answer'),
     aians: N('Answer ban raha hai', 'Making the answer'),   // the AI answer under a question: counted, but never drawn here (the card shows its own star loader + seconds)
     tr: N('Anuvaad ho raha hai', 'Translating'),
@@ -100,7 +100,7 @@
   }
   const track = (p, key) => { const done = begin(key); if (p && typeof p.then === 'function') p.then(done, done); else done(); return p; };
 
-  // ---- every fetch to Orbit's own server ----
+  // ---- every fetch to Jonaki's own server ----
   function wantFetch(input, init) {
     try {
       const raw = typeof input === 'string' ? input : (input && input.url) || '';

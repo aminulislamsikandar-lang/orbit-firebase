@@ -1,11 +1,11 @@
-// pay.js - Razorpay Checkout for Orbit. window.OrbitPay.checkout({ plan }) shows the price box (list price, a place for the secret coupon code) and then opens the payment window;
+// pay.js - Razorpay Checkout for Jonaki. window.OrbitPay.checkout({ plan }) shows the price box (list price, a place for the secret coupon code) and then opens the payment window;
 // OrbitPay.start({ plan, tier, period, coupon }) opens the payment window at once. plan is 'classes' (default) or 'kid' (two separate plans); for classes, tier is 'pro' (default), 'promax' or 'ultra' and period is 'monthly' (default) or 'yearly'. On success the server unlocks the plan
 // and this file fires the "orbit-paid" event (index.html clears the old "subscription chahiye" messages).
 // The Key Secret is never here: the server makes the order (/api/pay/order) and checks the payment (/api/pay/verify).
 (function (g) {
   'use strict';
   var PEND = 'orbit_pay_pending', busy = false;
-  var TIER_NAME = { pro: 'Orbit Pro', promax: 'Orbit Pro Max', ultra: 'Orbit Ultra Pro Max' };
+  var TIER_NAME = { pro: 'Jonaki Pro', promax: 'Jonaki Pro Max', ultra: 'Jonaki Ultra Pro Max' };
   var tierOf = function (o) { return o && TIER_NAME[o.tier] ? o.tier : 'pro'; }, periodOf = function (o) { return o && o.period === 'yearly' ? 'yearly' : 'monthly'; };
 
   function store(k, v) { try { if (v == null) g.localStorage.removeItem(k); else g.localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
@@ -72,7 +72,7 @@
       var u = (g.orbitUser && g.orbitUser()) || {};
       var rz = new g.Razorpay({
         key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId,
-        name: 'Orbit', description: (o.plan === 'kid' ? 'Kid plan (' : (TIER_NAME[o.tier] || 'Orbit Pro') + ' (') + o.days + ' din)',
+        name: 'Jonaki', description: (o.plan === 'kid' ? 'Kid plan (' : (TIER_NAME[o.tier] || 'Jonaki Pro') + ' (') + o.days + ' din)',
         prefill: { name: u.displayName || u.name || '', email: u.email || '' },
         theme: { color: '#111111' },
         handler: function (resp) {
@@ -128,7 +128,7 @@
       var pay = el('button', 'Pay karo', 'width:100%;padding:12px;border-radius:12px;border:0;background:#111;color:#fff;font-size:16px;font-weight:600;cursor:pointer', { type: 'button' });
       var close = el('button', 'Band karo', 'width:100%;margin-top:8px;padding:10px;border-radius:12px;border:0;background:transparent;color:#555;font-size:14px;cursor:pointer', { type: 'button' });
       row.appendChild(inp); row.appendChild(apply);
-      if (plan === 'classes' && !((tier === 'pro' || tier === 'promax') && period === 'monthly')) row.style.display = 'none';   // the coupon is for Kid, Orbit Pro and Pro Max monthly only
+      if (plan === 'classes' && !((tier === 'pro' || tier === 'promax') && period === 'monthly')) row.style.display = 'none';   // the coupon is for Kid, Jonaki Pro and Pro Max monthly only
       [title, price, sub, row, msg, pay, close].forEach(function (x) { card.appendChild(x); }); back.appendChild(card); document.body.appendChild(back);
       function done(v) { try { document.removeEventListener('keydown', onKey); } catch (e) { /* ignore */ } if (back.parentNode) back.parentNode.removeChild(back); boxOpen = false; resolve(v); }
       function onKey(e) { if (e.key === 'Escape') done(false); }

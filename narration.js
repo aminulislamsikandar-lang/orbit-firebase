@@ -1,5 +1,5 @@
 'use strict';
-/* narration.js - generate-once narration for Orbit lessons.
+/* narration.js - generate-once narration for Jonaki lessons.
  *
  * Flow per segment: hash(text, language, voice, speed) -> object key -> already in B2? reuse : Sonex -> upload -> verify size.
  * The hash is part of the key (audio/generated/<folder>/<lesson>/<lang>/step-01-<hash12>.mp3), so

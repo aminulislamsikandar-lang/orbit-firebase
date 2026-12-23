@@ -35,11 +35,11 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   const logs = []; let t0 = 0;
   const report = SEC.cspReport({ log: m => logs.push(m), maxPerMinute: 3, now: () => t0 });
   const post = body => { const out = { status: 0, ended: false }; report({ body }, { status(s) { out.status = s; return this; }, end() { out.ended = true; } }); return out; };
-  let o = post({ 'csp-report': { 'violated-directive': 'script-src', 'effective-directive': 'script-src-elem', 'blocked-uri': 'https://evil.test/x.js?token=SECRET#frag', 'document-uri': 'https://orbittutorial.web.app/?parent-setup=1' } });
+  let o = post({ 'csp-report': { 'violated-directive': 'script-src', 'effective-directive': 'script-src-elem', 'blocked-uri': 'https://evil.test/x.js?token=SECRET#frag', 'document-uri': 'https://jonakiai.in/?parent-setup=1' } });
   t('report (old format): 204 and one short log line', o.status === 204 && o.ended && logs.length === 1 && /script-src-elem/.test(logs[0]) && /evil\.test\/x\.js/.test(logs[0]));
   t('log line has no query string or fragment (no tokens in logs)', !/SECRET|parent-setup|frag|\?/.test(logs[0]));
   logs.length = 0; t0 = 70000;
-  post([{ type: 'csp-violation', body: { effectiveDirective: 'connect-src', blockedURL: 'https://x.test/a', documentURL: 'https://orbittutorial.web.app/' } }]);
+  post([{ type: 'csp-violation', body: { effectiveDirective: 'connect-src', blockedURL: 'https://x.test/a', documentURL: 'https://jonakiai.in/' } }]);
   t('report (new Reporting API format) is understood', logs.length === 1 && /connect-src/.test(logs[0]));
   logs.length = 0; t0 = 140000;
   post({ 'csp-report': { 'blocked-uri': 'a\nCSP violation: FAKE LINE\r\nb', 'effective-directive': 'img-src' } });
@@ -71,11 +71,11 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   t('CSP closes the usual holes: no plugins, fixed <base>, same-site forms and framing', /object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp) && /form-action 'self'/.test(csp) && /frame-ancestors 'self'/.test(csp) && /default-src 'self'/.test(csp));
   t('CSP never allows a wildcard for scripts or "data:" scripts', !/script-src[^;]*(\s\*|\sdata:|https:(\s|;|$))/.test(csp));
   const api = new URL(read('public/config.js').match(/ORBIT_API\s*=\s*"([^"]+)"/)[1]).origin, authDomain = read('public/firebase-config.js').match(/authDomain:\s*"([^"]+)"/)[1];
-  t('CSP connect-src allows our API and the Firebase login domain (and report-uri points at our API)', dir('connect-src').includes(api) && (dir('connect-src').includes(authDomain) || (authDomain === 'orbittutorial.web.app' && dir('connect-src').includes("'self'"))) && dir('connect-src').includes('googleapis.com') && new RegExp('report-uri ' + api.replace(/\./g, '\\.') + '/csp-report').test(csp));
+  t('CSP connect-src allows our API and the Firebase login domain (and report-uri points at our API)', dir('connect-src').includes(api) && (dir('connect-src').includes(authDomain) || (authDomain === 'jonakiai.in' && dir('connect-src').includes("'self'"))) && dir('connect-src').includes('googleapis.com') && new RegExp('report-uri ' + api.replace(/\./g, '\\.') + '/csp-report').test(csp));
   t('CSP: Firebase SDK, analytics and Clarity scripts are allowed from their own hosts only', ['www.gstatic.com', 'www.googletagmanager.com', 'www.clarity.ms'].every(h => dir('script-src').includes(h)));
   t('CSP: fonts, images, videos and frames match what the app really loads', dir('style-src').includes('fonts.googleapis.com') && dir('font-src').includes('fonts.gstatic.com') && dir('img-src').includes('upload.wikimedia.org') && dir('img-src').includes('images.pexels.com') && dir('media-src').includes('backblazeb2.com') && dir('frame-src').includes('youtube-nocookie.com'));
   // ratchet: a new third-party host in the client must be added to the policy (or listed here as navigation-only)
-  const NAV_ONLY = new Set(['aistudio.google.com', 'wa.me', 'www.youtube.com', 'orbittutorial.web.app', 'www.instagram.com', 'schema.org']);   // schema.org: JSON-LD namespace, never fetched
+  const NAV_ONLY = new Set(['aistudio.google.com', 'wa.me', 'www.youtube.com', 'jonakiai.in', 'www.instagram.com', 'schema.org']);   // schema.org: JSON-LD namespace, never fetched
   // Pinned third-party libraries, kept byte-for-byte (license banner included). Not our code, so they are left out of the host and innerHTML scans below, but the SHA-256 is pinned here:
   // any change to the file fails this test until a person re-checks it. html2canvas 1.4.1 (MIT) only runs on our own same-origin Solution page, loaded when the scissor is used.
   const VENDORED = { 'public/html2canvas.min.js': 'e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb' };

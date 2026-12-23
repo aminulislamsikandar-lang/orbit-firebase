@@ -25,11 +25,11 @@ function make({ db, Timestamp, env, fetchFn, now }) {
   // The price for this student and plan: the list price, or the coupon price. Decided on the server only (the browser never sends an amount).
   // - A student who used the coupon before keeps the coupon price while he renews without a gap (kind "lock").
   // - A typed code that matches the secret gives the coupon price (kind "code"); a person who is not yet one of the coupon people needs a free slot, held for him for an hour when `reserve` is true.
-  // The coupon belongs to Kid and to Orbit Pro (monthly): it never lowers the price of the yearly plans, Pro Max or Ultra Pro Max.
+  // The coupon belongs to Kid and to Jonaki Pro (monthly): it never lowers the price of the yearly plans, Pro Max or Ultra Pro Max.
   async function priceFor(cfg, uid, plan, codeIn, reserve, tier, period) {
     const pl = plan === 'kid' ? { amountPaise: cfg.kidAmountPaise, days: cfg.days } : P.classPlan(cfg, tier, period), list = pl.amountPaise, days = pl.days;
     const couponOk = plan === 'kid' || (tier === 'pro' && period === 'monthly') || (tier === 'promax' && period === 'monthly' && cfg.couponPromaxPaise > 0), note = NOTE[plan], t = clock(), typed = CP.normCode(codeIn);
-    const ck = ckeyOf(plan === 'kid' ? 'kid' : 'videos', tier);   // the coupon record of Orbit Pro and of Pro Max are separate (each keeps its own renewal price)
+    const ck = ckeyOf(plan === 'kid' ? 'kid' : 'videos', tier);   // the coupon record of Jonaki Pro and of Pro Max are separate (each keeps its own renewal price)
     return db.runTransaction(async tx => {
       const cu = await tx.get(db.collection('couponUsers').doc(uid)), sub = await tx.get(db.collection('subscriptions').doc(uid));
       const cud = cu.exists ? (cu.data() || {}) : null, until = sub.exists ? toMs((sub.data() || {})[FIELD[note]]) : 0;
@@ -44,7 +44,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
         return { days, list, amount: list, cid: '', kind: 'list' };
       }
       const bad = reply(400, { code: 'bad_coupon', error: 'Ye coupon code sahi nahi hai.' });
-      if (!couponOk) return { err: reply(400, { code: 'coupon_not_here', error: 'Ye coupon sirf Orbit Pro aur Pro Max (monthly) par chalta hai.' }) };
+      if (!couponOk) return { err: reply(400, { code: 'coupon_not_here', error: 'Ye coupon sirf Jonaki Pro aur Pro Max (monthly) par chalta hai.' }) };
       if (!cfg.couponCode || !CP.codeOk(typed, cfg.couponCode)) return { err: bad };
       const cid = CP.idOf(cfg.couponCode), amount = Math.min(list, tier === 'promax' ? cfg.couponPromaxPaise : cfg.couponPaise);
       if (cud && cud.cid === cid) {   // already one of the coupon people
@@ -144,7 +144,7 @@ function make({ db, Timestamp, env, fetchFn, now }) {
     if (!cfg.enabled || !db) return reply(503, { code: 'pay_off', error: 'Payment abhi set nahi hai. Thodi der baad try karo.' });
     const oid = b.razorpay_order_id, pid = b.razorpay_payment_id, sig = b.razorpay_signature;
     if (!P.ORDER_RE.test(String(oid || '')) || !P.PAYMENT_RE.test(String(pid || '')) || !P.SIG_RE.test(String(sig || ''))) return reply(400, { code: 'bad_request', error: 'Payment ki details galat hain.' });
-    if (!P.signatureOk(oid, pid, sig, cfg.keySecret)) return reply(400, { code: 'bad_signature', error: 'Payment check fail hua. Agar paisa kata hai to Orbit ko contact karo.' });
+    if (!P.signatureOk(oid, pid, sig, cfg.keySecret)) return reply(400, { code: 'bad_signature', error: 'Payment check fail hua. Agar paisa kata hai to Jonaki ko contact karo.' });
 
     // The order itself must be ours (made by this server for this student) and fully paid.
     const L = await lookup(cfg, oid), o = L.o;

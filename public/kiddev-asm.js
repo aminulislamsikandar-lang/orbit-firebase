@@ -11,7 +11,7 @@
     'সাথে বলো': 'লগত কোৱা', 'স্বৰ সাথে বলো': 'স্বৰৰ লগত কোৱা', 'A–Z সাথে বলো': 'A–Z ৰ লগত কোৱা', 'ছবিৰে সাথে বলো': 'ছবিৰ লগত কোৱা',
     // ---- the chips (tile names)
     'A se Z': 'A ৰ পৰা Z', 'Table': 'নামতা', 'Poem': 'কবিতা', 'ABC Games': 'ABC খেল', 'ABC Levels': 'ABC স্তৰ', '123 Games': '123 খেল', '123 Levels': '123 স্তৰ',
-    '123 Ginti': '123 গণনা', 'Suno Game': 'শুনা খেল', 'Jahaz': 'জাহাজ', 'Orbit Jahaz': 'অৰবিট জাহাজ', 'Bolo': 'কোৱা',
+    '123 Ginti': '123 গণনা', 'Suno Game': 'শুনা খেল', 'Jahaz': 'জাহাজ', 'Jonaki Jahaz': 'জোনাকী জাহাজ', 'Bolo': 'কোৱা',
     'Kya bolna hai': 'কি ক\'ব লাগে', 'Kiska table?': 'কাৰ নামতা?', 'Kaun si poem?': 'কোনটো কবিতা?', 'Kaun si poem': 'কোনটো কবিতা',
     'A se Z saath me bolo · English letters': 'A ৰ পৰা Z ৰ লগত কোৱা · ইংৰাজী আখৰ', 'ক – কল (kal · banana)': 'ক – কল (কল · কলগছৰ ফল)',
     // ---- speaking screens
@@ -44,8 +44,8 @@
     'Recording nahi chali.': 'ৰেকৰ্ডিং নচলিল।', 'Marks save ho gaye.': 'নম্বৰ save হ\'ল।', 'Save nahi hua. Dobara try karo.': 'Save নহ\'ল। আকৌ চেষ্টা কৰা।',
     // ---- Parent ke liye
     'Parent ke liye': 'অভিভাৱকৰ বাবে',
-    'Orbit awaaz record ya save nahi karta, na bheje hua text. Sirf "sahi / dobara" ke nishaan, time aur ye settings is phone par rehti hain. Chrome mein sunne ka kaam browser ki voice service karti hai, isliye internet chahiye.':
-      'Orbit-এ মাত ৰেকৰ্ড বা save নকৰে, আৰু কোৱা কথাৰ লিখাও নৰখে। কেৱল "শুদ্ধ / আকৌ"ৰ চিন, সময় আৰু এই setting-বোৰ এই ফোনতে থাকে। Chrome-ত শুনাৰ কাম ব্ৰাউজাৰৰ voice service-এ কৰে, সেয়েহে ইণ্টাৰনেট লাগে।',
+    'Jonaki awaaz record ya save nahi karta, na bheje hua text. Sirf "sahi / dobara" ke nishaan, time aur ye settings is phone par rehti hain. Chrome mein sunne ka kaam browser ki voice service karti hai, isliye internet chahiye.':
+      'Jonaki-এ মাত ৰেকৰ্ড বা save নকৰে, আৰু কোৱা কথাৰ লিখাও নৰখে। কেৱল "শুদ্ধ / আকৌ"ৰ চিন, সময় আৰু এই setting-বোৰ এই ফোনতে থাকে। Chrome-ত শুনাৰ কাম ব্ৰাউজাৰৰ voice service-এ কৰে, সেয়েহে ইণ্টাৰনেট লাগে।',
     'Aaj Bolo chala': 'আজি Bolo চলিছে', 'Roz ki limit': 'দৈনিক সীমা', 'Mic allow hai (parent ki ijazat)': 'মাইক অনুমতি আছে (অভিভাৱকৰ অনুমতি)',
     'Saath me bolo: awaaz kitni tez chahiye': 'লগত কোৱা: মাত কিমান জোৰ লাগে', 'Aaj boli gayi cheezein': 'আজি কোৱা বস্তুবোৰ', 'Sahi': 'শুদ্ধ', 'Dobara karni hain': 'আকৌ কৰিব লাগে',
     'Ab tak sahi (sab mode)': 'এতিয়ালৈকে শুদ্ধ (সকলো)', 'Parent PIN (optional): bachha limit na badal sake': 'অভিভাৱকৰ PIN (ইচ্ছাধীন): শিশুৱে সীমা সলনি কৰিব নোৱাৰিবলৈ',

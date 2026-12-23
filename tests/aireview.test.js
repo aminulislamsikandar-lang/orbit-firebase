@@ -10,7 +10,7 @@ const TEXT = 'Rupam planted a seed and watered it every day until a small green 
 
 function boot(o) {
   o = o || {};
-  const w = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/' }).window;
+  const w = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/' }).window;
   const db = { docs: Object.assign({}, o.docs || {}), sets: [], dels: [], alerts: [], draws: 0 };
   w.alert = m => db.alerts.push(m); w.draw = () => { db.draws++; };
   w.QVideo = { active: () => !!o.admin };

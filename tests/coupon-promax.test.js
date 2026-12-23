@@ -1,4 +1,4 @@
-// Orbit Pro Max and the secret coupon (COUPON_PROMAX_RUPEES): its own price, its own renewal lock, and a refund frees only its own record.
+// Jonaki Pro Max and the secret coupon (COUPON_PROMAX_RUPEES): its own price, its own renewal lock, and a refund frees only its own record.
 // Run: node tests/coupon-promax.test.js
 const path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');

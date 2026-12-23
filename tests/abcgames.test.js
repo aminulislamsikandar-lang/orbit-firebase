@@ -46,7 +46,7 @@ let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (e) {}
 if (!JSDOM) { console.log('SKIP  jsdom not installed - ABC Games DOM tests not run'); console.log(n + ' passed, 0 failed'); process.exit(0); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function boot(auto) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, spoken = [], pend = [];
   w.setTimeout = (fn, ms) => { const t = setTimeout(fn, ms >= 3000 ? 60000 : 0);   // short delays run at once; the 3.2 s celebration and 8 s voice safety timers stay pending
     t.unref && t.unref(); return t; };
@@ -130,7 +130,7 @@ const chip = (b, label) => b.q('.chip').find(c => c.textContent === label);
   ok(b.app.textContent.includes('Score 1 / 10'), 'moved on after the voice finished; score is 1');
 
   // a phone with no speech support still plays
-  const dom2 = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom2 = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w2 = dom2.window; w2.setTimeout = (fn) => { const t = setTimeout(fn, 0); t.unref && t.unref(); return t; }; w2.clearTimeout = clearTimeout; w2.orbitLang = () => 'hing'; w2.eval(src);
   const ap = w2.document.getElementById('app'); ap.innerHTML = w2.ABC.viewHTML(); w2.ABC.mount(ap);
   ok(ap.textContent.includes('ABC Seekho aur Quiz'), 'Hinglish labels follow the app language');

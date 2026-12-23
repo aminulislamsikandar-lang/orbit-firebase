@@ -1,6 +1,6 @@
 # Padhai ka time: father ke phone par alert (setup)
 
-Kya karta hai: bachha mother ke phone par padhta hai. Agar padhai ke time ke 10 minute baad bhi bachha Orbit mein shuru nahi karta, to father ke phone par ek notification jata hai.
+Kya karta hai: bachha mother ke phone par padhta hai. Agar padhai ke time ke 10 minute baad bhi bachha Jonaki mein shuru nahi karta, to father ke phone par ek notification jata hai.
 Padhai poori hone par ek "poori hui" notification. Din mein zyada se zyada 2. Father apne phone se time bhi badal sakte hain.
 
 ## Ek baar ka setup (Render)
@@ -22,7 +22,7 @@ Padhai poori hone par ek "poori hui" notification. Din mein zyada se zyada 2. Fa
 
 ## Chalane ke tareeke (test)
 
-1. Bachhe ke phone par Orbit mein Google se log in > Padhai ka time > Parent ke liye: naam, time lagao, Save karo.
+1. Bachhe ke phone par Jonaki mein Google se log in > Padhai ka time > Parent ke liye: naam, time lagao, Save karo.
 2. Wahin "Parent ko jodo" dabao: 6 akshar ka code aayega (15 minute, ek baar).
 3. Father ke phone par log in > Padhai ka time > "Main parent hoon": code daalo > Jodo.
 4. Wahin "Is phone par notification chalu karo" > allow.
@@ -31,7 +31,7 @@ Padhai poori hone par ek "poori hui" notification. Din mein zyada se zyada 2. Fa
 ## Jaan lena zaroori
 
 - Notification pakka nahi hota: phone ka battery saver, Do Not Disturb ya band internet use rok sakta hai. Bachha phone par offline ho to "shuru nahi hua" ka galat alert ja sakta hai (message mein ye likha hai).
-- iPhone par notification tabhi aata hai jab Orbit Home Screen par jodi ho (iOS 16.4 ya naya).
+- iPhone par notification tabhi aata hai jab Jonaki Home Screen par jodi ho (iOS 16.4 ya naya).
 - Alert sirf time ke 10 minute baad se 3 ghante tak ke liye hai. Server late jage to raat ko purana alert nahi jata.
 - Server 500 se zyada chalu plans ek baar mein nahi dekhta (aage badhane par badalna padega).
 - Asli phone call nahi jati (paid service chahiye). Notification dekhkar father khud ghar call kar sakte hain.

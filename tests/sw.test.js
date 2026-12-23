@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const src = fs.readFileSync(path.join(__dirname, '..', 'public', 'sw.js'), 'utf8');
 const handlers = {};
-const self_ = { addEventListener: (t, f) => { handlers[t] = f; }, location: { origin: 'https://orbittutorial.web.app' }, skipWaiting() {}, clients: { claim() {} } };
+const self_ = { addEventListener: (t, f) => { handlers[t] = f; }, location: { origin: 'https://jonakiai.in' }, skipWaiting() {}, clients: { claim() {} } };
 const fakeCache = { match: async () => null, put() {}, add: async () => {} };
 const fakeCaches = { open: async () => fakeCache, keys: async () => [], delete: async () => true };
 new Function('self', 'location', 'caches', 'fetch', 'URL', src)(self_, self_.location, fakeCaches, async () => ({ ok: true, clone() { return this; } }), URL);
@@ -11,7 +11,7 @@ function route(url, mode) {
   handlers.fetch({ request: { method: 'GET', url, mode: mode || 'no-cors' }, respondWith() { hit = true; } });
   return hit;
 }
-const O = 'https://orbittutorial.web.app';
+const O = 'https://jonakiai.in';
 assert(route(O + '/', 'navigate'), 'home page is served offline');
 assert(route(O + '/questions.json'), 'questions.json is kept');
 assert(route(O + '/recall.js'), 'scripts are kept');

@@ -1,4 +1,4 @@
-// The "Jahaz" (Orbit Jahaz plane game) topic chip in a fake browser (jsdom): it is a tile like the others, the game is only inside the Bolo page (a full-screen srcdoc iframe made from
+// The "Jahaz" (Jonaki Jahaz plane game) topic chip in a fake browser (jsdom): it is a tile like the others, the game is only inside the Bolo page (a full-screen srcdoc iframe made from
 // public/jahaz-game.js), there is NO separate page address for it, and its back arrow closes it. Skipped when jsdom is missing.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -9,7 +9,7 @@ if (!JSDOM) { console.log('SKIP  jsdom not installed (npm i -D jsdom) - Chhobi s
 const rd = f => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
 
 function boot(set, code) {
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
   const w = dom.window;
   w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){document.getElementById("app").innerHTML=BOLO.viewHTML()}');
   Object.defineProperty(w, 'crypto', { value: require('crypto').webcrypto, configurable: true }); w.TextEncoder = TextEncoder;
@@ -39,7 +39,7 @@ const CH = '.bl-chips [data-bl=mode]';
   t('the Jahaz card has one button to open the game, and no iframe yet', !!btn && !b.d.getElementById('blJahaz'));
   btn.click(); await tick();
   const f = b.d.getElementById('blJahaz');
-  t('the game opens full screen in an iframe built from srcdoc (not from an address)', !!f && f.tagName === 'IFRAME' && !f.getAttribute('src') && /Orbit Jahaz/.test(f.getAttribute('srcdoc') || '') && /position:\s*fixed/.test(f.style.cssText));
+  t('the game opens full screen in an iframe built from srcdoc (not from an address)', !!f && f.tagName === 'IFRAME' && !f.getAttribute('src') && /Jonaki Jahaz/.test(f.getAttribute('srcdoc') || '') && /position:\s*fixed/.test(f.style.cssText));
   btn.click(); await tick();
   t('pressing the button again does not open a second game', b.d.querySelectorAll('#blJahaz').length === 1);
   b.w.dispatchEvent(new b.w.MessageEvent('message', { data: 'orbit-jahaz-close', source: null }));

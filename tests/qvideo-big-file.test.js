@@ -18,6 +18,6 @@ t('index.html keeps `big` from the record and reads a big file through /api/vide
 t('big HTML still runs in the sandboxed iframe (code.html -> openHtmlVideo / VPH)', /s\.code=rec\.kind==='plan'\?\{kind:'plan',plan:JSON\.parse\(txt\)\}:\{kind:'html',html:txt\}/.test(idx));
 t('firestore rule: plan/html record may carry a key (1-200 chars) or none', /in \['plan', 'html'\]\s*\n\s*&& \(!request\.resource\.data\.keys\(\)\.hasAny\(\['key'\]\)/.test(rules) && /key\.size\(\) <= 200\)\)\)\)/.test(rules));
 t('the videoCode limit in the rules is unchanged (small files only)', /html\.size\(\) <= 300000/.test(rules));
-t('Backblaze CORS has a PUT rule for the browser upload (s3_put)', cors.some(r => (r.allowedOperations || []).includes('s3_put') && (r.allowedOrigins || []).includes('https://orbittutorial.web.app')));
+t('Backblaze CORS has a PUT rule for the browser upload (s3_put)', cors.some(r => (r.allowedOperations || []).includes('s3_put') && (r.allowedOrigins || []).includes('https://jonakiai.in')));
 t('the old GET rule is still there', cors.some(r => (r.allowedOperations || []).includes('s3_get')));
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

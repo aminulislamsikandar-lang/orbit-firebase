@@ -1,8 +1,8 @@
-// Orbit ABC Games: two small alphabet games for young children.
+// Jonaki ABC Games: two small alphabet games for young children.
 //   1. ABC Learn and Quiz  - see a picture for every letter, listen to it, then answer a quiz
 //   2. ABC Puzzle          - fill the missing letters of the A-Z strip, and build words from jumbled letters
 // index.html calls ABC.viewHTML() to draw the page, ABC.mount(root) after drawing and ABC.leave() when the student goes elsewhere.
-// Needs no library. The 26 letter pictures are small transparent files (public/abc/a.webp ... z.webp, saved for offline by sw.js); the other pictures are emoji (they live inside the games only; the Orbit menu keeps its line icons).
+// Needs no library. The 26 letter pictures are small transparent files (public/abc/a.webp ... z.webp, saved for offline by sw.js); the other pictures are emoji (they live inside the games only; the Jonaki menu keeps its line icons).
 // The game logic is in small pure functions with an injectable random source so tests can check every puzzle has exactly one right answer.
 (function (g) {
   'use strict';

@@ -73,7 +73,7 @@ const types = x => x.ld.map(o => o['@type']);
 t('every chapter page has BreadcrumbList and LearningResource JSON-LD', P.every(x => types(x).includes('BreadcrumbList') && types(x).includes('LearningResource')));
 t('no FAQPage/QAPage/Quiz on chapter pages (no visible FAQ, many questions per page)', P.every(x => !types(x).some(y => /FAQPage|QAPage|Quiz/.test(y))));
 const lr = c1.ld.find(o => o['@type'] === 'LearningResource');
-t('LearningResource states language, level, free access, provider and the same URL as the page', lr.inLanguage === 'as' && /Class 10/.test(lr.educationalLevel) && lr.isAccessibleForFree === true && lr.provider.name === 'Orbit AI Tutor' && lr.url.endsWith('/class-10/mathematics-assamese-medium/real-numbers/') && lr.learningResourceType === 'Exercise questions with solutions');
+t('LearningResource states language, level, free access, provider and the same URL as the page', lr.inLanguage === 'as' && /Class 10/.test(lr.educationalLevel) && lr.isAccessibleForFree === true && lr.provider.name === 'Jonaki AI' && lr.url.endsWith('/class-10/mathematics-assamese-medium/real-numbers/') && lr.learningResourceType === 'Exercise questions with solutions');
 t('schema name matches the visible page title', lr.name.replace(/&amp;/g, '&') === c1.title.replace(/&amp;/g, '&'));
 const staticUrls = new Set(fs.readdirSync(path.join(ROOT, 'seo-static')).flatMap(c => fs.readdirSync(path.join(ROOT, 'seo-static', c)).map(s => '/' + c + '/' + s + '/')));   // hand-written revision pages are not subject hubs
 const hubs = all.filter(x => /^\/class-\d+\/[^/]+\/$/.test(x.url) && !staticUrls.has(x.url));

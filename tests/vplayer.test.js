@@ -1,4 +1,4 @@
-/* Tests for public/vplayer.js (Orbit's own control bar under the lesson videos).
+/* Tests for public/vplayer.js (Jonaki's own control bar under the lesson videos).
  * The real look and feel (and phone full screen) must be tried on a phone.
  * Run: node tests/vplayer.test.js
  */
@@ -8,7 +8,7 @@ const SRC = fs.readFileSync(path.join(ROOT, 'public/vplayer.js'), 'utf8');
 const VP = require(path.join(ROOT, 'public/vplayer.js'));
 let pass = 0, fail = 0;
 function t(name, ok, extra) { if (ok) { pass++; console.log('PASS  ' + name); } else { fail++; console.log('FAIL  ' + name + (extra ? '  -> ' + extra : '')); } }
-const base = 'https://orbittutorial.web.app/';
+const base = 'https://jonakiai.in/';
 
 // ---------- pure helpers ----------
 t('time format: 0:05, 1:05, 1:02:05, junk -> 0:00', VP.fmt(5) === '0:05' && VP.fmt(65) === '1:05' && VP.fmt(3725) === '1:02:05' && VP.fmt(NaN) === '0:00' && VP.fmt(-3) === '0:00');

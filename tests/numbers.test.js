@@ -64,7 +64,7 @@ if (!JSDOM) { console.log('SKIP  jsdom not installed - 123 DOM tests not run'); 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function boot(which, o) {
   o = o || {};
-  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+  const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
   const w = dom.window, spoken = [], pend = [], ticks = []; let cancels = 0;
   w.setTimeout = (fn, ms) => { if (ms === 1000 && o.clock) { ticks.push(fn); return 0; } const t = setTimeout(fn, ms >= 3000 ? 60000 : 0); t.unref && t.unref(); return t; };   // short delays run at once; the 8 s voice safety timer stays pending; with clock the 1 s game ticks are driven by the test
   w.clearTimeout = clearTimeout; w.orbitLang = () => 'en';
@@ -193,7 +193,7 @@ async function solve(b) {
 
   // ---------- inside the real Bolo page: two new topic chips after the ABC ones, the old topics are untouched ----------
   {
-    const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://orbittutorial.web.app/' });
+    const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://jonakiai.in/' });
     const w = dom.window, rd = f => read(f);
     w.eval('var VIEW="bolo",USER={uid:"u1"};function draw(){var a=document.getElementById("app");a.innerHTML=BOLO.viewHTML();if(window.ABC)ABC.mount(a);if(window.ABCLV)ABCLV.mount(a);if(window.NUMG)NUMG.mount(a);if(window.NUMLV)NUMLV.mount(a)}');
     w.speechSynthesis = { cancel() {}, speak() {}, getVoices: () => [], addEventListener() {} }; w.SpeechSynthesisUtterance = function (t) { this.text = t; };

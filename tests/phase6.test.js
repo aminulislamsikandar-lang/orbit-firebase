@@ -169,7 +169,7 @@ const D = R.DAY, NOW = Date.UTC(2026, 10, 14, 5, 0, 0);
     const TDOC = { course: 'c7-science', ch: 1, topics: [{ id: 't1', en: 'Leaf', hi: 'पत्ती', as: 'পাত', bn: 'পাতা' }, { id: 't2', en: 'Roots', hi: 'जड़', as: 'শিপা', bn: 'মূল' }, { id: 't3', en: 'Stem' }, { id: 't4', en: 'Flowers' }], map: { q1: 't1', q2: 't2', q3: 't3', q4: 't1' } };
     const boot = opt => {
       opt = opt || {};
-      const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+      const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
       const w = dom.window, state = { gone: [], posts: [], cloud: opt.cloud || {}, topicReads: 0 };
       w.scrollTo = () => {}; w.fetch = async () => ({ ok: true, json: async () => ({ left: 1 }) });
       w.api = async (p, body) => { state.posts.push([p, body]); if (p === '/api/topics/generate') { if (opt.genFail) throw new Error('AI limit'); return { existing: !!opt.genExisting && body.ch === 1 }; } if (p === '/api/recall/evaluate') return opt.result || { total: 70, scores: { c: 70, f: 70, t: 70, l: 70, m: 70 }, weights: { c: 30, f: 25, t: 20, l: 15, m: 10 }, got: [], miss: [], wrong: [], topics: { t1: 90, t2: 30 }, left: 0 }; return { ok: true }; };
@@ -278,7 +278,7 @@ const D = R.DAY, NOW = Date.UTC(2026, 10, 14, 5, 0, 0);
     const rsrc2 = read('public/recall.js'), rev2 = read('public/revision-core.js'), tick2 = () => new Promise(r => setTimeout(r, 25));
     const TD2 = { course: 'c7-science', ch: 1, topics: [{ id: 't1', en: 'Leaf' }, { id: 't2', en: 'Roots' }, { id: 't3', en: 'Stem' }], map: { q1: 't1', q2: 't2', q3: 't3' } };
     const boot2 = opt => {
-      const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://orbittutorial.web.app/', pretendToBeVisual: true });
+      const dom = new JSDOM('<!doctype html><body><div id="app"></div></body>', { runScripts: 'outside-only', url: 'https://jonakiai.in/', pretendToBeVisual: true });
       const w = dom.window, posts = [], gone = [];
       w.scrollTo = () => {}; w.fetch = async () => ({ ok: true, json: async () => ({ left: 1 }) }); w.go = v => gone.push(v);
       w.api = async (p, body) => {

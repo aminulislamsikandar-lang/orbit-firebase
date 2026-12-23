@@ -29,7 +29,7 @@ else (async () => {
   const bus = [];                                   // fake BroadcastChannel: all fake windows share it (like tabs of one browser)
   class FakeBC { constructor(n) { this.n = n; bus.push(this); } postMessage(d) { bus.forEach(c => { if (c !== this && c.n === this.n && c.onmessage) setTimeout(() => c.onmessage({ data: d }), 0); }); } }
   const mk = () => {
-    const w = new JSDOM('<!doctype html><body><div id="app"></div></body>', { url: 'https://orbittutorial.web.app/', runScripts: 'outside-only', pretendToBeVisual: true }).window;
+    const w = new JSDOM('<!doctype html><body><div id="app"></div></body>', { url: 'https://jonakiai.in/', runScripts: 'outside-only', pretendToBeVisual: true }).window;
     const P = w.HTMLMediaElement.prototype;
     Object.defineProperty(P, 'paused', { get() { return this._p !== false; }, configurable: true });
     Object.defineProperty(P, 'currentTime', { get() { return this._t || 0; }, set(v) { this._t = v; }, configurable: true });
@@ -91,7 +91,7 @@ else (async () => {
     t('a video from another chapter never restarts by itself', a.paused === true);
     t('VKeep.state lists the videos on the page', Array.isArray(w.VKeep.state()) && w.VKeep.state().length === 1); }
 
-  { const A = mk(), B = mk();                      // two Orbit tabs
+  { const A = mk(), B = mk();                      // two Jonaki tabs
     A.document.getElementById('app').innerHTML = html('a', 'u1'); B.document.getElementById('app').innerHTML = html('a', 'u1'); await sleep(5);
     const va = A.document.querySelector('video'), vb = B.document.querySelector('video');
     va.play(); await sleep(10);

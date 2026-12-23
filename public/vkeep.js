@@ -10,7 +10,7 @@
  *      (If the old one was paused by the browser while it was out of the page, it is started again.)
  *   2. ONE AT A TIME: when any video starts playing, every other video is paused, also ones that are no longer on the page.
  *   3. NO GHOSTS: a video that was removed from the page for good (closed, other chapter, new link) is paused at once.
- *   4. ACROSS TABS: when a video starts in one Orbit tab or window (also the installed app), videos in the other Orbit tabs are paused.
+ *   4. ACROSS TABS: when a video starts in one Jonaki tab or window (also the installed app), videos in the other Jonaki tabs are paused.
  *      (A forgotten second tab playing in the background was heard as "one boosted and one normal sound".)
  *
  * Load this BEFORE vboost.js. For debugging paste in the Console:  VKeep.state()  (videos on the page)  and  VKeep.media()  (every audio/video
@@ -85,7 +85,7 @@
   var MP = g.HTMLMediaElement && g.HTMLMediaElement.prototype;
   if (MP && typeof MP.play === "function") { var origPlay = MP.play; MP.play = function () { note(this); return origPlay.apply(this, arguments); }; }
 
-  // Other Orbit tabs / windows of the same browser.
+  // Other Jonaki tabs / windows of the same browser.
   var tabId = Math.random().toString(36).slice(2), chan = null;
   function pauseAllHere() { active.forEach(function (o) { o.__vkWas = false; safePause(o); }); active.clear(); }
   try {
@@ -95,7 +95,7 @@
     }
   } catch (x) { chan = null; }
 
-  // One video at a time (also pauses videos that are no longer on the page, and videos in other Orbit tabs).
+  // One video at a time (also pauses videos that are no longer on the page, and videos in other Jonaki tabs).
   doc.addEventListener("play", function (e) {
     var v = e.target;
     if (!v || v.tagName !== "VIDEO") return;

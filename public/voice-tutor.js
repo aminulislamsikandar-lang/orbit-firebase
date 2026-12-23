@@ -1,5 +1,5 @@
 // public/voice-tutor.js - Phase 5 voice tutor: "Padhna check" (Task 27), "Baat-cheet" (Task 30) and the speaking helper VOICE.speak (Task 29, used by the Suno button).
-// Reading check and Baat-cheet work only with the parent's Gemini key (the parent pays the AI). Orbit never saves the recordings: a clip lives in memory until it is sent.
+// Reading check and Baat-cheet work only with the parent's Gemini key (the parent pays the AI). Jonaki never saves the recordings: a clip lives in memory until it is sent.
 // The AI voice is used only when the phone has no voice for the language (or the student chose "always AI voice" in Settings) and a parent key is set.
 (function () {
   'use strict';
@@ -173,7 +173,7 @@
   const gate = () => !hasKey()
     ? `<div class="card"><p>Ye feature parent ki Gemini key ke saath chalta hai, kyunki AI bachhe ki awaaz sunta hai.</p><button class="btn" data-vt="adv">BYOAK kholein</button></div>`
     : '';
-  const consent = () => (CAN && !voiceOk()) ? `<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:13.5px"><input type="checkbox" id="vtOk" style="margin-top:3px"><span>Parent ki ijazat: bachhe ki awaaz AI (Gemini) ko bheji jayegi. Orbit ise save nahi karta.</span></label>` : '';
+  const consent = () => (CAN && !voiceOk()) ? `<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:13.5px"><input type="checkbox" id="vtOk" style="margin-top:3px"><span>Parent ki ijazat: bachhe ki awaaz AI (Gemini) ko bheji jayegi. Jonaki ise save nahi karta.</span></label>` : '';
   const recBar = (label, busy, S) => `<div class="ccrow"><button class="btn" data-vt="${rec.on ? 'stop' : 'rec'}" ${busy || (!rec.on && (!voiceOk() || !CAN)) ? 'disabled' : ''} aria-pressed="${rec.on}">${rec.on ? 'Stop' : '🎙 ' + label}</button>${rec.on ? '<span id="vtTimer" class="mut" role="timer">' + rec.sec + ' s</span>' : ''}</div>${rec.err ? `<p class="err" role="alert">${esc(rec.err)}</p>` : ''}`;
 
   // ================= Task 27: reading check =================

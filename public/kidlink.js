@@ -62,10 +62,10 @@
     if (!now && wait > 0) { if (!S.pend) S.pend = setTimeout(() => { S.pend = 0; touch(); }, wait); return; }
     S.last = Date.now(); push();
   }
-  // Online / Offline: written while Orbit is open and on screen, and once more when it goes to the background.
+  // Online / Offline: written while Jonaki is open and on screen, and once more when it goes to the background.
   const seen = () => !(g.document.visibilityState && g.document.visibilityState !== 'visible');
   const dayKey = d => { const n = d || new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
-  // Online time: seconds Orbit was open and on screen today, counted on the child's phone (a gap longer than 90 s is not counted).
+  // Online time: seconds Jonaki was open and on screen today, counted on the child's phone (a gap longer than 90 s is not counted).
   function addOnline(ms) {
     const k = 'orbit.kl.on.' + S.uid, d = dayKey(); let o = { day: d, sec: 0 };
     try { const j = JSON.parse(g.localStorage.getItem(k) || 'null'); if (j && j.day === d) o = { day: d, sec: Math.max(0, +j.sec || 0) }; } catch (e) {}
@@ -185,7 +185,7 @@
     const K = S.kid; if (!K.loaded && !K.busy && S.uid) kidLoad();
     const dis = edit && !K.busy ? '' : 'disabled';
     const body = !K.loaded ? '<p class="mut" style="margin:6px 0 0">Load ho raha hai…</p>'
-      : K.link ? `<p class="mut" style="margin:6px 0 4px">Parent ke phone par Orbit kholo, Kid mode chuno, \"I am parent\" dabao aur ye code daalo:</p>
+      : K.link ? `<p class="mut" style="margin:6px 0 4px">Parent ke phone par Jonaki kholo, Kid mode chuno, \"I am parent\" dabao aur ye code daalo:</p>
         <div style="font-size:28px;font-weight:700;letter-spacing:4px;margin:6px 0" id="klCodeShow" aria-label="Code">${esc(fmt(K.link.code))}</div>
         <div class="chips"><button class="chip" data-kl="copy">Code copy karo</button><button class="chip" data-kl="new" ${dis}>Naya code</button><button class="chip" data-kl="off" ${dis}>Judna band karo</button></div>
         <p class="mut" style="margin:8px 0 0">Jude hue parent: ${K.parents}</p>${kidMentorsHTML(edit)}`
@@ -341,7 +341,7 @@
   function kidStats(k, i, sm, dk) {     // the coloured numbers for one child (parent's screen): online time, Bolo minutes, right / repeat counts
     const on = isOnline(k.pres), osec = onlineSec(k.pres, dk), bolo = sm ? +sm.sec || 0 : 0;
     return `<div class="kl-hero"><div class="kl-ringw" style="width:auto;height:auto"><div class="kl-ctr" style="position:static;text-align:left"><b>${min(osec)}</b><span>min online</span></div></div>
-      <div class="kl-side"><strong>Aaj Orbit khula raha</strong><p>Bolo practice: ${min(bolo)} min.</p><span class="kl-state" style="margin-top:6px"><i class="kl-dot ${on ? 'kl-on' : 'kl-off'}" aria-hidden="true"></i><b>${on ? 'Abhi Online' : 'Abhi Offline'}</b></span>${on && k.pres.act ? `<p>Abhi: ${esc(k.pres.act)}</p>` : ''}</div></div>
+      <div class="kl-side"><strong>Aaj Jonaki khula raha</strong><p>Bolo practice: ${min(bolo)} min.</p><span class="kl-state" style="margin-top:6px"><i class="kl-dot ${on ? 'kl-on' : 'kl-off'}" aria-hidden="true"></i><b>${on ? 'Abhi Online' : 'Abhi Offline'}</b></span>${on && k.pres.act ? `<p>Abhi: ${esc(k.pres.act)}</p>` : ''}</div></div>
     ${tilesHTML(tiles(sm, k.sum && k.sum.total))}`;
   }
   // The parent's WhatsApp number, for the mentor's report button.
@@ -501,7 +501,7 @@
   // The report text for the parent: today only (online time, right and repeat counts). The mentor opens WhatsApp and presses Send.
   function reportText(k) {
     const dk = dayKey(), sm = k.sum && k.sum.day === dk ? k.sum : null, t = tiles(sm, k.sum && k.sum.total);
-    return 'Namaste! ' + k.name + ' ki aaj ki Orbit report:\n'
+    return 'Namaste! ' + k.name + ' ki aaj ki Jonaki report:\n'
       + 'Online time: ' + min(onlineSec(k.pres, dk)) + ' min\n'
       + 'Bolo practice: ' + min(sm ? +sm.sec || 0 : 0) + ' min\n'
       + 'Sahi jawab: ' + t.ok + ', dobara karne wale: ' + t.redo + '\n'
@@ -546,7 +546,7 @@
   }
   function weekHTML(k) {
     const rep = k.rep, today = dayKey();
-    if (!rep || !Array.isArray(rep.days)) return '<p class="mut" style="margin:12px 0 0">Hafte ka chart aur "dobara karne wale" tab dikhenge jab bachcha Orbit par aayega.</p>';
+    if (!rep || !Array.isArray(rep.days)) return '<p class="mut" style="margin:12px 0 0">Hafte ka chart aur "dobara karne wale" tab dikhenge jab bachcha Jonaki par aayega.</p>';
     const map = {};
     rep.days.forEach(x => { if (x && /^\d{4}-\d{2}-\d{2}$/.test(String(x.d))) map[x.d] = { o: nn(x.o, 86400), b: nn(x.b, 86400), k: nn(x.k, 9999), r: nn(x.r, 9999) }; });
     const po = onlineSec(k.pres, today); if (po > ((map[today] || {}).o || 0)) map[today] = Object.assign({ b: 0, k: 0, r: 0 }, map[today], { o: po });
@@ -572,8 +572,8 @@
   function flagsOf(k) {
     if (k.status !== 'approved' || k.nk) return [];   // a Not Kid student shares no online time, so there is nothing to flag
     const f = [], dk = dayKey(), sm = k.sum && k.sum.day === dk ? k.sum : null;
-    if (!k.pres) f.push({ c: 'r', t: 'Abhi tak Orbit par nahi aaya' });
-    else if (!isOnline(k.pres)) { const d = Math.floor((Date.now() - (+k.pres.at || 0)) / 86400000); if (d >= 1) f.push({ c: d >= 2 ? 'r' : 'a', t: d === 1 ? 'Kal se Orbit par nahi aaya' : d + ' din se Orbit par nahi aaya' }); }
+    if (!k.pres) f.push({ c: 'r', t: 'Abhi tak Jonaki par nahi aaya' });
+    else if (!isOnline(k.pres)) { const d = Math.floor((Date.now() - (+k.pres.at || 0)) / 86400000); if (d >= 1) f.push({ c: d >= 2 ? 'r' : 'a', t: d === 1 ? 'Kal se Jonaki par nahi aaya' : d + ' din se Jonaki par nahi aaya' }); }
     if (sm) { const ok = +sm.ok || 0, n = ok + (+sm.redo || 0); if (n >= 6 && ok * 100 / n < 50) f.push({ c: 'a', t: 'Aaj sahi jawab kam hain (' + Math.round(ok * 100 / n) + '%)' }); }
     const w = k.rep && Array.isArray(k.rep.weak) ? k.rep.weak.reduce((a, x) => a + ((x && Array.isArray(x.l)) ? x.l.length : 0), 0) : 0;
     if (w >= 8) f.push({ c: 'a', t: w + ' letters dobara karne hain' });
@@ -588,7 +588,7 @@
     const streak = ok ? streakOf(k) : 0, flags = flagsOf(k);
     const sm = k.sum && k.sum.day === dk ? k.sum : null, osec = onlineSec(k.pres, dk), bolo = sm ? +sm.sec || 0 : 0, right = sm ? +sm.ok || 0 : 0;
     const flagH = flags.length ? `<div>${flags.map(x => `<span class="md-flag ${x.c}">${mi('alert')}${esc(x.t)}</span>`).join('')}</div>` : '';
-    const last = ok && !on ? `<p class="mut" style="margin:6px 0 0">${k.pres ? 'Aakhri baar: ' + esc(new Date(+k.pres.at || 0).toLocaleString()) : 'Abhi tak bachcha Orbit par nahi aaya.'}</p>` : '';
+    const last = ok && !on ? `<p class="mut" style="margin:6px 0 0">${k.pres ? 'Aakhri baar: ' + esc(new Date(+k.pres.at || 0).toLocaleString()) : 'Abhi tak bachcha Jonaki par nahi aaya.'}</p>` : '';
     const live = ok && on && k.pres.act ? `<p class="md-live">${mi('wave')}Abhi kar raha hai: <b>${esc(k.pres.act)}</b></p>` : '';
     let target = '';
     if (ok) {
@@ -614,7 +614,7 @@
   // Live screen on the mentor's side: the child's screen drawn again through the cleaner (never innerHTML of what came from Firestore), read-only. Older than 20 s means the phone is in the background.
   function liveHTML(l) {
     if (!l) return '<p class="mut" style="margin:0">Bachche ka screen yahan dikhega (kuch second mein).</p>';
-    if (Date.now() - (+l.at || 0) > 20000) return '<p class="mut" style="margin:0">Bachche ka phone background mein hai ya Orbit band hai.</p>';
+    if (Date.now() - (+l.at || 0) > 20000) return '<p class="mut" style="margin:0">Bachche ka phone background mein hai ya Jonaki band hai.</p>';
     const ln = (Array.isArray(l.lines) ? l.lines : []).slice(0, 14).map(x => `<div style="padding:3px 0">${esc(String(x).slice(0, 60))}</div>`).join('');
     return `${l.act ? `<p style="margin:0 0 4px"><b>${esc(String(l.act).slice(0, 40))}</b></p>` : ''}<div class="md-ln" style="padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.05)">${ln || '<span class="mut">Abhi koi sawaal nahi.</span>'}</div>`;
   }
@@ -623,7 +623,7 @@
     const d = g.document, mk = (tag, txt, st) => { const n = d.createElement(tag); n.textContent = txt; if (st) n.setAttribute('style', st); return n; };
     while (el.firstChild) el.removeChild(el.firstChild);
     if (!l) { el.appendChild(mk('p', 'Bachche ka screen yahan dikhega (kuch second mein).', 'margin:0')); return; }
-    if (Date.now() - (+l.at || 0) > 20000) { el.appendChild(mk('p', 'Bachche ka phone background mein hai ya Orbit band hai.', 'margin:0')); return; }
+    if (Date.now() - (+l.at || 0) > 20000) { el.appendChild(mk('p', 'Bachche ka phone background mein hai ya Jonaki band hai.', 'margin:0')); return; }
     if (l.act) { const p = d.createElement('p'); p.setAttribute('style', 'margin:0 0 4px'); p.appendChild(mk('b', String(l.act).slice(0, 40))); el.appendChild(p); }
     if (typeof l.html === 'string' && l.html && l.html.length <= LIVE_MAX) {
       let n = 0;

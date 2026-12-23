@@ -1,4 +1,4 @@
-// Orbit 123 Ginti: a counting game for the Bolo page (topic "123 Ginti"), easy to hard in 10 levels. Fruits are shown, the child taps one green number.
+// Jonaki 123 Ginti: a counting game for the Bolo page (topic "123 Ginti"), easy to hard in 10 levels. Fruits are shown, the child taps one green number.
 // 5 right answers pass a level and the next level starts by itself; every right answer shows a big green thumbs-up. A wrong number only shakes red, nothing is lost.
 // Built like 123 Levels: bolo.js calls NUMCT.viewHTML() to draw the page, NUMCT.mount(root) after drawing and NUMCT.leave() when the child goes elsewhere.
 // Rules, voice and style come from numcore.js (the same phone voice and the same green buttons). The last level reached is kept on the phone (localStorage).

@@ -1,4 +1,4 @@
-// Orbit: "Add custom course". A student builds their own School/Board > Medium > Class > Subject > Chapter, adds the chapter's questions
+// Jonaki: "Add custom course". A student builds their own School/Board > Medium > Class > Subject > Chapter, adds the chapter's questions
 // from a photo (the AI reads them, the student checks them), and can share the course with a link (receivers can view it or copy it).
 // index.html calls CUSTOM.viewHTML() for the "My Courses" page, CUSTOM.homeHTML() on the home page and CUSTOM.apply() after the question list is loaded.
 // Data: one Firestore document per subject (customCourses/<id>, see firestore.rules), a copy is kept on this device so it opens offline.
@@ -383,7 +383,7 @@
       + `<h2 class="sec">Share</h2><div class="card">` + (d.shared
         ? `<div class="mut">Sharing chalu hai. Link wale log ye course sirf dekh sakte hain ya apni copy bana sakte hain. Aapka course unse edit nahi hoga.</div>
            <input readonly class="ccl" value="${esc(url)}" aria-label="Share link" onclick="this.select()">
-           <div class="ccrow"><button class="btn alt" data-cc="copylink">Link copy karo</button><a class="btn alt" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Orbit AI Tutor par meri ' + d.subject + ' (' + clsLabel(d.class) + ') course dekho: ' + url)}">WhatsApp</a><button class="lnk" data-cc="shareoff">Sharing band karo</button></div>`
+           <div class="ccrow"><button class="btn alt" data-cc="copylink">Link copy karo</button><a class="btn alt" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Jonaki AI par meri ' + d.subject + ' (' + clsLabel(d.class) + ') course dekho: ' + url)}">WhatsApp</a><button class="lnk" data-cc="shareoff">Sharing band karo</button></div>`
         : `<div class="mut">Abhi sirf aap ye course dekh sakte ho. Share karoge to link wala koi bhi student ise dekh sakta hai.</div><div class="ccrow"><button class="btn alt" data-cc="shareon" ${S.busy ? 'disabled' : ''}>Link se share karo</button></div>`)
       + `</div><div style="margin-top:26px"><button class="btn alt ccdel" data-cc="delcourse" data-id="${d.id}" ${S.busy ? 'disabled' : ''}>Ye poora course delete karo</button></div>`;
   }

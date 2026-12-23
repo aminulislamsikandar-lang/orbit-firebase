@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Students - Orbit AI Tutor</title>
+<title>Students - Jonaki AI</title>
 <style>
 :root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0}
 @media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a}}
@@ -47,7 +47,7 @@ function draw(q) {
   i.focus(); i.setSelectionRange(i.value.length, i.value.length);
 }
 async function show(u) {
-  if (!u) { $('st').textContent = 'Login needed.'; const l = mk('a', { href: '/' }, 'Open Orbit and sign in with the admin Google account'); const pp = mk('p'); pp.appendChild(l); pp.appendChild(document.createTextNode(', then come back here.')); $('box').textContent = ''; $('box').appendChild(pp); return; }
+  if (!u) { $('st').textContent = 'Login needed.'; const l = mk('a', { href: '/' }, 'Open Jonaki and sign in with the admin Google account'); const pp = mk('p'); pp.appendChild(l); pp.appendChild(document.createTextNode(', then come back here.')); $('box').textContent = ''; $('box').appendChild(pp); return; }
   if (!ADMINS.includes(String(u.email || '').toLowerCase())) { $('st').textContent = 'This page is only for the admin account.'; return; }
   try { ALL = await window.CLOUD.profile.list(); draw(''); } catch (e) { $('st').textContent = 'Could not load. Check the Firestore rules are deployed.'; }
 }

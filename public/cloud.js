@@ -1,4 +1,4 @@
-// Orbit: Google login (Firebase Auth) + per-user cloud copy of favourites, pins and settings (Firestore).
+// Jonaki: Google login (Firebase Auth) + per-user cloud copy of favourites, pins and settings (Firestore).
 // If this file fails to load (for example offline), the app still works with data kept on the device.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut }

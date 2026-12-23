@@ -451,7 +451,7 @@ service cloud.firestore {
           allow delete: if kidOwner(code) || (mentorOk(code) && get(/databases/$(database)/documents/kidLinks/$(code)/msgs/$(mid)).data.from == request.auth.uid);
         }
       }
-      // Online / Offline: the child's phone writes it about once a minute while Orbit is open and on screen, and once more when it is hidden.
+      // Online / Offline: the child's phone writes it about once a minute while Jonaki is open and on screen, and once more when it is hidden.
       match /state/pres {
         allow read: if kidOwner(code) || kidParent(code) || mentorOk(code);
         allow create, update: if kidOwner(code)

@@ -4,7 +4,7 @@
 // Optional richer content per chapter: seo-content/<courseId>-<chapterNo>.json
 //   { "summary": "…", "keyPoints": ["…"], "answers": { "<questionId>": "reviewed answer text" } }
 const fs = require('fs'), path = require('path');
-const SITE = (process.env.SITE_URL || 'https://orbittutorial.web.app').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://jonakiai.in').replace(/\/$/, '');
 const MIN_Q = 5; // chapters with fewer questions (and no seo-content) are noindex + left out of the sitemap (thin pages hurt)
 const PUB = path.join(__dirname, 'public'), Q = require('./questions-public');
 const ADS = require('./ads-config.js'), AD = require('./ads-core.js');
@@ -33,7 +33,7 @@ const extra = (c, ch) => {
 };
 const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}.sol{border-color:#555}.sol .sl,.sol .note{color:#bbb}}.sol{margin:.6em 0 1em;padding-left:12px;border-left:3px solid #bbb}.sol h4{margin:.9em 0 .2em;font-size:1rem}.sol p{margin:.4em 0}.sol .sl{margin:0 0 .3em;color:#444}.sol .note{color:#555}.fr sup,.fr sub{font-size:.75em}table.ladder{display:inline-table;margin:4px 12px 4px 0}.ad{margin:1.5em 0;min-height:90px;text-align:center}.ad small{display:block;color:#666;font-size:.75rem;margin-bottom:4px}';
 function page({ title, desc, url, body, ld, robots, xcss }) {
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit AI Tutor"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + (xcss || '') + '</style></head><body>' + body + '<footer><p><a href="/">Orbit AI Tutor</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Jonaki AI"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + (xcss || '') + '</style></head><body>' + body + '<footer><p><a href="/">Jonaki AI</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
 }
 function crumbs(items) { return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) } }
 function qHtml(q, ans, sol) {
@@ -51,7 +51,7 @@ const sm = [], hub = {}, seenTitle = new Map(), seenDesc = new Map();
 const add = (loc, pr, lm, grp) => { const i = sm.findIndex(u => u.loc === loc), row = { loc, pr, lm: lm || null, grp: grp || 'main' }; if (i < 0) sm.push(row); else sm[i] = row; };   // one row per URL
 // every title and description must be unique per URL; two courses that write the same URL (see the report) may share one
 const uniq = (seen, text, extra, url) => { let t = text; if (seen.has(t) && seen.get(t) !== url) t = text + ' ' + extra; seen.set(t, url); return t; };
-const ORG = { '@type': 'Organization', name: 'Orbit AI Tutor', url: SITE };
+const ORG = { '@type': 'Organization', name: 'Jonaki AI', url: SITE };
 const langOf = texts => { const t = texts.filter(Boolean), share = re => t.filter(x => re.test(x)).length / (t.length || 1); return share(/[\u0980-\u09FF]/) > .5 ? 'as' : share(/[\u0900-\u097F]/) > .5 ? 'hi' : share(/[\u0600-\u06FF]/) > .5 ? 'ar' : 'en' };
 let made = 0, thin = 0, withSol = 0, solQ = 0;
 const noteUrl = {}, c10 = [];   // note id -> chapter page url (when that page exists); class 10 course pages for the SEBA hub
@@ -75,11 +75,11 @@ for (const c of Q.courses) {
     const title = uniq(seenTitle, meta.title, '[' + c.id + ']', url), desc = uniq(seenDesc, meta.desc, '(' + c.id + ')', url);
     const lm = LM.lastmodOf(cFiles.concat([...solFiles], mcq ? ['seo-content/quizzes/' + mcq._file] : [])); if (lm) dates.push(lm);
     const prev = chs[i - 1], next = chs[i + 1];
-    const crumb = '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a> › <a href="' + cBase + '">' + esc(cName) + '</a></nav>';
+    const crumb = '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a> › <a href="' + cBase + '">' + esc(cName) + '</a></nav>';
     let b = crumb + '<h1>' + esc(cName) + ' – Chapter ' + ch.no + ': ' + esc(ch.title) + '</h1>';
     b += '<p>' + (answered
-      ? n + ' textbook questions from this chapter, ' + (answered === n ? 'each' : answered + ' of them') + ' with a ready-made solution written out below. Solutions are a study aid: check them with your textbook and your teacher. Open Orbit to ask the AI tutor to explain any step.'
-      : n + ' textbook questions from this chapter. Open Orbit to get a short, textbook-style answer for any question.') + '</p><a class="cta" href="/">Open Orbit and get answers</a>';
+      ? n + ' textbook questions from this chapter, ' + (answered === n ? 'each' : answered + ' of them') + ' with a ready-made solution written out below. Solutions are a study aid: check them with your textbook and your teacher. Open Jonaki to ask the AI tutor to explain any step.'
+      : n + ' textbook questions from this chapter. Open Jonaki to get a short, textbook-style answer for any question.') + '</p><a class="cta" href="/">Open Jonaki and get answers</a>';
     if (ex && ex.summary) b += '<h2>Chapter summary</h2><p>' + esc(ex.summary) + '</p>';
     if (ex && ex.keyPoints && ex.keyPoints.length) b += '<h2>Key points</h2><ul>' + ex.keyPoints.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>';
     if (ex && ex.as && ex.as.summary) b += '<div lang="as"><h2>অসমীয়াত সাৰাংশ আৰু মূল কথা</h2><p>' + esc(ex.as.summary) + '</p><ul>' + ex.as.points.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></div>';
@@ -91,7 +91,7 @@ for (const c of Q.courses) {
     b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + nm(prev) + '</a>' : '') + (prev && next ? ' | ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + nm(next) + '</a> →' : '') + '</p>';
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';
     const lang = langOf(ch.sections.flatMap(s => s.questions.map(q => q.text)));
-    const ld = [crumbs([['Orbit', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
+    const ld = [crumbs([['Jonaki', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
       '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description: desc, url: SITE + url, inLanguage: lang,
       educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : 'ADRE (teacher recruitment exam)') : clsName, learningResourceType: answered ? 'Exercise questions with solutions' : (mcqN ? 'Exercise questions with practice MCQs' : 'Exercise questions'),
       teaches: names.en || names.as, isAccessibleForFree: true, provider: ORG,
@@ -118,13 +118,13 @@ for (const c of Q.courses) {
   const cDate = LM.newest(dates), cm = META.courseMeta(c, chs.length, cSol, cQ);
   const sibs = Q.courses.filter(o => o !== c && o.class === c.class && o.subject === c.subject && subSlug(o) !== subSlug(c) && isAjb(o) === isAjb(c) && o.chapters.some(h => qCount(h) > 0));
   const cTitle = uniq(seenTitle, cm.title, '[' + c.id + ']', cBase), cDesc = uniq(seenDesc, cm.desc, '(' + c.id + ')', cBase);
-  const cLd = [crumbs([['Orbit', '/'], [clsName, clsBase], [cName, cBase]]), Object.assign({
+  const cLd = [crumbs([['Jonaki', '/'], [clsName, clsBase], [cName, cBase]]), Object.assign({
     '@context': 'https://schema.org', '@type': 'Course', name: cName, description: cDesc, url: SITE + cBase, provider: ORG,
     inLanguage: langOf(chs.flatMap(h => h.sections.flatMap(s => s.questions.map(q => q.text)))), isAccessibleForFree: true,
     educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : 'ADRE (teacher recruitment exam)') : clsName
   }, cDate ? { dateModified: cDate } : {})];
-  out(cBase, page({ title: cTitle, desc: cDesc, url: cBase, ld: cLd, body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a></nav><h1>' + esc(cName) + '</h1>' +
-    '<p>' + chs.length + ' chapters and ' + cQ + ' textbook questions' + (cSol ? ', with ready-made solutions for ' + cSol + ' of them' : '') + '. Free on Orbit AI Tutor.</p><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Orbit</a>' +
+  out(cBase, page({ title: cTitle, desc: cDesc, url: cBase, ld: cLd, body: '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a></nav><h1>' + esc(cName) + '</h1>' +
+    '<p>' + chs.length + ' chapters and ' + cQ + ' textbook questions' + (cSol ? ', with ready-made solutions for ' + cSol + ' of them' : '') + '. Free on Jonaki AI.</p><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Jonaki</a>' +
     (sibs.length ? '<h2>Same subject, other medium</h2><ul>' + sibs.map(o => '<li><a href="/class-' + o.class + '/' + subSlug(o) + '/">' + esc(fullName(o)) + '</a></li>').join('') + '</ul>' : '') +
     '<p><a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a>' + (c.class === 10 ? ' · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a>' : '') + '</p>' }));
   add(cBase, '0.9', cDate, 'class-' + c.class);
@@ -140,7 +140,7 @@ const STATIC = {};
     const html = fs.readFileSync(src, 'utf8'), url = '/' + cd + '/' + slug + '/', t = /<title>([^<]*)<\/title>/.exec(html);
     if (sm.some(u => u.loc === url)) continue;                     // a generated page already owns this address
     const desc = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '', ttl = t ? t[1].replace(/\s*\|.*$/, '') : slug;
-    const ldj = html.includes('application/ld+json') ? '' : '<script type="application/ld+json">' + JSON.stringify([crumbs([['Orbit', '/'], ['Class ' + cd.replace('class-', ''), '/' + cd + '/'], [ttl, url]]),
+    const ldj = html.includes('application/ld+json') ? '' : '<script type="application/ld+json">' + JSON.stringify([crumbs([['Jonaki', '/'], ['Class ' + cd.replace('class-', ''), '/' + cd + '/'], [ttl, url]]),
       { '@context': 'https://schema.org', '@type': 'LearningResource', name: ttl, description: desc, url: SITE + url, inLanguage: /lang="as"/.test(html) ? ['en', 'as'] : 'en', isAccessibleForFree: true, provider: ORG, educationalLevel: 'Class ' + cd.replace('class-', '') }]).replace(/</g, '\\u003c') + '</script>';
     const d = path.join(PUB, cd, slug); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), ldj ? html.replace('</head>', ldj + '</head>') : html);
     add(url, '0.7', LM.gitDate('seo-static/' + cd + '/' + slug + '/index.html'), cd);
@@ -151,10 +151,10 @@ const learnList = [];
 for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
   const list = classes[k], url = '/class-' + k + '/', cm = META.classMeta(k, list.length, list.reduce((n, x) => n + x.nQ, 0)), d = LM.newest(list.map(x => x.date));
   const nm = k === 19 ? 'ADRE and SSC CHSL' : 'Class ' + k;
-  out(url, page({ title: uniq(seenTitle, cm.title, '[hub]', url), desc: uniq(seenDesc, cm.desc, '(hub)', url), url, ld: crumbs([['Orbit', '/'], [nm, url]]),
-    body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(k === 9 || k === 10 ? 'SEBA ' + nm : nm) + ': subjects and chapters</h1><ul>' + list.map(x => x.link).join('') + '</ul>' +
+  out(url, page({ title: uniq(seenTitle, cm.title, '[hub]', url), desc: uniq(seenDesc, cm.desc, '(hub)', url), url, ld: crumbs([['Jonaki', '/'], [nm, url]]),
+    body: '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(k === 9 || k === 10 ? 'SEBA ' + nm : nm) + ': subjects and chapters</h1><ul>' + list.map(x => x.link).join('') + '</ul>' +
       (k === 10 ? '<p><a href="/seba-class-10-notes/">SEBA Class 10 notes in English and Assamese</a></p>' : '') +
-      (STATIC['class-' + k] ? '<h2>Quick revision pages</h2><ul>' + STATIC['class-' + k].map(x => '<li><a href="' + x.url + '">' + esc(x.title) + '</a></li>').join('') + '</ul>' : '') + '<a class="cta" href="/">Open Orbit</a>' }));
+      (STATIC['class-' + k] ? '<h2>Quick revision pages</h2><ul>' + STATIC['class-' + k].map(x => '<li><a href="' + x.url + '">' + esc(x.title) + '</a></li>').join('') + '</ul>' : '') + '<a class="cta" href="/">Open Jonaki</a>' }));
   add(url, '0.9', d, 'class-' + k);
   learnList.push('<h2><a href="' + url + '">' + esc(nm) + '</a></h2><ul>' + list.map(x => x.link).join('') + '</ul>');
 }
@@ -168,11 +168,11 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
     out(url, page({
       title: 'SEBA Class 10 Notes | দশম শ্ৰেণীৰ নোট – Science, Maths',
       desc: 'Free SEBA HSLC Class 10 chapter notes with a short summary and key points, in English and Assamese. Science, Mathematics and Social Science. No login needed.',
-      url, ld: crumbs([['Orbit', '/'], ['SEBA Class 10 notes', url]]),
-      body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>SEBA Class 10 notes (HSLC)</h1>' +
-        '<p>Short chapter notes for students of Class 10 in Assam. Every note has a summary and the key points you need to revise, and each one is available in English and in Assamese so you can read it in your own medium. Read the note first, then practise the textbook questions of the same chapter in the Orbit AI Tutor app.</p>' +
+      url, ld: crumbs([['Jonaki', '/'], ['SEBA Class 10 notes', url]]),
+      body: '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a></nav><h1>SEBA Class 10 notes (HSLC)</h1>' +
+        '<p>Short chapter notes for students of Class 10 in Assam. Every note has a summary and the key points you need to revise, and each one is available in English and in Assamese so you can read it in your own medium. Read the note first, then practise the textbook questions of the same chapter in the Jonaki AI app.</p>' +
         sections + (c10.length ? '<h2>Chapter-wise questions</h2><ul>' + c10.join('') + '</ul>' : '') +
-        '<p>All notes are free and need no login. For AI answers and whiteboard videos, sign in with Google in the app.</p><a class="cta" href="/">Open Orbit</a>'
+        '<p>All notes are free and need no login. For AI answers and whiteboard videos, sign in with Google in the app.</p><a class="cta" href="/">Open Jonaki</a>'
     }));
     add(url, '0.9', LM.lastmodOf(['freenotes.js']));
   }
@@ -181,101 +181,101 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
 {
   const UPDATED = '27 November 2026', UPDATED_ISO = '2026-11-27';   // the legal pages carry this date as text, so it is also their real lastmod
   const WA = '919350633795';   // same WhatsApp number the app already uses for "Request a video"; change it here to change the Contact page
-  const waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Orbit AI Tutor: ');
-  const nav = name => '<nav><a href="/">Orbit</a> › ' + name + '</nav>';
-  const cta = '<a class="cta" href="/">Open Orbit</a>';
+  const waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Jonaki AI: ');
+  const nav = name => '<nav><a href="/">Jonaki</a> › ' + name + '</nav>';
+  const cta = '<a class="cta" href="/">Open Jonaki</a>';
   const info = (url, title, desc, name, body, pr, extraLd, lm) => {
-    out(url, page({ title, desc, url, ld: [crumbs([['Orbit', '/'], [name, url]])].concat(extraLd || []), body: nav(name) + body }));
+    out(url, page({ title, desc, url, ld: [crumbs([['Jonaki', '/'], [name, url]])].concat(extraLd || []), body: nav(name) + body }));
     add(url, pr, lm);
   };
 
-  info('/about/', 'About Orbit AI Tutor – Free Study Helper, Assam',
-    'Orbit AI Tutor is a free study helper for school students in Assam: chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper.', 'About',
-    '<h1>About Orbit AI Tutor</h1>' +
-    '<p>Orbit AI Tutor is a free study helper for school students in Assam. It lists the textbook questions chapter by chapter and gives short, textbook-style answers with an AI study helper, so a student can understand a lesson and revise it at home.</p>' +
-    '<h2>What you can do on Orbit</h2><ul>' +
+  info('/about/', 'About Jonaki AI – Free Study Helper, Assam',
+    'Jonaki AI is a free study helper for school students in Assam: chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper.', 'About',
+    '<h1>About Jonaki AI</h1>' +
+    '<p>Jonaki AI is a free study helper for school students in Assam. It lists the textbook questions chapter by chapter and gives short, textbook-style answers with an AI study helper, so a student can understand a lesson and revise it at home.</p>' +
+    '<h2>What you can do on Jonaki</h2><ul>' +
     '<li>Read free chapter notes (a short summary and key points) in English and Assamese. No login is needed. <a href="/notes/">Free notes</a></li>' +
     '<li>Practise chapter-wise textbook questions for several classes and subjects. <a href="/learn/">All classes and subjects</a></li>' +
     '<li>Get an AI answer for a question, translate it, and listen to it.</li>' +
     '<li>Use Bolo, a speaking practice for small children (letters, numbers, tables and poems), in Kid mode.</li>' +
     '<li>Let a parent or mentor set a daily study time and get an alert if the child has not started.</li>' +
     '<li>Let a teacher create a class and give homework.</li></ul>' +
-    '<h2>Free to use</h2><p>Orbit is free to use. Free notes need no login. AI answers and saving your progress need a Google sign-in.</p>' +
-    '<h2>About the AI answers</h2><p>AI answers can sometimes be wrong or incomplete. Always check an important answer with your textbook and your teacher. The chapter notes on Orbit are written in our own words as a revision aid, not as a copy of the textbook.</p>' + cta +
+    '<h2>Free to use</h2><p>Jonaki is free to use. Free notes need no login. AI answers and saving your progress need a Google sign-in.</p>' +
+    '<h2>About the AI answers</h2><p>AI answers can sometimes be wrong or incomplete. Always check an important answer with your textbook and your teacher. The chapter notes on Jonaki are written in our own words as a revision aid, not as a copy of the textbook.</p>' + cta +
     '<p>Questions or feedback? See <a href="/faq/">FAQ</a> or <a href="/contact/">Contact</a>.</p>', '0.5');
 
   const FAQ = [
-    ['What is Orbit AI Tutor and who is it for?', 'Orbit AI Tutor is a free study helper for school students in Assam. It has chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper that gives short answers. Parents, teachers and mentors can also use it to follow a child’s study.'],
-    ['Is Orbit free?', 'Most of Orbit is free: the chapter questions, the notes and the study helper. Some video lessons are paid. The price and the number of days are shown in the app before you pay, it is a one-time payment with no automatic renewal, and the Refunds page explains what happens if something goes wrong.'],
-    ['Which classes and subjects are available?', 'Orbit has several classes and subjects, such as Science, Mathematics, English, Social Science and Assamese, and more chapters are added over time. The full list is on the All classes and subjects page (/learn/). Free SEBA Class 10 notes are on the SEBA Class 10 notes page (/seba-class-10-notes/).'],
+    ['What is Jonaki AI and who is it for?', 'Jonaki AI is a free study helper for school students in Assam. It has chapter-wise textbook questions, free notes in English and Assamese, and an AI study helper that gives short answers. Parents, teachers and mentors can also use it to follow a child’s study.'],
+    ['Is Jonaki free?', 'Most of Jonaki is free: the chapter questions, the notes and the study helper. Some video lessons are paid. The price and the number of days are shown in the app before you pay, it is a one-time payment with no automatic renewal, and the Refunds page explains what happens if something goes wrong.'],
+    ['Which classes and subjects are available?', 'Jonaki has several classes and subjects, such as Science, Mathematics, English, Social Science and Assamese, and more chapters are added over time. The full list is on the All classes and subjects page (/learn/). Free SEBA Class 10 notes are on the SEBA Class 10 notes page (/seba-class-10-notes/).'],
     ['Why do I need to log in, and does it have to be Google?', 'Free notes need no login. To get AI answers, save answers, and keep your progress, you sign in with your Google account. Google is the only sign-in option for now.'],
     ['Who writes the notes, and are the AI answers always correct?', 'The chapter notes are written in our own words as a revision aid. They are not a copy of the textbook, so please keep reading your textbook. AI answers are produced by an AI and can sometimes be wrong or incomplete, so check important answers with your textbook and your teacher.'],
     ['What are Kid mode and Mentor?', 'Kid mode opens only Bolo, a simple speaking practice for small children. On a parent’s phone, “I am parent” connects to the child’s phone with a code, shows the child’s day, and lets the parent set a daily time limit and turn the microphone on or off. “I am mentor” opens Padhai ka time, where a parent or mentor sets a daily study time and gets an alert if the child has not started.'],
-    ['How safe is my child’s data?', 'Orbit keeps only what it needs to work: the Google account name and email, saved answers, progress and scores. Kid mode shares only a small summary with the parent, such as the minutes practised and how many answers were right. Orbit does not use the camera. The microphone works only when you allow it. Read the full details on the Privacy page (/privacy/).'],
+    ['How safe is my child’s data?', 'Jonaki keeps only what it needs to work: the Google account name and email, saved answers, progress and scores. Kid mode shares only a small summary with the parent, such as the minutes practised and how many answers were right. Jonaki does not use the camera. The microphone works only when you allow it. Read the full details on the Privacy page (/privacy/).'],
     ['I found a mistake, or I want a new chapter. What should I do?', 'Please send us a message on the Contact page (/contact/) with the class, subject, chapter and question number. We read every message.']
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) };
-  info('/faq/', 'FAQ – Orbit AI Tutor: Free Study Helper, Assam',
-    'Answers to common questions about Orbit AI Tutor: is it free, which classes and subjects it has, login, AI answers, Kid mode, Mentor and your child’s data.', 'FAQ',
+  info('/faq/', 'FAQ – Jonaki AI: Free Study Helper, Assam',
+    'Answers to common questions about Jonaki AI: is it free, which classes and subjects it has, login, AI answers, Kid mode, Mentor and your child’s data.', 'FAQ',
     '<h1>Frequently asked questions</h1>' + FAQ.map(f => '<h2>' + esc(f[0]) + '</h2><p>' + esc(f[1]) + '</p>').join('') +
     '<p>Still have a question? <a href="/contact/">Contact us</a>.</p>' + cta, '0.6', [faqLd]);
 
-  info('/privacy/', 'Privacy Policy – Orbit AI Tutor',
-    'How Orbit AI Tutor handles your data: Google sign-in, saved study data, Kid mode, microphone, analytics, and how to ask for your data to be deleted.', 'Privacy',
+  info('/privacy/', 'Privacy Policy – Jonaki AI',
+    'How Jonaki AI handles your data: Google sign-in, saved study data, Kid mode, microphone, analytics, and how to ask for your data to be deleted.', 'Privacy',
     '<h1>Privacy Policy</h1><p>Last updated: ' + UPDATED + '</p>' +
-    '<p>Orbit AI Tutor is a study helper for school students, with free and paid parts. This page explains what Orbit collects, why, and what you can do about it. We keep it short and plain on purpose.</p>' +
-    '<h2>What Orbit collects</h2><ul>' +
-    '<li><b>Account:</b> when you sign in with Google, Orbit receives your name, email address and profile picture through Google sign-in.</li>' +
+    '<p>Jonaki AI is a study helper for school students, with free and paid parts. This page explains what Jonaki collects, why, and what you can do about it. We keep it short and plain on purpose.</p>' +
+    '<h2>What Jonaki collects</h2><ul>' +
+    '<li><b>Account:</b> when you sign in with Google, Jonaki receives your name, email address and profile picture through Google sign-in.</li>' +
     '<li><b>Study data:</b> your chosen course, saved answers and favourites, progress and scores, and class or homework data if you join a class.</li>' +
     '<li><b>Kid mode and study time:</b> a link code between a child’s phone and a parent’s phone, a small daily summary (minutes practised, how many answers were right or need repeating), the limit and microphone setting a parent chooses, and the study-time plan. If a parent turns on alerts, a notification address for that phone is stored.</li>' +
     '<li><b>Microphone:</b> Bolo uses the microphone only when you allow it in your browser. For one exercise (“Saath me bolo”), and only if a parent turns it on, a recording is shared with the parent and deleted after 2 hours.</li>' +
-    '<li><b>Payments:</b> if you pay for paid videos, the payment is handled by Razorpay. Orbit never sees or stores your card, UPI or bank details. Orbit keeps only the payment id, order id, amount, number of days unlocked and the date, to unlock your videos and to help you if something goes wrong.</li>' +
+    '<li><b>Payments:</b> if you pay for paid videos, the payment is handled by Razorpay. Jonaki never sees or stores your card, UPI or bank details. Jonaki keeps only the payment id, order id, amount, number of days unlocked and the date, to unlock your videos and to help you if something goes wrong.</li>' +
     AD.privacyAds(ADS) +
     '<li><b>Questions you ask:</b> the text of a question is sent to an AI service to produce the answer.</li>' +
-    '<li><b>Usage analytics:</b> Orbit uses Google Analytics and Microsoft Clarity to see which screens are used and how. Our own analytics events send only ids and numbers (such as a chapter number), never your name, email or the text of your questions. Clarity may record anonymous screen interactions such as taps and scrolling.</li></ul>' +
-    '<p>Orbit does not use the camera and does not collect photos.</p>' +
-    '<h2>Why we use it</h2><p>To run the app, show your progress, give AI answers, send study-time alerts when a parent asks for them, keep Orbit working, and improve it.</p>' +
-    '<h2>Who helps us run Orbit</h2><p>Orbit uses Google (Firebase sign-in, database, hosting, Analytics and the AI service), Render (our server), Backblaze (video files), Razorpay (payments) and Microsoft (Clarity). These services process data for us to run Orbit. We do not sell your data.</p>' +
-    '<h2>Sharing inside Orbit</h2><p>A parent who connects with your code can see the child summary described above. A teacher can see homework and scores of the students in their class. Nothing else is shown to other users.</p>' +
+    '<li><b>Usage analytics:</b> Jonaki uses Google Analytics and Microsoft Clarity to see which screens are used and how. Our own analytics events send only ids and numbers (such as a chapter number), never your name, email or the text of your questions. Clarity may record anonymous screen interactions such as taps and scrolling.</li></ul>' +
+    '<p>Jonaki does not use the camera and does not collect photos.</p>' +
+    '<h2>Why we use it</h2><p>To run the app, show your progress, give AI answers, send study-time alerts when a parent asks for them, keep Jonaki working, and improve it.</p>' +
+    '<h2>Who helps us run Jonaki</h2><p>Jonaki uses Google (Firebase sign-in, database, hosting, Analytics and the AI service), Render (our server), Backblaze (video files), Razorpay (payments) and Microsoft (Clarity). These services process data for us to run Jonaki. We do not sell your data.</p>' +
+    '<h2>Sharing inside Jonaki</h2><p>A parent who connects with your code can see the child summary described above. A teacher can see homework and scores of the students in their class. Nothing else is shown to other users.</p>' +
     '<h2>Children</h2><p>Kid mode is meant to be set up and watched by a parent. A parent can disconnect at any time from the app (“Sab parent hatao”). A parent can also ask us to delete a child’s data.</p>' +
     '<h2>Your choices</h2><ul><li>Turn the microphone or notifications off any time in your browser or phone settings.</li><li>Sign out from the app.</li><li>Ask us to delete your account data, or to show what we hold, on the <a href="/contact/">Contact</a> page.</li></ul>' +
     '<h2>Changes</h2><p>If this policy changes, we will update the date at the top.</p>' +
     '<p>Questions about privacy? <a href="/contact/">Contact us</a>.</p>', '0.3', null, UPDATED_ISO);
 
-  info('/terms/', 'Terms of Use – Orbit AI Tutor',
-    'The simple rules for using Orbit AI Tutor: free use for learning, AI answers can be wrong, respect other users, and how we may change the service.', 'Terms',
+  info('/terms/', 'Terms of Use – Jonaki AI',
+    'The simple rules for using Jonaki AI: free use for learning, AI answers can be wrong, respect other users, and how we may change the service.', 'Terms',
     '<h1>Terms of Use</h1><p>Last updated: ' + UPDATED + '</p>' +
-    '<p>By using Orbit AI Tutor you agree to these simple terms.</p>' +
-    '<h2>Using Orbit</h2><ul><li>Orbit is for learning. Please use it for your own study, or to help a child or student you look after.</li><li>Children should use Orbit with the guidance of a parent or teacher.</li><li>Keep your Google account and any link codes private. You are responsible for what happens on your account.</li></ul>' +
-    '<h2>AI answers and notes</h2><p>Answers from the AI and the chapter notes are study aids. They can contain mistakes. Check important answers with your textbook and your teacher. Orbit does not guarantee that an answer is correct or complete.</p>' +
-    '<h2>Please do not</h2><ul><li>try to break, overload or misuse Orbit or its AI service;</li><li>copy Orbit’s content in bulk with automated tools;</li><li>use someone else’s account or link code;</li><li>post or share anything harmful or unlawful.</li></ul>' +
-    '<h2>Content</h2><p>Textbooks and the questions taken from them belong to their respective owners. Orbit is an independent project and is not run by, or officially connected to, any school board.</p>' +
-    '<h2>Paid video lessons</h2><ul><li>Most of Orbit is free. Some video lessons are paid.</li><li>One payment unlocks all paid videos for the number of days shown in the payment window, before you pay. The price shown there is the price you pay.</li><li>It is a one-time payment. It does not renew by itself, so there is nothing to cancel. Your access simply ends on the end date. If you pay again before then, the new days are added after the days you still have.</li><li>Payments are handled by Razorpay. Orbit never sees or stores your card, UPI or bank details.</li><li>The paid videos are for the student who paid, on their own account. Please do not share your account or copy the videos.</li><li>If a payment fails, is taken twice, or the videos do not unlock, see the <a href="/refund/">Refunds</a> page.</li></ul>' +
-    '<h2>Changes to the service</h2><p>Orbit is provided “as is”. We may change, pause or stop any part of Orbit, and we may limit use to keep it available for everyone. To the extent the law allows, we are not responsible for loss caused by using Orbit.</p>' +
+    '<p>By using Jonaki AI you agree to these simple terms.</p>' +
+    '<h2>Using Jonaki</h2><ul><li>Jonaki is for learning. Please use it for your own study, or to help a child or student you look after.</li><li>Children should use Jonaki with the guidance of a parent or teacher.</li><li>Keep your Google account and any link codes private. You are responsible for what happens on your account.</li></ul>' +
+    '<h2>AI answers and notes</h2><p>Answers from the AI and the chapter notes are study aids. They can contain mistakes. Check important answers with your textbook and your teacher. Jonaki does not guarantee that an answer is correct or complete.</p>' +
+    '<h2>Please do not</h2><ul><li>try to break, overload or misuse Jonaki or its AI service;</li><li>copy Jonaki’s content in bulk with automated tools;</li><li>use someone else’s account or link code;</li><li>post or share anything harmful or unlawful.</li></ul>' +
+    '<h2>Content</h2><p>Textbooks and the questions taken from them belong to their respective owners. Jonaki is an independent project and is not run by, or officially connected to, any school board.</p>' +
+    '<h2>Paid video lessons</h2><ul><li>Most of Jonaki is free. Some video lessons are paid.</li><li>One payment unlocks all paid videos for the number of days shown in the payment window, before you pay. The price shown there is the price you pay.</li><li>It is a one-time payment. It does not renew by itself, so there is nothing to cancel. Your access simply ends on the end date. If you pay again before then, the new days are added after the days you still have.</li><li>Payments are handled by Razorpay. Jonaki never sees or stores your card, UPI or bank details.</li><li>The paid videos are for the student who paid, on their own account. Please do not share your account or copy the videos.</li><li>If a payment fails, is taken twice, or the videos do not unlock, see the <a href="/refund/">Refunds</a> page.</li></ul>' +
+    '<h2>Changes to the service</h2><p>Jonaki is provided “as is”. We may change, pause or stop any part of Jonaki, and we may limit use to keep it available for everyone. To the extent the law allows, we are not responsible for loss caused by using Jonaki.</p>' +
     '<h2>Privacy</h2><p>How we handle your data is explained on the <a href="/privacy/">Privacy</a> page.</p>' +
     '<p>Questions? <a href="/contact/">Contact us</a>.</p>', '0.3', null, UPDATED_ISO);
 
-  info('/refund/', 'Refund and Cancellation Policy – Orbit AI Tutor',
-    'How payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor: one-time payment, no auto-renewal, failed or double payments.', 'Refunds',
+  info('/refund/', 'Refund and Cancellation Policy – Jonaki AI',
+    'How payments, cancellation and refunds work for the paid video lessons on Jonaki AI: one-time payment, no auto-renewal, failed or double payments.', 'Refunds',
     '<h1>Refund and Cancellation Policy</h1><p>Last updated: ' + UPDATED + '</p>' +
-    '<p>This page explains how payments, cancellation and refunds work for the paid video lessons on Orbit AI Tutor. Most of Orbit is free and never needs a payment.</p>' +
+    '<p>This page explains how payments, cancellation and refunds work for the paid video lessons on Jonaki AI. Most of Jonaki is free and never needs a payment.</p>' +
     '<h2>What you pay for</h2><p>A payment unlocks all paid videos for the number of days shown in the payment window, before you pay. It is a one-time payment made through Razorpay. It is not a subscription and it never renews by itself.</p>' +
     '<h2>Cancellation</h2><p>Because nothing renews automatically, there is nothing to cancel. Your access ends on its end date, and you are not charged again unless you choose to pay again.</p>' +
-    '<h2>Money was taken, but the videos did not unlock</h2><p>Videos normally unlock within a few minutes, even if you closed the app during the payment. If they do not unlock, please <a href="/contact/">contact us</a> within 7 days with the payment id (it starts with “pay_” and is in your payment message or your UPI or bank app) and the Google account you use on Orbit. We will unlock the videos or refund the full amount.</p>' +
+    '<h2>Money was taken, but the videos did not unlock</h2><p>Videos normally unlock within a few minutes, even if you closed the app during the payment. If they do not unlock, please <a href="/contact/">contact us</a> within 7 days with the payment id (it starts with “pay_” and is in your payment message or your UPI or bank app) and the Google account you use on Jonaki. We will unlock the videos or refund the full amount.</p>' +
     '<h2>Failed or double payments</h2><ul><li>If a payment fails and the money was deducted, it is normally returned to you automatically by your bank or by Razorpay.</li><li>If you paid twice for the same thing by mistake, we refund the extra payment.</li></ul>' +
     '<h2>Other refunds</h2><p>Paid lessons are available as soon as the payment is confirmed, so we do not refund a payment that worked properly and unlocked the videos, unless the videos cannot be played because of a problem on our side that we could not fix. <a href="/contact/">Contact us</a> and we will look at your case.</p>' +
     '<h2>How a refund is paid</h2><p>An approved refund goes back to the same payment method you used (UPI, card or bank). It usually reaches you within 5 to 7 working days after it is approved, depending on your bank. When a payment is refunded in full, the days that payment unlocked end.</p>' +
     '<p>Questions? <a href="/contact/">Contact us</a>. Please do not send passwords or one-time codes.</p>', '0.3', null, UPDATED_ISO);
 
-  info('/contact/', 'Contact Orbit AI Tutor',
-    'Contact Orbit AI Tutor for questions, feedback, mistakes in a chapter, new chapter requests, or to ask for your data to be deleted.', 'Contact',
-    '<h1>Contact Orbit</h1><p>Write to us for a question, feedback, a mistake you found, a new chapter you want, or to ask for your data to be deleted.</p>' +
+  info('/contact/', 'Contact Jonaki AI',
+    'Contact Jonaki AI for questions, feedback, mistakes in a chapter, new chapter requests, or to ask for your data to be deleted.', 'Contact',
+    '<h1>Contact Jonaki</h1><p>Write to us for a question, feedback, a mistake you found, a new chapter you want, or to ask for your data to be deleted.</p>' +
     '<p><a class="cta" href="' + waLink + '" rel="noopener">Message us on WhatsApp</a></p>' +
     '<h2>What to include</h2><ul><li>The class, subject and chapter, and the question number if it is about a question.</li><li>A short description of the problem or request.</li></ul>' +
     '<p>Please do not send passwords or one-time codes.</p>' +
     '<p>You can also read the <a href="/faq/">FAQ</a> and the <a href="/privacy/">Privacy</a> page.</p>', '0.4');
 }
-out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1>' + learnList.join('') }));
+out('/learn/', page({ title: 'Classes and Subjects – Jonaki AI (Assam)', desc: 'All classes and subjects on Jonaki AI: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Jonaki', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Jonaki</a></nav><h1>Classes and subjects</h1>' + learnList.join('') }));
 // ---- Exam updates: /exam-updates/ hub + one page per exam (exam-data.js). Updates come from seo-content/exam-updates.json. ----
 const EXD = require('./exam-data.js');
 // Ordering and age use addedAt (the day the bot first saw a notice) and fall back to publishedAt; entries older than 180 days are not shown.
@@ -295,18 +295,18 @@ const exNote = '<p class="xm">Updates are collected from official websites. Alwa
 let exPages = 0;
 for (const g of EXD.GROUPS) for (const x of g.exams) {
   const ups = EXU.filter(u => u.exam === x.slug), url = '/exam-updates/' + x.slug + '/';
-  out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Orbit AI Tutor', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
-    ld: crumbs([['Orbit', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
-    body: '<nav><a href="/">Orbit</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
-      (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Orbit checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
+  out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Jonaki AI', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
+    ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
+    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
+      (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
   if (ups.length) add(url, '0.7', exKey(ups[0]) || null);
   exPages++;
 }
 const exCards = EXD.GROUPS.map(g => '<h2>' + esc(g.name) + '</h2><p class="xm">' + esc(g.blurb) + '</p><ul class="xg">' + g.exams.map(x => '<li data-x="' + esc((x.name + ' ' + x.body + ' ' + x.note).toLowerCase()) + '"><a class="xc" href="/exam-updates/' + x.slug + '/"><span class="xk">' + esc(x.body.toUpperCase()) + '</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.note) + '</p><span class="go">View updates →</span></a></li>').join('') + '</ul>').join('');
-out('/exam-updates/', page({ title: 'Assam Exams List and Updates – HSLC, HS, APSC, ADRE, SLPRB, TET | Orbit AI Tutor',
+out('/exam-updates/', page({ title: 'Assam Exams List and Updates – HSLC, HS, APSC, ADRE, SLPRB, TET | Jonaki AI',
   desc: 'All Assam exams in one place: HSLC, HS, APSC CCE, ADRE Grade III and IV, Assam Police, Assam TET, Assam CEE and university exams. Open an exam to see its latest updates.', url: '/exam-updates/', xcss: XCSS,
-  ld: [crumbs([['Orbit', '/'], ['Exam updates', '/exam-updates/']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: EXD.GROUPS.flatMap(g => g.exams).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: SITE + '/exam-updates/' + x.slug + '/' })) }],
-  body: '<nav><a href="/">Orbit</a></nav><p class="xk">EXAM UPDATES</p><h1>Choose your Assam exam</h1><p>Open an exam to see its latest results, admit cards, dates and notices from official websites.</p>' +
+  ld: [crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: EXD.GROUPS.flatMap(g => g.exams).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: SITE + '/exam-updates/' + x.slug + '/' })) }],
+  body: '<nav><a href="/">Jonaki</a></nav><p class="xk">EXAM UPDATES</p><h1>Choose your Assam exam</h1><p>Open an exam to see its latest results, admit cards, dates and notices from official websites.</p>' +
     '<p><input id="xs" class="xs" type="search" placeholder="Search an exam, for example ADRE" aria-label="Search exams"></p>' +
     (EXU.length ? '<h2>Latest updates</h2>' + EXU.slice(0, 10).map(u => exUpdate(u, true)).join('') : '') + exCards + exNote +
     '<script>(function(){var i=document.getElementById("xs");if(!i)return;i.addEventListener("input",function(){var q=i.value.toLowerCase();document.querySelectorAll("[data-x]").forEach(function(e){e.hidden=!!q&&e.getAttribute("data-x").indexOf(q)<0})})})()</script>' }));

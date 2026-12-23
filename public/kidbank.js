@@ -1,4 +1,4 @@
-// Orbit kid questions (Class 1 to 3) for "Padhai ka time": original, simple questions made by small generators. No textbook text, no AI, no network.
+// Jonaki kid questions (Class 1 to 3) for "Padhai ka time": original, simple questions made by small generators. No textbook text, no AI, no network.
 //   KIDBANK.make(cls, subj, lang, rnd)  ->  { subj, kind, text, say, sayLang, visual, opts:[strings], ans:index, meta }
 //   cls 1..3   subj 'ginti' | 'eng' | 'asm' | 'evs'   lang 'hing' | 'en' | 'as' | 'bn'   rnd = () => number in [0,1) (default Math.random; tests pass a fixed one)
 // Every question has exactly one right option. `meta` carries the numbers so tests can work the answer out again on their own.
