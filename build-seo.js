@@ -131,6 +131,21 @@ for (const c of Q.courses) {
   if (c.class === 10) c10.push('<li><a href="' + cBase + '">' + esc(cName) + '</a></li>');
   (classes[c.class] = classes[c.class] || []).push({ c, cBase, cName, nCh: chs.length, nQ: cQ, nSol: cSol, date: cDate, link: '<li><a href="' + cBase + '">' + esc(cName) + '</a> (' + chs.length + ' chapters, ' + cQ + ' questions' + (cSol ? ', ' + cSol + ' with solutions' : '') + ')</li>' });
 }
+// Hand-written revision pages: seo-static/class-N/<slug>/index.html is copied as it is (build step above wipes public/class-N), listed in the sitemap
+// and linked from its class hub. Put a <title> and a canonical link in each file.
+const STATIC = {};
+{ const root = path.join(__dirname, 'seo-static');
+  if (fs.existsSync(root)) for (const cd of fs.readdirSync(root).filter(f => /^class-\d+$/.test(f)).sort()) for (const slug of fs.readdirSync(path.join(root, cd)).sort()) {
+    const src = path.join(root, cd, slug, 'index.html'); if (!fs.existsSync(src)) continue;
+    const html = fs.readFileSync(src, 'utf8'), url = '/' + cd + '/' + slug + '/', t = /<title>([^<]*)<\/title>/.exec(html);
+    if (sm.some(u => u.loc === url)) continue;                     // a generated page already owns this address
+    const desc = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '', ttl = t ? t[1].replace(/\s*\|.*$/, '') : slug;
+    const ldj = html.includes('application/ld+json') ? '' : '<script type="application/ld+json">' + JSON.stringify([crumbs([['Orbit', '/'], ['Class ' + cd.replace('class-', ''), '/' + cd + '/'], [ttl, url]]),
+      { '@context': 'https://schema.org', '@type': 'LearningResource', name: ttl, description: desc, url: SITE + url, inLanguage: /lang="as"/.test(html) ? ['en', 'as'] : 'en', isAccessibleForFree: true, provider: ORG, educationalLevel: 'Class ' + cd.replace('class-', '') }]).replace(/</g, '\\u003c') + '</script>';
+    const d = path.join(PUB, cd, slug); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), ldj ? html.replace('</head>', ldj + '</head>') : html);
+    add(url, '0.7', LM.gitDate('seo-static/' + cd + '/' + slug + '/index.html'), cd);
+    (STATIC[cd] = STATIC[cd] || []).push({ url, title: ttl });
+  } }
 // Class hubs (/class-N/): every subject of a class on one page, so each subject page is two clicks from the home page.
 const learnList = [];
 for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
@@ -138,7 +153,8 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
   const nm = k === 19 ? 'ADRE' : 'Class ' + k;
   out(url, page({ title: uniq(seenTitle, cm.title, '[hub]', url), desc: uniq(seenDesc, cm.desc, '(hub)', url), url, ld: crumbs([['Orbit', '/'], [nm, url]]),
     body: '<nav><a href="/">Orbit</a> › <a href="/learn/">Classes</a></nav><h1>' + esc(k === 9 || k === 10 ? 'SEBA ' + nm : nm) + ': subjects and chapters</h1><ul>' + list.map(x => x.link).join('') + '</ul>' +
-      (k === 10 ? '<p><a href="/seba-class-10-notes/">SEBA Class 10 notes in English and Assamese</a></p>' : '') + '<a class="cta" href="/">Open Orbit</a>' }));
+      (k === 10 ? '<p><a href="/seba-class-10-notes/">SEBA Class 10 notes in English and Assamese</a></p>' : '') +
+      (STATIC['class-' + k] ? '<h2>Quick revision pages</h2><ul>' + STATIC['class-' + k].map(x => '<li><a href="' + x.url + '">' + esc(x.title) + '</a></li>').join('') + '</ul>' : '') + '<a class="cta" href="/">Open Orbit</a>' }));
   add(url, '0.9', d, 'class-' + k);
   learnList.push('<h2><a href="' + url + '">' + esc(nm) + '</a></h2><ul>' + list.map(x => x.link).join('') + '</ul>');
 }

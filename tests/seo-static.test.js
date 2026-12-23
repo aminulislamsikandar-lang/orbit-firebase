@@ -1,0 +1,20 @@
+// Hand-written revision pages (seo-static/): copied by build-seo.js, in the sitemap, linked from the class hub, no leftover "ASSEB".
+// Run: node tests/seo-static.test.js
+const fs = require('fs'), path = require('path'), cp = require('child_process'), assert = require('assert');
+const root = path.join(__dirname, '..');
+let n = 0; const ok = (c, m) => { assert(c, m); n++; };
+const src = path.join(root, 'seo-static', 'class-10');
+const slugs = fs.readdirSync(src).filter(d => fs.existsSync(path.join(src, d, 'index.html')));
+ok(slugs.length >= 3, 'the three Class 10 revision pages are tracked in seo-static/');
+cp.execFileSync(process.execPath, [path.join(root, 'build-seo.js')], { cwd: root, stdio: 'ignore' });
+const hub = fs.readFileSync(path.join(root, 'public', 'class-10', 'index.html'), 'utf8');
+const sm = fs.readFileSync(path.join(root, 'public', 'sitemap-class-10.xml'), 'utf8');
+for (const s of slugs) {
+  const html = fs.readFileSync(path.join(src, s, 'index.html'), 'utf8'), out = path.join(root, 'public', 'class-10', s, 'index.html');
+  ok(fs.existsSync(out) && fs.readFileSync(out, 'utf8') === html, s + ': copied unchanged to public/');
+  ok(/<title>[^<]{10,}<\/title>/.test(html) && /<meta name="description" content="[^"]{30,}"/.test(html) && html.includes('<link rel="canonical" href="https://orbittutorial.web.app/class-10/' + s + '/">'), s + ': has a title, a description and its own canonical link');
+  ok(!/ASSEB/.test(html) && /not a government website/i.test(html), s + ': names SEBA (not ASSEB) and says Orbit is not a government site');
+  ok(hub.includes('href="/class-10/' + s + '/"'), s + ': linked from the Class 10 hub');
+  ok(sm.includes('<loc>https://orbittutorial.web.app/class-10/' + s + '/</loc>'), s + ': in the Class 10 sitemap');
+}
+console.log(n + ' passed, 0 failed');

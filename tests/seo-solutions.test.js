@@ -75,7 +75,8 @@ t('no FAQPage/QAPage/Quiz on chapter pages (no visible FAQ, many questions per p
 const lr = c1.ld.find(o => o['@type'] === 'LearningResource');
 t('LearningResource states language, level, free access, provider and the same URL as the page', lr.inLanguage === 'as' && /Class 10/.test(lr.educationalLevel) && lr.isAccessibleForFree === true && lr.provider.name === 'Orbit AI Tutor' && lr.url.endsWith('/class-10/mathematics-assamese-medium/real-numbers/') && lr.learningResourceType === 'Exercise questions with solutions');
 t('schema name matches the visible page title', lr.name.replace(/&amp;/g, '&') === c1.title.replace(/&amp;/g, '&'));
-const hubs = all.filter(x => /^\/class-\d+\/[^/]+\/$/.test(x.url));
+const staticUrls = new Set(fs.readdirSync(path.join(ROOT, 'seo-static')).flatMap(c => fs.readdirSync(path.join(ROOT, 'seo-static', c)).map(s => '/' + c + '/' + s + '/')));   // hand-written revision pages are not subject hubs
+const hubs = all.filter(x => /^\/class-\d+\/[^/]+\/$/.test(x.url) && !staticUrls.has(x.url));
 t('subject hub pages carry Course schema', hubs.length > 40 && hubs.every(x => types(x).includes('Course')));
 t('FAQ page keeps its FAQPage schema (visible FAQ)', all.find(x => x.url === '/faq/').ld.some(o => o['@type'] === 'FAQPage'));
 
