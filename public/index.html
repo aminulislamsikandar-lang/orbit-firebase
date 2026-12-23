@@ -395,7 +395,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <aside id="side" class="side" aria-label="Menu" aria-hidden="true" inert></aside>
 <div id="inst" class="inst" hidden></div>
 <div id="app"><div class="lpg lpv">
-<header class="lp-bar"><a class="logo" href="/">🪐 Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b" data-sound aria-label="Sound">🔇</button><button type="button" class="lp-b dk" disabled>Sign in</button></div></header>
+<header class="lp-bar"><a class="logo" href="/">🪐 Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" disabled>Sign in</button></div></header>
 <main>
 <div class="lp-sr"><h1>Free question answer, notes and an AI tutor for students in Assam</h1><p class="lp-lead">Read chapter-wise textbook questions, ready-made Class 10 Maths solutions in Assamese and free notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor in English, Hinglish, Assamese or Bengali, save answers and pin questions.</p></div>
 <section class="lp-scene" data-v="hero"></section>
@@ -1534,7 +1534,7 @@ function devPageHTML(){
 }
 function gateHTML(){
   return `<div class="lpg lpv">
-<header class="lp-bar"><a class="logo" href="/">🪐 Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b" data-sound aria-label="Sound">🔇</button><button type="button" class="lp-b dk" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></div></header>
+<header class="lp-bar"><a class="logo" href="/">🪐 Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></div></header>
 <main>
 <div class="lp-sr"><h1>Free question answer, notes and an AI tutor for students in Assam</h1><p class="lp-lead">Read chapter-wise textbook questions, ready-made Class 10 Maths solutions in Assamese and free notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor in English, Hinglish, Assamese or Bengali, save answers and pin questions.</p></div>
 <section class="lp-scene" data-v="hero"></section>

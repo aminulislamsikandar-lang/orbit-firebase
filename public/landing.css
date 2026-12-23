@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@600;700;800&display=swap');
 .lpg.lpv{--bg:#fdf4e1;--tx:#111;--mut:#3b362f;--card:#fff;--ln:#111;--ac:#111;--acbg:#fed74b;--acln:#111;--sc:#fed74b;background:var(--sc);color:#111}
-html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
+html:has(.lpv){scroll-snap-type:y mandatory;scroll-behavior:smooth}
 .lpv .lp-bar,.lpv .lp-dock{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--sc);transition:background .25s;padding:0 12px}
 .lpv header.lp-bar{top:0;max-width:none;justify-content:space-between;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0}
 .lpv .lp-dock{bottom:0;justify-content:center;height:calc(76px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -91,7 +91,7 @@ html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
 .lpv .scr{left:28cqw;top:28cqw;width:44cqw;height:31cqw;background:#fdf4e1;border:1.1cqw solid #111;border-radius:3cqw;box-shadow:1.6cqw 1.6cqw 0 #111}
 .lpv .deck{left:24cqw;top:59cqw;width:53cqw;height:4.6cqw;background:#fe6fa4;border:.9cqw solid #111;border-radius:99px;box-shadow:1.4cqw 1.4cqw 0 #111}
 .lpv .orb{left:14cqw;top:8cqw;width:14cqw;height:14cqw;border-radius:50%;background:#5b8cff;border:.7cqw solid #111}
-.lpv .pl.blue{left:49%;width:30cqw;height:14cqw;background:none;animation:lpfloat 1.2s ease-in-out infinite alternate}.lpv .pl.blue::after{left:10%;width:80%}
+.lpv .pl.blue{left:50%;width:30cqw;height:14cqw;background:none;animation:lpfloat 1.2s ease-in-out infinite alternate}.lpv .pl.blue::after{left:10%;width:80%}
 .lpv .mini{left:11cqw;top:70cqw;width:12cqw;height:12cqw;border-radius:3cqw;background:#fdf4e1;animation-delay:.7s}
 .lpv .name{left:25cqw;top:72cqw;font-size:7.4cqw;font-weight:800;white-space:pre}
 .lpv .wave{left:25cqw;top:83cqw;width:72cqw;height:2.4cqw;background:radial-gradient(circle at 50% 100%,#0000 45%,#fe6fa4 47% 70%,#0000 72%) 0 0/7cqw 100%}
@@ -106,3 +106,37 @@ html:has(.lpv){scroll-snap-type:y proximity;scroll-behavior:smooth}
 @keyframes lpslide{from{opacity:0;translate:60% 0}}
 @keyframes lpblink{0%,92%,100%{scale:1}95%{scale:1 .1}}
 @keyframes lpblink2{50%{opacity:0}}
+
+/* polish */
+.lpv section.lp-scene{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);scroll-snap-stop:always}
+.lpv .lp-scene>.sc{grid-area:1/1;min-height:0;animation:lpfade .4s ease both;-webkit-mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000);mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000)}
+.lpv .bd{width:min(94cqw,calc(92cqh * 100 / var(--h,143)),760px);aspect-ratio:100/var(--h,143)}
+.lpv .bd>.art{inset:0}
+.lpv .pop{animation:lppop .8s cubic-bezier(.22,1.2,.36,1) both}
+.lpv .slide{animation:lpslide 1s cubic-bezier(.22,1,.36,1) both}
+.lpv .bot{animation:lpbot 1s cubic-bezier(.22,1.15,.36,1) both}
+.lpv .dot{animation:lpbob 1.8s ease-in-out infinite alternate}
+.lpv header.lp-bar,.lpv .lp-dock{transition:background-color .55s ease}
+.lpv{transition:background-color .55s ease}
+.lpv .lp-term{transition:top .7s cubic-bezier(.22,1,.36,1),opacity .45s ease .35s,transform .7s cubic-bezier(.22,1,.36,1) .3s,visibility .45s .35s}
+.lpv .bd.lp-ghost{transition:transform .85s cubic-bezier(.65,0,.35,1),opacity .3s ease .55s}
+.lpv .sc .deco{display:none}
+@container (min-aspect-ratio:1/1){
+.lpv .sc .deco{display:block;position:absolute;width:clamp(28px,5cqw,76px);aspect-ratio:1;border:3px solid #111;border-radius:50%;background:#fdf4e1;box-shadow:4px 4px 0 #111;animation:lpdrift 3.2s ease-in-out infinite alternate}
+.lpv .sc .k1{left:7cqw;top:14cqh}.lpv .sc .k2{left:17cqw;top:46cqh;width:clamp(18px,2.6cqw,38px);background:#5b8cff;animation-delay:-1s}.lpv .sc .k3{left:9cqw;top:72cqh;border-radius:14px;rotate:14deg;background:#fe6fa4;animation-delay:-2s}
+.lpv .sc .k4{right:8cqw;top:18cqh;border-radius:14px;rotate:-12deg;background:#fed74b;animation-delay:-.6s}.lpv .sc .k5{right:18cqw;top:54cqh;width:clamp(18px,2.6cqw,38px);background:#fe6fa4;animation-delay:-1.6s}.lpv .sc .k6{right:7cqw;top:74cqh;background:#6de6b6;animation-delay:-2.4s}
+.lpv .sc-robot .k3,.lpv .sc-robot .k5{background:#fdf4e1}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lpv .lp-scene+.lp-scene>.sc{animation:lpin linear both;animation-timeline:view();animation-range:entry 20% entry 100%}}}
+@keyframes lpin{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes lpfade{from{opacity:0}to{opacity:1}}
+@keyframes lpbob{from{translate:0 -4px}to{translate:0 6px}}
+@keyframes lpdrift{from{translate:0 -10px}to{translate:0 12px}}
+@media(prefers-reduced-motion:reduce){.lpv .sc *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* tall phones: fill the space above and below the drawing */
+@container (max-aspect-ratio:3/4){
+.lpv .sc .k1,.lpv .sc .k3,.lpv .sc .k4,.lpv .sc .k6{display:block;position:absolute;width:30px;aspect-ratio:1;border:2.5px solid #111;border-radius:50%;background:#fdf4e1;box-shadow:3px 3px 0 #111;animation:lpdrift 3.2s ease-in-out infinite alternate}
+.lpv .sc .k1{left:12cqw;top:6cqh}.lpv .sc .k4{right:14cqw;top:8cqh;width:22px;border-radius:7px;rotate:-12deg;background:#fed74b;animation-delay:-1s}
+.lpv .sc .k3{left:20cqw;top:87cqh;width:22px;border-radius:7px;rotate:14deg;background:#fe6fa4;animation-delay:-2s}.lpv .sc .k6{right:11cqw;top:85cqh;background:#5b8cff;animation-delay:-.5s}}
+.lpv .wave{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 4Q5 0 10 4T20 4' fill='none' stroke='%23fe6fa4' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 50%/8cqw 100%}
+.lpv .lp-scene>.sc.out{animation:lpout .22s ease forwards!important}
+@keyframes lpout{from{opacity:1}to{opacity:0}}

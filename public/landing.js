@@ -1,7 +1,6 @@
 // Landing scenes are plain HTML/CSS animations (no video files). Only the visible scene runs.
 (function(){
-  var seen, io, done = false, pages, sound = false, clock = 0, timer;
-  var audio = new Audio(); audio.preload = 'none';
+  var seen, io, done = false, pages, clock = 0, timer;
   function el(tag, props, kids){
     var n = Object.assign(document.createElement(tag), props || {});
     (kids || []).forEach(function(k){ n.append(k); });
@@ -24,15 +23,24 @@
     orbit: ['#fdf4e1', function(){ return [d('lg pop', [d('pl')]), d('big ob pop', null, 'ORBIT'), d('pill pk pro pop', null, 'PRO MAX')]; }],
     laptop: ['#fed74b', function(){ return [d('lap slide', [d('scr', [d('orb'), d('pl blue')]), d('deck')]), d('lg mini pop', [d('pl')]), d('name', typed('Jonaki AI', 1.1, .08)), d('wave')]; }]
   };
-  // Same timing as the sound track
+  // Hero scene start times in seconds
   var HERO = [['window', 0], ['title', 2.8], ['robot', 3.55], ['orbit', 5.75], ['laptop', 8.3]], LOOP = 2.8, END = 12.8;
+  // Top and bottom of each drawing inside the 720x1030 artboard (in cqw)
+  var CROP = { window: [2, 96], title: [2, 111], robot: [0, 104], orbit: [32, 100], laptop: [24, 89] };
   function show(box, name){
     if (box.dataset.s === name) return;
     box.dataset.s = name;
-    box.style.background = '';
-    var sc = d('sc sc-' + name, [d('bd', SCENES[name][1]())]);
+    var c = CROP[name], art = d('art', SCENES[name][1]()), bd = d('bd', [art]);
+    bd.style.setProperty('--h', c[1] - c[0]); art.style.translate = '0 ' + (-c[0]) + 'cqw';
+    var sc = d('sc sc-' + name, [1,2,3,4,5,6].map(function(n){ return d('deco k' + n); }).concat(bd));
     sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'Jonaki AI');
-    box.replaceChildren(sc);
+    // old scene fades out first, then the new one fades in, so two drawings never sit on top of each other
+    var old = [].slice.call(box.children);
+    old.forEach(function(o){ o.classList.add('out'); });
+    if (old.length) sc.style.animationDelay = (box.dataset.wait || .22) + 's';
+    delete box.dataset.wait;
+    box.append(sc);
+    setTimeout(function(){ old.forEach(function(o){ o.remove(); }); }, 260);
   }
   function tint(box, c){ var p = box.closest('.lpv'); if (p) p.style.setProperty('--sc', c); }
   function hero(box){
@@ -45,11 +53,10 @@
     timer = setInterval(function(){
       if (!box.isConnected) return clearInterval(timer);
       var now = Date.now(), dt = (now - last) / 1000; last = now;
-      if (!box.dataset.on || document.hidden) { audio.pause(); return; }
+      if (!box.dataset.on || document.hidden) return;
       if (box.dataset.hold) return;
       clock += dt;
-      if (clock >= END) { clock = LOOP; if (sound) audio.currentTime = LOOP; }
-      if (sound && audio.paused) { audio.currentTime = clock; audio.play().catch(function(){}); }
+      if (clock >= END) clock = LOOP;
       if (!done && clock >= 2.6) { box.dataset.hold = 1; setTimeout(function(){ if (!done && box.isConnected) morph(box); else delete box.dataset.hold; }, 1000); return; }
       hero(box);
     }, 100);
@@ -97,22 +104,25 @@
     var root = box.closest('.lpv'), win = box.querySelector('.win');
     done = true; place();
     if (!win) { delete box.dataset.hold; return; }
-    var r = win.getBoundingClientRect(), a = win.parentNode.getBoundingClientRect();
+    var r = win.getBoundingClientRect(), a = win.closest('.bd').getBoundingClientRect();
     var t = root.querySelector('.lp-term'), w = t.offsetWidth, h = t.offsetHeight;
     var top = parseFloat(getComputedStyle(root.querySelector('.lp-bar')).height) + 2;
-    var ghost = d('bd lp-ghost', [win.cloneNode(true)]);
+    var k = Math.min(w / r.width, h / r.height), art = d('art', [win.cloneNode(true)]), ghost = d('bd lp-ghost', [art]);
+    art.style.translate = win.parentNode.style.translate;
     ghost.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;transform-origin:' + (r.left - a.left) + 'px ' + (r.top - a.top) + 'px';
     root.appendChild(ghost); win.style.visibility = 'hidden';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      ghost.style.transform = 'translate(' + ((innerWidth - w) / 2 - r.left) + 'px,' + (top - r.top) + 'px) scale(' + w / r.width + ',' + h / r.height + ')';
+      ghost.style.transform = 'translate(' + (innerWidth / 2 - r.left - r.width * k / 2) + 'px,' + (top + h / 2 - r.top - r.height * k / 2) + 'px) scale(' + k + ')';
       ghost.style.opacity = 0;
     }); });
-    setTimeout(function(){ ghost.remove(); delete box.dataset.hold; }, 1000);
+    // next scene fades in while the window is still flying, so there is no empty moment
+    clock = LOOP; delete box.dataset.hold; box.dataset.wait = .6; hero(box);
+    setTimeout(function(){ ghost.remove(); }, 1000);
   }
   addEventListener('scroll', place, { passive: true });
   function attach(){
     var root = document.querySelector('.lpv'); if (root === seen) return;
-    seen = root; if (io) io.disconnect(); clearInterval(timer); audio.pause(); if (!root) return;
+    seen = root; if (io) io.disconnect(); clearInterval(timer); if (!root) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) done = true;
     io = new IntersectionObserver(function(list){ list.forEach(function(e){
       var box = e.target, n = box.dataset.v;
@@ -120,7 +130,7 @@
         box.dataset.on = 1;
         if (n === 'hero') hero(box);
         else { if (SCENES[n]) { delete box.dataset.s; show(box, n); } tint(box, box.dataset.c); }
-      } else { delete box.dataset.on; if (n === 'hero') audio.pause(); }
+      } else { delete box.dataset.on; }
     }); }, { threshold: [0, .56] });
     root.querySelectorAll('.lp-scene').forEach(function(box){
       var n = box.dataset.v; delete box.dataset.on; delete box.dataset.s; delete box.dataset.hold;
@@ -130,14 +140,6 @@
     });
     term(root);
   }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-sound]'); if (!b) return;
-    sound = !sound; b.textContent = sound ? '🔊' : '🔇';
-    if (!sound) return audio.pause();
-    if (!audio.src) audio.src = '/landing/sound.m4a';
-    var h = document.querySelector('.lp-scene[data-v=hero]'); if (h) h.scrollIntoView();
-    audio.currentTime = clock; audio.play().catch(function(){});
-  });
   new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
   attach();
 })();
