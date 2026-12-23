@@ -48,7 +48,7 @@ function boot(hist) {
   return { w, d, opened, app: () => d.getElementById('app').textContent, click: s => d.querySelector(s).click() };
 }
 (async () => {
-  const hist = [{ k: 'c7-science|1', t: 85, at: Date.now() - 3600000 }];
+  const hist = [{ k: 'c7-science|1', t: 85, at: Date.now() }];
   let a = boot(hist);
   t('screen: report preview, consent box and Orbit-sends-nothing note', /Rina ki hafte ki padhai/.test(a.app()) && /Science Ch 1 Nutrition \(85%\)/.test(a.app()) && /Orbit khud kuch nahi bhejta/.test(a.app()) && !!a.d.getElementById('wkOk'));
   a.w.WEEKLY.mark(); a.w.eval('draw()');
