@@ -8,7 +8,8 @@ let pass = 0, fail = 0;
 const t = (n, ok, x) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + n + (x ? '  ' + x : '')); } };
 const on = { client: 'ca-pub-1234567890123456', slot: '1234567890', minClass: 9 };
 
-t('shipped config: publisher id set (ads.txt) but NO ad unit yet, so no ad boxes', /^ca-pub-\d{10,20}$/.test(cfg0.client) && cfg0.slot === '' && A.adSlot(cfg0, 10, true) === '' && A.privacyAds(cfg0) === '');
+t('shipped config: publisher id set (ads.txt) but NO ad unit yet, so no ad boxes', /^ca-pub-\d{10,20}$/.test(cfg0.client) && cfg0.slot === '' && A.adSlot(cfg0, 10, true) === '');
+t('publisher id set: privacy page already explains ad cookies', /may show ads from Google AdSense/.test(A.privacyAds(cfg0)));
 t('ads.txt is written from the shipped config', A.adsTxt(cfg0) === 'google.com, ' + cfg0.client.replace(/^ca-/, '') + ', DIRECT, f08c47fec0942fa0\n');
 t('no publisher id: nothing at all (no ads.txt, no boxes, no privacy text)', A.adsTxt({ client: '', slot: '1234567890' }) === '' && A.adSlot({ client: '', slot: '1234567890' }, 10, true) === '' && A.privacyAds({ client: '' }) === '');
 t('bad publisher id never enables ads', !A.enabled({ client: 'pub-1' }) && !A.enabled({ client: '<script>' }) && !A.enabled(null));

@@ -11,6 +11,7 @@ function adSlot(cfg, cls, first) {
     '<aside class="ad" aria-label="Advertisement"><small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="' + cfg.client + '" data-ad-slot="' + cfg.slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>';
 }
 const slotOk = cfg => enabled(cfg) && SLOT_RE.test(cfg.slot || '');
-const privacyAds = cfg => slotOk(cfg)
-  ? '<li><b>Ads on public pages:</b> the public study pages of Class 9 and above (the pages you can open without signing in) show ads from Google AdSense. Google and its partners may use cookies to show and measure ads. You can manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. There are no ads inside the Jonaki app after sign-in, in Kid mode, or on pages for Class 8 and below.</li>' : '';
+// Shown as soon as the publisher id is set, so the AdSense reviewer can read it before any ad unit exists.
+const privacyAds = cfg => enabled(cfg)
+  ? '<li><b>Ads on public pages:</b> the public study pages of Class 9 and above (the pages you can open without signing in) may show ads from Google AdSense. Google and its partners may use cookies to show and measure ads. You can manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. There are no ads inside the Jonaki app after sign-in, in Kid mode, or on pages for Class 8 and below.</li>' : '';
 module.exports = { slotOk, enabled, classOk, adsTxt, adSlot, privacyAds };
