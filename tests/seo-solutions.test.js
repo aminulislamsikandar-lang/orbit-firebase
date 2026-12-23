@@ -47,7 +47,7 @@ t('a solved question appears together with its question text (same list item)', 
 const c3 = m10.find(x => x.url.includes('pair-of-linear'));
 t('a question without solution data stays a plain question (nothing invented)', /<li id="m10c3-a9">/.test(c3.h) && !/<li id="m10c3-a9">(?:(?!<\/li>).)*class="sol"/s.test(c3.h));
 t('solution pages are indexable', m10.every(x => x.robots === 'index, follow'));
-t('solution pages need no JavaScript: no script tag except JSON-LD, no adsbygoogle, no tracker', P.every(x => !/<script(?![^>]*ld\+json)/.test(x.h) && !/adsbygoogle|googletagmanager|clarity\.ms/.test(x.h)));
+t('solution pages need no JavaScript: no script tag except JSON-LD and the old-domain redirect, no adsbygoogle, no tracker', P.every(x => !/<script(?![^>]*ld\+json)/.test(x.h.replace(/<script>if\(location\.hostname\.indexOf\("orbittutorial\."\)==0\)location\.replace\([^<]*<\/script>/, '')) && !/adsbygoogle|googletagmanager|clarity\.ms/.test(x.h)));
 t('pages without any solution keep their old shape: thin pages are still noindex', P.filter(x => x.robots === 'noindex, follow').length === 6 && P.filter(x => x.robots === 'noindex, follow').every(x => !/class="sol"/.test(x.h)));
 t('no emoji in generated pages', P.every(x => !/\p{Emoji_Presentation}/u.test(x.h)));
 const median = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
