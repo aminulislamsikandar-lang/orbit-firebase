@@ -114,9 +114,23 @@
     var t = document.querySelector('.lp-term'); if (!t || t.contains(document.activeElement)) return;
     if (scrollY > innerHeight * .4) done = true;
     t.classList.toggle('dock', done); t.classList.toggle('on', done);
+    t.classList.toggle('away', scrollY > innerHeight * .75);   // long page: the docked search leaves once the hero is scrolled past
     t.parentNode.classList.toggle('done', done);
   }
   addEventListener('scroll', place, { passive: true });
+  // Scroll reveal for the sections under the hero. Only items still below the fold are hidden, so the first screen is complete at rest.
+  var rio;
+  function reveal(root){
+    if (rio) rio.disconnect();
+    var long = root.querySelector('.lp-long'); if (!long || still() || !('IntersectionObserver' in window)) return;
+    var vh = innerHeight, items = [];
+    function add(sel, cls, step){ long.querySelectorAll(sel).forEach(function(n, i){ n.classList.add('rv'); if (cls) n.classList.add(cls); n.style.setProperty('--d', (i * step).toFixed(2) + 's'); items.push(n); }); }
+    add('.lp-k', 'pop', .1); add('h2', '', .1); add('.lp-sub', '', .1);
+    add('.lp-card', 'pop', .09); add('.lp-cls a', 'pop', .06); add('.lp-list li', 'slide', .1);
+    add('.lp-chat .m', '', .3); add('.lp-steps>div', 'slide', .15); add('#join .lp-b', 'pop', .1);
+    rio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function(n){ if (n.getBoundingClientRect().top < vh * .9) n.classList.add('in'); else rio.observe(n); });
+  }
   function attach(){
     var root = document.querySelector('.lpv'); if (root === seen) return;
     seen = root; if (io) io.disconnect(); cancelAnimationFrame(frame); if (!root) return;
@@ -130,6 +144,7 @@
       io.observe(box);
     }
     term(root);
+    reveal(root);
   }
   new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
   attach();
