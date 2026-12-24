@@ -13,8 +13,8 @@ const bi = html.indexOf('<body>');
 const si = html.indexOf('id="splash"');
 t('the start screen is the first thing inside <body>, before the app container', bi > 0 && si > bi && si < html.indexOf('id="app"') && html.slice(bi + 6, si).replace(/<!--[\s\S]*?-->/g, '').trim() === '<div');
 t('it uses the app theme colours (light and dark), covers the whole screen and has the Jonaki text', /#splash\{[^}]*position:fixed;inset:0;[^}]*background:var\(--bg\);color:var\(--tx\)/.test(html) && /Jonaki khul raha hai<span class="sp-d">/.test(html));
-t('the logo is the Jonaki star (5 bars at 36 degrees, green), turned as one group', /id="sp-sat"/.test(html) && !/class="sp-t"/.test(html) && /rotate\(144\)/.test(html) && /#4CAF50/.test(html));
-t('the star makes one full turn in 4 seconds', /DUR=4,/.test(html));
+t('the logo is the Jonaki laptop-and-book mark, with the loading ring turned as one group', /id="sp-sat"/.test(html) && !/class="sp-t"/.test(html) && /class="sp-p"/.test(html) && /#2FBF5B/.test(html));
+t('the ring makes one full turn in 1.4 seconds', /DUR=1\.4,/.test(html));
 t('reduced-motion users get no animation', /prefers-reduced-motion:reduce\)\{\.sp-d\{animation:none/.test(html) && /prefers-reduced-motion: reduce/.test(html));
 t('no outside resource: no src/href/url() inside the start screen', !/<div id="splash"[\s\S]*?<div id="scrim"/.exec(html)[0].match(/\bsrc=|\bhref=|url\(|@import/));
 t('busy.js ends the start screen when the boot entry ends', /const endBoot = \(\) => \{ if \(bootEnd\) \{ bootEnd\(\); bootEnd = null; \} if \(g\.ORBIT_SPLASH\) g\.ORBIT_SPLASH\.done\(\);/.test(busy));
@@ -43,8 +43,8 @@ t('a broken saved setting does not stop the start screen', (() => { try { const 
 t('ORBIT_SPLASH.done exists after the script runs', s.win.ORBIT_SPLASH && typeof s.win.ORBIT_SPLASH.done === 'function');
 t('the star starts at a small angle', /^rotate\(-20\.1\)$/.test(String(s.sat.transform)));
 s.advance(100); s.win.ORBIT_SPLASH.done(); s.advance(100);
-t('done() before 0.9 s does not remove it yet (so the animation is not a flash)', !s.cls.has('sp-hide') && !s.removed);
-s.advance(900);
+t('done() before 2.8 s does not remove it yet (so the animation is not a flash)', !s.cls.has('sp-hide') && !s.removed);
+s.advance(2800);
 t('after the minimum time it fades out', s.cls.has('sp-hide'));
 s.advance(400);
 t('and is then removed from the page', s.removed);
@@ -102,7 +102,7 @@ function runWake({ online = true, lang, withWake = true } = {}) {
   await w.advance(500);
   t('and is removed, and the ticker is stopped', w.removed && w.intervals === 0);
 
-  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(1200);
+  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(1600);
   w.wake.ok(); await w.advance(50);
   t('server already awake (a 5 s wait is not added): the start screen goes after the usual minimum time', w.cls.has('sp-hide'));
 
@@ -111,13 +111,13 @@ function runWake({ online = true, lang, withWake = true } = {}) {
   await w.advance(5000);
   t('server never wakes: it goes at 60 s after the page opened, so the student is never stuck', w.cls.has('sp-hide'));
 
-  w = runWake({ online: false }); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50);
+  w = runWake({ online: false }); await w.advance(2900); w.win.ORBIT_SPLASH.done(); await w.advance(50);
   t('offline: no waiting, wake is not even called', w.cls.has('sp-hide') && w.wakeCalls === 0);
 
-  w = runWake({ withWake: false }); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50);
+  w = runWake({ withWake: false }); await w.advance(2900); w.win.ORBIT_SPLASH.done(); await w.advance(50);
   t('no wake function (old page): works as before', w.cls.has('sp-hide'));
 
-  w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); await w.advance(50); w.wake.no(); await w.advance(50);
+  w = runWake(); await w.advance(2900); w.win.ORBIT_SPLASH.done(); await w.advance(50); w.wake.no(); await w.advance(50);
   t('the wake call fails: the start screen goes, nobody is stuck', w.cls.has('sp-hide'));
 
   w = runWake(); await w.advance(1500); w.win.ORBIT_SPLASH.done(); w.win.ORBIT_SPLASH.done(); w.win.ORBIT_SPLASH.done();

@@ -331,9 +331,9 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <script src="/landing.js" defer></script>
 </head>
 <body>
-<!-- Jonaki start screen: the logo with a satellite going round, shown from the very first paint until the app knows who is logged in (busy.js calls ORBIT_SPLASH.done()) AND the free server is awake (window.ORBIT_WAKE, the app's own wake()), so the student never sees a list that does not work yet. After 8 s it says the server is waking up (with seconds). Offline, or 60 s after the page opened, it goes anyway. -->
+<!-- Jonaki start screen: the logo with a loading ring going round, shown from the very first paint until the app knows who is logged in (busy.js calls ORBIT_SPLASH.done()) AND the free server is awake (window.ORBIT_WAKE, the app's own wake()), so the student never sees a list that does not work yet. After 8 s it says the server is waking up (with seconds). Offline, or 60 s after the page opened, it goes anyway. -->
 <div id="splash" role="status" aria-live="polite" aria-label="Jonaki khul raha hai">
-<svg id="sp-lg" viewBox="-190 -190 380 380" width="132" height="132" aria-hidden="true" fill="#4CAF50"><g id="sp-sat"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></g></svg>
+<svg id="sp-lg" viewBox="0 0 380 400" width="200" height="211" aria-hidden="true"><circle cx="190" cy="155" r="140" fill="none" stroke="#8A9096" stroke-opacity=".35" stroke-width="8"/><g transform="translate(190 155)"><g id="sp-sat"><circle r="140" fill="none" stroke="#2FBF5B" stroke-width="8" stroke-linecap="round" stroke-dasharray="200 680"/></g></g><circle class="sp-c" cx="190" cy="155" r="122" fill="#0B0D0E"/><g class="sp-f"><rect class="sp-dr" pathLength="1" x="112" y="98" width="156" height="102" rx="10" fill="none" stroke="#fff" stroke-width="9"/><path class="sp-dr" pathLength="1" d="M90 217H290" stroke="#fff" stroke-width="11"/><g class="sp-p"><path d="M186 130Q165 118 138 123V173Q165 168 186 180Z" fill="#2FBF5B"/><path d="M194 130Q215 118 242 123V173Q215 168 194 180Z" fill="#8A9096"/></g></g><rect x="75" y="315" width="230" height="66" rx="33" fill="#0B0D0E"/><text class="sp-n" x="190" y="361" text-anchor="middle" fill="#fff" font-family="'Baloo 2',system-ui,sans-serif" font-size="38" font-weight="600"><tspan style="animation-delay:1.6s">J</tspan><tspan style="animation-delay:1.75s">o</tspan><tspan style="animation-delay:1.9s">n</tspan><tspan style="animation-delay:2.05s">a</tspan><tspan style="animation-delay:2.2s">k</tspan><tspan style="animation-delay:2.35s">i</tspan></text></svg>
 <p>Jonaki khul raha hai<span class="sp-d">.</span><span class="sp-d">.</span><span class="sp-d">.</span></p>
 <p id="sp-wk" style="display:none;font-size:14px;opacity:.75;max-width:80vw;text-align:center"></p>
 </div>
@@ -341,6 +341,13 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 #splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg);color:var(--tx);transition:opacity .3s ease}
 #splash.sp-hide{opacity:0;pointer-events:none}
 #splash p{margin:0;font-size:16px}
+.sp-c{transform-origin:190px 155px;animation:sppop .8s cubic-bezier(.3,1.6,.5,1) both}
+.sp-f{animation:spfl 2.4s ease-in-out infinite alternate}
+.sp-dr{stroke-dasharray:1;stroke-dashoffset:1;animation:spdr 1s .4s ease forwards}
+.sp-p{transform-origin:190px 150px;animation:spop .7s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+.sp-n tspan{opacity:0;animation:spin .4s forwards}
+@keyframes sppop{from{transform:scale(0)}}@keyframes spfl{to{transform:translateY(-8px)}}@keyframes spdr{to{stroke-dashoffset:0}}@keyframes spop{from{transform:scaleX(0)}}@keyframes spin{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sp-c,.sp-f,.sp-dr,.sp-p,.sp-n tspan{animation:none;opacity:1;stroke-dashoffset:0}}
 .sp-d{animation:spd 1.2s infinite;opacity:.2}.sp-d:nth-child(2){animation-delay:.2s}.sp-d:nth-child(3){animation-delay:.4s}
 @keyframes spd{0%,100%{opacity:.2}40%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.sp-d{animation:none;opacity:.7}#splash{transition:none}}
@@ -351,7 +358,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
  if(!el||!sat)return;
  // same theme choice as the app (Settings > Theme: light / dark / auto), applied now so the start screen is not shown in the wrong colours first
  try{var th=JSON.parse(localStorage.getItem('orbit_settings_v1')||'{}').theme;if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch(e){}
- var t0=Date.now(),MIN=900,DUR=4,raf=0,ended=false,still=false;
+ var t0=Date.now(),MIN=2800,DUR=1.4,raf=0,ended=false,still=false;
  try{still=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  function put(c,th){c.setAttribute('transform','rotate('+(th*180/Math.PI).toFixed(1)+')')}
  function frame(){
@@ -397,7 +404,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <aside id="side" class="side" aria-label="Menu" aria-hidden="true" inert></aside>
 <div id="inst" class="inst" hidden></div>
 <div id="app"><div class="lpg lpv">
-<header class="lp-bar"><a class="logo" href="/"><svg viewBox="-190 -190 380 380" style="width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:6px" aria-hidden="true" fill="#4CAF50"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></svg>Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" disabled>Sign in</button></div></header>
+<header class="lp-bar"><a class="logo" href="/"><svg viewBox="65 25 250 250" style="width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:6px" aria-hidden="true"><circle cx="190" cy="150" r="125" fill="#0B0D0E"/><rect x="112" y="90" width="156" height="102" rx="10" fill="none" stroke="#fff" stroke-width="10"/><path d="M90 208H290" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M186 122Q165 110 138 115V165Q165 160 186 172Z" fill="#2FBF5B"/><path d="M194 122Q215 110 242 115V165Q215 160 194 172Z" fill="#8A9096"/></svg>Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" disabled>Sign in</button></div></header>
 <main>
 <div class="lp-sr"><h1>Free question answer, notes and an AI tutor for students in Assam</h1><p class="lp-lead">Read chapter-wise textbook questions, ready-made Class 10 Maths solutions in Assamese and free notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor in English, Hinglish, Assamese or Bengali, save answers and pin questions.</p></div>
 <section class="lp-scene" data-v="hero"></section>
@@ -428,7 +435,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 const $=s=>document.querySelector(s);
 const SPN='<span class="busy-spin" aria-hidden="true"></span>';   // small spinner for buttons that wait
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LOGO='<svg viewBox="-190 -190 380 380" style="width:1.1em;height:1.1em;flex:none" role="img" aria-label="Jonaki logo" fill="#4CAF50"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></svg>';
+const LOGO='<svg viewBox="65 25 250 250" style="width:1.1em;height:1.1em;flex:none" role="img" aria-label="Jonaki logo"><circle cx="190" cy="150" r="125" fill="#0B0D0E"/><rect x="112" y="90" width="156" height="102" rx="10" fill="none" stroke="#fff" stroke-width="10"/><path d="M90 208H290" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M186 122Q165 110 138 115V165Q165 160 186 172Z" fill="#2FBF5B"/><path d="M194 122Q215 110 242 115V165Q215 160 194 172Z" fill="#8A9096"/></svg>';
 const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 const I={
@@ -1533,7 +1540,7 @@ function devPageHTML(){
 }
 function gateHTML(){
   return `<div class="lpg lpv">
-<header class="lp-bar"><a class="logo" href="/"><svg viewBox="-190 -190 380 380" style="width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:6px" aria-hidden="true" fill="#4CAF50"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></svg>Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></div></header>
+<header class="lp-bar"><a class="logo" href="/"><svg viewBox="65 25 250 250" style="width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:6px" aria-hidden="true"><circle cx="190" cy="150" r="125" fill="#0B0D0E"/><rect x="112" y="90" width="156" height="102" rx="10" fill="none" stroke="#fff" stroke-width="10"/><path d="M90 208H290" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M186 122Q165 110 138 115V165Q165 160 186 172Z" fill="#2FBF5B"/><path d="M194 122Q215 110 242 115V165Q215 160 194 172Z" fill="#8A9096"/></svg>Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></div></header>
 <main>
 <div class="lp-sr"><h1>Free question answer, notes and an AI tutor for students in Assam</h1><p class="lp-lead">Read chapter-wise textbook questions, ready-made Class 10 Maths solutions in Assamese and free notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor in English, Hinglish, Assamese or Bengali, save answers and pin questions.</p></div>
 <section class="lp-scene" data-v="hero"></section>
