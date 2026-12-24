@@ -1,5 +1,6 @@
 /* Jonaki green star theme: applies only while the signed-out landing (.lpv) is on screen */
-html:has(.lpv),html:has(.lpv) body{background:#fff}
+html:has(.lpv){background:#fff}
+html:has(.lpv) body{background:transparent!important}
 html:has(.lpv) .lpg.lpv{--sc:#fff!important;background:transparent!important}
 html:has(.lpv) .lpv section.lp-scene{background:transparent!important}
 html:has(.lpv) .lpv header.lp-bar{background:#fff!important;border-bottom:3px solid #111}
@@ -11,3 +12,6 @@ html:has(.lpv) #jt-stars{display:block}
 .jt-menu>summary{list-style:none}
 .jt-menu>summary::-webkit-details-marker{display:none}
 .jt-menu>div{position:absolute;right:0;top:52px;display:flex;flex-direction:column;gap:10px;padding:12px;background:#fff;border:3px solid #111;border-radius:16px}
+/* scene drawings paint their own colour: clear it so white and the stars show */
+html:has(.lpv) .lpv .lp-scene,html:has(.lpv) .lpv .lp-scene>.sc{background:transparent!important}
+html:has(.lpv) .lpv .lp-scene>.sc{-webkit-mask-image:none;mask-image:none}
