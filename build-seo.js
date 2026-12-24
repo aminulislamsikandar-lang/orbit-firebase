@@ -165,14 +165,26 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
 {
   const n10 = NOTES.filter(n => n.cls === 10), url = '/seba-class-10-notes/';
   const subs = [...new Set(n10.map(n => n.subject))];
+  // Both mediums are in the HTML (search engines read both); the switch at the top right shows one. Default is Assamese.
+  const asTitle = n => esc(n.as.title.split(' (')[0]);
   const sections = subs.map(sub => '<h2>' + esc(sub) + '</h2><ul>' + n10.filter(n => n.subject === sub).sort((a, b) => a.no - b.no).map(n =>
-    '<li>Chapter ' + n.no + ': ' + esc(n.title) + ' — <a href="' + (noteUrl[n.id] || '/notes/' + n.id + '.html') + '">English</a> · <a lang="as" href="/notes/' + n.id + '-as.html">অসমীয়া (' + esc(n.as.title.split(' (')[0]) + ')</a></li>').join('') + '</ul>').join('');
+    '<li><span class="med-en">Chapter ' + n.no + ': <a href="' + (noteUrl[n.id] || '/notes/' + n.id + '.html') + '">' + esc(n.title) + '</a></span>' +
+    '<span class="med-as" lang="as">অধ্যায় ' + n.no + ': <a href="/notes/' + n.id + '-as.html">' + asTitle(n) + '</a></span></li>').join('') + '</ul>').join('');
+  const medium = '<div class="med-row"><span id="med-lab" class="med-lab">Medium</span><div class="med" role="group" aria-labelledby="med-lab">' +
+    '<button type="button" data-m="as" lang="as" aria-pressed="true">অসমীয়া</button><button type="button" data-m="en" aria-pressed="false">English</button></div></div>' +
+    '<style>body:not([data-med=en]) .med-en,body[data-med=en] .med-as{display:none}' +
+    '.med-row{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 6px}.med-lab{font-weight:700;font-size:14px}' +
+    '.med{display:inline-flex;border:3px solid #111;border-radius:99px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 #111}' +
+    '.med button{font:700 15px inherit;font-family:inherit;border:0;background:transparent;color:#111;padding:8px 18px;cursor:pointer}' +
+    '.med button[aria-pressed=true]{background:#6ee7b7}.med button:focus-visible{outline:3px solid #111;outline-offset:-3px}</style>' +
+    '<script>(function(){var r=document.body,b=document.querySelectorAll(".med button");function set(m,keep){r.setAttribute("data-med",m);b.forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.m===m))});if(!keep)try{localStorage.setItem("jonaki-medium",m)}catch(e){}}' +
+    'b.forEach(function(x){x.onclick=function(){set(x.dataset.m)}});var s;try{s=localStorage.getItem("jonaki-medium")}catch(e){}if(s==="en"||s==="as")set(s,1)})()</script>';
   if (n10.length) {
     out(url, page({
       title: 'SEBA Class 10 Notes | দশম শ্ৰেণীৰ নোট – Science, Maths',
       desc: 'Free SEBA HSLC Class 10 chapter notes with a short summary and key points, in English and Assamese. Science, Mathematics and Social Science. No login needed.',
       url, ld: crumbs([['Jonaki', '/'], ['SEBA Class 10 notes', url]]),
-      body: '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a></nav><h1>SEBA Class 10 notes (HSLC)</h1>' +
+      body: medium + '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a></nav><h1>SEBA Class 10 notes (HSLC)</h1>' +
         '<p>Short chapter notes for students of Class 10 in Assam. Every note has a summary and the key points you need to revise, and each one is available in English and in Assamese so you can read it in your own medium. Read the note first, then practise the textbook questions of the same chapter in the Jonaki AI app.</p>' +
         sections + (c10.length ? '<h2>Chapter-wise questions</h2><ul>' + c10.join('') + '</ul>' : '') +
         '<p>All notes are free and need no login. For AI answers and whiteboard videos, sign in with Google in the app.</p><a class="cta" href="/">Open Jonaki</a>'
