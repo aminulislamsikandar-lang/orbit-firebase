@@ -15,3 +15,14 @@ html:has(.lpv) #jt-stars{display:block}
 /* scene drawings paint their own colour: clear it so white and the stars show */
 html:has(.lpv) .lpv .lp-scene,html:has(.lpv) .lpv .lp-scene>.sc{background:transparent!important}
 html:has(.lpv) .lpv .lp-scene>.sc{-webkit-mask-image:none;mask-image:none}
+/* new hero replaces the old robot / planet / laptop drawings */
+html:has(.lpv) .lpv .lp-scene:not([data-v="hero"]){display:none}
+html:has(.lpv) .lpv .lp-scene[data-v="hero"]>:not(.jt-hero){display:none}
+html:has(.lpv) .lpv .lp-scene[data-v="hero"]{display:flex;align-items:center;justify-content:center;height:auto;min-height:100svh;padding-top:170px;padding-bottom:30px;overflow:visible}
+.jt-hero{width:min(600px,92vw);text-align:center;color:#111}
+.jt-term{background:#111;border-radius:20px;overflow:hidden;text-align:left}
+.jt-th{background:#6ee7b7;padding:8px 16px;font:700 14px Poppins,sans-serif}
+.jt-term pre{margin:0;padding:16px;min-height:9em;white-space:pre-wrap;font:15px/1.8 monospace;color:#fbf3df}
+.jt-title{margin-top:24px;font:clamp(44px,12vw,84px)/1.1 'Archivo Black',sans-serif;text-shadow:6px 5px 0 #6ee7b7}
+.jt-as{font-size:34px}
+.jt-hero p{font:700 18px Poppins,sans-serif;text-shadow:0 0 8px #fff,0 0 16px #fff}

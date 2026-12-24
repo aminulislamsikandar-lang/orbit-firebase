@@ -20,8 +20,19 @@
     d.lastChild.addEventListener('click',function(){d.open=false});
     bar.appendChild(d);
   }
-  menu();
-  new MutationObserver(menu).observe(document.body,{childList:true,subtree:true});
+  var LINES=['● Welcome to Jonaki AI','$ jonaki open class-10','✓ Notes, PYQs, ready answers','✓ AI doubts in Assamese & English','✓ ADRE · SSC · exam updates'];
+  function hero(){
+    var sec=document.querySelector('.lpv .lp-scene[data-v="hero"]');
+    if(!sec||sec.querySelector('.jt-hero'))return;
+    var h=document.createElement('div');h.className='jt-hero';
+    h.innerHTML='<div class="jt-term"><div class="jt-th">jonaki: study</div><pre></pre></div><div class="jt-title">Jonaki AI</div><div class="jt-as" lang="as">জোনাকী</div><p>A little light for every exam.</p>';
+    sec.appendChild(h);
+    var pre=h.querySelector('pre'),all=LINES.join('\n'),n=matchMedia('(prefers-reduced-motion: reduce)').matches?all.length:0;
+    (function type(){pre.textContent=all.slice(0,n);if(n++<all.length&&h.isConnected)setTimeout(type,35)})();
+  }
+  function build(){menu();hero()}
+  build();
+  new MutationObserver(build).observe(document.documentElement,{childList:true,subtree:true});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   requestAnimationFrame(function loop(t){
     var dt=prev===null?0:Math.min(.1,(t-prev)/1000);prev=t;boost*=Math.exp(-dt*2.5);

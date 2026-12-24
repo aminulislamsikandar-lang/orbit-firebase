@@ -134,11 +134,10 @@
     }); }, { threshold: [0, .56] });
     root.querySelectorAll('.lp-scene').forEach(function(box){
       var n = box.dataset.v; delete box.dataset.on; delete box.dataset.s; delete box.dataset.hold;
-      if (n === 'hero') { show(box, 'window'); run(box); }
-      else show(box, n);
-      io.observe(box);
+      // old orbit drawings removed: theme.js draws the hero now
+      done = true;
     });
-    term(root);
+    term(root); place();
   }
   new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
   attach();
