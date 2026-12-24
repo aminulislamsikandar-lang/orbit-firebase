@@ -134,3 +134,21 @@
   new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
   attach();
 })();
+
+// Top bar menus (event delegation: the landing header is drawn again after login checks)
+(function(){
+  function closeAll(except){
+    document.querySelectorAll('.lpv .lp-dd.open,.lpv .lp-nav.open').forEach(function(n){ if (n !== except) n.classList.remove('open'); });
+    document.querySelectorAll('.lpv .lp-dt,.lpv .lp-mt').forEach(function(b){ b.setAttribute('aria-expanded', 'false'); });
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('.lpv .lp-dt, .lpv .lp-mt');
+    if (t) {
+      var host = t.classList.contains('lp-mt') ? t.closest('.lp-nav') : t.closest('.lp-dd'), was = host.classList.contains('open');
+      closeAll(was ? null : host); host.classList.toggle('open', !was); t.setAttribute('aria-expanded', String(!was));
+      return;
+    }
+    closeAll();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(); });
+})();

@@ -63,3 +63,26 @@
 body:has(.lpv) #app{max-width:none;padding:0}
 .lpv .lp-bar .logo svg{fill:#11110f}
 .lpv .sc canvas{-webkit-mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000);mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000)}
+
+/* top bar menus: hover (desktop) or tap opens a dropdown; on phones one "Menu" button opens all groups */
+.lpv .lp-nav{position:relative;display:flex;align-items:center;margin:0 auto 0 8px}
+.lpv .lp-groups{display:flex;gap:2px}
+.lpv .lp-dd{position:relative}
+.lpv .lp-dt,.lpv .lp-mt{border:0;background:transparent;color:#111;font:700 15px 'Baloo 2',Hind,sans-serif;padding:8px 10px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.lpv .lp-dt i,.lpv .lp-mt i{font-style:normal;font-size:11px}
+.lpv .lp-dt:hover,.lpv .lp-dd.open .lp-dt{background:rgba(255,255,255,.4)}
+.lpv .lp-mt{display:none;border:2.5px solid #111;background:#fdf4e1;min-height:44px;padding:0 14px;box-shadow:3px 3px 0 #111}
+.lpv .lp-menu{display:none;position:absolute;left:0;top:100%;min-width:190px;padding:6px;background:#fdf4e1;border:3px solid #111;border-radius:14px;box-shadow:5px 5px 0 #111;z-index:6}
+.lpv .lp-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.lpv .lp-dd:hover .lp-menu,.lpv .lp-dd.open .lp-menu{display:block}
+.lpv .lp-menu a{display:block;padding:8px 12px;border-radius:10px;color:#111;font:700 15px 'Baloo 2',Hind,sans-serif;text-decoration:none;white-space:nowrap}
+.lpv .lp-menu a:hover,.lpv .lp-menu a:focus-visible{background:#6ee7b7;outline:0}
+@media(max-width:720px){
+ .lpv .lp-mt{display:inline-flex;align-items:center}
+ .lpv .lp-groups{display:none;position:fixed;left:8px;right:8px;top:calc(68px + env(safe-area-inset-top,0px));max-height:calc(100svh - 160px);overflow:auto;flex-direction:column;gap:0;padding:10px;background:#fdf4e1;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;z-index:7}
+ .lpv .lp-nav.open .lp-groups{display:flex}
+ .lpv .lp-dt{display:block;width:100%;text-align:left;pointer-events:none;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.65;padding:8px 10px 2px}
+ .lpv .lp-dt i{display:none}
+ .lpv .lp-menu,.lpv .lp-dd:hover .lp-menu{display:block;position:static;min-width:0;padding:0 0 6px;border:0;box-shadow:none;background:transparent}
+ .lpv .lp-menu::before{display:none}
+}
