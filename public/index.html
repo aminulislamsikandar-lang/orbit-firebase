@@ -8,7 +8,7 @@
 <meta name="google-adsense-account" content="ca-pub-1765916064761670">
 <script>/* Android app (Trusted Web Activity) always opens /?source=twa. Remember it for this tab only: the Play Store app must not load trackers and must log in by redirect. */try{if(/[?&]source=twa(&|$)/.test(location.search))sessionStorage.setItem('orbit.twa','1');window.ORBIT_TWA=sessionStorage.getItem('orbit.twa')==='1'}catch(e){window.ORBIT_TWA=false}</script>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -333,7 +333,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <body>
 <!-- Jonaki start screen: the logo with a satellite going round, shown from the very first paint until the app knows who is logged in (busy.js calls ORBIT_SPLASH.done()) AND the free server is awake (window.ORBIT_WAKE, the app's own wake()), so the student never sees a list that does not work yet. After 8 s it says the server is waking up (with seconds). Offline, or 60 s after the page opened, it goes anyway. -->
 <div id="splash" role="status" aria-live="polite" aria-label="Jonaki khul raha hai">
-<svg id="sp-lg" viewBox="0 0 48 48" width="132" height="132" aria-hidden="true" style="overflow:visible"><g transform="rotate(-25 24 24)"><ellipse cx="24" cy="24" rx="20" ry="9" fill="none" stroke="currentColor" stroke-width="2.5"/></g><circle cx="24" cy="24" r="8" fill="currentColor"/><g transform="rotate(-25 24 24)"><circle id="sp-sat" cx="42.1" cy="15.5" r="3.5" fill="currentColor"/></g></svg>
+<svg id="sp-lg" viewBox="-190 -190 380 380" width="132" height="132" aria-hidden="true" fill="#4CAF50"><g id="sp-sat"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></g></svg>
 <p>Jonaki khul raha hai<span class="sp-d">.</span><span class="sp-d">.</span><span class="sp-d">.</span></p>
 <p id="sp-wk" style="display:none;font-size:14px;opacity:.75;max-width:80vw;text-align:center"></p>
 </div>
@@ -351,9 +351,9 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
  if(!el||!sat)return;
  // same theme choice as the app (Settings > Theme: light / dark / auto), applied now so the start screen is not shown in the wrong colours first
  try{var th=JSON.parse(localStorage.getItem('orbit_settings_v1')||'{}').theme;if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch(e){}
- var t0=Date.now(),MIN=900,DUR=1.5,raf=0,ended=false,still=false;
+ var t0=Date.now(),MIN=900,DUR=4,raf=0,ended=false,still=false;
  try{still=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
- function put(c,th){c.setAttribute('cx',(24+20*Math.cos(th)).toFixed(2));c.setAttribute('cy',(24+9*Math.sin(th)).toFixed(2))}
+ function put(c,th){c.setAttribute('transform','rotate('+(th*180/Math.PI).toFixed(1)+')')}
  function frame(){
   var th=-0.35+((Date.now()-t0)/1000/DUR)*Math.PI*2;
   put(sat,th);for(var i=0;i<tails.length;i++)put(tails[i],th-(+tails[i].getAttribute('data-k'))*0.2);
@@ -397,7 +397,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 <aside id="side" class="side" aria-label="Menu" aria-hidden="true" inert></aside>
 <div id="inst" class="inst" hidden></div>
 <div id="app"><div class="lpg lpv">
-<header class="lp-bar"><a class="logo" href="/">🪐 Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" disabled>Sign in</button></div></header>
+<header class="lp-bar"><a class="logo" href="/"><svg viewBox="-190 -190 380 380" style="width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:6px" aria-hidden="true" fill="#4CAF50"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></svg>Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" disabled>Sign in</button></div></header>
 <main>
 <div class="lp-sr"><h1>Free question answer, notes and an AI tutor for students in Assam</h1><p class="lp-lead">Read chapter-wise textbook questions, ready-made Class 10 Maths solutions in Assamese and free notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor in English, Hinglish, Assamese or Bengali, save answers and pin questions.</p></div>
 <section class="lp-scene" data-v="hero"></section>
@@ -431,7 +431,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
 const $=s=>document.querySelector(s);
 const SPN='<span class="busy-spin" aria-hidden="true"></span>';   // small spinner for buttons that wait
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LOGO='<svg viewBox="0 0 48 48" style="width:1.1em;height:1.1em;flex:none" role="img" aria-label="Jonaki logo"><ellipse cx="24" cy="24" rx="20" ry="9" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-25 24 24)"/><circle cx="24" cy="24" r="8" fill="currentColor"/><circle cx="42.1" cy="15.5" r="3.5" fill="currentColor"/></svg>';
+const LOGO='<svg viewBox="-190 -190 380 380" style="width:1.1em;height:1.1em;flex:none" role="img" aria-label="Jonaki logo" fill="#4CAF50"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></svg>';
 const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const HEART='<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>';
 const I={
@@ -1536,7 +1536,7 @@ function devPageHTML(){
 }
 function gateHTML(){
   return `<div class="lpg lpv">
-<header class="lp-bar"><a class="logo" href="/">🪐 Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></div></header>
+<header class="lp-bar"><a class="logo" href="/"><svg viewBox="-190 -190 380 380" style="width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:6px" aria-hidden="true" fill="#4CAF50"><rect x="-17" y="-180" width="34" height="360"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(36)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(72)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(108)"/><rect x="-17" y="-180" width="34" height="360" transform="rotate(144)"/></svg>Jonaki AI</a><div class="lp-r"><button type="button" class="lp-b dk" data-act="login" ${window.CLOUD&&!LOGINBUSY?'':'disabled'} aria-busy="${LOGINBUSY}">${LOGINBUSY?SPN+'Login ho raha hai…':'Sign in'}</button></div></header>
 <main>
 <div class="lp-sr"><h1>Free question answer, notes and an AI tutor for students in Assam</h1><p class="lp-lead">Read chapter-wise textbook questions, ready-made Class 10 Maths solutions in Assamese and free notes for Maths, Science, English, Hindi, Arabic, Assamese and Social Science, with no login. Sign in with Google to ask the AI tutor in English, Hinglish, Assamese or Bengali, save answers and pin questions.</p></div>
 <section class="lp-scene" data-v="hero"></section>

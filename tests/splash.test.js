@@ -1,4 +1,4 @@
-// Jonaki start screen (the logo with a satellite going round, "Jonaki khul raha hai..."): shown from the first paint, removed when the app
+// Jonaki start screen (the Jonaki star slowly turning, "Jonaki khul raha hai..."): shown from the first paint, removed when the app
 // knows the login state (busy.js endBoot -> ORBIT_SPLASH.done()), and always removed by a 12 s safety timer.
 // The behaviour part runs the inline script of index.html in a tiny fake DOM (no jsdom needed). Run: node tests/splash.test.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -13,8 +13,8 @@ const bi = html.indexOf('<body>');
 const si = html.indexOf('id="splash"');
 t('the start screen is the first thing inside <body>, before the app container', bi > 0 && si > bi && si < html.indexOf('id="app"') && html.slice(bi + 6, si).replace(/<!--[\s\S]*?-->/g, '').trim() === '<div');
 t('it uses the app theme colours (light and dark), covers the whole screen and has the Jonaki text', /#splash\{[^}]*position:fixed;inset:0;[^}]*background:var\(--bg\);color:var\(--tx\)/.test(html) && /Jonaki khul raha hai<span class="sp-d">/.test(html));
-t('the logo is the planet + tilted ring + ONE satellite dot (no tail)', /id="sp-sat"/.test(html) && !/class="sp-t"/.test(html) && /rotate\(-25 24 24\)/.test(html));
-t('the satellite goes once round the ring in 1.5 seconds', /DUR=1\.5,/.test(html));
+t('the logo is the Jonaki star (5 bars at 36 degrees, green), turned as one group', /id="sp-sat"/.test(html) && !/class="sp-t"/.test(html) && /rotate\(144\)/.test(html) && /#4CAF50/.test(html));
+t('the star makes one full turn in 4 seconds', /DUR=4,/.test(html));
 t('reduced-motion users get no animation', /prefers-reduced-motion:reduce\)\{\.sp-d\{animation:none/.test(html) && /prefers-reduced-motion: reduce/.test(html));
 t('no outside resource: no src/href/url() inside the start screen', !/<div id="splash"[\s\S]*?<div id="scrim"/.exec(html)[0].match(/\bsrc=|\bhref=|url\(|@import/));
 t('busy.js ends the start screen when the boot entry ends', /const endBoot = \(\) => \{ if \(bootEnd\) \{ bootEnd\(\); bootEnd = null; \} if \(g\.ORBIT_SPLASH\) g\.ORBIT_SPLASH\.done\(\);/.test(busy));
@@ -41,7 +41,7 @@ t('Settings > Theme = dark is applied before the first paint of the start screen
 t('Settings > Theme = light is applied before the first paint of the start screen', run('{"theme":"light"}').root.dataset.theme === 'light');
 t('a broken saved setting does not stop the start screen', (() => { try { const r = run('{oops'); return r.root.dataset.theme === undefined && !!r.win.ORBIT_SPLASH; } catch (e) { return false; } })());
 t('ORBIT_SPLASH.done exists after the script runs', s.win.ORBIT_SPLASH && typeof s.win.ORBIT_SPLASH.done === 'function');
-t('the satellite sits on the ring at the start', Math.abs(+s.sat.cx - (24 + 20 * Math.cos(-0.35))) < 0.01 && Math.abs(+s.sat.cy - (24 + 9 * Math.sin(-0.35))) < 0.01);
+t('the star starts at a small angle', /^rotate\(-20\.1\)$/.test(String(s.sat.transform)));
 s.advance(100); s.win.ORBIT_SPLASH.done(); s.advance(100);
 t('done() before 0.9 s does not remove it yet (so the animation is not a flash)', !s.cls.has('sp-hide') && !s.removed);
 s.advance(900);
