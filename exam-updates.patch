@@ -1,0 +1,186 @@
+diff --git a/.gitignore b/.gitignore
+index 95d482e..8563564 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -7,6 +7,7 @@ public/publicvideos.json
+ public/free-notes.json
+ public/notes/
+ public/learn/
++public/exam-updates/
+ public/class-*/
+ public/seba-class-10-notes/
+ android/*.keystore
+diff --git a/build-seo.js b/build-seo.js
+index 3ba1a0b..5c49fc1 100644
+--- a/build-seo.js
++++ b/build-seo.js
+@@ -32,8 +32,8 @@ const extra = (c, ch) => {
+   return Object.assign({}, n ? { summary: n.summary, keyPoints: n.points, as: n.as } : {}, f || {});   // a seo-content file wins over the free note
+ };
+ const css = 'body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}.sol{border-color:#555}.sol .sl,.sol .note{color:#bbb}}.sol{margin:.6em 0 1em;padding-left:12px;border-left:3px solid #bbb}.sol h4{margin:.9em 0 .2em;font-size:1rem}.sol p{margin:.4em 0}.sol .sl{margin:0 0 .3em;color:#444}.sol .note{color:#555}.fr sup,.fr sub{font-size:.75em}table.ladder{display:inline-table;margin:4px 12px 4px 0}.ad{margin:1.5em 0;min-height:90px;text-align:center}.ad small{display:block;color:#666;font-size:.75rem;margin-bottom:4px}';
+-function page({ title, desc, url, body, ld, robots }) {
+-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit AI Tutor"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + '</style></head><body>' + body + '<footer><p><a href="/">Orbit AI Tutor</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
++function page({ title, desc, url, body, ld, robots, xcss }) {
++  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#111111"><meta property="og:type" content="website"><meta property="og:site_name" content="Orbit AI Tutor"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + (xcss || '') + '</style></head><body>' + body + '<footer><p><a href="/">Orbit AI Tutor</a> · <a href="/learn/">All classes and subjects</a> · <a href="/seba-class-10-notes/">SEBA Class 10 notes</a> · <a href="/notes/">Free notes</a> · Free AI study helper for school students in Assam</p><p><a href="/about/">About</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></p></footer></body></html>';
+ }
+ function crumbs(items) { return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) } }
+ function qHtml(q, ans, sol) {
+@@ -260,6 +260,38 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
+     '<p>You can also read the <a href="/faq/">FAQ</a> and the <a href="/privacy/">Privacy</a> page.</p>', '0.4');
+ }
+ out('/learn/', page({ title: 'Classes and Subjects – Orbit AI Tutor (Assam)', desc: 'All classes and subjects on Orbit AI Tutor: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Orbit', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Orbit</a></nav><h1>Classes and subjects</h1>' + learnList.join('') }));
++// ---- Exam updates: /exam-updates/ hub + one page per exam (exam-data.js). Updates come from seo-content/exam-updates.json. ----
++const EXD = require('./exam-data.js');
++const EXU = (() => {
++  let a = []; try { a = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-content', 'exam-updates.json'), 'utf8')) } catch (e) {}
++  const slugs = new Set(EXD.GROUPS.flatMap(g => g.exams.map(x => x.slug)));
++  return (Array.isArray(a) ? a : []).filter(u => u && slugs.has(u.exam) && u.title && /^https:\/\//.test(u.sourceUrl || '') && EXD.CATEGORIES.includes(u.category))
++    .sort((x, y) => String(y.publishedAt || '').localeCompare(String(x.publishedAt || '')));
++})();
++const XCSS = ':root{--ac:#8a5200;--cb:#f6f3ec;--ln:#d8d2c4;--mut:#555}@media(prefers-color-scheme:dark){:root{--ac:#ffb454;--cb:#171716;--ln:#2e2e2b;--mut:#b4b4ae}}body{max-width:1100px;padding:16px 20px 32px}.xk{color:var(--ac);font-size:12px;font-weight:600;letter-spacing:.06em;margin:0}.xg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding:0;list-style:none}.xg li{margin:0}.xc{display:flex;flex-direction:column;gap:6px;min-height:132px;height:100%;padding:20px;border:1px solid var(--ln);border-radius:16px;background:var(--cb);color:inherit;text-decoration:none;box-sizing:border-box}a.xc:hover{border-color:var(--ac)}.xc h3{margin:0;font-size:1.2rem;line-height:1.25}.xc p{margin:0;color:var(--mut);font-size:.9rem}.xc .go{margin-top:auto;font-weight:600;font-size:.9rem;color:inherit}.xs{width:100%;max-width:520px;min-height:48px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--cb);color:inherit;font:inherit;box-sizing:border-box}.xu{margin:12px 0;padding:18px;border:1px solid var(--ln);border-radius:14px;background:var(--cb)}.xu h3{margin:6px 0;font-size:1.1rem}.xd{display:inline-block;padding:3px 10px;border-radius:8px;background:rgba(255,180,84,.16);font-size:.85rem}.xm{color:var(--mut);font-size:.85rem}';
++const exUpdate = (u, showExam) => { const ex = EXD.GROUPS.flatMap(g => g.exams).find(x => x.slug === u.exam);
++  return '<article class="xu"><p class="xk">' + esc(showExam ? ex.name.toUpperCase() + ' · ' : '') + esc(u.category.toUpperCase()) + '</p><h3>' + esc(u.title) + '</h3><p>' + (u.keyDate ? '<span class="xd">' + esc(u.keyDate) + '</span> ' : '') +
++    '<a href="' + esc(u.sourceUrl) + '" rel="noopener nofollow">Source: ' + esc(u.sourceName || u.sourceUrl.replace(/^https:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (u.publishedAt ? ' <span class="xm">· <time datetime="' + esc(u.publishedAt) + '">' + esc(u.publishedAt) + '</time></span>' : '') + '</p></article>'; };
++const exNote = '<p class="xm">Updates are collected from official websites. Always confirm dates and details on the source link.</p>';
++let exPages = 0;
++for (const g of EXD.GROUPS) for (const x of g.exams) {
++  const ups = EXU.filter(u => u.exam === x.slug), url = '/exam-updates/' + x.slug + '/';
++  out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Orbit AI Tutor', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
++    ld: crumbs([['Orbit', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
++    body: '<nav><a href="/">Orbit</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
++      (ups.length ? ups.map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Orbit checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
++  if (ups.length) add(url, '0.7', ups[0].publishedAt || null);
++  exPages++;
++}
++const exCards = EXD.GROUPS.map(g => '<h2>' + esc(g.name) + '</h2><p class="xm">' + esc(g.blurb) + '</p><ul class="xg">' + g.exams.map(x => '<li data-x="' + esc((x.name + ' ' + x.body + ' ' + x.note).toLowerCase()) + '"><a class="xc" href="/exam-updates/' + x.slug + '/"><span class="xk">' + esc(x.body.toUpperCase()) + '</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.note) + '</p><span class="go">View updates →</span></a></li>').join('') + '</ul>').join('');
++out('/exam-updates/', page({ title: 'Assam Exams List and Updates – HSLC, HS, APSC, ADRE, SLPRB, TET | Orbit AI Tutor',
++  desc: 'All Assam exams in one place: HSLC, HS, APSC CCE, ADRE Grade III and IV, Assam Police, Assam TET, Assam CEE and university exams. Open an exam to see its latest updates.', url: '/exam-updates/', xcss: XCSS,
++  ld: [crumbs([['Orbit', '/'], ['Exam updates', '/exam-updates/']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: EXD.GROUPS.flatMap(g => g.exams).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: SITE + '/exam-updates/' + x.slug + '/' })) }],
++  body: '<nav><a href="/">Orbit</a></nav><p class="xk">EXAM UPDATES</p><h1>Choose your Assam exam</h1><p>Open an exam to see its latest results, admit cards, dates and notices from official websites.</p>' +
++    '<p><input id="xs" class="xs" type="search" placeholder="Search an exam, for example ADRE" aria-label="Search exams"></p>' +
++    (EXU.length ? '<h2>Latest updates</h2>' + EXU.slice(0, 10).map(u => exUpdate(u, true)).join('') : '') + exCards + exNote +
++    '<script>(function(){var i=document.getElementById("xs");if(!i)return;i.addEventListener("input",function(){var q=i.value.toLowerCase();document.querySelectorAll("[data-x]").forEach(function(e){e.hidden=!!q&&e.getAttribute("data-x").indexOf(q)<0})})})()</script>' }));
++add('/exam-updates/', '0.8', EXU.length ? EXU[0].publishedAt : LM.gitDate('exam-data.js'));
+ add('/', '1.0', LM.gitDate('public/index.html'));
+ add('/learn/', '0.9', LM.newest(Object.values(classes).flat().map(x => x.date)));
+ add('/notes/', '0.7', LM.gitDate('freenotes.js'));
+diff --git a/exam-data.js b/exam-data.js
+new file mode 100644
+index 0000000..b7911b0
+--- /dev/null
++++ b/exam-data.js
+@@ -0,0 +1,31 @@
++// Assam exams shown on /exam-updates/ (hub) and /exam-updates/<slug>/ (one page per exam). Built by build-seo.js.
++// To add an exam: add a row below. Names and conducting bodies are shown to students, so keep them factual.
++// Updates live in seo-content/exam-updates.json (an array, newest first or any order):
++//   { "exam": "<slug>", "category": "Results|Admit card|Date sheet|Notification|Apply", "title": "…",
++//     "keyDate": "Exam: 12 Feb" (optional), "sourceUrl": "https://official-site/…", "sourceName": "sebaonline.org", "publishedAt": "2027-01-17" }
++// Rows without exam, title, an https sourceUrl or a known category are dropped. An exam page with no updates is noindex and not in the sitemap (thin pages hurt).
++const CATEGORIES = ['Results', 'Admit card', 'Date sheet', 'Notification', 'Apply'];
++const GROUPS = [
++  { name: 'School boards', blurb: 'Board exam notices, routines, admit cards and results.', exams: [
++    { slug: 'hslc-class-10', name: 'HSLC (Class 10)', body: 'SEBA', note: 'Routine, admit card, results', desc: 'Latest HSLC (Class 10) notices from SEBA: exam routine, admit card, results and other official announcements.' },
++    { slug: 'hs-class-12', name: 'HS (Class 12)', body: 'AHSEC', note: 'Routine, admit card, results', desc: 'Latest HS (Class 12) notices from AHSEC: exam routine, admit card, results and other official announcements.' } ] },
++  { name: 'Government jobs', blurb: 'Recruitment exams run by Assam departments and boards.', exams: [
++    { slug: 'apsc-cce', name: 'APSC CCE', body: 'Assam Public Service Commission', note: 'Combined Competitive Exam', desc: 'Latest APSC Combined Competitive Examination (CCE) notices: notification, exam dates, admit card and results.' },
++    { slug: 'apsc-other-posts', name: 'APSC other posts', body: 'Assam Public Service Commission', note: 'JAA, JDO, Forest Ranger and more', desc: 'Latest APSC recruitment notices for posts such as Junior Administrative Assistant, Junior Development Officer and Forest Ranger.' },
++    { slug: 'adre-grade-3', name: 'ADRE Grade III', body: 'Assam Direct Recruitment', note: 'Notification, exam, results', desc: 'Latest Assam Direct Recruitment Examination (ADRE) Grade III notices: notification, exam dates, admit card and results.' },
++    { slug: 'adre-grade-4', name: 'ADRE Grade IV', body: 'Assam Direct Recruitment', note: 'Notification, exam, results', desc: 'Latest Assam Direct Recruitment Examination (ADRE) Grade IV notices: notification, exam dates, admit card and results.' },
++    { slug: 'assam-police-constable', name: 'Police Constable', body: 'SLPRB Assam', note: 'Unarmed and Armed Branch', desc: 'Latest SLPRB Assam Police Constable notices for the Unarmed and Armed Branch: notification, admit card and results.' },
++    { slug: 'assam-police-si', name: 'Police SI', body: 'SLPRB Assam', note: 'Sub-Inspector recruitment', desc: 'Latest SLPRB Assam Police Sub-Inspector (SI) notices: notification, exam dates, admit card and results.' },
++    { slug: 'forest-and-home-guard', name: 'Forest and Home Guard', body: 'APSC and BTC', note: 'Forest Guard, Forester, Home Guard', desc: 'Latest notices for Forest Guard, Forester and Home Guard recruitment in Assam.' },
++    { slug: 'gauhati-high-court', name: 'Gauhati High Court', body: 'High Court recruitment', note: 'MTS and Computer Assistant', desc: 'Latest Gauhati High Court recruitment notices, including MTS and Computer Assistant posts.' },
++    { slug: 'dme-assam', name: 'DME Assam', body: 'Directorate of Medical Education', note: 'Grade III technical and non-technical', desc: 'Latest Directorate of Medical Education (DME) Assam recruitment notices for Grade III technical and non-technical posts.' },
++    { slug: 'btr-grade-3-4', name: 'BTR Grade III and IV', body: 'Bodoland Territorial Region', note: 'Notification, syllabus, results', desc: 'Latest Bodoland Territorial Region (BTR) Grade III and Grade IV recruitment notices.' },
++    { slug: 'assam-cooperative-bank', name: 'Assam Cooperative Bank', body: 'Apex Bank recruitment', note: 'Notification and merit lists', desc: 'Latest Assam Cooperative Apex Bank recruitment notices and merit lists.' } ] },
++  { name: 'Teaching and entrance', blurb: 'Eligibility tests and admission exams.', exams: [
++    { slug: 'assam-tet', name: 'Assam TET', body: 'Teacher Eligibility Test', note: 'Eligibility for teaching posts', desc: 'Latest Assam Teacher Eligibility Test (TET) notices: notification, exam dates, admit card and results.' },
++    { slug: 'assam-cee', name: 'Assam CEE', body: 'Combined Entrance Examination', note: 'Admission to undergraduate courses', desc: 'Latest Assam Combined Entrance Examination (CEE) notices: application, exam dates, admit card and results.' } ] },
++  { name: 'Universities', blurb: 'Semester exams, routines and results.', exams: [
++    { slug: 'gauhati-university', name: 'Gauhati University', body: 'Exam routine and results', note: 'Semester and annual exams', desc: 'Latest Gauhati University exam routines, notices and results.' },
++    { slug: 'dibrugarh-university', name: 'Dibrugarh University', body: 'Exam routine and results', note: 'Semester and annual exams', desc: 'Latest Dibrugarh University exam routines, notices and results.' } ] }
++];
++module.exports = { CATEGORIES, GROUPS };
+diff --git a/public/index.html b/public/index.html
+index eff6b9e..1b83e71 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -401,7 +401,7 @@ body.kidmode{--bg:#fff3c4;--card:#fff;--tx:#2b1a4a;--mut:#7a5a9a;--ln:#ffcf5c;--
+ <section id="courses" class="lp-sec"><h2>Explore by board</h2><p class="lp-sub">Pick your board to open free notes and questions, or go straight to <a href="/class-10/">Class 10</a>, <a href="/class-9/">Class 9</a> or <a href="/learn/">all classes and subjects</a>.</p>
+ <div class="lp-grid"><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>AJB</h3><p class="d">Assam Jatiya Bidyalay notes, questions and answers, class by class.</p></button><a class="lp-card board" href="/seba-class-10-notes/"><p class="k">BOARD</p><h3>SEBA</h3><p class="d">SEBA syllabus notes and solutions, including Assamese medium.</p></a><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>NCERT</h3><p class="d">NCERT chapter notes and textbook question answers.</p></button></div>
+ <h2 style="margin-top:48px">Exam resources</h2><p class="lp-sub">Practice papers, books and the latest exam news.</p>
+-<div class="lp-grid"><div class="lp-card"><p class="k">PRACTICE</p><h3>Previous year questions</h3><p class="d">Solved papers to practise before your exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">LIBRARY</p><h3>PDF books</h3><p class="d">Free textbooks and study material to read or download.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">CAREER</p><h3>Govt exams</h3><p class="d">Preparation material for government job exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">ALERTS</p><h3>Exam updates</h3><p class="d">Dates, results and notices in one place.</p><span class="tag">Coming soon</span></div><div class="lp-card soon"><p class="k">AND MORE</p><h3>More on the way</h3><p class="d">Custom courses, video lessons and more.</p></div></div></section>
++<div class="lp-grid"><div class="lp-card"><p class="k">PRACTICE</p><h3>Previous year questions</h3><p class="d">Solved papers to practise before your exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">LIBRARY</p><h3>PDF books</h3><p class="d">Free textbooks and study material to read or download.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">CAREER</p><h3>Govt exams</h3><p class="d">Preparation material for government job exams.</p><span class="tag">Coming soon</span></div><a class="lp-card" href="/exam-updates/"><p class="k">ALERTS</p><h3>Exam updates</h3><p class="d">Dates, results and notices in one place.</p><span class="tag">View updates →</span></a><div class="lp-card soon"><p class="k">AND MORE</p><h3>More on the way</h3><p class="d">Custom courses, video lessons and more.</p></div></div></section>
+ <section id="how" class="lp-sec"><h2 style="margin-bottom:24px">Study with Orbit in three steps</h2>
+ <div class="lp-steps"><div><h3>1. Open a chapter</h3><p>Choose class, subject and chapter, and read the ready-made notes for free.</p></div>
+ <div><h3>2. Ask the AI tutor</h3><p>Sign in to get explanations in English, Hinglish, Assamese or Bengali, plus mnemonics and practice MCQs.</p></div>
+@@ -1535,7 +1535,7 @@ ${window.I18N?I18N.pickerHTML():''}${CLOUDFAIL&&!window.CLOUD?`<p class="err lp-
+ <section id="courses" class="lp-sec"><h2>Explore by board</h2><p class="lp-sub">Pick your board to open free notes and questions, or go straight to <a href="/class-10/">Class 10</a>, <a href="/class-9/">Class 9</a> or <a href="/learn/">all classes and subjects</a>.</p>
+ <div class="lp-grid"><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>AJB</h3><p class="d">Assam Jatiya Bidyalay notes, questions and answers, class by class.</p></button><a class="lp-card board" href="/seba-class-10-notes/"><p class="k">BOARD</p><h3>SEBA</h3><p class="d">SEBA syllabus notes and solutions, including Assamese medium.</p></a><button type="button" class="lp-card board" data-act="freeopen"><p class="k">BOARD</p><h3>NCERT</h3><p class="d">NCERT chapter notes and textbook question answers.</p></button></div>
+ <h2 style="margin-top:48px">Exam resources</h2><p class="lp-sub">Practice papers, books and the latest exam news.</p>
+-<div class="lp-grid"><div class="lp-card"><p class="k">PRACTICE</p><h3>Previous year questions</h3><p class="d">Solved papers to practise before your exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">LIBRARY</p><h3>PDF books</h3><p class="d">Free textbooks and study material to read or download.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">CAREER</p><h3>Govt exams</h3><p class="d">Preparation material for government job exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">ALERTS</p><h3>Exam updates</h3><p class="d">Dates, results and notices in one place.</p><span class="tag">Coming soon</span></div><div class="lp-card soon"><p class="k">AND MORE</p><h3>More on the way</h3><p class="d">Custom courses, video lessons and more.</p></div></div></section>
++<div class="lp-grid"><div class="lp-card"><p class="k">PRACTICE</p><h3>Previous year questions</h3><p class="d">Solved papers to practise before your exams.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">LIBRARY</p><h3>PDF books</h3><p class="d">Free textbooks and study material to read or download.</p><span class="tag">Coming soon</span></div><div class="lp-card"><p class="k">CAREER</p><h3>Govt exams</h3><p class="d">Preparation material for government job exams.</p><span class="tag">Coming soon</span></div><a class="lp-card" href="/exam-updates/"><p class="k">ALERTS</p><h3>Exam updates</h3><p class="d">Dates, results and notices in one place.</p><span class="tag">View updates →</span></a><div class="lp-card soon"><p class="k">AND MORE</p><h3>More on the way</h3><p class="d">Custom courses, video lessons and more.</p></div></div></section>
+ <section id="how" class="lp-sec"><h2 style="margin-bottom:24px">Study with Orbit in three steps</h2>
+ <div class="lp-steps"><div><h3>1. Open a chapter</h3><p>Choose class, subject and chapter, and read the ready-made notes for free.</p></div>
+ <div><h3>2. Ask the AI tutor</h3><p>Sign in to get explanations in English, Hinglish, Assamese or Bengali, plus mnemonics and practice MCQs.</p></div>
+diff --git a/public/sw.js b/public/sw.js
+index 451c14a..2f2f9ec 100644
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -1,7 +1,7 @@
+ // Orbit service worker: keeps the app page, its scripts and the question lists so chapters open offline.
+ // API calls (/api/*) are never cached here; answers are stored by the page itself.
+ // robots.txt, sitemap.xml and the Google verification file are NOT touched: they always go to the server.
+-const SHELL = 'orbit-shell-v205';
++const SHELL = 'orbit-shell-v206';
+ const FONTS = 'orbit-fonts-v1';
+ const ASSETS = 'orbit-assets-v1';
+ const LVIDEOS = 'orbit-lvideos-v1';   // lesson videos a student has watched (filled by public/lessonvideos.js, never cleared on an app update)
+diff --git a/seo-content/exam-updates.json b/seo-content/exam-updates.json
+new file mode 100644
+index 0000000..fe51488
+--- /dev/null
++++ b/seo-content/exam-updates.json
+@@ -0,0 +1 @@
++[]
+diff --git a/tests/exam-updates.test.js b/tests/exam-updates.test.js
+new file mode 100644
+index 0000000..18a6ab2
+--- /dev/null
++++ b/tests/exam-updates.test.js
+@@ -0,0 +1,35 @@
++// /exam-updates/ hub: exam list data is valid, build-seo.js writes the hub and one page per exam, and the landing card links to it.
++// Run: node tests/exam-updates.test.js
++const fs = require('fs'), path = require('path'), assert = require('assert'), cp = require('child_process');
++const root = path.join(__dirname, '..');
++let n = 0; const ok = (c, m) => { assert(c, m); n++; };
++const D = require(path.join(root, 'exam-data.js'));
++const exams = D.GROUPS.flatMap(g => g.exams), slugs = exams.map(x => x.slug);
++ok(exams.length >= 15, 'the exam list is not empty');
++ok(new Set(slugs).size === slugs.length, 'every exam has a unique slug');
++ok(slugs.every(s => /^[a-z0-9-]+$/.test(s)), 'slugs are url-safe');
++ok(exams.every(x => x.name && x.body && x.note && x.desc), 'every exam has a name, conducting body, note and description');
++const src = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
++ok((src.match(/<a class="lp-card" href="\/exam-updates\/">/g) || []).length === 2, 'the Exam updates card links to /exam-updates/ in the static HTML and in the login page');
++ok(!/<h3>Exam updates<\/h3><p class="d">[^<]*<\/p><span class="tag">Coming soon/.test(src), 'the Exam updates card no longer says Coming soon');
++const upd = path.join(root, 'seo-content', 'exam-updates.json'), keep = fs.existsSync(upd) ? fs.readFileSync(upd, 'utf8') : null;
++try {
++  fs.writeFileSync(upd, JSON.stringify([
++    { exam: 'adre-grade-3', category: 'Admit card', title: 'Test notice', keyDate: 'Exam: 12 Feb', sourceUrl: 'https://example.gov.in/n', sourceName: 'example.gov.in', publishedAt: '2027-01-17' },
++    { exam: 'adre-grade-4', category: 'Results', title: 'No https source', sourceUrl: 'http://x', publishedAt: '2027-01-18' },
++    { exam: 'no-such-exam', category: 'Results', title: 'Unknown exam', sourceUrl: 'https://x.in', publishedAt: '2027-01-18' }]));
++  cp.execFileSync(process.execPath, [path.join(root, 'build-seo.js')], { cwd: root, stdio: 'ignore' });
++  const hub = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'index.html'), 'utf8');
++  const a3 = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'adre-grade-3', 'index.html'), 'utf8');
++  const a4 = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'adre-grade-4', 'index.html'), 'utf8');
++  ok(exams.every(x => fs.existsSync(path.join(root, 'public', 'exam-updates', x.slug, 'index.html'))), 'one page per exam is written');
++  ok(hub.includes('Choose your Assam exam') && hub.includes('Test notice'), 'the hub shows the exam list and the latest update');
++  ok(/content="index, follow"/.test(a3) && a3.includes('Source: example.gov.in'), 'an exam with a valid update is indexable and shows its source');
++  ok(/content="noindex, follow"/.test(a4) && !a4.includes('No https source'), 'an update without an https source is dropped, so that exam page stays noindex');
++  ok(!hub.includes('Unknown exam'), 'an update for an unknown exam is dropped');
++  ok(fs.readFileSync(path.join(root, 'public', 'sitemap-main.xml'), 'utf8').includes('/exam-updates/adre-grade-3/'), 'an exam page with updates is in the sitemap');
++} finally {
++  if (keep === null) fs.unlinkSync(upd); else fs.writeFileSync(upd, keep);
++  cp.execFileSync(process.execPath, [path.join(root, 'build-seo.js')], { cwd: root, stdio: 'ignore' });
++}
++console.log(n + ' passed, 0 failed');
