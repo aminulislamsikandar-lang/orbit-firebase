@@ -313,7 +313,7 @@ for (const g of EXD.GROUPS) for (const x of g.exams) {
   out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Jonaki AI', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
     ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
     body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
-      (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
+      (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
   if (ups.length) add(url, '0.7', exKey(ups[0]) || null);
   exPages++;
 }
@@ -333,6 +333,21 @@ add('/notes/', '0.7', LM.gitDate('freenotes.js'));
 // lastmod is the real last-change date of the page's source files (git); when it is not known the tag is left out.
 const xml = (tag, rows) => '<?xml version="1.0" encoding="UTF-8"?>\n<' + tag + ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows.join('\n') + '\n</' + tag + '>\n';
 const groups = {};
+
+// Assam Police SI 2020 memory-based paper: public practice page (answers behind <details>, no script). Questions with a review note are left out until checked.
+{ const f = path.join(__dirname, 'seo-content', 'pyq', 'assam-police-si-2020-memory-based.json');
+  if (fs.existsSync(f)) {
+    const P = JSON.parse(fs.readFileSync(f, 'utf8')), url = '/assam-police-si-2020-pyq/', qs = P.questions.filter(q => !q.review);
+    const topics = [...new Set(qs.map(q => q.topic))];
+    out(url, page({ title: 'Assam Police SI 2020 Previous Year Questions with Answers (GK) | Jonaki AI', xcss: '.opts{list-style:none;padding:0}.opts li{margin:.25em 0}details{margin:.5em 0}summary{cursor:pointer;font-weight:600;color:#0a7a45}',
+      desc: 'Assam Police Sub-Inspector 2020 recalled GK questions on Assam history, geography, polity and culture, each with the answer. Memory-based paper, not the official one.', url,
+      ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], ['Police SI', '/exam-updates/assam-police-si/'], ['SI 2020 questions', url]]),
+      body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a> › <a href="/exam-updates/assam-police-si/">Police SI</a></nav><h1>Assam Police SI 2020: previous year questions</h1>' +
+        '<p><b>Memory-based paper.</b> These questions were recalled by candidates after the exam on 22 November 2020 and published by Adda247. They are not the official question paper, and the answers come from the same recalled key. Check them against the official key from SLPRB Assam. ' + (P.questions.length - qs.length) + ' questions whose answer we could not confirm are left out.</p>' +
+        '<p>Topics: ' + topics.map(esc).join(', ') + '.</p><a class="cta" href="/">Practise with Jonaki AI</a>' +
+        '<ol>' + qs.map(q => '<li id="q' + q.no + '"><p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</p></details></li>').join('') + '</ol>' }));
+    add(url, '0.6', P.examDate ? null : null);
+  } }
 for (const u of sm) (groups[u.grp] = groups[u.grp] || []).push(u);
 for (const f of fs.readdirSync(PUB)) if (/^sitemap-.*\.xml$/.test(f)) fs.unlinkSync(path.join(PUB, f));   // drop files of classes that no longer exist
 const gnames = Object.keys(groups).sort((x, y) => x === 'main' ? -1 : y === 'main' ? 1 : x.localeCompare(y, 'en', { numeric: true }));
