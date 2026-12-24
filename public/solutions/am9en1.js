@@ -5,8 +5,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-11-1": {
   "ex": "Exercise 1.1",
   "no": 1,
+  "title": "Exercise 1.1 · Question 1",
   "q": "Give at least four examples of counting systems of people in old days.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -41,8 +43,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-11-2": {
   "ex": "Exercise 1.1",
   "no": 2,
+  "title": "Exercise 1.1 · Question 2",
   "q": "What do you mean by the 'base' of numbers?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -69,8 +73,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-11-3": {
   "ex": "Exercise 1.1",
   "no": 3,
+  "title": "Exercise 1.1 · Question 3",
   "q": "Are the systems 'counting' and 'numeration' the same or different?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -97,8 +103,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-11-4": {
   "ex": "Exercise 1.1",
   "no": 4,
+  "title": "Exercise 1.1 · Question 4",
   "q": "Give some examples of word numerals that were used in different parts of the world from the history of mathematics.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -125,8 +133,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-1": {
   "ex": "Exercise 1.2",
   "no": 1,
+  "title": "Exercise 1.2 · Question 1",
   "q": "Write these Roman numerals in decimals: (a) LX (b) XLIX (c) XVII (d) XCIX (e) MCD (f) LXXV (g) MCM (h) MMIV (i) DCLXIV (j) CCLXIX (k) DCLXX (l) MMMDCLXV (m) MMCCCXIV",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) LX",
@@ -302,8 +312,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-2": {
   "ex": "Exercise 1.2",
   "no": 2,
+  "title": "Exercise 1.2 · Question 2",
   "q": "Write in Roman numerals: (a) 54 (b) 79 (c) 94 (d) 149 (e) 348 (f) 576 (g) 990 (h) 1250 (i) 6179 (j) 10450 (k) 100000 (l) 215678 (m) 650752",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) 54",
@@ -529,8 +541,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-3": {
   "ex": "Exercise 1.2",
   "no": 3,
+  "title": "Exercise 1.2 · Question 3",
   "q": "Which of these numerals are correct (✓) or incorrect (×)? (a) XV (b) VL (c) MMM (d) LM (e) XXIX (f) CLVX (g) VVLX (h) MCDIX (i) LLIV (j) XVL (k) DDLI (l) XXXVII",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) XV",
@@ -699,8 +713,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-4": {
   "ex": "Exercise 1.2",
   "no": 4,
+  "title": "Exercise 1.2 · Question 4",
   "q": "Put >, = or < in the box: (a) XLIX __ 49 (b) 8 __ XII (c) CC __ 200 (d) XCIX __ 990 (e) 690 __ DCLX (f) 1900 __ MCMXC (g) 60010 __ (L̄X̄)X (h) MCD __ 400 (i) MCM __ CMM",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) XLIX ☐ 49",
@@ -870,8 +886,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-5": {
   "ex": "Exercise 1.2",
   "no": 5,
+  "title": "Exercise 1.2 · Question 5",
   "q": "Write the sums in Roman numerals: (i) XII + XIX + LXX (ii) DCL + CC + XVII (iii) MCML + CMM + LXXX (iv) MIXXLV + VDCLX + D̄IV",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) XII + XIX + LXX",
@@ -978,8 +996,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-6": {
   "ex": "Exercise 1.2",
   "no": 6,
+  "title": "Exercise 1.2 · Question 6",
   "q": "Illustrate five rules of writing Roman numerals.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1010,8 +1030,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-7": {
   "ex": "Exercise 1.2",
   "no": 7,
+  "title": "Exercise 1.2 · Question 7",
   "q": "How many different Roman digits are necessary to write any number less than 40?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1034,8 +1056,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-8": {
   "ex": "Exercise 1.2",
   "no": 8,
+  "title": "Exercise 1.2 · Question 8",
   "q": "Write the greatest and the least number by using each of the digits 0, 1, 5, 2 and 9 once, in (i) the Indo-Arabic numeral (ii) the Roman numeral.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Indo-Arabian numeral",
@@ -1076,8 +1100,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-9": {
   "ex": "Exercise 1.2",
   "no": 9,
+  "title": "Exercise 1.2 · Question 9",
   "q": "Fill in the gaps: (i) The total number of digits in the Roman system is ___ (ii) The total number of digits in the Indo-Arabic system is ___ (iii) The total number of zeroes in the Indo-Arabic system is ___ (iv) The number of units in the Indo-Arabic system is ___",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i)",
@@ -1136,8 +1162,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-10": {
   "ex": "Exercise 1.2",
   "no": 10,
+  "title": "Exercise 1.2 · Question 10",
   "q": "Write the place value of each digit of: 4739; 70110; 21567; 7012003; 214567; 79640312; 4110021; 456789; 200100100",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "4739",
@@ -1453,8 +1481,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-11": {
   "ex": "Exercise 1.2",
   "no": 11,
+  "title": "Exercise 1.2 · Question 11",
   "q": "Expand in two different ways: 678, 9124, 21401, 531562, 2340132, 111111111. [e.g. 4172 = 4×10³ + 1×10² + 7×10 + 2 = 4 thousand 1 hundred 7 tens 2]",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "678",
@@ -1587,8 +1617,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-12": {
   "ex": "Exercise 1.2",
   "no": 12,
+  "title": "Exercise 1.2 · Question 12",
   "q": "Read and write in the Indian system by putting commas: 2134, 76429, 301794, 39461045, 72100739, 91704562",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "2134",
@@ -1703,8 +1735,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-13": {
   "ex": "Exercise 1.2",
   "no": 13,
+  "title": "Exercise 1.2 · Question 13",
   "q": "Write in the International system by putting commas: 20435, 779662, 2179457, 3433452, 214597062",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "20435",
@@ -1802,8 +1836,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-12-14": {
   "ex": "Exercise 1.2",
   "no": 14,
+  "title": "Exercise 1.2 · Question 14",
   "q": "Answer in Indo-Arabic numerals: (i) What is the number succeeding the greatest number that can be formed with four digits? (ii) What is the least numeral that can be formed with six digits? Is it equal to the numeral succeeding the greatest numeral that can be formed with five digits?",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i)",
@@ -1848,8 +1884,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-1": {
   "ex": "Exercise 1.3",
   "no": 1,
+  "title": "Exercise 1.3 · Question 1",
   "q": "Express these binary numerals as decimal numbers: (i) 101 (ii) 1111 (iii) 11010 (iv) 1010010 (v) 10111 (vi) 1010101 (vii) 10001001",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 101",
@@ -1947,8 +1985,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-2": {
   "ex": "Exercise 1.3",
   "no": 2,
+  "title": "Exercise 1.3 · Question 2",
   "q": "(a) Write these decimal numbers in binary: (i) 4 (ii) 8 (iii) 12 (iv) 21 (v) 45 (vi) 101 (vii) 197 (viii) 436 (ix) 1356 (x) 2145 (xi) 10⁴. (b) Express decimal 2143 in the scale of seven.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)(i) 4",
@@ -2463,8 +2503,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-3": {
   "ex": "Exercise 1.3",
   "no": 3,
+  "title": "Exercise 1.3 · Question 3",
   "q": "Express in the decimal system (e.g. 1247₈ = 1·8³ + 2·8² + 4·8 + 7·1): (i) 32₈ (ii) 143₆ (iii) 1101₂ (iv) 645₇ (v) 1165₈ (vi) 17₁₆ (vii) 4169₁₆ (viii) CD2₁₆ (ix) 1A6₁₆ (x) 6CG₁₆ (as printed) (xi) DC2₁₆ (xii) CEXHO₂₆ (xiii) D6C1₁₆ (xiv) BADMAS₂₀",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 32₈",
@@ -2733,8 +2775,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-4": {
   "ex": "Exercise 1.3",
   "no": 4,
+  "title": "Exercise 1.3 · Question 4",
   "q": "(a) Write all the numbers from 1 to 100 in binary. (b) Write all the numbers from 1 to 30 in base 3.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) 1 to 100 in binary",
@@ -2819,8 +2863,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-5": {
   "ex": "Exercise 1.3",
   "no": 5,
+  "title": "Exercise 1.3 · Question 5",
   "q": "Express in binary numerals: 12₃, 102₃, 412₄, 137₈",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "12₃",
@@ -2979,8 +3025,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-6": {
   "ex": "Exercise 1.3",
   "no": 6,
+  "title": "Exercise 1.3 · Question 6",
   "q": "Arrange in ascending order: (a) 11101, 101011, 110011 (b) 1010101, 110101, 1110101",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)",
@@ -3037,8 +3085,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-7": {
   "ex": "Exercise 1.3",
   "no": 7,
+  "title": "Exercise 1.3 · Question 7",
   "q": "Express as a decimal fraction: (i) 10.1011₂ (ii) 1011.101₂",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 10.1011₂",
@@ -3087,8 +3137,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-8": {
   "ex": "Exercise 1.3",
   "no": 8,
+  "title": "Exercise 1.3 · Question 8",
   "q": "If a binary number ends with two zeroes, show that its decimal expression is divisible by 2².",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3119,8 +3171,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-9": {
   "ex": "Exercise 1.3",
   "no": 9,
+  "title": "Exercise 1.3 · Question 9",
   "q": "If a binary number ends with three zeroes, show that its decimal expression is divisible by 2³.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3151,8 +3205,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-10": {
   "ex": "Exercise 1.3",
   "no": 10,
+  "title": "Exercise 1.3 · Question 10",
   "q": "Identify the even and odd numbers: 1011, 10101, 101110, 11011, 11100, 1010111, 1000111",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "1011",
@@ -3256,8 +3312,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-11": {
   "ex": "Exercise 1.3",
   "no": 11,
+  "title": "Exercise 1.3 · Question 11",
   "q": "Express in radix fraction of base 6: (i) 3/4 (ii) 11/16 (iii) 5/7 (iv) 13/16",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "3/4",
@@ -3354,8 +3412,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-13-12": {
   "ex": "Exercise 1.3",
   "no": 12,
+  "title": "Exercise 1.3 · Question 12",
   "q": "Express decimal 214.35 as a radix fraction of base 5. [Hint: 214.35 = 214 + 35/100 = 214 + 7/20. Convert 214 to base 5 and 7/20 into a radix fraction separately.]",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3406,8 +3466,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-1": {
   "ex": "Exercise 1.4",
   "no": 1,
+  "title": "Exercise 1.4 · Question 1",
   "q": "Find the sums of these binary numbers: (i) 1011 + 11 (ii) 11110 + 1011 (iii) 10011 + 10101 (iv) 11111 + 101",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 1011 + 11",
@@ -3586,8 +3648,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-2": {
   "ex": "Exercise 1.4",
   "no": 2,
+  "title": "Exercise 1.4 · Question 2",
   "q": "Find the sum 1101101₂ + 1111₂ and verify the result.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3634,8 +3698,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-3": {
   "ex": "Exercise 1.4",
   "no": 3,
+  "title": "Exercise 1.4 · Question 3",
   "q": "Find the sums in binary: (i) 110 + 11 + 10 (ii) 111 + 101 + 11 (iii) 10110 + 110 + 11 (iv) 10010111 + 1010 + 10 + 11 (v) 111101111 + 10101010 + 11111 + 1011",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 110 + 11 + 10",
@@ -4123,8 +4189,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-4": {
   "ex": "Exercise 1.4",
   "no": 4,
+  "title": "Exercise 1.4 · Question 4",
   "q": "Find in binary: (i) 10 − 1 (ii) 1000 − 10 (iii) 1010 − 11 (iv) 110100 − 101011 (v) 111010 − 11111 (vi) 11101101 − 1010111 (vii) 10101010 − 111101",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 10 − 1",
@@ -4380,8 +4448,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-5": {
   "ex": "Exercise 1.4",
   "no": 5,
+  "title": "Exercise 1.4 · Question 5",
   "q": "Simplify in binary: 1100 + 10101 − 111 − 110",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -4408,8 +4478,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-6": {
   "ex": "Exercise 1.4",
   "no": 6,
+  "title": "Exercise 1.4 · Question 6",
   "q": "Write ten numbers by successively adding 1 to the binary number 100.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -4428,8 +4500,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-7": {
   "ex": "Exercise 1.4",
   "no": 7,
+  "title": "Exercise 1.4 · Question 7",
   "q": "Write five binary numbers by successively subtracting the binary 10 from 1101 (binary).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -4448,8 +4522,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-8": {
   "ex": "Exercise 1.4",
   "no": 8,
+  "title": "Exercise 1.4 · Question 8",
   "q": "Find: (i) 150₈ + 34₈ (ii) 2347₁₆ − 274₁₆ (iii) HAT₂₆ × BAD₂₆ (here 0, 1, 2, 3, … are denoted by A, B, C, D, … respectively)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 150₈ + 34₈",
@@ -4567,8 +4643,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-9": {
   "ex": "Exercise 1.4",
   "no": 9,
+  "title": "Exercise 1.4 · Question 9",
   "q": "Find these products in binary: (i) 11 × 10 (ii) 1010 × 11 (iii) 1101 × 1001 (iv) 110101 × 1101 (v) 1111011 × 11011 (vi) 1111011011 × 1101 (vii) 1001001 × 11101",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 11 × 10",
@@ -4798,8 +4876,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-10": {
   "ex": "Exercise 1.4",
   "no": 10,
+  "title": "Exercise 1.4 · Question 10",
   "q": "Divide in binary: (i) 110 by 10 (ii) 1011 by 11 (iii) 11101 by 101 (iv) 10110 by 110 (v) 100111 by 1101 (vi) 111111 by 110",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 110 ÷ 10",
@@ -5000,8 +5080,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-11": {
   "ex": "Exercise 1.4",
   "no": 11,
+  "title": "Exercise 1.4 · Question 11",
   "q": "Divide 10001111 by 1011 and verify with the decimal division.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -5048,8 +5130,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-12": {
   "ex": "Exercise 1.4",
   "no": 12,
+  "title": "Exercise 1.4 · Question 12",
   "q": "To get the product 1000001₂, what number is to be multiplied with 1101₂?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -5072,8 +5156,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-13": {
   "ex": "Exercise 1.4",
   "no": 13,
+  "title": "Exercise 1.4 · Question 13",
   "q": "Fill in the gaps in binary: (i) □ × 1001 = 110110 (ii) 11101 × □ = 110110011",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) □ × 1001 = 110110",
@@ -5110,8 +5196,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-14": {
   "ex": "Exercise 1.4",
   "no": 14,
+  "title": "Exercise 1.4 · Question 14",
   "q": "Write the product in decimal: (1C)₁₆ × (9B)₁₆",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -5134,8 +5222,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en1-14-15": {
   "ex": "Exercise 1.4",
   "no": 15,
+  "title": "Exercise 1.4 · Question 15",
   "q": "Find 65₈ × 170₈ and then express it in binary. [Hint: 65₈ = 110101₂, 170₈ = 1111000₂, or multiply directly in binary.]",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",

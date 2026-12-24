@@ -5,8 +5,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-21-1": {
   "ex": "Exercise 2.1",
   "no": 1,
+  "title": "Exercise 2.1 · Question 1",
   "q": "Fill up the truth tables (T = true, F = false) for p and q taking the values TT, TF, FT, FF: (a) the columns p∨q, p∧q, ~(p∨q), ~p∧~q, ~p∨~q (b) the columns ~p, ~q, p∧~q, ~(p→q), ~p→~q (c) the columns p→q, p∧(p→q), [p∧(p→q)]→q",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)",
@@ -130,8 +132,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-21-2": {
   "ex": "Exercise 2.1",
   "no": 2,
+  "title": "Exercise 2.1 · Question 2",
   "q": "Prove all the algebraic properties (laws) of statements with the help of truth tables.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "Idempotent law (a): p∧p ≡ p",
@@ -595,8 +599,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-21-3": {
   "ex": "Exercise 2.1",
   "no": 3,
+  "title": "Exercise 2.1 · Question 3",
   "q": "Prove that if a, b, c are any statements, then (a) a∧b → a∨b (b) [(a→b)∧(b→c)] → (a→c) are two statements that are both formulas (tautologies).",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) a∧b → a∨b",
@@ -685,8 +691,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-21-4": {
   "ex": "Exercise 2.1",
   "no": 4,
+  "title": "Exercise 2.1 · Question 4",
   "q": "Prove that: (a) ~(~p∧~q) ≡ p∨q (b) ~(~p→~q) ≡ ~p∧q",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) ~(~p∧~q) ≡ p∨q",
@@ -759,8 +767,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-21-5": {
   "ex": "Exercise 2.1",
   "no": 5,
+  "title": "Exercise 2.1 · Question 5",
   "q": "Test if correct or incorrect: (a) p→q ≡ ~p→~q (b) ~(p→q) ≡ p→~q (c) ~(p→q) ≡ (p→~q) ∨ (q∧~p)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) p→q ≡ ~p→~q",
@@ -866,8 +876,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-22-1": {
   "ex": "Exercise 2.2",
   "no": 1,
+  "title": "Exercise 2.2 · Question 1",
   "q": "Express in both roster and rule form: (a) Set of even prime numbers. (b) Set of odd numbers lying between 4 and 20. (c) Set of the positive real roots of x³ – 2x² – x + 2 = 0. (d) Set of all natural numbers which are multiples of 5. (e) Set of all integers whose square is less than 64.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) Set of even prime numbers",
@@ -979,8 +991,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-22-2": {
   "ex": "Exercise 2.2",
   "no": 2,
+  "title": "Exercise 2.2 · Question 2",
   "q": "If A = {a, b, c, d, e}, write true or false: (i) {a} ∉ A (ii) {a, b} ∈ A (iii) {c, d, e} ⊂ A (iv) φ ∈ A (v) φ ⊂ A (vi) A ∈ A (vii) {e} ⊂ A (viii) A = {A} (ix) {0, a} ⊂ A (x) {0, a} = {a} (xi) {b, c, d} = {c, d, b} (xii) φ ⊂ {a} (xiii) {a, d, c} = { {a}, {d}, {c} } (xiv) φ ⊂ A (xv) φ ⊂ {φ} (xvi) If A ⊂ B then A′ ⊂ B′",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) {a} ∉ A",
@@ -1195,8 +1209,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-22-3": {
   "ex": "Exercise 2.2",
   "no": 3,
+  "title": "Exercise 2.2 · Question 3",
   "q": "If A ⊂ B and B ⊂ C, show that A ⊂ C.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1231,8 +1247,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-22-4": {
   "ex": "Exercise 2.2",
   "no": 4,
+  "title": "Exercise 2.2 · Question 4",
   "q": "If A = {a, b, c, d}, what are P(A) and n(P(A))?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1279,8 +1297,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-22-5": {
   "ex": "Exercise 2.2",
   "no": 5,
+  "title": "Exercise 2.2 · Question 5",
   "q": "Write all the subsets of the sets {a} and φ.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "Subsets of {a}",
@@ -1321,8 +1341,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-22-6": {
   "ex": "Exercise 2.2",
   "no": 6,
+  "title": "Exercise 2.2 · Question 6",
   "q": "Represent in the same Venn diagram: U = {1, 2, 3, …, 8}, A = {1}, B = {1, 4, 7} and C = {2, 4, 5, 8}.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1369,8 +1391,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-23-1": {
   "ex": "Exercise 2.3",
   "no": 1,
+  "title": "Exercise 2.3 · Question 1",
   "q": "A = {1, 3, 5, 6}, B = {3, 4, 6}, C = {3, 7, 9}, U = {1, 2, …, 10}. Find: (a) (A ∪ B) ∩ C (b) (C – A)′ ∪ B (c) (A – B) ∪ (B – A) (d) (A ∪ B) – C",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) (A ∪ B) ∩ C",
@@ -1455,8 +1479,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-23-2": {
   "ex": "Exercise 2.3",
   "no": 2,
+  "title": "Exercise 2.3 · Question 2",
   "q": "U = {1, 2, …, 10}, A = {x : x is an integer, 1 ≤ x < 6}, B = {x : x is an even integer, 4 ≤ x ≤ 9}, C = {x : x is an integer, 1 ≤ x² ≤ 16}. Find: (i) (A ∪ B) ∩ C (ii) (A – C) ∩ B′ (iii) (A – B)′ ∪ C (iv) (A ∩ B) ∪ C′",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1499,8 +1525,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-23-3": {
   "ex": "Exercise 2.3",
   "no": 3,
+  "title": "Exercise 2.3 · Question 3",
   "q": "If Aᵢ = {i + 1, (i + 1)², (i + 1)³}, where i = 1, 2, 3, 4, 5, write the sets A₁, A₂, A₃. Examine whether they are mutually disjoint.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1543,8 +1571,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-23-4": {
   "ex": "Exercise 2.3",
   "no": 4,
+  "title": "Exercise 2.3 · Question 4",
   "q": "A = {x | x ∈ N, 1 ≤ x < 6}, B = {x | x ∈ Z, 3 ≤ x < 6}, C = {1, 3, 5}, U = {x | x ∈ Z, 0 ≤ x < 6}. Show that: (i) (A ∪ B)′ = A′ ∩ B′ (ii) (A ∩ B)′ = A′ ∪ B′ (iii) A ∪ A′ = U (iv) A ∩ A′ = φ (v) A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1583,8 +1613,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-23-5": {
   "ex": "Exercise 2.3",
   "no": 5,
+  "title": "Exercise 2.3 · Question 5",
   "q": "N is the set of natural numbers, a ∈ N and aN = {ax | x ∈ N, x ≤ 10}. (i) Find N ∩ 2N and 3N ∪ 5N. (ii) Show that 2N ∪ 3N ≠ 5N. (iii) Which is true? (a) 2N ⊂ N (b) N ⊂ 2N (c) 2N = N",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) N ∩ 2N and 3N ∪ 5N",
@@ -1658,8 +1690,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-1": {
   "ex": "Exercise 2.4",
   "no": 1,
+  "title": "Exercise 2.4 · Question 1",
   "q": "Using algebraic properties of set operations, show that: (a) If A′ ∪ B = U then A ⊆ B (b) If A ⊆ B then B′ ⊆ A′ (c) A – B = φ if and only if A ⊆ B (d) A – B = A if and only if A ∩ B = φ (e) A ∪ B = A if and only if B ⊆ A (f) A ∩ B = A if and only if A ⊆ B",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) If A′ ∪ B = U then A ⊆ B",
@@ -1800,8 +1834,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-2": {
   "ex": "Exercise 2.4",
   "no": 2,
+  "title": "Exercise 2.4 · Question 2",
   "q": "Using algebraic properties, show that: (a) (A ∪ B) – A = B – A (b) A – B = B′ – A′ (c) A ∩ (B – C) = (A ∩ B) – (A ∩ C) (d) A – (B – C) = (A – B) ∪ (A ∩ C) (e) (A – B) – C = A – (B ∪ C)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) (A ∪ B) − A = B − A",
@@ -1941,8 +1977,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-3": {
   "ex": "Exercise 2.4",
   "no": 3,
+  "title": "Exercise 2.4 · Question 3",
   "q": "Using definitions of set operations, show that: (a) A ⊆ A ∪ B (b) A ∩ B ⊆ A (c) A′ ⊆ B′ if and only if B ⊆ A (d) (A ∩ B) ∩ C = A ∩ (B ∩ C) (e) A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) (f) (A ∩ B)′ = A′ ∪ B′",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) A ⊆ A ∪ B",
@@ -2087,8 +2125,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-4": {
   "ex": "Exercise 2.4",
   "no": 4,
+  "title": "Exercise 2.4 · Question 4",
   "q": "Prove that: (a) B ∩ (A – B) = φ (b) A ∪ (A ∩ B) = A (c) (A ∩ B) ∪ (A ∩ B′) = A (d) A – (A ∩ B) = A – B (e) A – (B ∩ C) = (A – B) ∪ (A – C) (f) (A – C) ∩ (B – C) = (A ∩ B) – C",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) B ∩ (A − B) = φ",
@@ -2229,8 +2269,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-5": {
   "ex": "Exercise 2.4",
   "no": 5,
+  "title": "Exercise 2.4 · Question 5",
   "q": "Show that A ∪ B = A ∩ B if and only if A = B.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2265,8 +2307,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-6": {
   "ex": "Exercise 2.4",
   "no": 6,
+  "title": "Exercise 2.4 · Question 6",
   "q": "Using a Venn diagram, verify (A – B) ∪ (A – C) = A – (B ∩ C).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2313,8 +2357,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en2-24-7": {
   "ex": "Exercise 2.4",
   "no": 7,
+  "title": "Exercise 2.4 · Question 7",
   "q": "P(A) is the power set of A. Show that (i) P(A ∩ B) = P(A) ∩ P(B) is always true, but (ii) P(A ∪ B) = P(A) ∪ P(B) may not always be true.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) P(A ∩ B) = P(A) ∩ P(B) is always true",

@@ -5,8 +5,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-51-1": {
   "ex": "Exercise 5.1",
   "no": 1,
+  "title": "Exercise 5.1 · Question 1",
   "q": "True or false: (a) (i) −3 > 0 (ii) 4 > 1 (iii) −5 < −12 (iv) −1/3 > −1/7 (v) −3 < 3 (vi) −7 > 4 (vii) π > 0 (viii) −π < −4 (ix) 0 > −9 (x) √3+√2 > √7+√5 (xi) 9−√7 < 10−√6 (xii) 3 ≤ 3. (b) (i) If a ≠ 0 then a² > 0 (ii) If a < b then a² < b² (iii) If a² < b² then it may be a < b (iv) If 0 < a < b then a² < ab (v) If a > b and b < c then a < c (vi) −a is negative if a is positive (vii) a > b ⇒ a = b+x for some x (viii) a < b ⇒ a−x < b for some x (ix) a > b and c > d ⇒ a−c > b−d (x) 9 > 7, 7 > −2 ⇒ 9 > −2 (xi) a < b ⇒ a³ < b³ (xii) a < b ⇒ (−a)³ < (−b)³; a > b ⇒ a−100 > b−100 (xiii) 3x² > 6x ⇒ x > 2 (xiv) If a−b = 3 then a > b (xv) x > y ⇒ x−y lies to the right of 0 on the number line (xvi) x² > 9 ⇒ x > 3 (xvii) x² < 7x ⇒ x < 7 (xviii) 3 ≤ x ≤ 7 ⇒ 3 ≤ x and x ≤ 7 (xix) 3 < x ≤ 7 ⇒ 3 < x and x < 7 or x = 7",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)(i) −3 > 0",
@@ -416,8 +418,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-51-2": {
   "ex": "Exercise 5.1",
   "no": 2,
+  "title": "Exercise 5.1 · Question 2",
   "q": "Using inequality symbols, show the order relation: (i) x lies between −3 and 5 (ii) p is to the right of 8 (iii) q is to the left of −1 (iv) π lies between 4 and 3 (v) y is greater than −3 but less than or equal to −1",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) x lies between −3 and 5",
@@ -477,8 +481,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-51-3": {
   "ex": "Exercise 5.1",
   "no": 3,
+  "title": "Exercise 5.1 · Question 3",
   "q": "If x > 0, x ≠ 1, show that x³+1 > x²+x.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -501,8 +507,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-51-4": {
   "ex": "Exercise 5.1",
   "no": 4,
+  "title": "Exercise 5.1 · Question 4",
   "q": "If 0 < a < b < c, show that (i) 3a < a+b+c < 3c (ii) 3a² < a²+b²+c² < 3c². Hence show a²/c < (a²+b²+c²)/(a+b+c) < c²/a.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 3a < a + b + c < 3c",
@@ -551,8 +559,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-51-5": {
   "ex": "Exercise 5.1",
   "no": 5,
+  "title": "Exercise 5.1 · Question 5",
   "q": "Show that: (i) if a > 1 then a² > a (ii) if 0 < a < 1 then a² < a (iii) if a > b > 0 then a² > b² (iv) if a > b > 0 then a > (a+b)/2 > b and a > √(ab) > b",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) If a > 1 then a² > a",
@@ -615,8 +625,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-51-6": {
   "ex": "Exercise 5.1",
   "no": 6,
+  "title": "Exercise 5.1 · Question 6",
   "q": "Which is correct? (i) max{x, y} ≤ max{x, y, z} (ii) min{x, y} ≤ min{x, y, z}",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) max{x, y} ≤ max{x, y, z}",
@@ -653,8 +665,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-1": {
   "ex": "Exercise 5.2",
   "no": 1,
+  "title": "Exercise 5.2 · Question 1",
   "q": "If a, b, c are positive and unequal, which are true? (i) a²+b² > 2ab (ii) ½(a+b) < √(ab) (iii) a+1/a < 2 (iv) 1/a+1/b > 2/(a+b) (v) (a+b+c)² < a²+b²+c² (vi) a³+b³+c³ > (a+b+c)³ (vii) (a+b)/(a+2b) < (a+2b)/(a+3b)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a² + b² > 2ab",
@@ -762,8 +776,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-2": {
   "ex": "Exercise 5.2",
   "no": 2,
+  "title": "Exercise 5.2 · Question 2",
   "q": "If a, b > 0, show that (a+b)/2 ≤ √((a²+b²)/2). When is it an equality?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -794,8 +810,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-3": {
   "ex": "Exercise 5.2",
   "no": 3,
+  "title": "Exercise 5.2 · Question 3",
   "q": "If a > b and a+b > 1, show that a²−b² > a−b.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -818,8 +836,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-4": {
   "ex": "Exercise 5.2",
   "no": 4,
+  "title": "Exercise 5.2 · Question 4",
   "q": "If a ≠ b (a, b > 0): (a) show (a+b)(1/a+1/b) > 4 (b) if the sum of two numbers is 1, what is the least value of the sum of their reciprocals? (c) show (i) (a²+b²)/2 > ((a+b)/2)² (ii) if a+b = 1 then (a+1/a)²+(b+1/b)² > 25/2",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) (a + b)(1/a + 1/b) > 4",
@@ -902,8 +922,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-5": {
   "ex": "Exercise 5.2",
   "no": 5,
+  "title": "Exercise 5.2 · Question 5",
   "q": "If a, b, c > 0, prove: (i) a²+b²+c² ≥ ab+bc+ca (ii) 2a²+b² ≥ a(a+2b) (iii) a/b²+b/a² ≥ 1/a+1/b (iv) a³−b³ > (a−b)³ (a > b) (v) a³+b³+c³ ≥ 3abc",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a² + b² + c² ≥ ab + bc + ca",
@@ -987,8 +1009,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-6": {
   "ex": "Exercise 5.2",
   "no": 6,
+  "title": "Exercise 5.2 · Question 6",
   "q": "If x, y are positive, show: (i) x⁴+y⁴ ≥ x³y+xy³ (ii) x⁶+y⁶ ≥ x⁵y+xy⁵ (iii) x³y⁵+x⁵y³ ≤ x⁸+y⁸ (iv) a^(x+y)+b^(x+y) ≥ a^x b^y + a^y b^x (a, b > 0)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) x⁴ + y⁴ ≥ x³y + xy³",
@@ -1061,8 +1085,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-7": {
   "ex": "Exercise 5.2",
   "no": 7,
+  "title": "Exercise 5.2 · Question 7",
   "q": "If a > b > 0, show that a^a b^b > a^b b^a.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1089,8 +1115,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-8": {
   "ex": "Exercise 5.2",
   "no": 8,
+  "title": "Exercise 5.2 · Question 8",
   "q": "Which is greater: 3ab² or a³+2b³? (a, b > 0, a ≠ b)",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1117,8 +1145,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-9": {
   "ex": "Exercise 5.2",
   "no": 9,
+  "title": "Exercise 5.2 · Question 9",
   "q": "Which is greater: a³ or a²+a+2? (a > 0, a ≠ 2)",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1145,8 +1175,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-10": {
   "ex": "Exercise 5.2",
   "no": 10,
+  "title": "Exercise 5.2 · Question 10",
   "q": "Which is greater: a³−3a²b or b³−3ab²? (a, b > 0)",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1169,8 +1201,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-11": {
   "ex": "Exercise 5.2",
   "no": 11,
+  "title": "Exercise 5.2 · Question 11",
   "q": "Which is greater: x³−4x²a or 8a³−8a²x? (a, x > 0)",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1193,8 +1227,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-12": {
   "ex": "Exercise 5.2",
   "no": 12,
+  "title": "Exercise 5.2 · Question 12",
   "q": "Which is greater? (i) √3+√7 or √4+√6 (ii) √5+√8 or √10+√3",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) √3 + √7 or √4 + √6",
@@ -1239,8 +1275,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-13": {
   "ex": "Exercise 5.2",
   "no": 13,
+  "title": "Exercise 5.2 · Question 13",
   "q": "If a, b, c ≥ 0, show: (i) a(a−b)(a−c)+b(b−c)(b−a)+c(c−a)(c−b) ≥ 0 (ii) a²(a−b)(a−c)+b²(b−c)(b−a)+c²(c−a)(c−b) ≥ 0",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a(a − b)(a − c) + b(b − c)(b − a) + c(c − a)(c − b) ≥ 0",
@@ -1301,8 +1339,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-14": {
   "ex": "Exercise 5.2",
   "no": 14,
+  "title": "Exercise 5.2 · Question 14",
   "q": "If a, b, c are all different, prove a²+b²+c² > ab+bc+ca. Hence, for positive a, b, c, show a³+b³+c³ > 3abc.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1333,8 +1373,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-15": {
   "ex": "Exercise 5.2",
   "no": 15,
+  "title": "Exercise 5.2 · Question 15",
   "q": "Show that a²+a+2 is positive for every a.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1353,8 +1395,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-16": {
   "ex": "Exercise 5.2",
   "no": 16,
+  "title": "Exercise 5.2 · Question 16",
   "q": "If a, b, c are positive and all different, show: (a) (i) a³+b³ > a²b+ab² (ii) hence 2(a³+b³+c³) > ab(a+b)+bc(b+c)+ca(c+a) (b) 9(a³+b³+c³) > (a+b+c)³",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)(i) a³ + b³ > a²b + ab²",
@@ -1420,8 +1464,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-17": {
   "ex": "Exercise 5.2",
   "no": 17,
+  "title": "Exercise 5.2 · Question 17",
   "q": "Find the limit for x so that: (i) 4x+3 > 6x+2 (ii) x²+9 > x³+9x (iii) 6x²+10 > x³+13x",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 4x + 3 > 6x + 2",
@@ -1483,8 +1529,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-18": {
   "ex": "Exercise 5.2",
   "no": 18,
+  "title": "Exercise 5.2 · Question 18",
   "q": "Find the limit for x so that: (i) x³+3x > 3x²+2 (ii) x²+3x > 5x²+9",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) x³ + 3x > 3x² + 2",
@@ -1533,8 +1581,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-19": {
   "ex": "Exercise 5.2",
   "no": 19,
+  "title": "Exercise 5.2 · Question 19",
   "q": "Let a, b > 0, a ≠ b and n > 1 an integer. Show aⁿ+bⁿ > aⁿ⁻¹b+abⁿ⁻¹. Hence show aⁿ⁺¹+1/aⁿ⁺¹ > aⁿ+1/aⁿ (a ≠ 1).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1569,8 +1619,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-20": {
   "ex": "Exercise 5.2",
   "no": 20,
+  "title": "Exercise 5.2 · Question 20",
   "q": "If x, y > 0 and x > y, show log((y+1)/(x+1)) > log(y/x).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1597,8 +1649,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-21": {
   "ex": "Exercise 5.2",
   "no": 21,
+  "title": "Exercise 5.2 · Question 21",
   "q": "If a²+b²+c² = 1, show that ab+bc+ca ≥ −1/2.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1625,8 +1679,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-52-22": {
   "ex": "Exercise 5.2",
   "no": 22,
+  "title": "Exercise 5.2 · Question 22",
   "q": "If a, b, c > 0, prove: (i) ab/(a+b)+bc/(b+c)+ca/(c+a) ≤ ½(a+b+c) (ii) ab+bc+ca ≤ (a+b−c)²+(b+c−a)²+(c+a−b)² (iii) (a³+b³)/(a+b)+(b³+c³)/(b+c)+(c³+a³)/(c+a) ≥ ab+bc+ca",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) ab/(a + b) + bc/(b + c) + ca/(c + a) ≤ ½(a + b + c)",
@@ -1694,8 +1750,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-1": {
   "ex": "Exercise 5.3",
   "no": 1,
+  "title": "Exercise 5.3 · Question 1",
   "q": "Prove (a, b, c, d > 0): (a) (ab+cd)(ac+bd) ≥ 4abcd (b) (a+b)(b+c)(c+a) ≥ 8abc (c) ab(a²+b²) ≤ a⁴+b⁴ (d) (a³+b³)(a⁵+b⁵) ≥ 4a⁴b⁴ (e) a⁵+b⁵ ≥ ab(a³+b³) (f) ab(a+b)+bc(b+c)+ca(c+a) ≥ 6abc (g) (a²b+b²c+c²a)(ab²+bc²+ca²) ≥ 9a²b²c² (h) a⁴+b⁴+c⁴ ≥ a²b²+b²c²+c²a²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) (ab + cd)(ac + bd) ≥ 4abcd",
@@ -1842,8 +1900,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-2": {
   "ex": "Exercise 5.3",
   "no": 2,
+  "title": "Exercise 5.3 · Question 2",
   "q": "If a, b, c > 0, show ab/c+bc/a+ca/b ≥ a+b+c.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1866,8 +1926,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-3": {
   "ex": "Exercise 5.3",
   "no": 3,
+  "title": "Exercise 5.3 · Question 3",
   "q": "If a²+b²+c² = 1 = p²+q²+r², show ap+bq+cr ≤ 1.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1890,8 +1952,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-4": {
   "ex": "Exercise 5.3",
   "no": 4,
+  "title": "Exercise 5.3 · Question 4",
   "q": "If a, b, c are positive and unequal, prove: (i) (a+b)/c+(b+c)/a+(c+a)/b > 6 (ii) (a+b+c)² > 3(ab+bc+ca) (iii) 2(a³+b³+c³) > ab(a+b)+bc(b+c)+ca(c+a) (iv) ab/(a+b)+bc/(b+c)+ca/(c+a) < ½(a+b+c)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (a + b)/c + (b + c)/a + (c + a)/b > 6",
@@ -1966,8 +2030,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-5": {
   "ex": "Exercise 5.3",
   "no": 5,
+  "title": "Exercise 5.3 · Question 5",
   "q": "If a, b, c > 0 and a+b+c = 1, show (1−a)(1−b)(1−c) ≥ 8abc.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1990,8 +2056,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-6": {
   "ex": "Exercise 5.3",
   "no": 6,
+  "title": "Exercise 5.3 · Question 6",
   "q": "For any real a, show that a²/(1+a⁴) never exceeds 1/2.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2014,8 +2082,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-7": {
   "ex": "Exercise 5.3",
   "no": 7,
+  "title": "Exercise 5.3 · Question 7",
   "q": "If a, b, c, d are positive, show: (i) cd(a+b)² ≤ (ad+bc)(ac+bd) (ii) (a+b+c+d)(1/a+1/b+1/c+1/d) ≥ 16",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) cd(a + b)² ≤ (ad + bc)(ac + bd)",
@@ -2060,8 +2130,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-53-8": {
   "ex": "Exercise 5.3",
   "no": 8,
+  "title": "Exercise 5.3 · Question 8",
   "q": "(i) If x+y = 3, what is the greatest value of 8xy? (ii) If (3/4)xy = 243 (x, y > 0), what is the least value of 9x+9y?",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) x + y = 3. Greatest value of 8xy",
@@ -2106,8 +2178,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-54-1": {
   "ex": "Exercise 5.4",
   "no": 1,
+  "title": "Exercise 5.4 · Question 1",
   "q": "Write four values of x from each interval: (i) 1 < x < 2 (ii) 1.9 < x < 2.01 (iii) 1.01 ≤ x < 1.1 (iv) (0.1, .3) (v) (−2, −1.9) (vi) (0, 1) (vii) (−1, −.9) (viii) (0, ∞) (ix) (−∞, −1]",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 1 < x < 2",
@@ -2215,8 +2289,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-54-2": {
   "ex": "Exercise 5.4",
   "no": 2,
+  "title": "Exercise 5.4 · Question 2",
   "q": "Show these intervals on the real line: (i) [−3, 2] (ii) (−2, 5) (iii) (−1, 5] (iv) [0, 4) (v) {x | x > 0} (vi) {x | x ≥ 0} (vii) {x | x ≤ 1} (viii) {x | −3 ≤ x < 1} (ix) {x | 0 < x ≤ 3}",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) [−3, 2]",
@@ -2340,8 +2416,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-54-3": {
   "ex": "Exercise 5.4",
   "no": 3,
+  "title": "Exercise 5.4 · Question 3",
   "q": "Express these intervals as sets and show them on the real line: (a) [−1, 4) (b) (−7, 7] (c) [0, ∞) (d) (0, ∞) (e) (−∞, 0) (f) (−2, 1] ∪ [2, 4) (g) (−∞, 0) ∪ (2, 3) (h) (−1, ∞) ∩ (3, ∞) (i) (−∞, 0) ∪ (2, 3) ∪ (3, 4) (j) (−∞, 2) ∩ [2, ∞)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) [−1, 4)",
@@ -2522,8 +2600,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-54-4": {
   "ex": "Exercise 5.4",
   "no": 4,
+  "title": "Exercise 5.4 · Question 4",
   "q": "Express as intervals: (i) {x | x ≥ 1} (ii) {x | −2 < x < 3} (iii) {x | x > −3} ∪ {x | x < 1} (iv) {x | x > 3 or x < −2} (v) {x | −3 ≤ x < 5} ∩ {x | 2 < x < 7} (vi) {x | −3 < x ≤ 2} ∩ {x | x > 3}",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) {x | x ≥ 1}",
@@ -2596,8 +2676,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-55-1": {
   "ex": "Exercise 5.5",
   "no": 1,
+  "title": "Exercise 5.5 · Question 1",
   "q": "Write the values of: (a) |−4|, |2−3|, |−3²+1|, |−4²+10| (b) |2−4|+|−7|, |4−3|−|1−(−4)|",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)",
@@ -2646,8 +2728,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-55-2": {
   "ex": "Exercise 5.5",
   "no": 2,
+  "title": "Exercise 5.5 · Question 2",
   "q": "If x = 2, y = −3, find: (a) |x|+|y|, |x+y|, |3x|, |y−x|, |x|−|y| (b) |xy|, 2|3−x|, |x/y|, |x|−|2y| (c) |x−2y+3|, 3|x|−|−2y|",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) x = 2, y = −3",
@@ -2725,8 +2809,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-55-3": {
   "ex": "Exercise 5.5",
   "no": 3,
+  "title": "Exercise 5.5 · Question 3",
   "q": "Write without the absolute value sign: (i) |x| < π (ii) |x−3| < 2 (iii) |x| > 3a (iv) |5x+1| < 7 (v) 0 < |x−1/2| < 1/2 (vi) |y−l| < ε/2 (vii) |3x−1| > 4 (viii) |x−2|·|x+2| ≤ 1/2 (ix) 3 < |x| ≤ 5.5 (x) 1.5 < |x−2| < 2.5 (xi) 1/|2−x| < 1/3 (x ≠ 2)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) |x| < π",
@@ -2892,8 +2978,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-55-4": {
   "ex": "Exercise 5.5",
   "no": 4,
+  "title": "Exercise 5.5 · Question 4",
   "q": "Express using the absolute value sign: (i) −4 < x < 3 (ii) 3 < x < 17 (iii) −(√2−1) < x < (√2+1) (iv) 1.99 < x < 2.01",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) −4 < x < 3",
@@ -2956,8 +3044,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-55-5": {
   "ex": "Exercise 5.5",
   "no": 5,
+  "title": "Exercise 5.5 · Question 5",
   "q": "Solve: (i) |x| = 3 (ii) |−3x| = 5 (iii) |x−3| = 4 (iv) |3x−4| = 3 (v) |x−3| = |x+2| (vi) |x−7| = |x+2|",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) |x| = 3",
@@ -3042,8 +3132,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-55-6": {
   "ex": "Exercise 5.5",
   "no": 6,
+  "title": "Exercise 5.5 · Question 6",
   "q": "Prove that: (a) −|a| ≤ a ≤ |a| (b) |x−y| ≤ |x|+|y| (c) If |x−a| < 0.1 and |a−y| < .01, then |x−y| < .11 (d) |xy| = |x||y| (e) |x−y| = ||x|−|y|| if and only if xy ≥ 0 (hint: use √(a²) = |a|)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) −|a| ≤ a ≤ |a|",
@@ -3135,8 +3227,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-1": {
   "ex": "Exercise 5.6",
   "no": 1,
+  "title": "Exercise 5.6 · Question 1",
   "q": "Solve and draw the graph of the solution set: (a) x−3 > 4 (b) 2x−1 ≤ 3 (c) 3x−2 < 7 (d) 3x+7 ≤ 14 (e) 14x−2 > 3x (f) 2x−6 ≥ −3/2 (g) x+1 < 7x−2 (h) −3x+7 ≤ −2 (i) x+5 ≤ 4x < 17+x (j) 3−x > −4 (k) x−2 ≤ 3x−1 < 2+x (l) −5 < −(3/2)x < 6 (m) 3 < x−1 < 5 (n) −3 < 1−7x < −2 (o) 7x+1 > 3x+7 (p) 7x ≤ 0 (q) 1 < x−2 < 5−2x (r) 7−x < −x+3 (s) −5 < −2x+1 < 9 (t) 3x−2 > −5+3x",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)",
@@ -3677,8 +3771,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-2": {
   "ex": "Exercise 5.6",
   "no": 2,
+  "title": "Exercise 5.6 · Question 2",
   "q": "Solve: (i) (x−1)(x+2) > 0 (ii) (x−3)² < 0 (iii) x² > x (iv) (x−5)(x+1) < 0 (v) (3x−1)(4x+1) > 0 (vi) x² < 9 (vii) 6−x < x²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (x − 1)(x + 2) > 0",
@@ -3816,8 +3912,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-3": {
   "ex": "Exercise 5.6",
   "no": 3,
+  "title": "Exercise 5.6 · Question 3",
   "q": "Find the solution set of the positive integer values of x satisfying both x ≤ 3 and 2x+3 ≤ 5.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3844,8 +3942,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-4": {
   "ex": "Exercise 5.6",
   "no": 4,
+  "title": "Exercise 5.6 · Question 4",
   "q": "For which values of x is each expression positive? (i) 4x−3 (ii) x²+1 (iii) x³ (iv) x²−7x+2 (v) (x−1)²(x−2) (vi) (x+1)(x+2)(x+3)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 4x − 3",
@@ -3938,8 +4038,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-5": {
   "ex": "Exercise 5.6",
   "no": 5,
+  "title": "Exercise 5.6 · Question 5",
   "q": "For real x, find the minimum value of: (i) (x−1)²+2 (ii) (x−2)²−3 (iii) x²−2x+5 (iv) x²−4x+4 (v) x²+6x (vi) x⁴+1",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (x − 1)² + 2",
@@ -4028,8 +4130,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-6": {
   "ex": "Exercise 5.6",
   "no": 6,
+  "title": "Exercise 5.6 · Question 6",
   "q": "Solve: (i) (x+1)(x−1)² ≥ 0 (ii) (x+4)/(x+2) < 0 (iii) (3x−1)/2 − (2x+1)/6 ≥ x/3",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (x + 1)(x − 1)² ≥ 0",
@@ -4095,8 +4199,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en5-56-7": {
   "ex": "Exercise 5.6",
   "no": 7,
+  "title": "Exercise 5.6 · Question 7",
   "q": "Solve and show on the number line: (a) |x| < 5 (b) |x| > 7 (c) |x−1| < 3 (d) |3x−1| < 3 (e) |2x+3| ≤ 7 (f) |2x−3| ≥ 5 (g) |3x+5| ≥ 13 (h) |3−5x| ≤ 0.01 (i) |x+5| < |x+1| (j) |2−1/x| < 1",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) |x| < 5",

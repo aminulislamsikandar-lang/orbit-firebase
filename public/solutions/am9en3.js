@@ -5,8 +5,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-1": {
   "ex": "Exercise 3.1",
   "no": 1,
+  "title": "Exercise 3.1 · Question 1",
   "q": "Find the values: (i) log₆ 6 (ii) log_0.4 0.4 (iii) log₁₀ 0.1 (iv) log₁₀₀ 10 (v) log₄ 256 (vi) log₆ (216√6) (vii) log₂₅ 125 (viii) log_√5 0.008 (ix) log_0.1 (10⁻⁴) (x) 2^(−(1/3) log₂ 64)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log₆ 6",
@@ -179,8 +181,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-2": {
   "ex": "Exercise 3.1",
   "no": 2,
+  "title": "Exercise 3.1 · Question 2",
   "q": "Find x if: (i) log₂ x = 3 (ii) logₓ 16 = 2 (iii) log₃ x = −3 (iv) log_0.008 √5 = x (v) log_2√3 1728 = x (vi) log₁₀ 0.01 = x",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log₂ x = 3",
@@ -277,8 +281,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-3": {
   "ex": "Exercise 3.1",
   "no": 3,
+  "title": "Exercise 3.1 · Question 3",
   "q": "(i) Find the sum of log₂ √6 and log₂ √(2/3). (ii) If log₂ 3 = p, find log₈ 27 and log₁₆ 81. (iii) If log₁₀ 2 = a, find log₅ 2, log₁₀ 4 and log₁₀₀ 2.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log₂ √6 + log₂ √(2/3)",
@@ -348,8 +354,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-4": {
   "ex": "Exercise 3.1",
   "no": 4,
+  "title": "Exercise 3.1 · Question 4",
   "q": "Verify: (i) log_(1/a) (1/x) = log_a x (ii) a^(log_x b) = b^(log_x a)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log_(1/a) (1/x) = log_a x",
@@ -398,8 +406,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-5": {
   "ex": "Exercise 3.1",
   "no": 5,
+  "title": "Exercise 3.1 · Question 5",
   "q": "(i) Show that log_(bⁿ) (aᵐ) = (m/n) log_b a. (ii) If log_√a b × log_√b c × log_√c a = x, show that x = 8.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log_(bⁿ) aᵐ = (m/n) log_b a",
@@ -452,8 +462,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-6": {
   "ex": "Exercise 3.1",
   "no": 6,
+  "title": "Exercise 3.1 · Question 6",
   "q": "Prove that: (i) log₂ log₃ log₂ 512 = 1 (ii) log₆ log_√2 8 = 1 (iii) log₂{log_√2 (log_√3 9)} = 2 (iv) log₉ 16 × log₄ 10 × log₁₀ 2 = log₃ 2 (v) 7 log(16/15) + 5 log(25/24) + 3 log(81/80) = log 2 (vi) log₂(27/243) + 5 log₂(25/8) + 3 log₂(27/80) + 7 log₂(16/15) = 1 (vii) log 4 − ½ log 25 + ¾ log 16 + 3 log 5 − ½ log 64 = 2 (viii) log₃ 2 × log₄ 3 × log₅ 4 × … × log₁₆ 15 = 1/4",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log₂ log₃ log₂ 512 = 1",
@@ -636,8 +648,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-7": {
   "ex": "Exercise 3.1",
   "no": 7,
+  "title": "Exercise 3.1 · Question 7",
   "q": "Simplify: (i) log₃ 5 × log₂₅ 27 (ii) log₂ 10 − log₈ 125 (iii) 7 log(10/9) + 3 log(81/80) − 2 log(25/24) (iv) 7 log(15/16) + 6 log(8/3) + 5 log(2/5) + log(32/25) (v) log(63/42) + log(5/8) − log(15/16) (vi) ((3/2) log 3 + log √8 + log √125) / (log 2 + log 3 + log 5)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log₃ 5 × log₂₅ 27",
@@ -774,8 +788,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-8": {
   "ex": "Exercise 3.1",
   "no": 8,
+  "title": "Exercise 3.1 · Question 8",
   "q": "Show that: (i) 3 log(a+b) = log(a+b) + 2 log a + log(1 + 2b/a + b²/a²) (ii) log(a²/bc) + log(b²/ca) + log(c²/ab) = 0 (iii) (log a)³ − (log b)³ = (log(a/b)){(log ab)² − log a · log b} (iv) log(a²b³/c⁴) + log((bc/a)²) − log(b⁴/(a²c³)) − log(a³b²/c⁴) + log(ab/c⁵) = 0 (v) 1/logₓ(xyz) + 1/log_y(xyz) + 1/log_z(xyz) = 1 (vi) (log_a m)/(log_ab m) = 1 + log_a b (vii) (yz)^(log y − log z) × (zx)^(log z − log x) × (xy)^(log x − log y) = 1",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 3 log(a + b) = log(a + b) + 2 log a + log(1 + 2b/a + b²/a²)",
@@ -933,8 +949,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-9": {
   "ex": "Exercise 3.1",
   "no": 9,
+  "title": "Exercise 3.1 · Question 9",
   "q": "(i) If m₁ = log_(a²) x, m₂ = log_(b²) y, m₃ = log_(c²) z, show that a^m₁ · b^m₂ · c^m₃ = √(xyz). (ii) If log((a+b)/4) = ½ log(ab), prove a² + b² = 14ab. (iii) If log_a bc = x−1, log_b ca = y−1, log_c ab = z−1, prove 1/x + 1/y + 1/z = 1. (iv) If log_b ab = m, find log_a b and show that log_a ab = m/(m−1). (v) If (log a)/(b−c) = (log b)/(c−a) = (log c)/(a−b), find abc and prove a^a · b^b · c^c = 1. (vi) If a⁴ + b⁴ = 14a²b² (a, b > 0), show log(a²+b²) = log a + log b + 2 log 2. (vii) If x = log_b c, y = log_c a, z = log_a b, find xyz.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) m₁ = log_(a²) x, m₂ = log_(b²) y, m₃ = log_(c²) z. Show a^m₁ · b^m₂ · c^m₃ = √(xyz)",
@@ -1092,8 +1110,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-10": {
   "ex": "Exercise 3.1",
   "no": 10,
+  "title": "Exercise 3.1 · Question 10",
   "q": "If (log x)/(b−c) = (log y)/(c−a) = (log z)/(a−b), show that: (i) x^(b+c) · y^(c+a) · z^(a+b) = 1 (ii) x^(b²+bc+c²) · y^(c²+ca+a²) · z^(a²+ab+b²) = 1 (iii) x^(c−a+b) · y^(a−b+c) · z^(b−c+a) = 1",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) x^(b+c) · y^(c+a) · z^(a+b) = 1",
@@ -1183,8 +1203,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-11": {
   "ex": "Exercise 3.1",
   "no": 11,
+  "title": "Exercise 3.1 · Question 11",
   "q": "(i) If logₓ y = 6 and log_14x 8y = 3, find x. (ii) If log_a b = 6 and log_6a 27b = 3, find a. (iii) If 5 log₁₀ a + log₁₀ b = 2, show that b = 100a⁻⁵.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) logₓ y = 6 and log_(14x) 8y = 3. Find x.",
@@ -1250,8 +1272,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-12": {
   "ex": "Exercise 3.1",
   "no": 12,
+  "title": "Exercise 3.1 · Question 12",
   "q": "Solve: (i) log₂ x + log₂(x+6) = 4 (ii) log(1+x) = 2 log x (iii) logₓ(8x−3) = 2 + logₓ 4 (iv) log₃ x + log₉ x + log₂₇ x = 55/10 (v) logₓ 3 + logₓ 9 + logₓ 729 = 9 (vi) 5^(log x) − 3^(log x − 1) = 3^(log x + 1) − 5^(log x − 1) (vii) log₂ 2x − log_(2³) x² = 2² (viii) logₓ(3x² + 10x) = 3 (ix) log(3x+2) + log(3x−2) = 5 log 2",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log₂ x + log₂(x + 6) = 4",
@@ -1451,8 +1475,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-13": {
   "ex": "Exercise 3.1",
   "no": 13,
+  "title": "Exercise 3.1 · Question 13",
   "q": "If a^l = b^m = c^n = d^p, show that log_a (bcd) = l(1/m + 1/n + 1/p).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1483,8 +1509,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-31-14": {
   "ex": "Exercise 3.1",
   "no": 14,
+  "title": "Exercise 3.1 · Question 14",
   "q": "Prove that: (i) 2/5 < log₁₀ 3 < 1/2 (ii) 1/4 < log₁₀ 2 < 1/3 (iii) 1/3 < log₂₀ 3 < 1/2",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 2/5 < log₁₀ 3 < 1/2",
@@ -1542,8 +1570,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-1": {
   "ex": "Exercise 3.2",
   "no": 1,
+  "title": "Exercise 3.2 · Question 1",
   "q": "Using the log table, find the logarithms of: (i) 946 (ii) 2.42×10⁵ (iii) 831.61×10⁷ (iv) 0.0000458 (v) 0.0000458×10³ (vi) 0.007×10⁻²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 946",
@@ -1682,8 +1712,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-2": {
   "ex": "Exercise 3.2",
   "no": 2,
+  "title": "Exercise 3.2 · Question 2",
   "q": "If log 2 = .30103, log 3 = .47712, log 7 = .84510, find the logarithms of: (i) 75/14 (ii) 0.005 (iii) (0.405)^(1/2)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) log(75/14)",
@@ -1771,8 +1803,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-3": {
   "ex": "Exercise 3.2",
   "no": 3,
+  "title": "Exercise 3.2 · Question 3",
   "q": "Find the antilogarithms of: (i) 3.7523 (ii) 0.49 (iii) −3.6423 (iv) 2̄.7917 (v) 0.0131",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) antilog 3.7523",
@@ -1888,8 +1922,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-4": {
   "ex": "Exercise 3.2",
   "no": 4,
+  "title": "Exercise 3.2 · Question 4",
   "q": "Simplify using logarithm: (i) ∛0.0007 (ii) ⁷√142.71 (iii) (6.314)² − (2.314)² (iv) (⁵√a × b²)/⁵√c where a = (.81)⁴, b = 2.7, c = (90)⁴ (v) (17.51×43.27)/0.0034 (vi) [(4.2)^(1/3) × (0.89)^(−1/4) ÷ (3.2)^(2/3)] / [(1.02)⁴ ÷ (0.00041)^(1/2)]",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) ∛0.0007",
@@ -2220,8 +2256,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-5": {
   "ex": "Exercise 3.2",
   "no": 5,
+  "title": "Exercise 3.2 · Question 5",
   "q": "The digits of each antilogarithm are correct but the decimal point is wrong. Correct it: (i) antilog(1.16080) = 144.84 (ii) antilog(1.09626) = .12484 (iii) antilog(.38667) = .2436 (iv) antilog(3̄.8927) = 0.07812 (v) antilog(−3.7192) = 1.9090",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) antilog 1.16080 = 144.84",
@@ -2293,8 +2331,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-6": {
   "ex": "Exercise 3.2",
   "no": 6,
+  "title": "Exercise 3.2 · Question 6",
   "q": "(i) If log 3 = 0.47712, find antilog(1̄.47712). (ii) If antilog(1.64436) = 44.092, find log 0.0044092. (iii) If log 7.2 = .857332, find log 720 and log 0.00072. (iv) Find (5.978)⁴ using logarithm.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) antilog (1̄.47712), given log 3 = 0.47712",
@@ -2389,8 +2429,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-7": {
   "ex": "Exercise 3.2",
   "no": 7,
+  "title": "Exercise 3.2 · Question 7",
   "q": "(a) Find the number of digits in: (i) 2¹⁰⁰ (ii) 3²⁷ (iii) 2¹⁵ (iv) 2⁷×3¹⁰ (v) 6²⁰. (b) Find the number of zeros between the decimal point and the first non-zero digit in: (i) 3⁻²⁰ (ii) 6⁻¹⁰ (iii) (1/3)¹⁰⁰⁰ (iv) (.0012)⁴ (v) (.0016)²⁰ (vi) (16.8)⁻¹² (vii) (0.02)²⁶",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) (i) 2¹⁰⁰",
@@ -2655,8 +2697,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-8": {
   "ex": "Exercise 3.2",
   "no": 8,
+  "title": "Exercise 3.2 · Question 8",
   "q": "(a) Find (i) log₈ 25 (ii) log₄₃ 57. (b) If log 165 = 2.2175 and log 1181 = 3.0725, find (0.00000165)^(1/3).",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a)(i) log₈ 25",
@@ -2754,8 +2798,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-9": {
   "ex": "Exercise 3.2",
   "no": 9,
+  "title": "Exercise 3.2 · Question 9",
   "q": "Solve using logarithm: (i) 3^(x+2) = 2^(2x−1) (ii) 6^(3−4x) · 4^(x+5) = 8 (iii) 2^(2x) · 3^(3x) = 100 · 4^(−4x) (iv) log(x+1) = 2 log x (v) log₁₀ x + 2 = 2 log₁₀ 0.5 (vi) 5^(5−3x) = 2^(x+2) (vii) 4 × 7^(2x) = 2 − 7^(x+1) (viii) 3^(2−x) · 4^(2x−3) = 20 (ix) 5^(2x) + 4 = 5^(x+1) (x) 5^(5−3x) + 2^(x+5) = 5^(7−3x) − 2^(x+6)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 3^(x+2) = 2^(2x−1)",
@@ -3014,8 +3060,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-10": {
   "ex": "Exercise 3.2",
   "no": 10,
+  "title": "Exercise 3.2 · Question 10",
   "q": "(i) If log 2 = .30103, log 3 = .47712, log 7 = .8451, show that (21/20)¹⁰⁰ > 100. (ii) Verify that 10¹¹ > 11¹⁰.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (21/20)¹⁰⁰ > 100",
@@ -3072,8 +3120,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-11": {
   "ex": "Exercise 3.2",
   "no": 11,
+  "title": "Exercise 3.2 · Question 11",
   "q": "(a) Money is invested at 5% per annum compound interest. In how many years will it double? (b) Find the principal that becomes Rs. 12000 after 15 years at 5% per annum compound interest.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) Money doubles at 5% compound interest per annum",
@@ -3136,8 +3186,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en3-32-12": {
   "ex": "Exercise 3.2",
   "no": 12,
+  "title": "Exercise 3.2 · Question 12",
   "q": "The volume of a sphere is V = (4/3)πr³. If V = 15.5 cubic cm, find the radius r (π = 3.142).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",

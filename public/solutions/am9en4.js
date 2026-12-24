@@ -5,8 +5,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-1": {
   "ex": "Exercise 4.2",
   "no": 1,
+  "title": "Exercise 4.2 · Question 1",
   "q": "Prove that: (i) (x+y+z)³ = (y+z−x)³+(z+x−y)³+(x+y−z)³+24xyz (ii) 27(a+b+c)³−(2a+b)³−(2b+c)³−(2c+a)³ = 3(a+2b+3c)(b+2c+3a)(c+2a+3b) (iii) (2a−b−c)³+(2b−c−a)³+(2c−a)³+3(a+b−2c)(2b+c−2a)(c+a−b) = b³ (iv) (a+2b)³+(b+2c)³+(c+2a)³+3(a+3b+2c)(b+3c+2a)(c+3a+2b) = 27(a+b+c)³ (v) (x−2y)³+(2y−3z)³+(3z−x)³ = 3(x−2y)(2y−3z)(3z−x) (vi) 8a³−3(a−b)(a+c)(2a+b−c) = (a+b)³+(a−c)³+(c−b)³ (vii) (2a+b+c)³+(a+2b+c)³+(a+b+2c)³ = 64(a+b+c)³−3(3a+3b+2c)(3a+2b+3c)(2a+3b+3c)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i)",
@@ -228,8 +230,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-2": {
   "ex": "Exercise 4.2",
   "no": 2,
+  "title": "Exercise 4.2 · Question 2",
   "q": "Find the product of: (i) (x+a)(x+3a)(x+5a) (ii) (x+1)(x+2)(x+3) (iii) (x−c)(x−d)(x+k) (iv) (a+b+1)(a²+b²+1−ab−b−a) (v) (a+b−c)(a²+b²+c²−ab+bc+ca) (vi) (x+2y+3z)(x²+4y²+9z²−2xy−6yz−3zx) (vii) (3a−5b−2)(9a²+25b²+15ab+6a−10b+4)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (x + a)(x + 3a)(x + 5a)",
@@ -375,8 +379,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-3": {
   "ex": "Exercise 4.2",
   "no": 3,
+  "title": "Exercise 4.2 · Question 3",
   "q": "Divide: (i) x³+8y³−27z³+18xyz by x²+4y²+9z²+3xz+6yz−2xy (ii) (x−y)³+(y−z)³+(z−x)³ by (x−y)(y−z)(z−x) (iii) x²(3z−2y)+4y²(x+3z)+9z²(x−2y)−12xyz by (x−2y)(3z−2y)(3z+x) (iv) x³+y³+1−3xy by x+y+1 (v) (b+c)²(2a+b+c)+(c+a)²(a+2b+c)+(a+b)²(a+b+2c)+3(b+c)(c+a)(a+b) by a+b+c (vi) a³+b³+c³+a²(b+c)+b²(c+a)+c²(a+b) by a²+b²+c²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (x³ + 8y³ − 27z³ + 18xyz) ÷ (x² + 4y² + 9z² + 3xz + 6yz − 2xy)",
@@ -509,8 +515,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-4": {
   "ex": "Exercise 4.2",
   "no": 4,
+  "title": "Exercise 4.2 · Question 4",
   "q": "Factorise: (i) 8x³−(x−y)³−(y−z)³−(z+x)³ (ii) x⁶+5x³+8 (iii) 8(x+y+z)³−(y+z)³−(z+x)³−(x+y)³ (iv) x³−(a+b+c)x²+x(ab+bc+ca)−abc (v) t³+(a+b−c)t²−(bc+ca−ab)t−abc (vi) (x+3y+12z)(12yz+4zx+xy)−12xyz (vii) a²(3c−2b)+4b²(a+3c)+9c²(a−2b)−12abc (viii) 2x²y²z²+x²y²(x²+y²)+y²z²(y²+z²)+z²x²(z²+x²) (ix) a(b−c)²+b(c−a)²+c(a−b)²+8abc (x) x(y²+z²)−y(z²+x²)−z(x²+y²)+3xyz (xi) 3xy(y−3x)+2yz(y−2z)+6xz(3x+2z)−18xyz (xii) a(b+c)²+b(c+a)²+c(a+b)²−4abc (xiii) (y+z)²(2x+y+z)+(z+x)²(x+2y+z)+(x+y)²(x+y+2z)+3(x+y)(y+z)(z+x) (xiv) (x+y)²(x²+y²+x−y)+(x−y)²(x²+y²+x+y)+2x(x²+y²)²+3(x⁴−y⁴) (xv) 2(a²b+b²c+c²a)+4(ab²+bc²+ca²)+9abc (xvi) (a+b)(ab+c²)+c(a²+b²)+3abc (xvii) x(y−z)²+y(z−x)²+z(x−y)²+8xyz (xviii) (x²−yz)³+(y²−xz)³+(z²−xy)³−3(x²−yz)(y²−zx)(z²−xy) (xix) (5l−2m)³+(m−2n)³+(m+2n−5l)³ (xx) 9x²y+90zx²+10y²z+3xy²+300z²x+100yz²+90xyz (xxi) ab(a+b−x)+bc(b+c−x)+ca(c+a−x)+3abc",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 8x³ − (x − y)³ − (y − z)³ − (z + x)³",
@@ -940,8 +948,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-5": {
   "ex": "Exercise 4.2",
   "no": 5,
+  "title": "Exercise 4.2 · Question 5",
   "q": "(i) If a+2b = 4c, show a³+8b³−64c³+24abc = 0. (ii) If 3s = 2(a+b+c), show (s−b−c)³+(s−c−a)³+(s−a−b)³+3(b+c−s)(c+a−s)(a+b−s) = 0. (iii) If 2x−y = 5, show 8x³−y³−30xy+27 = 152. (iv) If a = y+z, b = z+x, c = x+y, show a²+b²+c²−bc−ca−ab = x²+y²+z²−yz−zx−xy. (v) If a+b+c = p, prove (p−3a)³+(p−3b)³+(p−3c)³−3(p−3a)(p−3b)(p−3c) = 0. (vi) If p = x²−y², q = 2xy, r = x²+y², show p⁶+q⁶−r⁶+3p²q²r² = 0. (vii) Prove x²{x⁴−(y²−z²)²}+y²{y⁴−(z²−x²)²}+z²{z⁴−(x²−y²)²}+(x²+y²−z²)(y²+z²−x²)(z²+x²−y²) = 4x²y²z². (viii) If x+y+z = 3m/4, prove 3(m−4x)(m−4y)(m−4z) = (m−4x)³+(m−4y)³+(m−4z)³. (ix) If p = x+y−z, q = y+z−x, r = z+x−y, prove p³+q³+r³−4(x³+y³+z³) = 3(pqr−4xyz). (x) If 1/a+1/b+1/c = 1/(a+b+c), show 1/a³+1/b³+1/c³ = 1/(a³+b³+c³).",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) If a + 2b = 4c, show a³ + 8b³ − 64c³ + 24abc = 0",
@@ -1174,8 +1184,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-6": {
   "ex": "Exercise 4.2",
   "no": 6,
+  "title": "Exercise 4.2 · Question 6",
   "q": "(i) If x+y+z = 6 and x²+y²+z² = 14, find x³+y³+z³−3xyz. (ii) If x = p+1, y = p+2, z = p+3, find x³+y³+z³−3xyz. (iii) If a+b+c = 10, bc+ca+ab = 15, abc = 25, find a²(b+c)+b²(c+a)+c²(a+b). (iv) If a+b+c = 15, a²+b²+c² = 83, a³+b³+c³ = 495, find abc and ab+bc+ca. (v) If a+b+c = 12, a²+b²+c² = 9, a³+b³+c³ = 6, find abc and ab+bc+ca.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) x + y + z = 6, x² + y² + z² = 14. Find x³ + y³ + z³ − 3xyz",
@@ -1271,8 +1283,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-7": {
   "ex": "Exercise 4.2",
   "no": 7,
+  "title": "Exercise 4.2 · Question 7",
   "q": "If (x²−yz)/p, (y²−zx)/q and (z²−xy)/r are equal, show that (p+q+r)(x+y+z) = px+qy+rz.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1303,8 +1317,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-8": {
   "ex": "Exercise 4.2",
   "no": 8,
+  "title": "Exercise 4.2 · Question 8",
   "q": "If (x+a)(x+b)(x+c) = 0 is the same as x³+5x²+8x−11 = 0, find a²(b+c)+b²(c+a)+c²(a+b).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1331,8 +1347,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-9": {
   "ex": "Exercise 4.2",
   "no": 9,
+  "title": "Exercise 4.2 · Question 9",
   "q": "If (x+a)(x+b)(x+c) = 0 is the same as x³−9x²+5x−13 = 0, find bc(b+c)+ca(c+a)+ab(a+b).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1359,8 +1377,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-10": {
   "ex": "Exercise 4.2",
   "no": 10,
+  "title": "Exercise 4.2 · Question 10",
   "q": "If a+b+c = 2p, show that 8p³ = a³+b³+c³+3(2p−a)(2p−b)(2p−c).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1387,8 +1407,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-42-11": {
   "ex": "Exercise 4.2",
   "no": 11,
+  "title": "Exercise 4.2 · Question 11",
   "q": "Simplify: (i) 2a(b+c−a)²+2b(c+a−b)²+2c(a+b−c)²+2(a+b+c)[{a²−(b−c)²}+{b²−(c−a)²}+{c²−(a−b)²}] (ii) x(x−y+z)(x+y−z)+y(y−z+x)(y+z−x)+z(z−x+y)(z+x−y)+(x+y−z)(y+z−x)(z+x−y) (iii) (x−y)²(y−x)+(y−z)²(z−y)+(z−x)²(x−z)+3(x−y)(y−z)(z−x) (iv) a²/((b−a)(c−a))+b²/((c−b)(a−b))+c²/((a−c)(b−c)) (v) (1/b+1/c)(b+c−a)+(1/c+1/a)(c+a−b)+(1/a+1/b)(a+b−c)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 2a(b + c − a)² + 2b(c + a − b)² + 2c(a + b − c)² + 2(a + b + c)[{a² − (b − c)²} + {b² − (c − a)²} + {c² − (a − b)²}]",
@@ -1528,8 +1550,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-1": {
   "ex": "Exercise 4.3",
   "no": 1,
+  "title": "Exercise 4.3 · Question 1",
   "q": "If P = x²(y+z)+y²(z+x)+z²(x+y), Q = xy(x+y)+yz(y+z)+zx(z+x), R = x(y²+z²)+y(z²+x²)+z(x²+y²), show that P = Q = R.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1556,8 +1580,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-2": {
   "ex": "Exercise 4.3",
   "no": 2,
+  "title": "Exercise 4.3 · Question 2",
   "q": "Factorise: (i) a⁴(b²−c²)+b⁴(c²−a²)+c⁴(a²−b²) (ii) a⁴(b−c)+b⁴(c−a)+c⁴(a−b) (iii) a⁴b⁴(a²−b²)+b⁴c⁴(b²−c²)+c⁴a⁴(c²−a²) (iv) (y−z)²(y+z−2x)+(z−x)²(z+x−2y)+(x−y)²(x+y−2z) (v) x(y−z)²+y(z−x)²+z(x−y)²+8xyz (vi) x³y³(x−y)+y³z³(y−z)+z³x³(z−x) (vii) x³(y²−z²)+y³(z²−x²)+z³(x²−y²) (viii) x²(y−z)³+y²(z−x)³+z²(x−y)³ (ix) (p−a)²(b−c)+(p−b)²(c−a)+(p−c)²(a−b) (x) (a²−b²)(a+b)+(b²−c²)(b+c)+(c²−a²)(c+a)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a⁴(b² − c²) + b⁴(c² − a²) + c⁴(a² − b²)",
@@ -1812,8 +1838,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-3": {
   "ex": "Exercise 4.3",
   "no": 3,
+  "title": "Exercise 4.3 · Question 3",
   "q": "Show that: (i) ab/((b−c)(c−a)) + bc/((a−b)(c−a)) + ca/((a−b)(b−c)) = −1 (ii) (c²−ab)/((b−c)(c−a)) + (a²−bc)/((a−b)(c−a)) + (b²−ca)/((a−b)(b−c)) = 0",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i)",
@@ -1874,8 +1902,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-4": {
   "ex": "Exercise 4.3",
   "no": 4,
+  "title": "Exercise 4.3 · Question 4",
   "q": "(i) If a^(1/3)+b^(1/3)+c^(1/3) = 0, show (a+b+c)³ = 27abc. (ii) If a+c = b, show a³+c³+3abc = b³. (iii) If a+b+c = 0, show (a²+b²+c²)² = 4(a²b²+b²c²+c²a²).",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) If a^(1/3) + b^(1/3) + c^(1/3) = 0 show (a + b + c)³ = 27abc",
@@ -1941,8 +1971,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-5": {
   "ex": "Exercise 4.3",
   "no": 5,
+  "title": "Exercise 4.3 · Question 5",
   "q": "If a+b+c = 0, prove: (i) a²/(a²−(b²+c²)) + b²/(b²−(c²+a²)) + c²/(c²−(a²+b²)) = 3/2 (ii) a³+b³+c³ = 3a(c+a)(a+b) = 3b(b+c)(b+a) = 3c(b+c)(c+a)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a²/(a² − (b² + c²)) + b²/(b² − (c² + a²)) + c²/(c² − (a² + b²)) = 3/2",
@@ -2003,8 +2035,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-6": {
   "ex": "Exercise 4.3",
   "no": 6,
+  "title": "Exercise 4.3 · Question 6",
   "q": "Prove that: (i) bc(b³−c³)+ca(c³−a³)+ab(a³−b³) = −(b−c)(c−a)(a−b)(a²+b²+c²+ab+bc+ca) (ii) b²c²(b−c)+c²a²(c−a)+a²b²(a−b) = (a−c)(b−c)(a−b)(ab+bc+ca) (iii) a²(b³−c³)+b²(c³−a³)+c²(a³−b³) = (a−b)(b−c)(c−a)(ab+bc+ca) (iv) a(b⁴−c⁴)+b(c⁴−a⁴)+c(a⁴−b⁴) = (b−c)(c−a)(a−b)(a²+b²+c²+ab+bc+ca) (v) a(b−c)³+b(c−a)³+c(a−b)³ = (b−c)(c−a)(a−b)(a+b+c)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) bc(b³ − c³) + ca(c³ − a³) + ab(a³ − b³)",
@@ -2120,8 +2154,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-7": {
   "ex": "Exercise 4.3",
   "no": 7,
+  "title": "Exercise 4.3 · Question 7",
   "q": "Factorise: (i) (y+z−2x)³+(z+x−2y)³+(x+y−2z)³ (ii) (x+z−y)²(x−z)+(y+x−z)²(y−x)+(z+y−x)²(z−y) (iii) (x+y+z)³−(x+y−z)³−(y+z−x)³−(z+x−y)³ (iv) (x²+3x+9)(y−z)+(y²+3y+9)(z−x)+(z²+3z+9)(x−y) (v) (a+1)(a²−a+1)(b−c)+(b+1)(b²−b+1)(c−a)+(c+1)(c²−c+1)(a−b) (vi) (a²+2)(b⁴−c⁴)+(b²+2)(c⁴−a⁴)+(c²+2)(a⁴−b⁴) (vii) (a⁶−p⁶)(b²−c²)+(b⁶−p⁶)(c²−a²)+(c⁶−p⁶)(a²−b²) (viii) (a³+a²+bc)(b−c)+(b³+b²+ca)(c−a)+(c³+c²+ab)(a−b) (ix) 2{(b+c)²(c+a)²+(c+a)²(a+b)²+(a+b)²(b+c)²}−{(b+c)⁴+(c+a)⁴+(a+b)⁴} (x) 3y(16z²+x²)+4z(x²+9y²)+x(9y²+16z²)+24xyz",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (y + z − 2x)³ + (z + x − 2y)³ + (x + y − 2z)³",
@@ -2330,8 +2366,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-8": {
   "ex": "Exercise 4.3",
   "no": 8,
+  "title": "Exercise 4.3 · Question 8",
   "q": "If 2s = a+b+c, show: (i) (s−a)³+(s−b)³+(s−c)³−3(s−a)(s−b)(s−c) = ½(a³+b³+c³−3abc) (ii) a(s−b)(s−c)+b(s−c)(s−a)+c(s−a)(s−b)+2(s−a)(s−b)(s−c) = abc",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (s − a)³ + (s − b)³ + (s − c)³ − 3(s − a)(s − b)(s − c) = ½(a³ + b³ + c³ − 3abc)",
@@ -2384,8 +2422,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-9": {
   "ex": "Exercise 4.3",
   "no": 9,
+  "title": "Exercise 4.3 · Question 9",
   "q": "Prove that: (i) a/(bc(a−b)(a−c)) + b/(ca(b−c)(b−a)) + c/(ab(c−a)(c−b)) = 1/(abc) (ii) bc(b+c)/((a−b)(a−c)) + ca(c+a)/((b−a)(b−c)) + ab(a+b)/((c−a)(c−b)) = a+b+c",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a/(bc(a − b)(a − c)) + b/(ca(b − c)(b − a)) + c/(ab(c − a)(c − b)) = 1/(abc)",
@@ -2442,8 +2482,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en4-43-10": {
   "ex": "Exercise 4.3",
   "no": 10,
+  "title": "Exercise 4.3 · Question 10",
   "q": "Show that (b+c)²/((a−b)(a−c)) + (c+a)²/((b−c)(b−a)) + (a+b)²/((c−a)(c−b)) = 1. Also find the value of (x+a)²/((a−b)(a−c)) + (x+b)²/((b−c)(b−a)) + (x+c)²/((c−a)(c−b)).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",

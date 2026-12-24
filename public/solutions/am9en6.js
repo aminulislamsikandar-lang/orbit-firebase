@@ -5,8 +5,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-1": {
   "ex": "Exercise 6.1",
   "no": 1,
+  "title": "Exercise 6.1 · Question 1",
   "q": "Write the first seven terms of each sequence: (i) {(−1)ⁿ} (ii) {2r−1} (iii) {(−1)ⁿ 3n} (iv) {2ⁿ⁻¹} (v) {Uₙ} where Uₙ = 1/(n(n+1)) (vi) {1/(2n+1)} (vii) {1/(2n)} (viii) {aₙ} where aₙ = (2+(−2)ⁿ)/(n+1)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) {(−1)ⁿ}",
@@ -181,8 +183,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-2": {
   "ex": "Exercise 6.1",
   "no": 2,
+  "title": "Exercise 6.1 · Question 2",
   "q": "Find the general term of each sequence: (i) 1, 2, 4, 8, 16, … (ii) 1, 4, 9, 16, … (iii) 2, 4, 6, 8, … (iv) 1, 3, 5, 7, 9, … (v) 1/2, 1/4, 1/8, 1/16, … (vi) a, a+d, a+2d, a+3d, … (vii) a, ar, ar², ar³, … (viii) 1, 4, 7, 10, 13, … (ix) 1×2, 2×3, 3×4, 4×5, …",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 1, 2, 4, 8, 16, …",
@@ -310,8 +314,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-3": {
   "ex": "Exercise 6.1",
   "no": 3,
+  "title": "Exercise 6.1 · Question 3",
   "q": "Find the series: (i) Σ(r+3), r = 1 to 4 (ii) Σ r², r = 1 to 4 (iii) Σ(2r−1), r = 1 to 10 (iv) Σ n, n = 1 to 10 (v) Σ(−1)ⁿ 2n, n = 1 to 5 (vi) Σ n³, n = 1 to 5",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Σ(r + 3), r = 1 to 4",
@@ -384,8 +390,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-4": {
   "ex": "Exercise 6.1",
   "no": 4,
+  "title": "Exercise 6.1 · Question 4",
   "q": "From the general term, write the 5th and 6th term: (i) Uₙ = n(n+1)(2n+1)/6 (ii) Uₙ = 1+(−1)ⁿ (iii) tₙ = (−1)ⁿ 2ⁿ (iv) Tₙ = a+(n−1)d (v) Uₙ = arⁿ⁻¹",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Uₙ = n(n + 1)(2n + 1)/6",
@@ -477,8 +485,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-5": {
   "ex": "Exercise 6.1",
   "no": 5,
+  "title": "Exercise 6.1 · Question 5",
   "q": "A sequence is defined by Uₙ = 0 if n is odd and Uₙ = −1 if n is even. Find its 16th and 25th terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -501,8 +511,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-6": {
   "ex": "Exercise 6.1",
   "no": 6,
+  "title": "Exercise 6.1 · Question 6",
   "q": "Express using the symbol Σ: (i) 2+4+6+8+10+12 (ii) 1+3+5+7+9+11+13+15 (iii) 1−2+3−4+5−6+7−8 (iv) a+(a+d)+(a+2d)+(a+3d)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 2 + 4 + 6 + 8 + 10 + 12",
@@ -561,8 +573,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-61-7": {
   "ex": "Exercise 6.1",
   "no": 7,
+  "title": "Exercise 6.1 · Question 7",
   "q": "In each of the following, the first term and the relation between uₙ and uₙ₋₁ are given. Find the first four terms of each sequence: (i) U₁ = 1, Uₙ = 2Uₙ₋₁ (ii) U₁ = −1, Uₙ = Uₙ₋₁/n, (n ≥ 2) (iii) U₁ = 1, Uₙ − 3 = Uₙ₋₁ (iv) U₁ = U₂ = 2, Uₙ = Uₙ₋₁ − 1, (n > 2) (v) U₁ = 3, U₂ = 2, Uₙ = ½(Uₙ₋₁ + Uₙ₋₂) (vi) U₁ = 0, Uₙ = (1 − n)² + Uₙ₋₁",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) U₁ = 1, Uₙ = 2Uₙ₋₁",
@@ -653,8 +667,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-1": {
   "ex": "Exercise 6.2",
   "no": 1,
+  "title": "Exercise 6.2 · Question 1",
   "q": "Choose the arithmetic progressions: (i) 4, 8, 12, 16, 20, … (ii) 5/2, 3/2, 1/2, −1/2, −3/2, … (iii) 1², 2², 3², 4², 5², … (iv) −2 3/5, −21/10, −8/5, −11/10, −3/5, … (v) 1−2x, 1+x, 1, 1−x, −1−2x, … (vi) 0.8, 2.8, 3.8, 5.8, 4.8, … (vii) 0, 3, 8, 15, 24, … (viii) 4, 7, 10, 13, 16, …",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 4, 8, 12, 16, 20, …",
@@ -769,8 +785,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-2": {
   "ex": "Exercise 6.2",
   "no": 2,
+  "title": "Exercise 6.2 · Question 2",
   "q": "Find the term in the bracket: (a) 9, 7, 5, 3, … (15th term) (b) 2a−b, 3a, 4a+b, … (20th term) (c) 1/5, 4/5, 7/5, 10/5, … (11th term) (d) 10, −2, −14, … (9th term) (e) x−2, 4x, 7x+2, … (nth term) (f) .02, .10, .18, .26, .34, … (17th term)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) 9, 7, 5, 3, … (15th term)",
@@ -855,8 +873,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-3": {
   "ex": "Exercise 6.2",
   "no": 3,
+  "title": "Exercise 6.2 · Question 3",
   "q": "Find the arithmetic means (AMs) between: (i) 8 and −7 (4 AMs) (ii) 14 and −10 (5 AMs) (iii) 3 and 21 (2 AMs) (iv) 3/7 and 23/7 (9 AMs) (v) −6 and 26 (7 AMs) (vi) 1.2 and 8.4 (5 AMs) (vii) x and 9x+4 (3 AMs)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 8 and −7 (4 AMs)",
@@ -982,8 +1002,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-4": {
   "ex": "Exercise 6.2",
   "no": 4,
+  "title": "Exercise 6.2 · Question 4",
   "q": "If m+2, 4m−6 and 3m−2 are three consecutive terms of an AP, find m.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1006,8 +1028,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-5": {
   "ex": "Exercise 6.2",
   "no": 5,
+  "title": "Exercise 6.2 · Question 5",
   "q": "In an AP the fourth term is 10 times the first term. Show that its 6th term is 4 times the second term.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1034,8 +1058,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-6": {
   "ex": "Exercise 6.2",
   "no": 6,
+  "title": "Exercise 6.2 · Question 6",
   "q": "Find the term in the bracket and the sum up to that term: (i) −26, −23, −20, … (21st term) (ii) 5.7, 6.9, 8.1, … (31st term) (iii) 5n−1, 7n, 9n+1, 11n+2, … (27th term) (iv) 1, 3, 5, 7, … (100th term) (v) −3⅓, −3, −2⅔, … (11th term)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) −26, −23, −20, … (21st term)",
@@ -1147,8 +1173,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-7": {
   "ex": "Exercise 6.2",
   "no": 7,
+  "title": "Exercise 6.2 · Question 7",
   "q": "If a, b, c are in AP, show that these are also in AP: (i) 1/bc, 1/ca, 1/ab (ii) a(1/b+1/c), b(1/c+1/a), c(1/a+1/b) (iii) a²(b+c), b²(c+a), c²(a+b) (iv) ab(a+b), bc(b+c), ca(c+a) (v) 1/(√b+√c), 1/(√c+√a), 1/(√a+√b) (vi) (b+c)²−a², (c+a)²−b², (a+b)²−c²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 1/bc, 1/ca, 1/ab",
@@ -1295,8 +1323,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-8": {
   "ex": "Exercise 6.2",
   "no": 8,
+  "title": "Exercise 6.2 · Question 8",
   "q": "(i) If 1/a, 1/b, 1/c are in AP, prove that (b+c)/a, (c+a)/b, (a+b)/c are also in AP. (ii) If b+c, c+a, a+b are in AP, show that a(1/b+1/c), b(1/c+1/a), c(1/a+1/b) are also in AP.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) If 1/a, 1/b, 1/c are in AP, then (b + c)/a, (c + a)/b, (a + b)/c are in AP",
@@ -1337,8 +1367,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-9": {
   "ex": "Exercise 6.2",
   "no": 9,
+  "title": "Exercise 6.2 · Question 9",
   "q": "If a, b, c are in AP, find the arithmetic means of: (i) (b+c) and (a+b) (ii) 1/bc and 1/ab (iii) a(b+c)/bc and c(a+b)/ab (iv) a²−(b+c)² and c²−(a+b)²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (b + c) and (a + b)",
@@ -1417,8 +1449,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-10": {
   "ex": "Exercise 6.2",
   "no": 10,
+  "title": "Exercise 6.2 · Question 10",
   "q": "In an AP the first term is 24 and the common difference is −4. How many terms must be added to get the sum 72?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1445,8 +1479,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-11": {
   "ex": "Exercise 6.2",
   "no": 11,
+  "title": "Exercise 6.2 · Question 11",
   "q": "An AP is −9, −6, −3, … How many terms must be added to get the sum 66?",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1469,8 +1505,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-12": {
   "ex": "Exercise 6.2",
   "no": 12,
+  "title": "Exercise 6.2 · Question 12",
   "q": "The sum and the product of three consecutive terms of an AP are 27 and 504. Find the terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1497,8 +1535,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-13": {
   "ex": "Exercise 6.2",
   "no": 13,
+  "title": "Exercise 6.2 · Question 13",
   "q": "An AP has 21 terms. The sum of the three middle terms is 129 and the sum of the last three terms is 237. Find the AP.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1525,8 +1565,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-14": {
   "ex": "Exercise 6.2",
   "no": 14,
+  "title": "Exercise 6.2 · Question 14",
   "q": "85²−83²+84²−82²+83²−81²+82²−80²+… is a series. Find the sum of the series up to 30 terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1557,8 +1599,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-15": {
   "ex": "Exercise 6.2",
   "no": 15,
+  "title": "Exercise 6.2 · Question 15",
   "q": "In an AP, if m times the mth term is equal to n times the nth term, find its (m+n)th term.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1589,8 +1633,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-16": {
   "ex": "Exercise 6.2",
   "no": 16,
+  "title": "Exercise 6.2 · Question 16",
   "q": "The sum of 6 consecutive terms of an AP is 345 and t₆ − t₁ = 55. Find the terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1613,8 +1659,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-17": {
   "ex": "Exercise 6.2",
   "no": 17,
+  "title": "Exercise 6.2 · Question 17",
   "q": "The sum of 4 consecutive terms of an AP is 32 and the sum of their squares is 276. Find the terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1641,8 +1689,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-18": {
   "ex": "Exercise 6.2",
   "no": 18,
+  "title": "Exercise 6.2 · Question 18",
   "q": "In an AP, Sₙ = n²p and Sₘ = m²p (m ≠ n). Show that Sₚ = p³.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1673,8 +1723,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-19": {
   "ex": "Exercise 6.2",
   "no": 19,
+  "title": "Exercise 6.2 · Question 19",
   "q": "The measures of the three angles of a triangle are in AP. If the measure of the biggest angle is twice the measure of the smallest angle, find the angles of the triangle.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1697,8 +1749,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-20": {
   "ex": "Exercise 6.2",
   "no": 20,
+  "title": "Exercise 6.2 · Question 20",
   "q": "The ratio of the sums to n terms of two arithmetic progressions is (7n + 1) : (4n + 27). Find the ratio of their 11th terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1725,8 +1779,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-21": {
   "ex": "Exercise 6.2",
   "no": 21,
+  "title": "Exercise 6.2 · Question 21",
   "q": "In an AP, prove that tₚ + tₚ₊₂q = 2tₚ₊q.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1749,8 +1805,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-22": {
   "ex": "Exercise 6.2",
   "no": 22,
+  "title": "Exercise 6.2 · Question 22",
   "q": "In an AP, if the mth term is n and the nth term is m, find the pth and the (m+n)th terms of the AP.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1781,8 +1839,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-23": {
   "ex": "Exercise 6.2",
   "no": 23,
+  "title": "Exercise 6.2 · Question 23",
   "q": "If α and β are the pth and qth terms of an AP, show that the sum of the first (p+q) terms of the AP is ½(p+q)(α + β + (α − β)/(p − q)).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1809,8 +1869,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-24": {
   "ex": "Exercise 6.2",
   "no": 24,
+  "title": "Exercise 6.2 · Question 24",
   "q": "If the first, second and nth terms of an AP are a, b and l respectively, show that n = (2a − b − l)/(a − b) and Sₙ = (a + l)(2a − b − l)/(2(a − b)).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1837,8 +1899,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-25": {
   "ex": "Exercise 6.2",
   "no": 25,
+  "title": "Exercise 6.2 · Question 25",
   "q": "If in an AP, T_q = 2T_p and T_r = 2T_q, prove that 2p − 3q + r = 0 (here T_p, T_q, T_r are the pth, qth and rth terms).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1861,8 +1925,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-26": {
   "ex": "Exercise 6.2",
   "no": 26,
+  "title": "Exercise 6.2 · Question 26",
   "q": "The first term and common difference of an AP are a and d. In another AP the first term and the common difference are a′ and d′. If Sₘ = S′ₘ, prove that m = 1 + 2(a − a′)/(d′ − d) (Sₘ and S′ₘ are the sums to m terms of the two series).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1885,8 +1951,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-27": {
   "ex": "Exercise 6.2",
   "no": 27,
+  "title": "Exercise 6.2 · Question 27",
   "q": "In three arithmetic progressions the first terms are the same and the common differences are 2, 4 and 6. If the sums of n terms of the three series are S₁, S₂, S₃, show that 2S₂ = S₁ + S₃.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1917,8 +1985,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-28": {
   "ex": "Exercise 6.2",
   "no": 28,
+  "title": "Exercise 6.2 · Question 28",
   "q": "(i) Find the sum of the natural numbers lying between 250 and 1000 which are divisible by 3. (ii) Find the sum of the integers lying between 1 and 100 which are divisible by 2 or 5.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Natural numbers between 250 and 1000 divisible by 3",
@@ -1971,8 +2041,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-29": {
   "ex": "Exercise 6.2",
   "no": 29,
+  "title": "Exercise 6.2 · Question 29",
   "q": "If the sum of the first n even natural numbers is S₁ and the sum of the first n odd natural numbers is S₂, prove that n·S₁ = (n + 1)S₂.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -1995,8 +2067,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-62-30": {
   "ex": "Exercise 6.2",
   "no": 30,
+  "title": "Exercise 6.2 · Question 30",
   "q": "A man has borrowed Rs. 4050 on the condition of repaying in monthly instalments. He paid Rs. 200 as the first instalment, and in each of the remaining instalments he paid Rs. 25 more than the preceding instalment. Find the number of instalments needed to repay the whole amount.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2019,8 +2093,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-1": {
   "ex": "Exercise 6.3",
   "no": 1,
+  "title": "Exercise 6.3 · Question 1",
   "q": "Find the term in the bracket and the sum up to that term of each GP: (a) 1, −2, 4, … (8th term) (b) 1, 2/3, 4/9, 8/27, … (7th term) (c) 1, −3, 9, −27, … (10th term) (d) 1, 1/2, 1/4, … (16th term) (e) 1, −1, 1, −1, … (nth term) (f) 1, 1.04, 1.0816, … (20th term)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) 1, −2, 4, … (8th term)",
@@ -2137,8 +2213,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-2": {
   "ex": "Exercise 6.3",
   "no": 2,
+  "title": "Exercise 6.3 · Question 2",
   "q": "Find the sum up to n terms: (a) 4+44+444+… (b) 8+88+888+… (c) .5+.55+.555+… (d) 1+1/3+1/9+1/27+… (e) 1+1/2+1/2²+1/2³+… (f) 1+1.01+(1.01)²+… (g) (a+1)+(a²+a+1)+(a³+a²+a+1)+… (h) 1+√3+3+… (i) (−10)+(−5)+(−5/2)+… (j) 1.3+2.5+3.7+… (k) aᵖ+aᵖ⁺ᵠ+aᵖ⁺²ᵠ+… (l) .2+.02+.002+…",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) 4 + 44 + 444 + …",
@@ -2313,8 +2391,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-3": {
   "ex": "Exercise 6.3",
   "no": 3,
+  "title": "Exercise 6.3 · Question 3",
   "q": "(a) Which term of 4, −8, 16, −32, … is 1024? (b) In a GP the 6th term is 64 and the 13th term is 8192. Find its first term and common ratio. (c) If the 3rd term of a GP is 4, find the product of its first 5 terms. (d) What is the GM of a²−2a+1 and 4a²−4a+1?",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) Which term of 4, −8, 16, −32, … is 1024?",
@@ -2393,8 +2473,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-4": {
   "ex": "Exercise 6.3",
   "no": 4,
+  "title": "Exercise 6.3 · Question 4",
   "q": "(i) The sum of three consecutive terms of a GP is 39 and the second term is 6 more than the first. Find the terms. (ii) The AM and GM of two terms are 20 and 16. Find the terms. (iii) If 1+1/10+1/100+… to infinity, find the sum of the series.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Sum of three consecutive terms of a GP is 39 and the second term is 6 more than the first",
@@ -2456,8 +2538,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-5": {
   "ex": "Exercise 6.3",
   "no": 5,
+  "title": "Exercise 6.3 · Question 5",
   "q": "If a, r and l are the first term, the common ratio and the last term, find the sum S: (i) a = 27, r = 1/3, l = 1/3 (ii) a = 5, r = 3, l = 1215",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a = 27, r = 1/3, l = 1/3",
@@ -2490,8 +2574,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-6": {
   "ex": "Exercise 6.3",
   "no": 6,
+  "title": "Exercise 6.3 · Question 6",
   "q": "Insert the geometric means (GMs) between each pair: (a) −5 and −5/81 (3 GMs) (b) 7/4 and 56 (4 GMs) (c) 1/9 and 9 (3 GMs) (d) 128 and 1 (6 GMs) (e) 2 and 16 (5 GMs)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) −5 and −5/81 (3 GMs)",
@@ -2583,8 +2669,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-7": {
   "ex": "Exercise 6.3",
   "no": 7,
+  "title": "Exercise 6.3 · Question 7",
   "q": "(i) Find three unequal positive integers a, b, c such that 2, a, b, 8 form an AP and a, b, c form a GP. (ii) If the first of n GMs between two positive numbers a and b is G, show Gⁿ⁺¹ = aⁿ b.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Three unequal positive integers a, b, c with 2, a, b, 8 in AP and a, b, c in GP",
@@ -2625,8 +2713,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-8": {
   "ex": "Exercise 6.3",
   "no": 8,
+  "title": "Exercise 6.3 · Question 8",
   "q": "If a, b, c are in GP, show that these are also in GP: (i) 1/a, 1/b, 1/c (ii) 1/a², 1/b², 1/c² (iii) a²+b², b(a+c), b²+c² (iv) b²c², c²a², a²b²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 1/a, 1/b, 1/c",
@@ -2693,8 +2783,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-9": {
   "ex": "Exercise 6.3",
   "no": 9,
+  "title": "Exercise 6.3 · Question 9",
   "q": "(a) If b is the GM of a and c, prove (a²−b²)(b²+c²) = (b²−c²)(a²+b²). (b) If a, b, c are in GP, prove 1/(a+b), 1/(b+b), 1/(b+c) are in AP. (c) If a, b, c form an AP and b, c, a form a GP, prove that a = 2bc/(b + c).",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) If b is the GM of a and c, (a² − b²)(b² + c²) = (b² − c²)(a² + b²)",
@@ -2760,8 +2852,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-10": {
   "ex": "Exercise 6.3",
   "no": 10,
+  "title": "Exercise 6.3 · Question 10",
   "q": "If a, b, c, d are in GP, show that the following expressions are also in GP: (i) (a − b)², (b − c)², (c − d)² (ii) a² + b², b² + c², c² + d² (iii) 1/(a² + b²), 1/(b² + c²), 1/(c² + d²) (iv) abc − a², acd − b², bd² − ac²",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) (a − b)², (b − c)², (c − d)²",
@@ -2844,8 +2938,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-11": {
   "ex": "Exercise 6.3",
   "no": 11,
+  "title": "Exercise 6.3 · Question 11",
   "q": "If in a GP the pth, qth and rth terms are x, y and z respectively, show that x^(q−r) · y^(r−p) · z^(p−q) = 1.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2876,8 +2972,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-12": {
   "ex": "Exercise 6.3",
   "no": 12,
+  "title": "Exercise 6.3 · Question 12",
   "q": "G₁ and G₂ are the two GMs between two numbers and A is the AM of those two numbers. Show that 2A = G₁²/G₂ + G₂²/G₁.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2900,8 +2998,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-13": {
   "ex": "Exercise 6.3",
   "no": 13,
+  "title": "Exercise 6.3 · Question 13",
   "q": "If the (p+q)th and the (p−q)th terms of a GP are m and n respectively, find its pth term.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2924,8 +3024,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-14": {
   "ex": "Exercise 6.3",
   "no": 14,
+  "title": "Exercise 6.3 · Question 14",
   "q": "The product of 8 geometric means between 8 and 1/64 is P. Again, G is the GM between 8 and 1/64. Show that P = G⁸.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2952,8 +3054,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-15": {
   "ex": "Exercise 6.3",
   "no": 15,
+  "title": "Exercise 6.3 · Question 15",
   "q": "Show that the product of m geometric means between a and b is (ab)^(m/2).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -2980,8 +3084,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-16": {
   "ex": "Exercise 6.3",
   "no": 16,
+  "title": "Exercise 6.3 · Question 16",
   "q": "In a GP the sums of n, 2n and 3n terms are S₁, S₂ and S₃ respectively. Prove that S₁, S₂ − S₁ and S₃ − S₂ are in GP.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3012,8 +3118,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-17": {
   "ex": "Exercise 6.3",
   "no": 17,
+  "title": "Exercise 6.3 · Question 17",
   "q": "If S_p and S′_p are the sums of the series 1 + r^p + r^(2p) + … (to infinity) and 1 − r^p + r^(2p) − … (to infinity), prove that S_p + S′_p = 2S_(2p).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3040,8 +3148,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-18": {
   "ex": "Exercise 6.3",
   "no": 18,
+  "title": "Exercise 6.3 · Question 18",
   "q": "Divide 63 into three parts in such a way that they form a GP and the product of the first two parts is equal to 3/4 times the third part.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3076,8 +3186,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-19": {
   "ex": "Exercise 6.3",
   "no": 19,
+  "title": "Exercise 6.3 · Question 19",
   "q": "The numbers A, B, C lie between 2 and 18. 2, A, B form an AP and B, C, 18 form a GP. If A + B + C = 25, find A, B, C.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3112,8 +3224,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-20": {
   "ex": "Exercise 6.3",
   "no": 20,
+  "title": "Exercise 6.3 · Question 20",
   "q": "The sum of two terms is 100. Their AM and GM are A and G respectively. If A : G = 5 : 4, find the two terms.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3140,8 +3254,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-21": {
   "ex": "Exercise 6.3",
   "no": 21,
+  "title": "Exercise 6.3 · Question 21",
   "q": "Show that in a GP the product of the two rth terms, one from the beginning and the other from the end, is equal to the product of the first term and the last term.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3168,8 +3284,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-22": {
   "ex": "Exercise 6.3",
   "no": 22,
+  "title": "Exercise 6.3 · Question 22",
   "q": "a, b, c are in GP. If x is the AM of a and b, and y is the AM of b and c, prove that (i) a/x + c/y = 2 (ii) 1/x + 1/y = 2/b.",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) a/x + c/y = 2",
@@ -3218,8 +3336,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-23": {
   "ex": "Exercise 6.3",
   "no": 23,
+  "title": "Exercise 6.3 · Question 23",
   "q": "If the pth, qth and rth terms of an AP are in GP, show that the common ratio of the GP is (r − q)/(q − p).",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3246,8 +3366,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-63-24": {
   "ex": "Exercise 6.3",
   "no": 24,
+  "title": "Exercise 6.3 · Question 24",
   "q": "Determine a quadratic equation in x such that the AM and the GM of its two roots are A and G respectively.",
   "lang": "en",
+  "lbl": "Solution:",
   "blocks": [
    {
     "t": "p",
@@ -3270,8 +3392,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-64-1": {
   "ex": "Exercise 6.4",
   "no": 1,
+  "title": "Exercise 6.4 · Question 1",
   "q": "Find the values: (i) Σr, r = 1 to 20 (ii) Σ(3r+2), r = 1 to 10 (iii) Σr², r = 1 to 12 (iv) Σ(2−r)(r+3), r = 1 to 15",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) Σ r, r = 1 to 20",
@@ -3334,8 +3458,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-64-2": {
   "ex": "Exercise 6.4",
   "no": 2,
+  "title": "Exercise 6.4 · Question 2",
   "q": "Find the sum up to n terms: (i) 3+3²+3³+… (ii) 1·3+3·5+5·7+… (iii) 1·2·3+2·3·4+3·4·5+… (iv) 4+44+444+… (v) 1·2²+2·3²+3·4²+… (vi) 1²+3²+5²+… (vii) 1+(1+2)+(1+2+3)+(1+2+3+4)+… (viii) 1·3²+2·5²+3·7²+…",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 3 + 3² + 3³ + …",
@@ -3470,8 +3596,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-64-3": {
   "ex": "Exercise 6.4",
   "no": 3,
+  "title": "Exercise 6.4 · Question 3",
   "q": "Find Sₙ from the nth term: (i) tₙ = an²+bn+c (ii) tₙ = (2n−1)² (iii) the nth term = Σn³/Σ(2n−1), (n = 1, 2, 3, …, n)",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) tₙ = an² + bn + c",
@@ -3521,8 +3649,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-64-4": {
   "ex": "Exercise 6.4",
   "no": 4,
+  "title": "Exercise 6.4 · Question 4",
   "q": "Find the sum up to n terms: (i) 6+9+21+69+261+… (ii) 2+5+10+17+… (iii) 1+5+13+29+… (iv) 1/1+1/(1+2)+1/(1+2+3)+1/(1+2+3+4)+… (v) 1²+3²+5²+…",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(i) 6 + 9 + 21 + 69 + 261 + …",
@@ -3614,8 +3744,10 @@ Object.assign(window.SOLN_DATA, {
  "am9en6-64-5": {
   "ex": "Exercise 6.4",
   "no": 5,
+  "title": "Exercise 6.4 · Question 5",
   "q": "(a) Find the sum of all the terms of the form n³ lying between 100 and 10,000. [Hint: S = 5³+6³+…+21³ = (1³+2³+…+21³) − (1³+2³+3³+4³)] (b) Find the sum of 1·n+2·(n−1)+3·(n−2)+…+n·1. [Hint: the rth term is r(n−(r−1)) = (n+1)r − r²]",
   "lang": "en",
+  "lbl": "Solution:",
   "parts": [
    {
     "h": "(a) Sum of the terms of the form n³ between 100 and 10,000",
