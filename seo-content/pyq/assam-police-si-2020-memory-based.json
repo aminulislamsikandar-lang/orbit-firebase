@@ -1,0 +1,512 @@
+{
+ "id": "assam-police-si-2020-memory-based",
+ "kind": "memory-based",
+ "exam": "Assam Police SI (SLPRB Assam)",
+ "year": 2020,
+ "examDate": "2020-11-22",
+ "title": "Assam Police SI 2020 memory-based paper (GK)",
+ "totalQuestionsListed": 35,
+ "source": {
+  "name": "Memory-based paper published by Adda247 (not the official question paper)",
+  "officialKey": false,
+  "officialVerified": false,
+  "note": "Questions are recalled by candidates and the answers come from the same memory-based key. Do not show to students as an official paper until compared with the board's paper and key. Questions with a review note have an answer that could not be confirmed."
+ },
+ "questions": [
+  {
+   "no": 1,
+   "id": "apsi2020-01",
+   "type": "mcq",
+   "q": "In collaboration with David Hare and Alexander Duff, who of the following established Hindu College at Calcutta?",
+   "o": [
+    "HLV Derozio",
+    "Ishwar Chandra Vidyasagar",
+    "Keshab Chandra Sen",
+    "Raja Rammohan Roy"
+   ],
+   "a": 3,
+   "topic": "Modern History",
+   "review": "Key says Raja Rammohan Roy (co-founder with David Hare). Check against the official key."
+  },
+  {
+   "no": 2,
+   "id": "apsi2020-02",
+   "type": "mcq",
+   "q": "Where is the headquarters of NABARD located?",
+   "o": [
+    "Lucknow",
+    "Delhi",
+    "Mumbai",
+    "Chennai"
+   ],
+   "a": 2,
+   "topic": "Economy"
+  },
+  {
+   "no": 3,
+   "id": "apsi2020-03",
+   "type": "mcq",
+   "q": "Consider the following statements regarding Koch Rajbongshi: 1. This ancient tribe traces their roots to the Kamata kingdom. 2. They have a large presence in Assam and West Bengal. Which among the above statements is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "topic": "Assam History"
+  },
+  {
+   "no": 4,
+   "id": "apsi2020-04",
+   "type": "mcq",
+   "q": "According to NEP 2020, what is the full form of ECCE?",
+   "o": [
+    "Education of a caring child in elementary class",
+    "Elementary classes of child education",
+    "Educational classes for caring early childhood",
+    "Early Childhood Care and Education"
+   ],
+   "a": 3,
+   "topic": "Education / NEP 2020"
+  },
+  {
+   "no": 5,
+   "id": "apsi2020-05",
+   "type": "mcq",
+   "q": "10th December is globally celebrated as:",
+   "o": [
+    "World AIDS Day",
+    "Human Rights Day",
+    "Women's Day",
+    "SAARC centenary"
+   ],
+   "a": 1,
+   "topic": "Important Days"
+  },
+  {
+   "no": 6,
+   "id": "apsi2020-06",
+   "type": "mcq",
+   "q": "In which state of India is the festival Pongal celebrated?",
+   "o": [
+    "Kerala",
+    "Maharashtra",
+    "Tamil Nadu",
+    "Andhra Pradesh"
+   ],
+   "a": 2,
+   "topic": "Art & Culture"
+  },
+  {
+   "no": 7,
+   "id": "apsi2020-07",
+   "type": "mcq",
+   "q": "With reference to India, the terms 'Mahali, Koro and Dimasa' pertain to:",
+   "o": [
+    "dance forms of Northwest India",
+    "musical instruments",
+    "pre-historic cave paintings",
+    "tribal languages"
+   ],
+   "a": 3,
+   "topic": "Tribes / Languages"
+  },
+  {
+   "no": 8,
+   "id": "apsi2020-08",
+   "type": "mcq",
+   "q": "The Dhola-Sadiya Bridge, dedicated to the nation by Prime Minister Narendra Modi, is built across which river?",
+   "o": [
+    "Ganges River",
+    "Lohit River",
+    "Yamuna River",
+    "Narmada River"
+   ],
+   "a": 1,
+   "topic": "Assam Geography"
+  },
+  {
+   "no": 9,
+   "id": "apsi2020-09",
+   "type": "mcq",
+   "q": "When were Indian states first organized on a linguistic basis?",
+   "o": [
+    "1947",
+    "1950",
+    "1952",
+    "1956"
+   ],
+   "a": 3,
+   "topic": "Polity / Post-independence"
+  },
+  {
+   "no": 10,
+   "id": "apsi2020-10",
+   "type": "mcq",
+   "q": "Which treaty was concluded after the First Anglo-Burmese War (1824-26)?",
+   "o": [
+    "Treaty of Arakan",
+    "Treaty of Tenasserim",
+    "Treaty of Rangoon",
+    "Treaty of Yandaboo"
+   ],
+   "a": 3,
+   "topic": "Assam History"
+  },
+  {
+   "no": 11,
+   "id": "apsi2020-11",
+   "type": "mcq",
+   "q": "Who visited England as an ambassador of the Mughal king Akbar Shah II (father of Bahadur Shah II)?",
+   "o": [
+    "Raja Ram Mohan Roy",
+    "Bankim Chandra Bose",
+    "Subhash Chandra Bose",
+    "Bal Gangadhar Tilak"
+   ],
+   "a": 0,
+   "topic": "Modern History"
+  },
+  {
+   "no": 12,
+   "id": "apsi2020-12",
+   "type": "mcq",
+   "q": "Match List I with List II — (A) Kamrupa, (B) Bhakti-ratnakara, (C) Markandeya Purana, (D) Vrindavana — with (I) Harishchandra, (II) Shri Chaitanya, (III) Bhauma Pala, (IV) Shamkaradeva. Choose the correct answer.",
+   "o": [
+    "A-I, B-III, C-IV, D-II",
+    "A-II, B-I, C-III, D-IV",
+    "A-III, B-IV, C-I, D-II",
+    "A-IV, B-I, C-II, D-III"
+   ],
+   "a": 2,
+   "topic": "Assam History",
+   "review": "Only option 3 fits the two sure pairs (Markandeya Purana-Harishchandra, Vrindavana-Shri Chaitanya); Kamrupa and Bhakti-ratnakara pairs not verified."
+  },
+  {
+   "no": 13,
+   "id": "apsi2020-13",
+   "type": "mcq",
+   "q": "Rajiv Gandhi Orang National Park is located in which state?",
+   "o": [
+    "West Bengal",
+    "Tripura",
+    "Meghalaya",
+    "Assam"
+   ],
+   "a": 3,
+   "topic": "Assam Geography"
+  },
+  {
+   "no": 14,
+   "id": "apsi2020-14",
+   "type": "mcq",
+   "q": "Which of the following dance forms was introduced by the great Vaishnava saint and reformer of Assam, Mahapurusha Sankaradeva?",
+   "o": [
+    "Bihu",
+    "Sattriya",
+    "Popir",
+    "Ponung"
+   ],
+   "a": 1,
+   "topic": "Assam Art & Culture"
+  },
+  {
+   "no": 15,
+   "id": "apsi2020-15",
+   "type": "mcq",
+   "q": "Buranji was a historical work written by ____.",
+   "o": [
+    "Gond",
+    "Hun",
+    "Chandel",
+    "Ahom"
+   ],
+   "a": 3,
+   "topic": "Assam History"
+  },
+  {
+   "no": 16,
+   "id": "apsi2020-16",
+   "type": "mcq",
+   "q": "Which was the first Newspaper in India?",
+   "o": [
+    "Bengal News",
+    "The Hindu",
+    "Amrit Bazar",
+    "Bengal Gazette"
+   ],
+   "a": 3,
+   "topic": "Modern History"
+  },
+  {
+   "no": 17,
+   "id": "apsi2020-17",
+   "type": "mcq",
+   "q": "The Khajuraho temples were built by which dynasty?",
+   "o": [
+    "Chandela",
+    "Paramara",
+    "Chaulukya",
+    "Tomara"
+   ],
+   "a": 0,
+   "topic": "Ancient History"
+  },
+  {
+   "no": 18,
+   "id": "apsi2020-18",
+   "type": "mcq",
+   "q": "Which of the following is an old name of Assam Rifles?",
+   "o": [
+    "Assam Military Force",
+    "Assam Frontier Police",
+    "Bengal and Assam Military Police",
+    "None of the above"
+   ],
+   "a": 1,
+   "topic": "Assam / Polity",
+   "review": "Cachar Levy later became the Assam Frontier Police (1883); wording of the options not verified."
+  },
+  {
+   "no": 19,
+   "id": "apsi2020-19",
+   "type": "mcq",
+   "q": "Satyamev Jayate is taken from here:",
+   "o": [
+    "Gita",
+    "Mundak Upanishad",
+    "Ramayana",
+    "Manu Smriti"
+   ],
+   "a": 1,
+   "topic": "Culture"
+  },
+  {
+   "no": 20,
+   "id": "apsi2020-20",
+   "type": "mcq",
+   "q": "Disaster Management Act was made in:",
+   "o": [
+    "2003",
+    "2004",
+    "2005",
+    "2006"
+   ],
+   "a": 2,
+   "topic": "Polity / Law"
+  },
+  {
+   "no": 21,
+   "id": "apsi2020-21",
+   "type": "mcq",
+   "q": "The Khalsa Panth was founded by:",
+   "o": [
+    "Guru Tegh Bahadur",
+    "Guru Gobind Singh",
+    "Guru Hargobind",
+    "Guru Nanak Dev"
+   ],
+   "a": 1,
+   "topic": "Medieval History"
+  },
+  {
+   "no": 22,
+   "id": "apsi2020-22",
+   "type": "mcq",
+   "q": "Which festival is celebrated in the state of Assam?",
+   "o": [
+    "Durga Puja",
+    "Hampi",
+    "Kati Bihu",
+    "Nuakhai"
+   ],
+   "a": 2,
+   "topic": "Assam Art & Culture"
+  },
+  {
+   "no": 23,
+   "id": "apsi2020-23",
+   "type": "mcq",
+   "q": "Who among the following presided over the Karachi Session (1931) of the Indian National Congress, memorable for the resolution on Fundamental Rights?",
+   "o": [
+    "Motilal Nehru",
+    "Sarojini Naidu",
+    "C.R. Das",
+    "Sardar Vallabhbhai Patel"
+   ],
+   "a": 3,
+   "topic": "Modern History"
+  },
+  {
+   "no": 24,
+   "id": "apsi2020-24",
+   "type": "mcq",
+   "q": "During the Quit India Movement, which revolutionary joined the Mrityu Bahini?",
+   "o": [
+    "Bina Das",
+    "Khudiram Bose",
+    "Pritilata Waddedar",
+    "Kanaklata Barua"
+   ],
+   "a": 3,
+   "topic": "Assam History"
+  },
+  {
+   "no": 25,
+   "id": "apsi2020-25",
+   "type": "mcq",
+   "q": "On which river is the Hirakud (Hirakund) multi-purpose project constructed?",
+   "o": [
+    "Mahanadi",
+    "Chambal",
+    "Satluj",
+    "Yamuna"
+   ],
+   "a": 0,
+   "topic": "Geography"
+  },
+  {
+   "no": 26,
+   "id": "apsi2020-26",
+   "type": "mcq",
+   "q": "The earliest mention of the use of a belt drive for powering gem-cutting comes from which traveller's accounts?",
+   "o": [
+    "Peter Mundy and Manrique",
+    "Bernier and Manucci",
+    "Tavernier and Fryer",
+    "Master Streynsham and Georges Roques"
+   ],
+   "a": 2,
+   "topic": "Medieval History",
+   "review": "Source of the belt-drive remark not verified (key says Tavernier and Fryer)."
+  },
+  {
+   "no": 27,
+   "id": "apsi2020-27",
+   "type": "mcq",
+   "q": "Which of the following countries is NOT a permanent member of the UN Security Council (UNSC)?",
+   "o": [
+    "France",
+    "China",
+    "Russia",
+    "Japan"
+   ],
+   "a": 3,
+   "topic": "International Relations"
+  },
+  {
+   "no": 28,
+   "id": "apsi2020-28",
+   "type": "mcq",
+   "q": "Which of the following events has a significant relation with the state of Assam?",
+   "o": [
+    "Mopila Rebellion",
+    "Deccan Riots",
+    "Khilafat Movement",
+    "Swadeshi Movement"
+   ],
+   "a": 3,
+   "topic": "Assam History",
+   "review": "Link between Assam and the listed events not verified; key says Swadeshi Movement."
+  },
+  {
+   "no": 29,
+   "id": "apsi2020-29",
+   "type": "mcq",
+   "q": "Who were 'Paiks' in the Ahom state?",
+   "o": [
+    "Those forced to join the war",
+    "Those forced to give their lands",
+    "Those forced to work for the state",
+    "None of the above"
+   ],
+   "a": 2,
+   "topic": "Assam History"
+  },
+  {
+   "no": 30,
+   "id": "apsi2020-30",
+   "type": "mcq",
+   "q": "India being a secular state:",
+   "o": [
+    "intervenes in religious matters",
+    "does not intervene in religious matters",
+    "maintains 'principled distance' as per the Constitution",
+    "patronises all religions"
+   ],
+   "a": 2,
+   "topic": "Polity"
+  },
+  {
+   "no": 31,
+   "id": "apsi2020-31",
+   "type": "mcq",
+   "q": "The case of Vishakha and others vs. State of Rajasthan and others is related to:",
+   "o": [
+    "Transfer policy for women",
+    "Maternity leaves in respect of working women",
+    "Prevention of the practice of dowry prevalent in society",
+    "Prevention of sexual harassment of women at workplace"
+   ],
+   "a": 3,
+   "topic": "Polity / Law"
+  },
+  {
+   "no": 32,
+   "id": "apsi2020-32",
+   "type": "mcq",
+   "q": "Brahmi script in Ashoka's pillar inscription was deciphered by ____.",
+   "o": [
+    "Thomas Saunders",
+    "James Prinsep",
+    "Sir John Marshall",
+    "William Jones"
+   ],
+   "a": 1,
+   "topic": "Ancient History"
+  },
+  {
+   "no": 33,
+   "id": "apsi2020-33",
+   "type": "mcq",
+   "q": "The Munin Barkotoki Literary Award is presented to writers in which of the following languages?",
+   "o": [
+    "Odia",
+    "Assamese",
+    "Bengali",
+    "Manipuri"
+   ],
+   "a": 1,
+   "topic": "Assam Culture"
+  },
+  {
+   "no": 34,
+   "id": "apsi2020-34",
+   "type": "mcq",
+   "q": "By which name does the Brahmaputra enter into India?",
+   "o": [
+    "Manas",
+    "Dihang",
+    "Dhansiri",
+    "Tsangpo"
+   ],
+   "a": 1,
+   "topic": "Assam Geography"
+  },
+  {
+   "no": 35,
+   "id": "apsi2020-35",
+   "type": "mcq",
+   "q": "'Yakshagan' is a form of folk dance that originated in:",
+   "o": [
+    "Gujarat",
+    "Karnataka",
+    "Assam",
+    "Andhra Pradesh"
+   ],
+   "a": 1,
+   "topic": "Art & Culture"
+  }
+ ]
+}

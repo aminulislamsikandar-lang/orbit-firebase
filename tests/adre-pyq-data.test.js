@@ -6,6 +6,19 @@ let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   ok(d.id && f === d.id + '.json', f + ': id matches file name');
+  if (d.kind === 'memory-based') {   // recalled papers: no official key, so they must say so and may never claim to be verified
+    ok(d.source && d.source.officialKey === false && d.source.officialVerified === false && d.source.name && d.source.note, f + ': marked as unofficial and unverified');
+    const ids = new Set();
+    for (const q of d.questions) {
+      ok(!ids.has(q.no) && (ids.add(q.no), true), f + ' Q' + q.no + ': unique number');
+      ok(q.type === 'mcq' && q.o.length === 4 && q.o.every((x) => typeof x === 'string' && x.trim()) && new Set(q.o).size === 4, f + ' Q' + q.no + ': four distinct non-empty options');
+      ok(Number.isInteger(q.a) && q.a >= 0 && q.a < 4, f + ' Q' + q.no + ': answer index in range (0 to 3)');
+      ok(q.q && q.topic, f + ' Q' + q.no + ': text and topic');
+    }
+    ok(d.questions.length === d.totalQuestionsListed, f + ': question count matches totalQuestionsListed');
+    ok(d.questions.some((q) => q.review), f + ': doubtful answers are flagged for review');
+    continue;
+  }
   ok(d.source && d.source.paperPdf && d.source.answerKeyPdf && typeof d.source.officialVerified === 'boolean', f + ': source and verification status are stated');
   ok(d.negativeMarking === 0.25 && d.marks === 150 && d.minutes === 180, f + ': pattern matches the printed paper');
   const nos = d.questions.map((q) => q.no);
