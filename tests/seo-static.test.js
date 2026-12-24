@@ -11,7 +11,8 @@ const hub = fs.readFileSync(path.join(root, 'public', 'class-10', 'index.html'),
 const sm = fs.readFileSync(path.join(root, 'public', 'sitemap-class-10.xml'), 'utf8');
 for (const s of slugs) {
   const html = fs.readFileSync(path.join(src, s, 'index.html'), 'utf8'), out = path.join(root, 'public', 'class-10', s, 'index.html');
-  ok(fs.existsSync(out) && fs.readFileSync(out, 'utf8').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '').replace(/\s+/g, '') === html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '').replace(/\s+/g, '') && /LearningResource/.test(fs.readFileSync(out, 'utf8')), s + ': built to public/ with its content and Course schema');
+  const strip = x => x.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '').replace(/\s+/g, ''), srcBody = strip(html.slice(html.indexOf('<h1'), html.indexOf('</body>')));
+  ok(fs.existsSync(out) && strip(fs.readFileSync(out, 'utf8')).includes(srcBody) && /class="jv"/.test(fs.readFileSync(out, 'utf8')) && /LearningResource/.test(fs.readFileSync(out, 'utf8')), s + ': built to public/ with its content, the Jonaki theme and Course schema');
   ok(/<title>[^<]{10,}<\/title>/.test(html) && /<meta name="description" content="[^"]{30,}"/.test(html) && html.includes('<link rel="canonical" href="https://jonakiai.in/class-10/' + s + '/">'), s + ': has a title, a description and its own canonical link');
   ok(!/ASSEB/.test(html) && /not a government website/i.test(html), s + ': names SEBA (not ASSEB) and says Jonaki is not a government site');
   ok(hub.includes('href="/class-10/' + s + '/"'), s + ': linked from the Class 10 hub');
