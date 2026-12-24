@@ -1565,6 +1565,8 @@ function screenInfo(){
  if(n.org)o.org=n.org;if(n.cls)o.cls=n.cls;if(n.sub)o.sub=n.sub;if(n.med)o.med=n.med;if(n.ch)o.ch=n.ch;
  return o}
 function draw(){
+ // Online but the login system is still starting (and has not failed): keep the landing page that is already on screen. The old board list must not flash up (or stay up on a slow network) for a signed-out visitor. Offline keeps the cached app.
+ if(!USER&&!AUTH_READY&&!CLOUDFAIL&&navigator.onLine!==false)return;
  document.body.classList.remove('kidmode');
  if(USER)document.body.classList.remove('lpmode');
  if((AUTH_READY||(CLOUDFAIL&&navigator.onLine))&&!USER){openSide(false,true);$('#app').innerHTML=PARENT_LINK&&window.PARENT_KEY?`<div class="logo" style="margin:14px 0">${LOGO}Jonaki AI</div>`+PARENT_KEY.viewHTML():FREE?freeHTML():DEVPAGE&&window.teamHTML?devPageHTML():gateHTML();document.body.classList.toggle('lpmode',!!(!FREE&&!DEVPAGE&&!(PARENT_LINK&&window.PARENT_KEY)));document.body.classList.toggle('nofoot',!!(FREE||DEVPAGE||(PARENT_LINK&&window.PARENT_KEY)));window.scrollTo(0,0);try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.lp-rings').forEach(v=>v.pauseAnimations())}catch(e){}if(window.Analytics)window.Analytics.screen({name:FREE&&!(PARENT_LINK&&window.PARENT_KEY)?'free_notes':DEVPAGE?'developer':'login_gate'});return}
