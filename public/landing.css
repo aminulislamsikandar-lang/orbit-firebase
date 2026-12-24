@@ -1,17 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@600;700;800&display=swap');
-.lpg.lpv{--bg:#fdf4e1;--tx:#111;--mut:#3b362f;--card:#fff;--ln:#111;--ac:#111;--acbg:#fed74b;--acln:#111;--sc:#fed74b;background:var(--sc);color:#111}
-html:has(.lpv){scroll-snap-type:y mandatory;scroll-behavior:smooth}
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@600;700;800&family=Noto+Serif+Bengali&display=swap');
+.lpg.lpv{--bg:#fdf4e1;--tx:#111;--mut:#3b362f;--card:#fff;--ln:#111;--ac:#111;--acbg:#6ee7b7;--acln:#111;--sc:#2dbe6f;background:var(--sc);color:#111}
 .lpv .lp-bar,.lpv .lp-dock{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--sc);transition:background .25s;padding:0 12px}
 .lpv header.lp-bar{top:0;max-width:none;justify-content:space-between;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0}
 .lpv .lp-dock{bottom:0;justify-content:center;height:calc(76px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
 .lpv .lp-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2.5px solid #111;border-radius:14px;background:#fdf4e1;color:#111;font:700 15px 'Baloo 2',Hind,sans-serif;box-shadow:3px 3px 0 #111;cursor:pointer;white-space:nowrap}
 .lpv .lp-b:active{transform:translate(3px,3px);box-shadow:none}
-.lpv .lp-b.pk{background:#fe6fa4}.lpv .lp-b.dk{background:#111;color:#fff;box-shadow:3px 3px 0 #fe6fa4}
+.lpv .lp-b.pk{background:#6ee7b7}.lpv .lp-b.dk{background:#111;color:#fff;box-shadow:3px 3px 0 #6ee7b7}
 .lpv .logo{font:700 18px 'Baloo 2',sans-serif;color:#111;text-decoration:none;white-space:nowrap}
 .lpv .lp-r{display:flex;gap:8px}
 .lpv section.lp-scene{box-sizing:border-box;height:100vh;height:100svh;max-width:none;margin:0;padding:calc(64px + env(safe-area-inset-top,0px)) 0 calc(76px + env(safe-area-inset-bottom,0px));scroll-snap-align:start;overflow:hidden}
-@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lpv .lp-scene+.lp-scene>*{animation:lpin linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
-@keyframes lpin{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}
 .lpv [popover]{box-sizing:border-box;width:min(640px,calc(100% - 24px));max-height:75vh;overflow:auto;border:3px solid #111;border-radius:20px;background:#fdf4e1;color:#111;box-shadow:6px 6px 0 #111;padding:16px}
 .lpv [popover] section{padding:0;margin:0 0 20px}
 .lpv [popover]::backdrop{background:#1116}
@@ -25,118 +22,44 @@ html:has(.lpv){scroll-snap-type:y mandatory;scroll-behavior:smooth}
 .lpv .lp-term{position:fixed;z-index:4;left:50%;top:30svh;width:min(560px,calc(100% - 24px));box-sizing:border-box;background:#fdf4e1;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;opacity:0;visibility:hidden;transform:translate(-50%,24px) scale(.92);transition:top .6s cubic-bezier(.2,.8,.2,1),opacity .4s,transform .5s,visibility .4s}
 .lpv .lp-term.on,.lpv .lp-term.dock{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .lpv .lp-term.dock{top:calc(66px + env(safe-area-inset-top,0px))}
-.lpv .lp-th{display:flex;align-items:center;gap:6px;background:#fed74b;border-bottom:3px solid #111;border-radius:12px 12px 0 0;padding:8px 10px;transition:padding .5s}
-.lpv .lp-th i{width:10px;height:10px;border:2px solid #111;border-radius:50%;background:#fe6fa4}.lpv .lp-th i+i{background:#fed74b}.lpv .lp-th i+i+i{background:#6de6b6}
+.lpv .lp-th{display:flex;align-items:center;gap:6px;background:#6ee7b7;border-bottom:3px solid #111;border-radius:12px 12px 0 0;padding:8px 10px;transition:padding .5s}
+.lpv .lp-th i{width:10px;height:10px;border:2px solid #111;border-radius:50%;background:#fdf4e1}.lpv .lp-th i+i{background:#fdf4e1}.lpv .lp-th i+i+i{background:#fdf4e1}
 .lpv .lp-th b{margin:0 auto;font:700 14px 'Baloo 2',sans-serif}
 .lpv .dock .lp-th{padding:2px 10px}
 .lpv .lp-term form{display:flex;align-items:center;gap:8px;margin:0;padding:28px 14px;font:700 20px 'Baloo 2',monospace;transition:padding .5s}
 .lpv .lp-term.dock form{padding:6px 14px}
-.lpv .lp-term input{flex:1;min-width:0;border:0;background:none;color:#111;font:600 16px Hind,sans-serif;min-height:40px;caret-color:#fe6fa4}
-.lpv .lp-term input:focus{outline:2px solid #fe6fa4;border-radius:8px}
+.lpv .lp-term input{flex:1;min-width:0;border:0;background:none;color:#111;font:600 16px Hind,sans-serif;min-height:40px;caret-color:#6ee7b7}
+.lpv .lp-term input:focus{outline:2px solid #6ee7b7;border-radius:8px}
 .lpv .lp-term ul{list-style:none;margin:0;padding:0;max-height:34svh;overflow:auto}
 .lpv .lp-term li>*{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-top:2px solid #111;background:none;padding:12px 14px;color:#111;font:500 15px Hind,sans-serif;text-decoration:none;text-transform:capitalize;cursor:pointer}
 
-/* HTML scenes: .bd is the 720x1030 artboard of the original clip, sizes are in cqw of it */
-.lpv .sc{position:relative;width:100%;height:100%;container-type:size;overflow:hidden;font-family:Poppins,'Baloo 2',sans-serif;color:#111}
-.lpv .sc-window{background:radial-gradient(#111a 1.5px,#0000 2.5px) 0 0/32px 32px #6de6b6;background-image:radial-gradient(#1112 2.5px,#0000 3px)}
-.lpv .sc-title{background:#fed74b}.lpv .sc-robot{background:#fe6fa4}
-.lpv .sc-orbit{background:linear-gradient(#1111 1px,#0000 1px) 0 0/32px 32px,linear-gradient(90deg,#1111 1px,#0000 1px) 0 0/32px 32px #fdf4e1}
-.lpv .sc-laptop{background:radial-gradient(#1112 2.5px,#0000 3px) 0 0/32px 32px #fed74b}
-.lpv .bd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,69.9cqh);aspect-ratio:720/1030;container-type:inline-size}
-.lpv .bd *,.lpv .lp-ghost *{box-sizing:border-box}
-.lpv .bd div,.lpv .lp-ghost div{position:absolute}
-.lpv .win{left:8.5cqw;top:6.5cqw;width:82cqw;height:81cqw;background:#fdf4e1;border:1cqw solid #111;border-radius:5cqw;box-shadow:2cqw 2cqw 0 #111;rotate:-1.6deg;font-size:1px}
-.lpv .wh{left:0;right:0;top:0;height:11cqw;background:#fed74b;border-bottom:1cqw solid #111;border-radius:4cqw 4cqw 0 0;display:flex;align-items:center;gap:2cqw;padding:0 3cqw}
-.lpv .wh i{width:3.6cqw;height:3.6cqw;border:.6cqw solid #111;border-radius:50%;background:#fe6fa4}.lpv .wh i+i{background:#fed74b}.lpv .wh i+i+i{background:#6de6b6}
-.lpv .wh b{margin-left:13cqw;font-size:4cqw}
-.lpv .pill{border:.8cqw solid #111;border-radius:99px;font-weight:700;text-align:center;white-space:nowrap}
-.lpv .pk{background:#fe6fa4}.lpv .dk{background:#111;color:#fdf4e1}
-.lpv .welcome{left:3cqw;top:15cqw;font-size:4cqw;padding:.6cqw 3cqw}
-.lpv .big{font-family:'Archivo Black','Poppins',sans-serif;font-weight:900;line-height:1;white-space:nowrap;text-shadow:1.1cqw 1.1cqw 0 #fe6fa4}
-.lpv .t1{left:4cqw;top:29cqw;font-size:17cqw}.lpv .t2{left:4cqw;top:49cqw;font-size:17cqw}
-.lpv .big span,.lpv .name span,.lpv .prompt span{animation:lpshow 0s both}
-.lpv .start{left:4cqw;bottom:-3cqw;width:44cqw;padding:1cqw;background:#fed74b;border:.8cqw solid #111;border-radius:99px;box-shadow:1.2cqw 1.2cqw 0 #111;text-align:center;font-size:4.5cqw;font-weight:700;animation-delay:1.8s!important}
-.lpv .pop{animation:lppop .5s cubic-bezier(.2,1.6,.4,1) both}
-.lpv .ttl{left:0;right:0;top:25cqw;text-align:center;font-size:21cqw}
-.lpv .tut{left:29cqw;top:55cqw;width:42cqw;font-size:6.5cqw;padding:1.5cqw;animation-delay:.2s}
-.lpv .star{width:14cqw;height:14cqw;background:#111;clip-path:polygon(50% 0,63% 34%,98% 35%,70% 57%,80% 92%,50% 71%,20% 92%,30% 57%,2% 35%,37% 34%);animation:lpspin 6s linear infinite}
-.lpv .star::after{content:"";position:absolute;inset:1.2cqw;background:#fe6fa4;clip-path:inherit}
-.lpv .s1{left:75cqw;top:4cqw}.lpv .s2{left:6cqw;top:0;width:9cqw;height:9cqw}.lpv .s2::after{background:#fed74b}.lpv .s3{left:85cqw;top:7cqw;width:8cqw;height:8cqw}.lpv .s3::after{background:#6de6b6}
-.lpv .spark{left:10cqw;top:97cqw;width:13cqw;height:13cqw;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:lpspin 4s linear infinite}
-.lpv .dot{width:8.4cqw;height:8.4cqw;border:.8cqw solid #111;border-radius:50%;animation:lpfloat 1.6s ease-in-out infinite alternate}
-.lpv .blue{background:#5b8cff}.lpv .dot.blue{left:79cqw;top:100cqw}.lpv .yl{left:93cqw;top:70cqw;width:6cqw;height:6cqw;background:#fed74b}
-.lpv .ring{left:50cqw;top:46cqw;border:.7cqw solid #fff6;border-radius:50%;translate:-50% -50%;animation:lpring 2.4s ease-in-out infinite alternate}
-.lpv .r1{width:69cqw;height:69cqw}.lpv .r2{width:110cqw;height:110cqw}.lpv .r3{width:152cqw;height:152cqw}
-.lpv .bot{inset:0;animation:lpbot .7s cubic-bezier(.2,1.4,.4,1) both}
-.lpv .head{left:30cqw;top:18cqw;width:40cqw;height:32cqw;border:1cqw solid #111;border-radius:48%;background:linear-gradient(100deg,#fff 40%,#b9bfc8)}
-.lpv .face{left:3.5cqw;top:2.5cqw;width:31cqw;height:25cqw;border-radius:46%;background:#1c222b}
-.lpv .face i{position:absolute;left:8cqw;top:9cqw;width:4.6cqw;height:4.6cqw;border-radius:50%;background:#9fd8ff;animation:lpblink 2.5s infinite}.lpv .face i+i{left:18.5cqw}
-.lpv .face b{position:absolute;left:12cqw;top:17cqw;width:7cqw;height:1.3cqw;border-radius:1cqw;background:#9fd8ff}
-.lpv .cap{left:27cqw;top:9cqw;width:46cqw;height:11cqw;background:#1c222b;clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}
-.lpv .capb{left:35cqw;top:15cqw;width:30cqw;height:7cqw;background:#111;border-radius:0 0 3cqw 3cqw}
-.lpv .tas{left:66cqw;top:15cqw;width:.8cqw;height:9cqw;background:#111}.lpv .tas::after{content:"";position:absolute;left:-1.3cqw;bottom:-2cqw;width:3.4cqw;height:3.4cqw;border-radius:50%;background:#fe6fa4}
-.lpv .ear{top:29cqw;width:5cqw;height:10cqw;border:.8cqw solid #111;border-radius:2cqw;background:#b9bfc8}.lpv .e1{left:27cqw}.lpv .e2{left:68cqw}
-.lpv .neck{left:45cqw;top:47cqw;width:10cqw;height:6cqw;background:#b9bfc8;border:.8cqw solid #111}
-.lpv .arm{top:51cqw;width:6cqw;height:22cqw;border:.8cqw solid #111;border-radius:3cqw;background:radial-gradient(circle at 50% 88%,#fff 2.4cqw,#b9bfc8 2.6cqw)}.lpv .a1{left:33cqw}.lpv .a2{left:61cqw}
-.lpv .body{left:36cqw;top:51cqw;width:28cqw;height:26cqw;background:radial-gradient(circle at 50% 28%,#fe6fa4 1cqw,#111 1.2cqw 1.4cqw,#fff 1.6cqw 2.4cqw,#111 2.6cqw 2.8cqw,#0000 3cqw),linear-gradient(100deg,#fff 45%,#c3c9d1);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
-.lpv .base{left:36cqw;top:78cqw;width:28cqw;height:6cqw;border-radius:50%;background:#111;border:.6cqw solid #7aa}
-.lpv .prompt{left:8cqw;top:89cqw;width:83cqw;height:11.5cqw;display:flex;align-items:center;padding:0 5cqw;background:#fdf4e1;border:.9cqw solid #111;border-radius:99px;box-shadow:1.5cqw 1.5cqw 0 #111;font-size:5cqw;font-weight:700;white-space:pre;animation-delay:.5s}
-.lpv .prompt em{width:2.8cqw;height:5.5cqw;margin-left:.8cqw;background:#fe6fa4;animation:lpblink2 .8s steps(1) infinite}
-.lpv .lg{left:40cqw;top:36cqw;width:21cqw;height:20cqw;background:#fed74b;border:1.1cqw solid #111;border-radius:4.5cqw;box-shadow:1.6cqw 1.6cqw 0 #111}
-.lpv .pl{left:50%;top:50%;width:40%;height:40%;border-radius:50%;background:#111;translate:-50% -50%}
-.lpv .pl::after{content:"";position:absolute;left:-30%;top:25%;width:160%;height:50%;border:.7cqw solid #111;border-radius:50%;rotate:-25deg}
-.lpv .ob{left:0;right:0;top:61cqw;text-align:center;font-size:17cqw;animation-delay:.25s}
-.lpv .pro{left:27cqw;top:86cqw;width:45cqw;font-size:8cqw;padding:1cqw;box-shadow:1.4cqw 1.4cqw 0 #111;animation-delay:.6s}
-.lpv .slide{inset:0;animation:lpslide .8s cubic-bezier(.2,1,.3,1) both}
-.lpv .scr{left:28cqw;top:28cqw;width:44cqw;height:31cqw;background:#fdf4e1;border:1.1cqw solid #111;border-radius:3cqw;box-shadow:1.6cqw 1.6cqw 0 #111}
-.lpv .deck{left:24cqw;top:59cqw;width:53cqw;height:4.6cqw;background:#fe6fa4;border:.9cqw solid #111;border-radius:99px;box-shadow:1.4cqw 1.4cqw 0 #111}
-.lpv .orb{left:14cqw;top:8cqw;width:14cqw;height:14cqw;border-radius:50%;background:#5b8cff;border:.7cqw solid #111}
-.lpv .pl.blue{left:50%;width:30cqw;height:14cqw;background:none;animation:lpfloat 1.2s ease-in-out infinite alternate}.lpv .pl.blue::after{left:10%;width:80%}
-.lpv .mini{left:11cqw;top:70cqw;width:12cqw;height:12cqw;border-radius:3cqw;background:#fdf4e1;animation-delay:.7s}
-.lpv .name{left:25cqw;top:72cqw;font-size:7.4cqw;font-weight:800;white-space:pre}
-.lpv .wave{left:25cqw;top:83cqw;width:72cqw;height:2.4cqw;background:radial-gradient(circle at 50% 100%,#0000 45%,#fe6fa4 47% 70%,#0000 72%) 0 0/7cqw 100%}
-.lpv .bd.lp-ghost{position:fixed;z-index:4;transform:none;aspect-ratio:auto;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .4s .5s;pointer-events:none}
-.lpv .lp-ghost *{animation:none!important}
-@keyframes lpshow{from{opacity:0}to{opacity:1}}
-@keyframes lppop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
-@keyframes lpspin{to{rotate:360deg}}
-@keyframes lpfloat{to{margin-top:3%}}
-@keyframes lpring{to{scale:1.1}}
-@keyframes lpbot{from{opacity:0;translate:0 20%;scale:.6}}
-@keyframes lpslide{from{opacity:0;translate:60% 0}}
-@keyframes lpblink{0%,92%,100%{scale:1}95%{scale:1 .1}}
-@keyframes lpblink2{50%{opacity:0}}
-
 /* polish */
 .lpv section.lp-scene{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);scroll-snap-stop:always}
-.lpv .lp-scene>.sc{grid-area:1/1;min-height:0;animation:lpfade .4s ease both;-webkit-mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000);mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000)}
-.lpv .bd{width:min(94cqw,calc(92cqh * 100 / var(--h,143)),760px);aspect-ratio:100/var(--h,143)}
-.lpv .bd>.art{inset:0}
-.lpv .pop{animation:lppop .8s cubic-bezier(.22,1.2,.36,1) both}
-.lpv .slide{animation:lpslide 1s cubic-bezier(.22,1,.36,1) both}
-.lpv .bot{animation:lpbot 1s cubic-bezier(.22,1.15,.36,1) both}
-.lpv .dot{animation:lpbob 1.8s ease-in-out infinite alternate}
 .lpv header.lp-bar,.lpv .lp-dock{transition:background-color .55s ease}
 .lpv{transition:background-color .55s ease}
 .lpv .lp-term{transition:top .7s cubic-bezier(.22,1,.36,1),opacity .45s ease .35s,transform .7s cubic-bezier(.22,1,.36,1) .3s,visibility .45s .35s}
 .lpv .bd.lp-ghost{transition:transform .85s cubic-bezier(.65,0,.35,1),opacity .3s ease .55s}
-.lpv .sc .deco{display:none}
-@container (min-aspect-ratio:1/1){
-.lpv .sc .deco{display:block;position:absolute;width:clamp(28px,5cqw,76px);aspect-ratio:1;border:3px solid #111;border-radius:50%;background:#fdf4e1;box-shadow:4px 4px 0 #111;animation:lpdrift 3.2s ease-in-out infinite alternate}
-.lpv .sc .k1{left:7cqw;top:14cqh}.lpv .sc .k2{left:17cqw;top:46cqh;width:clamp(18px,2.6cqw,38px);background:#5b8cff;animation-delay:-1s}.lpv .sc .k3{left:9cqw;top:72cqh;border-radius:14px;rotate:14deg;background:#fe6fa4;animation-delay:-2s}
-.lpv .sc .k4{right:8cqw;top:18cqh;border-radius:14px;rotate:-12deg;background:#fed74b;animation-delay:-.6s}.lpv .sc .k5{right:18cqw;top:54cqh;width:clamp(18px,2.6cqw,38px);background:#fe6fa4;animation-delay:-1.6s}.lpv .sc .k6{right:7cqw;top:74cqh;background:#6de6b6;animation-delay:-2.4s}
-.lpv .sc-robot .k3,.lpv .sc-robot .k5{background:#fdf4e1}}
-@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lpv .lp-scene+.lp-scene>.sc{animation:lpin linear both;animation-timeline:view();animation-range:entry 20% entry 100%}}}
-@keyframes lpin{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
-@keyframes lpfade{from{opacity:0}to{opacity:1}}
-@keyframes lpbob{from{translate:0 -4px}to{translate:0 6px}}
-@keyframes lpdrift{from{translate:0 -10px}to{translate:0 12px}}
-@media(prefers-reduced-motion:reduce){.lpv .sc *{animation-duration:.01s!important;animation-iteration-count:1!important}}
-/* tall phones: fill the space above and below the drawing */
-@container (max-aspect-ratio:3/4){
-.lpv .sc .k1,.lpv .sc .k3,.lpv .sc .k4,.lpv .sc .k6{display:block;position:absolute;width:30px;aspect-ratio:1;border:2.5px solid #111;border-radius:50%;background:#fdf4e1;box-shadow:3px 3px 0 #111;animation:lpdrift 3.2s ease-in-out infinite alternate}
-.lpv .sc .k1{left:12cqw;top:6cqh}.lpv .sc .k4{right:14cqw;top:8cqh;width:22px;border-radius:7px;rotate:-12deg;background:#fed74b;animation-delay:-1s}
-.lpv .sc .k3{left:20cqw;top:87cqh;width:22px;border-radius:7px;rotate:14deg;background:#fe6fa4;animation-delay:-2s}.lpv .sc .k6{right:11cqw;top:85cqh;background:#5b8cff;animation-delay:-.5s}}
-.lpv .wave{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 4Q5 0 10 4T20 4' fill='none' stroke='%23fe6fa4' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 50%/8cqw 100%}
-.lpv .lp-scene>.sc.out{animation:lpout .22s ease forwards!important}
-@keyframes lpout{from{opacity:1}to{opacity:0}}
+
+/* Intro animation. .ji-art is a 1080 x 760 drawing; every size inside is in cqw of it (px / 10.8). */
+.lpv .lp-scene>.sc{grid-area:1/1;position:relative;min-height:0;width:100%;height:100%;overflow:hidden;container-type:size;color:#11110f}
+.lpv .sc canvas{position:absolute;inset:0;width:100%;height:100%}
+.lpv .ji-art{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100cqw,calc(100cqh * 1080 / 760),720px);aspect-ratio:1080/760;container-type:inline-size}
+.lpv .ji-art div{box-sizing:border-box;position:absolute}
+.lpv .ji-term{left:6.48cqw;top:1.85cqw;width:85.93cqw;height:61.11cqw;background:#11110f;border:.56cqw solid #11110f;border-radius:3.15cqw;box-shadow:0 2.8cqw 5.6cqw rgba(0,30,12,.45);overflow:hidden}
+.lpv .ji-art .ji-bar{position:static;height:6.48cqw;display:flex;align-items:center;gap:1.48cqw;padding-left:2.78cqw;background:#6ee7b7;font:700 2.69cqw Poppins,sans-serif}
+.lpv .ji-bar i{width:2.22cqw;height:2.22cqw;border:.37cqw solid #11110f;border-radius:50%;background:#fdf4e1}
+.lpv .ji-bar b{margin-left:1.3cqw}
+.lpv .ji-ln{left:4.81cqw;white-space:pre;font:3.33cqw/4.63cqw "DejaVu Sans Mono",Menlo,Consolas,monospace;color:#fdf4e1}
+.lpv .ji-ln.ji-h{font-size:3.89cqw;font-weight:700;color:#fff}
+.lpv .ji-ln b{font-weight:400;color:#6ee7b7}
+.lpv .ji-ln em{display:inline-block;width:1.85cqw;height:3.7cqw;margin-left:.2cqw;vertical-align:-.65cqw;background:#6ee7b7}
+.lpv .ji-end{inset:0;text-align:center}
+.lpv .ji-end>div{left:0;right:0;white-space:nowrap}
+.lpv .ji-title{top:7.4cqw;font:15.74cqw/19.44cqw "Archivo Black",Poppins,sans-serif;text-shadow:1.3cqw 1.11cqw 0 #fdf4e1}
+.lpv .ji-as{top:28.24cqw;font:8.15cqw/11.11cqw "Noto Serif Bengali",serif;text-shadow:.46cqw .37cqw 0 #fdf4e1}
+.lpv .ji-tag{top:42.13cqw;font:700 4.26cqw/6.48cqw Poppins,sans-serif}
+.lpv .ji-art .ji-end>.ji-url{left:50%;right:auto;translate:-50% 0;top:53.8cqw;padding:0 5cqw;border:.56cqw solid #11110f;border-radius:99px;background:#fdf4e1;box-shadow:1.11cqw 1.11cqw 0 #11110f;font:700 4.26cqw/9.4cqw Poppins,sans-serif}
+/* full width from the first paint (before the app adds body.lpmode), and a logo that shows on the green bar */
+body:has(.lpv) #app{max-width:none;padding:0}
+.lpv .lp-bar .logo svg{fill:#11110f}
+.lpv .sc canvas{-webkit-mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000);mask-image:linear-gradient(#0000,#000 40px,#000 calc(100% - 40px),#0000)}

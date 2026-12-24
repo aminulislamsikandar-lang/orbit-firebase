@@ -1,65 +1,82 @@
-// Landing scenes are plain HTML/CSS animations (no video files). Only the visible scene runs.
+// Landing page: the intro animation (canvas + HTML, no video file; it rests while off screen) and the search box.
 (function(){
-  var seen, io, done = false, pages, clock = 0, timer;
+  var seen, io, done = false, pages;
   function el(tag, props, kids){
     var n = Object.assign(document.createElement(tag), props || {});
     (kids || []).forEach(function(k){ n.append(k); });
     return n;
   }
   function d(c, kids, text){ var n = el('div', { className: c }, kids); if (text) n.textContent = text; return n; }
-  function typed(text, delay, gap){
-    return text.split('').map(function(ch, i){ var s = el('span', { textContent: ch }); s.style.animationDelay = (delay + i * gap) + 's'; return s; });
+  // The intro: a study terminal types what Jonaki does, then the name card. 11 seconds, loops. No video file.
+  var DUR = 11, END_FRAME = 10.5;
+  // [mark, text, typing starts, typing ends, top inside the artboard (px of a 1080 wide drawing)]
+  var LINES = [['\u25cf ', 'Welcome to Jonaki AI', .85, 2.3, 156], ['$ ', 'jonaki open class-10', 3, 3.9, 227], ['\u2713 ', 'Notes, PYQs, ready answers', 4.2, 5.3, 294], ['\u2713 ', 'AI doubts in Assamese & English', 5.45, 6.7, 360], ['\u2713 ', 'ADRE \u00b7 SSC \u00b7 exam updates', 6.8, 7.8, 426]];
+  // background stars: x and y as a share of the screen, size as a share of its shorter side, start angle, turn speed, way out on the name card
+  var STARS = [[.06, .14, .42, .15, .07, -1], [.95, .12, .26, .4, -.11, -1], [.05, .9, .28, .05, -.09, 1], [.9, .97, .5, .3, .06, 1]];
+  var frame, clock = 0, last = 0;
+  function c01(x){ return Math.max(0, Math.min(1, x)); }
+  function still(){ return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function build(box){
+    var lines = LINES.map(function(l, i){ var n = d('ji-ln' + (i ? '' : ' ji-h'), [el('b'), el('span'), el('em')]); n.style.top = (l[4] / 10.8) + 'cqw'; return n; });
+    var win = d('ji-term', [d('ji-bar', [el('i'), el('i'), el('i'), el('b', { textContent: 'jonaki: study' })])].concat(lines));
+    var as = d('ji-as', null, '\u099c\u09cb\u09a8\u09be\u0995\u09c0'); as.lang = 'as';
+    var end = d('ji-end', [d('ji-title', null, 'Jonaki AI'), as, d('ji-tag', null, 'A little light for every exam.'), d('ji-url', null, 'jonakiai.in')]);
+    var canvas = el('canvas'), sc = d('sc', [canvas, d('ji-art', [win, end])]);
+    sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'Jonaki AI: a little light for every exam');
+    box.replaceChildren(sc);
+    box.ji = { canvas: canvas, win: win, end: end, lines: lines };
   }
-  var SCENES = {
-    window: ['#6de6b6', function(){ return [d('win', [
-      d('wh', [el('i'), el('i'), el('i'), el('b', { textContent: 'jonakiai.in' })]),
-      d('pill pk welcome pop', null, 'Welcome to Jonaki AI'),
-      d('big t1', typed('JONAKI', .5, .12)), d('big t2', typed('AI', 1.3, .12)),
-      d('start pop', null, 'START ▶')])]; }],
-    title: ['#fed74b', function(){ return [d('big ttl pop', null, 'JONAKI'), d('pill dk tut pop', null, 'AI'), d('star s1'), d('spark'), d('dot blue')]; }],
-    robot: ['#fe6fa4', function(){ return [d('ring r1'), d('ring r2'), d('ring r3'), d('star s2'), d('star s3'), d('dot yl'),
-      d('bot', [d('neck'), d('ear e1'), d('ear e2'), d('head', [d('face', [el('i'), el('i'), el('b')])]), d('cap'), d('capb'), d('tas'), d('arm a1'), d('arm a2'), d('body'), d('base')]),
-      d('prompt pop', [el('b', { textContent: '> ' })].concat(typed('orbit', 1, .15), [el('em')]))]; }],
-    orbit: ['#fdf4e1', function(){ return [d('lg pop', [d('pl')]), d('big ob pop', null, 'ORBIT'), d('pill pk pro pop', null, 'PRO MAX')]; }],
-    laptop: ['#fed74b', function(){ return [d('lap slide', [d('scr', [d('orb'), d('pl blue')]), d('deck')]), d('lg mini pop', [d('pl')]), d('name', typed('Jonaki AI', 1.1, .08)), d('wave')]; }]
-  };
-  // Hero scene start times in seconds
-  var HERO = [['window', 0], ['title', 2.8], ['robot', 3.55], ['orbit', 5.75], ['laptop', 8.3]], LOOP = 2.8, END = 12.8;
-  // Top and bottom of each drawing inside the 720x1030 artboard (in cqw)
-  var CROP = { window: [2, 96], title: [2, 111], robot: [0, 104], orbit: [32, 100], laptop: [24, 89] };
-  function show(box, name){
-    if (box.dataset.s === name) return;
-    box.dataset.s = name;
-    var c = CROP[name], art = d('art', SCENES[name][1]()), bd = d('bd', [art]);
-    bd.style.setProperty('--h', c[1] - c[0]); art.style.translate = '0 ' + (-c[0]) + 'cqw';
-    var sc = d('sc sc-' + name, [1,2,3,4,5,6].map(function(n){ return d('deco k' + n); }).concat(bd));
-    sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'Jonaki AI');
-    // old scene fades out first, then the new one fades in, so two drawings never sit on top of each other
-    var old = [].slice.call(box.children);
-    old.forEach(function(o){ o.classList.add('out'); });
-    if (old.length) sc.style.animationDelay = (box.dataset.wait || .22) + 's';
-    delete box.dataset.wait;
-    box.append(sc);
-    setTimeout(function(){ old.forEach(function(o){ o.remove(); }); }, 260);
+  function stars(c, t){
+    var w = c.clientWidth, h = c.clientHeight, ratio = Math.min(window.devicePixelRatio || 1, 2);
+    var ctx = w && h && c.getContext('2d'); if (!ctx) return;
+    if (c.width !== Math.round(w * ratio) || c.height !== Math.round(h * ratio)) { c.width = Math.round(w * ratio); c.height = Math.round(h * ratio); }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#070605';
+    var k = c01((t - 8) / .9), size = Math.min(w, h);
+    STARS.forEach(function(st){
+      var r = st[2] * size * (1 - .28 * k);
+      ctx.save(); ctx.translate(st[0] * w, st[1] * h + st[5] * k * h * .08); ctx.rotate(st[3] + t * st[4]);
+      for (var i = 0; i < 11; i++) {
+        var len = r * (i % 3 ? (i % 2 ? .86 : .94) : 1), wd = r * (i % 2 ? .12 : .16);
+        ctx.save(); ctx.rotate(i * Math.PI * 2 / 11);
+        ctx.beginPath(); ctx.moveTo(r * .09, -wd * .24); ctx.lineTo(len, -wd / 2); ctx.lineTo(len, wd / 2); ctx.lineTo(r * .09, wd * .24); ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    });
   }
-  function tint(box, c){ var p = box.closest('.lpv'); if (p) p.style.setProperty('--sc', c); }
-  function hero(box){
-    var i = HERO.length - 1; while (clock < HERO[i][1]) i--;
-    show(box, HERO[i][0]); if (box.dataset.on) tint(box, SCENES[HERO[i][0]][0]);
+  function render(box, t){
+    var p = box.ji; if (!p) return;
+    stars(p.canvas, t);
+    var inn = still() ? 1 : c01(t / .6), out = c01((t - 7.95) / .65);
+    p.win.style.opacity = inn * (1 - out);
+    p.win.style.transform = 'translateY(' + ((1 - inn) * 4 - out * 6) + '%) scale(' + (.96 + .04 * inn) + ')';
+    var active = 0; LINES.forEach(function(l, i){ if (t >= l[2]) active = i; });
+    LINES.forEach(function(l, i){
+      var kids = p.lines[i].children, on = t >= l[2];
+      kids[0].textContent = on ? l[0] : '';
+      kids[1].textContent = on ? l[1].slice(0, Math.floor(c01((t - l[2]) / (l[3] - l[2])) * l[1].length)) : '';
+      kids[2].style.display = i === active ? '' : 'none';
+    });
+    var e = c01((t - 8.3) / .7);
+    p.end.style.opacity = e; p.end.style.visibility = e ? 'visible' : 'hidden'; p.end.style.transform = 'translateY(' + ((1 - e) * 5) + '%)';
+    p.end.lastChild.style.opacity = c01((t - 9.6) / .45);
   }
   function run(box){
-    clearInterval(timer);
-    var last = Date.now();
-    timer = setInterval(function(){
-      if (!box.isConnected) return clearInterval(timer);
-      var now = Date.now(), dt = (now - last) / 1000; last = now;
-      if (!box.dataset.on || document.hidden) return;
-      if (box.dataset.hold) return;
-      clock += dt;
-      if (clock >= END) clock = LOOP;
-      if (!done && clock >= 2.6) { box.dataset.hold = 1; setTimeout(function(){ if (!done && box.isConnected) morph(box); else delete box.dataset.hold; }, 1000); return; }
-      hero(box);
-    }, 100);
+    cancelAnimationFrame(frame); clock = 0; last = 0;
+    var shown = 0;
+    function step(now){
+      if (!box.isConnected) return;
+      var dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+      if (box.dataset.on && !document.hidden) {
+        if (still()) render(box, END_FRAME);
+        else { clock = (clock + dt) % DUR; render(box, clock); }
+        shown += dt;
+        if (!done && shown >= 3.6) { done = true; place(); }   // the search box comes in while the terminal is typing
+      }
+      frame = requestAnimationFrame(step);
+    }
+    render(box, still() ? END_FRAME : 0);
+    frame = requestAnimationFrame(step);
   }
   function term(root){
     var t = document.createElement('div'); t.className = 'lp-term';
@@ -99,45 +116,20 @@
     t.classList.toggle('dock', done); t.classList.toggle('on', done);
     t.parentNode.classList.toggle('done', done);
   }
-  // The orbit.app window of the first scene shrinks into the search box
-  function morph(box){
-    var root = box.closest('.lpv'), win = box.querySelector('.win');
-    done = true; place();
-    if (!win) { delete box.dataset.hold; return; }
-    var r = win.getBoundingClientRect(), a = win.closest('.bd').getBoundingClientRect();
-    var t = root.querySelector('.lp-term'), w = t.offsetWidth, h = t.offsetHeight;
-    var top = parseFloat(getComputedStyle(root.querySelector('.lp-bar')).height) + 2;
-    var k = Math.min(w / r.width, h / r.height), art = d('art', [win.cloneNode(true)]), ghost = d('bd lp-ghost', [art]);
-    art.style.translate = win.parentNode.style.translate;
-    ghost.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;transform-origin:' + (r.left - a.left) + 'px ' + (r.top - a.top) + 'px';
-    root.appendChild(ghost); win.style.visibility = 'hidden';
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      ghost.style.transform = 'translate(' + (innerWidth / 2 - r.left - r.width * k / 2) + 'px,' + (top + h / 2 - r.top - r.height * k / 2) + 'px) scale(' + k + ')';
-      ghost.style.opacity = 0;
-    }); });
-    // next scene fades in while the window is still flying, so there is no empty moment
-    clock = LOOP; delete box.dataset.hold; box.dataset.wait = .6; hero(box);
-    setTimeout(function(){ ghost.remove(); }, 1000);
-  }
   addEventListener('scroll', place, { passive: true });
   function attach(){
     var root = document.querySelector('.lpv'); if (root === seen) return;
-    seen = root; if (io) io.disconnect(); clearInterval(timer); if (!root) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done = true;
-    io = new IntersectionObserver(function(list){ list.forEach(function(e){
-      var box = e.target, n = box.dataset.v;
-      if (e.intersectionRatio > .55) {
-        box.dataset.on = 1;
-        if (n === 'hero') hero(box);
-        else { if (SCENES[n]) { delete box.dataset.s; show(box, n); } tint(box, box.dataset.c); }
-      } else { delete box.dataset.on; }
-    }); }, { threshold: [0, .56] });
-    root.querySelectorAll('.lp-scene').forEach(function(box){
-      var n = box.dataset.v; delete box.dataset.on; delete box.dataset.s; delete box.dataset.hold;
-      // old orbit drawings removed: theme.js draws the hero now
-      done = true;
-    });
-    term(root); place();
+    seen = root; if (io) io.disconnect(); cancelAnimationFrame(frame); if (!root) return;
+    var box = root.querySelector('.lp-scene[data-v=hero]');
+    if (still()) done = true;
+    if (box) {
+      build(box); box.dataset.on = 1; run(box);
+      io = new IntersectionObserver(function(list){ list.forEach(function(e){
+        if (e.intersectionRatio > .2) box.dataset.on = 1; else delete box.dataset.on;
+      }); }, { threshold: [0, .21] });
+      io.observe(box);
+    }
+    term(root);
   }
   new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
   attach();
