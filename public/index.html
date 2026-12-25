@@ -1614,7 +1614,7 @@ else if(VIEW==='mentor')body=window.SANDESH?SANDESH.viewHTML()+(window.PARENTLIN
   else if(VIEW==='pass')body=window.PASSMARK?PASSMARK.viewHTML(COURSE&&COURSE.med):'';
  else if(VIEW==='mock'||VIEW==='daily')body=window.EXAM?EXAM.viewHTML(VIEW):'';
  else if(VIEW==='plan'||VIEW==='planover')body=window.PLAN?PLAN.viewHTML(VIEW):'';
- else if(VIEW==='book')body=hasBook()?'<p style="margin:10px 0"><a href="/adre-book.html" target="_blank" rel="noopener">Open the ADRE guide book full screen</a></p><iframe src="/adre-book.html" title="ADRE guide book" style="width:100%;height:calc(100dvh - 190px);min-height:520px;border:0;border-radius:16px;background:#0e1712"></iframe>':'<div class="card"><h3>Book</h3><p>The guide book is part of the ADRE course. Choose the ADRE course to read it.</p></div>';
+ else if(VIEW==='book')body=hasBook()?'<p style="margin:10px 0"><a href="/adre-book.html" target="_blank" rel="noopener">Open the ADRE guide book full screen</a></p><iframe src="/adre-book.html" title="ADRE guide book" style="width:100%;height:calc(100dvh - 130px);min-height:560px;border:0;border-radius:16px;background:#0e1712"></iframe>':'<div class="card"><h3>Book</h3><p>The guide book is part of the ADRE course. Choose the ADRE course to read it.</p></div>';
  else if(VIEW==='esperto')body='<iframe src="/esperto.html" title="Esperto live tutor" allow="microphone" style="width:100%;height:calc(100dvh - 150px);min-height:520px;border:0;border-radius:16px"></iframe>';
  else if(VIEW==='bolo')body=window.BOLO?BOLO.viewHTML():'';
  else if(VIEW==='read'||VIEW==='talk')body=window.VOICE?VOICE.viewHTML(VIEW):'';

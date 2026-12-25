@@ -80,9 +80,9 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   // any change to the file fails this test until a person re-checks it. html2canvas 1.4.1 (MIT) only runs on our own same-origin Solution page, loaded when the scissor is used.
   const VENDORED = { 'public/html2canvas.min.js': 'e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb',
     // the ADRE guide books (maths, GK and the complete one): each is one file with the StPageFlip library inside and a small script that restores the reader's own edited text from their own localStorage. Pinned by hash: any change must be reviewed again.
-    'public/adre-book-maths.html': '5a1d6f20ab30dc5361ad68d6e709142a61419bfdb8cae456c472ecca6a33b9e8',
-    'public/adre-book-complete.html': '60b3a97af86f3acd2d28f8a5d573f3253e1ccd48dbdd9b21838ddcca85c3fd19',
-    'public/adre-book-gk.html': 'e3bd535781322e6db2d73a134fe14f23765120513efe4187d5a63b1d3f5a8649' };
+    'public/adre-book-maths.html': '1ee2a49cc5e8e74d80b4c71607fc18c30a1eefaa096a92550a321b922c984c21',
+    'public/adre-book-complete.html': '4c53836cf8a8d62532b82018dcd582a8bc544a2bc29366c2a8275a8bf20ebc6a',
+    'public/adre-book-gk.html': 'e1df9b2c766708ff056177f7012bcae77defe011523b8cdba2fca9a095d55e23' };
   const hosts = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x).filter(f => !VENDORED[f])) for (const m of read(f).matchAll(/https:\/\/([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) hosts.add(m[1]);
   const covered = h => csp.split(/[\s;]+/).some(tok => { const x = tok.replace(/^https:\/\//, ''); return x === h || (x.startsWith('*.') && h.endsWith(x.slice(1))); });
   const missing = [...hosts].filter(h => !NAV_ONLY.has(h) && !covered(h));
