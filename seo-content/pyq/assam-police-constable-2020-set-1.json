@@ -1,0 +1,587 @@
+{
+ "id": "assam-police-constable-2020-set-1",
+ "kind": "solved-unverified",
+ "exam": "Assam Police Constable (SLPRB Assam)",
+ "year": 2020,
+ "title": "Assam Police Constable 2020 Paper I, Set 1 (9.30 AM shift)",
+ "duration": "1.5 hours",
+ "marking": "50 questions of 2 marks each, 1 mark negative for each wrong answer",
+ "publicUrl": "/assam-police-constable-2020-set-1-pyq/",
+ "examSlug": "assam-police-constable",
+ "source": {
+  "name": "SLPRB Assam question booklet, Series A (Series B, C and D carry the same questions in a different order)",
+  "officialKey": false,
+  "officialVerified": false,
+  "note": "The question paper is the official one issued by SLPRB Assam. No official answer key was available, so the answers were worked out by Jonaki AI and have not been checked against an official key. Questions with a review note have an answer that could not be confirmed. Questions that need a figure or a table are left out."
+ },
+ "questions": [
+  {
+   "no": 1,
+   "id": "cps1-001",
+   "type": "mcq",
+   "q": "Ramesh walks 10 km in front and 10 km to the right. Then every time turning left he walks 5 km, 15 km and 15 km respectively. How far is he now from the starting point ?",
+   "o": [
+    "2 km",
+    "5 km",
+    "25 km",
+    "40 km"
+   ],
+   "a": 1
+  },
+  {
+   "no": 2,
+   "id": "cps1-002",
+   "type": "mcq",
+   "q": "If D, E and F are three mid points of the sides of BC, CA and AB of triangle ABC. The area of DEF is 4 cm², then the area of ABC will be :",
+   "o": [
+    "8 cm²",
+    "12 cm²",
+    "16 cm²",
+    "24 cm²"
+   ],
+   "a": 2
+  },
+  {
+   "no": 3,
+   "id": "cps1-003",
+   "type": "mcq",
+   "q": "If the circumference of a circle is reduced by 50%, then the area of the circle will reduce by –",
+   "o": [
+    "25%",
+    "50%",
+    "65%",
+    "75 %"
+   ],
+   "a": 3
+  },
+  {
+   "no": 4,
+   "id": "cps1-004",
+   "type": "mcq",
+   "q": "On a sum of money if the difference between simple interest and compound interest, both at 10% , is ₹ 10 in two years. What is the principal amount ?",
+   "o": [
+    "₹ 100",
+    "₹ 500",
+    "₹ 1,000",
+    "₹ 10"
+   ],
+   "a": 2
+  },
+  {
+   "no": 5,
+   "id": "cps1-005",
+   "type": "mcq",
+   "q": "A train leaves Jorhat at 5 AM and reaches Ghy at 11 AM. Another train leaves Ghy at 5.30 AM and reaches Jorhat at 11.30 AM. What time the two trains cross each other ?",
+   "o": [
+    "8 AM",
+    "8.15 AM",
+    "8.30 AM",
+    "None of these"
+   ],
+   "a": 1
+  },
+  {
+   "no": 6,
+   "id": "cps1-006",
+   "type": "mcq",
+   "q": "A can do a piece of work in 12 days and B can do it in 24 days. They started the work together. Calculate the number of days to complete the work ?",
+   "o": [
+    "8 days",
+    "6 days",
+    "12 days",
+    "7 days"
+   ],
+   "a": 0
+  },
+  {
+   "no": 7,
+   "id": "cps1-007",
+   "type": "mcq",
+   "q": "If ₹ 2,600 is divided among the persons A, B and C in the ratio 1/2 : 1/3 : 1/4 respectively. How much B gets ?",
+   "o": [
+    "₹ 700",
+    "₹ 800",
+    "₹ 833",
+    "₹ 767"
+   ],
+   "a": 1
+  },
+  {
+   "no": 8,
+   "id": "cps1-008",
+   "type": "mcq",
+   "q": "Average 2 monthly pay of five brothers is ₹ 600 and if two brothers got a pay raise of ₹ 100, then the new average pay will be :",
+   "o": [
+    "₹ 620",
+    "₹ 640",
+    "₹ 660",
+    "₹ 700"
+   ],
+   "a": 1
+  },
+  {
+   "no": 9,
+   "id": "cps1-009",
+   "type": "mcq",
+   "q": "G-20 Summit 2019 was held in",
+   "o": [
+    "Seol",
+    "Osaka",
+    "Tokyo",
+    "Shanghai"
+   ],
+   "a": 1
+  },
+  {
+   "no": 10,
+   "id": "cps1-010",
+   "type": "mcq",
+   "q": "Who is the Director of Intelligence Bureau ?",
+   "o": [
+    "Samant Goel",
+    "K.P. Jain",
+    "Arvinda Kumar",
+    "R.K. Mishra"
+   ],
+   "a": 2
+  },
+  {
+   "no": 11,
+   "id": "cps1-011",
+   "type": "mcq",
+   "q": "Sri Rameshwar Teli is",
+   "o": [
+    "Cabinet Minister of Food Processing.",
+    "Minister of State in Labour Ministry.",
+    "Minister of State in Food Processing Ministry.",
+    "Minister of State for Tribal Affairs."
+   ],
+   "a": 2
+  },
+  {
+   "no": 12,
+   "id": "cps1-012",
+   "type": "mcq",
+   "q": "Who has been awarded Padam Shri award in 2019 ?",
+   "o": [
+    "Sri Arup Kumar Dutta",
+    "Sri Prafulla Barua",
+    "Sri Dhirendra Nath Bezbarua",
+    "Sri Uddhab Bharali"
+   ],
+   "a": 3
+  },
+  {
+   "no": 13,
+   "id": "cps1-013",
+   "type": "mcq",
+   "q": "Riyan Parag is a",
+   "o": [
+    "Football Player",
+    "Cricket Player",
+    "Boxer",
+    "Badminton player"
+   ],
+   "a": 1
+  },
+  {
+   "no": 14,
+   "id": "cps1-014",
+   "type": "mcq",
+   "q": "“Village Rockstars” was directed by –",
+   "o": [
+    "Jahnu Barua",
+    "Manju Bora",
+    "Rima Das",
+    "Zubin Garg"
+   ],
+   "a": 2
+  },
+  {
+   "no": 15,
+   "id": "cps1-015",
+   "type": "mcq",
+   "q": "Who is not a member of BIMSTEC ?",
+   "o": [
+    "Nepal",
+    "Sri Lanka",
+    "Bangladesh",
+    "Kyrgyzstan"
+   ],
+   "a": 3
+  },
+  {
+   "no": 16,
+   "id": "cps1-016",
+   "type": "mcq",
+   "q": "Council of States was renamed as –",
+   "o": [
+    "Lok Sabha",
+    "Sansad",
+    "Rajya Sabha",
+    "Vidhan Sabha"
+   ],
+   "a": 2
+  },
+  {
+   "no": 17,
+   "id": "cps1-017",
+   "type": "mcq",
+   "q": "Who cannot vote in the Election of the President of India ?",
+   "o": [
+    "Elected Member of Lok Sabha.",
+    "Elected Member of Rajya Sabha.",
+    "Elected Member of Legislative Council.",
+    "Elected member of Legislative Assembly."
+   ],
+   "a": 2
+  },
+  {
+   "no": 18,
+   "id": "cps1-018",
+   "type": "mcq",
+   "q": "The term “monopoly” is associated with",
+   "o": [
+    "Capitalism",
+    "Socialism",
+    "Communism",
+    "Mixed Economy"
+   ],
+   "a": 0,
+   "review": "Capitalism is the usual answer but the option wording could favour another reading."
+  },
+  {
+   "no": 19,
+   "id": "cps1-019",
+   "type": "mcq",
+   "q": "Which is not a Union Territory ?",
+   "o": [
+    "Chandigarh",
+    "Puducherry",
+    "Laddakh",
+    "Daman and Diu"
+   ],
+   "a": 3,
+   "review": "Daman and Diu was merged with Dadra and Nagar Haveli in January 2020, so the answer depends on the date of the exam."
+  },
+  {
+   "no": 20,
+   "id": "cps1-020",
+   "type": "mcq",
+   "q": "Who is the Chairman of Rajya Sabha ?",
+   "o": [
+    "Speaker",
+    "Chief Justice of India",
+    "Vice-President of India",
+    "Seniormost Member of Rajya Sabha"
+   ],
+   "a": 2
+  },
+  {
+   "no": 21,
+   "id": "cps1-021",
+   "type": "mcq",
+   "q": "Holes in “Ozone Layer'' are caused by",
+   "o": [
+    "CO2",
+    "SO2",
+    "CO",
+    "CFC"
+   ],
+   "a": 3
+  },
+  {
+   "no": 22,
+   "id": "cps1-022",
+   "type": "mcq",
+   "q": "Which District of Assam has no International Boundary ?",
+   "o": [
+    "Dhubri",
+    "Karimganj",
+    "Tinsukia",
+    "Kamrup (Rural)"
+   ],
+   "a": 3,
+   "review": "Both Tinsukia and Kamrup (Rural) have no international boundary on today's map; check the official key."
+  },
+  {
+   "no": 23,
+   "id": "cps1-023",
+   "type": "mcq",
+   "q": "Coin system was introduced by",
+   "o": [
+    "Pratap Singha",
+    "Sukhampha (Khora Raja)",
+    "Suklenmung (Gorhgaiya Raja)",
+    "None of these"
+   ],
+   "a": 0,
+   "review": "The Ahom king who first issued coins is not confirmed."
+  },
+  {
+   "no": 24,
+   "id": "cps1-024",
+   "type": "mcq",
+   "q": "Who wrote “Namghosa” ?",
+   "o": [
+    "Sri Madhav Dev",
+    "Srimanta Sankardev",
+    "Sri Madhav Kandali",
+    "Jyoti prasad Agarwala"
+   ],
+   "a": 0
+  },
+  {
+   "no": 25,
+   "id": "cps1-025",
+   "type": "mcq",
+   "q": "Who wrote ‘Karengar Ligiri' ?",
+   "o": [
+    "Phani Sarma",
+    "Bishnu Prasad Rabha",
+    "Jyoti Prasad Agarwala",
+    "Parbati Prasad Barua"
+   ],
+   "a": 2
+  },
+  {
+   "no": 26,
+   "id": "cps1-026",
+   "type": "mcq",
+   "q": "Whom Bhaskar Barman sent as ambassador to Harshavardhan ?",
+   "o": [
+    "Vayu",
+    "Varuna",
+    "Meghadut",
+    "Hang Savega"
+   ],
+   "a": 3
+  },
+  {
+   "no": 27,
+   "id": "cps1-027",
+   "type": "mcq",
+   "q": "Where was Madhavdev born ?",
+   "o": [
+    "Borduwa",
+    "Koch Bihar",
+    "Leteku Pukhuri",
+    "Garmur"
+   ],
+   "a": 2
+  },
+  {
+   "no": 28,
+   "id": "cps1-028",
+   "type": "mcq",
+   "q": "Which Assamese film was released in 1935 ?",
+   "o": [
+    "Joymati",
+    "Paarghat",
+    "Monomati",
+    "Indramalati"
+   ],
+   "a": 0
+  },
+  {
+   "no": 29,
+   "id": "cps1-029",
+   "type": "mcq",
+   "q": "If a large number of people are enclosed in a room, then",
+   "o": [
+    "Oxygen and Carbon dioxide will increase.",
+    "Only Oxygen will increase.",
+    "Only Carbon dioxide will increase.",
+    "Both Oxygen and Carbon dioxide will decrease."
+   ],
+   "a": 2
+  },
+  {
+   "no": 30,
+   "id": "cps1-030",
+   "type": "mcq",
+   "q": "Your doctor gave you 7 Capsules to be taken one at 2 hours interval. How long the Capsules last ?",
+   "o": [
+    "14 hours",
+    "13 hours",
+    "12 hours",
+    "None of these"
+   ],
+   "a": 2
+  },
+  {
+   "no": 31,
+   "id": "cps1-031",
+   "type": "mcq",
+   "q": "Bagarumba is a dance of",
+   "o": [
+    "Karbis",
+    "Tiwas",
+    "Bodos",
+    "Rabhas"
+   ],
+   "a": 2
+  },
+  {
+   "no": 32,
+   "id": "cps1-032",
+   "type": "mcq",
+   "q": "To insert three columns between column D and E, you will",
+   "o": [
+    "Select Column D",
+    "Select Column E",
+    "Select Column E, F and G",
+    "Select Column D, E and F"
+   ],
+   "a": 2
+  },
+  {
+   "no": 33,
+   "id": "cps1-033",
+   "type": "mcq",
+   "q": "From which menu you can insert Header and Footer ?",
+   "o": [
+    "Insert Menu",
+    "View Menu",
+    "Format Menu",
+    "Tools Menu"
+   ],
+   "a": 0
+  },
+  {
+   "no": 34,
+   "id": "cps1-034",
+   "type": "mcq",
+   "q": "A combination of Row and Column is called",
+   "o": [
+    "Line",
+    "Column",
+    "Row",
+    "Cell"
+   ],
+   "a": 3
+  },
+  {
+   "no": 35,
+   "id": "cps1-035",
+   "type": "mcq",
+   "q": "Choose the Word most similar in meaning. FIASCO",
+   "o": [
+    "Festival",
+    "Happening",
+    "Ceremony",
+    "Disaster"
+   ],
+   "a": 3
+  },
+  {
+   "no": 36,
+   "id": "cps1-036",
+   "type": "mcq",
+   "q": "Choose the Word nearly opposite in meaning. PRUDENT",
+   "o": [
+    "Simple",
+    "Rapid",
+    "Verbose",
+    "Foolish"
+   ],
+   "a": 3
+  },
+  {
+   "no": 40,
+   "id": "cps1-040",
+   "type": "mcq",
+   "q": "Sonitpur : Tezpur :: Darrang : ?",
+   "o": [
+    "Udalguri",
+    "Mangaldoi",
+    "Sipajhar",
+    "Majbat"
+   ],
+   "a": 1,
+   "ctx": "On the basis of the relationship between the first two words, decipher the relationship of the third word with the options given."
+  },
+  {
+   "no": 41,
+   "id": "cps1-041",
+   "type": "mcq",
+   "q": "Satyajit Ray : Film :: Picasso : ?",
+   "o": [
+    "Painting",
+    "Drama",
+    "Poetry",
+    "Literature"
+   ],
+   "a": 0,
+   "ctx": "On the basis of the relationship between the first two words, decipher the relationship of the third word with the options given."
+  },
+  {
+   "no": 42,
+   "id": "cps1-042",
+   "type": "mcq",
+   "q": "Bantus, Khasis, Maoris",
+   "o": [
+    "Tribal groups",
+    "Herdsman",
+    "Pasturelands",
+    "Mountaineers"
+   ],
+   "a": 0,
+   "ctx": "Three words are given in each question which have something in common among themselves. Choose the most appropriate description about these three words."
+  },
+  {
+   "no": 43,
+   "id": "cps1-043",
+   "type": "mcq",
+   "q": "Coal, Iron, Mica",
+   "o": [
+    "Gold",
+    "Rock",
+    "Earth",
+    "Minerals"
+   ],
+   "a": 3,
+   "ctx": "Three words are given in each question which have something in common among themselves. Choose the most appropriate description about these three words."
+  },
+  {
+   "no": 44,
+   "id": "cps1-044",
+   "type": "mcq",
+   "q": "Select the word which is least like the other words in the group.",
+   "o": [
+    "Carrot",
+    "Potato",
+    "Tomato",
+    "Ginger"
+   ],
+   "a": 2
+  },
+  {
+   "no": 45,
+   "id": "cps1-045",
+   "type": "mcq",
+   "q": "Select the word which is least like the other words in the group.",
+   "o": [
+    "Humble",
+    "Civil",
+    "Rude",
+    "Polite"
+   ],
+   "a": 2
+  },
+  {
+   "no": 46,
+   "id": "cps1-046",
+   "type": "mcq",
+   "q": "In a certain code STABILISE is written as UVCDKNKUG. How would CRICKET be written in the same code ?",
+   "o": [
+    "DSJDLFS",
+    "ETKEMGV",
+    "KTMEVGV",
+    "EKTMEGV"
+   ],
+   "a": 1
+  }
+ ],
+ "totalQuestionsListed": 43
+}

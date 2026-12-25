@@ -1,0 +1,288 @@
+{
+ "id": "assam-tgt-2019-pure-science-physics-part",
+ "kind": "solved-unverified",
+ "exam": "Assam TGT (STGT) Pure Science",
+ "year": 2019,
+ "title": "Assam STGT Pure Science 2019, Physics (Q1 to Q20, partial)",
+ "duration": "2 hours 30 minutes",
+ "marking": "150 questions of 1 mark, no negative marking",
+ "examSlug": null,
+ "source": {
+  "name": "Question booklet MN/GE19-III, text of Q1 to Q20 only (the rest of the booklet was not available)",
+  "officialKey": false,
+  "officialVerified": false,
+  "note": "Only the first 20 questions of Group A (Physics) were available, and question 15 needs a figure so it is left out. No official key was available; the answers were worked out by Jonaki AI and are not verified. Not shown to students."
+ },
+ "questions": [
+  {
+   "no": 1,
+   "id": "tgt19-001",
+   "type": "mcq",
+   "q": "A car moves with a speed of 60 km/h from point A to point B and then with the speed of 40 km/h from point B to C. Further it moves to a point D with a speed equal to its average speed between A and C. Points A, B, C and D are collinear and equidistant. The average speed of the car between A and D is",
+   "o": [
+    "30 km/h",
+    "50 km/h",
+    "48 km/h",
+    "60 km/h"
+   ],
+   "a": 2,
+   "topic": "Physics"
+  },
+  {
+   "no": 2,
+   "id": "tgt19-002",
+   "type": "mcq",
+   "q": "Which of the following types of electromagnetic radiation travels at the greatest speed in vacuum?",
+   "o": [
+    "Radio waves",
+    "Visible light",
+    "X-rays",
+    "All of these travel at the same speed"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 3,
+   "id": "tgt19-003",
+   "type": "mcq",
+   "q": "A person moves 30 m north, then 30 m east, then 30√2 m south-west. His displacement from the original position is",
+   "o": [
+    "zero",
+    "28 m towards south",
+    "10 m towards west",
+    "15 m towards east"
+   ],
+   "a": 0,
+   "topic": "Physics"
+  },
+  {
+   "no": 4,
+   "id": "tgt19-004",
+   "type": "mcq",
+   "q": "The time period of simple pendulum inside a stationary lift is T. The lift accelerates upwards with an acceleration of g/3. The time period of pendulum will be",
+   "o": [
+    "√2 T",
+    "T/√2",
+    "√3/(2T)",
+    "T/3"
+   ],
+   "a": 2,
+   "topic": "Physics",
+   "review": "The printed option C is written as sqrt(3)/(2T) but the correct period is (sqrt(3)/2) T; C is the only option with sqrt(3)."
+  },
+  {
+   "no": 5,
+   "id": "tgt19-005",
+   "type": "mcq",
+   "q": "The position of a particle at time t is given by the equation x(t) = (v0/A)(1 − e^(At)), v0 constant and A > 0. Dimensions of v0 and A respectively are",
+   "o": [
+    "[M0LT0] and [M0L0T-1]",
+    "[M0LT-1] and [M0LT-2]",
+    "[M0LT-1] and [M0L0T]",
+    "[M0LT-1] and [M0L0T-1]"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 6,
+   "id": "tgt19-006",
+   "type": "mcq",
+   "q": "The electric field in a certain region is given by E = 5i − 3j kV/m. The potential difference V_B − V_A between point A and B having coordinates (4, 0, 3) m and (10, 3, 0) m respectively is equal to",
+   "o": [
+    "21 kV",
+    "−21 kV",
+    "39 kV",
+    "−39 kV"
+   ],
+   "a": 1,
+   "topic": "Physics"
+  },
+  {
+   "no": 7,
+   "id": "tgt19-007",
+   "type": "mcq",
+   "q": "A gas fills all the space in a container in which it is kept because",
+   "o": [
+    "the molecules of gases have large intermolecular spaces and kinetic energy",
+    "the molecules are not free to move",
+    "the randomly moving molecules hit against the walls of the container",
+    "the molecules have large intermolecular forces of attraction"
+   ],
+   "a": 0,
+   "topic": "Physics",
+   "review": "Options A and C are both given in textbooks as reasons; check the official key."
+  },
+  {
+   "no": 8,
+   "id": "tgt19-008",
+   "type": "mcq",
+   "q": "Which of the following substances in gaseous state should be called a vapour?",
+   "o": [
+    "Helium",
+    "Nitrogen",
+    "Carbon dioxide",
+    "Sulphur"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 9,
+   "id": "tgt19-009",
+   "type": "mcq",
+   "q": "1 fermi is equal to which one?",
+   "o": [
+    "10^-15 m",
+    "10^-12 m",
+    "10^-9 m",
+    "None of the above"
+   ],
+   "a": 0,
+   "topic": "Physics"
+  },
+  {
+   "no": 10,
+   "id": "tgt19-010",
+   "type": "mcq",
+   "q": "Platinum iridium alloy used in making primary standard metre and kilogram because",
+   "o": [
+    "the alloy is least changed by temperature variations",
+    "it is non-corrosive and so does not wear out easily",
+    "it is quite hard and does not change with time",
+    "All of the above"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 11,
+   "id": "tgt19-011",
+   "type": "mcq",
+   "q": "A small block slides, without friction, down an inclined plane starting from rest. Let s_n be the distance travelled from t = n − 1 to t = n, then S_n/S_(n+1) is",
+   "o": [
+    "(2n − 1)/(2n)",
+    "(2n + 1)/(2n − 1)",
+    "(2n − 1)/(2n + 1)",
+    "None of the above"
+   ],
+   "a": 2,
+   "topic": "Physics"
+  },
+  {
+   "no": 12,
+   "id": "tgt19-012",
+   "type": "mcq",
+   "q": "A truck travelling with a speed of 60 km/h can brake to stop within a distance of 20 m. If the car is going twice as fast i.e. 120 km/h, the stopping distance will be",
+   "o": [
+    "20 m",
+    "40 m",
+    "60 m",
+    "80 m"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 13,
+   "id": "tgt19-013",
+   "type": "mcq",
+   "q": "Which statement(s) is/are correct? 1. An ammeter is connected in series in a circuit and a voltmeter is connected in parallel. 2. An ammeter has a high resistance. 3. A voltmeter has a low resistance.",
+   "o": [
+    "1, 2, 3",
+    "1, 2",
+    "2, 3",
+    "1 only"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 14,
+   "id": "tgt19-014",
+   "type": "mcq",
+   "q": "A 6 Ω resistance wire is doubled up by folding. The new resistance of the wire in a circuit will be",
+   "o": [
+    "1.5 Ω",
+    "2 Ω",
+    "3 Ω",
+    "None of the above"
+   ],
+   "a": 0,
+   "topic": "Physics"
+  },
+  {
+   "no": 16,
+   "id": "tgt19-016",
+   "type": "mcq",
+   "q": "The lamps in a household circuit are connected in parallel because",
+   "o": [
+    "this way they require less current",
+    "if one lamp fails the others remain lit",
+    "this way they require less power",
+    "if one lamp fails the others also fail"
+   ],
+   "a": 1,
+   "topic": "Physics"
+  },
+  {
+   "no": 17,
+   "id": "tgt19-017",
+   "type": "mcq",
+   "q": "Which of the following is the most likely temperature of the filament of an electric light bulb when it is working on the normal 220 V supply line?",
+   "o": [
+    "500 °C",
+    "1500 °C",
+    "2500 °C",
+    "None of the above"
+   ],
+   "a": 2,
+   "topic": "Physics",
+   "review": "Filament temperature is often quoted between 2000 and 3000 degrees Celsius."
+  },
+  {
+   "no": 18,
+   "id": "tgt19-018",
+   "type": "mcq",
+   "q": "The shape of the earth's magnetic field resembles that of an imaginary",
+   "o": [
+    "U shaped magnet",
+    "straight conductor carrying current",
+    "current carrying circular coil",
+    "bar magnet"
+   ],
+   "a": 3,
+   "topic": "Physics"
+  },
+  {
+   "no": 19,
+   "id": "tgt19-019",
+   "type": "mcq",
+   "q": "A strong bar magnet is placed vertically above a horizontal wooden board. The magnetic lines of forces will be",
+   "o": [
+    "only in horizontal plane around the magnet",
+    "only in vertical plane around the magnet",
+    "in horizontal as well as vertical plane around the magnet",
+    "None of the above"
+   ],
+   "a": 2,
+   "topic": "Physics"
+  },
+  {
+   "no": 20,
+   "id": "tgt19-020",
+   "type": "mcq",
+   "q": "The north-south polarity of an electromagnet can be found easily by using which rule?",
+   "o": [
+    "Fleming's right-hand rule",
+    "Fleming's left-hand rule",
+    "Clock face rule",
+    "Left hand thumb rule"
+   ],
+   "a": 2,
+   "topic": "Physics"
+  }
+ ],
+ "totalQuestionsListed": 19
+}

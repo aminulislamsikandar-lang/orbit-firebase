@@ -308,12 +308,16 @@ const exUpdate = (u, showExam) => { const ex = EXD.GROUPS.flatMap(g => g.exams).
     '<a href="' + esc(u.sourceUrl) + '" rel="noopener nofollow">Source: ' + esc(u.sourceName || u.sourceUrl.replace(/^https:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (u.publishedAt ? ' <span class="xm">· <time datetime="' + esc(u.publishedAt) + '">' + esc(u.publishedAt) + '</time></span>' : (u.addedAt ? ' <span class="xm">· Added <time datetime="' + esc(u.addedAt) + '">' + esc(u.addedAt) + '</time></span>' : '')) + '</p></article>'; };
 const exNote = '<p class="xm">Updates are collected from official websites. Always confirm dates and details on the source link.</p>';
 let exPages = 0;
+// Solved-paper practice pages (official papers, answers by Jonaki AI, unverified): one card per page on the matching exam-updates page.
+const PYQ_DIR = path.join(__dirname, 'seo-content', 'pyq'), PYQ_SOLVED = [];
+for (const f of fs.existsSync(PYQ_DIR) ? fs.readdirSync(PYQ_DIR).sort() : []) { if (!f.endsWith('.json')) continue; const P = JSON.parse(fs.readFileSync(path.join(PYQ_DIR, f), 'utf8')); if (P.kind === 'solved-unverified' && P.publicUrl) PYQ_SOLVED.push(P); }
+const pyqCards = slug => PYQ_SOLVED.filter(P => P.examSlug === slug).map(P => '<div class="xu"><h3>Practice: ' + esc(P.title) + '</h3><p>' + P.questions.filter(q => !q.review).length + ' questions with answers. <a href="' + P.publicUrl + '">Open the practice page</a></p></div>').join('');
 for (const g of EXD.GROUPS) for (const x of g.exams) {
   const ups = EXU.filter(u => u.exam === x.slug), url = '/exam-updates/' + x.slug + '/';
   out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Jonaki AI', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
     ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
     body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
-      (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
+      pyqCards(x.slug) + (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
   if (ups.length) add(url, '0.7', exKey(ups[0]) || null);
   exPages++;
 }
@@ -348,6 +352,18 @@ const groups = {};
         '<ol>' + qs.map(q => '<li id="q' + q.no + '"><p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</p></details></li>').join('') + '</ol>' }));
     add(url, '0.6', P.examDate ? null : null);
   } }
+
+for (const P of PYQ_SOLVED) {   // answers behind <details>, no script; questions with a review note stay out until checked
+  const url = P.publicUrl, qs = P.questions.filter(q => !q.review), left = P.questions.length - qs.length; let prev = '';
+  out(url, page({ title: P.title + ' with Answers | Jonaki AI',
+    desc: P.exam + ' ' + P.year + ' question paper with answers worked out by Jonaki AI: ' + qs.length + ' questions on GK, Assam, maths, English and reasoning. Answers are not from an official key.', url,
+    xcss: '.opts{list-style:none;padding:0}.opts li{margin:.25em 0}details{margin:.5em 0}summary{cursor:pointer;font-weight:600;color:#0a7a45}.ctx{background:#f4fbf6;border-left:4px solid #2dbe6f;padding:8px 12px;border-radius:0 12px 12px 0}',
+    ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], ['Police Constable', '/exam-updates/' + P.examSlug + '/'], [P.title, url]]),
+    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a> › <a href="/exam-updates/' + P.examSlug + '/">Police Constable</a></nav><h1>' + esc(P.title) + '</h1>' +
+      '<p><b>Answers are not from an official key.</b> The questions come from the question paper issued by SLPRB Assam (' + esc(P.duration) + '; ' + esc(P.marking) + '). The board key was not available, so Jonaki AI worked out each answer. Check them against the official key. Questions that need a figure or a table, and ' + left + ' whose answer we could not confirm, are left out.</p>' +
+      '<a class="cta" href="/">Practise with Jonaki AI</a><ol>' + qs.map(q => { const c = q.ctx && q.ctx !== prev ? '<p class="ctx">' + esc(q.ctx) + '</p>' : ''; prev = q.ctx || ''; return '<li id="q' + q.no + '" value="' + q.no + '">' + c + '<p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</p></details></li>'; }).join('') + '</ol>' }));
+  add(url, '0.6', null);
+}
 for (const u of sm) (groups[u.grp] = groups[u.grp] || []).push(u);
 for (const f of fs.readdirSync(PUB)) if (/^sitemap-.*\.xml$/.test(f)) fs.unlinkSync(path.join(PUB, f));   // drop files of classes that no longer exist
 const gnames = Object.keys(groups).sort((x, y) => x === 'main' ? -1 : y === 'main' ? 1 : x.localeCompare(y, 'en', { numeric: true }));
