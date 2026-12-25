@@ -88,7 +88,7 @@ jobs:
               gh pr create --base main --head exam-updates-bot --title "Exam updates: review drafts" --body-file "$RUNNER_TEMP/report.md"
             fi
           fi
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@v3
         if: steps.publish.outputs.deploy == 'true' && env.FB_SA != ''
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
