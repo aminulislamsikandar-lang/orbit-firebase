@@ -140,3 +140,8 @@ body:has(.lpv) #app{max-width:none;padding:0}
 @media(prefers-reduced-motion:reduce){.lpv .rv{opacity:1!important;transform:none!important;transition:none}}
 .lpv .lp-long>p{text-align:center;margin:14px 0 0;padding-bottom:28px;font-size:14px;color:#111}
 .lpv .lp-long>.lp-pill{margin-top:28px}
+
+/* Books menu: section labels and a long list that scrolls */
+.lpv .lp-menu .lp-lb{margin:8px 12px 2px;font:700 12px 'Baloo 2',Hind,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a4a42}
+.lpv .lp-menu .lp-lb:first-child{margin-top:4px}
+@media(min-width:721px){.lpv .lp-menu{max-height:calc(100vh - 90px);overflow-y:auto}}

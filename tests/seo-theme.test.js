@@ -8,9 +8,9 @@ for (const f of files) {
   const p = path.join(root, 'public', f, 'index.html'); ok(fs.existsSync(p), f + ': exists'); if (!fs.existsSync(p)) continue;
   const h = fs.readFileSync(p, 'utf8');
   ok(/<body class="jv">/.test(h) && /class="jb"/.test(h) && /class="jn"/.test(h) && /class="jf"/.test(h), f + ': header, menu and footer');
-  for (const t of ['Notes', 'Boards', 'Govt exams', 'Exam updates', 'More']) ok(h.includes('class="jt" tabindex="0">' + t), f + ': menu group ' + t);
+  for (const t of ['Notes', 'Books', 'Boards', 'Govt exams', 'Exam updates', 'More']) ok(h.includes('class="jt" tabindex="0">' + t), f + ': menu group ' + t);
   ok(/<h1[ >]/.test(h) && (h.match(/<h1[ >]/g) || []).length === 1, f + ': exactly one h1');
-  const sc = (h.match(/<script[^>]*>/g) || []).filter(x => !/ld\+json/.test(x)); ok(sc.length <= (f === 'exam-updates' ? 2 : 1), f + ': no scripts except the old-host redirect (and the exam search box)');
+  const sc = (h.match(/<script[^>]*>/g) || []).filter(x => !/ld\+json/.test(x)); ok(sc.length <= (f === 'exam-updates' || f === 'seba-class-10-notes' ? 2 : 1), f + ': no scripts except the old-host redirect (and the exam search box, and the medium switch on the SEBA notes page)');
   ok(!/prefers-color-scheme:dark\)\{body\{background:#111/.test(h) || /color-scheme:light/.test(h), f + ': light theme forced');
 }
 console.log(pass + ' passed, ' + fail + ' failed'); if (fail) process.exit(1);

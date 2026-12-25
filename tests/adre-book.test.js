@@ -3,10 +3,10 @@ const fs = require('fs'), path = require('path');
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m) } };
 const root = path.join(__dirname, '..'), pub = f => fs.readFileSync(path.join(root, 'public', f), 'utf8');
 const shelf = pub('adre-book.html'), idx = pub('index.html');
-for (const [f, title] of [['adre-book-maths.html', 'Jonaki ADRE Maths Guide Book'], ['adre-book-gk.html', 'Jonaki ADRE General Knowledge Guide Book']]) {
+for (const [f, title] of [['adre-book-maths.html', 'Jonaki ADRE Maths Guide Book'], ['adre-book-gk.html', 'Jonaki ADRE General Knowledge Guide Book'], ['adre-book-complete.html', 'Jonaki ADRE Complete Guide Book']]) {
   const b = pub(f);
   ok(b.includes('<title>' + title + '</title>') && !/rototype/.test(b), f + ': title and no "prototype" label');
-  ok(!/https?:\/\//.test(b.replace(/https:\/\/jonakiai\.in/g, '')), f + ': needs no outside file (works offline)');
+  ok(!/https?:\/\//.test(b.replace(/https:\/\/jonakiai\.in/g, '').replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), f + ': needs no outside file (works offline)');
   ok(b.includes('orbittutorial.') && b.includes('jonakiai.in'), f + ': old host redirects to jonakiai.in');
   ok(b.includes('href="/adre-book.html"'), f + ': link back to all books');
   ok(shelf.includes('href="/' + f + '"'), f + ': on the shelf page');
