@@ -37,7 +37,7 @@ eq(CAT.idsFor({ org: 'cbse', cls: 10, med: 'English' }, courses), [], 'CBSE has 
 eq(CAT.idsFor({ org: 'nashib', cls: 6, med: 'English' }, courses).length, 8, 'Nashib Ali class 6 English has 8 subjects');
 eq(CAT.idsFor(null, courses), [], 'no lock, no ids');
 // AJB (Assam Jatiya Bidyalay) is a board next to SEBA and CBSE: classes 1-8, no content yet
-eq(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ajb'], 'Boards: SEBA, CBSE, AJB');
+eq(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ajb'], 'Boards: SEBA, NCERT, AJB');
 ok(CAT.orgName('ajb') === 'AJB' && CAT.groups[0].items[2].sub === 'Assam Jatiya Bidyalay', 'AJB name and subtitle');
 ok(CAT.validLock({ org: 'ajb', cls: 1, med: 'Assamese' }) && CAT.validLock({ org: 'ajb', cls: 8, med: 'English' }), 'AJB: classes 1 and 8 are valid');
 ok(!CAT.validLock({ org: 'ajb', cls: 9, med: 'Assamese' }) && !CAT.validLock({ org: 'ajb', cls: 0, med: 'Assamese' }), 'AJB: class 9 and 0 are not offered');

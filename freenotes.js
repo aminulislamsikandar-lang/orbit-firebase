@@ -256,6 +256,21 @@ const NOTES = [
       'The nth term can also be found from sums: a(n) = S(n) - S(n - 1).',
       'Three numbers a, b, c are in AP exactly when 2b = a + c, that is, the middle term is the average of the other two.'
     ]
+  },
+  {
+    id: 'class-11-chemistry-redox-reactions', course: 'c11-chemistry',
+    cls: 11, subject: 'Chemistry', medium: 'English', no: 7, title: 'Redox Reactions',
+    summary: 'A redox reaction is one in which oxidation and reduction happen together. This chapter explains them through electron transfer and oxidation numbers, shows how to balance such equations and links them to electrochemical cells.',
+    points: [
+      'Oxidation is loss of electrons (oxidation number rises). Reduction is gain of electrons (oxidation number falls).',
+      'The oxidising agent accepts electrons and is itself reduced. The reducing agent gives electrons and is itself oxidised.',
+      'A free element has oxidation number 0. In a neutral compound the sum of oxidation numbers is 0, and in an ion it equals the charge.',
+      'Oxygen is usually -2 (-1 in peroxides). Hydrogen is usually +1 (-1 in metal hydrides). Fluorine is always -1 in compounds.',
+      'Redox reactions can be combination, decomposition, displacement or disproportionation reactions.',
+      'In disproportionation the same element is both oxidised and reduced.',
+      'Equations can be balanced by the oxidation number method or the half reaction (ion-electron) method. Both atoms and charge must balance.',
+      'In a galvanic cell oxidation happens at the anode (negative) and reduction at the cathode (positive). Electrons flow from anode to cathode through the wire.'
+    ]
   }
 ];
 
