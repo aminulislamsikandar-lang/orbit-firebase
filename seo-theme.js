@@ -4,7 +4,7 @@ const LOGO = '<svg viewBox="65 25 250 250" width="26" height="26" aria-hidden="t
 const GROUPS = [
   ['Notes', [['/class-10/', 'Class 10'], ['/class-9/', 'Class 9'], ['/class-8/', 'Class 8'], ['/class-7/', 'Class 7'], ['/class-6/', 'Class 6'], ['/learn/', 'All classes'], ['/notes/', 'Free notes']]],
   ['Boards', [['/seba-class-10-notes/', 'SEBA Class 10'], ['/learn/', 'All boards and classes']]],
-  ['Govt exams', [['/exam-updates/adre-grade-3/', 'ADRE Grade III'], ['/exam-updates/adre-grade-4/', 'ADRE Grade IV'], ['/exam-updates/apsc-cce/', 'APSC CCE'], ['/exam-updates/assam-police-si/', 'Assam Police SI'], ['/exam-updates/assam-police-constable/', 'Assam Police Constable'], ['/exam-updates/assam-tet/', 'Assam TET'], ['/class-19/', 'ADRE and SSC practice']]],
+  ['Govt exams', [['/exam-updates/adre-grade-3/', 'ADRE Grade III'], ['/exam-updates/adre-grade-4/', 'ADRE Grade IV'], ['/exam-updates/apsc-cce/', 'APSC CCE'], ['/exam-updates/assam-police-si/', 'Assam Police SI'], ['/exam-updates/assam-police-constable/', 'Assam Police Constable'], ['/exam-updates/assam-tet/', 'Assam TET'], ['/adre-book.html', 'ADRE guide book'], ['/class-19/', 'ADRE and SSC practice']]],
   ['Exam updates', [['/exam-updates/', 'Latest notices'], ['/exam-updates/hslc-class-10/', 'HSLC Class 10'], ['/exam-updates/hs-class-12/', 'HS Class 12'], ['/exam-updates/gauhati-university/', 'Gauhati University'], ['/exam-updates/dibrugarh-university/', 'Dibrugarh University']]],
   ['More', [['/about/', 'About'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/refund/', 'Refund']]]
 ];

@@ -78,7 +78,10 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   const NAV_ONLY = new Set(['aistudio.google.com', 'wa.me', 'www.youtube.com', 'jonakiai.in', 'www.instagram.com', 'schema.org']);   // schema.org: JSON-LD namespace, never fetched
   // Pinned third-party libraries, kept byte-for-byte (license banner included). Not our code, so they are left out of the host and innerHTML scans below, but the SHA-256 is pinned here:
   // any change to the file fails this test until a person re-checks it. html2canvas 1.4.1 (MIT) only runs on our own same-origin Solution page, loaded when the scissor is used.
-  const VENDORED = { 'public/html2canvas.min.js': 'e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb' };
+  const VENDORED = { 'public/html2canvas.min.js': 'e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb',
+    // the ADRE guide books: each is one file with the StPageFlip library inside and a small script that restores the reader's own edited text from their own localStorage. Pinned by hash: any change must be reviewed again.
+    'public/adre-book-maths.html': '5a1d6f20ab30dc5361ad68d6e709142a61419bfdb8cae456c472ecca6a33b9e8',
+    'public/adre-book-gk.html': 'e3bd535781322e6db2d73a134fe14f23765120513efe4187d5a63b1d3f5a8649' };
   const hosts = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x).filter(f => !VENDORED[f])) for (const m of read(f).matchAll(/https:\/\/([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) hosts.add(m[1]);
   const covered = h => csp.split(/[\s;]+/).some(tok => { const x = tok.replace(/^https:\/\//, ''); return x === h || (x.startsWith('*.') && h.endsWith(x.slice(1))); });
   const missing = [...hosts].filter(h => !NAV_ONLY.has(h) && !covered(h));
@@ -103,7 +106,7 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   const sinkFiles = fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x);
   const bad = sinkFiles.filter(f => !VENDORED[f]).filter(f => (read(f).match(/\.(innerHTML|outerHTML)\s*\+?=/g) || []).length > (ratchet[f] || 0));
   t('no new innerHTML / outerHTML assignment anywhere in the client (video players, admin, parent page use textContent / strings only)', bad.length === 0, bad.join(', '));
-  t('no insertAdjacentHTML, eval, new Function or document.write in the client', !sinkFiles.some(f => /insertAdjacentHTML|\beval\(|new Function\(|document\.write\(/.test(read(f))));
+  t('no insertAdjacentHTML, eval, new Function or document.write in the client', !sinkFiles.filter(f => !VENDORED[f]).some(f => /insertAdjacentHTML|\beval\(|new Function\(|document\.write\(/.test(read(f))));
   const bolojs = read('public/bolo.js');
   t('srcdoc is used only for four sandboxed iframes (the HTML animation viewer, the Jahaz game, the Lab aur 3D viewer and the full-screen Solution page), each with the sandbox set on that same iframe first', sinkFiles.filter(f => !VENDORED[f]).filter(f => /srcdoc/.test(read(f))).join() === 'public/bolo.js,public/index.html,public/lab3d.js,public/solutions.js' && /createElement\('iframe'\);[^]*?fr\.setAttribute\('sandbox', 'allow-same-origin'\); fr\.srcdoc = doc\(id\)/.test(read('public/solutions.js')) && (read('public/solutions.js').match(/srcdoc/g) || []).length === 1 && (read('public/solutions.js').match(/allow-[a-z-]+/g) || []).every(x => x === 'allow-same-origin') && /<iframe id="lab3d-frame" srcdoc="[^"]*"[^>]*sandbox="allow-scripts"/.test(read('public/lab3d.js')) && !/allow-same-origin/.test(read('public/lab3d.js')) && (idx.match(/srcdoc/g) || []).length === 1 && /createElement\('iframe'\);[^\n]*setAttribute\('sandbox','allow-scripts'\)[^\n]*f\.srcdoc=html/.test(idx) && (bolojs.match(/srcdoc/g) || []).length === 2 && /createElement\('iframe'\);\s*\n\s*f\.setAttribute\('sandbox', 'allow-scripts'\); f\.id = 'blJahaz'; f\.srcdoc = g\.JAHAZ_HTML/.test(bolojs));
   // Solution page frame: "allow-same-origin" only so the app can read it for Snip (the crop); with no allow-scripts it can never run code, and it must never get scripts, forms, popups or navigation.

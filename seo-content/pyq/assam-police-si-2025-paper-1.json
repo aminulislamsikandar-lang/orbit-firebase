@@ -1,0 +1,479 @@
+{
+ "id": "assam-police-si-2025-paper-1",
+ "kind": "solved-unverified",
+ "exam": "Assam Police SI (SLPRB Assam)",
+ "year": 2025,
+ "examDate": "2025-01-05",
+ "title": "Assam Police SI 2025 Paper I (5 January), GK questions",
+ "duration": null,
+ "marking": null,
+ "publicUrl": "/assam-police-si-2025-pyq/",
+ "examSlug": "assam-police-si",
+ "examLabel": "Police SI",
+ "source": {
+  "name": "SLPRB Assam Paper I of 5 January 2025, questions as listed in the patch from Jonaki",
+  "officialKey": false,
+  "officialVerified": false,
+  "note": "The questions follow Paper I held on 5 January 2025, numbered as in Set D. No official answer key was available, so the answers were prepared by Jonaki AI and have not been checked against an official key. Questions with a review note have an answer that could not be confirmed. Only part of the paper is listed."
+ },
+ "questions": [
+  {
+   "no": 1,
+   "id": "si25-001",
+   "type": "mcq",
+   "q": "Who established the Varman dynasty?",
+   "o": [
+    "Bhaskaravarman",
+    "Pushyavarman",
+    "Samudravarman",
+    "None of them"
+   ],
+   "a": 1
+  },
+  {
+   "no": 3,
+   "id": "si25-003",
+   "type": "mcq",
+   "q": "Who was the first Muslim invader of Kamarupa?",
+   "o": [
+    "Muhammad Bakhtiyar Khalji",
+    "Muhammad Ghuri",
+    "Mir Jumla",
+    "None of them"
+   ],
+   "a": 0
+  },
+  {
+   "no": 4,
+   "id": "si25-004",
+   "type": "mcq",
+   "q": "The word ‘Swaraj’ was first used by Dadabhai Naoroji in the Congress Session held in ___ at ___.",
+   "o": [
+    "1904, Bombay",
+    "1906, Calcutta",
+    "1907, Surat",
+    "1916, Lucknow"
+   ],
+   "a": 1
+  },
+  {
+   "no": 5,
+   "id": "si25-005",
+   "type": "mcq",
+   "q": "Who was the father of King Harshavardhana?",
+   "o": [
+    "Prabhakaravardhana",
+    "Bhaskaravardhana",
+    "Jaivardhana",
+    "Mahavardhana"
+   ],
+   "a": 0
+  },
+  {
+   "no": 8,
+   "id": "si25-008",
+   "type": "mcq",
+   "q": "Who was the mother of Srimanta Sankardev?",
+   "o": [
+    "Khersuti Ai",
+    "Satyasandhya Devi",
+    "Devi Parvati",
+    "None of them"
+   ],
+   "a": 1
+  },
+  {
+   "no": 11,
+   "id": "si25-011",
+   "type": "mcq",
+   "q": "Who was the first Governor of independent Assam?",
+   "o": [
+    "Fakhruddin Ali Ahmed",
+    "Sir Saadulla",
+    "Sir Akbar Hydari",
+    "None of them"
+   ],
+   "a": 2
+  },
+  {
+   "no": 12,
+   "id": "si25-012",
+   "type": "mcq",
+   "q": "Name the first man to oppose British administration in Assam.",
+   "o": [
+    "Piyoli Borphukan",
+    "Gomdhar Konwar",
+    "Maniram Dewan",
+    "Jeuram Dulia Baruah"
+   ],
+   "a": 1
+  },
+  {
+   "no": 13,
+   "id": "si25-013",
+   "type": "mcq",
+   "q": "In which year did Alexander invade India?",
+   "o": [
+    "326 BC",
+    "316 BC",
+    "346 BC",
+    "356 BC"
+   ],
+   "a": 0
+  },
+  {
+   "no": 14,
+   "id": "si25-014",
+   "type": "mcq",
+   "q": "The famous ‘Trimurti Sadashiva’ is part of which caves?",
+   "o": [
+    "Ajanta",
+    "Ellora",
+    "Elephanta",
+    "Bagh"
+   ],
+   "a": 2
+  },
+  {
+   "no": 15,
+   "id": "si25-015",
+   "type": "mcq",
+   "q": "Who was the first Editor of the Arunodoi?",
+   "o": [
+    "Dr. Nathan Brown",
+    "Padmanath Gohain Baruah",
+    "Jagannath Baruah",
+    "Bishnuram Medhi"
+   ],
+   "a": 0
+  },
+  {
+   "no": 16,
+   "id": "si25-016",
+   "type": "mcq",
+   "q": "The Gandhi-Irwin Pact was associated with which movement?",
+   "o": [
+    "Rowlatt Satyagraha",
+    "Civil Disobedience",
+    "Non-Cooperation",
+    "Quit India"
+   ],
+   "a": 1
+  },
+  {
+   "no": 17,
+   "id": "si25-017",
+   "type": "mcq",
+   "q": "Which Veda depicts the most ancient Vedic age culture?",
+   "o": [
+    "Rigveda",
+    "Yajurveda",
+    "Atharvaveda",
+    "Samaveda"
+   ],
+   "a": 0
+  },
+  {
+   "no": 19,
+   "id": "si25-019",
+   "type": "mcq",
+   "q": "Which party did Subhas Chandra Bose establish after he came out of the Indian National Congress?",
+   "o": [
+    "Republican Party",
+    "Socialist Party",
+    "Forward Bloc",
+    "Indian National Army"
+   ],
+   "a": 2
+  },
+  {
+   "no": 21,
+   "id": "si25-021",
+   "type": "mcq",
+   "q": "Where do Buddhists believe Gautama Buddha attained Parinirvana?",
+   "o": [
+    "Kaushambi",
+    "Kushinagar",
+    "Budaun",
+    "Chitrakoot"
+   ],
+   "a": 1
+  },
+  {
+   "no": 22,
+   "id": "si25-022",
+   "type": "mcq",
+   "q": "Who was the court poet of Samudragupta?",
+   "o": [
+    "Banabhatta",
+    "Harisena",
+    "Chand Bardai",
+    "Bhavabhuti"
+   ],
+   "a": 1
+  },
+  {
+   "no": 24,
+   "id": "si25-024",
+   "type": "mcq",
+   "q": "In 1923, by whom was the Swaraj Party founded?",
+   "o": [
+    "Motilal Nehru and C. R. Das",
+    "Sachin Sanyal and Jogesh Chatterjee",
+    "Gandhiji and Jawaharlal Nehru",
+    "Abdul Ghaffar Khan and Vithalbhai Patel"
+   ],
+   "a": 0
+  },
+  {
+   "no": 26,
+   "id": "si25-026",
+   "type": "mcq",
+   "q": "Rabindranath Tagore renounced his Knighthood in protest against the",
+   "o": [
+    "Partition of Bengal",
+    "Jallianwala Bagh Massacre",
+    "execution of Bhagat Singh",
+    "execution of Rajguru and Sukhdev"
+   ],
+   "a": 1
+  },
+  {
+   "no": 27,
+   "id": "si25-027",
+   "type": "mcq",
+   "q": "Which was the last battle between the Ahoms and the Mughals?",
+   "o": [
+    "The Battle of Rangamati",
+    "The Battle of Saraighat",
+    "The Battle of Itakhuli",
+    "The Battle of Jogighopa"
+   ],
+   "a": 2
+  },
+  {
+   "no": 30,
+   "id": "si25-030",
+   "type": "mcq",
+   "q": "In which year was Nagaland bifurcated from Assam?",
+   "o": [
+    "1961",
+    "1962",
+    "1963",
+    "1964"
+   ],
+   "a": 2
+  },
+  {
+   "no": 31,
+   "id": "si25-031",
+   "type": "mcq",
+   "q": "Which is the largest tributary of the Brahmaputra among these?",
+   "o": [
+    "Barnadi",
+    "Dikhow",
+    "Dhansiri",
+    "Subansiri"
+   ],
+   "a": 3
+  },
+  {
+   "no": 33,
+   "id": "si25-033",
+   "type": "mcq",
+   "q": "The Chipko Movement was launched for the protection of",
+   "o": [
+    "grasslands",
+    "wetlands",
+    "forest",
+    "livestock"
+   ],
+   "a": 2
+  },
+  {
+   "no": 35,
+   "id": "si25-035",
+   "type": "mcq",
+   "q": "The green planet in the solar system is",
+   "o": [
+    "Mars",
+    "Uranus",
+    "Venus",
+    "Earth"
+   ],
+   "a": 1,
+   "review": "Uranus looks blue-green but 'the green planet' is not a standard fact; check the official key."
+  },
+  {
+   "no": 37,
+   "id": "si25-037",
+   "type": "mcq",
+   "q": "Which plant is important in sericulture?",
+   "o": [
+    "Cassia",
+    "Jute",
+    "Pea",
+    "Mulberry"
+   ],
+   "a": 3
+  },
+  {
+   "no": 38,
+   "id": "si25-038",
+   "type": "mcq",
+   "q": "On which date is ‘Lachit Diwas’ celebrated?",
+   "o": [
+    "24th November",
+    "29th August",
+    "2nd December",
+    "24th October"
+   ],
+   "a": 0
+  },
+  {
+   "no": 39,
+   "id": "si25-039",
+   "type": "mcq",
+   "q": "Who has the power to dissolve the Lok Sabha?",
+   "o": [
+    "The Prime Minister",
+    "The President",
+    "The Speaker of the Lok Sabha",
+    "The Chief Justice of India"
+   ],
+   "a": 1
+  },
+  {
+   "no": 40,
+   "id": "si25-040",
+   "type": "mcq",
+   "q": "The best cadet of the National Defence Academy (Pune) gets a medal named after which brave son of Assam?",
+   "o": [
+    "Sukladhwaj",
+    "Sukaphaa",
+    "Kushal Konwar",
+    "Lachit Borphukan"
+   ],
+   "a": 3
+  },
+  {
+   "no": 41,
+   "id": "si25-041",
+   "type": "mcq",
+   "q": "Which two foreign countries have an international border with Assam?",
+   "o": [
+    "Bangladesh and Bhutan",
+    "Nepal and Bhutan",
+    "Myanmar and Bangladesh",
+    "Nepal and Bangladesh"
+   ],
+   "a": 0
+  },
+  {
+   "no": 43,
+   "id": "si25-043",
+   "type": "mcq",
+   "q": "Which is the smallest unit in an image in a computer system?",
+   "o": [
+    "Unit",
+    "Pixel",
+    "Array",
+    "Resolution"
+   ],
+   "a": 1
+  },
+  {
+   "no": 44,
+   "id": "si25-044",
+   "type": "mcq",
+   "q": "What is ‘laughing gas’?",
+   "o": [
+    "Nitrous oxide",
+    "Nitric oxide",
+    "Sulphur dioxide",
+    "Hydrogen peroxide"
+   ],
+   "a": 0
+  },
+  {
+   "no": 48,
+   "id": "si25-048",
+   "type": "mcq",
+   "q": "Who first discovered the ‘noble gas’?",
+   "o": [
+    "Niels Bohr",
+    "Neil Bartlett",
+    "Neil Armstrong",
+    "William Ramsay"
+   ],
+   "a": 3
+  },
+  {
+   "no": 49,
+   "id": "si25-049",
+   "type": "mcq",
+   "q": "Who was the first Chief Election Commissioner of independent India?",
+   "o": [
+    "Dr. Nagendra Singh",
+    "S. P. Sen Verma",
+    "K. V. K. Sundaram",
+    "Sukumar Sen"
+   ],
+   "a": 3
+  },
+  {
+   "no": 51,
+   "id": "si25-051",
+   "type": "mcq",
+   "q": "Which of these is used as a lubricant?",
+   "o": [
+    "Graphite",
+    "Silica",
+    "Iron oxide",
+    "Diamond"
+   ],
+   "a": 0
+  },
+  {
+   "no": 52,
+   "id": "si25-052",
+   "type": "mcq",
+   "q": "In which year was the Unified Payments Interface (UPI) launched?",
+   "o": [
+    "2015",
+    "2016",
+    "2017",
+    "2018"
+   ],
+   "a": 1
+  },
+  {
+   "no": 54,
+   "id": "si25-054",
+   "type": "mcq",
+   "q": "Who is the first Olympic medalist of Assam?",
+   "o": [
+    "Bhogeshwar Baruah",
+    "Hima Das",
+    "Monalisa Baruah Mehta",
+    "Lovlina Borgohain"
+   ],
+   "a": 3
+  },
+  {
+   "no": 55,
+   "id": "si25-055",
+   "type": "mcq",
+   "q": "Lightyear is the unit of",
+   "o": [
+    "distance",
+    "time",
+    "speed of light",
+    "intensity of light"
+   ],
+   "a": 0
+  }
+ ],
+ "totalQuestionsListed": 35,
+ "partial": true
+}

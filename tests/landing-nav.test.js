@@ -16,7 +16,7 @@ for (const h of hrefs) {
   const p = path.join(root, 'public', h.replace(/^\//, ''));
   const src = path.join(root, 'seo-static', h.replace(/^\//, ''));
   const built = /^\/(class-\d+|learn|notes|exam-updates|seba-class-10-notes)\//.test(h);   // written by build-seo.js
-  ok(built || fs.existsSync(p + 'index.html') || fs.existsSync(path.join(p, 'index.html')) || fs.existsSync(src), 'link target is a real page: ' + h);
+  ok(built || (/\.html$/.test(h) && fs.existsSync(p)) || fs.existsSync(p + 'index.html') || fs.existsSync(path.join(p, 'index.html')) || fs.existsSync(src), 'link target is a real page: ' + h);
 }
 ok(/\.lp-dd:hover \.lp-menu/.test(css) && /\.lp-dd\.open \.lp-menu/.test(css), 'opens on hover and on tap');
 ok(/@media\(max-width:720px\)[\s\S]*\.lp-nav\.open \.lp-groups/.test(css), 'phones: one Menu button opens all groups');

@@ -356,11 +356,11 @@ const groups = {};
 for (const P of PYQ_SOLVED) {   // answers behind <details>, no script; questions with a review note stay out until checked
   const url = P.publicUrl, qs = P.questions.filter(q => !q.review), left = P.questions.length - qs.length; let prev = '';
   out(url, page({ title: P.title + ' with Answers | Jonaki AI',
-    desc: P.exam + ' ' + P.year + ' question paper with answers worked out by Jonaki AI: ' + qs.length + ' questions on GK, Assam, maths, English and reasoning. Answers are not from an official key.', url,
+    desc: P.exam + ' ' + P.year + ' question paper with answers worked out by Jonaki AI: ' + qs.length + ' questions, each with an answer. Answers are not from an official key.', url,
     xcss: '.opts{list-style:none;padding:0}.opts li{margin:.25em 0}details{margin:.5em 0}summary{cursor:pointer;font-weight:600;color:#0a7a45}.ctx{background:#f4fbf6;border-left:4px solid #2dbe6f;padding:8px 12px;border-radius:0 12px 12px 0}',
-    ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], ['Police Constable', '/exam-updates/' + P.examSlug + '/'], [P.title, url]]),
-    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a> › <a href="/exam-updates/' + P.examSlug + '/">Police Constable</a></nav><h1>' + esc(P.title) + '</h1>' +
-      '<p><b>Answers are not from an official key.</b> The questions come from the question paper issued by SLPRB Assam (' + esc(P.duration) + '; ' + esc(P.marking) + '). The board key was not available, so Jonaki AI worked out each answer. Check them against the official key. Questions that need a figure or a table, and ' + left + ' whose answer we could not confirm, are left out.</p>' +
+    ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [P.examLabel || 'Police Constable', '/exam-updates/' + P.examSlug + '/'], [P.title, url]]),
+    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a> › <a href="/exam-updates/' + P.examSlug + '/">' + esc(P.examLabel || 'Police Constable') + '</a></nav><h1>' + esc(P.title) + '</h1>' +
+      '<p><b>Answers are not from an official key.</b> The questions come from the question paper issued by SLPRB Assam' + (P.duration ? ' (' + esc(P.duration) + '; ' + esc(P.marking) + ')' : '') + '. The board key was not available, so Jonaki AI worked out each answer. Check them against the official key. Questions that need a figure or a table, and ' + left + ' whose answer we could not confirm, are left out.' + (P.partial ? ' Only part of the paper is listed.' : '') + '</p>' +
       '<a class="cta" href="/">Practise with Jonaki AI</a><ol>' + qs.map(q => { const c = q.ctx && q.ctx !== prev ? '<p class="ctx">' + esc(q.ctx) + '</p>' : ''; prev = q.ctx || ''; return '<li id="q' + q.no + '" value="' + q.no + '">' + c + '<p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</p></details></li>'; }).join('') + '</ol>' }));
   add(url, '0.6', null);
 }
