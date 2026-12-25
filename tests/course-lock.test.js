@@ -37,8 +37,8 @@ eq(CAT.idsFor({ org: 'cbse', cls: 10, med: 'English' }, courses), [], 'CBSE has 
 eq(CAT.idsFor({ org: 'nashib', cls: 6, med: 'English' }, courses).length, 8, 'Nashib Ali class 6 English has 8 subjects');
 eq(CAT.idsFor(null, courses), [], 'no lock, no ids');
 // AJB (Assam Jatiya Bidyalay) is a board next to SEBA and CBSE: classes 1-8, no content yet
-eq(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ajb'], 'Boards: SEBA, NCERT, AJB');
-ok(CAT.orgName('ajb') === 'AJB' && CAT.groups[0].items[2].sub === 'Assam Jatiya Bidyalay', 'AJB name and subtitle');
+eq(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ncert', 'ajb'], 'Boards: SEBA, CBSE, NCERT, AJB');
+ok(CAT.orgName('ajb') === 'AJB' && CAT.groups[0].items[3].sub === 'Assam Jatiya Bidyalay', 'AJB name and subtitle');
 ok(CAT.validLock({ org: 'ajb', cls: 1, med: 'Assamese' }) && CAT.validLock({ org: 'ajb', cls: 8, med: 'English' }), 'AJB: classes 1 and 8 are valid');
 ok(!CAT.validLock({ org: 'ajb', cls: 9, med: 'Assamese' }) && !CAT.validLock({ org: 'ajb', cls: 0, med: 'Assamese' }), 'AJB: class 9 and 0 are not offered');
 eq(CAT.idsFor({ org: 'ajb', cls: 8, med: 'Assamese' }, courses), ['c8-social-ajb'], 'AJB class 8 Assamese: Social Science (ready answers)');
@@ -141,3 +141,6 @@ ok(K.fmt('ABCD2345') === 'ABCD-2345', 'codes are shown as XXXX-XXXX');
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
+
+eq(CAT.idsFor({ org: 'ncert', cls: 11, med: 'English' }, courses), ['c11-chemistry'], 'NCERT Class 11 English has Chemistry');
+ok(CAT.orgName('ncert') === 'NCERT' && CAT.orgName('cbse') === 'CBSE' && !CAT.content.cbse, 'CBSE stays as it was, with no content');

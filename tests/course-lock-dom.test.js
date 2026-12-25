@@ -44,7 +44,7 @@ async function boot({ stored, cache, getFails, hash = '', uid = 'u1' }) {
   t('School tile lists the schools', /Nashib Ali Academy/.test(s.app()) && /Halimon Nessa Academy/.test(s.app()) && !/SEBA/.test(s.app()));
   s.click('[data-act=cstep][data-v=""]');
   s.click('[data-act=cstep][data-v=board]');
-  t('Board tile lists the boards', /SEBA/.test(s.app()) && /NCERT/.test(s.app()) && !/CBSE/.test(s.app()) && !/Nashib/.test(s.app()));
+  t('Board tile lists the boards', /SEBA/.test(s.app()) && /NCERT/.test(s.app()) && /CBSE/.test(s.app()) && !/Nashib/.test(s.app()));
   t('the menu bar is hidden on the picker', /display:none/.test(s.w.document.querySelector('.top').outerHTML));
   s.click('[data-act=csorg][data-v=seba]');
   t('after choosing SEBA, only its classes are offered', /Class 10/.test(s.app()) && !/Class 6\b/.test(s.app()));

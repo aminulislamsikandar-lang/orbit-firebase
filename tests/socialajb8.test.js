@@ -33,7 +33,7 @@ t('the other courses are still there and none of them was changed into a ready-a
 
 // ---- catalog ----
 t('AJB board lists Class 8 Assamese: only this course; English medium and other classes have nothing', same(CAT.idsFor({ org: 'ajb', cls: 8, med: 'Assamese' }, QUIZ.courses), ['c8-social-ajb']) && !CAT.idsFor({ org: 'ajb', cls: 8, med: 'English' }, QUIZ.courses).length && !CAT.idsFor({ org: 'ajb', cls: 6, med: 'Assamese' }, QUIZ.courses).length);
-t('the catalog row has the subject name and AJB is a board next to SEBA and CBSE', same(CAT.content.ajb[8], [['c8-social-ajb', 'Social Science']]) && same(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ajb']));
+t('the catalog row has the subject name and AJB is a board next to SEBA and CBSE', same(CAT.content.ajb[8], [['c8-social-ajb', 'Social Science']]) && same(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ncert', 'ajb']));
 
 (async () => {
   let JSDOM = null; try { ({ JSDOM } = require('jsdom')); } catch (e) {}
