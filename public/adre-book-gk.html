@@ -13,8 +13,8 @@
 .ch .num{font-size:3.2em;margin:0;line-height:1}.ch h2{margin:0;font-size:1.35em}.ch .sub{margin:0;font-size:.82em}
 .page.--left .in,.page.--right .in{background:#fdf9ee}
 .page:not(.cover) .in::after{content:"";position:absolute;inset:0;pointer-events:none}
-.page.--left:not(.cover) .in::after{background:repeating-linear-gradient(90deg,#d9cdae 0 1px,#fdf9ee 1px 2px) left/6px 100% no-repeat}
-.page.--right:not(.cover) .in::after{background:repeating-linear-gradient(90deg,#d9cdae 0 1px,#fdf9ee 1px 2px) right/6px 100% no-repeat}
+.page.--left:not(.cover) .in::after{background:linear-gradient(270deg,rgba(45,30,10,.42) 0,rgba(70,48,20,.22) 1.2%,rgba(90,65,30,.07) 4%,rgba(255,255,255,.12) 7%,transparent 10%),repeating-linear-gradient(90deg,#d9cdae 0 1px,#fdf9ee 1px 2px) left/6px 100% no-repeat}
+.page.--right:not(.cover) .in::after{background:linear-gradient(90deg,rgba(45,30,10,.42) 0,rgba(70,48,20,.22) 1.2%,rgba(90,65,30,.07) 4%,rgba(255,255,255,.12) 7%,transparent 10%),repeating-linear-gradient(90deg,#d9cdae 0 1px,#fdf9ee 1px 2px) right/6px 100% no-repeat}
 </style>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at center,#17251d,#0e1712 75%);color:#e9efe9;font-family:Po,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
@@ -23,6 +23,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 12p
 #wrap{width:min(100%,900px,calc((100vh - 140px)*1.4))}@media(max-width:620px){#wrap{width:min(100%,420px)}}
 .page{background:#fdf9ee;color:#1c1913;overflow:hidden;container-type:inline-size;font-family:Lo,Georgia,serif}
 .in{font-size:3.6cqw;line-height:1.5;height:100%;padding:1.3em 2.3em 3em;position:relative}
+.page.--left .in{background:linear-gradient(270deg,rgba(80,60,30,.2),transparent 9%)}.page.--right .in{background:linear-gradient(90deg,rgba(80,60,30,.2),transparent 9%)}
 header{display:flex;justify-content:space-between;font:700 .62em Po,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6d665a;margin-bottom:1em}
 footer{position:absolute;bottom:1.4em;font:700 .7em Po,sans-serif;color:#6d665a}footer.l{left:3.2em}footer.r{right:3.2em}
 h2{font:400 1.45em/1.2 AB,sans-serif;margin:0 0 .6em}h3{font:700 1em Po,sans-serif;margin:.8em 0 .2em}p{margin:.45em 0}ul{padding-left:1.3em;margin:.4em 0}li{margin:.3em 0}
