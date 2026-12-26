@@ -65,7 +65,7 @@
     },
     {
       "name": "apsc-notices",
-      "url": "https://apsc.gov.in/",
+      "url": "https://apsc.nic.in/",
       "include": [],
       "exclude": [],
       "routes": [
