@@ -13,6 +13,8 @@ vm.runInContext(read('public/solutions.js'), ctx);
 const S = win.SOLN, D = win.SOLN_DATA;
 const q = require(path.join(ROOT, 'maths10.js'));
 const qids = new Set(q.chapters.flatMap(c => (c.sections || []).flatMap(s => s.questions.map(x => x.id))));
+const sci = require(path.join(ROOT, 'questions.js')).courses.find(c => c.id === 'c10-science');   // Class 10 Science solutions have electron-dot diagrams too
+sci.chapters.forEach(c => (c.sections || []).forEach(x => x.questions.forEach(y => qids.add(y.id))));
 
 // every figure of every solution
 const figs = [];   // [id, svg]
