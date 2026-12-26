@@ -308,17 +308,21 @@ const exUpdate = (u, showExam) => { const ex = EXD.GROUPS.flatMap(g => g.exams).
     '<a href="' + esc(u.sourceUrl) + '" rel="noopener nofollow">Source: ' + esc(u.sourceName || u.sourceUrl.replace(/^https:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (u.publishedAt ? ' <span class="xm">· <time datetime="' + esc(u.publishedAt) + '">' + esc(u.publishedAt) + '</time></span>' : (u.addedAt ? ' <span class="xm">· Added <time datetime="' + esc(u.addedAt) + '">' + esc(u.addedAt) + '</time></span>' : '')) + '</p></article>'; };
 const exNote = '<p class="xm">Updates are collected from official websites. Always confirm dates and details on the source link.</p>';
 let exPages = 0;
+// Current status per exam (seo-content/exam-status.json): direct answer on top of the page and in the search title.
+const EXS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-content', 'exam-status.json'), 'utf8')) } catch (e) { return {} } })();
+const exStatus = s => !s ? '' : '<div class="xu"><h2>' + esc(s.heading) + '</h2><p><strong>' + esc(s.answer) + '</strong></p><ul>' + s.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul><p class="xm">Last checked <time datetime="' + esc(s.checked) + '">' + esc(s.checked) + '</time>. ' + (s.reportUrl ? 'Reported by <a href="' + esc(s.reportUrl) + '" rel="noopener nofollow">' + esc(s.reportName) + '</a>. ' : '') + 'Confirm on the <a href="' + esc(s.officialUrl) + '" rel="noopener nofollow">official website</a>.</p></div>';
 // Solved-paper practice pages (official papers, answers by Jonaki AI, unverified): one card per page on the matching exam-updates page.
 const PYQ_DIR = path.join(__dirname, 'seo-content', 'pyq'), PYQ_SOLVED = [];
 for (const f of fs.existsSync(PYQ_DIR) ? fs.readdirSync(PYQ_DIR).sort() : []) { if (!f.endsWith('.json')) continue; const P = JSON.parse(fs.readFileSync(path.join(PYQ_DIR, f), 'utf8')); if (P.kind === 'solved-unverified' && P.publicUrl) PYQ_SOLVED.push(P); }
 const pyqCards = slug => PYQ_SOLVED.filter(P => P.examSlug === slug).map(P => '<div class="xu"><h3>Practice: ' + esc(P.title) + '</h3><p>' + P.questions.filter(q => !q.review).length + ' questions with answers. <a href="' + P.publicUrl + '">Open the practice page</a></p></div>').join('');
 for (const g of EXD.GROUPS) for (const x of g.exams) {
   const ups = EXU.filter(u => u.exam === x.slug), url = '/exam-updates/' + x.slug + '/';
-  out(url, page({ title: x.name + ' Updates – Results, Admit Card, Dates | Jonaki AI', desc: x.desc, url, xcss: XCSS, robots: ups.length ? 'index, follow' : 'noindex, follow',
+  const st = EXS[x.slug];
+  out(url, page({ title: st ? st.title : x.name + ' Updates – Results, Admit Card, Dates | Jonaki AI', desc: st ? st.description : x.desc, url, xcss: XCSS, robots: ups.length || (st && !st.thin) ? 'index, follow' : 'noindex, follow',
     ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
-    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' +
-      pyqCards(x.slug) + (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
-  if (ups.length) add(url, '0.7', exKey(ups[0]) || null);
+    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' + exStatus(st) +
+      pyqCards(x.slug) + (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : st ? '' : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
+  if (ups.length || (st && !st.thin)) add(url, '0.7', (st && st.checked) || exKey(ups[0]) || null);
   exPages++;
 }
 const exCards = EXD.GROUPS.map(g => '<h2>' + esc(g.name) + '</h2><p class="xm">' + esc(g.blurb) + '</p><ul class="xg">' + g.exams.map(x => '<li data-x="' + esc((x.name + ' ' + x.body + ' ' + x.note).toLowerCase()) + '"><a class="xc" href="/exam-updates/' + x.slug + '/"><span class="xk">' + esc(x.body.toUpperCase()) + '</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.note) + '</p><span class="go">View updates →</span></a></li>').join('') + '</ul>').join('');
