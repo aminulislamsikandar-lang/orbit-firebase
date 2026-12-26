@@ -153,7 +153,7 @@
 // Top bar menus (event delegation: the landing header is drawn again after login checks)
 (function(){
   function closeAll(except){
-    document.querySelectorAll('.lpv .lp-dd.open,.lpv .lp-nav.open').forEach(function(n){ if (n !== except) n.classList.remove('open'); });
+    document.querySelectorAll('.lpv .lp-dd.open,.lpv .lp-nav.open').forEach(function(n){ if (n !== except && !(except && n.contains(except))) n.classList.remove('open'); });
     document.querySelectorAll('.lpv .lp-dt,.lpv .lp-mt').forEach(function(b){ b.setAttribute('aria-expanded', 'false'); });
   }
   document.addEventListener('click', function(e){

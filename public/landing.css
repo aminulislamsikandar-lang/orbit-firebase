@@ -81,11 +81,13 @@ body:has(.lpv) #app{max-width:none;padding:0}
  .lpv .lp-mt{display:inline-flex;align-items:center}
  .lpv .lp-groups{display:none;position:fixed;left:8px;right:8px;top:calc(68px + env(safe-area-inset-top,0px));max-height:calc(100svh - 160px);overflow:auto;flex-direction:column;gap:0;padding:10px;background:#fdf4e1;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;z-index:7}
  .lpv .lp-nav.open .lp-groups{display:flex}
- .lpv .lp-dt{display:block;width:100%;text-align:left;pointer-events:none;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.65;padding:8px 10px 2px}
- .lpv .lp-dt i{display:none}
- .lpv .lp-menu,.lpv .lp-dd:hover .lp-menu{display:block;position:static;min-width:0;padding:0 0 6px;border:0;box-shadow:none;background:transparent}
+ .lpv .lp-dt{display:block;width:100%;text-align:left;font-size:17px;padding:12px 10px}
+ .lpv .lp-dt i{float:right}
+ .lpv .lp-menu,.lpv .lp-dd:hover .lp-menu{display:none;position:static;min-width:0;padding:0 0 6px;border:0;box-shadow:none;background:transparent}
  .lpv .lp-menu::before{display:none}
+ .lpv .lp-dd.open .lp-menu{display:block}
 }
+@media(min-width:721px) and (max-width:1100px){.lpv .lp-dt{font-size:13px;padding:8px 5px}}
 
 /* Long page: sections below the hero. Same cream / green / black outline theme as the hero. */
 .lpv .lp-long{position:relative;z-index:1}
