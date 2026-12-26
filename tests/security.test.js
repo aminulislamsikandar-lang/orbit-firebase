@@ -82,7 +82,8 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
     // the ADRE guide books (maths, GK and the complete one): each is one file with the StPageFlip library inside and a small script that restores the reader's own edited text from their own localStorage. Pinned by hash: any change must be reviewed again.
     'public/adre-book-maths.html': '90a35cce9af5892758326827ec073b1e355a78890a3a4454f6f5992ee62189a5',
     'public/adre-book-complete.html': 'd471bb17425d7a71fbb65afe645c13a9f2c7f77d6cd5c971717d082949c968d6',
-    'public/adre-book-gk.html': '61dbea3bcf95d5b7f67c893a148e22a5ff5cdea6b4e955dab7abc7dd4f7f0cc0' };
+    'public/adre-book-gk.html': '61dbea3bcf95d5b7f67c893a148e22a5ff5cdea6b4e955dab7abc7dd4f7f0cc0',
+    'public/police-si-book.html': '7b6ccfeb0aa06fc2b2336e5e13ddea0ba3f878b7f42d3d24a080124dc57748c5' };
   const hosts = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x).filter(f => !VENDORED[f])) for (const m of read(f).matchAll(/https:\/\/([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) hosts.add(m[1]);
   const covered = h => csp.split(/[\s;]+/).some(tok => { const x = tok.replace(/^https:\/\//, ''); return x === h || (x.startsWith('*.') && h.endsWith(x.slice(1))); });
   const missing = [...hosts].filter(h => !NAV_ONLY.has(h) && !covered(h));

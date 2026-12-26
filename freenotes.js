@@ -271,6 +271,28 @@ const NOTES = [
       'Equations can be balanced by the oxidation number method or the half reaction (ion-electron) method. Both atoms and charge must balance.',
       'In a galvanic cell oxidation happens at the anode (negative) and reduction at the cathode (positive). Electrons flow from anode to cathode through the wire.'
     ]
+  },
+  {
+    "id": "class-11-chemistry-some-basic-concepts-of-chemistry",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 1,
+    "title": "Some Basic Concepts of Chemistry",
+    "summary": "This unit covers matter, measurement, the laws of chemical combination, the mole, chemical formulas and calculations based on balanced equations.",
+    "points": [
+      "Matter is classified into elements, compounds and mixtures.",
+      "Measurements use SI units; significant figures show their precision.",
+      "Laws: conservation of mass, definite and multiple proportions, gaseous volumes, Avogadro.",
+      "Dalton’s theory says matter is made of atoms.",
+      "Atomic masses are measured relative to carbon-12; molecular mass is the sum of atomic masses.",
+      "One mole contains 6.022 × 10²³ particles; moles = mass ÷ molar mass.",
+      "Mass per cent gives the empirical formula; molar mass then gives the molecular formula.",
+      "A balanced equation gives mole ratios of reactants and products.",
+      "The limiting reagent decides how much product is formed.",
+      "Concentration: mass per cent, mole fraction, molarity and molality."
+    ]
   }
 ];
 
