@@ -12,8 +12,6 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 12p
 .in{font-size:3.6cqw;line-height:1.5;height:100%;padding:1.3em 2.3em 3em;position:relative}
 /* binding: each leaf curves down into the spine and shows a stack of page edges outside */
 .page:not(.cover) .in::before,.page:not(.cover) .in::after{content:"";position:absolute;top:0;bottom:0;pointer-events:none}
-.page.--left .in::after{right:0;width:12%;background:linear-gradient(270deg,rgba(38,24,8,.62) 0,rgba(60,42,18,.34) 7%,rgba(90,66,30,.14) 30%,rgba(255,255,255,.18) 62%,rgba(255,255,255,0) 100%)}
-.page.--right .in::after{left:0;width:12%;background:linear-gradient(90deg,rgba(38,24,8,.62) 0,rgba(60,42,18,.34) 7%,rgba(90,66,30,.14) 30%,rgba(255,255,255,.18) 62%,rgba(255,255,255,0) 100%)}
 .page.--left .in::before,.page.--right .in::before{width:9px;background:repeating-linear-gradient(90deg,#fbf6e8 0 2px,#c9bb98 2px 3px)}
 .page.--left .in::before{left:0}.page.--right .in::before{right:0}
 #wrap{position:relative}#book{position:relative;z-index:1}
