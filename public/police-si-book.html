@@ -206,6 +206,13 @@ pf.on('changeState',function(e){if(e.data==='flipping')rustle()});
 $('prev').onclick=function(){pf.flipPrev()};$('next').onclick=function(){pf.flipNext()};
 $('cov').onclick=function(){pf.flip(0)};$('con').onclick=function(){pf.flip(1)};
 $('snd').onclick=function(){sound=!sound;this.textContent=sound?'Sound on':'Sound off';this.classList.toggle('off',!sound)};
+/* phone: ek tap se page palto (daayan aadha aage, baayan aadha peeche) */
+(function(){var s=null,bk=$('book');
+bk.addEventListener('touchstart',function(e){var t=e.touches[0];s=e.touches.length===1?{x:t.clientX,y:t.clientY,t:Date.now()}:null},{passive:true});
+bk.addEventListener('touchend',function(e){var a=s;s=null;if(!a)return;var t=e.changedTouches[0];
+ if(Date.now()-a.t>=250||Math.abs(t.clientX-a.x)>10||Math.abs(t.clientY-a.y)>10)return;
+ if(body.classList.contains('editing')||body.classList.contains('zoomed')||e.target.closest('a,button,input,select,textarea,label,[data-go]'))return;
+ var r=bk.getBoundingClientRect();if(t.clientX>r.left+r.width/2)pf.flipNext();else pf.flipPrev()},{passive:true})})();
 document.addEventListener('keydown',function(e){if(e.target.isContentEditable)return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev()});
 $('book').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b&&!body.classList.contains('editing'))pf.flip(+b.dataset.go)});
 $('edit').onclick=function(){var on=body.classList.toggle('editing');this.classList.toggle('on',on);this.textContent=on?'Edit ho gaya':'Edit';eds.forEach(function(el){if(!el.closest('.cover')&&el.dataset.k.indexOf('toc'))el.contentEditable=on})};
