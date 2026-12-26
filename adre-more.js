@@ -6,7 +6,10 @@ const SHORT = { 'adre-gk': 'ag', 'adre-maths': 'am', 'adre-reasoning': 'ar', 'ad
 module.exports = function fill(courses) {
   return courses.map(c => {
     const sid = SHORT[c.id], d = DATA[sid]; if (!d) return c;
-    return { ...c, chapters: c.chapters.map(ch => {
+    // Data entries with a `title` add a new chapter, placed before the PYQ chapters (11, 12).
+    const added = Object.keys(d).filter(no => d[no].title && !c.chapters.some(ch => ch.no === +no))
+      .map(no => ({ no: +no, title: d[no].title, locked: true }));
+    return { ...c, chapters: [...c.chapters, ...added].sort((a, b) => a.no - b.no).map(ch => {
       const x = ch.locked ? d[String(ch.no)] : null; if (!x) return ch;
       const { locked, ...rest } = ch;
       const qs = x.qs.map((q, i) => ({ id: `${sid}${ch.no}-${i + 1}`, no: i + 1, label: `Q${i + 1}.`, text: q.t, options: q.o.map((o, j) => `${OPT[j]}) ${o}`) }));

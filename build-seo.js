@@ -94,7 +94,7 @@ for (const c of Q.courses) {
     const lang = langOf(ch.sections.flatMap(s => s.questions.map(q => q.text)));
     const ld = [crumbs([['Jonaki', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
       '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description: desc, url: SITE + url, inLanguage: lang,
-      educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : 'ADRE (teacher recruitment exam)') : clsName, learningResourceType: answered ? 'Exercise questions with solutions' : (mcqN ? 'Exercise questions with practice MCQs' : 'Exercise questions'),
+      educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : c.exam === 'Assam TGT' ? 'Assam TGT (teacher recruitment exam)' : 'ADRE (teacher recruitment exam)') : clsName, learningResourceType: answered ? 'Exercise questions with solutions' : (mcqN ? 'Exercise questions with practice MCQs' : 'Exercise questions'),
       teaches: names.en || names.as, isAccessibleForFree: true, provider: ORG,
       isPartOf: { '@type': 'Course', name: cName, url: SITE + cBase }
     }, lm ? { dateModified: lm } : {})];
@@ -122,7 +122,7 @@ for (const c of Q.courses) {
   const cLd = [crumbs([['Jonaki', '/'], [clsName, clsBase], [cName, cBase]]), Object.assign({
     '@context': 'https://schema.org', '@type': 'Course', name: cName, description: cDesc, url: SITE + cBase, provider: ORG,
     inLanguage: langOf(chs.flatMap(h => h.sections.flatMap(s => s.questions.map(q => q.text)))), isAccessibleForFree: true,
-    educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : 'ADRE (teacher recruitment exam)') : clsName
+    educationalLevel: c.class === 19 ? (c.exam === 'SSC CHSL' ? 'SSC CHSL (10+2 level exam)' : c.exam === 'Assam TGT' ? 'Assam TGT (teacher recruitment exam)' : 'ADRE (teacher recruitment exam)') : clsName
   }, cDate ? { dateModified: cDate } : {})];
   out(cBase, page({ title: cTitle, desc: cDesc, url: cBase, ld: cLd, body: '<nav><a href="/">Jonaki</a> › <a href="/learn/">Classes</a> › <a href="' + clsBase + '">' + esc(clsName) + '</a></nav><h1>' + esc(cName) + '</h1>' +
     '<p>' + chs.length + ' chapters and ' + cQ + ' textbook questions' + (cSol ? ', with ready-made solutions for ' + cSol + ' of them' : '') + '. Free on Jonaki AI.</p><ul>' + links.join('') + '</ul><a class="cta" href="/">Open Jonaki</a>' +
