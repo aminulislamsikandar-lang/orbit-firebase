@@ -4,7 +4,7 @@ const hasAs = s => /[\u0980-\u09FF]/.test(String(s || ''));
 const MAX_TITLE = 60, MAX_DESC = 158;
 
 const SUBJECT_SHORT = { 'Mathematics': 'Maths' };
-const SUBJECT_AS = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী' };
+const SUBJECT_AS = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'First Flight': 'ইংৰাজী' };
 const CLASS_AS = { 2: 'দ্বিতীয়', 3: 'তৃতীয়', 6: 'ষষ্ঠ', 7: 'সপ্তম', 8: 'অষ্টম', 9: 'নৱম', 10: 'দশম' };
 
 const subShort = c => SUBJECT_SHORT[c.subject] || c.subject;
@@ -69,9 +69,26 @@ function courseMeta(c, nChapters, answered, total) {
   if (isAsMedium(c) && asSub && asCls) cands.push(P + ' ' + tail + ' | ' + asCls + ' শ্ৰেণীৰ ' + asSub + (answered > 0 ? ' প্ৰশ্নোত্তৰ' : ' প্ৰশ্ন'));
   const mk = isAsMedium(c) && !isAdre(c) ? ' (Assamese Medium)' : '', P0 = isAdre(c) ? c.subject : plainLabel(c) + ' ' + subShort(c);
   cands.push(P + mk + ' ' + tail, P0 + mk + ' ' + tail, P0 + mk + ' Questions', P + ' ' + tail);
+  // Search Console: students type "class 9 maths assamese medium", so Assamese-medium school subjects keep those words together.
+  if (isAsMedium(c) && !isAdre(c)) return asCourseMeta(c, nChapters, answered, total);
   const title = pick(cands);
   let desc = P + (isAsMedium(c) && !isAdre(c) ? ' (Assamese medium)' : '') + ': ' + nChapters + ' chapters with ' + total + ' textbook questions' +
     (answered > 0 ? ', and ready-made solutions for ' + answered + ' of them' : '') + '. Free on Jonaki AI.';
+  return { title, desc: clip(desc, MAX_DESC) };
+}
+
+// Subject hub page of an Assamese-medium school class.
+function asCourseMeta(c, nChapters, answered, total) {
+  const asSub = SUBJECT_AS[c.subject], asCls = CLASS_AS[c.class], word = answered > 0 ? ' Solutions' : ' Questions';
+  const name = plainLabel(c) + ' ' + (c.subject === 'First Flight' ? 'English First Flight' : subShort(c));
+  const mk = c.subject === 'Assamese' ? '' : ' Assamese Medium';   // the subject name already says it
+  const as = asCls && asSub ? ' | ' + asCls + ' শ্ৰেণী' + (c.subject === 'Assamese' ? 'ৰ ' : ' ') + asSub : '';
+  const title = pick([name + mk + word + as, name + mk + word, name + mk]);
+  const board = c.class === 9 || c.class === 10 ? ' (SEBA)' : '';
+  const head = name + (mk ? ' Assamese medium' : '') + board + ': ' + nChapters + (nChapters === 1 ? ' chapter, ' : ' chapters, ') + total + ' textbook questions' +
+    (answered > 0 ? ', ' + answered + ' with solutions' : ', listed chapter-wise') + '.';
+  const local = asCls && asSub ? ' ' + asCls + ' শ্ৰেণীৰ ' + asSub + 'ৰ প্ৰশ্ন।' : '';
+  const desc = [head + local + ' Free on Jonaki AI.', head + local, head + ' Free on Jonaki AI.'].find(d => d.length <= MAX_DESC) || head;
   return { title, desc: clip(desc, MAX_DESC) };
 }
 

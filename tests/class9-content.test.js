@@ -14,7 +14,7 @@ t('maths9-figs: 86 figures, every one is a plain SVG with no script or link', Ob
 t('maths9-figs: each figure belongs to a question and is attached to it (fig or figs)', Object.keys(FIGS).every(id => { const q = qsOf(M).find(x => x.id === id); return q && (Array.isArray(FIGS[id]) ? Array.isArray(q.figs) && q.figs.length === FIGS[id].length : q.fig === FIGS[id]); }));
 // ---- Assamese ----
 t('assamese9: keeps the id the app already knows (c9-assamese-as) and its medium', A.id === 'c9-assamese-as' && A.subject === 'Assamese' && A.class === 9 && A.medium === 'Assamese' && A.sourceLang === 'Assamese');
-t('assamese9: 21 chapters, 1-16 open with 282 questions, 17-21 locked and empty', A.chapters.length === 21 && A.chapters.slice(0, 16).every(c => !c.locked && c.sections.length) && A.chapters.slice(16).every(c => c.locked && !c.sections.length) && qsOf(A).length === 282);
+t('assamese9: 21 chapters, 1-16, 20 and 21 open with 302 questions, 17-19 locked and empty', A.chapters.length === 21 && A.chapters.every((c, i) => i < 16 || i > 18 ? !c.locked && c.sections.length : c.locked && !c.sections.length) && qsOf(A).length === 302);
 t('assamese9: every question id starts as9c<chapter>- of its own chapter', A.chapters.slice(0, 16).every(c => qsOf({ chapters: [c] }).every(q => q.id.startsWith('as9c' + c.no + '-'))));
 t('assamese9: every open chapter carries the lesson text the AI works from', A.chapters.slice(0, 16).every(c => typeof c.context === 'string' && c.context.length > 200));
 t('assamese9: every question has text', qsOf(A).every(q => typeof q.text === 'string' && q.text.length > 2));

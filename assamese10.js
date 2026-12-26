@@ -1206,7 +1206,41 @@ const CH12 = {
   ]
 };
 
-const OPEN = { 1: CH1, 2: CH2, 3: CH3, 4: CH4, 5: CH5, 6: CH6, 7: CH7, 8: CH8, 9: CH9, 10: CH10, 11: CH11, 12: CH12, 13: CH13, 14: CH14, 15: CH15, 16: CH16 };
+const NOTES22 = `Chapter 22 "ভাৱ সম্প্ৰসাৰণ" (expanding an idea), Class X Assamese composition. These are common sayings chosen for practice, not copied from a textbook.
+
+HOW TO ANSWER (in simple Assamese)
+1. Do not copy the saying as a heading inside the answer; start with its plain meaning.
+2. Explain the hidden idea and why it is true.
+3. Give one or two examples from life, history or nature.
+4. End with the lesson in one or two lines.
+Write about 100 to 150 words in two or three short paragraphs, in the third person, without repeating points.`;
+
+const CH22 = {
+  no: 22, title: 'ভাৱ সম্প্ৰসাৰণ', kind: 'ৰচনা',
+  context: NOTES22,
+  sections: [
+    { title: 'নিয়ম', questions: [
+      mk(22)(1, '', 'ভাৱ সম্প্ৰসাৰণ কাক বোলে? ইয়াক লিখোঁতে কি কি কথালৈ মন ৰাখিব লাগে?')
+    ] },
+    { title: 'অনুশীলনৰ বাবে (ভাৱ সম্প্ৰসাৰণ কৰা)', questions: [
+      'পৰিশ্ৰমেই সৌভাগ্যৰ মূল।',
+      'একতাই বল।',
+      'বিদ্যা অমূল্য ধন।',
+      'চকচক কৰিলেই সোণ নহয়।',
+      'অহংকাৰ পতনৰ মূল।',
+      'সময় আৰু সোঁত কালৈকো নাৰয়।',
+      'যতনেহে ৰতন মিলে।',
+      'যেনে কৰ্ম তেনে ফল।',
+      'স্বাস্থ্যই সম্পদ।',
+      'সৎ সংগত স্বৰ্গ বাস, অসৎ সংগত সৰ্বনাশ।'
+    ].map((t, i) => mk(22)(i + 2, String(i + 1), "ভাৱ সম্প্ৰসাৰণ কৰা: '" + t + "'")) }
+  ]
+};
+
+const CH20 = {"no": 20, "title": "আবেদন আৰু প্ৰতিবেদন লিখন", "kind": "ৰচনা", "context": "Composition practice, not copied from a textbook. Answer in simple Assamese. Application: date, receiver, subject, salutation, body, closing and applicant; use blanks for names, places and dates. Report: headline, place and date, what happened in order, and a short ending; do not invent real people or events, use blanks.", "sections": [{"title": "আবেদন পত্ৰ", "questions": [{"id": "as10c20-1", "no": 1, "label": "1", "text": "অসুস্থতাৰ বাবে তিনিদিনৰ ছুটি বিচাৰি প্ৰধান শিক্ষকলৈ এখন আবেদন পত্ৰ লিখা।"}, {"id": "as10c20-2", "no": 2, "label": "2", "text": "মাচুল ৰেহাই বিচাৰি প্ৰধান শিক্ষকলৈ এখন আবেদন পত্ৰ লিখা।"}, {"id": "as10c20-3", "no": 3, "label": "3", "text": "স্থানান্তৰ প্ৰমাণ পত্ৰ (T.C.) বিচাৰি প্ৰধান শিক্ষকলৈ এখন আবেদন পত্ৰ লিখা।"}, {"id": "as10c20-4", "no": 4, "label": "4", "text": "তোমাৰ অঞ্চলৰ বেয়া ৰাস্তাটো মেৰামতি কৰিবলৈ অনুৰোধ জনাই সংশ্লিষ্ট বিষয়ালৈ এখন আবেদন পত্ৰ লিখা।"}]}, {"title": "প্ৰতিবেদন", "questions": [{"id": "as10c20-5", "no": 5, "label": "5", "text": "তোমাৰ বিদ্যালয়ত উদ্‌যাপন কৰা স্বাধীনতা দিৱসৰ বিষয়ে এখন প্ৰতিবেদন লিখা।"}, {"id": "as10c20-6", "no": 6, "label": "6", "text": "তোমাৰ বিদ্যালয়ত উদ্‌যাপন কৰা বিশ্ব পৰিৱেশ দিৱসৰ বিষয়ে এখন প্ৰতিবেদন লিখা।"}, {"id": "as10c20-7", "no": 7, "label": "7", "text": "তোমাৰ বিদ্যালয়ৰ বাৰ্ষিক ক্ৰীড়া সমাৰোহৰ বিষয়ে বাতৰি কাকতলৈ এখন প্ৰতিবেদন লিখা।"}, {"id": "as10c20-8", "no": 8, "label": "8", "text": "তোমাৰ অঞ্চলত হোৱা বানপানীৰ বিষয়ে এখন প্ৰতিবেদন লিখা।"}]}]};
+const CH21 = {"no": 21, "title": "ৰচনা", "kind": "ৰচনা", "context": "Composition practice, not copied from a textbook. Answer in simple Assamese. Essay: a short introduction, 3 or 4 paragraphs with sub-headings, and a conclusion, about 200 to 250 words. Use only facts you are sure of.", "sections": [{"title": "অনুশীলনৰ বাবে", "questions": [{"id": "as10c21-1", "no": 1, "label": "1", "text": "ৰচনা লিখা: 'মোৰ বিদ্যালয়'"}, {"id": "as10c21-2", "no": 2, "label": "2", "text": "ৰচনা লিখা: 'অসমৰ বিহু'"}, {"id": "as10c21-3", "no": 3, "label": "3", "text": "ৰচনা লিখা: 'পৰিৱেশ প্ৰদূষণ'"}, {"id": "as10c21-4", "no": 4, "label": "4", "text": "ৰচনা লিখা: 'বিজ্ঞান: আশীৰ্বাদ নে অভিশাপ'"}, {"id": "as10c21-5", "no": 5, "label": "5", "text": "ৰচনা লিখা: 'ছাত্ৰ জীৱন'"}, {"id": "as10c21-6", "no": 6, "label": "6", "text": "ৰচনা লিখা: 'সময়ৰ মূল্য'"}, {"id": "as10c21-7", "no": 7, "label": "7", "text": "ৰচনা লিখা: 'গছ-গছনিৰ উপকাৰিতা'"}, {"id": "as10c21-8", "no": 8, "label": "8", "text": "ৰচনা লিখা: 'ইণ্টাৰনেট'"}, {"id": "as10c21-9", "no": 9, "label": "9", "text": "ৰচনা লিখা: 'অসমৰ বানপানী'"}, {"id": "as10c21-10", "no": 10, "label": "10", "text": "ৰচনা লিখা: 'তোমাৰ প্ৰিয় কবি'"}]}]};
+
+const OPEN = { 1: CH1, 2: CH2, 3: CH3, 4: CH4, 5: CH5, 6: CH6, 7: CH7, 8: CH8, 9: CH9, 10: CH10, 11: CH11, 12: CH12, 13: CH13, 14: CH14, 15: CH15, 16: CH16, 20: CH20, 21: CH21, 22: CH22 };
 module.exports = {
   id: 'c10-assamese',
   both: true,   // same textbook in Assamese and English medium
@@ -1214,5 +1248,5 @@ module.exports = {
   class: 10,
   medium: 'Assamese',
   sourceLang: 'Assamese',
-  chapters: C.map((title, i) => OPEN[i + 1] || { no: i + 1, title, locked: true, sections: [] }).concat(X.map(([title, kind], i) => ({ no: C.length + i + 1, title, kind, locked: true, sections: [] })))
+  chapters: C.map((title, i) => OPEN[i + 1] || { no: i + 1, title, locked: true, sections: [] }).concat(X.map(([title, kind], i) => OPEN[C.length + i + 1] || { no: C.length + i + 1, title, kind, locked: true, sections: [] }))
 };

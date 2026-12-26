@@ -11,7 +11,7 @@ for (const [id, [subject, medium, n]] of Object.entries(want)) {
   const c = course(id);
   t(id + ': Class 10, subject "' + subject + '", ' + (medium || 'English') + ' medium, ' + n + ' chapters', !!c && c.class === 10 && c.subject === subject && c.medium === medium && c.chapters.length === n);
   const open = id === 'c10-arabic-as' ? 12 : id === 'c10-assamese' ? 16 : 0;   // all 12 Arabic lessons have content; Assamese has chapters 1-16 (the whole textbook; chapter 17 and the extra sections stay locked); Advanced Maths is index only
-  t(id + ': ' + (open ? 'the first ' + open + ' chapter(s) have notes and questions and are open, the rest are' : 'every chapter is') + ' locked with no questions yet', !!c && c.chapters.every((ch, i) => i < open ? !ch.locked && !!ch.context && ch.sections.length > 0 : ch.locked === true && (ch.sections || []).length === 0 && !ch.context));
+  t(id + ': ' + (open ? 'the first ' + open + ' chapter(s) have notes and questions and are open, the rest are' : 'every chapter is') + ' locked with no questions yet', !!c && c.chapters.every((ch, i) => i < open || (id === 'c10-assamese' && i >= 19) ? !ch.locked && !!ch.context && ch.sections.length > 0 : ch.locked === true && (ch.sections || []).length === 0 && !ch.context));
   t(id + ': chapter numbers run 1..n without gaps', !!c && c.chapters.every((ch, i) => ch.no === i + 1));
 }
 t('Arabic lesson titles are the 12 lessons of the textbook', course('c10-arabic-as').chapters[0].title === 'من القرآن الكريم' && course('c10-arabic-as').chapters[11].title === 'رجل ونمر');
@@ -38,6 +38,7 @@ t('Assamese chapter 1 has 22 questions with unique ids starting as10c1-', asQs.l
 t('every Assamese chapter 1 question has text and a number', asQs.every(x => x.text && Number.isInteger(x.no)));
 t('Assamese chapter 1 notes are hidden in the public file (no context, no notes text)', !!PUBAS && !JSON.stringify(PUBAS).includes('THE SONG IN OUR WORDS') && PUBAS.chapters[0].sections.length === 3 && PUBAS.chapters[16].locked === true);
 [[2, 13], [3, 20], [4, 26], [5, 21], [6, 30], [7, 28], [8, 24], [9, 18], [10, 19], [11, 19], [12, 46], [13, 25], [14, 16], [15, 16], [16, 17]].forEach(([no, n]) => { const l = qsOf(course('c10-assamese').chapters[no - 1]); t('Assamese chapter ' + no + ' has ' + n + ' questions, unique ids starting as10c' + no + '-, and hidden notes', l.length === n && new Set(l.map(x => x.id)).size === n && l.every(x => x.id.startsWith('as10c' + no + '-') && x.text && Number.isInteger(x.no)) && course('c10-assamese').chapters[no - 1].context.length > 3000 && !JSON.stringify(PUBAS.chapters[no - 1]).includes('Notes for the AI')); });
-t('Assamese chapters 17-22 are still locked with no questions', course('c10-assamese').chapters.slice(16).every(ch => ch.locked === true && (ch.sections || []).length === 0));
+t('Assamese chapters 17-19 are still locked with no questions', course('c10-assamese').chapters.slice(16, 19).every(ch => ch.locked === true && (ch.sections || []).length === 0));
+t('Assamese chapter 22 is open with 11 questions and hidden notes', !course('c10-assamese').chapters[21].locked && qsOf(course('c10-assamese').chapters[21]).length === 11 && !JSON.stringify(PUBAS.chapters[21]).includes('HOW TO ANSWER'));
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
