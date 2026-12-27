@@ -10,19 +10,19 @@ ok(new Set(slugs).size === slugs.length, 'every exam has a unique slug');
 ok(slugs.every(s => /^[a-z0-9-]+$/.test(s)), 'slugs are url-safe');
 ok(exams.every(x => x.name && x.body && x.note && x.desc), 'every exam has a name, conducting body, note and description');
 const src = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
-ok((src.match(/<a class="lp-card" href="\/exam-updates\/">/g) || []).length === 2, 'the Exam updates card links to /exam-updates/ in the static HTML and in the login page');
+ok((src.match(/<li><a href="\/exam-updates\/">Latest notices /g) || []).length === 2, 'the Exam updates section links to /exam-updates/ ("Latest notices") in the static HTML and in the login page');
 ok(!/<h3>Exam updates<\/h3><p class="d">[^<]*<\/p><span class="tag">Coming soon/.test(src), 'the Exam updates card no longer says Coming soon');
 const upd = path.join(root, 'seo-content', 'exam-updates.json'), keep = fs.existsSync(upd) ? fs.readFileSync(upd, 'utf8') : null;
 try {
   fs.writeFileSync(upd, JSON.stringify([
     { exam: 'adre-grade-3', category: 'Admit card', title: 'Test notice', keyDate: 'Exam: 12 Feb', sourceUrl: 'https://example.gov.in/n', sourceName: 'example.gov.in', publishedAt: '2027-01-17' },
-    { exam: 'adre-grade-4', category: 'Results', title: 'No https source', sourceUrl: 'http://x', publishedAt: '2027-01-18' },
+    { exam: 'dme-assam', category: 'Results', title: 'No https source', sourceUrl: 'http://x', publishedAt: '2027-01-18' },
     { exam: 'adre-grade-3', category: 'Notification', title: 'Undated notice', sourceUrl: 'https://example.gov.in/u', addedAt: '2027-02-01' },
     { exam: 'no-such-exam', category: 'Results', title: 'Unknown exam', sourceUrl: 'https://x.in', publishedAt: '2027-01-18' }]));
   cp.execFileSync(process.execPath, [path.join(root, 'build-seo.js')], { cwd: root, stdio: 'ignore' });
   const hub = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'index.html'), 'utf8');
   const a3 = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'adre-grade-3', 'index.html'), 'utf8');
-  const a4 = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'adre-grade-4', 'index.html'), 'utf8');
+  const a4 = fs.readFileSync(path.join(root, 'public', 'exam-updates', 'dme-assam', 'index.html'), 'utf8');
   ok(exams.every(x => fs.existsSync(path.join(root, 'public', 'exam-updates', x.slug, 'index.html'))), 'one page per exam is written');
   ok(hub.includes('Choose your Assam exam') && hub.includes('Test notice'), 'the hub shows the exam list and the latest update');
   ok(/content="index, follow"/.test(a3) && a3.includes('Source: example.gov.in'), 'an exam with a valid update is indexable and shows its source');
