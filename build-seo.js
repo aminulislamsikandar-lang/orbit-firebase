@@ -359,6 +359,8 @@ out('/exam-updates/', page({ title: 'Assam Exams List and Updates – HSLC, HS, 
     '<script>(function(){var i=document.getElementById("xs");if(!i)return;i.addEventListener("input",function(){var q=i.value.toLowerCase();document.querySelectorAll("[data-x]").forEach(function(e){e.hidden=!!q&&e.getAttribute("data-x").indexOf(q)<0})})})()</script>' }));
 add('/exam-updates/', '0.8', EXU.length ? (exKey(EXU[0]) || LM.gitDate('exam-data.js')) : LM.gitDate('exam-data.js'));
 add('/', '1.0', LM.gitDate('public/index.html'));
+// Page-turn books are hand-written pages in public/, so list them here.
+['adre-book', 'adre-book-complete', 'adre-book-maths', 'adre-book-gk', 'adre-book-assamese', 'police-si-book', 'python-book'].forEach(n => add('/' + n + '.html', '0.8', LM.gitDate('public/' + n + '.html')));
 add('/learn/', '0.9', LM.newest(Object.values(classes).flat().map(x => x.date)));
 add('/notes/', '0.7', LM.gitDate('freenotes.js'));
 // Sitemaps: sitemap.xml is an index; one file for the general pages and one per class, so Search Console shows indexing per class.

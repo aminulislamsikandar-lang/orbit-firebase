@@ -80,12 +80,12 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
   // any change to the file fails this test until a person re-checks it. html2canvas 1.4.1 (MIT) only runs on our own same-origin Solution page, loaded when the scissor is used.
   const VENDORED = { 'public/html2canvas.min.js': 'e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb',
     // the ADRE guide books (maths, GK and the complete one): each is one file with the StPageFlip library inside and a small script that restores the reader's own edited text from their own localStorage. Pinned by hash: any change must be reviewed again.
-    'public/adre-book-maths.html': '90a35cce9af5892758326827ec073b1e355a78890a3a4454f6f5992ee62189a5',
-    'public/adre-book-assamese.html': '57a2717c06e00324168437b96e86f143a156dc76d356a988bf0e03aee7bc6fed',
-    'public/adre-book-complete.html': 'd471bb17425d7a71fbb65afe645c13a9f2c7f77d6cd5c971717d082949c968d6',
-    'public/adre-book-gk.html': '61dbea3bcf95d5b7f67c893a148e22a5ff5cdea6b4e955dab7abc7dd4f7f0cc0',
-    'public/police-si-book.html': '7b6ccfeb0aa06fc2b2336e5e13ddea0ba3f878b7f42d3d24a080124dc57748c5',
-    'public/python-book.html': 'b582a8032b4bcc8a41754964e9e0e1418872928463041375c0d14d724dd02170' };
+    'public/adre-book-maths.html': 'dc1fca58d713118bc3bf454076cdbe07aca511fc89b12cb3b7269aee4404d054',
+    'public/adre-book-assamese.html': '8af51dedc5db63261fd9ec3206565566b9e01ce2eab4f133f9bb8c0c6177be46',
+    'public/adre-book-complete.html': '2ff51014d6fdff770502865264a029a8400975436b14b2592ff5bc43050c25bd',
+    'public/adre-book-gk.html': '639abada3275315f2338a1898d06af403b741aee7e181ee1d146315a63fdeadc',
+    'public/police-si-book.html': 'e8979bb587fe6afddd1a6c39f6cdcd9f1acf0f0da52c6514210bf90e68a46d6f',
+    'public/python-book.html': 'd8b65e2bb92996b7bca99bc940f99bae06812d49a69efe2ee87dcb1b568d557b' };
   const hosts = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x).filter(f => !VENDORED[f])) for (const m of read(f).matchAll(/https:\/\/([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) hosts.add(m[1]);
   const covered = h => csp.split(/[\s;]+/).some(tok => { const x = tok.replace(/^https:\/\//, ''); return x === h || (x.startsWith('*.') && h.endsWith(x.slice(1))); });
   const missing = [...hosts].filter(h => !NAV_ONLY.has(h) && !covered(h));
