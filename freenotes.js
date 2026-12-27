@@ -308,7 +308,265 @@ const NOTES = [
   {"id": "class-9-science-sound", "course": "c9-science", "cls": 9, "subject": "Science", "medium": "English", "no": 12, "title": "Sound", "summary": "Sound is produced by vibrating objects and travels as longitudinal waves of compressions and rarefactions through a material medium. Its pitch, loudness and quality depend on frequency, amplitude and the nature of the source, and it has useful applications such as echo, SONAR and ultrasound.", "points": ["Sound is produced when an object vibrates, and it produces the sensation of hearing in the ear.", "Sound needs a material medium such as air, water or a solid, and cannot travel through a vacuum.", "In a sound wave the particles only vibrate about their mean positions and only the disturbance travels forward.", "Sound is a longitudinal wave made of compressions (high pressure) and rarefactions (low pressure).", "The wavelength, frequency, time period and amplitude describe a wave, and speed v = frequency × wavelength.", "Pitch depends on frequency, loudness depends on amplitude, and quality (timbre) lets us tell two sounds of the same pitch and loudness apart.", "The speed of sound is greatest in solids, less in liquids and least in gases, and it increases with temperature.", "An echo is heard when the reflected sound arrives at least 0.1 s after the original, so the reflector must be at least about 17.2 m away.", "The audible range of humans is 20 Hz to 20 kHz; sound below it is infrasound and above it is ultrasound.", "Ultrasound is used in SONAR (d = vt/2), cleaning, finding cracks in metals and medical imaging, and the human ear changes sound vibrations into signals for the brain."]},
   {"id": "class-9-science-why-do-we-fall-ill", "course": "c9-science", "cls": 9, "subject": "Science", "medium": "English", "no": 13, "title": "Why Do We Fall Ill?", "summary": "Health means physical, mental and social well-being, and it depends on our surroundings as well as on ourselves. Diseases are caused by infectious agents and other causes, spread in different ways, and are best controlled by prevention, good nutrition and vaccination.", "points": ["Health is a state of physical, mental and social well-being and not just the absence of disease.", "Our health depends on clean surroundings, safe water, food, economic condition and social harmony.", "Symptoms show that someone is ill but not which disease it is, so doctors use laboratory tests to confirm it.", "Acute diseases last a short time, while chronic diseases such as tuberculosis last long and weaken the body.", "Most diseases have an immediate cause and also contributory causes such as poor nutrition, poverty and unclean water.", "Infectious agents are viruses, bacteria, fungi, protozoa and worms, and each group needs a different treatment.", "Antibiotics such as penicillin act on bacteria by blocking their life processes, but they do not work on viruses.", "Infectious diseases spread through air, water, direct contact and vectors such as the Anopheles mosquito.", "The symptoms of a disease depend on the organ attacked, and the immune system responds with inflammation; HIV destroys this immune system.", "Prevention is better than cure: clean surroundings avoid exposure to microbes, and vaccination (started by Edward Jenner) builds immunity against specific diseases."]},
   {"id": "class-9-science-natural-resources", "course": "c9-science", "cls": 9, "subject": "Science", "medium": "English", "no": 14, "title": "Natural Resources", "summary": "Life on Earth depends on the soil, water and air of the Earth and the energy of the Sun. These resources interact with living things and move in cycles such as the water, nitrogen, carbon and oxygen cycles. Human activities pollute air, water and soil and damage the ozone layer, so we must use resources carefully.", "points": ["The lithosphere (soil and rocks), hydrosphere (water) and atmosphere (air) meet in the biosphere, where life exists.", "Living things are the biotic components, and air, water, soil and sunlight are the abiotic components of the environment.", "Air is mainly nitrogen (about 78 percent) and oxygen (about 21 percent); the level of carbon dioxide stays balanced by photosynthesis and by shell formation in marine animals.", "Winds are caused by uneven heating of land and sea, and rain forms when water vapour condenses on dust particles to make clouds.", "Burning of fossil fuels releases oxides of sulphur and nitrogen, which cause acid rain, smog and diseases, and lichens act as indicators of air pollution.", "Water is essential for all life processes, and it is polluted by fertilisers, pesticides, sewage, factory wastes and hot water (thermal pollution).", "Soil forms from rocks broken down by the Sun, water, wind and living organisms, and humus and microorganisms make the topsoil fertile.", "Soil erosion removes the topsoil, and plant roots, forests, terraces and cover crops help to prevent it.", "Biogeochemical cycles (water, nitrogen, carbon and oxygen) move materials between living things and the surroundings and keep nature in balance.", "Increase of carbon dioxide causes the greenhouse effect and global warming, and CFCs destroy the ozone layer that protects us from ultraviolet rays."]},
-  {"id": "class-9-science-improvement-in-food-resources", "course": "c9-science", "cls": 9, "subject": "Science", "medium": "English", "no": 15, "title": "Improvement in Food Resources", "summary": "As the population grows, we must raise the production of crops and animal products without damaging natural resources. This is done by improving crop varieties, managing nutrients, irrigation and cropping patterns, and protecting crops and stored grain. Animal husbandry, poultry, fisheries and bee-keeping give more food and income.", "points": ["Food production must increase because the population is growing and cultivable land cannot be increased much; the Green Revolution raised grain output and the White Revolution raised milk output.", "Cereals give carbohydrates, pulses give proteins, oilseeds give fats, and fruits and vegetables give vitamins and minerals.", "Kharif crops are grown in the rainy season and rabi crops in winter, and crop improvement includes variety improvement, production management and crop protection.", "New varieties are developed by hybridisation or by genetic modification for high yield, good quality, resistance to stress, shorter duration and wide adaptability.", "Plants need 16 nutrients: six macronutrients and seven micronutrients come from the soil, while air and water supply carbon, hydrogen and oxygen.", "Manure, compost, vermicompost and green manure improve the soil, while fertilisers give quick nutrients but harm soil and water if overused.", "Irrigation by wells, canals, river lift systems and tanks, together with rainwater harvesting, supplies water to crops.", "Mixed cropping, intercropping and crop rotation improve the use of nutrients and reduce risk, pests and diseases.", "Weeds, insect pests and diseases reduce yield and are controlled by preventive, biological and careful chemical methods, and stored grain needs cleaning, drying and fumigation.", "Cattle farming, poultry, composite fish culture, mariculture and bee-keeping provide milk, eggs, meat, fish, honey and wax with good management."]}
+  {"id": "class-9-science-improvement-in-food-resources", "course": "c9-science", "cls": 9, "subject": "Science", "medium": "English", "no": 15, "title": "Improvement in Food Resources", "summary": "As the population grows, we must raise the production of crops and animal products without damaging natural resources. This is done by improving crop varieties, managing nutrients, irrigation and cropping patterns, and protecting crops and stored grain. Animal husbandry, poultry, fisheries and bee-keeping give more food and income.", "points": ["Food production must increase because the population is growing and cultivable land cannot be increased much; the Green Revolution raised grain output and the White Revolution raised milk output.", "Cereals give carbohydrates, pulses give proteins, oilseeds give fats, and fruits and vegetables give vitamins and minerals.", "Kharif crops are grown in the rainy season and rabi crops in winter, and crop improvement includes variety improvement, production management and crop protection.", "New varieties are developed by hybridisation or by genetic modification for high yield, good quality, resistance to stress, shorter duration and wide adaptability.", "Plants need 16 nutrients: six macronutrients and seven micronutrients come from the soil, while air and water supply carbon, hydrogen and oxygen.", "Manure, compost, vermicompost and green manure improve the soil, while fertilisers give quick nutrients but harm soil and water if overused.", "Irrigation by wells, canals, river lift systems and tanks, together with rainwater harvesting, supplies water to crops.", "Mixed cropping, intercropping and crop rotation improve the use of nutrients and reduce risk, pests and diseases.", "Weeds, insect pests and diseases reduce yield and are controlled by preventive, biological and careful chemical methods, and stored grain needs cleaning, drying and fumigation.", "Cattle farming, poultry, composite fish culture, mariculture and bee-keeping provide milk, eggs, meat, fish, honey and wax with good management."]},
+  {
+    "id": "class-11-biology-the-living-world",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 1,
+    "title": "The Living World",
+    "summary": "This chapter is about the diversity of living organisms and how biologists identify, name and classify them.",
+    "points": [
+      "About 1.7–1.8 million species are known and described; this variety is called biodiversity.",
+      "Nomenclature gives each organism one name accepted all over the world.",
+      "Plant names follow ICBN and animal names follow ICZN.",
+      "Binomial nomenclature, given by Carolus Linnaeus, uses a generic name and a specific epithet.",
+      "The genus starts with a capital letter and the epithet with a small letter; printed names are in italics.",
+      "Characterisation, identification, classification and nomenclature are the basic processes of taxonomy.",
+      "Systematics also studies the evolutionary relationships among organisms.",
+      "Categories in ascending order: species, genus, family, order, class, phylum or division, kingdom.",
+      "The higher the category, the fewer the characters shared by its members."
+    ]
+  },
+  {
+    "id": "class-11-biology-biological-classification",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 2,
+    "title": "Biological Classification",
+    "summary": "This chapter explains the five kingdom classification, with a closer look at Monera, Protista and Fungi, and introduces viruses, viroids, prions and lichens.",
+    "points": [
+      "Whittaker (1969) proposed five kingdoms: Monera, Protista, Fungi, Plantae and Animalia.",
+      "His criteria were cell structure, body organisation, nutrition, reproduction and phylogenetic relationships.",
+      "Monera contains bacteria, which are prokaryotic and show the greatest metabolic diversity.",
+      "Archaebacteria live in harsh habitats; eubacteria include cyanobacteria. Mycoplasma lack a cell wall.",
+      "Protista includes single-celled eukaryotes: chrysophytes, dinoflagellates, euglenoids, slime moulds and protozoans.",
+      "Fungi are heterotrophs with chitin cell walls; their body is usually made of hyphae forming a mycelium.",
+      "Fungal classes: Phycomycetes, Ascomycetes, Basidiomycetes and Deuteromycetes.",
+      "Viruses are nucleoproteins; viroids are free RNA; prions are abnormally folded proteins.",
+      "Lichens are symbiotic associations of algae and fungi and indicate clean air."
+    ]
+  },
+  {
+    "id": "class-11-biology-plant-kingdom",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 3,
+    "title": "Plant Kingdom",
+    "summary": "This chapter describes the main groups of the plant kingdom: algae, bryophytes, pteridophytes, gymnosperms and angiosperms.",
+    "points": [
+      "Classification systems are artificial, natural or phylogenetic.",
+      "Algae are simple, thalloid, autotrophic and mostly aquatic.",
+      "Algae have three classes: Chlorophyceae, Phaeophyceae and Rhodophyceae.",
+      "Bryophytes live on soil but need water for sexual reproduction; their main body is a gametophyte.",
+      "Liverworts and mosses are the two groups of bryophytes.",
+      "Pteridophytes have a sporophyte with true roots, stem, leaves and vascular tissues.",
+      "Gymnosperms have naked ovules and seeds.",
+      "Angiosperms have flowers and seeds enclosed in fruits; they are dicots and monocots."
+    ]
+  },
+  {
+    "id": "class-11-biology-animal-kingdom",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 4,
+    "title": "Animal Kingdom",
+    "summary": "This chapter explains how animals are classified using basic features and describes the main phyla and the classes of vertebrates.",
+    "points": [
+      "Animals are classified by level of organisation, symmetry, germ layers, coelom, segmentation and notochord.",
+      "Porifera (sponges) have a canal system and choanocytes.",
+      "Cnidarians have cnidoblasts; ctenophores have comb plates.",
+      "Platyhelminthes are flat and acoelomate; aschelminthes are round and pseudocoelomate.",
+      "Annelids are segmented; arthropods, the largest phylum, have jointed appendages.",
+      "Molluscs have a mantle and usually a shell; echinoderms have a water vascular system.",
+      "Hemichordates are worm-like marine animals with proboscis, collar and trunk.",
+      "Chordates have a notochord, a dorsal hollow nerve cord and pharyngeal gill slits.",
+      "Vertebrates include cyclostomes, two classes of fishes, amphibians, reptiles, birds and mammals."
+    ]
+  },
+  {
+    "id": "class-11-biology-morphology-of-flowering-plants",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 5,
+    "title": "Morphology of Flowering Plants",
+    "summary": "This chapter gives the standard terms used to describe the root, stem, leaf, inflorescence, flower, fruit and seed, and describes the family Solanaceae.",
+    "points": [
+      "Roots are of tap, fibrous or adventitious type.",
+      "The stem has nodes, internodes and buds, and develops from the plumule.",
+      "A leaf has a leaf base, petiole and lamina; venation is reticulate or parallel.",
+      "Phyllotaxy may be alternate, opposite or whorled.",
+      "Inflorescence is of two main types: racemose and cymose.",
+      "A flower has four whorls: calyx, corolla, androecium and gynoecium.",
+      "Flowers are hypogynous, perigynous or epigynous, according to the position of the ovary.",
+      "Placentation may be marginal, axile, parietal, free central or basal.",
+      "The ripened ovary forms the fruit and the ovules form seeds.",
+      "Solanaceae, the potato family, includes tomato, brinjal, potato and chilli."
+    ]
+  },
+  {
+    "id": "class-11-biology-anatomy-of-flowering-plants",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 6,
+    "title": "Anatomy of Flowering Plants",
+    "summary": "This chapter describes the three tissue systems of flowering plants and the internal structure of the roots, stems and leaves of dicots and monocots.",
+    "points": [
+      "Anatomy is the study of the internal structure of organisms.",
+      "The three tissue systems are epidermal, ground and vascular.",
+      "Stomata have two guard cells and regulate transpiration and gaseous exchange.",
+      "Vascular bundles are radial in roots and usually conjoint in stems and leaves.",
+      "Open bundles have cambium; closed bundles do not.",
+      "A monocot root has more than six xylem bundles and a large pith.",
+      "A dicot stem has vascular bundles arranged in a ring.",
+      "A monocot stem has scattered vascular bundles with sclerenchymatous sheaths.",
+      "A dorsiventral leaf has palisade and spongy parenchyma; an isobilateral leaf does not."
+    ]
+  },
+  {
+    "id": "class-11-biology-structural-organisation-in-animals",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 7,
+    "title": "Structural Organisation in Animals",
+    "summary": "This chapter explains how cells form tissues, organs and organ systems, and describes the external features and internal organ systems of the frog.",
+    "points": [
+      "A tissue is a group of similar cells with intercellular substances that performs a function.",
+      "Two or more organs doing a common function form an organ system.",
+      "The common Indian frog is Rana tigrina, a cold blooded amphibian.",
+      "The body of a frog has a head and trunk, with no neck or tail.",
+      "The alimentary canal ends in the cloaca; liver and pancreas are digestive glands.",
+      "Frogs breathe through skin in water, and through skin, buccal cavity and lungs on land.",
+      "The circulatory system is closed and the heart has three chambers.",
+      "Frogs excrete urea through a pair of kidneys and ureters.",
+      "Fertilisation is external and the tadpole changes into the adult by metamorphosis."
+    ]
+  },
+  {
+    "id": "class-11-biology-cell-the-unit-of-life",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 8,
+    "title": "Cell: The Unit of Life",
+    "summary": "This chapter describes the cell theory, the structure of prokaryotic and eukaryotic cells and the structure and functions of cell organelles.",
+    "points": [
+      "The cell is the basic structural and functional unit of life.",
+      "All organisms are made of cells, and all cells arise from pre-existing cells.",
+      "Prokaryotic cells lack a membrane bound nucleus and organelles.",
+      "The cell membrane is explained by the fluid mosaic model of Singer and Nicolson.",
+      "The endomembrane system includes ER, Golgi apparatus, lysosomes and vacuoles.",
+      "Mitochondria are the sites of aerobic respiration and produce ATP.",
+      "Chloroplasts trap light energy for photosynthesis.",
+      "Ribosomes are 70S in prokaryotes and 80S in eukaryotes.",
+      "Cilia and flagella of eukaryotes have a 9+2 arrangement of microtubules.",
+      "The nucleus contains chromatin and nucleoli and controls cell activities."
+    ]
+  },
+  {
+    "id": "class-11-biology-biomolecules",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 9,
+    "title": "Biomolecules",
+    "summary": "This chapter describes the chemical compounds found in living tissues, mainly proteins, polysaccharides, nucleic acids and lipids, and explains how enzymes work.",
+    "points": [
+      "Water is the most abundant chemical in living organisms.",
+      "Grinding tissue in trichloroacetic acid gives acid soluble and acid insoluble fractions.",
+      "Primary metabolites have known roles; secondary metabolites include pigments, alkaloids and toxins.",
+      "Proteins are polymers of amino acids joined by peptide bonds.",
+      "Proteins have primary, secondary, tertiary and quaternary structure.",
+      "Polysaccharides such as starch, glycogen, cellulose and chitin are long chains of sugars.",
+      "Nucleic acids, DNA and RNA, are polymers of nucleotides.",
+      "Enzymes lower the activation energy of reactions.",
+      "Enzyme activity depends on temperature, pH and substrate concentration.",
+      "Enzymes are grouped into six classes; some need cofactors."
+    ]
+  },
+  {
+    "id": "class-11-biology-cell-cycle-and-cell-division",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 10,
+    "title": "Cell Cycle and Cell Division",
+    "summary": "This chapter describes the phases of the cell cycle and explains mitosis and meiosis and their significance.",
+    "points": [
+      "The cell cycle has two basic phases: interphase and M phase.",
+      "Interphase has G1, S and G2 phases; DNA replicates in the S phase.",
+      "Cells that stop dividing enter the quiescent G0 stage.",
+      "Mitosis has prophase, metaphase, anaphase and telophase.",
+      "Cytokinesis occurs by a furrow in animal cells and a cell plate in plant cells.",
+      "Mitosis keeps the chromosome number the same and helps in growth and repair.",
+      "Meiosis has two divisions and gives four haploid cells.",
+      "Prophase I has leptotene, zygotene, pachytene, diplotene and diakinesis.",
+      "Crossing over occurs in pachytene.",
+      "Meiosis keeps the species chromosome number constant and creates variation."
+    ]
+  },
+  {
+    "id": "class-11-biology-photosynthesis-in-higher-plants",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 11,
+    "title": "Photosynthesis in Higher Plants",
+    "summary": "This chapter explains how green plants use light energy to make sugar, covering the light reaction, the Calvin cycle, the C4 pathway and the factors affecting photosynthesis.",
+    "points": [
+      "Photosynthesis is the main source of food on earth and releases oxygen.",
+      "The oxygen released comes from water, not from carbon dioxide.",
+      "Light reactions occur in the membranes of chloroplasts; sugar is made in the stroma.",
+      "Chlorophyll a is the chief pigment; the others are accessory pigments.",
+      "PS II has the reaction centre P680 and PS I has P700.",
+      "Splitting of water at PS II gives protons, electrons and oxygen.",
+      "ATP is made by chemiosmosis using a proton gradient.",
+      "The Calvin cycle has carboxylation, reduction and regeneration stages.",
+      "One glucose needs 6 CO2, 18 ATP and 12 NADPH.",
+      "C4 plants have Kranz anatomy and no photorespiration.",
+      "Light, CO2, temperature and water affect the rate of photosynthesis."
+    ]
+  },
+  {
+    "id": "class-11-biology-respiration-in-plants",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 12,
+    "title": "Respiration in Plants",
+    "summary": "This chapter explains how plant cells break down food to release energy and store it as ATP, through glycolysis, fermentation, the Krebs cycle and the electron transport system.",
+    "points": [
+      "Respiration is the oxidation of food in cells with the release of energy.",
+      "Plants exchange gases through stomata and lenticels.",
+      "ATP is the energy currency of the cell.",
+      "Glycolysis occurs in the cytoplasm and gives two pyruvic acids from one glucose.",
+      "Fermentation occurs without oxygen and gives ethanol or lactic acid.",
+      "Pyruvate is converted to acetyl CoA before the Krebs cycle.",
+      "The Krebs cycle occurs in the mitochondrial matrix.",
+      "The electron transport system is on the inner mitochondrial membrane.",
+      "The respiratory pathway is amphibolic.",
+      "RQ is 1 for carbohydrates and less than 1 for fats."
+    ]
+  }
 ];
 
 // Each note also carries its Assamese version (freenotes-as.js): as = { title, summary, points[] }.

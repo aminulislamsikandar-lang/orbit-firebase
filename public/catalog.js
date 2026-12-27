@@ -21,7 +21,7 @@
     adre: { 19: [['adre-gk', 'General Knowledge'], ['adre-maths', 'Mathematics'], ['adre-reasoning', 'Reasoning'], ['adre-english', 'English Language'], ['adre-as-gk', 'General Knowledge'], ['adre-as-maths', 'Mathematics'], ['adre-as-reasoning', 'Reasoning'], ['adre-as-english', 'English Language'], ['adre-bn-gk', 'General Knowledge'], ['adre-bn-maths', 'Mathematics'], ['adre-bn-reasoning', 'Reasoning'], ['adre-bn-english', 'English Language']] },
     ssc: { 19: [['ssc-cgl-maths', 'Quantitative Aptitude'], ['ssc-cgl-reasoning', 'Reasoning'], ['ssc-cgl-gk', 'General Awareness']] },
     chsl: { 19: [['chsl-gi', 'General Intelligence'], ['chsl-ga', 'General Awareness'], ['chsl-qa', 'Quantitative Aptitude'], ['chsl-en', 'English Language']] },
-    ncert: { 11: [['c11-chemistry', 'Chemistry']] },
+    ncert: { 11: [['c11-chemistry', 'Chemistry'], ['c11-biology', 'Biology']] },
     ajb: { 7: [['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths-as'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-social-ajb', 'Social Science']] }
   };
   const mediums = ['Assamese', 'English'];
