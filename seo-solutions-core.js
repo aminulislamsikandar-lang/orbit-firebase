@@ -56,7 +56,9 @@ const blocks = arr => (arr || []).map(block).join('');
 // One question's solution as an HTML block (Assamese text, so lang="as"). Returns '' when there is nothing to show.
 function renderSolution(entry, label) {
   if (!entry) return '';
-  let h = blocks(entry.blocks);
+  // entry.figPub: the question's diagram(s) in entry.fig are our own SVG and may be printed on the public page
+  const lead = entry.figPub ? [].concat(entry.fig || []).map(v => '<figure>' + v.replace(/^<svg /, '<svg style="max-width:100%;height:auto" ') + '</figure>').join('') : '';
+  let h = lead + blocks(entry.blocks);
   if (entry.parts) h += entry.parts.map(p => '<h4>' + inline(p.h) + '</h4>' + blocks(p.blocks)).join('');
   if (Array.isArray(entry.tail)) h += blocks(entry.tail);
   if (!h) return '';

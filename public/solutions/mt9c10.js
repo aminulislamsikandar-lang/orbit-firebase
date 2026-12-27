@@ -208,6 +208,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"75.0\" cy=\"100.0\" r=\"65.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"225.0\" cy=\"100.0\" r=\"65.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"29.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"121.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"29.0\" y1=\"146.0\" x2=\"121.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"225.0\" y1=\"100.0\" x2=\"179.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"225.0\" y1=\"100.0\" x2=\"271.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"179.0\" y1=\"146.0\" x2=\"271.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"75.0\" y=\"94.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"225.0\" y=\"94.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O′</text><text x=\"21.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"129.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"171.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"279.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text></svg>"
  },
  "mt9c10-b2": {
@@ -244,6 +245,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"75.0\" cy=\"100.0\" r=\"65.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"225.0\" cy=\"100.0\" r=\"65.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"29.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"121.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"29.0\" y1=\"146.0\" x2=\"121.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"225.0\" y1=\"100.0\" x2=\"179.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"225.0\" y1=\"100.0\" x2=\"271.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"179.0\" y1=\"146.0\" x2=\"271.0\" y2=\"146.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"75.0\" y=\"94.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"225.0\" y=\"94.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O′</text><text x=\"21.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"129.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"171.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"279.0\" y=\"158.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text></svg>"
  },
  "mt9c10-b3": {
@@ -294,6 +296,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: O ই বৃত্তটোৰ কেন্দ্ৰ।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"79.5\" y1=\"74.3\" x2=\"150.0\" y2=\"175.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"175.0\" x2=\"220.5\" y2=\"74.3\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"114.8\" y2=\"124.7\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"185.2\" y2=\"124.7\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"150.0\" y=\"94.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"69.5\" y=\"74.3\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"150.0\" y=\"190.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"230.5\" y=\"74.3\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text></svg>"
  },
  "mt9c10-c3": {
@@ -330,6 +333,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"115.0\" cy=\"100.0\" r=\"70.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"185.0\" cy=\"100.0\" r=\"60.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"159.3\" y1=\"45.8\" x2=\"159.3\" y2=\"154.2\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"115.0\" y1=\"100.0\" x2=\"185.0\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"115.0\" y1=\"100.0\" x2=\"159.3\" y2=\"45.8\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"115.0\" y1=\"100.0\" x2=\"159.3\" y2=\"154.2\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"185.0\" y1=\"100.0\" x2=\"159.3\" y2=\"45.8\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"185.0\" y1=\"100.0\" x2=\"159.3\" y2=\"154.2\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"105.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"196.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O′</text><text x=\"159.3\" y=\"38.8\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"159.3\" y=\"169.2\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text></svg>"
  },
  "mt9c10-c4": {
@@ -381,6 +385,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: 6 চে.মি."
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"110.0\" cy=\"100.0\" r=\"90.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"182.0\" cy=\"100.0\" r=\"54.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"110.0\" y1=\"100.0\" x2=\"182.0\" y2=\"46.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"110.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"182.0\" y1=\"46.0\" x2=\"182.0\" y2=\"154.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"100.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"194.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O′</text><text x=\"185.0\" y=\"39.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"185.0\" y=\"170.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text></svg>"
  },
  "mt9c10-d2": {
@@ -425,6 +430,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"121.7\" y1=\"30.6\" x2=\"223.3\" y2=\"115.8\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"223.3\" y1=\"84.2\" x2=\"121.7\" y2=\"169.4\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"172.5\" y2=\"73.2\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"172.5\" y2=\"126.8\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"204.5\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"140.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"215.5\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">E</text><text x=\"113.7\" y=\"26.6\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"232.3\" y=\"124.8\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"232.3\" y=\"88.2\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"113.7\" y=\"181.4\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text><text x=\"179.5\" y=\"68.2\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">M</text><text x=\"179.5\" y=\"139.8\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">N</text></svg>"
  },
  "mt9c10-d3": {
@@ -469,6 +475,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"121.7\" y1=\"30.6\" x2=\"223.3\" y2=\"115.8\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"223.3\" y1=\"84.2\" x2=\"121.7\" y2=\"169.4\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"172.5\" y2=\"73.2\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"172.5\" y2=\"126.8\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"204.5\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"140.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"215.5\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">E</text><text x=\"113.7\" y=\"26.6\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"232.3\" y=\"124.8\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"232.3\" y=\"88.2\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"113.7\" y=\"181.4\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text><text x=\"179.5\" y=\"68.2\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">M</text><text x=\"179.5\" y=\"139.8\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">N</text></svg>"
  },
  "mt9c10-d4": {
@@ -513,6 +520,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"150\" cy=\"100\" r=\"80\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"66\" y1=\"143\" x2=\"245\" y2=\"96\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"154\" y=\"114\" font-size=\"13\" font-style=\"italic\">O</text><text x=\"67\" y=\"143\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"117\" y=\"142\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"191\" y=\"124\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"236\" y=\"100\" font-size=\"13\" font-style=\"italic\">D</text></svg>"
  },
  "mt9c10-d5": {
@@ -549,6 +557,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: 9.6 মি."
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"78.0\" y1=\"79.0\" x2=\"150.0\" y2=\"25.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"25.0\" x2=\"222.0\" y2=\"79.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"222.0\" y1=\"79.0\" x2=\"78.0\" y2=\"79.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"150.0\" y2=\"25.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"78.0\" y2=\"79.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"222.0\" y2=\"79.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"150.0\" y=\"115.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"150.0\" y=\"18.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">M</text><text x=\"68.0\" y=\"79.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">R</text><text x=\"232.0\" y=\"79.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">N</text><text x=\"159.0\" y=\"92.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">K</text></svg>"
  },
  "mt9c10-d6": {
@@ -585,6 +594,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: 20√3 মি."
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"25.0\" x2=\"85.0\" y2=\"137.5\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"85.0\" y1=\"137.5\" x2=\"215.0\" y2=\"137.5\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"215.0\" y1=\"137.5\" x2=\"150.0\" y2=\"25.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"85.0\" y2=\"137.5\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"215.0\" y2=\"137.5\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"100.0\" x2=\"150.0\" y2=\"137.5\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"150.0\" y=\"94.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text><text x=\"150.0\" y=\"18.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"75.0\" y=\"147.5\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"225.0\" y=\"147.5\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"150.0\" y=\"152.5\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text></svg>"
  },
  "mt9c10-d7": {
@@ -651,6 +661,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: ∠ADC = 45°"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"85\" y2=\"63\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"150\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"188\" y2=\"35\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"85\" y1=\"63\" x2=\"203\" y2=\"153\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"188\" y1=\"35\" x2=\"203\" y2=\"153\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"154\" y=\"114\" font-size=\"13\" font-style=\"italic\">O</text><text x=\"71\" y=\"63\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"150\" y=\"19\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"192\" y=\"31\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"207\" y=\"165\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"138\" y=\"78\" font-size=\"11\">60°</text><text x=\"156\" y=\"78\" font-size=\"11\">30°</text></svg>"
  },
  "mt9c10-e2": {
@@ -722,6 +733,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: ∠OPR = 10°"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"87\" x2=\"150\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"25\" x2=\"224\" y2=\"87\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"87\" x2=\"224\" y2=\"87\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"154\" y=\"114\" font-size=\"13\" font-style=\"italic\">O</text><text x=\"62\" y=\"91\" font-size=\"13\" font-style=\"italic\">P</text><text x=\"150\" y=\"19\" font-size=\"13\" font-style=\"italic\">Q</text><text x=\"230\" y=\"91\" font-size=\"13\" font-style=\"italic\">R</text><text x=\"128\" y=\"47\" font-size=\"11\">100°</text></svg>"
  },
  "mt9c10-e4": {
@@ -758,6 +770,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: ∠BDC = 80°"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"113\" x2=\"104\" y2=\"41\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"113\" x2=\"131\" y2=\"28\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"76\" y1=\"113\" x2=\"224\" y2=\"113\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"104\" y1=\"41\" x2=\"224\" y2=\"113\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"131\" y1=\"28\" x2=\"224\" y2=\"113\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"90\" y=\"39\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"62\" y=\"117\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"230\" y=\"117\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"133\" y=\"22\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"84\" y=\"115\" font-size=\"11\">69°</text><text x=\"196\" y=\"115\" font-size=\"11\">31°</text></svg>"
  },
  "mt9c10-e5": {
@@ -794,6 +807,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: ∠BAC = 110°"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"80\" y1=\"74\" x2=\"107\" y2=\"39\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"107\" y1=\"39\" x2=\"157\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"157\" y1=\"25\" x2=\"220\" y2=\"74\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"80\" y1=\"74\" x2=\"220\" y2=\"74\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"107\" y1=\"39\" x2=\"220\" y2=\"74\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"80\" y1=\"74\" x2=\"157\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"93\" y=\"37\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"66\" y=\"78\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"226\" y=\"78\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"159\" y=\"19\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"130\" y=\"59\" font-size=\"13\" font-style=\"italic\">E</text><text x=\"112\" y=\"69\" font-size=\"11\">130°</text><text x=\"180\" y=\"62\" font-size=\"11\">20°</text></svg>"
  },
  "mt9c10-e6": {
@@ -865,6 +879,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"88.6\" y1=\"57.0\" x2=\"88.6\" y2=\"143.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"88.6\" y1=\"143.0\" x2=\"211.4\" y2=\"143.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211.4\" y1=\"143.0\" x2=\"211.4\" y2=\"57.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211.4\" y1=\"57.0\" x2=\"88.6\" y2=\"57.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"88.6\" y1=\"57.0\" x2=\"211.4\" y2=\"143.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"88.6\" y1=\"143.0\" x2=\"211.4\" y2=\"57.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"79.6\" y=\"54.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"79.6\" y=\"155.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"220.4\" y=\"155.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"220.4\" y=\"54.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text><text x=\"150.0\" y=\"92.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">O</text></svg>"
  },
  "mt9c10-e8": {
@@ -909,6 +924,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"50.0\" y1=\"160.0\" x2=\"250.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"250.0\" y1=\"160.0\" x2=\"200.0\" y2=\"50.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"200.0\" y1=\"50.0\" x2=\"100.0\" y2=\"50.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"100.0\" y1=\"50.0\" x2=\"50.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"100.0\" y1=\"50.0\" x2=\"100.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"200.0\" y1=\"50.0\" x2=\"200.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"42.0\" y=\"168.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"258.0\" y=\"168.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"206.0\" y=\"44.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"94.0\" y=\"44.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text><text x=\"100.0\" y=\"175.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">E</text><text x=\"200.0\" y=\"175.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">F</text></svg>"
  },
  "mt9c10-e9": {
@@ -945,6 +961,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"95\" cy=\"100\" r=\"70\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"170\" cy=\"100\" r=\"62\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"30\" x2=\"227\" y2=\"76\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"29\" y1=\"124\" x2=\"130\" y2=\"53\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"30\" x2=\"140\" y2=\"154\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"29\" y1=\"124\" x2=\"140\" y2=\"154\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"140\" y1=\"154\" x2=\"227\" y2=\"76\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"140\" y1=\"154\" x2=\"130\" y2=\"53\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"79\" y=\"34\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"144\" y=\"40\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"144\" y=\"168\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"233\" y=\"80\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"25\" y=\"118\" font-size=\"13\" font-style=\"italic\">P</text><text x=\"136\" y=\"53\" font-size=\"13\" font-style=\"italic\">Q</text></svg>"
  },
  "mt9c10-e10": {
@@ -989,6 +1006,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -12 300 214\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"75.0\" cy=\"95.0\" r=\"73.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"185.0\" cy=\"95.0\" r=\"99.2\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"110.0\" y1=\"30.0\" x2=\"40.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"160.0\" x2=\"260.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"260.0\" y1=\"160.0\" x2=\"110.0\" y2=\"30.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"110.0\" y1=\"30.0\" x2=\"110.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"110.0\" y=\"23.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"31.0\" y=\"170.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"269.0\" y=\"170.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"110.0\" y=\"175.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text></svg>"
  },
  "mt9c10-e11": {
@@ -1033,6 +1051,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"225.0\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"124.3\" y2=\"29.5\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"124.3\" y1=\"29.5\" x2=\"225.0\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"75.0\" y1=\"100.0\" x2=\"187.5\" y2=\"165.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"187.5\" y1=\"165.0\" x2=\"225.0\" y2=\"100.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"124.3\" y1=\"29.5\" x2=\"187.5\" y2=\"165.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"65.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"235.0\" y=\"104.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"124.3\" y=\"22.5\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"191.5\" y=\"180.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text></svg>"
  },
  "mt9c10-e12": {
@@ -1069,6 +1088,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "প্ৰমাণিত।"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150.0\" cy=\"100.0\" r=\"75.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"88.6\" y1=\"57.0\" x2=\"88.6\" y2=\"143.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"88.6\" y1=\"143.0\" x2=\"211.4\" y2=\"143.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211.4\" y1=\"143.0\" x2=\"211.4\" y2=\"57.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211.4\" y1=\"57.0\" x2=\"88.6\" y2=\"57.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"79.6\" y=\"54.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">A</text><text x=\"79.6\" y=\"155.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">B</text><text x=\"220.4\" y=\"155.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">C</text><text x=\"220.4\" y=\"54.0\" font-size=\"13\" font-style=\"italic\" text-anchor=\"middle\">D</text></svg>"
  },
  "mt9c10-e13": {
@@ -1085,6 +1105,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: B) Q, S, P, R"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211\" y1=\"143\" x2=\"89\" y2=\"57\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"89\" y1=\"57\" x2=\"78\" y2=\"119\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"78\" y1=\"119\" x2=\"118\" y2=\"168\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"118\" y1=\"168\" x2=\"211\" y2=\"143\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"118\" y2=\"168\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"154\" y=\"94\" font-size=\"13\" font-style=\"italic\">O</text><text x=\"217\" y=\"151\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"85\" y=\"51\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"64\" y=\"123\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"112\" y=\"182\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"173\" y=\"141\" font-size=\"11\">50°</text></svg>"
  },
  "mt9c10-e14": {
@@ -1101,6 +1122,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: (C) 80°"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"89\" y1=\"143\" x2=\"150\" y2=\"175\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"175\" x2=\"211\" y2=\"143\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"25\" x2=\"89\" y2=\"143\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"25\" x2=\"211\" y2=\"143\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"89\" y2=\"143\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"211\" y2=\"143\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"154\" y=\"92\" font-size=\"13\" font-style=\"italic\">O</text><text x=\"75\" y=\"147\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"150\" y=\"189\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"217\" y=\"147\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"150\" y=\"19\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"134\" y=\"118\" font-size=\"11\">100°</text></svg>"
  },
  "mt9c10-e15": {
@@ -1117,6 +1139,7 @@ Object.assign(window.SOLN_DATA, {
     "x": "উত্তৰ: 60°, 7 মি., 30°"
    }
   ],
+  "figPub": true,
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"100\" r=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"25\" x2=\"85\" y2=\"138\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"85\" y1=\"138\" x2=\"215\" y2=\"138\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"215\" y1=\"138\" x2=\"150\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"85\" y2=\"138\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"100\" x2=\"215\" y2=\"138\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"154\" y=\"94\" font-size=\"13\" font-style=\"italic\">O</text><text x=\"150\" y=\"19\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"71\" y=\"142\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"221\" y=\"142\" font-size=\"13\" font-style=\"italic\">C</text></svg>"
  }
 });
