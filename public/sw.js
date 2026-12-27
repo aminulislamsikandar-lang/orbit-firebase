@@ -1,7 +1,7 @@
 // Jonaki service worker: keeps the app page, its scripts and the question lists so chapters open offline.
 // API calls (/api/*) are never cached here; answers are stored by the page itself.
 // robots.txt, sitemap.xml and the Google verification file are NOT touched: they always go to the server.
-const SHELL = 'orbit-shell-v263'; /* maths9-ch9-13-diagrams-ajb-solutions */ /* assam-history-mcq */ /* ads-adre-pages */ /* adre-mcq-pages */ /* maths9-ch2-4-6-7-science10-ch2-16-ajb-maths7-solutions */ /* science10-ch1-ch6-solutions */ /* advmaths9-solutions */ /* landing */ /* logo-loader */ /* long-landing */
+const SHELL = 'orbit-shell-v264'; /* seo-improvements */ /* maths9-ch9-13-diagrams-ajb-solutions */ /* assam-history-mcq */ /* ads-adre-pages */ /* adre-mcq-pages */ /* maths9-ch2-4-6-7-science10-ch2-16-ajb-maths7-solutions */ /* science10-ch1-ch6-solutions */ /* advmaths9-solutions */ /* landing */ /* logo-loader */ /* long-landing */
 const FONTS = 'orbit-fonts-v1';
 const ASSETS = 'orbit-assets-v1';
 const LVIDEOS = 'orbit-lvideos-v1';   // lesson videos a student has watched (filled by public/lessonvideos.js, never cleared on an app update)

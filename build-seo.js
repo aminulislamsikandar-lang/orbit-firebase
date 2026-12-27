@@ -91,6 +91,9 @@ for (const c of Q.courses) {
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
     b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + nm(prev) + '</a>' : '') + (prev && next ? ' | ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + nm(next) + '</a> →' : '') + '</p>';
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';
+    if (c.class === 10 && /math/i.test(c.subject) && !/advanced/i.test(c.subject)) b += '<p><a href="/class-10/maths-formulas/">Class 10 Maths formula sheet</a></p>';
+    // one tap to report a wrong answer, with the class, subject and chapter already typed
+    if (answered) b += '<p><a href="https://wa.me/919350633795?text=' + encodeURIComponent('Jonaki AI: mistake in ' + cName + ', Chapter ' + ch.no + ', question ') + '" rel="noopener nofollow">Found a mistake? Tell us on WhatsApp · ভুল দেখিলে জনাওক</a></p>';
     const lang = langOf(ch.sections.flatMap(s => s.questions.map(q => q.text)));
     const ld = [crumbs([['Jonaki', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
       '@context': 'https://schema.org', '@type': 'LearningResource', name: title, description: desc, url: SITE + url, inLanguage: lang,
