@@ -1,0 +1,7002 @@
+[
+ {
+  "id": "JON-001",
+  "category": "Government Jobs",
+  "title": "Assam Government Job Latest Notification",
+  "primary": "Assam government job latest notification",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam government job latest notification",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam government job latest notification notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam government job latest notification ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government job latest notification qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam government job latest notification latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-002",
+  "category": "Government Jobs",
+  "title": "Assam Job Vacancy for HSLC Pass Students",
+  "primary": "Assam jobs for HSLC pass",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam jobs for HSLC pass",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam jobs for HSLC pass notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam jobs for HSLC pass ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam jobs for HSLC pass qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam jobs for HSLC pass latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-003",
+  "category": "Government Jobs",
+  "title": "Assam Government Job for HS Pass Candidates",
+  "primary": "Assam government jobs for HS pass",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam government jobs for HS pass",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam government jobs for HS pass notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam government jobs for HS pass ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs for HS pass qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam government jobs for HS pass latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-004",
+  "category": "Government Jobs",
+  "title": "Assam Graduate Level Government Jobs",
+  "primary": "Assam graduate government jobs",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam graduate government jobs",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam graduate government jobs notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam graduate government jobs ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate government jobs qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam graduate government jobs latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-005",
+  "category": "Government Jobs",
+  "title": "ADRE Grade 3 Latest Notification",
+  "primary": "ADRE Grade 3 recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "ADRE Grade 3 recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE Grade 3 recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE Grade 3 recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-006",
+  "category": "Government Jobs",
+  "title": "ADRE Grade 4 Latest Notification",
+  "primary": "ADRE Grade 4 recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "ADRE Grade 4 recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE Grade 4 recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE Grade 4 recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-007",
+  "category": "Government Jobs",
+  "title": "ADRE Syllabus and Exam Pattern",
+  "primary": "ADRE syllabus",
+  "intent": "exam",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "ADRE syllabus",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE syllabus syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE syllabus ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE syllabus syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE syllabus latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-008",
+  "category": "Government Jobs",
+  "title": "ADRE Previous Year Question Papers PDF",
+  "primary": "ADRE previous year question papers",
+  "intent": "study",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "ADRE previous year question papers",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE previous year question papers PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE previous year question papers ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE previous year question papers questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE previous year question papers latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-009",
+  "category": "Government Jobs",
+  "title": "ADRE Grade 3 Answer Key",
+  "primary": "ADRE Grade 3 answer key",
+  "intent": "result",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "ADRE Grade 3 answer key",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE Grade 3 answer key date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key marksheet download",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key result link",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key ফলাফল কেনেকৈ চাব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE Grade 3 answer key ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 3 answer key result kaise check kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE Grade 3 answer key latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-010",
+  "category": "Government Jobs",
+  "title": "ADRE Grade 4 Result",
+  "primary": "ADRE Grade 4 result",
+  "intent": "result",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "ADRE Grade 4 result",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE Grade 4 result date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result marksheet download",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result result link",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result ফলাফল কেনেকৈ চাব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE Grade 4 result ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE Grade 4 result result kaise check kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE Grade 4 result latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-011",
+  "category": "Government Jobs",
+  "title": "Assam Police Constable Recruitment",
+  "primary": "Assam Police constable recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam Police constable recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam Police constable recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam Police constable recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police constable recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam Police constable recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-012",
+  "category": "Government Jobs",
+  "title": "Assam Police SI Recruitment",
+  "primary": "Assam Police SI recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam Police SI recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam Police SI recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam Police SI recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police SI recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam Police SI recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-013",
+  "category": "Government Jobs",
+  "title": "Assam Police Physical Test Details",
+  "primary": "Assam Police physical test",
+  "intent": "exam",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam Police physical test",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam Police physical test syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam Police physical test ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Police physical test syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam Police physical test latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-014",
+  "category": "Government Jobs",
+  "title": "APSC CCE Notification and Syllabus",
+  "primary": "APSC CCE",
+  "intent": "exam",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "APSC CCE",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "APSC CCE syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত APSC CCE ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC CCE syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me APSC CCE latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-015",
+  "category": "Government Jobs",
+  "title": "APSC Previous Year Question Papers",
+  "primary": "APSC previous year question papers",
+  "intent": "study",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "APSC previous year question papers",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "APSC previous year question papers PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত APSC previous year question papers ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "APSC previous year question papers questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me APSC previous year question papers latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-016",
+  "category": "Government Jobs",
+  "title": "Assam Secretariat Recruitment",
+  "primary": "Assam Secretariat recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam Secretariat recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam Secretariat recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam Secretariat recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Secretariat recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam Secretariat recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-017",
+  "category": "Government Jobs",
+  "title": "Assam Judiciary Recruitment",
+  "primary": "Assam judiciary recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam judiciary recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam judiciary recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam judiciary recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam judiciary recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam judiciary recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-018",
+  "category": "Government Jobs",
+  "title": "Gauhati High Court Recruitment",
+  "primary": "Gauhati High Court recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Gauhati High Court recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Gauhati High Court recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Gauhati High Court recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati High Court recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Gauhati High Court recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-019",
+  "category": "Government Jobs",
+  "title": "Assam TET Recruitment",
+  "primary": "Assam TET",
+  "intent": "exam",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam TET",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam TET syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam TET ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam TET syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam TET latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-020",
+  "category": "Government Jobs",
+  "title": "Assam Teacher Vacancy for Graduate Candidates",
+  "primary": "Assam graduate teacher vacancy",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam graduate teacher vacancy",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam graduate teacher vacancy notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam graduate teacher vacancy ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam graduate teacher vacancy qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam graduate teacher vacancy latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-021",
+  "category": "Government Jobs",
+  "title": "DHS Assam Recruitment",
+  "primary": "DHS Assam recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "DHS Assam recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "DHS Assam recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত DHS Assam recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "DHS Assam recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me DHS Assam recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-022",
+  "category": "Government Jobs",
+  "title": "Assam Health Department Vacancy",
+  "primary": "Assam health department jobs",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam health department jobs",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam health department jobs notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam health department jobs ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam health department jobs qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam health department jobs latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-023",
+  "category": "Government Jobs",
+  "title": "Assam Forest Department Recruitment",
+  "primary": "Assam forest department recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam forest department recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam forest department recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam forest department recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam forest department recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam forest department recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-024",
+  "category": "Government Jobs",
+  "title": "Assam Anganwadi Recruitment",
+  "primary": "Assam Anganwadi recruitment",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam Anganwadi recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam Anganwadi recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam Anganwadi recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam Anganwadi recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam Anganwadi recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-025",
+  "category": "Government Jobs",
+  "title": "Assam Government Job Without Written Exam",
+  "primary": "Assam government jobs without written exam",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Assam government jobs without written exam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam government jobs without written exam notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam government jobs without written exam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam government jobs without written exam qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam government jobs without written exam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-026",
+  "category": "Competitive Exams",
+  "title": "Assam GK Questions and Answers in Assamese",
+  "primary": "Assam GK questions in Assamese",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam GK questions in Assamese",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam GK questions in Assamese PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam GK questions in Assamese ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam GK questions in Assamese questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam GK questions in Assamese latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-027",
+  "category": "Competitive Exams",
+  "title": "Assam History Important Questions for ADRE",
+  "primary": "Assam history for ADRE",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam history for ADRE",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam history for ADRE PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam history for ADRE ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam history for ADRE questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam history for ADRE latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-028",
+  "category": "Competitive Exams",
+  "title": "Assam Geography MCQ PDF",
+  "primary": "Assam geography MCQ",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam geography MCQ",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam geography MCQ PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam geography MCQ ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam geography MCQ questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam geography MCQ latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-029",
+  "category": "Competitive Exams",
+  "title": "Assam Current Affairs Today in Assamese",
+  "primary": "Assam current affairs in Assamese",
+  "intent": "current",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam current affairs in Assamese",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam current affairs in Assamese details",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese list and information",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese latest guide",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese কেনেকৈ পাব / কৰিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam current affairs in Assamese ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam current affairs in Assamese eligibility aur apply process",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam current affairs in Assamese latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-030",
+  "category": "Competitive Exams",
+  "title": "Assam Polity Important Questions",
+  "primary": "Assam polity questions",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam polity questions",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam polity questions PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam polity questions ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam polity questions questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam polity questions latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-031",
+  "category": "Competitive Exams",
+  "title": "Indian Constitution MCQ in Assamese",
+  "primary": "Indian Constitution MCQ Assamese",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Indian Constitution MCQ Assamese",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Indian Constitution MCQ Assamese ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Indian Constitution MCQ Assamese questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Indian Constitution MCQ Assamese latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-032",
+  "category": "Competitive Exams",
+  "title": "ADRE Mathematics Short Tricks",
+  "primary": "ADRE maths preparation",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "ADRE maths preparation",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE maths preparation PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE maths preparation ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE maths preparation questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE maths preparation latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-033",
+  "category": "Competitive Exams",
+  "title": "ADRE Reasoning Questions with Answers",
+  "primary": "ADRE reasoning questions",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "ADRE reasoning questions",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE reasoning questions PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE reasoning questions ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE reasoning questions questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE reasoning questions latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-034",
+  "category": "Competitive Exams",
+  "title": "General English Grammar for Competitive Exams",
+  "primary": "English grammar for competitive exams",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "English grammar for competitive exams",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "English grammar for competitive exams PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত English grammar for competitive exams ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "English grammar for competitive exams questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me English grammar for competitive exams latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-035",
+  "category": "Competitive Exams",
+  "title": "Computer Knowledge MCQ for ADRE",
+  "primary": "ADRE computer knowledge MCQ",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "ADRE computer knowledge MCQ",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত ADRE computer knowledge MCQ ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "ADRE computer knowledge MCQ questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me ADRE computer knowledge MCQ latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-036",
+  "category": "Competitive Exams",
+  "title": "Assam Economy Important Questions",
+  "primary": "Assam economy questions",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam economy questions",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam economy questions PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam economy questions ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam economy questions questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam economy questions latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-037",
+  "category": "Competitive Exams",
+  "title": "Brahmaputra River GK Questions",
+  "primary": "Brahmaputra river GK",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Brahmaputra river GK",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Brahmaputra river GK PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Brahmaputra river GK ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Brahmaputra river GK questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Brahmaputra river GK latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-038",
+  "category": "Competitive Exams",
+  "title": "Ahom Kingdom History MCQ",
+  "primary": "Ahom kingdom history MCQ",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Ahom kingdom history MCQ",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Ahom kingdom history MCQ PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Ahom kingdom history MCQ ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Ahom kingdom history MCQ questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Ahom kingdom history MCQ latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-039",
+  "category": "Competitive Exams",
+  "title": "Assam District Wise GK Questions",
+  "primary": "Assam district wise GK",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam district wise GK",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam district wise GK PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam district wise GK ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam district wise GK questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam district wise GK latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-040",
+  "category": "Competitive Exams",
+  "title": "Assam Culture and Festival GK",
+  "primary": "Assam culture and festival GK",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam culture and festival GK",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam culture and festival GK PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam culture and festival GK ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam culture and festival GK questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam culture and festival GK latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-041",
+  "category": "Competitive Exams",
+  "title": "SSC CGL Syllabus and Preparation",
+  "primary": "SSC CGL preparation",
+  "intent": "exam",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "SSC CGL preparation",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "SSC CGL preparation syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত SSC CGL preparation ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CGL preparation syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me SSC CGL preparation latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-042",
+  "category": "Competitive Exams",
+  "title": "SSC CHSL Previous Year Papers",
+  "primary": "SSC CHSL previous year papers",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "SSC CHSL previous year papers",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "SSC CHSL previous year papers PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত SSC CHSL previous year papers ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SSC CHSL previous year papers questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me SSC CHSL previous year papers latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-043",
+  "category": "Competitive Exams",
+  "title": "Railway NTPC Recruitment and Syllabus",
+  "primary": "Railway NTPC recruitment",
+  "intent": "job",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Railway NTPC recruitment",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Railway NTPC recruitment notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Railway NTPC recruitment ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Railway NTPC recruitment qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Railway NTPC recruitment latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-044",
+  "category": "Competitive Exams",
+  "title": "IBPS PO and SBI Clerk Preparation",
+  "primary": "bank exam preparation",
+  "intent": "exam",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "bank exam preparation",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "bank exam preparation syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত bank exam preparation ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "bank exam preparation syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me bank exam preparation latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-045",
+  "category": "Competitive Exams",
+  "title": "UPSC Preparation in Assamese",
+  "primary": "UPSC preparation in Assamese",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "UPSC preparation in Assamese",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "UPSC preparation in Assamese PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত UPSC preparation in Assamese ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "UPSC preparation in Assamese questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me UPSC preparation in Assamese latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-046",
+  "category": "Education & Admission",
+  "title": "SEBA HSLC Result",
+  "primary": "SEBA HSLC result",
+  "intent": "result",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "SEBA HSLC result",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "SEBA HSLC result date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result marksheet download",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result result link",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result ফলাফল কেনেকৈ চাব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত SEBA HSLC result ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA HSLC result result kaise check kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me SEBA HSLC result latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-047",
+  "category": "Education & Admission",
+  "title": "AHSEC HS Final Result",
+  "primary": "AHSEC HS final result",
+  "intent": "result",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "AHSEC HS final result",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "AHSEC HS final result date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result marksheet download",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result result link",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result ফলাফল কেনেকৈ চাব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত AHSEC HS final result ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC HS final result result kaise check kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me AHSEC HS final result latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-048",
+  "category": "Education & Admission",
+  "title": "HSLC Mathematics Important Questions",
+  "primary": "HSLC mathematics important questions",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "HSLC mathematics important questions",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "HSLC mathematics important questions PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত HSLC mathematics important questions ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "HSLC mathematics important questions questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me HSLC mathematics important questions latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-049",
+  "category": "Education & Admission",
+  "title": "Class 10 SEBA All Subject Notes PDF",
+  "primary": "SEBA Class 10 notes",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "SEBA Class 10 notes",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "SEBA Class 10 notes PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত SEBA Class 10 notes ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "SEBA Class 10 notes questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me SEBA Class 10 notes latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-050",
+  "category": "Education & Admission",
+  "title": "Class 12 AHSEC Science Notes PDF",
+  "primary": "AHSEC Class 12 science notes",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "AHSEC Class 12 science notes",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "AHSEC Class 12 science notes PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত AHSEC Class 12 science notes ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "AHSEC Class 12 science notes questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me AHSEC Class 12 science notes latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-051",
+  "category": "Education & Admission",
+  "title": "Assam HS 1st Year Admission",
+  "primary": "Assam HS first year admission",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam HS first year admission",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam HS first year admission application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam HS first year admission ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS first year admission admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam HS first year admission latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-052",
+  "category": "Education & Admission",
+  "title": "Assam HS 2nd Year Syllabus",
+  "primary": "Assam HS second year syllabus",
+  "intent": "study",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam HS second year syllabus",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam HS second year syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus important questions",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus MCQ with answers",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus প্ৰশ্ন উত্তৰ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam HS second year syllabus ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam HS second year syllabus questions answers PDF",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam HS second year syllabus latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-053",
+  "category": "Education & Admission",
+  "title": "Gauhati University Admission",
+  "primary": "Gauhati University admission",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Gauhati University admission",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Gauhati University admission application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Gauhati University admission ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University admission admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Gauhati University admission latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-054",
+  "category": "Education & Admission",
+  "title": "Dibrugarh University Admission",
+  "primary": "Dibrugarh University admission",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Dibrugarh University admission",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Dibrugarh University admission application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Dibrugarh University admission ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University admission admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Dibrugarh University admission latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-055",
+  "category": "Education & Admission",
+  "title": "Assam University Admission",
+  "primary": "Assam University admission",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam University admission",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam University admission application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam University admission ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam University admission admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam University admission latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-056",
+  "category": "Education & Admission",
+  "title": "CUET UG Syllabus and Previous Papers",
+  "primary": "CUET UG preparation",
+  "intent": "exam",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "CUET UG preparation",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "CUET UG preparation syllabus PDF",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation exam pattern",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation preparation strategy",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation পাঠ্যক্ৰম আৰু পৰীক্ষাৰ ধৰণ",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত CUET UG preparation ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET UG preparation syllabus aur preparation",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me CUET UG preparation latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-057",
+  "category": "Education & Admission",
+  "title": "CUET PG Admission and Eligibility",
+  "primary": "CUET PG admission",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "CUET PG admission",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "CUET PG admission application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত CUET PG admission ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "CUET PG admission admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me CUET PG admission latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-058",
+  "category": "Education & Admission",
+  "title": "Assam B.Ed Admission and Entrance Exam",
+  "primary": "Assam BEd admission",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam BEd admission",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam BEd admission application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam BEd admission ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam BEd admission admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam BEd admission latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-059",
+  "category": "Education & Admission",
+  "title": "Assam D.El.Ed Admission and PET",
+  "primary": "Assam DElEd PET",
+  "intent": "admission",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam DElEd PET",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam DElEd PET application form",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET eligibility and last date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET admission process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET নামভৰ্তিৰ যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam DElEd PET ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam DElEd PET admission kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam DElEd PET latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-060",
+  "category": "Education & Admission",
+  "title": "Best Government Colleges in Assam",
+  "primary": "government colleges in Assam",
+  "intent": "discovery",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "government colleges in Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "government colleges in Assam details",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam list and information",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam latest guide",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam কেনেকৈ পাব / কৰিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত government colleges in Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government colleges in Assam eligibility aur apply process",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me government colleges in Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-061",
+  "category": "Scholarships & Results",
+  "title": "Assam Scholarship for College Students",
+  "primary": "Assam college student scholarship",
+  "intent": "scholarship",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam college student scholarship",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam college student scholarship eligibility",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship apply online",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship last date and documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship আবেদন আৰু যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam college student scholarship ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam college student scholarship apply kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam college student scholarship latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-062",
+  "category": "Scholarships & Results",
+  "title": "Pragyan Bharati Scholarship Assam",
+  "primary": "Pragyan Bharati scholarship",
+  "intent": "scholarship",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Pragyan Bharati scholarship",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Pragyan Bharati scholarship eligibility",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship apply online",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship last date and documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship আবেদন আৰু যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Pragyan Bharati scholarship ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Pragyan Bharati scholarship apply kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Pragyan Bharati scholarship latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-063",
+  "category": "Scholarships & Results",
+  "title": "Assam Government Scholarship for Girls",
+  "primary": "Assam scholarship for girls",
+  "intent": "scholarship",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam scholarship for girls",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam scholarship for girls eligibility",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls apply online",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls last date and documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls আবেদন আৰু যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam scholarship for girls ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam scholarship for girls apply kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam scholarship for girls latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-064",
+  "category": "Scholarships & Results",
+  "title": "NSP Scholarship 2026-27 Apply Online",
+  "primary": "NSP scholarship 2026-27",
+  "intent": "scholarship",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "NSP scholarship 2026-27",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "NSP scholarship 2026-27 eligibility",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 apply online",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 last date and documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 আবেদন আৰু যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত NSP scholarship 2026-27 ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "NSP scholarship 2026-27 apply kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me NSP scholarship 2026-27 latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-065",
+  "category": "Scholarships & Results",
+  "title": "Post Matric Scholarship Assam",
+  "primary": "post matric scholarship Assam",
+  "intent": "scholarship",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "post matric scholarship Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "post matric scholarship Assam eligibility",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam apply online",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam last date and documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam আবেদন আৰু যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত post matric scholarship Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "post matric scholarship Assam apply kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me post matric scholarship Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-066",
+  "category": "Scholarships & Results",
+  "title": "Education Loan for Students in Assam",
+  "primary": "education loan Assam students",
+  "intent": "finance",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "education loan Assam students",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "education loan Assam students details",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students list and information",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students latest guide",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students কেনেকৈ পাব / কৰিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত education loan Assam students ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "education loan Assam students eligibility aur apply process",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me education loan Assam students latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-067",
+  "category": "Scholarships & Results",
+  "title": "Assam Free Laptop Scheme for Students",
+  "primary": "Assam student laptop scheme",
+  "intent": "scheme",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam student laptop scheme",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam student laptop scheme details",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme list and information",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme latest guide",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme কেনেকৈ পাব / কৰিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam student laptop scheme ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam student laptop scheme eligibility aur apply process",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam student laptop scheme latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-068",
+  "category": "Scholarships & Results",
+  "title": "Scholarship for BTech Students in Assam",
+  "primary": "BTech scholarship Assam",
+  "intent": "scholarship",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "BTech scholarship Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "BTech scholarship Assam eligibility",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam apply online",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam last date and documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam আবেদন আৰু যোগ্যতা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত BTech scholarship Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech scholarship Assam apply kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me BTech scholarship Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-069",
+  "category": "Scholarships & Results",
+  "title": "Gauhati University Result",
+  "primary": "Gauhati University result",
+  "intent": "result",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Gauhati University result",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Gauhati University result date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result marksheet download",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result result link",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result ফলাফল কেনেকৈ চাব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Gauhati University result ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Gauhati University result result kaise check kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Gauhati University result latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-070",
+  "category": "Scholarships & Results",
+  "title": "Dibrugarh University Result",
+  "primary": "Dibrugarh University result",
+  "intent": "result",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Dibrugarh University result",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Dibrugarh University result date",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result marksheet download",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result result link",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result ফলাফল কেনেকৈ চাব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Dibrugarh University result ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Dibrugarh University result result kaise check kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Dibrugarh University result latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-071",
+  "category": "Private Jobs",
+  "title": "Private Jobs in Guwahati for Freshers",
+  "primary": "private jobs in Guwahati for freshers",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "private jobs in Guwahati for freshers",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত private jobs in Guwahati for freshers ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "private jobs in Guwahati for freshers qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me private jobs in Guwahati for freshers latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-072",
+  "category": "Private Jobs",
+  "title": "Graduate Jobs in Assam Without Experience",
+  "primary": "graduate jobs in Assam",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "graduate jobs in Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "graduate jobs in Assam notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত graduate jobs in Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "graduate jobs in Assam qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me graduate jobs in Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-073",
+  "category": "Private Jobs",
+  "title": "Work From Home Jobs for Students in Assam",
+  "primary": "work from home jobs Assam students",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "work from home jobs Assam students",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "work from home jobs Assam students notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত work from home jobs Assam students ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "work from home jobs Assam students qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me work from home jobs Assam students latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-074",
+  "category": "Private Jobs",
+  "title": "Part Time Jobs for College Students in Guwahati",
+  "primary": "part time jobs Guwahati students",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "part time jobs Guwahati students",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "part time jobs Guwahati students notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত part time jobs Guwahati students ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "part time jobs Guwahati students qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me part time jobs Guwahati students latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-075",
+  "category": "Private Jobs",
+  "title": "Computer Operator Jobs in Guwahati",
+  "primary": "computer operator jobs Guwahati",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "computer operator jobs Guwahati",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "computer operator jobs Guwahati notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত computer operator jobs Guwahati ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "computer operator jobs Guwahati qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me computer operator jobs Guwahati latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-076",
+  "category": "Private Jobs",
+  "title": "Data Entry Jobs in Assam",
+  "primary": "data entry jobs Assam",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "data entry jobs Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "data entry jobs Assam notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত data entry jobs Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "data entry jobs Assam qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me data entry jobs Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-077",
+  "category": "Private Jobs",
+  "title": "Back Office Jobs for Graduates in Guwahati",
+  "primary": "back office jobs Guwahati",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "back office jobs Guwahati",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "back office jobs Guwahati notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত back office jobs Guwahati ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "back office jobs Guwahati qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me back office jobs Guwahati latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-078",
+  "category": "Private Jobs",
+  "title": "Customer Support Jobs Without Experience",
+  "primary": "customer support jobs Guwahati",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "customer support jobs Guwahati",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "customer support jobs Guwahati notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত customer support jobs Guwahati ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "customer support jobs Guwahati qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me customer support jobs Guwahati latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-079",
+  "category": "Private Jobs",
+  "title": "BPO Jobs in Guwahati for Freshers",
+  "primary": "BPO jobs Guwahati",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "BPO jobs Guwahati",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "BPO jobs Guwahati notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত BPO jobs Guwahati ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BPO jobs Guwahati qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me BPO jobs Guwahati latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-080",
+  "category": "Private Jobs",
+  "title": "BTech CSE Jobs for Freshers in Assam",
+  "primary": "BTech CSE jobs Assam",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "BTech CSE jobs Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "BTech CSE jobs Assam notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত BTech CSE jobs Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech CSE jobs Assam qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me BTech CSE jobs Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-081",
+  "category": "Private Jobs",
+  "title": "Software Developer Jobs for Freshers",
+  "primary": "software developer fresher jobs",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "software developer fresher jobs",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "software developer fresher jobs notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত software developer fresher jobs ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "software developer fresher jobs qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me software developer fresher jobs latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-082",
+  "category": "Private Jobs",
+  "title": "Python Developer Jobs Without Experience",
+  "primary": "Python developer fresher jobs",
+  "intent": "job",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "Python developer fresher jobs",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Python developer fresher jobs notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Python developer fresher jobs ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Python developer fresher jobs qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Python developer fresher jobs latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-083",
+  "category": "Private Jobs",
+  "title": "IT Companies in Guwahati Hiring Freshers",
+  "primary": "IT companies Guwahati freshers",
+  "intent": "discovery",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "IT companies Guwahati freshers",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "IT companies Guwahati freshers details",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers list and information",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers latest guide",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers কেনেকৈ পাব / কৰিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত IT companies Guwahati freshers ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "IT companies Guwahati freshers eligibility aur apply process",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me IT companies Guwahati freshers latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-084",
+  "category": "Private Jobs",
+  "title": "Internship for BTech Students in Assam",
+  "primary": "BTech internship Assam",
+  "intent": "career",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "BTech internship Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "BTech internship Assam for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত BTech internship Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "BTech internship Assam beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me BTech internship Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-085",
+  "category": "Private Jobs",
+  "title": "Online Freelancing Jobs for Beginners",
+  "primary": "freelancing for beginners India",
+  "intent": "career",
+  "priority": "High",
+  "keywords": [
+   {
+    "k": "freelancing for beginners India",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "freelancing for beginners India for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত freelancing for beginners India ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "freelancing for beginners India beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me freelancing for beginners India latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-086",
+  "category": "Career & Skills",
+  "title": "Best Career Options After 12th in Assam",
+  "primary": "career options after 12th Assam",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "career options after 12th Assam",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "career options after 12th Assam for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত career options after 12th Assam ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "career options after 12th Assam beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me career options after 12th Assam latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-087",
+  "category": "Career & Skills",
+  "title": "Best Courses After Graduation",
+  "primary": "courses after graduation",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "courses after graduation",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "courses after graduation for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত courses after graduation ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "courses after graduation beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me courses after graduation latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-088",
+  "category": "Career & Skills",
+  "title": "What to Do After BTech CSE",
+  "primary": "career after BTech CSE",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "career after BTech CSE",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "career after BTech CSE for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত career after BTech CSE ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "career after BTech CSE beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me career after BTech CSE latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-089",
+  "category": "Career & Skills",
+  "title": "Government Jobs After BSc Graduation",
+  "primary": "government jobs after BSc",
+  "intent": "job",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "government jobs after BSc",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "government jobs after BSc notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত government jobs after BSc ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BSc qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me government jobs after BSc latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-090",
+  "category": "Career & Skills",
+  "title": "Government Jobs After BA Graduation",
+  "primary": "government jobs after BA",
+  "intent": "job",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "government jobs after BA",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "government jobs after BA notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত government jobs after BA ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BA qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me government jobs after BA latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-091",
+  "category": "Career & Skills",
+  "title": "Government Jobs After BCom Graduation",
+  "primary": "government jobs after BCom",
+  "intent": "job",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "government jobs after BCom",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "government jobs after BCom notification",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom eligibility and age limit",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom vacancy and salary",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom যোগ্যতা আৰু বয়সৰ সীমা",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত government jobs after BCom ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "government jobs after BCom qualification aur age limit",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me government jobs after BCom latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-092",
+  "category": "Career & Skills",
+  "title": "Best Computer Courses for Getting a Job",
+  "primary": "computer courses for jobs",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "computer courses for jobs",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "computer courses for jobs for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত computer courses for jobs ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "computer courses for jobs beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me computer courses for jobs latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-093",
+  "category": "Career & Skills",
+  "title": "Free Online Courses with Certificates",
+  "primary": "free online courses with certificates",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "free online courses with certificates",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "free online courses with certificates for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত free online courses with certificates ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "free online courses with certificates beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me free online courses with certificates latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-094",
+  "category": "Career & Skills",
+  "title": "How to Make Resume for Freshers",
+  "primary": "resume format for freshers",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "resume format for freshers",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "resume format for freshers for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত resume format for freshers ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "resume format for freshers beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me resume format for freshers latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-095",
+  "category": "Career & Skills",
+  "title": "How to Prepare for a Job Interview",
+  "primary": "job interview preparation",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "job interview preparation",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "job interview preparation for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত job interview preparation ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "job interview preparation beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me job interview preparation latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-096",
+  "category": "Career & Skills",
+  "title": "How to Improve English Speaking for Jobs",
+  "primary": "English speaking for jobs",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "English speaking for jobs",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "English speaking for jobs for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত English speaking for jobs ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "English speaking for jobs beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me English speaking for jobs latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-097",
+  "category": "Career & Skills",
+  "title": "Assam Employment Exchange Registration",
+  "primary": "Assam employment exchange registration",
+  "intent": "service",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "Assam employment exchange registration",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "Assam employment exchange registration details",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration list and information",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration latest guide",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration কেনেকৈ পাব / কৰিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত Assam employment exchange registration ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam employment exchange registration eligibility aur apply process",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me Assam employment exchange registration latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-098",
+  "category": "Career & Skills",
+  "title": "How to Apply for a Government Job Online",
+  "primary": "how to apply for government jobs online India",
+  "intent": "howto",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "how to apply for government jobs online India",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "how to apply for government jobs online India step by step",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India required documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India online process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India ধাপে ধাপে পদ্ধতি",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত how to apply for government jobs online India ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "how to apply for government jobs online India step by step kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me how to apply for government jobs online India latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-099",
+  "category": "Career & Skills",
+  "title": "How to Make OTR Registration for Government Exams",
+  "primary": "OTR registration government exams",
+  "intent": "howto",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "OTR registration government exams",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "OTR registration government exams step by step",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams required documents",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams online process",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams ধাপে ধাপে পদ্ধতি",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত OTR registration government exams ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "OTR registration government exams step by step kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me OTR registration government exams latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ },
+ {
+  "id": "JON-100",
+  "category": "Career & Skills",
+  "title": "Best Skills to Get a Job in 2027",
+  "primary": "job skills 2027 India",
+  "intent": "career",
+  "priority": "Medium",
+  "keywords": [
+   {
+    "k": "job skills 2027 India",
+    "lang": "English",
+    "type": "Primary"
+   },
+   {
+    "k": "job skills 2027 India for beginners",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India free resources",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India career opportunities",
+    "lang": "English",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India অসমীয়াত",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India সম্পূৰ্ণ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India কেনেকৈ শিকিব",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "অসমত job skills 2027 India ৰ তথ্য",
+    "lang": "Assamese / mixed",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India in Assamese",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India kaise kare",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "job skills 2027 India beginners ke liye",
+    "lang": "Hinglish",
+    "type": "Variation"
+   },
+   {
+    "k": "Assam me job skills 2027 India latest update",
+    "lang": "Hinglish",
+    "type": "Variation"
+   }
+  ]
+ }
+]
