@@ -9,7 +9,7 @@ let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 const navs = html.match(/<nav class="lp-nav"[\s\S]*?<\/nav>/g) || [];
 ok(navs.length === 2, 'the menu is in the page header and in the signed-out re-render (gateHTML)');
 ok(navs[0] === navs[1], 'both copies are identical');
-for (const g of ['Notes', 'Books', 'Boards', 'Govt exams', 'Exam updates', 'More']) ok(new RegExp('class="lp-dt"[^>]*>' + g + ' <i>').test(navs[0]), g + ' group exists');
+for (const g of ['Class notes', 'Revision &amp; practice', 'Govt exams', 'Books &amp; PYQs', 'Exam updates', 'Help']) ok(new RegExp('class="lp-dt"[^>]*>' + g + ' <i>').test(navs[0]), g + ' group exists');
 const hrefs = [...navs[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
 ok(hrefs.length >= 20, 'real links, readable without JavaScript');
 for (const h of hrefs) {
