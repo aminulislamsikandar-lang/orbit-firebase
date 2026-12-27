@@ -306,6 +306,27 @@ const XCSS = ':root{--ac:#8a5200;--cb:#f6f3ec;--ln:#d8d2c4;--mut:#555}@media(pre
 const exUpdate = (u, showExam) => { const ex = EXD.GROUPS.flatMap(g => g.exams).find(x => x.slug === u.exam);
   return '<article class="xu"><p class="xk">' + esc(showExam ? ex.name.toUpperCase() + ' · ' : '') + esc(u.category.toUpperCase()) + '</p><h3>' + esc(u.title) + '</h3><p>' + (u.keyDate ? '<span class="xd">' + esc(u.keyDate) + '</span> ' : '') +
     '<a href="' + esc(u.sourceUrl) + '" rel="noopener nofollow">Source: ' + esc(u.sourceName || u.sourceUrl.replace(/^https:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (u.publishedAt ? ' <span class="xm">· <time datetime="' + esc(u.publishedAt) + '">' + esc(u.publishedAt) + '</time></span>' : (u.addedAt ? ' <span class="xm">· Added <time datetime="' + esc(u.addedAt) + '">' + esc(u.addedAt) + '</time></span>' : '')) + '</p></article>'; };
+// ADRE practice MCQ pages (ready-made test bank public/adre-bank.js; written by Jonaki AI for practice, not official papers): 4 pages, English and Assamese.
+const ADRE_BANK = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(PUB, 'adre-bank.js'), 'utf8'))(w); return w.ADRE_BANK || {} })();
+const ADREP = [
+  { url: '/adre-gk-mcq/', as: false, courses: ['adre-gk'], title: 'ADRE GK MCQs with Answers: Assam GK, Polity, History, Economy, Science | Jonaki AI', h1: 'ADRE GK MCQs with answers',
+    desc: 'Practice GK questions for ADRE Grade III and IV with the answer and a short reason for each: Assam geography and rivers, Indian polity, current affairs, history, economy and general science.',
+    intro: 'Multiple choice questions for the General Knowledge paper of the Assam Direct Recruitment Examination (ADRE). Tap "Show answer" under a question to see the answer and why it is right.',
+    note: 'These questions were written by Jonaki AI for practice. They are not official ADRE papers. Facts such as the number of districts can change, so check them on the official notification.', cta: 'Practise ADRE GK with Jonaki AI', other: ['/adre-gk-mcq-as/', 'অসমীয়াত পঢ়ক'], sib: ['/adre-maths-reasoning-english-mcq/', 'ADRE Maths, Reasoning and English MCQs'] },
+  { url: '/adre-gk-mcq-as/', as: true, courses: ['adre-as-gk'], title: 'ADRE GK MCQ অসমীয়াত উত্তৰ সহ: অসম, ইতিহাস, ৰাজনীতি, অৰ্থনীতি | Jonaki AI', h1: 'ADRE GK MCQ – উত্তৰ সহ (অসমীয়া)',
+    desc: 'ADRE পৰীক্ষাৰ বাবে GK অনুশীলনী প্ৰশ্ন: অসমৰ ভূগোল, ভাৰতীয় ৰাজনীতি, সাম্প্ৰতিক ঘটনা, ইতিহাস, অৰ্থনীতি আৰু বিজ্ঞান। প্ৰতিটো প্ৰশ্নৰ উত্তৰ আৰু ব্যাখ্যা আছে।',
+    intro: 'ADRE (Assam Direct Recruitment Examination) ৰ GK পত্ৰৰ বাবে বহুবিকল্পীয় প্ৰশ্ন। প্ৰশ্নৰ তলত "উত্তৰ চাওক" টিপিলে উত্তৰ আৰু কাৰণ দেখা যাব।',
+    note: 'এই প্ৰশ্নবোৰ Jonaki AI এ অনুশীলনৰ বাবে প্ৰস্তুত কৰিছে, চৰকাৰী প্ৰশ্নকাকত নহয়। জিলাৰ সংখ্যাৰ দৰে তথ্য সলনি হ’ব পাৰে, গতিকে চৰকাৰী জাননীত মিলাই চাব।', cta: 'Jonaki AI ত ADRE GK অনুশীলন কৰক', other: ['/adre-gk-mcq/', 'Read in English'], sib: ['/adre-maths-reasoning-english-mcq-as/', 'ADRE গণিত, যুক্তি আৰু ইংৰাজী MCQ'] },
+  { url: '/adre-maths-reasoning-english-mcq/', as: false, courses: ['adre-maths', 'adre-reasoning', 'adre-english'], title: 'ADRE Maths, Reasoning and English MCQs with Answers | Jonaki AI', h1: 'ADRE Maths, Reasoning and English MCQs with answers',
+    desc: 'Practice ADRE questions on number system, algebra and mensuration, syllogism, seating arrangement, reading comprehension and error spotting. Every question has an answer and a short explanation.',
+    intro: 'Practice questions for the Maths, Reasoning and English sections of ADRE Grade III and IV. Open "Show answer" after you try a question.',
+    note: 'These questions were written by Jonaki AI for practice. They are not official ADRE papers.', cta: 'Practise ADRE with Jonaki AI', other: ['/adre-maths-reasoning-english-mcq-as/', 'অসমীয়াত পঢ়ক'], sib: ['/adre-gk-mcq/', 'ADRE GK MCQs'] },
+  { url: '/adre-maths-reasoning-english-mcq-as/', as: true, courses: ['adre-as-maths', 'adre-as-reasoning', 'adre-as-english'], title: 'ADRE গণিত, যুক্তি আৰু ইংৰাজী MCQ উত্তৰ সহ | Jonaki AI', h1: 'ADRE গণিত, যুক্তি আৰু ইংৰাজী MCQ – উত্তৰ সহ',
+    desc: 'ADRE ৰ গণিত (সংখ্যা পদ্ধতি, বীজগণিত, ক্ষেত্ৰমিতি), যুক্তি আৰু ইংৰাজী বিভাগৰ অনুশীলনী প্ৰশ্ন। প্ৰতিটো প্ৰশ্নৰ উত্তৰ আৰু ব্যাখ্যা আছে।',
+    intro: 'ADRE Grade III আৰু IV ৰ গণিত, যুক্তি আৰু ইংৰাজী বিভাগৰ অনুশীলনী প্ৰশ্ন। নিজে চেষ্টা কৰি "উত্তৰ চাওক" টিপক।',
+    note: 'এই প্ৰশ্নবোৰ Jonaki AI এ অনুশীলনৰ বাবে প্ৰস্তুত কৰিছে, চৰকাৰী প্ৰশ্নকাকত নহয়।', cta: 'Jonaki AI ত ADRE অনুশীলন কৰক', other: ['/adre-maths-reasoning-english-mcq/', 'Read in English'], sib: ['/adre-gk-mcq-as/', 'ADRE GK MCQ অসমীয়াত'] }
+];
+const adreCards = slug => (slug === 'adre-grade-3' || slug === 'adre-grade-4') ? '<div class="xu"><h3>Practice: ADRE MCQs with answers</h3><p>' + ADREP.filter(x => !x.as).map(x => '<a href="' + x.url + '">' + esc(x.h1) + '</a>').join(' · ') + '. In Assamese: ' + ADREP.filter(x => x.as).map(x => '<a href="' + x.url + '" lang="as">' + esc(x.h1) + '</a>').join(' · ') + '</p></div>' : '';
 const exNote = '<p class="xm">Updates are collected from official websites. Always confirm dates and details on the source link.</p>';
 let exPages = 0;
 // Current status per exam (seo-content/exam-status.json): direct answer on top of the page and in the search title.
@@ -321,7 +342,7 @@ for (const g of EXD.GROUPS) for (const x of g.exams) {
   out(url, page({ title: st ? st.title : x.name + ' Updates – Results, Admit Card, Dates | Jonaki AI', desc: st ? st.description : x.desc, url, xcss: XCSS, robots: ups.length || (st && !st.thin) ? 'index, follow' : 'noindex, follow',
     ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
     body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' + exStatus(st) +
-      pyqCards(x.slug) + (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : st ? '' : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
+      pyqCards(x.slug) + adreCards(x.slug) + (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : st ? '' : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
   if (ups.length || (st && !st.thin)) add(url, '0.7', (st && st.checked) || exKey(ups[0]) || null);
   exPages++;
 }
@@ -367,6 +388,20 @@ for (const P of PYQ_SOLVED) {   // answers behind <details>, no script; question
       '<p><b>Answers are not from an official key.</b> The questions come from the question paper issued by SLPRB Assam' + (P.duration ? ' (' + esc(P.duration) + '; ' + esc(P.marking) + ')' : '') + '. The board key was not available, so Jonaki AI worked out each answer. Check them against the official key. Questions that need a figure or a table, and ' + left + ' whose answer we could not confirm, are left out.' + (P.partial ? ' Only part of the paper is listed.' : '') + '</p>' +
       '<a class="cta" href="/">Practise with Jonaki AI</a><ol>' + qs.map(q => { const c = q.ctx && q.ctx !== prev ? '<p class="ctx">' + esc(q.ctx) + '</p>' : ''; prev = q.ctx || ''; return '<li id="q' + q.no + '" value="' + q.no + '">' + c + '<p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</p></details></li>'; }).join('') + '</ol>' }));
   add(url, '0.6', null);
+}
+
+for (const A of ADREP) {   // answers behind <details>, no script
+  const Q = require('./questions.js'); let n = 0, body = '';
+  for (const cid of A.courses) { const c = Q.courses.find(z => z.id === cid); if (!c) continue;
+    const secs = c.chapters.filter(ch => (ADRE_BANK[cid + '|' + ch.no] || []).length);
+    for (const ch of secs) { const qs = ADRE_BANK[cid + '|' + ch.no];
+      body += '<h2' + (A.as && /[\u0980-\u09FF]/.test(ch.title) ? ' lang="as"' : '') + '>' + esc(ch.title) + '</h2><ol start="' + (n + 1) + '">' + qs.map(q => { n++; const L = A.as ? ' lang="as"' : '';
+        return '<li id="q' + n + '"><p' + L + '>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li' + L + '>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>' + (A.as ? 'উত্তৰ চাওক' : 'Show answer') + '</summary><p' + L + '><strong>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</strong>' + (q.e ? ' – ' + esc(q.e) : '') + '</p></details></li>' }).join('') + '</ol>'; } }
+  out(A.url, page({ title: A.title, desc: A.desc, url: A.url, robots: n >= 30 ? 'index, follow' : 'noindex, follow', xcss: '.opts{list-style:none;padding:0}.opts li{margin:.25em 0}details{margin:.5em 0}summary{cursor:pointer;font-weight:600;color:#0a7a45}',
+    ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], ['ADRE Grade III', '/exam-updates/adre-grade-3/'], [A.h1, A.url]]),
+    body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a> › <a href="/exam-updates/adre-grade-3/">ADRE Grade III</a></nav><h1' + (A.as ? ' lang="as"' : '') + '>' + esc(A.h1) + '</h1><p' + (A.as ? ' lang="as"' : '') + '>' + esc(A.intro) + ' (' + n + (A.as ? ' টা প্ৰশ্ন' : ' questions') + ')</p><p' + (A.as ? ' lang="as"' : '') + '><b>' + (A.as ? 'টোকা:' : 'Note:') + '</b> ' + esc(A.note) + '</p>' +
+      '<a class="cta" href="/">' + esc(A.cta) + '</a>' + body + '<p><a href="' + A.other[0] + '"' + (A.other[1] === 'Read in English' ? '' : ' lang="as"') + '>' + esc(A.other[1]) + '</a> · <a href="' + A.sib[0] + '"' + (A.as ? ' lang="as"' : '') + '>' + esc(A.sib[1]) + '</a> · <a href="/exam-updates/adre-grade-3/">ADRE Grade III updates</a> · <a href="/exam-updates/adre-grade-4/">ADRE Grade IV updates</a></p>' }));
+  if (n >= 30) add(A.url, '0.6', LM.gitDate('public/adre-bank.js'));
 }
 for (const u of sm) (groups[u.grp] = groups[u.grp] || []).push(u);
 for (const f of fs.readdirSync(PUB)) if (/^sitemap-.*\.xml$/.test(f)) fs.unlinkSync(path.join(PUB, f));   // drop files of classes that no longer exist
