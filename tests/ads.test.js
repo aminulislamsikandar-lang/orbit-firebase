@@ -23,6 +23,6 @@ t('build-seo adds ads only to indexable (rich) chapter pages', (seo.match(/if \(
 t('the app and service worker never load AdSense', !/googlesyndication|adsbygoogle/.test(idx) && !/googlesyndication|adsbygoogle/.test(sw));
 t('generated ads.txt is git-ignored', /^public\/ads\.txt$/m.test(ign));
 t('on: adult exam-practice pages get the unit at any class; off without a slot', /adsbygoogle/.test(A.adSlotAdult(on, true)) && A.adSlotAdult(on, false).indexOf('<script async') < 0 && A.adSlotAdult(cfg0, true) === '');
-t('build-seo puts the adult unit only on the four ADRE practice pages (top and bottom)', (seo.match(/AD\.adSlotAdult/g) || []).length === 2);
+t('build-seo puts the adult unit only on the ADRE practice pages (top and bottom, two templates)', (seo.match(/AD\.adSlotAdult/g) || []).length === 4);
 t('privacy text names the ADRE practice pages', /ADRE exam practice pages/.test(A.privacyAds(on)));
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

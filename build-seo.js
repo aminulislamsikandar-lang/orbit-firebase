@@ -326,7 +326,7 @@ const ADREP = [
     intro: 'ADRE Grade III আৰু IV ৰ গণিত, যুক্তি আৰু ইংৰাজী বিভাগৰ অনুশীলনী প্ৰশ্ন। নিজে চেষ্টা কৰি "উত্তৰ চাওক" টিপক।',
     note: 'এই প্ৰশ্নবোৰ Jonaki AI এ অনুশীলনৰ বাবে প্ৰস্তুত কৰিছে, চৰকাৰী প্ৰশ্নকাকত নহয়।', cta: 'Jonaki AI ত ADRE অনুশীলন কৰক', other: ['/adre-maths-reasoning-english-mcq/', 'Read in English'], sib: ['/adre-gk-mcq-as/', 'ADRE GK MCQ অসমীয়াত'] }
 ];
-const adreCards = slug => (slug === 'adre-grade-3' || slug === 'adre-grade-4') ? '<div class="xu"><h3>Practice: ADRE MCQs with answers</h3><p>' + ADREP.filter(x => !x.as).map(x => '<a href="' + x.url + '">' + esc(x.h1) + '</a>').join(' · ') + '. In Assamese: ' + ADREP.filter(x => x.as).map(x => '<a href="' + x.url + '" lang="as">' + esc(x.h1) + '</a>').join(' · ') + '</p></div>' : '';
+const adreCards = slug => (slug === 'adre-grade-3' || slug === 'adre-grade-4') ? '<div class="xu"><h3>Practice: ADRE MCQs with answers</h3><p>' + ADREP.filter(x => !x.as).map(x => '<a href="' + x.url + '">' + esc(x.h1) + '</a>').join(' · ') + '. In Assamese: ' + ADREP.filter(x => x.as).map(x => '<a href="' + x.url + '" lang="as">' + esc(x.h1) + '</a>').join(' · ') + '. Also: <a href="/assam-history-culture-mcq/">Assam history and culture MCQs</a></p></div>' : '';
 const exNote = '<p class="xm">Updates are collected from official websites. Always confirm dates and details on the source link.</p>';
 let exPages = 0;
 // Current status per exam (seo-content/exam-status.json): direct answer on top of the page and in the search title.
@@ -403,6 +403,22 @@ for (const A of ADREP) {   // answers behind <details>, no script
       '<a class="cta" href="/">' + esc(A.cta) + '</a>' + AD.adSlotAdult(ADS, true) + body + AD.adSlotAdult(ADS, false) + '<p><a href="' + A.other[0] + '"' + (A.other[1] === 'Read in English' ? '' : ' lang="as"') + '>' + esc(A.other[1]) + '</a> · <a href="' + A.sib[0] + '"' + (A.as ? ' lang="as"' : '') + '>' + esc(A.sib[1]) + '</a> · <a href="/exam-updates/adre-grade-3/">ADRE Grade III updates</a> · <a href="/exam-updates/adre-grade-4/">ADRE Grade IV updates</a></p>' }));
   if (n >= 30) add(A.url, '0.6', LM.gitDate('public/adre-bank.js'));
 }
+
+{ const f = path.join(__dirname, 'seo-content', 'assam-history-culture-mcq.json');   // Assam history and culture practice MCQs (written by Jonaki AI; answers behind <details>, no script)
+  if (fs.existsSync(f)) {
+    const D = JSON.parse(fs.readFileSync(f, 'utf8')), url = '/assam-history-culture-mcq/', qs = D.items;
+    out(url, page({ title: 'Assam History and Culture MCQs with Answers: Ahom, Sankardev, Bihu, Freedom Fighters | Jonaki AI',
+      desc: 'Assam history and culture GK for ADRE, Assam Police and APSC: Ahom kingdom, Battle of Saraighat, Sankardev, Bihu, Sattriya, famous personalities and state symbols. ' + qs.length + ' MCQs with answers and reasons.', url,
+      robots: qs.length >= 30 ? 'index, follow' : 'noindex, follow', xcss: '.opts{list-style:none;padding:0}.opts li{margin:.25em 0}details{margin:.5em 0}summary{cursor:pointer;font-weight:600;color:#0a7a45}',
+      ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], ['ADRE Grade III', '/exam-updates/adre-grade-3/'], ['Assam history and culture MCQs', url]]),
+      body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a> › <a href="/exam-updates/adre-grade-3/">ADRE Grade III</a></nav><h1>Assam history and culture MCQs with answers</h1>' +
+        '<p>' + qs.length + ' practice questions on the Ahom kingdom, the Neo-Vaishnavite movement, festivals, art, freedom fighters and state symbols of Assam. They help in ADRE, Assam Police, APSC and other Assam exams. Tap "Show answer" to see the answer and why.</p>' +
+        '<p><b>Note:</b> These questions were written by Jonaki AI for practice. They are not official exam papers. Check important dates and names against your textbook or the official syllabus.</p>' +
+        '<a class="cta" href="/">Practise ADRE GK with Jonaki AI</a>' + AD.adSlotAdult(ADS, true) +
+        '<ol>' + qs.map((q, i) => '<li id="q' + (i + 1) + '"><p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, j) => '<li>' + 'ABCD'[j] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p><strong>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</strong> – ' + esc(q.e) + '</p></details></li>').join('') + '</ol>' + AD.adSlotAdult(ADS, false) +
+        '<p><a href="/adre-gk-mcq/">More ADRE GK MCQs</a> · <a href="/adre-gk-mcq-as/" lang="as">অসমীয়াত ADRE GK</a> · <a href="/assam-police-si-2020-pyq/">Assam Police SI 2020 questions</a> · <a href="/exam-updates/adre-grade-3/">ADRE Grade III updates</a></p>' }));
+    if (qs.length >= 30) add(url, '0.6', LM.gitDate('seo-content/assam-history-culture-mcq.json'));
+  } }
 for (const u of sm) (groups[u.grp] = groups[u.grp] || []).push(u);
 for (const f of fs.readdirSync(PUB)) if (/^sitemap-.*\.xml$/.test(f)) fs.unlinkSync(path.join(PUB, f));   // drop files of classes that no longer exist
 const gnames = Object.keys(groups).sort((x, y) => x === 'main' ? -1 : y === 'main' ? 1 : x.localeCompare(y, 'en', { numeric: true }));

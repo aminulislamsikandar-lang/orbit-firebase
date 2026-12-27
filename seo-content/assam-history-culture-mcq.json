@@ -1,0 +1,377 @@
+{
+ "title": "Assam history and culture",
+ "items": [
+  {
+   "q": "Who founded the Ahom kingdom in Assam in 1228?",
+   "o": [
+    "Sukaphaa",
+    "Pratap Singha",
+    "Rudra Singha",
+    "Chakradhwaj Singha"
+   ],
+   "a": 0,
+   "e": "Chaolung Sukaphaa crossed the Patkai hills and founded the Ahom kingdom, which lasted until 1826.",
+   "l": "easy"
+  },
+  {
+   "q": "In which year was the Battle of Saraighat fought, in which the Ahoms defeated a Mughal army?",
+   "o": [
+    "1571",
+    "1671",
+    "1771",
+    "1826"
+   ],
+   "a": 1,
+   "e": "The Ahoms under Lachit Borphukan defeated the Mughal force led by Ram Singh at Saraighat in 1671.",
+   "l": "easy"
+  },
+  {
+   "q": "Which Ahom general is remembered on Lachit Divas, celebrated on 24 November?",
+   "o": [
+    "Bagh Hazarika",
+    "Maniram Dewan",
+    "Lachit Borphukan",
+    "Gopinath Bordoloi"
+   ],
+   "a": 2,
+   "e": "Lachit Divas marks the birth anniversary of Lachit Borphukan.",
+   "l": "easy"
+  },
+  {
+   "q": "The Treaty of Yandabo (1826) ended which war and brought Assam under British control?",
+   "o": [
+    "First Anglo-Mysore War",
+    "Second Anglo-Sikh War",
+    "Third Anglo-Maratha War",
+    "First Anglo-Burmese War"
+   ],
+   "a": 3,
+   "e": "After the First Anglo-Burmese War the Burmese gave up Assam by the Treaty of Yandabo.",
+   "l": "medium"
+  },
+  {
+   "q": "Who started the Neo-Vaishnavite movement (Ekasarana Dharma) in Assam in the 15th-16th century?",
+   "o": [
+    "Srimanta Sankardev",
+    "Madhabdev",
+    "Damodardev",
+    "Harideva"
+   ],
+   "a": 0,
+   "e": "Srimanta Sankardev, born in 1449 at Bordowa in Nagaon, founded Ekasarana Dharma.",
+   "l": "easy"
+  },
+  {
+   "q": "Which famous Assamese devotional text was composed by Madhabdev?",
+   "o": [
+    "Kirtan Ghosa",
+    "Naam Ghosa",
+    "Gunamala",
+    "Bhakti Ratnakar"
+   ],
+   "a": 1,
+   "e": "Naam Ghosa is the best-known work of Madhabdev, the chief disciple of Sankardev. Kirtan Ghosa was composed by Sankardev.",
+   "l": "medium"
+  },
+  {
+   "q": "What is the traditional one-act play form introduced by Sankardev called?",
+   "o": [
+    "Bhaona",
+    "Ojapali",
+    "Ankia Naat",
+    "Kirtan"
+   ],
+   "a": 2,
+   "e": "Sankardev wrote Ankia Naat, and its stage performance is called Bhaona.",
+   "l": "medium"
+  },
+  {
+   "q": "Which river island of Assam is well known for its Vaishnavite satras?",
+   "o": [
+    "Umananda",
+    "Peacock Island",
+    "Sualkuchi",
+    "Majuli"
+   ],
+   "a": 3,
+   "e": "Majuli in the Brahmaputra has many satras, the monasteries of the Neo-Vaishnavite tradition.",
+   "l": "easy"
+  },
+  {
+   "q": "Which Bihu is celebrated in mid-April and marks the Assamese New Year?",
+   "o": [
+    "Rongali (Bohag) Bihu",
+    "Magh Bihu",
+    "Kati Bihu",
+    "Bhogali Bihu"
+   ],
+   "a": 0,
+   "e": "Rongali or Bohag Bihu is celebrated in April. Magh (Bhogali) Bihu is in January and Kati (Kongali) Bihu in October.",
+   "l": "easy"
+  },
+  {
+   "q": "Magh Bihu is also known as:",
+   "o": [
+    "Kongali Bihu",
+    "Bhogali Bihu",
+    "Bohag Bihu",
+    "Rongali Bihu"
+   ],
+   "a": 1,
+   "e": "Magh Bihu, the harvest festival of January, is called Bhogali Bihu because of its feasts.",
+   "l": "medium"
+  },
+  {
+   "q": "Which classical dance form of Assam was recognised by the Sangeet Natak Akademi in 2000?",
+   "o": [
+    "Bihu",
+    "Bagurumba",
+    "Sattriya",
+    "Ojapali"
+   ],
+   "a": 2,
+   "e": "Sattriya, born in the satras, became the eighth classical dance form recognised in 2000.",
+   "l": "medium"
+  },
+  {
+   "q": "Who received the Bharat Ratna in 2019 and is known as 'Sudhakantha'?",
+   "o": [
+    "Gopinath Bordoloi",
+    "Jyoti Prasad Agarwala",
+    "Lakshminath Bezbaroa",
+    "Bhupen Hazarika"
+   ],
+   "a": 3,
+   "e": "Bhupen Hazarika, the singer, poet and composer, received the Bharat Ratna (announced 2019).",
+   "l": "easy"
+  },
+  {
+   "q": "Who is regarded as the first Chief Minister of Assam and received the Bharat Ratna in 1999?",
+   "o": [
+    "Gopinath Bordoloi",
+    "Bimala Prasad Chaliha",
+    "Siddhartha Shankar Ray",
+    "Hiteswar Saikia"
+   ],
+   "a": 0,
+   "e": "Gopinath Bordoloi led Assam from 1946 and opposed the grouping plan that would have put Assam in Pakistan.",
+   "l": "medium"
+  },
+  {
+   "q": "Who directed 'Joymoti' (1935), the first Assamese film?",
+   "o": [
+    "Bhupen Hazarika",
+    "Jyoti Prasad Agarwala",
+    "Phani Sarma",
+    "Padum Barua"
+   ],
+   "a": 1,
+   "e": "Jyoti Prasad Agarwala made Joymoti in 1935 and is called the father of Assamese cinema.",
+   "l": "medium"
+  },
+  {
+   "q": "The state song 'O Mur Apunar Dekh' was written by:",
+   "o": [
+    "Parvati Prasad Baruah",
+    "Ambikagiri Raichoudhury",
+    "Lakshminath Bezbaroa",
+    "Hem Chandra Barua"
+   ],
+   "a": 2,
+   "e": "Lakshminath Bezbaroa wrote it, and he is known as Sahityarathi.",
+   "l": "medium"
+  },
+  {
+   "q": "Who won the Jnanpith Award in 2000 for Assamese literature?",
+   "o": [
+    "Birendra Kumar Bhattacharya",
+    "Nilmani Phookan",
+    "Homen Borgohain",
+    "Mamoni Raisom Goswami"
+   ],
+   "a": 3,
+   "e": "Mamoni Raisom Goswami received it in 2000. Birendra Kumar Bhattacharya won it in 1979 for Mrityunjay.",
+   "l": "hard"
+  },
+  {
+   "q": "Who is known as the first Assamese to revolt against the British in 1857 and was hanged in 1858?",
+   "o": [
+    "Maniram Dewan",
+    "Piyali Phukan",
+    "Kushal Konwar",
+    "Kanaklata Barua"
+   ],
+   "a": 0,
+   "e": "Maniram Dewan, also associated with early tea planting in Assam, was hanged in Jorhat in 1858.",
+   "l": "medium"
+  },
+  {
+   "q": "Kanaklata Barua was killed in 1942 while leading a procession at which place?",
+   "o": [
+    "Sivasagar",
+    "Gohpur",
+    "Nalbari",
+    "Dibrugarh"
+   ],
+   "a": 1,
+   "e": "She was shot at Gohpur police station while carrying the national flag during the Quit India Movement.",
+   "l": "hard"
+  },
+  {
+   "q": "Who discovered the indigenous tea plant of Assam in 1823?",
+   "o": [
+    "Warren Hastings",
+    "David Scott",
+    "Robert Bruce",
+    "Francis Jenkins"
+   ],
+   "a": 2,
+   "e": "Robert Bruce found the wild tea plant, helped by Maniram Dewan, who introduced him to the Singpho chief.",
+   "l": "hard"
+  },
+  {
+   "q": "The Moidams, burial mounds of the Ahom rulers, are at:",
+   "o": [
+    "Sivasagar town",
+    "Majuli",
+    "Tezpur",
+    "Charaideo"
+   ],
+   "a": 3,
+   "e": "Charaideo was the first Ahom capital and its Moidams were inscribed as a UNESCO World Heritage Site in 2024.",
+   "l": "medium"
+  },
+  {
+   "q": "Rang Ghar, an old royal pavilion for watching sports, is in which district?",
+   "o": [
+    "Sivasagar",
+    "Jorhat",
+    "Golaghat",
+    "Lakhimpur"
+   ],
+   "a": 0,
+   "e": "Rang Ghar is in Sivasagar, the old Ahom capital Rangpur region.",
+   "l": "medium"
+  },
+  {
+   "q": "Which temple on the Nilachal hill in Guwahati is a famous Shakti Peeth?",
+   "o": [
+    "Umananda",
+    "Kamakhya",
+    "Hayagriva Madhava",
+    "Doul Govinda"
+   ],
+   "a": 1,
+   "e": "The Kamakhya temple hosts the Ambubachi Mela every June.",
+   "l": "easy"
+  },
+  {
+   "q": "Ancient Kamarupa had its capital at Pragjyotishpura, which is near modern:",
+   "o": [
+    "Jorhat",
+    "Silchar",
+    "Guwahati",
+    "Dibrugarh"
+   ],
+   "a": 2,
+   "e": "Pragjyotishpura was at the site of present Guwahati.",
+   "l": "medium"
+  },
+  {
+   "q": "The Chinese traveller Xuanzang visited Kamarupa during the reign of:",
+   "o": [
+    "Pushyavarman",
+    "Ratna Pala",
+    "Sukaphaa",
+    "Bhaskaravarman"
+   ],
+   "a": 3,
+   "e": "Bhaskaravarman of the Varman dynasty was a contemporary of Harshavardhana.",
+   "l": "hard"
+  },
+  {
+   "q": "Sualkuchi near Guwahati is famous for:",
+   "o": [
+    "Silk weaving",
+    "Tea gardens",
+    "Oil refining",
+    "Bell metal"
+   ],
+   "a": 0,
+   "e": "Sualkuchi is called the Manchester of the East for its silk weaving, including Muga silk.",
+   "l": "easy"
+  },
+  {
+   "q": "Muga silk, which has a natural golden colour, is produced only in:",
+   "o": [
+    "Karnataka",
+    "Assam",
+    "Kashmir",
+    "Bihar"
+   ],
+   "a": 1,
+   "e": "Muga silk comes from the Antheraea assamensis silkworm of Assam and has a GI tag.",
+   "l": "medium"
+  },
+  {
+   "q": "The Mising community celebrates which festival in February?",
+   "o": [
+    "Bwisagu",
+    "Rongker",
+    "Ali-Aye-Ligang",
+    "Ambubachi"
+   ],
+   "a": 2,
+   "e": "Ali-Aye-Ligang marks the start of the sowing season for the Mising people.",
+   "l": "hard"
+  },
+  {
+   "q": "Bwisagu is the main spring festival of which community of Assam?",
+   "o": [
+    "Karbi",
+    "Dimasa",
+    "Deori",
+    "Bodo"
+   ],
+   "a": 3,
+   "e": "Bwisagu is celebrated by the Bodo people around Bohag Bihu time.",
+   "l": "hard"
+  },
+  {
+   "q": "Assam Accord, which ended the Assam Movement, was signed in:",
+   "o": [
+    "1985",
+    "1979",
+    "1992",
+    "2005"
+   ],
+   "a": 0,
+   "e": "The Assam Accord was signed on 15 August 1985 after the movement led by AASU.",
+   "l": "medium"
+  },
+  {
+   "q": "Which animal is the state animal of Assam?",
+   "o": [
+    "Asiatic elephant",
+    "One-horned rhinoceros",
+    "Royal Bengal tiger",
+    "Golden langur"
+   ],
+   "a": 1,
+   "e": "The one-horned rhinoceros is the state animal. The state bird is the white-winged wood duck (Deohanh).",
+   "l": "easy"
+  },
+  {
+   "q": "Which orchid is the state flower of Assam?",
+   "o": [
+    "Lotus",
+    "Marigold",
+    "Foxtail orchid (Kopou)",
+    "Rhododendron"
+   ],
+   "a": 2,
+   "e": "Kopou phul, the foxtail orchid, is the state flower and is used in Bihu dress.",
+   "l": "medium"
+  }
+ ]
+}

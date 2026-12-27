@@ -7,7 +7,7 @@ try { cp.execFileSync('git', ['checkout', 'public/sitemap.xml'], { cwd: ROOT, st
 let pass = 0, fail = 0;
 const t = (n, ok, x) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + n + (x ? '  ' + x : '')); } };
 const rd = u => fs.readFileSync(path.join(PUB, u, 'index.html'), 'utf8');
-const P = { '/adre-gk-mcq/': 54, '/adre-gk-mcq-as/': 54, '/adre-maths-reasoning-english-mcq/': 48, '/adre-maths-reasoning-english-mcq-as/': 48 };
+const P = { '/adre-gk-mcq/': 54, '/adre-gk-mcq-as/': 54, '/adre-maths-reasoning-english-mcq/': 48, '/adre-maths-reasoning-english-mcq-as/': 48, '/assam-history-culture-mcq/': 31 };
 for (const u of Object.keys(P)) {
   const h = rd(u), n = (h.match(/<li id="q\d+"/g) || []).length;
   t(u + ' has ' + P[u] + ' questions', n === P[u], 'got ' + n);
@@ -17,5 +17,6 @@ for (const u of Object.keys(P)) {
   t(u + ' is in the sitemap', fs.readFileSync(path.join(PUB, 'sitemap-main.xml'), 'utf8').includes(u));
 }
 t('Assamese page is marked lang=as', /lang="as"/.test(rd('/adre-gk-mcq-as/')));
-for (const s of ['adre-grade-3', 'adre-grade-4']) t(s + ' page links to all four practice pages', Object.keys(P).every(u => rd('/exam-updates/' + s + '/').includes('href="' + u + '"')));
+t('Assam history page: answer letters are spread over A-D', (() => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'seo-content', 'assam-history-culture-mcq.json'), 'utf8')).items; return [0, 1, 2, 3].every(k => j.filter(x => x.a === k).length >= 5) && j.every(x => new Set(x.o).size === 4) })());
+for (const s of ['adre-grade-3', 'adre-grade-4']) t(s + ' page links to all practice pages', Object.keys(P).every(u => rd('/exam-updates/' + s + '/').includes('href="' + u + '"')));
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
