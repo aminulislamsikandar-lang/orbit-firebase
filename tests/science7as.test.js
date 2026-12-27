@@ -28,7 +28,7 @@ t('spot checks against the photos', (() => {
 })());
 t('Chapter 1 notes for the AI exist (English) and explain autotrophic and heterotrophic nutrition', /autotrophic/.test(ch1.context) && /heterotrophic/i.test(ch1.context) && ch1.context.length > 1500 && ch1.context.length < 7000);
 const rest = c.chapters.slice(5);
-t('Chapters 6-18 are listed by name, all locked with no questions', rest.length === 13 && rest.every(x => x.locked && x.sections.length === 0 && hasAs(x.title)) && rest[0].title === 'আমাৰ কাপোৰ' && rest[12].title === 'বৰ্জিত পানীৰ ব্যৱস্থাপনা');
+t('Chapters 6-18 are open with practice questions that are labelled as not from the textbook', rest.length === 13 && rest.every(x => !x.locked && hasAs(x.title) && x.sections.length === 1 && x.sections[0].title.includes('পাঠ্যপুথিৰ অনুশীলনী নহয়') && x.sections[0].questions.length >= 8));
 // Chapter 2: Use of food in the body, exercise প্ৰশ্নাৱলী (pages 22-24 of the book)
 const q2 = allQ(c).filter(q => q.id.startsWith('s7ac2-'));
 t('Chapter 2 is open with one exercise section, Recall agrees, and its title is the book title', !ch2.locked && ch2.sections.length === 1 && RECALL.isReady(ch2) && ch2.title.startsWith('শৰীৰত খাদ্যৰ ব্যৱহাৰ'));

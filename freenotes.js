@@ -566,6 +566,163 @@ const NOTES = [
       "The respiratory pathway is amphibolic.",
       "RQ is 1 for carbohydrates and less than 1 for fats."
     ]
+  },
+  {
+    "id": "class-11-biology-plant-growth-and-development",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 13,
+    "title": "Plant Growth and Development",
+    "summary": "This chapter describes how plants grow and develop, and how growth regulators such as auxins, gibberellins, cytokinins, ethylene and abscisic acid control these processes.",
+    "points": [
+      "Growth is an irreversible permanent increase in size.",
+      "Plant growth is open because meristems remain active throughout life.",
+      "Growth has meristematic, elongation and maturation phases.",
+      "Growth may be arithmetic or geometric; a sigmoid curve is typical.",
+      "Differentiated cells can dedifferentiate and redifferentiate.",
+      "Development is the sum of growth and differentiation.",
+      "Auxins cause apical dominance and help rooting.",
+      "Gibberellins increase stem length and cause bolting.",
+      "Cytokinins promote cell division and delay senescence.",
+      "Ethylene ripens fruits; abscisic acid is the stress hormone."
+    ]
+  },
+  {
+    "id": "class-11-biology-breathing-and-exchange-of-gases",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 14,
+    "title": "Breathing and Exchange of Gases",
+    "summary": "This chapter describes the human respiratory system, how we breathe, how gases are exchanged and carried by the blood, and some respiratory disorders.",
+    "points": [
+      "Breathing exchanges oxygen from the air with carbon dioxide from the body.",
+      "Alveoli are the primary sites of gas exchange.",
+      "Inspiration and expiration occur because of pressure differences.",
+      "The diaphragm and intercostal muscles help in breathing.",
+      "Tidal volume is about 500 mL.",
+      "Vital capacity equals ERV plus TV plus IRV.",
+      "Gases are exchanged by diffusion according to partial pressures.",
+      "About 97 per cent of oxygen is carried by red blood cells.",
+      "About 70 per cent of carbon dioxide is carried as bicarbonate.",
+      "The respiratory rhythm centre is in the medulla.",
+      "Asthma, emphysema and occupational disorders affect the respiratory system."
+    ]
+  },
+  {
+    "id": "class-11-biology-body-fluids-and-circulation",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 15,
+    "title": "Body Fluids and Circulation",
+    "summary": "This chapter describes blood and lymph, blood groups, clotting, the human heart and circulation, the ECG and common disorders of the circulatory system.",
+    "points": [
+      "Blood is a connective tissue made of plasma and formed elements.",
+      "RBCs carry respiratory gases using haemoglobin.",
+      "WBCs defend the body and platelets help in clotting.",
+      "ABO grouping depends on antigens A and B on red cells.",
+      "Rh incompatibility can harm the foetus in a later pregnancy.",
+      "Lymph is a colourless fluid that carries fats and lymphocytes.",
+      "The human heart has four chambers and is myogenic.",
+      "The sino-atrial node is the pacemaker.",
+      "Cardiac output is about 5 litres per minute.",
+      "Humans have double circulation: pulmonary and systemic.",
+      "ECG records the electrical activity of the heart."
+    ]
+  },
+  {
+    "id": "class-11-biology-excretory-products-and-their-elimination",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 16,
+    "title": "Excretory Products and their Elimination",
+    "summary": "This chapter describes nitrogenous wastes, the human excretory system, how urine is formed and concentrated, how kidney function is regulated and some kidney disorders.",
+    "points": [
+      "Ammonia, urea and uric acid are the main nitrogenous wastes.",
+      "Animals are ammonotelic, ureotelic or uricotelic.",
+      "The nephron is the functional unit of the kidney.",
+      "Urine forms by filtration, reabsorption and secretion.",
+      "GFR is about 125 mL per minute.",
+      "Nearly 99 per cent of the filtrate is reabsorbed.",
+      "The counter current mechanism concentrates urine.",
+      "ADH and the renin-angiotensin mechanism regulate kidney function.",
+      "Micturition is the release of urine by a reflex.",
+      "Lungs, liver and skin also help in excretion.",
+      "Haemodialysis and kidney transplant treat kidney failure."
+    ]
+  },
+  {
+    "id": "class-11-biology-locomotion-and-movement",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 17,
+    "title": "Locomotion and Movement",
+    "summary": "This chapter describes the types of movement, the structure and contraction of muscles, the human skeleton, joints and disorders of muscles and bones.",
+    "points": [
+      "Cells of the human body show amoeboid, ciliary and muscular movement; all locomotion is movement, but not all movement is locomotion.",
+      "Skeletal muscle is striated and voluntary, visceral muscle is smooth and involuntary, and cardiac muscle is striated, branched and involuntary.",
+      "A sarcomere, between two Z lines, is the functional unit of contraction; thin filaments are actin and thick filaments are myosin.",
+      "The thin filament has F actin, tropomyosin and troponin; the thick filament is made of meromyosins whose heads act as ATPase.",
+      "Sliding filament theory: Ca++ uncovers the sites on actin, myosin forms cross bridges and pulls actin, so the sarcomere shortens.",
+      "Red fibres have much myoglobin and many mitochondria; white fibres have little myoglobin and depend on anaerobic respiration.",
+      "The human skeleton has 206 bones: 80 in the axial skeleton (skull, vertebral column, sternum, ribs) and the rest in the appendicular skeleton (limbs and girdles).",
+      "The vertebral column has 26 vertebrae, and there are 12 pairs of ribs: true, false and floating.",
+      "Joints are fibrous (immovable), cartilaginous (slightly movable) or synovial (freely movable).",
+      "Disorders include myasthenia gravis, muscular dystrophy, tetany, arthritis, osteoporosis and gout."
+    ]
+  },
+  {
+    "id": "class-11-biology-neural-control-and-coordination",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 18,
+    "title": "Neural Control and Coordination",
+    "summary": "This chapter describes the human neural system, the structure of a neuron, how nerve impulses are generated and transmitted, and the parts of the brain.",
+    "points": [
+      "The neural system gives quick point-to-point coordination; the endocrine system gives chemical coordination through hormones.",
+      "The human neural system has the CNS (brain and spinal cord) and the PNS; the PNS has somatic and autonomic divisions.",
+      "A neuron has a cell body, dendrites and an axon; neurons may be multipolar, bipolar or unipolar.",
+      "Axons are myelinated or non-myelinated; gaps in the myelin sheath are the nodes of Ranvier.",
+      "At rest the membrane is polarised (outside positive) and the sodium-potassium pump sends out 3 Na+ for every 2 K+ taken in.",
+      "A stimulus lets Na+ rush in, producing an action potential that travels along the axon as the nerve impulse.",
+      "Synapses are electrical or chemical; at chemical synapses neurotransmitters cross the synaptic cleft.",
+      "The brain is covered by three meninges: dura mater, arachnoid and pia mater.",
+      "The forebrain has the cerebrum, thalamus and hypothalamus; the two cerebral hemispheres are joined by the corpus callosum.",
+      "The hindbrain has the pons, cerebellum and medulla; the midbrain, pons and medulla form the brain stem."
+    ]
+  },
+  {
+    "id": "class-11-biology-chemical-coordination-and-integration",
+    "course": "c11-biology",
+    "cls": 11,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 19,
+    "title": "Chemical Coordination and Integration",
+    "summary": "This chapter describes the human endocrine glands, the hormones they secrete and their functions, hormones of other tissues and how hormones act.",
+    "points": [
+      "Hormones are non-nutrient chemicals that act as intercellular messengers and are produced in trace amounts.",
+      "Endocrine glands are ductless; the main ones are pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, testis and ovary.",
+      "The hypothalamus controls the pituitary by releasing and inhibiting hormones.",
+      "The anterior pituitary secretes GH, PRL, TSH, ACTH, LH and FSH; the posterior pituitary releases oxytocin and vasopressin.",
+      "The pineal gland secretes melatonin, which regulates the 24-hour rhythm; iodine deficiency causes goitre.",
+      "PTH raises blood calcium, thyrocalcitonin lowers it, and thymosins help develop immunity.",
+      "The adrenal medulla secretes adrenaline and noradrenaline; the cortex secretes glucocorticoids and mineralocorticoids.",
+      "Insulin lowers and glucagon raises blood glucose; insulin deficiency or resistance causes diabetes mellitus.",
+      "Testes secrete androgens; ovaries secrete estrogen and progesterone; the heart, kidney and gut also make hormones.",
+      "Protein hormones act through membrane receptors and second messengers; steroid and thyroid hormones act through intracellular receptors and control genes."
+    ]
   }
 ];
 

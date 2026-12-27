@@ -232,6 +232,141 @@ module.exports = {
           Q('ch11b12-12', 12, '12.12', "What is the significance of the step-wise release of energy in respiration?")
         ])
       ]
+    },
+    {
+      no: 13, title: 'Plant Growth and Development', kind: 'Chapter 13',
+      context: "Class 11 Biology (NCERT) Chapter 13, Plant Growth and Development. Growth, phases, growth rates, conditions, differentiation, dedifferentiation, redifferentiation, development, plasticity, plant growth regulators: auxins, gibberellins, cytokinins, ethylene, abscisic acid.",
+      sections: [
+        sec('Exercises', 'plant growth and development class 11 biology', [
+          Q('ch11b13-1', 1, '13.1', "Define the following terms.", { parts: ["growth, differentiation, development, dedifferentiation, redifferentiation, determinate growth, meristem, growth rate"] }),
+          Q('ch11b13-2', 2, '13.2', "Why is no single parameter good enough to show growth throughout the life of a flowering plant?"),
+          Q('ch11b13-3', 3, '13.3', "Describe briefly.", { parts: ["(a) Arithmetic growth", "(b) Geometric growth", "(c) Sigmoid growth curve", "(d) Absolute and relative growth rates"] }),
+          Q('ch11b13-4', 4, '13.4', "List the five main groups of natural plant growth regulators. Write a note on any one."),
+          Q('ch11b13-5', 5, '13.5', "Why is abscisic acid also called the stress hormone?"),
+          Q('ch11b13-6', 6, '13.6', "\"Both growth and differentiation in higher plants are open.\" Comment."),
+          Q('ch11b13-7', 7, '13.7', "\"Both a short day plant and a long day plant can flower at the same time in a given place.\" Explain."),
+          Q('ch11b13-8', 8, '13.8', "Which plant growth regulator would you use for each purpose?", { parts: ["(a) Induce rooting in a twig", "(b) Quickly ripen a fruit", "(c) Delay leaf senescence", "(d) Induce growth in axillary buds", "(e) Bolt a rosette plant", "(f) Induce immediate stomatal closure in leaves"] }),
+          Q('ch11b13-9', 9, '13.9', "Would a defoliated plant respond to the photoperiodic cycle? Why?"),
+          Q('ch11b13-10', 10, '13.10', "What would be expected to happen in each case?", { parts: ["(a) GA3 is applied to rice seedlings", "(b) Dividing cells stop differentiating", "(c) A rotten fruit gets mixed with unripe fruits", "(d) You forget to add cytokinin to the culture medium"] })
+        ])
+      ]
+    },
+    {
+      no: 14, title: 'Breathing and Exchange of Gases', kind: 'Chapter 14',
+      context: "Class 11 Biology (NCERT) Chapter 14, Breathing and Exchange of Gases. Respiratory organs, human respiratory system, mechanism of breathing, respiratory volumes and capacities, exchange of gases, transport of O2 and CO2, oxygen dissociation curve, regulation of respiration, disorders.",
+      sections: [
+        sec('Exercises', 'breathing and exchange of gases class 11 biology', [
+          Q('ch11b14-1', 1, '14.1', "Define vital capacity. What is its significance?"),
+          Q('ch11b14-2', 2, '14.2', "State the volume of air remaining in the lungs after normal breathing."),
+          Q('ch11b14-3', 3, '14.3', "Diffusion of gases occurs in the alveolar region only and not in other parts of the respiratory system. Why?"),
+          Q('ch11b14-4', 4, '14.4', "What are the major transport mechanisms for CO2? Explain."),
+          Q('ch11b14-5', 5, '14.5', "How do pO2 and pCO2 of atmospheric air compare with those of alveolar air?", { parts: ["(i) pO2 lesser, pCO2 higher", "(ii) pO2 higher, pCO2 lesser", "(iii) pO2 higher, pCO2 higher", "(iv) pO2 lesser, pCO2 lesser"] }),
+          Q('ch11b14-6', 6, '14.6', "Explain the process of inspiration under normal conditions."),
+          Q('ch11b14-7', 7, '14.7', "How is respiration regulated?"),
+          Q('ch11b14-8', 8, '14.8', "What is the effect of pCO2 on oxygen transport?"),
+          Q('ch11b14-9', 9, '14.9', "What happens to the respiratory process in a man going up a hill?"),
+          Q('ch11b14-10', 10, '14.10', "What is the site of gaseous exchange in an insect?"),
+          Q('ch11b14-11', 11, '14.11', "Define oxygen dissociation curve. Can you suggest a reason for its sigmoid pattern?"),
+          Q('ch11b14-12', 12, '14.12', "What is hypoxia? Gather information about it and discuss with your friends."),
+          Q('ch11b14-13', 13, '14.13', "Distinguish between the following.", { parts: ["(a) IRV and ERV", "(b) Inspiratory capacity and expiratory capacity", "(c) Vital capacity and total lung capacity"] }),
+          Q('ch11b14-14', 14, '14.14', "What is tidal volume? Find the approximate tidal volume of a healthy human in an hour.")
+        ])
+      ]
+    },
+    {
+      no: 15, title: 'Body Fluids and Circulation', kind: 'Chapter 15',
+      context: "Class 11 Biology (NCERT) Chapter 15, Body Fluids and Circulation. Plasma, formed elements, blood groups, Rh, coagulation, lymph, open and closed circulation, human heart, cardiac cycle, cardiac output, ECG, double circulation, regulation, disorders.",
+      sections: [
+        sec('Exercises', 'body fluids and circulation class 11 biology', [
+          Q('ch11b15-1', 1, '15.1', "Name the components of the formed elements in blood and mention one major function of each."),
+          Q('ch11b15-2', 2, '15.2', "What is the importance of plasma proteins?"),
+          Q('ch11b15-3', 3, '15.3', "Match Column I with Column II.", { parts: ["(a) Eosinophils", "(b) RBC", "(c) AB group", "(d) Platelets", "(e) Systole", "Column II: (i) Coagulation, (ii) Universal recipient, (iii) Resist infections, (iv) Contraction of heart, (v) Gas transport"] }),
+          Q('ch11b15-4', 4, '15.4', "Why is blood considered a connective tissue?"),
+          Q('ch11b15-5', 5, '15.5', "What is the difference between lymph and blood?"),
+          Q('ch11b15-6', 6, '15.6', "What is meant by double circulation? What is its significance?"),
+          Q('ch11b15-7', 7, '15.7', "Write the differences between the following.", { parts: ["(a) Blood and lymph", "(b) Open and closed circulatory system", "(c) Systole and diastole", "(d) P-wave and T-wave"] }),
+          Q('ch11b15-8', 8, '15.8', "Describe the evolutionary change in the pattern of the heart among vertebrates."),
+          Q('ch11b15-9', 9, '15.9', "Why do we call our heart myogenic?"),
+          Q('ch11b15-10', 10, '15.10', "Why is the sino-atrial node called the pacemaker of the heart?"),
+          Q('ch11b15-11', 11, '15.11', "What is the significance of the atrio-ventricular node and atrio-ventricular bundle?"),
+          Q('ch11b15-12', 12, '15.12', "Define cardiac cycle and cardiac output."),
+          Q('ch11b15-13', 13, '15.13', "Explain heart sounds."),
+          Q('ch11b15-14', 14, '15.14', "Draw a standard ECG and explain its segments.")
+        ])
+      ]
+    },
+    {
+      no: 16, title: 'Excretory Products and their Elimination', kind: 'Chapter 16',
+      context: "Class 11 Biology (NCERT) Chapter 16, Excretory Products and their Elimination. Nitrogenous wastes, excretory organs, human excretory system, nephron, urine formation, tubule functions, counter current mechanism, regulation (ADH, renin-angiotensin, ANF), micturition, other organs, disorders.",
+      sections: [
+        sec('Exercises', 'excretory products and their elimination class 11 biology', [
+          Q('ch11b16-1', 1, '16.1', "Define glomerular filtration rate (GFR)."),
+          Q('ch11b16-2', 2, '16.2', "Explain the autoregulatory mechanism of GFR."),
+          Q('ch11b16-3', 3, '16.3', "State whether the following statements are true or false.", { parts: ["(a) Micturition is carried out by a reflex.", "(b) ADH helps in water elimination, making the urine hypotonic.", "(c) Protein-free fluid is filtered from blood plasma into the Bowman’s capsule.", "(d) Henle’s loop plays an important role in concentrating the urine.", "(e) Glucose is actively reabsorbed in the proximal convoluted tubule."] }),
+          Q('ch11b16-4', 4, '16.4', "Give a brief account of the counter current mechanism."),
+          Q('ch11b16-5', 5, '16.5', "Describe the role of liver, lungs and skin in excretion."),
+          Q('ch11b16-6', 6, '16.6', "Explain micturition."),
+          Q('ch11b16-7', 7, '16.7', "Match the items of Column I with those of Column II.", { parts: ["(a) Ammonotelism", "(b) Bowman’s capsule", "(c) Micturition", "(d) Uricotelism", "(e) ADH", "Column II: (i) Birds, (ii) Water reabsorption, (iii) Bony fish, (iv) Urinary bladder, (v) Renal tubule"] }),
+          Q('ch11b16-8', 8, '16.8', "What is meant by osmoregulation?"),
+          Q('ch11b16-9', 9, '16.9', "Why are terrestrial animals generally ureotelic or uricotelic, not ammonotelic?"),
+          Q('ch11b16-10', 10, '16.10', "What is the significance of the juxta glomerular apparatus (JGA) in kidney function?"),
+          Q('ch11b16-11', 11, '16.11', "Name the following.", { parts: ["(a) A chordate animal having flame cells as excretory structures", "(b) Cortical portions projecting between the medullary pyramids in the human kidney", "(c) A loop of capillary running parallel to Henle’s loop"] }),
+          Q('ch11b16-12', 12, '16.12', "Fill in the gaps.", { parts: ["(a) The ascending limb of Henle’s loop is ____ to water whereas the descending limb is ____ to it.", "(b) Reabsorption of water from distal parts of the tubules is helped by the hormone ____.", "(c) Dialysis fluid contains all the constituents of plasma except ____.", "(d) A healthy adult excretes on average ____ g of urea per day."] })
+        ])
+      ]
+    },
+    {
+      no: 17, title: 'Locomotion and Movement', kind: 'Chapter 17',
+      context: "Class 11 Biology (NCERT) Chapter 17, Locomotion and Movement. Types of movement, muscle types, sarcomere, contractile proteins, sliding filament theory, red and white fibres, skeletal system, joints, disorders of muscles and bones.",
+      sections: [
+        sec('Exercises', 'locomotion and movement class 11 biology', [
+          Q('ch11b17-1', 1, '17.1', "Draw a diagram of a sarcomere of skeletal muscle and show its different regions."),
+          Q('ch11b17-2', 2, '17.2', "What is the sliding filament theory of muscle contraction?"),
+          Q('ch11b17-3', 3, '17.3', "Describe the important steps in muscle contraction."),
+          Q('ch11b17-4', 4, '17.4', "Say whether each statement is true or false. If false, correct it.", { parts: ["(a) Actin is present in the thin filament.", "(b) The H zone of a striated muscle fibre represents both thick and thin filaments.", "(c) The human skeleton has 206 bones.", "(d) There are 11 pairs of ribs in man.", "(e) The sternum is present on the ventral side of the body."] }),
+          Q('ch11b17-5', 5, '17.5', "Write the differences between the following.", { parts: ["(a) Actin and myosin", "(b) Red and white muscles", "(c) Pectoral and pelvic girdle"] }),
+          Q('ch11b17-6', 6, '17.6', "Match the items in Column I with those in Column II.", { parts: ["Column I: (a) Smooth muscle (b) Tropomyosin (c) Red muscle (d) Skull", "Column II: (i) Myoglobin (ii) Thin filament (iii) Sutures (iv) Involuntary"] }),
+          Q('ch11b17-7', 7, '17.7', "What are the different types of movements shown by the cells of the human body?"),
+          Q('ch11b17-8', 8, '17.8', "How would you tell a skeletal muscle apart from a cardiac muscle?"),
+          Q('ch11b17-9', 9, '17.9', "Name the type of joint found between the following.", { parts: ["(a) Atlas and axis", "(b) Carpal and metacarpal of the thumb", "(c) Between phalanges", "(d) Femur and acetabulum", "(e) Between the cranial bones", "(f) Between the pubic bones in the pelvic girdle"] }),
+          Q('ch11b17-10', 10, '17.10', "Fill in the blanks.", { parts: ["(a) All mammals (except a few) have ____ cervical vertebrae.", "(b) The number of phalanges in each human limb is ____.", "(c) The thin filament of a myofibril has 2 F actins and two other proteins, ____ and ____.", "(d) In a muscle fibre Ca++ is stored in the ____.", "(e) The ____ and ____ pairs of ribs are called floating ribs.", "(f) The human cranium is made of ____ bones."] })
+        ])
+      ]
+    },
+    {
+      no: 18, title: 'Neural Control and Coordination', kind: 'Chapter 18',
+      context: "Class 11 Biology (NCERT) Chapter 18, Neural Control and Coordination. Human neural system, neuron, resting and action potential, impulse conduction, synapses, neurotransmitters, parts of the brain.",
+      sections: [
+        sec('Exercises', 'neural control and coordination class 11 biology', [
+          Q('ch11b18-1', 1, '18.1', "Briefly describe the structure of the brain."),
+          Q('ch11b18-2', 2, '18.2', "Compare the following.", { parts: ["(a) Central neural system (CNS) and peripheral neural system (PNS)", "(b) Resting potential and action potential"] }),
+          Q('ch11b18-3', 3, '18.3', "Explain the following processes.", { parts: ["(a) Polarisation of the membrane of a nerve fibre", "(b) Depolarisation of the membrane of a nerve fibre", "(c) Transmission of a nerve impulse across a chemical synapse"] }),
+          Q('ch11b18-4', 4, '18.4', "Draw labelled diagrams of the following.", { parts: ["(a) Neuron", "(b) Brain"] }),
+          Q('ch11b18-5', 5, '18.5', "Write short notes on the following.", { parts: ["(a) Neural coordination", "(b) Forebrain", "(c) Midbrain", "(d) Hindbrain", "(e) Synapse"] }),
+          Q('ch11b18-6', 6, '18.6', "Give a brief account of the mechanism of synaptic transmission."),
+          Q('ch11b18-7', 7, '18.7', "Explain the role of Na+ in the generation of an action potential."),
+          Q('ch11b18-8', 8, '18.8', "Differentiate between the following.", { parts: ["(a) Myelinated and non-myelinated axons", "(b) Dendrites and axons", "(c) Thalamus and hypothalamus", "(d) Cerebrum and cerebellum"] }),
+          Q('ch11b18-9', 9, '18.9', "Answer the following.", { parts: ["(a) Which part of the human brain is the most developed?", "(b) Which part of our central neural system acts as a master clock?"] }),
+          Q('ch11b18-10', 10, '18.10', "Distinguish between the following.", { parts: ["(a) Afferent neurons and efferent neurons", "(b) Impulse conduction in a myelinated and an unmyelinated nerve fibre", "(c) Cranial nerves and spinal nerves"] })
+        ])
+      ]
+    },
+    {
+      no: 19, title: 'Chemical Coordination and Integration', kind: 'Chapter 19',
+      context: "Class 11 Biology (NCERT) Chapter 19, Chemical Coordination and Integration. Endocrine glands, hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenal, pancreas, gonads, hormones of heart, kidney and gut, mechanism of hormone action.",
+      sections: [
+        sec('Exercises', 'chemical coordination and integration class 11 biology', [
+          Q('ch11b19-1', 1, '19.1', "Define the following terms.", { parts: ["(a) Exocrine gland", "(b) Endocrine gland", "(c) Hormone"] }),
+          Q('ch11b19-2', 2, '19.2', "Show with a diagram where the various endocrine glands are located in our body."),
+          Q('ch11b19-3', 3, '19.3', "List the hormones secreted by the following.", { parts: ["(a) Hypothalamus (b) Pituitary (c) Thyroid (d) Parathyroid (e) Adrenal (f) Pancreas", "(g) Testis (h) Ovary (i) Thymus (j) Atrium (k) Kidney (l) G-I tract"] }),
+          Q('ch11b19-4', 4, '19.4', "Fill in the target gland for each hormone.", { parts: ["(a) Hypothalamic hormones", "(b) Thyrotrophin (TSH)", "(c) Corticotrophin (ACTH)", "(d) Gonadotrophins (LH, FSH)", "(e) Melanotrophin (MSH)"] }),
+          Q('ch11b19-5', 5, '19.5', "Write short notes on the functions of the following hormones.", { parts: ["(a) Parathyroid hormone (PTH)", "(b) Thyroid hormones", "(c) Thymosins", "(d) Androgens", "(e) Estrogens", "(f) Insulin and glucagon"] }),
+          Q('ch11b19-6', 6, '19.6', "Give examples of the following.", { parts: ["(a) A hyperglycemic hormone and a hypoglycemic hormone", "(b) A hypercalcemic hormone", "(c) Gonadotrophic hormones", "(d) A progestational hormone", "(e) A blood pressure lowering hormone", "(f) Androgens and estrogens"] }),
+          Q('ch11b19-7', 7, '19.7', "Which hormonal deficiency is responsible for each of these?", { parts: ["(a) Diabetes mellitus", "(b) Goitre", "(c) Cretinism"] }),
+          Q('ch11b19-8', 8, '19.8', "Briefly state the mechanism of action of FSH."),
+          Q('ch11b19-9', 9, '19.9', "Match Column I with Column II.", { parts: ["Column I: (a) T4 (b) PTH (c) GnRH (d) LH", "Column II: (i) Hypothalamus (ii) Thyroid (iii) Pituitary (iv) Parathyroid"] })
+        ])
+      ]
     }
   ]
 };

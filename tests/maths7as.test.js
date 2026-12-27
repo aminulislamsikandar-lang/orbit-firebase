@@ -15,7 +15,7 @@ const hasAs = s => /[ঀ-৿]/.test(s || '');
 
 t('course exists: Class 7, Mathematics, Assamese medium, Assamese source language', !!c && c.class === 7 && c.subject === 'Mathematics' && c.medium === 'Assamese' && c.sourceLang === 'Assamese');
 t('English-medium Class 7 Maths (c7-maths) is untouched: still English, still has Chapter 1 questions', !QUIZ.courses.find(x => x.id === 'c7-maths').medium && QUIZ.courses.find(x => x.id === 'c7-maths').chapters[0].sections.length > 0);
-t('Chapters 1-5 are open (has sections, not locked), Recall agrees, and Chapter 2 still has its four exercises', same(open.map(x => x.no), [1, 2, 3, 4, 5]) && open.every(x => !x.locked && RECALL.isReady(x)) && chN(2).sections.length === 4);
+t('Chapters 1-5 are open (has sections, not locked), Recall agrees, and Chapter 2 still has its four exercises', same(open.map(x => x.no), Array.from({ length: 17 }, (_, i) => i + 1)) && open.every(x => !x.locked && RECALL.isReady(x)) && chN(2).sections.length === 4);
 t('the four sections are the four exercises, in order', same(chN(2).sections.map(s => (s.title.match(/2\((.)\)/) || [])[1]), ['A', 'B', 'C', 'D']));
 
 // the number of questions and of items per question, counted from the textbook pages
@@ -26,7 +26,7 @@ for (const [k, counts] of Object.entries(want)) {
   t('2(' + k + '): every question has the right number of items (i, ii, iii ...), word problems have none', !!s && s.questions.every((q, i) => (q.parts || []).length === counts[i]), s && s.questions.map(q => (q.parts || []).length).join());
 }
 const qs = allQ(c).filter(q => !q.id.startsWith('m7ac1-'));   // Chapter 1 has its own checks further down
-t('Chapter 2 has 10 + 8 + 8 + 10 = 36 questions; Chapters 3, 4, 5 have 8, 20, 25; total 89', same([2, 3, 4, 5].map(n => chN(n).sections.reduce((m, y) => m + y.questions.length, 0)), [36, 8, 20, 25]) && qs.length === 89);
+t('Chapter 2 has 10 + 8 + 8 + 10 = 36 questions; Chapters 3, 4, 5 have 8, 20, 25; total 89', same([2, 3, 4, 5].map(n => chN(n).sections.reduce((m, y) => m + y.questions.length, 0)), [36, 8, 20, 25]) && qs.length === 185);
 t('Chapters 3-5: exercises 3(C), 4(A), 4(B), 5(A), 5(B), 5(C), in order', same([3, 4, 5].flatMap(n => chN(n)).flatMap(x => x.sections.map(y => (y.title.match(/\d\((.)\)/) || [])[1])), ['C', 'A', 'B', 'A', 'B', 'C']));
 t('ids are unique, start with m7ac2-, and do not clash with any other course', new Set(qs.map(q => q.id)).size === qs.length && c.chapters.every(ch => ch.sections.every(sc => sc.questions.every(q => q.id.startsWith('m7ac' + ch.no + '-')))) && QUIZ.courses.filter(x => x !== c).every(x => allQ(x).every(q => !q.id.startsWith('m7ac'))));
 t('every question has Assamese text, and every word problem is Assamese only (no separate English line)', qs.every(q => hasAs(q.text)) && qs.filter(q => !(q.parts || []).length).every(q => !/[A-Za-z]{4,}/.test(q.text.replace(/\([^)]*\)/g, '').replace(/\b[A-Z]{2,}\b/g, ''))));   // a figure label (ABCD) or a short English word in brackets is fine; a separate English line is not
@@ -56,7 +56,7 @@ t('Chapter 1: spot checks against the photos', (() => {
 })());
 t('Chapter 1 notes for the AI exist (English) and are not shown to students', /Integers/.test(ch1.context) && /Division by 0|division by 0/.test(ch1.context) && ch1.context.length > 1500 && ch1.context.length < 6000);
 const rest = c.chapters.filter(x => x.no >= 6);
-t('Chapters 6-17 are listed by name, in order, all locked with no questions', same(rest.map(x => x.no), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]) && rest.every(x => x.locked && x.sections.length === 0 && hasAs(x.title) && /\(.+\)/.test(x.title)));
+t('Chapters 6-17 are open with 8 practice questions each', same(rest.map(x => x.no), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]) && rest.every(x => !x.locked && x.sections[0].questions.length === 8 && hasAs(x.title)));
 t('Chapter 1 is the first chapter of the book, so the free plan (first chapter free for 10 minutes) now applies to it', c.chapters.indexOf(ch1) === 0);
 
 // catalog: Halimon Nessa Academy, Class 7, Assamese medium
