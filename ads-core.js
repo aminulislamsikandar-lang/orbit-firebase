@@ -10,8 +10,10 @@ function adSlot(cfg, cls, first) {
   return (first ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + cfg.client + '" crossorigin="anonymous"></script>' : '') +
     '<aside class="ad" aria-label="Advertisement"><small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="' + cfg.client + '" data-ad-slot="' + cfg.slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>';
 }
+// Adult exam-practice pages (ADRE MCQs): job aspirants are adults, so no class limit. Used by build-seo.js on the four ADRE practice pages only.
+const adSlotAdult = (cfg, first) => adSlot(cfg, 99, first);
 const slotOk = cfg => enabled(cfg) && SLOT_RE.test(cfg.slot || '');
 // Shown as soon as the publisher id is set, so the AdSense reviewer can read it before any ad unit exists.
 const privacyAds = cfg => enabled(cfg)
-  ? '<li><b>Ads on public pages:</b> the public study pages of Class 9 and above (the pages you can open without signing in) may show ads from Google AdSense. Google and its partners may use cookies to show and measure ads. You can manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. There are no ads inside the Jonaki app after sign-in, in Kid mode, or on pages for Class 8 and below.</li>' : '';
-module.exports = { slotOk, enabled, classOk, adsTxt, adSlot, privacyAds };
+  ? '<li><b>Ads on public pages:</b> the public study pages of Class 9 and above and the ADRE exam practice pages (the pages you can open without signing in) may show ads from Google AdSense. Google and its partners may use cookies to show and measure ads. You can manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. There are no ads inside the Jonaki app after sign-in, in Kid mode, or on pages for Class 8 and below.</li>' : '';
+module.exports = { adSlotAdult, slotOk, enabled, classOk, adsTxt, adSlot, privacyAds };
