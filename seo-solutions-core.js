@@ -46,6 +46,8 @@ function block(b) {
     case 'note': return '<p class="note"><small>' + inline(b.x) + '</small></p>';
     case 'table': return table(b);
     case 'ladder': return ladder(b);
+    // only diagrams marked pub (our own trusted SVG) are printed on the public page
+    case 'fig': return b.pub ? '<figure>' + b.svg + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>' : '';
     default: return '';
   }
 }

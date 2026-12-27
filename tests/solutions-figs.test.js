@@ -16,6 +16,9 @@ const qids = new Set(q.chapters.flatMap(c => (c.sections || []).flatMap(s => s.q
 const sci = require(path.join(ROOT, 'questions.js')).courses.find(c => c.id === 'c10-science');   // Class 10 Science solutions have electron-dot diagrams too
 sci.chapters.forEach(c => (c.sections || []).forEach(x => x.questions.forEach(y => qids.add(y.id))));
 
+require(path.join(ROOT, 'social9.js')).chapters.forEach(c => c.sections.forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 9 Social Science has geography diagrams
+require(path.join(ROOT, 'maths9as.js')).chapters.forEach(c => (c.sections || []).forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 9 Maths (Assamese medium) has geometry diagrams (circles)
+
 // every figure of every solution
 const figs = [];   // [id, svg]
 for (const [id, e] of Object.entries(D)) {
