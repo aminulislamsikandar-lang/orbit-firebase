@@ -1032,6 +1032,25 @@ const NOTES = [
       "The stress-strain curve shows the proportional limit, yield point and fracture point.",
       "Steel is more elastic than rubber."
     ]
+  },
+  {
+    "id": "class-11-physics-mechanical-properties-of-fluids",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 9,
+    "title": "Mechanical Properties of Fluids",
+    "summary": "This chapter covers pressure in fluids, fluid flow, viscosity and surface tension.",
+    "points": [
+      "Pressure at depth h is P = Pa + ρgh.",
+      "Pascal’s law: pressure applied to an enclosed fluid is transmitted equally.",
+      "Continuity: Av = constant for an incompressible fluid.",
+      "Bernoulli: P + ½ρv² + ρgh is constant along a streamline.",
+      "Viscosity is internal friction; Stokes’ law gives F = 6πηrv.",
+      "Surface tension is force per unit length of a liquid surface.",
+      "Excess pressure is 2S/r in a drop and 4S/r in a soap bubble."
+    ]
   }
 ];
 

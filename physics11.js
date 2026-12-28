@@ -199,6 +199,34 @@ const COURSE = module.exports = {
           Q('ch11p8-16', 16, '8.16', "How much must the pressure on a litre of water change to compress it by 0.10%?")
         ])
       ]
+    },
+    {
+      no: 9, title: 'Mechanical Properties of Fluids', kind: 'Chapter 9',
+      context: "Class 11 Physics (NCERT) Chapter 9, Mechanical Properties of Fluids. Pressure, Pascal's law, Bernoulli's principle, viscosity, surface tension, capillarity.",
+      sections: [
+        sec('Exercises', 'mechanical properties of fluids class 11 physics', [
+          Q('ch11p9-1', 1, '9.1', "Explain why:", { parts: ["(a) blood pressure is greater at the feet than at the brain", "(b) atmospheric pressure halves by about 6 km although the atmosphere is over 100 km high", "(c) hydrostatic pressure is a scalar although it is force per area"] }),
+          Q('ch11p9-2', 2, '9.2', "Explain why:", { parts: ["(a) the angle of contact of mercury with glass is obtuse and of water is acute", "(b) water spreads on clean glass but mercury forms drops", "(c) surface tension is independent of the surface area", "(d) water with detergent should have small angles of contact", "(e) a drop free of external forces is spherical"] }),
+          Q('ch11p9-3', 3, '9.3', "Fill in the blanks:", { parts: ["(a) Surface tension of liquids generally ___ with temperature", "(b) Viscosity of gases ___ with temperature, of liquids ___", "(c) Shearing force is proportional to ___ for solids and ___ for fluids", "(d) Increase of flow speed at a constriction follows ___", "(e) Turbulence for a wind tunnel model occurs at a ___ speed than for a real plane"] }),
+          Q('ch11p9-4', 4, '9.4', "Explain why:", { parts: ["(a) to keep a paper horizontal you should blow over it", "(b) fast jets come out between fingers closing a tap", "(c) needle size controls flow better than thumb pressure", "(d) fluid leaving a hole gives the vessel a backward thrust", "(e) a spinning cricket ball does not follow a parabola"] }),
+          Q('ch11p9-5', 5, '9.5', "A 50 kg girl balances on one circular heel of diameter 1.0 cm. Find the pressure on the floor."),
+          Q('ch11p9-6', 6, '9.6', "Pascal made a barometer with French wine of density 984 kg m⁻³. Find the height of the column at normal atmospheric pressure."),
+          Q('ch11p9-7', 7, '9.7', "An off-shore structure withstands 10⁹ Pa. Is it suitable over an oil well in an ocean 3 km deep?"),
+          Q('ch11p9-8', 8, '9.8', "A hydraulic lift raises cars up to 3000 kg on a piston of area 425 cm². What maximum pressure must the smaller piston bear?"),
+          Q('ch11p9-9', 9, '9.9', "In a U-tube, mercury levels are equal with 10.0 cm of water in one arm and 12.5 cm of spirit in the other. Find the specific gravity of spirit."),
+          Q('ch11p9-10', 10, '9.10', "In Exercise 9.9, 15.0 cm more of water and of spirit are poured into their arms. Find the difference in mercury levels (specific gravity of mercury 13.6)."),
+          Q('ch11p9-11', 11, '9.11', "Can Bernoulli’s equation describe the flow of water through a river rapid?"),
+          Q('ch11p9-12', 12, '9.12', "Does it matter if gauge pressures are used instead of absolute pressures in Bernoulli’s equation?"),
+          Q('ch11p9-13', 13, '9.13', "Glycerine (density 1.3 × 10³ kg m⁻³, η = 0.83 Pa s) flows through a tube of length 1.5 m and radius 1.0 cm at 4.0 × 10⁻³ kg s⁻¹. Find the pressure difference."),
+          Q('ch11p9-14', 14, '9.14', "Air speeds over the upper and lower surfaces of a model wing are 70 and 63 m s⁻¹. Area 2.5 m², density 1.3 kg m⁻³. Find the lift."),
+          Q('ch11p9-15', 15, '9.15', "Figures (a) and (b) show steady flow of a non-viscous liquid. Which is incorrect and why?"),
+          Q('ch11p9-16', 16, '9.16', "A spray pump tube of area 8.0 cm² has 40 holes of diameter 1.0 mm. Liquid moves in the tube at 1.5 m/min. Find the ejection speed."),
+          Q('ch11p9-17', 17, '9.17', "A soap film on a U-shaped wire holds a slider of length 30 cm with total weight 1.5 × 10⁻² N. Find the surface tension."),
+          Q('ch11p9-18', 18, '9.18', "A film in figure (a) supports 4.5 × 10⁻² N. What weight do films in (b) and (c) support?"),
+          Q('ch11p9-19', 19, '9.19', "Find the pressure inside a mercury drop of radius 3.00 mm (S = 4.65 × 10⁻¹ N m⁻¹, atmospheric pressure 1.01 × 10⁵ Pa), and the excess pressure."),
+          Q('ch11p9-20', 20, '9.20', "Find the excess pressure in a soap bubble of radius 5.00 mm (S = 2.50 × 10⁻² N m⁻¹). Find the pressure in an air bubble of the same size 40.0 cm deep in soap solution of relative density 1.20.")
+        ])
+      ]
     }
   ]
 };
