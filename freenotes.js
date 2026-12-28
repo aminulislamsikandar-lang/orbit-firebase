@@ -1090,6 +1090,24 @@ const NOTES = [
       "A real function is defined only where its formula makes sense: no zero denominator and no square root of a negative number.",
       "Real functions can be added, subtracted and multiplied; f/g is defined only where g(x) is not zero."
     ]
+  },
+  {
+    "id": "class-12-english-the-last-lesson",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 1,
+    "title": "The Last Lesson",
+    "summary": "Alphonse Daudet’s story shows a French schoolboy, Franz, learning that French will no longer be taught after Prussia takes over Alsace and Lorraine. His teacher’s final class makes him value the language and the lessons he had neglected.",
+    "points": [
+      "The story is set at the time of the Franco-Prussian War of 1870–71.",
+      "Franz is late and afraid because he has not learnt participles, but M. Hamel treats him gently.",
+      "An order from Berlin says that only German is to be taught in the schools of Alsace and Lorraine.",
+      "Village elders attend the class to honour the teacher and their country.",
+      "M. Hamel says that putting learning off till tomorrow has cost the people dearly.",
+      "Main themes: love of one’s mother tongue, loss of freedom, and regret for wasted chances."
+    ]
   }
 ];
 
