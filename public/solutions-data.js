@@ -141,4 +141,7 @@ window.SOLN_INDEX = {
  "m7ac15": solnIds("m7ac15","p1 p2 p3 p4 p5 p6 p7 p8"),
  "m7ac16": solnIds("m7ac16","p1 p2 p3 p4 p5 p6 p7 p8"),
  "m7ac17": solnIds("m7ac17","p1 p2 p3 p4 p5 p6 p7 p8"),
+ "sc10c3": solnIds("sc10c3","s1-1 s1-2 s2-1 s2-2 s2-3 s2-4 s2-5 s3-1 s3-2 s4-1 s4-2 s4-3 s5-1 s5-2 s5-3 s6-1 s6-2 s6-3 s6-4 s6-5 s6-6 s6-7 s6-8 s6-9 s6-10 s6-11 s6-12 s6-13 s6-14 s6-15 s6-16"),
+ "sc10c4": solnIds("sc10c4","s1-1 s1-2 s2-1 s2-2 s2-3 s2-4 s2-5 s3-1 s3-2 s4-1 s4-2 s5-1 s5-2 s6-1 s6-2 s6-3 s6-4 s6-5 s6-6 s6-7 s6-8 s6-9 s6-10 s6-11 s6-12 s6-13 s6-14 s6-15"),
+ "sc10c6": solnIds("sc10c6","s1-1 s1-2 s1-3 s1-4 s2-1 s2-2 s2-3 s2-4 s2-5 s3-1 s3-2 s3-3 s3-4 s4-1 s4-2 s4-3 s4-4 s4-5 s5-1 s5-2 s5-3 s6-1 s6-2 s6-3 s6-4 s6-5 s6-6 s6-7 s6-8 s6-9 s6-10 s6-11 s6-12 s6-13")
 };
