@@ -41,7 +41,7 @@ eq(CAT.groups[0].items.map(o => o.id), ['seba', 'cbse', 'ncert', 'ajb'], 'Boards
 ok(CAT.orgName('ajb') === 'AJB' && CAT.groups[0].items[3].sub === 'Assam Jatiya Bidyalay', 'AJB name and subtitle');
 ok(CAT.validLock({ org: 'ajb', cls: 1, med: 'Assamese' }) && CAT.validLock({ org: 'ajb', cls: 8, med: 'English' }), 'AJB: classes 1 and 8 are valid');
 ok(!CAT.validLock({ org: 'ajb', cls: 9, med: 'Assamese' }) && !CAT.validLock({ org: 'ajb', cls: 0, med: 'Assamese' }), 'AJB: class 9 and 0 are not offered');
-eq(CAT.idsFor({ org: 'ajb', cls: 8, med: 'Assamese' }, courses), ['c8-social-ajb'], 'AJB class 8 Assamese: Social Science (ready answers)');
+eq(CAT.idsFor({ org: 'ajb', cls: 8, med: 'Assamese' }, courses), ['c8-science-ajb', 'c8-social-ajb'], 'AJB class 8 Assamese: Science and Social Science (ready answers)');
 eq(CAT.idsFor({ org: 'ajb', cls: 8, med: 'English' }, courses), [], 'AJB class 8 English medium has nothing');
 eq(CAT.idsFor({ org: 'ajb', cls: 7, med: 'Assamese' }, courses), CAT.idsFor({ org: 'halimon', cls: 7, med: 'Assamese' }, courses), 'AJB class 7 Assamese = same courses as Halimon Nessa class 7 Assamese');
 eq(CAT.idsFor({ org: 'ajb', cls: 7, med: 'Assamese' }, courses).length, 7, 'AJB class 7 Assamese has 7 subjects');

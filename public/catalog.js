@@ -22,7 +22,7 @@
     ssc: { 19: [['ssc-cgl-maths', 'Quantitative Aptitude'], ['ssc-cgl-reasoning', 'Reasoning'], ['ssc-cgl-gk', 'General Awareness']] },
     chsl: { 19: [['chsl-gi', 'General Intelligence'], ['chsl-ga', 'General Awareness'], ['chsl-qa', 'Quantitative Aptitude'], ['chsl-en', 'English Language']] },
     ncert: { 11: [['c11-chemistry', 'Chemistry'], ['c11-biology', 'Biology']] },
-    ajb: { 7: [['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths-as'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-social-ajb', 'Social Science']] }
+    ajb: { 7: [['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths-as'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-science-ajb', 'General Science'], ['c8-social-ajb', 'Social Science']] }
   };
   const mediums = ['Assamese', 'English'];
   const orgMediums = { adre: ['English', 'Assamese', 'Bengali'], ssc: ['English'], chsl: ['English'] };   // exam courses also come in Bengali; school boards keep the two above
