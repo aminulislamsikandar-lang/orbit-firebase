@@ -124,6 +124,72 @@ module.exports = {
           Q("m11c2-m-12", 12, "M.12", "Let A = {9, 10, 11, 12, 13} and f : A → N be defined by f(n) = the highest prime factor of n. Find the range of f.")
         ])
       ]
+    },
+    {
+      no: 3, title: "Trigonometric Functions", kind: 'Chapter 3',
+      context: "Class 11 Mathematics (NCERT) Chapter 3, Trigonometric Functions. Angles in degrees and radians: π radian = 180°, l = rθ. Unit circle definitions of sin, cos, tan; signs in quadrants; periodicity; domain and range. Identities: cos(x±y), sin(x±y), tan(x±y), cot(x±y), double and triple angle formulas, sum to product and product to sum formulas, half angle values.",
+      sections: [
+        sec("Exercise 3.1", "trigonometric functions class 11 maths exercise 3.1", [
+          Q("m11c3-1-1", 1, "3.1 Q1", "Find the radian measure of each of these angles.", {"parts":["(i) 25°","(ii) –47° 30′","(iii) 240°","(iv) 520°"]}),
+          Q("m11c3-1-2", 2, "3.1 Q2", "Find the degree measure of each of these radian measures. (Use π = 22/7.)", {"parts":["(i) 11/16","(ii) –4","(iii) 5π/3","(iv) 7π/6"]}),
+          Q("m11c3-1-3", 3, "3.1 Q3", "A wheel makes 360 revolutions in one minute. Through how many radians does it turn in one second?"),
+          Q("m11c3-1-4", 4, "3.1 Q4", "Find the degree measure of the angle subtended at the centre of a circle of radius 100 cm by an arc of length 22 cm. (Use π = 22/7.)", {"fig":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"215\" viewBox=\"0 0 240 215\" role=\"img\" aria-label=\"Circle with centre O and arc AB\" font-family=\"Arial, sans-serif\"><rect width=\"240\" height=\"215\" fill=\"#fff\"/><circle cx=\"120\" cy=\"110\" r=\"80\" fill=\"none\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"120\" y1=\"110\" x2=\"160\" y2=\"40.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"120\" y1=\"110\" x2=\"99.3\" y2=\"32.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><path d=\"M160,40.7 A80 80 0 0 0 99.3,32.7\" fill=\"none\" stroke=\"#14774a\" stroke-width=\"4\"/><path d=\"M129,94.4 A18 18 0 0 0 115.3,92.6\" fill=\"none\" stroke=\"#b3541e\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"110\" r=\"3.5\" fill=\"#1d2b24\"/><text x=\"120\" y=\"128\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">O</text><text x=\"167\" y=\"28.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">A</text><text x=\"95.7\" y=\"19.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"124.7\" y=\"74.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b3541e\">θ</text><text x=\"132.5\" y=\"14.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#14774a\">22 cm</text><text x=\"162\" y=\"81.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">100 cm</text></svg>","figPub":true}),
+          Q("m11c3-1-5", 5, "3.1 Q5", "In a circle of diameter 40 cm, a chord is 20 cm long. Find the length of the minor arc of the chord.", {"fig":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"215\" viewBox=\"0 0 240 215\" role=\"img\" aria-label=\"Circle with centre O and arc AB\" font-family=\"Arial, sans-serif\"><rect width=\"240\" height=\"215\" fill=\"#fff\"/><circle cx=\"120\" cy=\"110\" r=\"80\" fill=\"none\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"120\" y1=\"110\" x2=\"160\" y2=\"40.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"120\" y1=\"110\" x2=\"80\" y2=\"40.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><path d=\"M160,40.7 A80 80 0 0 0 80,40.7\" fill=\"none\" stroke=\"#14774a\" stroke-width=\"4\"/><path d=\"M129,94.4 A18 18 0 0 0 111,94.4\" fill=\"none\" stroke=\"#b3541e\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"110\" r=\"3.5\" fill=\"#1d2b24\"/><text x=\"120\" y=\"128\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">O</text><text x=\"167\" y=\"28.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">A</text><text x=\"73\" y=\"28.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">B</text><text x=\"120\" y=\"74\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b3541e\"></text><text x=\"120\" y=\"14\" font-size=\"13\" text-anchor=\"middle\" fill=\"#14774a\">?</text><text x=\"162\" y=\"81.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">20 cm</text><line x1=\"160\" y1=\"40.7\" x2=\"80\" y2=\"40.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><text x=\"120\" y=\"54.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">20 cm</text></svg>","figPub":true}),
+          Q("m11c3-1-6", 6, "3.1 Q6", "In two circles, arcs of the same length subtend angles of 60° and 75° at the centres. Find the ratio of their radii.", {"fig":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"170\" viewBox=\"0 0 300 170\" role=\"img\" aria-label=\"Two circles with arcs of equal length\" font-family=\"Arial, sans-serif\"><rect width=\"300\" height=\"170\" fill=\"#fff\"/><circle cx=\"75\" cy=\"90\" r=\"65\" fill=\"none\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"75\" y1=\"90\" x2=\"107.5\" y2=\"33.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"75\" y1=\"90\" x2=\"42.5\" y2=\"33.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><path d=\"M107.5,33.7 A65 65 0 0 0 42.5,33.7\" fill=\"none\" stroke=\"#14774a\" stroke-width=\"4\"/><circle cx=\"75\" cy=\"90\" r=\"3.5\" fill=\"#1d2b24\"/><text x=\"75\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b3541e\">60°</text><text x=\"79\" y=\"110\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">r₁</text><text x=\"75\" y=\"18\" font-size=\"13\" text-anchor=\"middle\" fill=\"#14774a\">l</text><circle cx=\"220\" cy=\"90\" r=\"52\" fill=\"none\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"220\" y1=\"90\" x2=\"251.7\" y2=\"48.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"220\" y1=\"90\" x2=\"188.3\" y2=\"48.7\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><path d=\"M251.7,48.7 A52 52 0 0 0 188.3,48.7\" fill=\"none\" stroke=\"#14774a\" stroke-width=\"4\"/><circle cx=\"220\" cy=\"90\" r=\"3.5\" fill=\"#1d2b24\"/><text x=\"220\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"#b3541e\">75°</text><text x=\"224\" y=\"110\" font-size=\"13\" text-anchor=\"middle\" fill=\"#111\">r₂</text><text x=\"220\" y=\"31\" font-size=\"13\" text-anchor=\"middle\" fill=\"#14774a\">l</text></svg>","figPub":true}),
+          Q("m11c3-1-7", 7, "3.1 Q7", "A pendulum is 75 cm long. Find the angle in radians through which it swings if its tip describes an arc of the given length.", {"parts":["(i) 10 cm","(ii) 15 cm","(iii) 21 cm"],"fig":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"215\" viewBox=\"0 0 240 215\" role=\"img\" aria-label=\"Pendulum swinging through an angle\" font-family=\"Arial, sans-serif\"><rect width=\"240\" height=\"215\" fill=\"#fff\"/><line x1=\"60\" y1=\"20\" x2=\"180\" y2=\"20\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"120\" y1=\"20\" x2=\"68.7\" y2=\"161\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><line x1=\"120\" y1=\"20\" x2=\"171.3\" y2=\"161\" stroke=\"#1d2b24\" stroke-width=\"1.8\"/><path d=\"M68.7,161 A150 150 0 0 0 171.3,161\" fill=\"none\" stroke=\"#14774a\" stroke-width=\"4\"/><path d=\"M108.4,51.9 A34 34 0 0 0 131.6,51.9\" fill=\"none\" stroke=\"#b3541e\" stroke-width=\"2\"/><circle cx=\"68.7\" cy=\"161\" r=\"3.5\" fill=\"#1d2b24\"/><circle cx=\"171.3\" cy=\"161\" r=\"3.5\" fill=\"#1d2b24\"/><text x=\"120\" y=\"68\" font-size=\"13\" text-anchor=\"middle\" fill=\"#b3541e\">θ</text><text x=\"120\" y=\"196\" font-size=\"13\" text-anchor=\"middle\" fill=\"#14774a\">arc l</text><text x=\"176\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"#111\">75 cm</text></svg>","figPub":true})
+        ]),
+        sec("Exercise 3.2", "trigonometric functions class 11 maths exercise 3.2", [
+          Q("m11c3-2-1", 1, "3.2 Q1", "cos x = –1/2 and x lies in the third quadrant. Find the other five trigonometric functions."),
+          Q("m11c3-2-2", 2, "3.2 Q2", "sin x = 3/5 and x lies in the second quadrant. Find the other five trigonometric functions."),
+          Q("m11c3-2-3", 3, "3.2 Q3", "cot x = 3/4 and x lies in the third quadrant. Find the other five trigonometric functions."),
+          Q("m11c3-2-4", 4, "3.2 Q4", "sec x = 13/5 and x lies in the fourth quadrant. Find the other five trigonometric functions."),
+          Q("m11c3-2-5", 5, "3.2 Q5", "tan x = –5/12 and x lies in the second quadrant. Find the other five trigonometric functions."),
+          Q("m11c3-2-6", 6, "3.2 Q6", "Find the value of sin 765°."),
+          Q("m11c3-2-7", 7, "3.2 Q7", "Find the value of cosec (–1410°)."),
+          Q("m11c3-2-8", 8, "3.2 Q8", "Find the value of tan (19π/3)."),
+          Q("m11c3-2-9", 9, "3.2 Q9", "Find the value of sin (–11π/3)."),
+          Q("m11c3-2-10", 10, "3.2 Q10", "Find the value of cot (–15π/4).")
+        ]),
+        sec("Exercise 3.3", "trigonometric functions class 11 maths exercise 3.3", [
+          Q("m11c3-3-1", 1, "3.3 Q1", "Prove that sin²(π/6) + cos²(π/3) – tan²(π/4) = –1/2."),
+          Q("m11c3-3-2", 2, "3.3 Q2", "Prove that 2 sin²(π/6) + cosec²(7π/6) cos²(π/3) = 3/2."),
+          Q("m11c3-3-3", 3, "3.3 Q3", "Prove that cot²(π/6) + cosec(5π/6) + 3 tan²(π/6) = 6."),
+          Q("m11c3-3-4", 4, "3.3 Q4", "Prove that 2 sin²(3π/4) + 2 cos²(π/4) + 2 sec²(π/3) = 10."),
+          Q("m11c3-3-5", 5, "3.3 Q5", "Find the value of each of the following.", {"parts":["(i) sin 75°","(ii) tan 15°"]}),
+          Q("m11c3-3-6", 6, "3.3 Q6", "Prove that cos(π/4 – x) cos(π/4 – y) – sin(π/4 – x) sin(π/4 – y) = sin(x + y)."),
+          Q("m11c3-3-7", 7, "3.3 Q7", "Prove that tan(π/4 + x) / tan(π/4 – x) = ((1 + tan x) / (1 – tan x))²."),
+          Q("m11c3-3-8", 8, "3.3 Q8", "Prove that cos(π + x) cos(–x) / [sin(π – x) cos(π/2 + x)] = cot²x."),
+          Q("m11c3-3-9", 9, "3.3 Q9", "Prove that cos(3π/2 + x) cos(2π + x) [cot(3π/2 – x) + cot(2π + x)] = 1."),
+          Q("m11c3-3-10", 10, "3.3 Q10", "Prove that sin(n + 1)x sin(n + 2)x + cos(n + 1)x cos(n + 2)x = cos x."),
+          Q("m11c3-3-11", 11, "3.3 Q11", "Prove that cos(3π/4 + x) – cos(3π/4 – x) = –√2 sin x."),
+          Q("m11c3-3-12", 12, "3.3 Q12", "Prove that sin²6x – sin²4x = sin 2x sin 10x."),
+          Q("m11c3-3-13", 13, "3.3 Q13", "Prove that cos²2x – cos²6x = sin 4x sin 8x."),
+          Q("m11c3-3-14", 14, "3.3 Q14", "Prove that sin 2x + 2 sin 4x + sin 6x = 4 cos²x sin 4x."),
+          Q("m11c3-3-15", 15, "3.3 Q15", "Prove that cot 4x (sin 5x + sin 3x) = cot x (sin 5x – sin 3x)."),
+          Q("m11c3-3-16", 16, "3.3 Q16", "Prove that (cos 9x – cos 5x) / (sin 17x – sin 3x) = –sin 2x / cos 10x."),
+          Q("m11c3-3-17", 17, "3.3 Q17", "Prove that (sin 5x + sin 3x) / (cos 5x + cos 3x) = tan 4x."),
+          Q("m11c3-3-18", 18, "3.3 Q18", "Prove that (sin x – sin y) / (cos x + cos y) = tan((x – y)/2)."),
+          Q("m11c3-3-19", 19, "3.3 Q19", "Prove that (sin x + sin 3x) / (cos x + cos 3x) = tan 2x."),
+          Q("m11c3-3-20", 20, "3.3 Q20", "Prove that (sin x – sin 3x) / (sin²x – cos²x) = 2 sin x."),
+          Q("m11c3-3-21", 21, "3.3 Q21", "Prove that (cos 4x + cos 3x + cos 2x) / (sin 4x + sin 3x + sin 2x) = cot 3x."),
+          Q("m11c3-3-22", 22, "3.3 Q22", "Prove that cot x cot 2x – cot 2x cot 3x – cot 3x cot x = 1."),
+          Q("m11c3-3-23", 23, "3.3 Q23", "Prove that tan 4x = 4 tan x (1 – tan²x) / (1 – 6 tan²x + tan⁴x)."),
+          Q("m11c3-3-24", 24, "3.3 Q24", "Prove that cos 4x = 1 – 8 sin²x cos²x."),
+          Q("m11c3-3-25", 25, "3.3 Q25", "Prove that cos 6x = 32 cos⁶x – 48 cos⁴x + 18 cos²x – 1.")
+        ]),
+        sec("Miscellaneous Exercise", "trigonometric functions class 11 maths miscellaneous exercise", [
+          Q("m11c3-m-1", 1, "M.1", "Prove that 2 cos(π/13) cos(9π/13) + cos(3π/13) + cos(5π/13) = 0."),
+          Q("m11c3-m-2", 2, "M.2", "Prove that (sin 3x + sin x) sin x + (cos 3x – cos x) cos x = 0."),
+          Q("m11c3-m-3", 3, "M.3", "Prove that (cos x + cos y)² + (sin x – sin y)² = 4 cos²((x + y)/2)."),
+          Q("m11c3-m-4", 4, "M.4", "Prove that (cos x – cos y)² + (sin x – sin y)² = 4 sin²((x – y)/2)."),
+          Q("m11c3-m-5", 5, "M.5", "Prove that sin x + sin 3x + sin 5x + sin 7x = 4 cos x cos 2x sin 4x."),
+          Q("m11c3-m-6", 6, "M.6", "Prove that [(sin 7x + sin 5x) + (sin 9x + sin 3x)] / [(cos 7x + cos 5x) + (cos 9x + cos 3x)] = tan 6x."),
+          Q("m11c3-m-7", 7, "M.7", "Prove that sin 3x + sin 2x – sin x = 4 sin x cos(x/2) cos(3x/2)."),
+          Q("m11c3-m-8", 8, "M.8", "tan x = –4/3 and x lies in the second quadrant. Find sin(x/2), cos(x/2) and tan(x/2)."),
+          Q("m11c3-m-9", 9, "M.9", "cos x = –1/3 and x lies in the third quadrant. Find sin(x/2), cos(x/2) and tan(x/2)."),
+          Q("m11c3-m-10", 10, "M.10", "sin x = 1/4 and x lies in the second quadrant. Find sin(x/2), cos(x/2) and tan(x/2).")
+        ])
+      ]
     }
   ]
 };

@@ -1108,6 +1108,64 @@ const NOTES = [
       "M. Hamel says that putting learning off till tomorrow has cost the people dearly.",
       "Main themes: love of one’s mother tongue, loss of freedom, and regret for wasted chances."
     ]
+  },
+  {
+    "id": "class-11-maths-trigonometric-functions",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 3,
+    "title": "Trigonometric Functions",
+    "summary": "This chapter extends trigonometry from acute angles to angles of any size. It covers radian measure, the unit circle, the signs and periods of the functions and the identities for sums, differences and multiples of angles.",
+    "points": [
+      "π radians equal 180°, so radian measure = degree measure × π/180.",
+      "An arc of length l in a circle of radius r subtends an angle θ = l/r radians at the centre.",
+      "On the unit circle, the point reached by the angle x has coordinates (cos x, sin x).",
+      "sin²x + cos²x = 1, 1 + tan²x = sec²x and 1 + cot²x = cosec²x.",
+      "All ratios are positive in quadrant I, sin in II, tan in III and cos in IV (with their reciprocals).",
+      "sin and cos repeat after 2π; tan repeats after π.",
+      "cos(x + y) = cos x cos y – sin x sin y and sin(x + y) = sin x cos y + cos x sin y.",
+      "cos 2x = cos²x – sin²x = 2cos²x – 1 = 1 – 2sin²x, and sin 2x = 2 sin x cos x.",
+      "sin 3x = 3 sin x – 4 sin³x and cos 3x = 4 cos³x – 3 cos x.",
+      "Sum-to-product formulas turn sums such as sin x + sin y into products, which helps in proofs."
+    ]
+  },
+  {
+    "id": "class-12-english-lost-spring",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 2,
+    "title": "Lost Spring",
+    "summary": "Anees Jung describes children who lose their childhood to poverty: Saheb, a ragpicker in Seemapuri, and Mukesh, from a bangle-making family in Firozabad. It shows how poverty, custom and exploitation trap them, and how Mukesh still dares to dream.",
+    "points": [
+      "The chapter is an excerpt from the book Lost Spring, Stories of Stolen Childhood.",
+      "Saheb’s family came from Bangladesh and lives by ragpicking in Seemapuri, on the edge of Delhi.",
+      "For the elders garbage means survival, while for the children it also holds hope and wonder.",
+      "Saheb loses his freedom when he starts working at a tea stall.",
+      "In Firozabad children work in unsafe bangle furnaces and risk losing their eyesight.",
+      "Mukesh wants to be a motor mechanic, a sign that he is ready to break the family tradition."
+    ]
+  },
+  {
+    "id": "class-12-english-deep-water",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 3,
+    "title": "Deep Water",
+    "summary": "William Douglas tells how he nearly drowned in a swimming pool as a boy, lived with a deep fear of water for years, and finally overcame it through patient training and his own determination.",
+    "points": [
+      "The chapter is taken from the book Of Men and Mountains by William O. Douglas.",
+      "Being knocked down by waves on a California beach at three or four first made him fear water.",
+      "At the Y.M.C.A. pool in Yakima, a big boy threw him into the deep end and he nearly drowned.",
+      "The fear stayed with him for years and spoiled fishing, boating and swimming.",
+      "An instructor trained him step by step, and he then tested himself in lakes.",
+      "The message: fear can be conquered with courage, practice and a strong will."
+    ]
   }
 ];
 
