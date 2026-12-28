@@ -14,7 +14,7 @@ const SOL = require('./seo-solutions-core.js'), META = require('./seo-meta-core.
 for (const f of fs.readdirSync(PUB)) if (/^class-\d+$/.test(f)) fs.rmSync(path.join(PUB, f), { recursive: true, force: true });
 const QZC = require('./seo-quiz-core.js');
 const QUIZ_BY_CH = QZC.loadQuizzes(path.join(__dirname, 'seo-content', 'quizzes'));   // approved MCQs with answers, exported from Firestore (empty until you run scripts/export-quizzes.js)
-const SOLN = SOL.loadSolutions(path.join(PUB, 'solutions'));   // ready-made solutions (Class 10 Maths, Assamese medium): printed as plain HTML on the chapter pages
+const SOLN = Object.assign(SOL.loadAnswers(PUB), SOL.loadSolutions(path.join(PUB, 'solutions')));   // ready-made solutions (Class 10 Maths, Assamese medium): printed as plain HTML on the chapter pages
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const hasAs = s => /[\u0980-\u09FF]/.test(s);
@@ -43,7 +43,7 @@ function qHtml(q, ans, sol) {
   if (q.parts && q.parts.length) h += '<ul>' + q.parts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
   if (q.options && q.options.length) h += '<ul>' + q.options.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
   if (q.table) h += '<table><tr>' + q.table.head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr>' + q.table.rows.map(r => '<tr>' + r.map(x => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</table>';
-  if (q.figPub && q.fig) h += '<figure>' + q.fig + '</figure>';   // the question's own diagram (our own SVG, marked figPub)
+  h += [].concat(q.fig || [], q.figs || []).map(v => SOL.figure(v)).join('');   // the question's own diagrams (our own SVG), same as in the app
   if (ans) h += '<p><strong>Answer:</strong> ' + esc(ans) + '</p>';
   if (sol) h += sol;   // ready-made solution as plain HTML (only where the solution data really exists)
   return h + '</li>';
@@ -70,7 +70,7 @@ for (const c of Q.courses) {
     const ex = extra(c, ch), n = qCount(ch), url = cBase + chSlug(ch) + '/';
     const sols = {}, solFiles = new Set();
     let answered = 0;
-    for (const s of ch.sections) for (const q of s.questions) { const h = SOL.renderSolution(SOLN[q.id]); if (h) { sols[q.id] = h; answered++; solFiles.add('public/solutions/' + SOLN[q.id]._file); } }
+    for (const s of ch.sections) for (const q of s.questions) { const h = SOL.renderSolution(SOLN[q.id]); if (h) { sols[q.id] = h; answered++; solFiles.add(SOLN[q.id]._path || 'public/solutions/' + SOLN[q.id]._file); } }
     const mcq = QUIZ_BY_CH[c.id + '-' + ch.no], mcqN = QZC.count(mcq);
     const rich = !!ex || n >= MIN_Q || answered > 0 || mcqN > 0;
     const meta = META.chapterMeta(c, ch, n, answered), names = META.chapterNames(ch);
@@ -86,7 +86,7 @@ for (const c of Q.courses) {
     if (ex && ex.keyPoints && ex.keyPoints.length) b += '<h2>Key points</h2><ul>' + ex.keyPoints.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>';
     if (ex && ex.as && ex.as.summary) b += '<div lang="as"><h2>অসমীয়াত সাৰাংশ আৰু মূল কথা</h2><p>' + esc(ex.as.summary) + '</p><ul>' + ex.as.points.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></div>';
     if (rich) b += AD.adSlot(ADS, c.class, true);   // ads only on Class 9+ and only on indexable (non-thin) pages; empty until ads-config.js has a publisher id
-    for (const s of ch.sections) b += '<h2' + (hasAs(s.title) ? ' lang="as"' : '') + '>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, ex && ex.answers && ex.answers[q.id], sols[q.id])).join('') + '</ol>';
+    for (const s of ch.sections) b += '<h2' + (hasAs(s.title) ? ' lang="as"' : '') + '>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, !sols[q.id] && ex && ex.answers && ex.answers[q.id], sols[q.id])).join('') + '</ol>';
     if (mcqN) b += QZC.renderQuiz(mcq);
     if (rich) b += AD.adSlot(ADS, c.class, false);
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
