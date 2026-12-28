@@ -70,6 +70,7 @@ window.SOLN_INDEX = {
  "mt9c4": solnIds("mt9c4","a1 a2 a3 b1 b2 b3 b4 b5 b6 b7 b8 b9 c1 c2 c3"),
  "mt9c6": solnIds("mt9c6","a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b1 b2 b3 b4 b5 b6 b7 b8 c1 c2 c3 c4 c5 c6"),
  "mt9c7": solnIds("mt9c7","a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 c1 c2 c3 c4 c5 c6 c7 c8 c9"),
+ "sc10c1": solnIds("sc10c1","s1-1 s1-2 s1-3 s2-1 s2-2 s3-1 s3-2 s3-3 s4-1 s4-2 s4-3 s4-4 s4-5 s4-6 s4-7 s4-8 s4-9 s4-10 s4-11 s4-12 s4-13 s4-14 s4-15 s4-16 s4-17 s4-18 s4-19 s4-20"),
  "sc10c2": solnIds("sc10c2","s1-1 s2-1 s2-2 s2-3 s3-1 s3-2 s3-3 s3-4 s3-5 s3-6 s4-1 s4-2 s4-3 s4-4 s5-1 s5-2 s5-3 s5-4 s5-5 s6-1 s6-2 s6-3 s6-4 s6-5 s6-6 s6-7 s6-8 s6-9 s6-10 s6-11 s6-12 s6-13 s6-14"),
  "sc10c5": solnIds("sc10c5","s1-1 s1-2 s1-3 s2-1 s2-2 s2-3 s2-4 s3-1 s3-2 s3-3 s3-4 s3-5 s3-6 s4-1 s4-2 s4-3 s4-4 s4-5 s4-6 s4-7 s4-8 s4-9 s4-10"),
  "sc10c8": solnIds("sc10c8","s1-1 s1-2 s2-1 s2-2 s2-3 s2-4 s2-5 s3-1 s3-2 s3-3 s3-4 s3-5 s4-1 s4-2 s4-3 s4-4 s4-5 s4-6 s4-7 s4-8 s4-9 s4-10 s4-11"),
