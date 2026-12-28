@@ -89,6 +89,8 @@ function asCourseMeta(c, nChapters, answered, total) {
     (answered > 0 ? ', ' + answered + ' with solutions' : ', listed chapter-wise') + '.';
   const local = asCls && asSub ? ' ' + asCls + ' শ্ৰেণীৰ ' + asSub + 'ৰ প্ৰশ্ন।' : '';
   const desc = [head + local + ' Free on Jonaki AI.', head + local, head + ' Free on Jonaki AI.'].find(d => d.length <= MAX_DESC) || head;
+  // Students also type "class x science assamese medium", so this page names both spellings.
+  if (c.class === 10 && c.subject === 'Science') return { title, desc: clip(head.replace('Class 10', 'Class 10 (Class X)') + ' Free on Jonaki AI.', MAX_DESC) };
   return { title, desc: clip(desc, MAX_DESC) };
 }
 
