@@ -723,6 +723,63 @@ const NOTES = [
       "Testes secrete androgens; ovaries secrete estrogen and progesterone; the heart, kidney and gut also make hormones.",
       "Protein hormones act through membrane receptors and second messengers; steroid and thyroid hormones act through intracellular receptors and control genes."
     ]
+  },
+  {
+    "id": "class-11-physics-units-and-measurement",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 1,
+    "title": "Units and Measurement",
+    "summary": "Measurement compares a physical quantity with a fixed standard called a unit. This chapter covers SI units, significant figures and dimensional analysis.",
+    "points": [
+      "SI has seven base units: metre, kilogram, second, ampere, kelvin, mole and candela.",
+      "Plane angle (radian) and solid angle (steradian) are dimensionless.",
+      "Significant figures are all the reliable digits plus the first uncertain one; changing units does not change their number.",
+      "In multiplication or division keep as many significant figures as the least precise value; in addition or subtraction keep the least number of decimal places.",
+      "The dimensions of a quantity are the powers of the base quantities in it, for example force is [M L T⁻²].",
+      "Only quantities with the same dimensions can be added, subtracted or equated.",
+      "Dimensional analysis can check equations and deduce relations, but cannot find pure numbers such as 2π."
+    ]
+  },
+  {
+    "id": "class-11-physics-motion-in-a-straight-line",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 2,
+    "title": "Motion in a Straight Line",
+    "summary": "This chapter describes motion along a line using velocity and acceleration, with graphs and the equations for uniform acceleration.",
+    "points": [
+      "Instantaneous velocity is v = dx/dt, the slope of the position-time graph.",
+      "Acceleration is a = dv/dt, the slope of the velocity-time graph.",
+      "The area under a velocity-time graph gives displacement.",
+      "Average speed (path length / time) is never less than the magnitude of average velocity.",
+      "For uniform acceleration: v = v₀ + at, x = v₀t + ½at², v² = v₀² + 2ax.",
+      "In free fall the acceleration is g = 9.8 m s⁻² downward.",
+      "The sign of velocity or acceleration depends on the chosen positive direction."
+    ]
+  },
+  {
+    "id": "class-11-physics-motion-in-a-plane",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 3,
+    "title": "Motion in a Plane",
+    "summary": "This chapter introduces vectors and uses them to describe motion in two dimensions, including projectile and uniform circular motion.",
+    "points": [
+      "A scalar has only magnitude; a vector has magnitude and direction.",
+      "Vectors add by the triangle or parallelogram law; R² = A² + B² + 2AB cos θ.",
+      "A vector resolves into components Ax = A cos θ and Ay = A sin θ.",
+      "Motion in a plane can be treated as two independent motions along perpendicular axes.",
+      "A projectile follows a parabola: time of flight 2u sin θ/g, maximum height u² sin²θ/2g, range u² sin 2θ/g.",
+      "Range is maximum at 45°.",
+      "Uniform circular motion has centripetal acceleration v²/r = ω²r towards the centre."
+    ]
   }
 ];
 

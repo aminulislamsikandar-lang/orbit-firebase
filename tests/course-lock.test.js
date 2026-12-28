@@ -143,4 +143,5 @@ console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
 
 eq(CAT.idsFor({ org: 'ncert', cls: 11, med: 'English' }, courses), ['c11-chemistry'], 'NCERT Class 11 English has Chemistry');
+eq(CAT.idsFor({ org: 'ncert', cls: 12, med: 'English' }, courses), ['c12-chemistry'], 'NCERT Class 12 English has Chemistry');
 ok(CAT.orgName('ncert') === 'NCERT' && CAT.orgName('cbse') === 'CBSE' && !CAT.content.cbse, 'CBSE stays as it was, with no content');
