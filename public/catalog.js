@@ -21,7 +21,7 @@
     adre: { 19: [['adre-gk', 'General Knowledge'], ['adre-maths', 'Mathematics'], ['adre-reasoning', 'Reasoning'], ['adre-english', 'English Language'], ['adre-as-gk', 'General Knowledge'], ['adre-as-maths', 'Mathematics'], ['adre-as-reasoning', 'Reasoning'], ['adre-as-english', 'English Language'], ['adre-bn-gk', 'General Knowledge'], ['adre-bn-maths', 'Mathematics'], ['adre-bn-reasoning', 'Reasoning'], ['adre-bn-english', 'English Language']] },
     ssc: { 19: [['ssc-cgl-maths', 'Quantitative Aptitude'], ['ssc-cgl-reasoning', 'Reasoning'], ['ssc-cgl-gk', 'General Awareness']] },
     chsl: { 19: [['chsl-gi', 'General Intelligence'], ['chsl-ga', 'General Awareness'], ['chsl-qa', 'Quantitative Aptitude'], ['chsl-en', 'English Language']] },
-    ncert: { 11: [['c11-chemistry', 'Chemistry'], ['c11-biology', 'Biology'], ['c11-physics', 'Physics'], ['c11-maths', 'Mathematics']], 12: [['c12-chemistry', 'Chemistry'], ['c12-biology', 'Biology'], ['c12-english', 'English']] },
+    ncert: { 11: [['c11-chemistry', 'Chemistry'], ['c11-biology', 'Biology'], ['c11-physics', 'Physics'], ['c11-maths', 'Mathematics'], ['c11-polsci-as', 'Political Science']], 12: [['c12-chemistry', 'Chemistry'], ['c12-biology', 'Biology'], ['c12-english', 'English']] },
     ajb: { 7: [['c7-english-as', 'English'], ['c7-grammar-as', 'English Grammar'], ['c7-maths-as'], ['c7-science-as'], ['c7-hindi'], ['c7-assamese-as', 'Assamese'], ['c7-social-as', 'Social Science']], 8: [['c8-maths-ajb', 'Mathematics'], ['c8-science-ajb', 'General Science'], ['c8-social-ajb', 'Social Science']] }
   };
   const mediums = ['Assamese', 'English'];
