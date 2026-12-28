@@ -15,7 +15,7 @@ const NOTES = require('./freenotes');
 const SITE = (process.env.SITE_URL || 'https://jonakiai.in').replace(/\/$/, '');   // same setting as build-seo.js
 const x = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cut = t => t.length > 155 ? t.slice(0, 155).replace(/\s+\S*$/, '') + '…' : t;
-const SUB_AS = { 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'Social Science (History)': 'সমাজ বিজ্ঞান (ইতিহাস)', 'English Grammar': 'ইংৰাজী ব্যাকৰণ' };
+const SUB_AS = { 'Mathematics': 'গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'Social Science (History)': 'সমাজ বিজ্ঞান (ইতিহাস)', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'Biology': 'জীৱবিজ্ঞান' };
 w('free-notes.json', NOTES);
 const dir = path.join(__dirname, 'public', 'notes');
 fs.rmSync(dir, { recursive: true, force: true });

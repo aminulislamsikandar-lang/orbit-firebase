@@ -780,6 +780,28 @@ const NOTES = [
       "Range is maximum at 45°.",
       "Uniform circular motion has centripetal acceleration v²/r = ω²r towards the centre."
     ]
+  },
+  {
+    "id": "class-12-biology-sexual-reproduction-in-flowering-plants",
+    "course": "c12-biology",
+    "cls": 12,
+    "subject": "Biology",
+    "medium": "English",
+    "no": 1,
+    "title": "Sexual Reproduction in Flowering Plants",
+    "summary": "Flowers are the organs of sexual reproduction in angiosperms. This chapter covers the stamen and pistil, pollination, double fertilisation, the development of endosperm, embryo, seed and fruit, and apomixis and polyembryony.",
+    "points": [
+      "The stamen is the male reproductive organ (filament and anther). A typical anther is bilobed and has four microsporangia.",
+      "The wall of a microsporangium has four layers: epidermis, endothecium, middle layers and tapetum. The tapetum nourishes the developing pollen grains.",
+      "The pollen grain is the male gametophyte. Its outer exine is made of sporopollenin and its inner intine of cellulose and pectin.",
+      "The pistil has a stigma, style and ovary. Ovules are attached to the placenta inside the ovary.",
+      "A typical mature embryo sac has 7 cells and 8 nuclei.",
+      "Pollination is of three types: autogamy, geitonogamy and xenogamy (cross-pollination).",
+      "Pollen is carried by wind, water or animals. Most flowering plants use animals, especially insects.",
+      "In double fertilisation, syngamy gives a diploid zygote and triple fusion gives a triploid primary endosperm nucleus.",
+      "After fertilisation the ovule becomes the seed and the ovary becomes the fruit. A fruit in which the thalamus also takes part is a false fruit.",
+      "Apomixis is the formation of seeds without fertilisation. Polyembryony is the presence of more than one embryo in a seed."
+    ]
   }
 ];
 
