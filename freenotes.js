@@ -1186,6 +1186,24 @@ const NOTES = [
       "The modulus of a product or quotient equals the product or quotient of the moduli.",
       "On the Argand plane, a + ib is the point (a, b); the conjugate is its mirror image in the real axis."
     ]
+  },
+  {
+    "id": "class-12-english-the-rattrap",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 4,
+    "title": "The Rattrap",
+    "summary": "Selma Lagerlöf tells of a poor rattrap seller who thinks the whole world is a rattrap. He robs a kind old crofter, but the trust and compassion of Edla, an ironmaster’s daughter, awaken the goodness in him.",
+    "points": [
+      "The story is set among the iron mines and ironworks of Sweden.",
+      "The peddler thinks that riches and comforts are only baits in the great rattrap of the world.",
+      "He steals thirty kronor from the crofter who had given him food and shelter.",
+      "The ironmaster mistakes him for an old regimental comrade, Captain von Stahle.",
+      "Edla treats him with kindness even after learning that he is not the Captain.",
+      "He leaves the money to be returned, showing that love and respect can change a person."
+    ]
   }
 ];
 
