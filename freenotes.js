@@ -1013,6 +1013,25 @@ const NOTES = [
       "Benzene mainly undergoes electrophilic substitution; groups already present direct the next one.",
       "Many fused ring hydrocarbons are carcinogenic."
     ]
+  },
+  {
+    "id": "class-11-physics-mechanical-properties-of-solids",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 8,
+    "title": "Mechanical Properties of Solids",
+    "summary": "This chapter describes how solids deform under force and how elastic moduli measure their stiffness.",
+    "points": [
+      "Stress is restoring force per unit area; strain is the fractional change in dimension.",
+      "Hooke’s law: for small deformation, stress is proportional to strain.",
+      "Young’s modulus Y = FL/(AΔL).",
+      "Shear modulus is shearing stress divided by shearing strain.",
+      "Bulk modulus B = −p/(ΔV/V); compressibility is 1/B.",
+      "The stress-strain curve shows the proportional limit, yield point and fracture point.",
+      "Steel is more elastic than rubber."
+    ]
   }
 ];
 

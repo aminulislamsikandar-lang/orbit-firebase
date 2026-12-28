@@ -175,6 +175,30 @@ const COURSE = module.exports = {
           Q('ch11p6-17', 17, '6.17', "An oxygen molecule has mass 5.30 × 10⁻²⁶ kg and moment of inertia 1.94 × 10⁻⁴⁶ kg m². Its mean speed is 500 m/s and rotational kinetic energy is two thirds of translational. Find its average angular velocity.")
         ])
       ]
+    },
+    {
+      no: 8, title: 'Mechanical Properties of Solids', kind: 'Chapter 8',
+      context: "Class 11 Physics (NCERT) Chapter 8, Mechanical Properties of Solids. Stress, strain, Hooke's law, Young's, shear and bulk moduli, stress-strain curve.",
+      sections: [
+        sec('Exercises', 'mechanical properties of solids class 11 physics', [
+          Q('ch11p8-1', 1, '8.1', "A steel wire (length 4.7 m, area 3.0 × 10⁻⁵ m²) and a copper wire (length 3.5 m, area 4.0 × 10⁻⁵ m²) stretch equally under the same load. Find the ratio of Young’s modulus of steel to that of copper."),
+          Q('ch11p8-2', 2, '8.2', "The figure shows the stress-strain curve of a material. Find:", { parts: ["(a) Young’s modulus", "(b) the approximate yield strength"] }),
+          Q('ch11p8-3', 3, '8.3', "Stress-strain graphs of materials A and B are drawn to the same scale.", { parts: ["(a) Which has the greater Young’s modulus?", "(b) Which is stronger?"] }),
+          Q('ch11p8-4', 4, '8.4', "True or false, with reasons:", { parts: ["(a) Young’s modulus of rubber is greater than that of steel", "(b) The stretching of a coil is determined by its shear modulus"] }),
+          Q('ch11p8-5', 5, '8.5', "Two wires of diameter 0.25 cm, one steel (1.5 m) and one brass (1.0 m), are loaded as shown. Find their elongations."),
+          Q('ch11p8-6', 6, '8.6', "One face of a 10 cm aluminium cube is fixed to a wall and 100 kg is hung from the opposite face. Shear modulus = 25 GPa. Find the vertical deflection."),
+          Q('ch11p8-7', 7, '8.7', "Four identical hollow mild steel columns (radii 30 cm and 60 cm) support 50 000 kg equally. Find the compressional strain of each."),
+          Q('ch11p8-8', 8, '8.8', "A copper piece of cross-section 15.2 mm × 19.1 mm is pulled elastically with 44 500 N. Find the strain."),
+          Q('ch11p8-9', 9, '8.9', "A steel cable of radius 1.5 cm supports a chairlift. The stress must not exceed 10⁸ N m⁻². Find the maximum load."),
+          Q('ch11p8-10', 10, '8.10', "A 15 kg rigid bar hangs symmetrically from three 2.0 m wires, copper at the ends and iron in the middle. Find the ratio of diameters for equal tension."),
+          Q('ch11p8-11', 11, '8.11', "A 14.5 kg mass on a 1.0 m steel wire (area 0.065 cm²) is whirled in a vertical circle at 2 rev/s at the bottom. Find the elongation at the lowest point."),
+          Q('ch11p8-12', 12, '8.12', "Water: initial volume 100.0 L, final 100.5 L, pressure increase 100.0 atm. Find its bulk modulus, compare with air at constant temperature and explain."),
+          Q('ch11p8-13', 13, '8.13', "Find the density of water at a depth where the pressure is 80.0 atm. Surface density = 1.03 × 10³ kg m⁻³."),
+          Q('ch11p8-14', 14, '8.14', "Find the fractional change in volume of a glass slab under a hydraulic pressure of 10 atm."),
+          Q('ch11p8-15', 15, '8.15', "Find the volume contraction of a solid copper cube of edge 10 cm under 7.0 × 10⁶ Pa."),
+          Q('ch11p8-16', 16, '8.16', "How much must the pressure on a litre of water change to compress it by 0.10%?")
+        ])
+      ]
     }
   ]
 };
