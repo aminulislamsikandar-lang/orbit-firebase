@@ -190,6 +190,44 @@ module.exports = {
           Q("m11c3-m-10", 10, "M.10", "sin x = 1/4 and x lies in the second quadrant. Find sin(x/2), cos(x/2) and tan(x/2).")
         ])
       ]
+    },
+    {
+      no: 4, title: "Complex Numbers and Quadratic Equations", kind: 'Chapter 4',
+      context: "Class 11 Mathematics (NCERT) Chapter 4, Complex Numbers and Quadratic Equations. z = a + ib, i² = –1, powers of i repeat with period 4. Addition, multiplication, division; square roots of negative numbers; identities. Conjugate a – ib, modulus √(a² + b²), z z̄ = |z|², multiplicative inverse z̄/|z|². |z1 z2| = |z1||z2|, |z1/z2| = |z1|/|z2|. Argand plane.",
+      sections: [
+        sec("Exercise 4.1", "complex numbers class 11 maths exercise 4.1", [
+          Q("m11c4-1-1", 1, "4.1 Q1", "Express (5i)(–3i/5) in the form a + ib."),
+          Q("m11c4-1-2", 2, "4.1 Q2", "Express i⁹ + i¹⁹ in the form a + ib."),
+          Q("m11c4-1-3", 3, "4.1 Q3", "Express i⁻³⁹ in the form a + ib."),
+          Q("m11c4-1-4", 4, "4.1 Q4", "Express 3(7 + i7) + i(7 + i7) in the form a + ib."),
+          Q("m11c4-1-5", 5, "4.1 Q5", "Express (1 – i) – (–1 + i6) in the form a + ib."),
+          Q("m11c4-1-6", 6, "4.1 Q6", "Express (1/5 + i 2/5) – (4 + i 5/2) in the form a + ib."),
+          Q("m11c4-1-7", 7, "4.1 Q7", "Express [(1/3 + i 7/3) + (4 + i 1/3)] – (–4/3 + i) in the form a + ib."),
+          Q("m11c4-1-8", 8, "4.1 Q8", "Express (1 – i)⁴ in the form a + ib."),
+          Q("m11c4-1-9", 9, "4.1 Q9", "Express (1/3 + 3i)³ in the form a + ib."),
+          Q("m11c4-1-10", 10, "4.1 Q10", "Express (–2 – i/3)³ in the form a + ib."),
+          Q("m11c4-1-11", 11, "4.1 Q11", "Find the multiplicative inverse of 4 – 3i."),
+          Q("m11c4-1-12", 12, "4.1 Q12", "Find the multiplicative inverse of √5 + 3i."),
+          Q("m11c4-1-13", 13, "4.1 Q13", "Find the multiplicative inverse of –i."),
+          Q("m11c4-1-14", 14, "4.1 Q14", "Express (3 + i√5)(3 – i√5) / [(√3 + √2 i) – (√3 – i√2)] in the form a + ib.")
+        ]),
+        sec("Miscellaneous Exercise", "complex numbers class 11 maths miscellaneous exercise", [
+          Q("m11c4-m-1", 1, "M.1", "Evaluate [i¹⁸ + (1/i)²⁵]³."),
+          Q("m11c4-m-2", 2, "M.2", "For any two complex numbers z₁ and z₂, prove that Re(z₁z₂) = Re z₁ Re z₂ – Im z₁ Im z₂."),
+          Q("m11c4-m-3", 3, "M.3", "Reduce [1/(1 – 4i) – 2/(1 + i)] × [(3 – 4i)/(5 + i)] to the standard form."),
+          Q("m11c4-m-4", 4, "M.4", "If x – iy = √[(a – ib)/(c – id)], prove that (x² + y²)² = (a² + b²)/(c² + d²)."),
+          Q("m11c4-m-5", 5, "M.5", "If z₁ = 2 – i and z₂ = 1 + i, find |(z₁ + z₂ + 1)/(z₁ – z₂ + 1)|."),
+          Q("m11c4-m-6", 6, "M.6", "If a + ib = (x + i)²/(2x² + 1), prove that a² + b² = (x² + 1)²/(2x² + 1)²."),
+          Q("m11c4-m-7", 7, "M.7", "Let z₁ = 2 – i and z₂ = –2 + i. Find the following.", {"parts":["(i) Re(z₁z₂ / z̄₁)","(ii) Im(1 / z₁z̄₁)"]}),
+          Q("m11c4-m-8", 8, "M.8", "Find the real numbers x and y if (x – iy)(3 + 5i) is the conjugate of –6 – 24i."),
+          Q("m11c4-m-9", 9, "M.9", "Find the modulus of (1 + i)/(1 – i) – (1 – i)/(1 + i)."),
+          Q("m11c4-m-10", 10, "M.10", "If (x + iy)³ = u + iv, show that u/x + v/y = 4(x² – y²)."),
+          Q("m11c4-m-11", 11, "M.11", "If α and β are different complex numbers with |β| = 1, find |(β – α)/(1 – ᾱβ)|."),
+          Q("m11c4-m-12", 12, "M.12", "Find the number of non-zero integral solutions of |1 – i|ˣ = 2ˣ."),
+          Q("m11c4-m-13", 13, "M.13", "If (a + ib)(c + id)(e + if)(g + ih) = A + iB, show that (a² + b²)(c² + d²)(e² + f²)(g² + h²) = A² + B²."),
+          Q("m11c4-m-14", 14, "M.14", "If [(1 + i)/(1 – i)]ᵐ = 1, find the least positive integer m.")
+        ])
+      ]
     }
   ]
 };

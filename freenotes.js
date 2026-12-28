@@ -1166,6 +1166,26 @@ const NOTES = [
       "An instructor trained him step by step, and he then tested himself in lakes.",
       "The message: fear can be conquered with courage, practice and a strong will."
     ]
+  },
+  {
+    "id": "class-11-maths-complex-numbers-and-quadratic-equations",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 4,
+    "title": "Complex Numbers and Quadratic Equations",
+    "summary": "This chapter introduces the number i, whose square is –1, so that equations with no real root can be solved. It covers the algebra of complex numbers, conjugate and modulus, and the Argand plane.",
+    "points": [
+      "A complex number is z = a + ib, where a is the real part, b is the imaginary part and i² = –1.",
+      "a + ib = c + id only when a = c and b = d.",
+      "Powers of i repeat in a cycle of four: i, –1, –i, 1.",
+      "(a + ib)(c + id) = (ac – bd) + i(ad + bc).",
+      "The conjugate of a + ib is a – ib, and the modulus is |z| = √(a² + b²).",
+      "z z̄ = |z|², so for z ≠ 0 the multiplicative inverse is z̄ / |z|².",
+      "The modulus of a product or quotient equals the product or quotient of the moduli.",
+      "On the Argand plane, a + ib is the point (a, b); the conjugate is its mirror image in the real axis."
+    ]
   }
 ];
 
