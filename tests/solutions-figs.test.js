@@ -19,6 +19,7 @@ const qids = new Set(q.chapters.flatMap(c => (c.sections || []).flatMap(s => s.q
 require(path.join(ROOT, 'maths7as.js')).chapters.forEach(c => c.sections.forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 7 Maths (Assamese medium)
 require(path.join(ROOT, 'questions.js')).courses.find(c => c.id === 'c10-science-as').chapters.forEach(c => c.sections.forEach(s => s.questions.forEach(x => qids.add(x.id))));
 extra8.forEach(id => qids.add(id));
+require(path.join(ROOT, 'maths11.js')).chapters.forEach(c => c.sections.forEach(x => x.questions.forEach(y => qids.add(y.id))));   // NCERT Class 11 Maths has Venn diagrams
 const sci = require(path.join(ROOT, 'questions.js')).courses.find(c => c.id === 'c10-science');   // Class 10 Science solutions have electron-dot diagrams too
 sci.chapters.forEach(c => (c.sections || []).forEach(x => x.questions.forEach(y => qids.add(y.id))));
 

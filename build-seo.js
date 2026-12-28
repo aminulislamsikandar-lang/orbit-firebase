@@ -43,6 +43,7 @@ function qHtml(q, ans, sol) {
   if (q.parts && q.parts.length) h += '<ul>' + q.parts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
   if (q.options && q.options.length) h += '<ul>' + q.options.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
   if (q.table) h += '<table><tr>' + q.table.head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr>' + q.table.rows.map(r => '<tr>' + r.map(x => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</table>';
+  if (q.figPub && q.fig) h += '<figure>' + q.fig + '</figure>';   // the question's own diagram (our own SVG, marked figPub)
   if (ans) h += '<p><strong>Answer:</strong> ' + esc(ans) + '</p>';
   if (sol) h += sol;   // ready-made solution as plain HTML (only where the solution data really exists)
   return h + '</li>';

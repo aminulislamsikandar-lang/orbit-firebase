@@ -1051,6 +1051,45 @@ const NOTES = [
       "Surface tension is force per unit length of a liquid surface.",
       "Excess pressure is 2S/r in a drop and 4S/r in a soap bubble."
     ]
+  },
+  {
+    "id": "class-11-maths-sets", "course": "c11-maths",
+    "cls": 11, "subject": "Mathematics", "medium": "English", "no": 1, "title": "Sets",
+    "summary": "A set is a well-defined collection of objects. This chapter explains how to write sets, the kinds of sets, subsets and intervals, Venn diagrams, and the operations of union, intersection, difference and complement.",
+    "points": [
+      "A collection is a set only if we can decide definitely whether an object belongs to it.",
+      "Roster form lists the elements, as in {2, 4, 6}. Set-builder form states their common property.",
+      "The order of elements does not matter, and a repeated element is counted once.",
+      "The empty set has no element. A finite set has a definite number of elements; otherwise the set is infinite.",
+      "Two sets are equal when they have exactly the same elements.",
+      "A is a subset of B if every element of A is in B. The empty set is a subset of every set.",
+      "A set with n elements has 2ⁿ subsets.",
+      "In an interval, a round bracket leaves the end point out and a square bracket includes it.",
+      "A ∪ B has the elements in A or B; A ∩ B has the common elements; A – B has the elements of A that are not in B.",
+      "The complement A′ is U – A.",
+      "De Morgan's laws: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′."
+    ]
+  },
+  {
+    "id": "class-11-maths-relations-and-functions",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 2,
+    "title": "Relations and Functions",
+    "summary": "This chapter starts with ordered pairs and the Cartesian product of two sets, then explains relations and the special relations called functions, with common real functions and their graphs.",
+    "points": [
+      "Two ordered pairs are equal only when their first elements are equal and their second elements are equal.",
+      "A × B is the set of all ordered pairs (a, b) with a in A and b in B. If n(A) = p and n(B) = q, then n(A × B) = pq.",
+      "A relation from A to B is any subset of A × B, so there are 2^(pq) relations.",
+      "The domain is the set of first elements, the range is the set of second elements, and the whole set B is the codomain.",
+      "A function from A to B gives every element of A exactly one image in B.",
+      "An arrow diagram helps to check a relation: in a function exactly one arrow leaves each element of the first set.",
+      "Common real functions are the identity, constant, polynomial, rational, modulus, signum and greatest integer functions.",
+      "A real function is defined only where its formula makes sense: no zero denominator and no square root of a negative number.",
+      "Real functions can be added, subtracted and multiplied; f/g is defined only where g(x) is not zero."
+    ]
   }
 ];
 
