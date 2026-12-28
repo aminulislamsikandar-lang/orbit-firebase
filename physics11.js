@@ -88,6 +88,93 @@ const COURSE = module.exports = {
           Q('ch11p3-22', 22, '3.22', "An aircraft flies at 3400 m. The angle subtended at a ground point by its positions 10.0 s apart is 30°. Find its speed.")
         ])
       ]
+    },
+    {
+      no: 4, title: 'Laws of Motion', kind: 'Chapter 4',
+      context: "Class 11 Physics (NCERT) Chapter 4, Laws of Motion. Newton's laws, momentum, impulse, conservation of momentum, equilibrium, tension, friction, circular motion.",
+      sections: [
+        sec('Exercises', 'laws of motion class 11 physics', [
+          Q('ch11p4-1', 1, '4.1', "Give the magnitude and direction of the net force on:", { parts: ["(a) a raindrop falling with constant speed", "(b) a 10 g cork floating on water", "(c) a kite held stationary in the sky", "(d) a car moving at a constant 30 km/h on a rough road", "(e) a fast electron in space, far from matter and free of electric and magnetic fields"] }),
+          Q('ch11p4-2', 2, '4.2', "A 0.05 kg pebble is thrown vertically upwards. Give the net force on it (g = 10 m s⁻²):", { parts: ["(a) going up", "(b) coming down", "(c) at the highest point. Do the answers change if thrown at 45°?"] }),
+          Q('ch11p4-3', 3, '4.3', "Give the net force on a 0.1 kg stone (g = 10 m s⁻²):", { parts: ["(a) just after being dropped from a stationary train", "(b) from a train moving at a constant 36 km/h", "(c) from a train accelerating at 1 m s⁻²", "(d) lying on the floor of the accelerating train, at rest relative to it"] }),
+          Q('ch11p4-4', 4, '4.4', "A particle of mass m on a smooth table moves in a circle at speed v, tied by a string of length l to a peg. The net force towards the centre is:", { parts: ["(i) T", "(ii) T − mv²/l", "(iii) T + mv²/l", "(iv) 0"] }),
+          Q('ch11p4-5', 5, '4.5', "A retarding force of 50 N acts on a 20 kg body moving at 15 m s⁻¹. How long does it take to stop?"),
+          Q('ch11p4-6', 6, '4.6', "A constant force changes the speed of a 3.0 kg body from 2.0 to 3.5 m s⁻¹ in 25 s without changing direction. Find the force."),
+          Q('ch11p4-7', 7, '4.7', "Perpendicular forces of 8 N and 6 N act on a 5 kg body. Find its acceleration."),
+          Q('ch11p4-8', 8, '4.8', "A three-wheeler at 36 km/h is stopped in 4.0 s. Vehicle mass 400 kg, driver 65 kg. Find the average retarding force."),
+          Q('ch11p4-9', 9, '4.9', "A rocket of lift-off mass 20 000 kg starts upwards with 5.0 m s⁻². Find the initial thrust (g = 10 m s⁻²)."),
+          Q('ch11p4-10', 10, '4.10', "A 0.40 kg body moving north at 10 m s⁻¹ is acted on by 8.0 N southwards for 30 s from t = 0 (x = 0). Find its position at:", { parts: ["t = −5 s", "t = 25 s", "t = 100 s"] }),
+          Q('ch11p4-11', 11, '4.11', "A truck starts from rest at 2.0 m s⁻². At t = 10 s a stone is dropped from its top (6 m high). Find at t = 11 s (g = 10 m s⁻²):", { parts: ["(a) the velocity of the stone", "(b) its acceleration"] }),
+          Q('ch11p4-12', 12, '4.12', "A 0.1 kg bob on a 2 m string oscillates; its speed at the mean position is 1 m s⁻¹. Give its path if the string is cut:", { parts: ["(a) at an extreme position", "(b) at the mean position"] }),
+          Q('ch11p4-13', 13, '4.13', "A 70 kg man stands on a weighing scale in a lift (g = 10 m s⁻²). Find the reading when the lift:", { parts: ["(a) moves up at a uniform 10 m s⁻¹", "(b) accelerates down at 5 m s⁻²", "(c) accelerates up at 5 m s⁻²", "(d) falls freely"] }),
+          Q('ch11p4-14', 14, '4.14', "The figure shows the position-time graph of a 4 kg particle. Find:", { parts: ["(a) the force for t < 0, 0 < t < 4 s and t > 4 s", "(b) the impulse at t = 0 and t = 4 s"] }),
+          Q('ch11p4-15', 15, '4.15', "Bodies A (10 kg) and B (20 kg) on a smooth table are joined by a light string. A 600 N force along the string is applied to (i) A, (ii) B. Find the tension in each case."),
+          Q('ch11p4-16', 16, '4.16', "Masses of 8 kg and 12 kg hang from a string over a frictionless pulley. Find the acceleration and tension (g = 10 m s⁻²)."),
+          Q('ch11p4-17', 17, '4.17', "A nucleus at rest splits into two smaller nuclei. Show that they move in opposite directions."),
+          Q('ch11p4-18', 18, '4.18', "Two 0.05 kg billiard balls moving at 6 m s⁻¹ in opposite directions collide and rebound at the same speed. Find the impulse on each."),
+          Q('ch11p4-19', 19, '4.19', "A 100 kg gun fires a 0.020 kg shell with muzzle speed 80 m s⁻¹. Find the recoil speed."),
+          Q('ch11p4-20', 20, '4.20', "A batsman deflects a 0.15 kg ball by 45° without changing its speed of 54 km/h. Find the impulse."),
+          Q('ch11p4-21', 21, '4.21', "A 0.25 kg stone is whirled horizontally in a circle of radius 1.5 m at 40 rev/min. Find the tension, and the maximum speed if the string bears 200 N."),
+          Q('ch11p4-22', 22, '4.22', "If the string in Exercise 4.21 breaks, how does the stone move?", { parts: ["(a) radially outwards", "(b) along the tangent from the instant of breaking", "(c) at an angle to the tangent that depends on speed"] }),
+          Q('ch11p4-23', 23, '4.23', "Explain why:", { parts: ["(a) a horse cannot pull a cart and run in empty space", "(b) passengers are thrown forward when a bus stops suddenly", "(c) it is easier to pull a lawn mower than to push it", "(d) a cricketer moves his hands back while catching"] })
+        ])
+      ]
+    },
+    {
+      no: 5, title: 'Work, Energy and Power', kind: 'Chapter 5',
+      context: "Class 11 Physics (NCERT) Chapter 5, Work, Energy and Power. Scalar product, work-energy theorem, potential energy, conservation of mechanical energy, springs, power, collisions.",
+      sections: [
+        sec('Exercises', 'work energy power class 11 physics', [
+          Q('ch11p5-1', 1, '5.1', "State whether the work done is positive or negative:", { parts: ["(a) by a man lifting a bucket out of a well with a rope", "(b) by gravity in the same case", "(c) by friction on a body sliding down an incline", "(d) by an applied force moving a body at uniform velocity on a rough horizontal plane", "(e) by air resistance on a pendulum bringing it to rest"] }),
+          Q('ch11p5-2', 2, '5.2', "A 2 kg body at rest is pushed by a 7 N horizontal force on a table with μk = 0.1. Find in 10 s:", { parts: ["(a) work by the applied force", "(b) work by friction", "(c) work by the net force", "(d) change in kinetic energy"] }),
+          Q('ch11p5-3', 3, '5.3', "For each potential energy graph, with total energy E marked, find where the particle cannot be found and the minimum total energy it must have."),
+          Q('ch11p5-4', 4, '5.4', "For V(x) = kx²/2 with k = 0.5 N m⁻¹, show that a particle of total energy 1 J turns back at x = ±2 m."),
+          Q('ch11p5-5', 5, '5.5', "Answer the following:", { parts: ["(a) A rocket casing burns up due to friction. At whose expense is the heat obtained?", "(b) Why is the work by gravity on a comet zero over a complete orbit?", "(c) Why does a satellite losing energy to thin air speed up as it comes closer to the earth?", "(d) In which case in the figure is more work done?"] }),
+          Q('ch11p5-6', 6, '5.6', "Choose the correct alternative:", { parts: ["(a) When a conservative force does positive work, potential energy increases/decreases/is unaltered", "(b) Work done against friction is always at the cost of kinetic/potential energy", "(c) The rate of change of total momentum of a system is proportional to the external force/sum of internal forces", "(d) In an inelastic collision, the quantities unchanged are total kinetic energy/total linear momentum/total energy"] }),
+          Q('ch11p5-7', 7, '5.7', "True or false, with reasons:", { parts: ["(a) In an elastic collision the momentum and energy of each body are conserved", "(b) The total energy of a system is always conserved, whatever forces act", "(c) Work over a closed loop is zero for every force", "(d) In an inelastic collision the final kinetic energy is always less than the initial"] }),
+          Q('ch11p5-8', 8, '5.8', "Answer with reasons:", { parts: ["(a) Is kinetic energy conserved during the contact time of an elastic collision?", "(b) Is linear momentum conserved during that time?", "(c) What about an inelastic collision?", "(d) If the potential energy during collision depends only on the separation of centres, is it elastic?"] }),
+          Q('ch11p5-9', 9, '5.9', "A body starts from rest with constant acceleration. The power delivered at time t is proportional to", { parts: ["(i) t^½", "(ii) t", "(iii) t^(3/2)", "(iv) t²"] }),
+          Q('ch11p5-10', 10, '5.10', "A body moves in one direction under a source of constant power. Its displacement in time t is proportional to", { parts: ["(i) t^½", "(ii) t", "(iii) t^(3/2)", "(iv) t²"] }),
+          Q('ch11p5-11', 11, '5.11', "A force F = −i + 2j + 3k N moves a body 4 m along the z-axis. Find the work done."),
+          Q('ch11p5-12', 12, '5.12', "An electron has kinetic energy 10 keV and a proton 100 keV. Which is faster? Find the ratio of speeds."),
+          Q('ch11p5-13', 13, '5.13', "A raindrop of radius 2 mm falls 500 m, reaching terminal speed at half height. Find the work by gravity in each half and by the resistive force in all, if it lands at 10 m s⁻¹."),
+          Q('ch11p5-14', 14, '5.14', "A gas molecule hits a wall at 200 m s⁻¹, 30° to the normal, and rebounds at the same speed. Is momentum conserved? Is the collision elastic?"),
+          Q('ch11p5-15', 15, '5.15', "A pump fills a 30 m³ tank, 40 m up, in 15 min. Its efficiency is 30%. Find the electric power used."),
+          Q('ch11p5-16', 16, '5.16', "Ball 1 moving at speed V hits head-on two identical touching balls 2 and 3 at rest. If the collision is elastic, which result is possible?"),
+          Q('ch11p5-17', 17, '5.17', "Pendulum bob A, released from 30° to the vertical, hits an identical bob B at rest on a table. How high does A rise after the elastic collision?"),
+          Q('ch11p5-18', 18, '5.18', "A pendulum of length 1.5 m is released from the horizontal. It loses 5% of its energy to air. Find the speed at the lowest point."),
+          Q('ch11p5-19', 19, '5.19', "A 300 kg trolley with a 25 kg sandbag moves at 27 km/h on a frictionless track. Sand leaks at 0.05 kg s⁻¹. Find the speed after the bag is empty."),
+          Q('ch11p5-20', 20, '5.20', "A 0.5 kg body moves with v = a x^(3/2), a = 5 m^(−1/2) s⁻¹. Find the work done from x = 0 to 2 m."),
+          Q('ch11p5-21', 21, '5.21', "Windmill blades sweep area A in wind of speed v.", { parts: ["(a) Mass of air passing in time t?", "(b) Its kinetic energy?", "(c) Power produced at 25% efficiency if A = 30 m², v = 36 km/h, density 1.2 kg m⁻³?"] }),
+          Q('ch11p5-22', 22, '5.22', "A dieter lifts 10 kg through 0.5 m one thousand times.", { parts: ["(a) Work done against gravity?", "(b) Fat used, if it gives 3.8 × 10⁷ J/kg at 20% efficiency?"] }),
+          Q('ch11p5-23', 23, '5.23', "A family uses 8 kW. Sunlight gives 200 W m⁻² and 20% can be converted.", { parts: ["(a) What area is needed?", "(b) Compare it with a house roof"] })
+        ])
+      ]
+    },
+    {
+      no: 6, title: 'System of Particles and Rotational Motion', kind: 'Chapter 6',
+      context: "Class 11 Physics (NCERT) Chapter 6, System of Particles and Rotational Motion. Centre of mass, vector product, torque, angular momentum, equilibrium, moment of inertia, rotation.",
+      sections: [
+        sec('Exercises', 'system of particles rotational motion class 11 physics', [
+          Q('ch11p6-1', 1, '6.1', "Give the location of the centre of mass of a uniform (i) sphere, (ii) cylinder, (iii) ring and (iv) cube. Must it lie inside the body?"),
+          Q('ch11p6-2', 2, '6.2', "In HCl the nuclei are about 1.27 Å apart and chlorine is 35.5 times as massive as hydrogen. Locate the centre of mass."),
+          Q('ch11p6-3', 3, '6.3', "A child sits at one end of a long trolley moving at speed V on a smooth floor, then runs about on it. What is the speed of the centre of mass of the system?"),
+          Q('ch11p6-4', 4, '6.4', "Show that the area of the triangle formed by vectors a and b is half the magnitude of a × b."),
+          Q('ch11p6-5', 5, '6.5', "Show that a · (b × c) equals in magnitude the volume of the parallelepiped formed on a, b and c."),
+          Q('ch11p6-6', 6, '6.6', "Find the components of angular momentum l = r × p of a particle. Show that for motion in the x-y plane only the z-component exists."),
+          Q('ch11p6-7', 7, '6.7', "Two particles of mass m and speed v move in opposite directions on parallel lines d apart. Show that the total angular momentum is the same about any point."),
+          Q('ch11p6-8', 8, '6.8', "A non-uniform bar of weight W and length 2 m hangs at rest from two strings making 36.9° and 53.1° with the vertical. Find the distance d of its centre of gravity from the left end."),
+          Q('ch11p6-9', 9, '6.9', "A car of mass 1800 kg has axles 1.8 m apart and its centre of gravity 1.05 m behind the front axle. Find the ground force on each front and back wheel."),
+          Q('ch11p6-10', 10, '6.10', "Equal torques act on a hollow cylinder and a solid sphere of the same mass and radius. Which gains the greater angular speed in a given time?"),
+          Q('ch11p6-11', 11, '6.11', "A solid cylinder of mass 20 kg and radius 0.25 m rotates at 100 rad s⁻¹ about its axis. Find its rotational kinetic energy and angular momentum."),
+          Q('ch11p6-12', 12, '6.12', "A child with outstretched arms is on a frictionless turntable rotating at 40 rev/min.", { parts: ["(a) Find the angular speed when folding the arms reduces the moment of inertia to 2/5", "(b) Show that the kinetic energy increases and explain why"] }),
+          Q('ch11p6-13', 13, '6.13', "A rope wound round a hollow cylinder of mass 3 kg and radius 40 cm is pulled with 30 N. Find the angular and linear accelerations (no slipping)."),
+          Q('ch11p6-14', 14, '6.14', "A torque of 180 N m keeps a rotor at 200 rad s⁻¹. Find the engine power (100% efficient)."),
+          Q('ch11p6-15', 15, '6.15', "A hole of radius R/2, centred R/2 from the centre, is cut from a uniform disc of radius R. Locate the centre of gravity of the rest."),
+          Q('ch11p6-16', 16, '6.16', "A metre stick balances at its centre. With two 5 g coins at the 12.0 cm mark it balances at 45.0 cm. Find its mass."),
+          Q('ch11p6-17', 17, '6.17', "An oxygen molecule has mass 5.30 × 10⁻²⁶ kg and moment of inertia 1.94 × 10⁻⁴⁶ kg m². Its mean speed is 500 m/s and rotational kinetic energy is two thirds of translational. Find its average angular velocity.")
+        ])
+      ]
     }
   ]
 };

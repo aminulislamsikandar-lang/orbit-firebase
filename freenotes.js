@@ -802,6 +802,217 @@ const NOTES = [
       "After fertilisation the ovule becomes the seed and the ovary becomes the fruit. A fruit in which the thalamus also takes part is a false fruit.",
       "Apomixis is the formation of seeds without fertilisation. Polyembryony is the presence of more than one embryo in a seed."
     ]
+  },
+  {
+    "id": "class-11-physics-laws-of-motion",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 4,
+    "title": "Laws of Motion",
+    "summary": "This chapter explains how forces change motion using Newton's three laws, momentum, friction and circular motion.",
+    "points": [
+      "First law: with no net external force, a body stays at rest or in uniform motion.",
+      "Second law: F = dp/dt = ma.",
+      "Third law: forces occur in equal and opposite pairs acting on different bodies.",
+      "Impulse = force × time = change in momentum.",
+      "Total momentum of an isolated system is conserved.",
+      "Static friction is at most μs N; kinetic friction is μk N.",
+      "Centripetal force mv²/R is supplied by a real force such as tension or friction."
+    ]
+  },
+  {
+    "id": "class-11-physics-work-energy-and-power",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 5,
+    "title": "Work, Energy and Power",
+    "summary": "This chapter defines work, kinetic and potential energy and power, and applies energy and momentum conservation to collisions.",
+    "points": [
+      "Work by a constant force is W = F · d = Fd cos θ.",
+      "Work-energy theorem: net work equals the change in kinetic energy.",
+      "Gravitational potential energy is mgh; spring potential energy is ½kx².",
+      "Mechanical energy is conserved when only conservative forces do work.",
+      "Power is the rate of doing work: P = F · v.",
+      "Momentum is conserved in all collisions; kinetic energy only in elastic ones.",
+      "Equal masses in a head-on elastic collision exchange velocities."
+    ]
+  },
+  {
+    "id": "class-11-physics-rotational-motion",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 6,
+    "title": "System of Particles and Rotational Motion",
+    "summary": "This chapter studies the centre of mass, torque, angular momentum and the rotation of rigid bodies.",
+    "points": [
+      "The centre of mass moves as if all mass and external force act there.",
+      "The magnitude of a × b is ab sin θ, directed by the right-hand rule.",
+      "Torque is τ = r × F and angular momentum is l = r × p.",
+      "τ = dL/dt, so angular momentum is conserved when external torque is zero.",
+      "A rigid body in equilibrium has zero net force and zero net torque.",
+      "Moment of inertia I = Σmr²; rotational kinetic energy is ½Iω².",
+      "For rotation about a fixed axis τ = Iα."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-structure-of-atom",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 2,
+    "title": "Structure of Atom",
+    "summary": "This unit describes the sub-atomic particles, atomic models, the nature of light, Bohr’s model, the dual behaviour of matter, quantum numbers and electronic configuration.",
+    "points": [
+      "An atom has electrons, protons and neutrons; Z is the number of protons and A is protons plus neutrons.",
+      "Isotopes have the same Z but different A; isobars have the same A but different Z.",
+      "Thomson proposed the plum pudding model; Rutherford showed that the atom has a small, dense, positive nucleus.",
+      "Light behaves as a wave (c = νλ) and as particles called photons (E = hν).",
+      "In the photoelectric effect hν = W₀ + ½mv²; no electron is emitted below the threshold frequency.",
+      "Bohr: energy of hydrogen orbits is quantised, Eₙ = −2.18×10⁻¹⁸/n² J, and radius rₙ = 52.9 n² pm.",
+      "Matter has a wave nature (λ = h/mv), and position and momentum cannot both be known exactly (Δx·Δp ≥ h/4π).",
+      "The quantum numbers n, l, mₗ and mₛ describe an electron in an atom.",
+      "Electrons fill orbitals by the Aufbau principle, the Pauli exclusion principle and Hund’s rule.",
+      "Half filled and completely filled subshells have extra stability, as in chromium and copper."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-classification-of-elements-and-periodicity-in-properties",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 3,
+    "title": "Classification of Elements and Periodicity in Properties",
+    "summary": "This unit describes how the periodic table developed, its modern form and the trends in the properties of elements.",
+    "points": [
+      "Mendeleev arranged elements by atomic mass; the Modern Periodic Law is based on atomic number.",
+      "The long form has 7 periods and 18 groups; elements of a group have the same valence configuration.",
+      "The s, p, d and f blocks are named after the subshell being filled.",
+      "Atomic radius decreases across a period and increases down a group.",
+      "Cations are smaller and anions larger than their parent atoms.",
+      "Ionisation enthalpy generally increases across a period and decreases down a group.",
+      "Be and N have higher ionisation enthalpies than expected because of filled and half filled subshells.",
+      "Chlorine has a more negative electron gain enthalpy than fluorine.",
+      "Electronegativity increases across a period and decreases down a group.",
+      "Metallic character increases down a group and decreases across a period."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-chemical-bonding-and-molecular-structure",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 4,
+    "title": "Chemical Bonding and Molecular Structure",
+    "summary": "This unit explains why atoms combine, the types of chemical bonds, the shapes of molecules and the theories of bonding.",
+    "points": [
+      "Atoms bond to become more stable, often reaching an octet by transferring or sharing electrons.",
+      "An ionic bond is favoured by low ionisation enthalpy, negative electron gain enthalpy and high lattice enthalpy.",
+      "Higher bond order means a stronger and shorter bond.",
+      "Resonance is used when one Lewis structure cannot describe a molecule.",
+      "VSEPR theory predicts shape from repulsion between lone pairs and bond pairs.",
+      "Dipole moment shows the polarity of bonds and molecules and helps find shapes.",
+      "Head-on overlap gives sigma bonds and sideways overlap gives pi bonds.",
+      "sp, sp² and sp³ hybridisation give linear, trigonal planar and tetrahedral arrangements.",
+      "In molecular orbital theory, bond order is half the difference of bonding and antibonding electrons; O₂ is paramagnetic.",
+      "A hydrogen bond forms between H bonded to F, O or N and another such atom."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-thermodynamics",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 5,
+    "title": "Thermodynamics",
+    "summary": "This unit describes systems and state functions, the first law, enthalpy changes, and the conditions for a reaction to be spontaneous.",
+    "points": [
+      "A system can be open, closed or isolated; everything else is the surroundings.",
+      "State functions such as U, H, S and G depend only on the state, not on the path.",
+      "First law: ΔU = q + w; energy is neither created nor destroyed.",
+      "ΔH = ΔU + Δn(g)RT for reactions involving gases.",
+      "Heat capacity links heat and temperature change: q = nCΔT.",
+      "Hess’s law: the total enthalpy change is the same by any route.",
+      "ΔrH can be found from enthalpies of formation or from bond enthalpies.",
+      "Entropy measures disorder; it increases in a spontaneous change of an isolated system.",
+      "A process is spontaneous at constant T and p when ΔG = ΔH − TΔS is negative.",
+      "ΔG° = −2.303RT log K connects free energy and the equilibrium constant."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-equilibrium",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 6,
+    "title": "Equilibrium",
+    "summary": "This unit describes physical and chemical equilibrium, equilibrium constants, Le Chatelier’s principle and ionic equilibrium in solutions.",
+    "points": [
+      "At equilibrium the forward and backward rates are equal; it is dynamic.",
+      "Kc is written with concentrations and Kp with partial pressures; Kp = Kc(RT)^Δn.",
+      "Comparing Q with K shows the direction of the reaction.",
+      "ΔG° = −2.303RT log K.",
+      "Le Chatelier: a system opposes changes of concentration, pressure or temperature; a catalyst does not shift equilibrium.",
+      "Brønsted acids donate protons; Lewis acids accept electron pairs.",
+      "pH = −log[H⁺]; at 298 K Kw = 10⁻¹⁴ and pH + pOH = 14.",
+      "Weak acids and bases ionise partly, described by Ka and Kb; a common ion suppresses ionisation.",
+      "Buffer solutions resist change of pH; salts of weak acids or bases hydrolyse.",
+      "A salt precipitates when the ionic product exceeds the solubility product Ksp."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-organic-chemistry-some-basic-principles-and-techniques",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 8,
+    "title": "Organic Chemistry: Some Basic Principles and Techniques",
+    "summary": "This unit describes the bonding, representation, naming and reactions of organic compounds, and how they are purified and analysed.",
+    "points": [
+      "Carbon uses sp³, sp² and sp hybrid orbitals, giving tetrahedral, planar and linear shapes.",
+      "Organic compounds are written as complete, condensed or bond-line structures.",
+      "A functional group decides the chemical properties; a homologous series differs by CH₂.",
+      "IUPAC names use the longest chain, lowest locants and alphabetical order of substituents.",
+      "Isomers have the same molecular formula but different structures or arrangements.",
+      "Homolytic fission gives free radicals; heterolytic fission gives carbocations and carbanions.",
+      "Nucleophiles donate electron pairs; electrophiles accept them.",
+      "Inductive, electromeric, resonance and hyperconjugation effects explain reactivity.",
+      "Compounds are purified by crystallisation, distillation, extraction, sublimation and chromatography.",
+      "Elements are detected by Lassaigne’s test and estimated by Dumas, Kjeldahl and Carius methods."
+    ]
+  },
+  {
+    "id": "class-11-chemistry-hydrocarbons",
+    "course": "c11-chemistry",
+    "cls": 11,
+    "subject": "Chemistry",
+    "medium": "English",
+    "no": 9,
+    "title": "Hydrocarbons",
+    "summary": "This unit describes alkanes, alkenes, alkynes and aromatic hydrocarbons, their preparation, properties and reactions.",
+    "points": [
+      "Hydrocarbons contain only carbon and hydrogen; petroleum and coal are the main sources.",
+      "Alkanes are saturated and undergo free radical substitution; they show conformations.",
+      "Staggered ethane is more stable than eclipsed ethane.",
+      "Alkenes show geometrical (cis-trans) isomerism and undergo electrophilic addition.",
+      "Addition of HX follows Markovnikov’s rule; with peroxide, HBr adds the opposite way.",
+      "Ozonolysis helps to find the position of a double bond.",
+      "Terminal alkynes are weakly acidic.",
+      "Aromatic compounds are planar, cyclic, delocalised and have (4n + 2) π electrons.",
+      "Benzene mainly undergoes electrophilic substitution; groups already present direct the next one.",
+      "Many fused ring hydrocarbons are carcinogenic."
+    ]
   }
 ];
 
