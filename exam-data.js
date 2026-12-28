@@ -7,8 +7,8 @@
 const CATEGORIES = ['Results', 'Admit card', 'Date sheet', 'Notification', 'Apply'];
 const GROUPS = [
   { name: 'School boards', blurb: 'Board exam notices, routines, admit cards and results.', exams: [
-    { slug: 'hslc-class-10', name: 'HSLC (Class 10)', body: 'SEBA', note: 'Routine, admit card, results', desc: 'Latest HSLC (Class 10) notices from SEBA: exam routine, admit card, results and other official announcements.' },
-    { slug: 'hs-class-12', name: 'HS (Class 12)', body: 'AHSEC', note: 'Routine, admit card, results', desc: 'Latest HS (Class 12) notices from AHSEC: exam routine, admit card, results and other official announcements.' } ] },
+    { slug: 'hslc-class-10', name: 'HSLC (Class 10)', body: 'ASSEB (SEBA)', note: 'Routine, admit card, results', desc: 'Latest HSLC (Class 10) notices from ASSEB (formerly SEBA): exam routine, admit card, results and other official announcements.' },
+    { slug: 'hs-class-12', name: 'HS (Class 12)', body: 'ASSEB (AHSEC)', note: 'Routine, admit card, results', desc: 'Latest HS (Class 12) notices from ASSEB (formerly AHSEC): exam routine, admit card, results and other official announcements.' } ] },
   { name: 'Government jobs', blurb: 'Recruitment exams run by Assam departments and boards.', exams: [
     { slug: 'apsc-cce', name: 'APSC CCE', body: 'Assam Public Service Commission', note: 'Combined Competitive Exam', desc: 'Latest APSC Combined Competitive Examination (CCE) notices: notification, exam dates, admit card and results.' },
     { slug: 'apsc-other-posts', name: 'APSC other posts', body: 'Assam Public Service Commission', note: 'JAA, JDO, Forest Ranger and more', desc: 'Latest APSC recruitment notices for posts such as Junior Administrative Assistant, Junior Development Officer and Forest Ranger.' },
@@ -20,7 +20,9 @@ const GROUPS = [
     { slug: 'gauhati-high-court', name: 'Gauhati High Court', body: 'High Court recruitment', note: 'MTS and Computer Assistant', desc: 'Latest Gauhati High Court recruitment notices, including MTS and Computer Assistant posts.' },
     { slug: 'dme-assam', name: 'DME Assam', body: 'Directorate of Medical Education', note: 'Grade III technical and non-technical', desc: 'Latest Directorate of Medical Education (DME) Assam recruitment notices for Grade III technical and non-technical posts.' },
     { slug: 'btr-grade-3-4', name: 'BTR Grade III and IV', body: 'Bodoland Territorial Region', note: 'Notification, syllabus, results', desc: 'Latest Bodoland Territorial Region (BTR) Grade III and Grade IV recruitment notices.' },
-    { slug: 'assam-cooperative-bank', name: 'Assam Cooperative Bank', body: 'Apex Bank recruitment', note: 'Notification and merit lists', desc: 'Latest Assam Cooperative Apex Bank recruitment notices and merit lists.' } ] },
+    { slug: 'assam-cooperative-bank', name: 'Assam Cooperative Bank', body: 'Apex Bank recruitment', note: 'Notification and merit lists', desc: 'Latest Assam Cooperative Apex Bank recruitment notices and merit lists.' },
+    { slug: 'dhs-assam', name: 'DHS Assam', body: 'Directorate of Health Services', note: 'Syllabus and previous papers', desc: 'Directorate of Health Services (DHS) Assam recruitment: notices, syllabus and previous year questions.' },
+    { slug: 'anganwadi-assam', name: 'Anganwadi Worker and Helper', body: 'Women and Child Development, Assam', note: 'Local jobs', desc: 'Anganwadi Worker and Helper recruitment in Assam: notices, eligibility and syllabus.' } ] },
   { name: 'Teaching and entrance', blurb: 'Eligibility tests and admission exams.', exams: [
     { slug: 'assam-tet', name: 'Assam TET', body: 'Teacher Eligibility Test', note: 'Eligibility for teaching posts', desc: 'Latest Assam Teacher Eligibility Test (TET) notices: notification, exam dates, admit card and results.' },
     { slug: 'assam-cee', name: 'Assam CEE', body: 'Assam Science and Technology University', note: 'B.Tech admission in Assam', desc: 'Latest Assam Combined Entrance Examination (CEE) notices from ASTU: application, exam dates, admit card and results for B.Tech admission in Assam.' },

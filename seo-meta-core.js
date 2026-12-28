@@ -72,7 +72,7 @@ function courseMeta(c, nChapters, answered, total) {
   // Search Console: students type "class 9 maths assamese medium", so Assamese-medium school subjects keep those words together.
   if (isAsMedium(c) && !isAdre(c)) return asCourseMeta(c, nChapters, answered, total);
   const title = pick(cands);
-  let desc = P + (isAsMedium(c) && !isAdre(c) ? ' (Assamese medium)' : '') + ': ' + nChapters + ' chapters with ' + total + ' textbook questions' +
+  let desc = P + (c.class === 9 || c.class === 10 ? ' (ASSEB)' : c.class === 6 || c.class === 7 ? ' (SCERT)' : '') + (isAsMedium(c) && !isAdre(c) ? ' (Assamese medium)' : '') + ': ' + nChapters + ' chapters with ' + total + ' textbook questions' +
     (answered > 0 ? ', and ready-made solutions for ' + answered + ' of them' : '') + '. Free on Jonaki AI.';
   return { title, desc: clip(desc, MAX_DESC) };
 }
@@ -84,7 +84,7 @@ function asCourseMeta(c, nChapters, answered, total) {
   const mk = c.subject === 'Assamese' ? '' : ' Assamese Medium';   // the subject name already says it
   const as = asCls && asSub ? ' | ' + asCls + ' শ্ৰেণী' + (c.subject === 'Assamese' ? 'ৰ ' : ' ') + asSub : '';
   const title = pick([name + mk + word + as, name + mk + word, name + mk]);
-  const board = c.class === 9 || c.class === 10 ? ' (SEBA)' : '';
+  const board = c.class === 9 || c.class === 10 ? ' (SEBA/ASSEB)' : (c.class === 6 || c.class === 7 ? ' (SCERT)' : '');
   const head = name + (mk ? ' Assamese medium' : '') + board + ': ' + nChapters + (nChapters === 1 ? ' chapter, ' : ' chapters, ') + total + ' textbook questions' +
     (answered > 0 ? ', ' + answered + ' with solutions' : ', listed chapter-wise') + '.';
   const local = asCls && asSub ? ' ' + asCls + ' শ্ৰেণীৰ ' + asSub + 'ৰ প্ৰশ্ন।' : '';
@@ -99,7 +99,8 @@ function classMeta(cls, subjects, questions) {
   const c = { class: cls }, name = cls === 19 ? 'ADRE and SSC CHSL' : 'Class ' + cls, pre = (cls === 9 || cls === 10) ? 'SEBA ' + name : name;
   const asCls = CLASS_AS[cls];
   const title = pick([pre + ' Question Answer, Notes and AI Tutor' + (asCls ? ' | ' + asCls + ' শ্ৰেণী' : ''), pre + ' Questions, Notes and AI Tutor', pre + ' Study Material']);
-  const desc = clip(pre + ': ' + subjects + ' subjects with chapter-wise textbook questions (' + questions + ' in total) and a free AI study helper, for students in Assam.', MAX_DESC);
+  const tag = cls === 9 || cls === 10 ? ' (ASSEB)' : cls === 6 || cls === 7 ? ' (SCERT Assam)' : cls === 8 ? ' (SCERT, AJB)' : '';
+  const desc = clip(pre + tag + ': ' + subjects + ' subjects with chapter-wise textbook questions (' + questions + ' in total) and a free AI study helper, for students in Assam.', MAX_DESC);
   return { title, desc, c };
 }
 
