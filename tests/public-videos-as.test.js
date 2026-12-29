@@ -31,7 +31,7 @@ const bq = fs.readFileSync(path.join(ROOT, 'build-questions.js'), 'utf8');
 t('build-questions.js writes org and med into publicvideos.json', /org \? \{ org \}/.test(bq) && /med \? \{ med \}/.test(bq));
 const bq0 = fs.readFileSync(path.join(ROOT, 'build-questions.js'), 'utf8');
 const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-t('sw.js version moved on', /orbit-shell-v20[3-9]|orbit-shell-v2[1-9]\d/.test(sw));
+t('sw.js version moved on', +(sw.match(/orbit-shell-v(\d+)/) || [])[1] >= 203);
 // no public video speaks: no speech synthesis, no audio element; the sky-blue video has the same player as the rest (bar with Pause, slider, Play again)
 for (const f of fs.readdirSync(path.join(ROOT, 'public/public-videos'))) {
   const x = fs.readFileSync(path.join(ROOT, 'public/public-videos', f), 'utf8');
