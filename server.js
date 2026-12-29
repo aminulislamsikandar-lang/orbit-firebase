@@ -83,7 +83,7 @@ app.use('/api', (req, res, next) => {
 const authFail = createLimiter(30, 60000);   // WRONG or missing logins per IP per minute (rateKey = the IP while nobody is logged in). A correct login is never counted or blocked: a school WiFi shares one IP.
 const badLogin = (req, res, msg) => res.status(authFail.hit(rateKey(req)) ? 429 : 401).json({ error: msg });
 app.use('/api', async (req, res, next) => {
-  if (req.path === '/questions' || req.path === '/ping' || req.path === '/study/tick') return next();   // /study/tick is for the free cron service: it has its own secret key
+  if (req.path === '/questions' || req.path === '/ping' || req.path === '/study/tick' || req.path === '/visit') return next();   // /study/tick is for the free cron service: it has its own secret key
   const h = req.headers.authorization || '';
   const t = h.startsWith('Bearer ') ? h.slice(7) : '';
   if (!t) return badLogin(req, res, 'Pehle Google se log in karo.');
@@ -862,6 +862,48 @@ async function guardAI(req, res) {
 }
 
 app.get('/api/ping', (req, res) => res.json({ ok: true, upload: process.env.VIDEO_UPLOAD === 'true' && !!B2, maxMb: Math.max(1, parseInt(process.env.VIDEO_MAX_MB || '300', 10) || 300) })); // wakes the sleeping Render server
+// Public visitor counter (no login, no personal data). The server decides what is new: one record per browser id (stored hashed).
+const visitLimiter = createLimiter(60, 60000);   // a school WiFi shares one IP
+// Owner's own Google accounts (Render env NOCOUNT_EMAILS, comma separated): never counted. Not kept in the code.
+const NOCOUNT = new Set(String(process.env.NOCOUNT_EMAILS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean));
+const BOTS = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|curl|wget|python/i;
+app.post('/api/visit', async (req, res) => {
+  if (!FSDB) return res.status(503).json({ error: 'off' });
+  if (visitLimiter.hit(rateKey(req))) return res.status(429).json({ error: 'slow' });
+  const b = req.body || {}, ua = req.headers['user-agent'] || '';
+  const id = typeof b.id === 'string' && /^[a-f0-9]{32}$/.test(b.id) ? b.id : '';   // no id = only read the numbers
+  const old = /^\d{4}-\d{2}-\d{2}$/.test(b.old) ? b.old : '';   // counted by the first version of this counter
+  const date = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  const col = FSDB.collection('siteStats'), all = col.doc('visitors'), today = col.doc('day-' + date);
+  let off = false;
+  const h = req.headers.authorization || '';
+  if (NOCOUNT.size && h.startsWith('Bearer ')) {
+    try { const u = await admin.auth().verifyIdToken(h.slice(7)); off = !!u.email_verified && NOCOUNT.has(String(u.email).toLowerCase()); } catch (e) {}
+  }
+  try {
+    if (id && ua && !BOTS.test(ua)) {
+      const who = FSDB.collection('siteVisitors').doc(require('crypto').createHash('sha256').update(id).digest('hex'));
+      await FSDB.runTransaction(async (tx) => {
+        const seen = await tx.get(who), last = seen.exists ? seen.data().last : old;
+        if (seen.exists && seen.data().off) return;
+        if (off) {   // take back what this browser already added
+          const dec = admin.firestore.FieldValue.increment(-1);
+          if (last) tx.set(all, { count: dec }, { merge: true });
+          if (last === date) tx.set(today, { count: dec }, { merge: true });
+          tx.set(who, { last: date, off: true });
+          return;
+        }
+        if (last === date) { if (!seen.exists) tx.set(who, { last: date }); return; }
+        const inc = admin.firestore.FieldValue.increment(1);
+        tx.set(who, { last: date });
+        tx.set(today, { count: inc }, { merge: true });
+        if (!last) tx.set(all, { count: inc }, { merge: true });
+      });
+    }
+    const [t, a] = await Promise.all([today.get(), all.get()]);
+    res.json({ today: (t.data() || {}).count || 0, total: (a.data() || {}).count || 0, off });
+  } catch (e) { console.warn('[visit] ' + e.message); res.status(503).json({ error: 'off' }); }
+});
 app.get('/api/questions', (req, res) => res.json(PUBLIC));
 
 // ---- relay: the student's phone makes the Gemini call (see relay-core.js). Both routes need the normal login (checked above). ----
