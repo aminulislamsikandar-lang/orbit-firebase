@@ -21,4 +21,5 @@ for (const h of hrefs) {
 ok(/\.lp-dd:hover \.lp-menu/.test(css) && /\.lp-dd\.open \.lp-menu/.test(css), 'opens on hover and on tap');
 ok(/@media\(max-width:720px\)[\s\S]*\.lp-nav\.open \.lp-groups/.test(css), 'phones: one Menu button opens all groups');
 ok(/lp-dt, \.lpv \.lp-mt/.test(js) && /Escape/.test(js), 'tap toggles, outside click and Escape close');
+ok((html.match(/<section id="visitors"/g) || []).length === 2 && (html.match(/id="launched"/g) || []).length === 2, 'visitor cards and launch date stay after the signed-out re-render');
 console.log(n + ' passed, 0 failed');
