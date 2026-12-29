@@ -228,6 +228,415 @@ module.exports = {
           Q("m11c4-m-14", 14, "M.14", "If [(1 + i)/(1 – i)]ᵐ = 1, find the least positive integer m.")
         ])
       ]
+    },
+    {
+      no: 5, title: "Linear Inequalities", kind: 'Chapter 5',
+      context: "Class 11 Mathematics (NCERT) Chapter 5, Linear Inequalities. Strict (<, >) and slack (≤, ≥) inequalities. The same number may be added to or subtracted from both sides; multiplying or dividing by a positive number keeps the sign, by a negative number reverses it. Solutions of linear inequalities in one variable, double inequalities and systems, their graphs on the number line (open circle for < and >, filled circle for ≤ and ≥), and word problems.",
+      sections: [
+        sec("Exercise 5.1", "linear inequalities class 11 maths exercise 5.1", [
+          Q("m11c5-1-1", 1, "5.1 Q1", "Solve 24x < 100 when x is (i) a natural number, (ii) an integer.", {"parts":["(i) x is a natural number","(ii) x is an integer"]}),
+          Q("m11c5-1-2", 2, "5.1 Q2", "Solve –12x > 30 when x is (i) a natural number, (ii) an integer.", {"parts":["(i) x is a natural number","(ii) x is an integer"]}),
+          Q("m11c5-1-3", 3, "5.1 Q3", "Solve 5x – 3 < 7 when x is (i) an integer, (ii) a real number.", {"parts":["(i) x is an integer","(ii) x is a real number"]}),
+          Q("m11c5-1-4", 4, "5.1 Q4", "Solve 3x + 8 > 2 when x is (i) an integer, (ii) a real number.", {"parts":["(i) x is an integer","(ii) x is a real number"]}),
+          Q("m11c5-1-5", 5, "5.1 Q5", "Solve the inequality for real x: 4x + 3 < 5x + 7"),
+          Q("m11c5-1-6", 6, "5.1 Q6", "Solve the inequality for real x: 3x – 7 > 5x – 1"),
+          Q("m11c5-1-7", 7, "5.1 Q7", "Solve the inequality for real x: 3(x – 1) ≤ 2(x – 3)"),
+          Q("m11c5-1-8", 8, "5.1 Q8", "Solve the inequality for real x: 3(2 – x) ≥ 2(1 – x)"),
+          Q("m11c5-1-9", 9, "5.1 Q9", "Solve the inequality for real x: x + x/2 + x/3 < 11"),
+          Q("m11c5-1-10", 10, "5.1 Q10", "Solve the inequality for real x: x/3 > x/2 + 1"),
+          Q("m11c5-1-11", 11, "5.1 Q11", "Solve the inequality for real x: 3(x – 2)/5 ≤ 5(2 – x)/3"),
+          Q("m11c5-1-12", 12, "5.1 Q12", "Solve the inequality for real x: (1/2)(3x/5 + 4) ≥ (1/3)(x – 6)"),
+          Q("m11c5-1-13", 13, "5.1 Q13", "Solve the inequality for real x: 2(2x + 3) – 10 < 6(x – 2)"),
+          Q("m11c5-1-14", 14, "5.1 Q14", "Solve the inequality for real x: 37 – (3x + 5) ≥ 9x – 8(x – 3)"),
+          Q("m11c5-1-15", 15, "5.1 Q15", "Solve the inequality for real x: x/4 < (5x – 2)/3 – (7x – 3)/5"),
+          Q("m11c5-1-16", 16, "5.1 Q16", "Solve the inequality for real x: (2x – 1)/3 ≥ (3x – 2)/4 – (2 – x)/5"),
+          Q("m11c5-1-17", 17, "5.1 Q17", "Solve 3x – 2 < 2x + 1 and show the solution on a number line."),
+          Q("m11c5-1-18", 18, "5.1 Q18", "Solve 5x – 3 ≥ 3x – 5 and show the solution on a number line."),
+          Q("m11c5-1-19", 19, "5.1 Q19", "Solve 3(1 – x) < 2(x + 4) and show the solution on a number line."),
+          Q("m11c5-1-20", 20, "5.1 Q20", "Solve x/2 ≥ (5x – 2)/3 – (7x – 3)/5 and show the solution on a number line."),
+          Q("m11c5-1-21", 21, "5.1 Q21", "Ravi scored 70 and 75 marks in the first two unit tests. Find the least marks he should get in the third test to average at least 60."),
+          Q("m11c5-1-22", 22, "5.1 Q22", "For grade A, the average of five examinations (100 marks each) must be 90 or more. Sunita scored 87, 92, 94 and 95 in four. Find the least marks she needs in the fifth."),
+          Q("m11c5-1-23", 23, "5.1 Q23", "Find all pairs of consecutive odd positive integers, both smaller than 10, whose sum is more than 11."),
+          Q("m11c5-1-24", 24, "5.1 Q24", "Find all pairs of consecutive even positive integers, both larger than 5, whose sum is less than 23."),
+          Q("m11c5-1-25", 25, "5.1 Q25", "The longest side of a triangle is 3 times the shortest side and the third side is 2 cm shorter than the longest. If the perimeter is at least 61 cm, find the least length of the shortest side."),
+          Q("m11c5-1-26", 26, "5.1 Q26", "Three lengths are cut from a 91 cm board. The second is 3 cm longer than the shortest and the third is twice the shortest. If the third is at least 5 cm longer than the second, what can the shortest length be?")
+        ]),
+        sec("Miscellaneous Exercise", "linear inequalities class 11 maths miscellaneous exercise", [
+          Q("m11c5-m-1", 1, "M.1", "Solve: 2 ≤ 3x – 4 ≤ 5"),
+          Q("m11c5-m-2", 2, "M.2", "Solve: 6 ≤ –3(2x – 4) < 12"),
+          Q("m11c5-m-3", 3, "M.3", "Solve: –3 ≤ 4 – 7x/2 ≤ 18"),
+          Q("m11c5-m-4", 4, "M.4", "Solve: –15 < 3(x – 2)/5 ≤ 0"),
+          Q("m11c5-m-5", 5, "M.5", "Solve: –12 < 4 – 3x/(–5) ≤ 2"),
+          Q("m11c5-m-6", 6, "M.6", "Solve: 7 ≤ (3x + 11)/2 ≤ 11"),
+          Q("m11c5-m-7", 7, "M.7", "Solve 5x + 1 > –24 and 5x – 1 < 24 and show the solution on a number line."),
+          Q("m11c5-m-8", 8, "M.8", "Solve 2(x – 1) < x + 5 and 3(x + 2) > 2 – x and show the solution on a number line."),
+          Q("m11c5-m-9", 9, "M.9", "Solve 3x – 7 > 2(x – 6) and 6 – x > 11 – 2x and show the solution on a number line."),
+          Q("m11c5-m-10", 10, "M.10", "Solve 5(2x – 7) – 3(2x + 3) ≤ 0 and 2x + 19 ≤ 6x + 47 and show the solution on a number line."),
+          Q("m11c5-m-11", 11, "M.11", "A solution is to be kept between 68° F and 77° F. Find the range of temperature in degree Celsius, given F = (9/5)C + 32."),
+          Q("m11c5-m-12", 12, "M.12", "An 8% boric acid solution is diluted with a 2% solution so that the mixture is more than 4% but less than 6% boric acid. With 640 litres of the 8% solution, how many litres of the 2% solution must be added?"),
+          Q("m11c5-m-13", 13, "M.13", "How many litres of water must be added to 1125 litres of a 45% acid solution so that the mixture has more than 25% but less than 30% acid?"),
+          Q("m11c5-m-14", 14, "M.14", "IQ = (MA/CA) × 100, where MA is mental age and CA is chronological age. If 80 ≤ IQ ≤ 140 for a group of 12-year-old children, find the range of their mental age.")
+        ])
+      ]
+    },
+    {
+      no: 6, title: "Permutations and Combinations", kind: 'Chapter 6',
+      context: "Class 11 Mathematics (NCERT) Chapter 6, Permutations and Combinations. Fundamental principle of counting (multiplication). Factorial n!. Permutations nPr = n!/(n – r)! (order matters); with repetition n^r; with identical objects n!/(p1! p2! ...). Combinations nCr = n!/(r!(n – r)!) (order does not matter), nCr = nC(n–r).",
+      sections: [
+        sec("Exercise 6.1", "permutations and combinations class 11 maths exercise 6.1", [
+          Q("m11c6-1-1", 1, "6.1 Q1", "How many 3-digit numbers can be formed from the digits 1, 2, 3, 4 and 5 if (i) repetition is allowed, (ii) repetition is not allowed?", {"parts":["(i) Repetition allowed","(ii) Repetition not allowed"]}),
+          Q("m11c6-1-2", 2, "6.1 Q2", "How many 3-digit even numbers can be formed from the digits 1, 2, 3, 4, 5, 6 if digits can be repeated?"),
+          Q("m11c6-1-3", 3, "6.1 Q3", "How many 4-letter codes can be formed using the first 10 letters of the English alphabet if no letter is repeated?"),
+          Q("m11c6-1-4", 4, "6.1 Q4", "How many 5-digit telephone numbers can be made with the digits 0 to 9 if each number starts with 67 and no digit appears more than once?"),
+          Q("m11c6-1-5", 5, "6.1 Q5", "A coin is tossed 3 times and the outcomes are recorded. How many outcomes are possible?"),
+          Q("m11c6-1-6", 6, "6.1 Q6", "Given 5 flags of different colours, how many signals can be made if each signal uses 2 flags, one below the other?")
+        ]),
+        sec("Exercise 6.2", "permutations and combinations class 11 maths exercise 6.2", [
+          Q("m11c6-2-1", 1, "6.2 Q1", "Evaluate: (i) 8! (ii) 4! – 3!", {"parts":["(i) 8!","(ii) 4! – 3!"]}),
+          Q("m11c6-2-2", 2, "6.2 Q2", "Is 3! + 4! = 7!?"),
+          Q("m11c6-2-3", 3, "6.2 Q3", "Compute 8!/(6! × 2!)."),
+          Q("m11c6-2-4", 4, "6.2 Q4", "If 1/6! + 1/7! = x/8!, find x."),
+          Q("m11c6-2-5", 5, "6.2 Q5", "Evaluate n!/(n – r)! when (i) n = 6, r = 2 (ii) n = 9, r = 5.", {"parts":["(i) n = 6, r = 2","(ii) n = 9, r = 5"]})
+        ]),
+        sec("Exercise 6.3", "permutations and combinations class 11 maths exercise 6.3", [
+          Q("m11c6-3-1", 1, "6.3 Q1", "How many 3-digit numbers can be formed using the digits 1 to 9 if no digit is repeated?"),
+          Q("m11c6-3-2", 2, "6.3 Q2", "How many 4-digit numbers are there with no digit repeated?"),
+          Q("m11c6-3-3", 3, "6.3 Q3", "How many 3-digit even numbers can be made using the digits 1, 2, 3, 4, 6, 7 if no digit is repeated?"),
+          Q("m11c6-3-4", 4, "6.3 Q4", "Find the number of 4-digit numbers that can be formed using the digits 1, 2, 3, 4, 5 with no digit repeated. How many of these are even?", {"parts":["All 4-digit numbers","Even numbers"]}),
+          Q("m11c6-3-5", 5, "6.3 Q5", "From a committee of 8 persons, in how many ways can a chairman and a vice chairman be chosen if one person cannot hold both posts?"),
+          Q("m11c6-3-6", 6, "6.3 Q6", "Find n if ⁿ⁻¹P₃ : ⁿP₄ = 1 : 9."),
+          Q("m11c6-3-7", 7, "6.3 Q7", "Find r if (i) ⁵Pᵣ = 2 ⁶Pᵣ₋₁ (ii) ⁵Pᵣ = ⁶Pᵣ₋₁.", {"parts":["(i) ⁵Pᵣ = 2 ⁶Pᵣ₋₁","(ii) ⁵Pᵣ = ⁶Pᵣ₋₁"]}),
+          Q("m11c6-3-8", 8, "6.3 Q8", "How many words, with or without meaning, can be formed using all the letters of EQUATION exactly once?"),
+          Q("m11c6-3-9", 9, "6.3 Q9", "How many words can be made from the letters of MONDAY with no letter repeated, if (i) 4 letters are used at a time, (ii) all letters are used, (iii) all letters are used and the first letter is a vowel?", {"parts":["(i) 4 letters at a time","(ii) All letters","(iii) First letter a vowel"]}),
+          Q("m11c6-3-10", 10, "6.3 Q10", "In how many of the distinct permutations of the letters of MISSISSIPPI do the four I’s not come together?"),
+          Q("m11c6-3-11", 11, "6.3 Q11", "In how many ways can the letters of PERMUTATIONS be arranged if (i) words start with P and end with S, (ii) the vowels are all together, (iii) there are always 4 letters between P and S?", {"parts":["(i) Start with P, end with S","(ii) Vowels together","(iii) 4 letters between P and S"]})
+        ]),
+        sec("Exercise 6.4", "permutations and combinations class 11 maths exercise 6.4", [
+          Q("m11c6-4-1", 1, "6.4 Q1", "If ⁿC₈ = ⁿC₂, find ⁿC₂."),
+          Q("m11c6-4-2", 2, "6.4 Q2", "Find n if (i) ²ⁿC₃ : ⁿC₃ = 12 : 1 (ii) ²ⁿC₃ : ⁿC₃ = 11 : 1.", {"parts":["(i) Ratio 12 : 1","(ii) Ratio 11 : 1"]}),
+          Q("m11c6-4-3", 3, "6.4 Q3", "How many chords can be drawn through 21 points on a circle?"),
+          Q("m11c6-4-4", 4, "6.4 Q4", "In how many ways can a team of 3 boys and 3 girls be selected from 5 boys and 4 girls?"),
+          Q("m11c6-4-5", 5, "6.4 Q5", "Find the number of ways of selecting 9 balls from 6 red, 5 white and 5 blue balls if 3 balls of each colour are chosen."),
+          Q("m11c6-4-6", 6, "6.4 Q6", "Find the number of 5-card combinations from a deck of 52 cards with exactly one ace."),
+          Q("m11c6-4-7", 7, "6.4 Q7", "In how many ways can a cricket team of 11 be selected from 17 players, of whom only 5 can bowl, if the team must have exactly 4 bowlers?"),
+          Q("m11c6-4-8", 8, "6.4 Q8", "A bag has 5 black and 6 red balls. In how many ways can 2 black and 3 red balls be selected?"),
+          Q("m11c6-4-9", 9, "6.4 Q9", "In how many ways can a student choose 5 courses from 9 if 2 specific courses are compulsory?")
+        ]),
+        sec("Miscellaneous Exercise", "permutations and combinations class 11 maths miscellaneous exercise", [
+          Q("m11c6-m-1", 1, "M.1", "How many words of 2 vowels and 3 consonants each can be formed from the letters of DAUGHTER?"),
+          Q("m11c6-m-2", 2, "M.2", "How many words can be formed using all the letters of EQUATION if the vowels occur together and the consonants occur together?"),
+          Q("m11c6-m-3", 3, "M.3", "A committee of 7 is to be formed from 9 boys and 4 girls. In how many ways can it have (i) exactly 3 girls, (ii) at least 3 girls, (iii) at most 3 girls?", {"parts":["(i) Exactly 3 girls","(ii) At least 3 girls","(iii) At most 3 girls"]}),
+          Q("m11c6-m-4", 4, "M.4", "All the permutations of the letters of EXAMINATION are listed as in a dictionary. How many words come before the first word starting with E?"),
+          Q("m11c6-m-5", 5, "M.5", "How many 6-digit numbers divisible by 10 can be formed from 0, 1, 3, 5, 7, 9 with no digit repeated?"),
+          Q("m11c6-m-6", 6, "M.6", "The English alphabet has 5 vowels and 21 consonants. How many words with 2 different vowels and 2 different consonants can be formed?"),
+          Q("m11c6-m-7", 7, "M.7", "A question paper has 12 questions: 5 in Part I and 7 in Part II. A student must attempt 8, at least 3 from each part. In how many ways can the questions be selected?"),
+          Q("m11c6-m-8", 8, "M.8", "Find the number of 5-card combinations from a deck of 52 cards with exactly one king."),
+          Q("m11c6-m-9", 9, "M.9", "5 men and 4 women are to be seated in a row so that the women sit in the even places. How many arrangements are possible?"),
+          Q("m11c6-m-10", 10, "M.10", "From 25 students, 10 are chosen for an excursion. 3 students decide that either all of them join or none joins. In how many ways can the party be chosen?"),
+          Q("m11c6-m-11", 11, "M.11", "In how many ways can the letters of ASSASSINATION be arranged so that all the S’s are together?")
+        ])
+      ]
+    },
+    {
+      no: 7, title: "Binomial Theorem", kind: 'Chapter 7',
+      context: "Class 11 Mathematics (NCERT) Chapter 7, Binomial Theorem. For a positive integer n, (a + b)^n = nC0 a^n + nC1 a^(n-1) b + ... + nCn b^n, with n + 1 terms. The powers of a fall and the powers of b rise, and in each term they add to n. The coefficients form Pascal’s triangle.",
+      sections: [
+        sec("Exercise 7.1", "binomial theorem class 11 maths exercise 7.1", [
+          Q("m11c7-1-1", 1, "7.1 Q1", "Expand (1 – 2x)⁵."),
+          Q("m11c7-1-2", 2, "7.1 Q2", "Expand (2/x – x/2)⁵."),
+          Q("m11c7-1-3", 3, "7.1 Q3", "Expand (2x – 3)⁶."),
+          Q("m11c7-1-4", 4, "7.1 Q4", "Expand (x/3 + 1/x)⁵."),
+          Q("m11c7-1-5", 5, "7.1 Q5", "Expand (x + 1/x)⁶."),
+          Q("m11c7-1-6", 6, "7.1 Q6", "Using the binomial theorem, evaluate (96)³."),
+          Q("m11c7-1-7", 7, "7.1 Q7", "Using the binomial theorem, evaluate (102)⁵."),
+          Q("m11c7-1-8", 8, "7.1 Q8", "Using the binomial theorem, evaluate (101)⁴."),
+          Q("m11c7-1-9", 9, "7.1 Q9", "Using the binomial theorem, evaluate (99)⁵."),
+          Q("m11c7-1-10", 10, "7.1 Q10", "Using the binomial theorem, state which is larger: (1.1)¹⁰⁰⁰⁰ or 1000."),
+          Q("m11c7-1-11", 11, "7.1 Q11", "Find (a + b)⁴ – (a – b)⁴. Hence evaluate (√3 + √2)⁴ – (√3 – √2)⁴."),
+          Q("m11c7-1-12", 12, "7.1 Q12", "Find (x + 1)⁶ + (x – 1)⁶. Hence evaluate (√2 + 1)⁶ + (√2 – 1)⁶."),
+          Q("m11c7-1-13", 13, "7.1 Q13", "Show that 9ⁿ⁺¹ – 8n – 9 is divisible by 64 for every positive integer n."),
+          Q("m11c7-1-14", 14, "7.1 Q14", "Prove that the sum of 3ʳ ⁿCᵣ, taken for r = 0 to n, equals 4ⁿ.")
+        ]),
+        sec("Miscellaneous Exercise", "binomial theorem class 11 maths miscellaneous exercise", [
+          Q("m11c7-m-1", 1, "M.1", "If a and b are distinct integers, prove that a – b is a factor of aⁿ – bⁿ for every positive integer n."),
+          Q("m11c7-m-2", 2, "M.2", "Evaluate (√3 + √2)⁶ – (√3 – √2)⁶."),
+          Q("m11c7-m-3", 3, "M.3", "Find the value of (a² + √(a² – 1))⁴ + (a² – √(a² – 1))⁴."),
+          Q("m11c7-m-4", 4, "M.4", "Find an approximate value of (0.99)⁵ using the first three terms of its expansion."),
+          Q("m11c7-m-5", 5, "M.5", "Expand (1 + x/2 – 2/x)⁴, x ≠ 0, using the binomial theorem."),
+          Q("m11c7-m-6", 6, "M.6", "Expand (3x² – 2ax + 3a²)³ using the binomial theorem.")
+        ])
+      ]
+    },
+    {
+      no: 8, title: "Sequences and Series", kind: 'Chapter 8',
+      context: "Class 11 Mathematics (NCERT) Chapter 8, Sequences and Series. A sequence is a list of numbers in a definite order; a series is their sum. Geometric progression a, ar, ar^2, ...; nth term ar^(n-1); sum of n terms a(r^n - 1)/(r - 1) for r ≠ 1, and na for r = 1. Geometric mean √(ab); A.M. ≥ G.M. for positive numbers.",
+      sections: [
+        sec("Exercise 8.1", "sequences and series class 11 maths exercise 8.1", [
+          Q("m11c8-1-1", 1, "8.1 Q1", "Write the first five terms of the sequence whose nth term is aₙ = n(n + 2)."),
+          Q("m11c8-1-2", 2, "8.1 Q2", "Write the first five terms of the sequence whose nth term is aₙ = n/(n + 1)."),
+          Q("m11c8-1-3", 3, "8.1 Q3", "Write the first five terms of the sequence whose nth term is aₙ = 2ⁿ."),
+          Q("m11c8-1-4", 4, "8.1 Q4", "Write the first five terms of the sequence whose nth term is aₙ = (2n – 3)/6."),
+          Q("m11c8-1-5", 5, "8.1 Q5", "Write the first five terms of the sequence whose nth term is aₙ = (–1)ⁿ⁻¹ 5ⁿ⁺¹."),
+          Q("m11c8-1-6", 6, "8.1 Q6", "Write the first five terms of the sequence whose nth term is aₙ = n(n² + 5)/4."),
+          Q("m11c8-1-7", 7, "8.1 Q7", "Find a₁₇ and a₂₄ for aₙ = 4n – 3."),
+          Q("m11c8-1-8", 8, "8.1 Q8", "Find a₇ for aₙ = n²/2ⁿ."),
+          Q("m11c8-1-9", 9, "8.1 Q9", "Find a₉ for aₙ = (–1)ⁿ⁻¹ n³."),
+          Q("m11c8-1-10", 10, "8.1 Q10", "Find a₂₀ for aₙ = n(n – 2)/(n + 3)."),
+          Q("m11c8-1-11", 11, "8.1 Q11", "Write the first five terms of the sequence and the corresponding series: a₁ = 3, aₙ = 3aₙ₋₁ + 2 for n > 1."),
+          Q("m11c8-1-12", 12, "8.1 Q12", "Write the first five terms of the sequence and the corresponding series: a₁ = –1, aₙ = aₙ₋₁/n for n ≥ 2."),
+          Q("m11c8-1-13", 13, "8.1 Q13", "Write the first five terms of the sequence and the corresponding series: a₁ = a₂ = 2, aₙ = aₙ₋₁ – 1 for n > 2."),
+          Q("m11c8-1-14", 14, "8.1 Q14", "The Fibonacci sequence is given by a₁ = a₂ = 1 and aₙ = aₙ₋₁ + aₙ₋₂ for n > 2. Find aₙ₊₁/aₙ for n = 1, 2, 3, 4, 5.")
+        ]),
+        sec("Exercise 8.2", "sequences and series class 11 maths exercise 8.2", [
+          Q("m11c8-2-1", 1, "8.2 Q1", "Find the 20th and nth terms of the G.P. 5/2, 5/4, 5/8, …"),
+          Q("m11c8-2-2", 2, "8.2 Q2", "Find the 12th term of a G.P. whose 8th term is 192 and common ratio is 2."),
+          Q("m11c8-2-3", 3, "8.2 Q3", "The 5th, 8th and 11th terms of a G.P. are p, q and s. Show that q² = ps."),
+          Q("m11c8-2-4", 4, "8.2 Q4", "The 4th term of a G.P. is the square of its 2nd term and the first term is –3. Find the 7th term."),
+          Q("m11c8-2-5", 5, "8.2 Q5", "Which term of the G.P. is the given number? (a) 2, 2√2, 4, … is 128 (b) √3, 3, 3√3, … is 729 (c) 1/3, 1/9, 1/27, … is 1/19683.", {"parts":["(a) 2, 2√2, 4, … = 128","(b) √3, 3, 3√3, … = 729","(c) 1/3, 1/9, … = 1/19683"]}),
+          Q("m11c8-2-6", 6, "8.2 Q6", "For what values of x are the numbers –2/7, x, –7/2 in G.P.?"),
+          Q("m11c8-2-7", 7, "8.2 Q7", "Find the sum of 20 terms of the G.P. 0.15, 0.015, 0.0015, …"),
+          Q("m11c8-2-8", 8, "8.2 Q8", "Find the sum of n terms of the G.P. √7, √21, 3√7, …"),
+          Q("m11c8-2-9", 9, "8.2 Q9", "Find the sum of n terms of 1, –a, a², –a³, … (a ≠ –1)."),
+          Q("m11c8-2-10", 10, "8.2 Q10", "Find the sum of n terms of x³, x⁵, x⁷, … (x ≠ ±1)."),
+          Q("m11c8-2-11", 11, "8.2 Q11", "Evaluate the sum of (2 + 3ᵏ) for k = 1 to 11."),
+          Q("m11c8-2-12", 12, "8.2 Q12", "The sum of the first three terms of a G.P. is 39/10 and their product is 1. Find the common ratio and the terms."),
+          Q("m11c8-2-13", 13, "8.2 Q13", "How many terms of the G.P. 3, 3², 3³, … are needed to give the sum 120?"),
+          Q("m11c8-2-14", 14, "8.2 Q14", "The sum of the first three terms of a G.P. is 16 and the sum of the next three is 128. Find the first term, the common ratio and the sum of n terms."),
+          Q("m11c8-2-15", 15, "8.2 Q15", "For a G.P. with a = 729 and 7th term 64, find S₇."),
+          Q("m11c8-2-16", 16, "8.2 Q16", "Find a G.P. in which the sum of the first two terms is –4 and the fifth term is 4 times the third."),
+          Q("m11c8-2-17", 17, "8.2 Q17", "The 4th, 10th and 16th terms of a G.P. are x, y and z. Prove that x, y, z are in G.P."),
+          Q("m11c8-2-18", 18, "8.2 Q18", "Find the sum of n terms of the sequence 8, 88, 888, 8888, …"),
+          Q("m11c8-2-19", 19, "8.2 Q19", "Find the sum of the products of the corresponding terms of 2, 4, 8, 16, 32 and 128, 32, 8, 2, 1/2."),
+          Q("m11c8-2-20", 20, "8.2 Q20", "Show that the products of corresponding terms of a, ar, ar², …, arⁿ⁻¹ and A, AR, AR², …, ARⁿ⁻¹ form a G.P., and find its common ratio."),
+          Q("m11c8-2-21", 21, "8.2 Q21", "Find four numbers in G.P. in which the third is greater than the first by 9 and the second is greater than the fourth by 18."),
+          Q("m11c8-2-22", 22, "8.2 Q22", "If the pth, qth and rth terms of a G.P. are a, b and c, prove that a^(q – r) b^(r – p) c^(p – q) = 1."),
+          Q("m11c8-2-23", 23, "8.2 Q23", "The first and nth terms of a G.P. are a and b, and P is the product of n terms. Prove that P² = (ab)ⁿ."),
+          Q("m11c8-2-24", 24, "8.2 Q24", "Show that the ratio of the sum of the first n terms of a G.P. to the sum of the terms from the (n + 1)th to the (2n)th is 1/rⁿ."),
+          Q("m11c8-2-25", 25, "8.2 Q25", "If a, b, c, d are in G.P., show that (a² + b² + c²)(b² + c² + d²) = (ab + bc + cd)²."),
+          Q("m11c8-2-26", 26, "8.2 Q26", "Insert two numbers between 3 and 81 so that the sequence is a G.P."),
+          Q("m11c8-2-27", 27, "8.2 Q27", "Find n so that (aⁿ⁺¹ + bⁿ⁺¹)/(aⁿ + bⁿ) is the geometric mean of a and b (a ≠ b)."),
+          Q("m11c8-2-28", 28, "8.2 Q28", "The sum of two numbers is 6 times their geometric mean. Show that the numbers are in the ratio (3 + 2√2) : (3 – 2√2)."),
+          Q("m11c8-2-29", 29, "8.2 Q29", "If A and G are the A.M. and G.M. of two positive numbers, prove that the numbers are A ± √((A + G)(A – G))."),
+          Q("m11c8-2-30", 30, "8.2 Q30", "The number of bacteria in a culture doubles every hour. If there were 30 at first, how many are there at the end of the 2nd, 4th and nth hour?"),
+          Q("m11c8-2-31", 31, "8.2 Q31", "What will ₹500 amount to in 10 years at 10% interest compounded annually?"),
+          Q("m11c8-2-32", 32, "8.2 Q32", "The A.M. and G.M. of the roots of a quadratic equation are 8 and 5. Find the equation.")
+        ]),
+        sec("Miscellaneous Exercise", "sequences and series class 11 maths miscellaneous exercise", [
+          Q("m11c8-m-1", 1, "M.1", "f satisfies f(x + y) = f(x) f(y) for all natural x, y, f(1) = 3 and the sum of f(x) for x = 1 to n is 120. Find n."),
+          Q("m11c8-m-2", 2, "M.2", "The sum of some terms of a G.P. with first term 5 and ratio 2 is 315. Find the last term and the number of terms."),
+          Q("m11c8-m-3", 3, "M.3", "The first term of a G.P. is 1 and the sum of its third and fifth terms is 90. Find the common ratio."),
+          Q("m11c8-m-4", 4, "M.4", "The sum of three numbers in G.P. is 56. Subtracting 1, 7 and 21 from them in order gives an A.P. Find the numbers."),
+          Q("m11c8-m-5", 5, "M.5", "A G.P. has an even number of terms. The sum of all terms is 5 times the sum of the terms in odd places. Find the common ratio."),
+          Q("m11c8-m-6", 6, "M.6", "If (a + bx)/(a – bx) = (b + cx)/(b – cx) = (c + dx)/(c – dx), x ≠ 0, show that a, b, c, d are in G.P."),
+          Q("m11c8-m-7", 7, "M.7", "S is the sum, P the product and R the sum of reciprocals of n terms of a G.P. Prove that P²Rⁿ = Sⁿ."),
+          Q("m11c8-m-8", 8, "M.8", "If a, b, c, d are in G.P., prove that aⁿ + bⁿ, bⁿ + cⁿ, cⁿ + dⁿ are in G.P."),
+          Q("m11c8-m-9", 9, "M.9", "a, b are roots of x² – 3x + p = 0 and c, d are roots of x² – 12x + q = 0, where a, b, c, d are in G.P. Prove that (q + p) : (q – p) = 17 : 15."),
+          Q("m11c8-m-10", 10, "M.10", "The ratio of the A.M. and G.M. of two positive numbers a and b is m : n. Show that a : b = (m + √(m² – n²)) : (m – √(m² – n²))."),
+          Q("m11c8-m-11", 11, "M.11", "Find the sum of n terms: (i) 5 + 55 + 555 + … (ii) 0.6 + 0.66 + 0.666 + …", {"parts":["(i) 5 + 55 + 555 + …","(ii) 0.6 + 0.66 + 0.666 + …"]}),
+          Q("m11c8-m-12", 12, "M.12", "Find the 20th term of the series 2 × 4 + 4 × 6 + 6 × 8 + … + n terms."),
+          Q("m11c8-m-13", 13, "M.13", "A farmer buys a used tractor for ₹12000. He pays ₹6000 cash and the balance in yearly instalments of ₹500 plus 12% interest on the unpaid amount. What does the tractor cost him?"),
+          Q("m11c8-m-14", 14, "M.14", "Shamshad Ali buys a scooter for ₹22000. He pays ₹4000 cash and the balance in yearly instalments of ₹1000 plus 10% interest on the unpaid amount. What does the scooter cost him?"),
+          Q("m11c8-m-15", 15, "M.15", "A person writes to four friends, asking each to copy the letter and post it to four others, and so on. If one letter costs 50 paise to post, find the total postage when the 8th set of letters is posted."),
+          Q("m11c8-m-16", 16, "M.16", "A man deposits ₹10000 at 5% simple interest a year. Find the amount in the 15th year and the total amount after 20 years."),
+          Q("m11c8-m-17", 17, "M.17", "A machine costing ₹15625 loses 20% of its value each year. Find its value after 5 years."),
+          Q("m11c8-m-18", 18, "M.18", "150 workers were engaged to finish a job in a certain number of days. 4 dropped out on the second day, 4 more on the third day and so on. The work took 8 more days. In how many days was it completed?")
+        ])
+      ]
+    },
+    {
+      no: 9, title: "Straight Lines", kind: 'Chapter 9',
+      context: "Class 11 Mathematics (NCERT) Chapter 9, Straight Lines. Slope m = tan θ = (y2 – y1)/(x2 – x1); parallel lines m1 = m2, perpendicular m1 m2 = –1; angle between lines tan θ = |(m2 – m1)/(1 + m1 m2)|. Point-slope, two-point, slope-intercept and intercept forms; general form Ax + By + C = 0. Distance of a point from a line |Ax1 + By1 + C|/√(A² + B²); distance between parallel lines |C1 – C2|/√(A² + B²).",
+      sections: [
+        sec("Exercise 9.1", "straight lines class 11 maths exercise 9.1", [
+          Q("m11c9-1-1", 1, "9.1 Q1", "Draw a quadrilateral with vertices (–4, 5), (0, 7), (5, –5) and (–4, –2) and find its area."),
+          Q("m11c9-1-2", 2, "9.1 Q2", "The base of an equilateral triangle of side 2a lies along the y-axis with its mid-point at the origin. Find the vertices."),
+          Q("m11c9-1-3", 3, "9.1 Q3", "Find the distance between P(x₁, y₁) and Q(x₂, y₂) when (i) PQ is parallel to the y-axis, (ii) PQ is parallel to the x-axis.", {"parts":["(i) PQ parallel to the y-axis","(ii) PQ parallel to the x-axis"]}),
+          Q("m11c9-1-4", 4, "9.1 Q4", "Find the point on the x-axis which is equidistant from (7, 6) and (3, 4)."),
+          Q("m11c9-1-5", 5, "9.1 Q5", "Find the slope of the line through the origin and the mid-point of the segment joining P(0, –4) and B(8, 0)."),
+          Q("m11c9-1-6", 6, "9.1 Q6", "Without using the Pythagoras theorem, show that (4, 4), (3, 5) and (–1, –1) are vertices of a right-angled triangle."),
+          Q("m11c9-1-7", 7, "9.1 Q7", "Find the slope of the line which makes an angle of 30° with the positive direction of the y-axis, measured anticlockwise."),
+          Q("m11c9-1-8", 8, "9.1 Q8", "Without using the distance formula, show that (–2, –1), (4, 0), (3, 3) and (–3, 2) are vertices of a parallelogram."),
+          Q("m11c9-1-9", 9, "9.1 Q9", "Find the angle between the x-axis and the line joining (3, –1) and (4, –2)."),
+          Q("m11c9-1-10", 10, "9.1 Q10", "The slope of one line is double that of another. If the tangent of the angle between them is 1/3, find the slopes."),
+          Q("m11c9-1-11", 11, "9.1 Q11", "A line passes through (x₁, y₁) and (h, k). If its slope is m, show that k – y₁ = m(h – x₁).")
+        ]),
+        sec("Exercise 9.2", "straight lines class 11 maths exercise 9.2", [
+          Q("m11c9-2-1", 1, "9.2 Q1", "Write the equations of the x-axis and the y-axis."),
+          Q("m11c9-2-2", 2, "9.2 Q2", "Find the equation of the line through (–4, 3) with slope 1/2."),
+          Q("m11c9-2-3", 3, "9.2 Q3", "Find the equation of the line through (0, 0) with slope m."),
+          Q("m11c9-2-4", 4, "9.2 Q4", "Find the equation of the line through (2, 2√3) inclined at 75° to the x-axis."),
+          Q("m11c9-2-5", 5, "9.2 Q5", "Find the equation of the line which meets the x-axis 3 units to the left of the origin and has slope –2."),
+          Q("m11c9-2-6", 6, "9.2 Q6", "Find the equation of the line which meets the y-axis 2 units above the origin and makes 30° with the positive x-axis."),
+          Q("m11c9-2-7", 7, "9.2 Q7", "Find the equation of the line through (–1, 1) and (2, –4)."),
+          Q("m11c9-2-8", 8, "9.2 Q8", "The vertices of △PQR are P(2, 1), Q(–2, 3) and R(4, 5). Find the equation of the median through R."),
+          Q("m11c9-2-9", 9, "9.2 Q9", "Find the equation of the line through (–3, 5) perpendicular to the line through (2, 5) and (–3, 6)."),
+          Q("m11c9-2-10", 10, "9.2 Q10", "A line perpendicular to the segment joining (1, 0) and (2, 3) divides it in the ratio 1 : n. Find its equation."),
+          Q("m11c9-2-11", 11, "9.2 Q11", "Find the equation of the line through (2, 3) that cuts off equal intercepts on the axes."),
+          Q("m11c9-2-12", 12, "9.2 Q12", "Find the equation of the line through (2, 2) cutting off intercepts on the axes whose sum is 9."),
+          Q("m11c9-2-13", 13, "9.2 Q13", "Find the equation of the line through (0, 2) making an angle 2π/3 with the positive x-axis. Also find the parallel line that crosses the y-axis 2 units below the origin."),
+          Q("m11c9-2-14", 14, "9.2 Q14", "The perpendicular from the origin meets a line at (–2, 9). Find the equation of the line."),
+          Q("m11c9-2-15", 15, "9.2 Q15", "The length L (cm) of a copper rod is a linear function of its Celsius temperature C. L = 124.942 when C = 20 and L = 125.134 when C = 110. Express L in terms of C."),
+          Q("m11c9-2-16", 16, "9.2 Q16", "A milk store sells 980 litres a week at ₹14 a litre and 1220 litres at ₹16 a litre. With a linear relation, how many litres could it sell weekly at ₹17?"),
+          Q("m11c9-2-17", 17, "9.2 Q17", "P(a, b) is the mid-point of a line segment between the axes. Show that the equation of the line is x/a + y/b = 2."),
+          Q("m11c9-2-18", 18, "9.2 Q18", "R(h, k) divides a line segment between the axes in the ratio 1 : 2. Find the equation of the line."),
+          Q("m11c9-2-19", 19, "9.2 Q19", "Using the equation of a line, prove that (3, 0), (–2, –2) and (8, 2) are collinear.")
+        ]),
+        sec("Exercise 9.3", "straight lines class 11 maths exercise 9.3", [
+          Q("m11c9-3-1", 1, "9.3 Q1", "Reduce to slope-intercept form and find the slope and y-intercept: (i) x + 7y = 0 (ii) 6x + 3y – 5 = 0 (iii) y = 0.", {"parts":["(i) x + 7y = 0","(ii) 6x + 3y – 5 = 0","(iii) y = 0"]}),
+          Q("m11c9-3-2", 2, "9.3 Q2", "Reduce to intercept form and find the intercepts: (i) 3x + 2y – 12 = 0 (ii) 4x – 3y = 6 (iii) 3y + 2 = 0.", {"parts":["(i) 3x + 2y – 12 = 0","(ii) 4x – 3y = 6","(iii) 3y + 2 = 0"]}),
+          Q("m11c9-3-3", 3, "9.3 Q3", "Find the distance of (–1, 1) from the line 12(x + 6) = 5(y – 2)."),
+          Q("m11c9-3-4", 4, "9.3 Q4", "Find the points on the x-axis whose distance from x/3 + y/4 = 1 is 4 units."),
+          Q("m11c9-3-5", 5, "9.3 Q5", "Find the distance between the parallel lines: (i) 15x + 8y – 34 = 0 and 15x + 8y + 31 = 0 (ii) l(x + y) + p = 0 and l(x + y) – r = 0.", {"parts":["(i)","(ii)"]}),
+          Q("m11c9-3-6", 6, "9.3 Q6", "Find the equation of the line parallel to 3x – 4y + 2 = 0 through (–2, 3)."),
+          Q("m11c9-3-7", 7, "9.3 Q7", "Find the equation of the line perpendicular to x – 7y + 5 = 0 with x-intercept 3."),
+          Q("m11c9-3-8", 8, "9.3 Q8", "Find the angles between the lines √3x + y = 1 and x + √3y = 1."),
+          Q("m11c9-3-9", 9, "9.3 Q9", "The line through (h, 3) and (4, 1) meets 7x – 9y – 19 = 0 at right angles. Find h."),
+          Q("m11c9-3-10", 10, "9.3 Q10", "Prove that the line through (x₁, y₁) parallel to Ax + By + C = 0 is A(x – x₁) + B(y – y₁) = 0."),
+          Q("m11c9-3-11", 11, "9.3 Q11", "Two lines through (2, 3) meet at 60°. If one has slope 2, find the equation of the other."),
+          Q("m11c9-3-12", 12, "9.3 Q12", "Find the equation of the right bisector of the segment joining (3, 4) and (–1, 2)."),
+          Q("m11c9-3-13", 13, "9.3 Q13", "Find the foot of the perpendicular from (–1, 3) to the line 3x – 4y – 16 = 0."),
+          Q("m11c9-3-14", 14, "9.3 Q14", "The perpendicular from the origin to y = mx + c meets it at (–1, 2). Find m and c."),
+          Q("m11c9-3-15", 15, "9.3 Q15", "p and q are the lengths of the perpendiculars from the origin to x cos θ – y sin θ = k cos 2θ and x sec θ + y cosec θ = k. Prove that p² + 4q² = k²."),
+          Q("m11c9-3-16", 16, "9.3 Q16", "In △ABC with A(2, 3), B(4, –1), C(1, 2), find the equation and length of the altitude from A."),
+          Q("m11c9-3-17", 17, "9.3 Q17", "p is the length of the perpendicular from the origin to the line with intercepts a and b. Show that 1/p² = 1/a² + 1/b².")
+        ]),
+        sec("Miscellaneous Exercise", "straight lines class 11 maths miscellaneous exercise", [
+          Q("m11c9-m-1", 1, "M.1", "Find k for which (k – 3)x – (4 – k²)y + k² – 7k + 6 = 0 is (a) parallel to the x-axis, (b) parallel to the y-axis, (c) through the origin.", {"parts":["(a) Parallel to the x-axis","(b) Parallel to the y-axis","(c) Through the origin"]}),
+          Q("m11c9-m-2", 2, "M.2", "Find the equations of the lines whose intercepts on the axes have sum 1 and product –6."),
+          Q("m11c9-m-3", 3, "M.3", "Which points on the y-axis are 4 units from the line x/3 + y/4 = 1?"),
+          Q("m11c9-m-4", 4, "M.4", "Find the perpendicular distance from the origin to the line joining (cos θ, sin θ) and (cos φ, sin φ)."),
+          Q("m11c9-m-5", 5, "M.5", "Find the line parallel to the y-axis through the point of intersection of x – 7y + 5 = 0 and 3x + y = 0."),
+          Q("m11c9-m-6", 6, "M.6", "Find the line perpendicular to x/4 + y/6 = 1 through the point where it meets the y-axis."),
+          Q("m11c9-m-7", 7, "M.7", "Find the area of the triangle formed by y – x = 0, x + y = 0 and x – k = 0."),
+          Q("m11c9-m-8", 8, "M.8", "Find p so that 3x + y – 2 = 0, px + 2y – 3 = 0 and 2x – y – 3 = 0 meet at one point."),
+          Q("m11c9-m-9", 9, "M.9", "If y = m₁x + c₁, y = m₂x + c₂ and y = m₃x + c₃ are concurrent, show that m₁(c₂ – c₃) + m₂(c₃ – c₁) + m₃(c₁ – c₂) = 0."),
+          Q("m11c9-m-10", 10, "M.10", "Find the lines through (3, 2) making 45° with x – 2y = 3."),
+          Q("m11c9-m-11", 11, "M.11", "Find the line through the intersection of 4x + 7y – 3 = 0 and 2x – 3y + 1 = 0 that has equal intercepts on the axes."),
+          Q("m11c9-m-12", 12, "M.12", "Show that the line through the origin making an angle θ with y = mx + c is y/x = (m ± tan θ)/(1 ∓ m tan θ)."),
+          Q("m11c9-m-13", 13, "M.13", "In what ratio does x + y = 4 divide the line joining (–1, 1) and (5, 7)?"),
+          Q("m11c9-m-14", 14, "M.14", "Find the distance of the line 4x + 7y + 5 = 0 from (1, 2) measured along the line 2x – y = 0."),
+          Q("m11c9-m-15", 15, "M.15", "In which direction must a line be drawn through (–1, 2) so that it meets x + y = 4 at a distance of 3 units from this point?"),
+          Q("m11c9-m-16", 16, "M.16", "The hypotenuse of a right triangle has ends (1, 3) and (–4, 1). Find equations of the legs that are parallel to the axes."),
+          Q("m11c9-m-17", 17, "M.17", "Find the image of (3, 8) in the line x + 3y = 7, taken as a plane mirror."),
+          Q("m11c9-m-18", 18, "M.18", "If y = 3x + 1 and 2y = x + 3 are equally inclined to y = mx + 4, find m."),
+          Q("m11c9-m-19", 19, "M.19", "The sum of the perpendicular distances of P(x, y) from x + y – 5 = 0 and 3x – 2y + 7 = 0 is always 10. Show that P moves on a line."),
+          Q("m11c9-m-20", 20, "M.20", "Find the line equidistant from the parallel lines 9x + 6y – 7 = 0 and 3x + 2y + 6 = 0."),
+          Q("m11c9-m-21", 21, "M.21", "A ray through (1, 2) reflects on the x-axis at A and passes through (5, 3). Find A."),
+          Q("m11c9-m-22", 22, "M.22", "Prove that the product of the perpendiculars from (√(a² – b²), 0) and (–√(a² – b²), 0) to (x/a) cos θ + (y/b) sin θ = 1 is b²."),
+          Q("m11c9-m-23", 23, "M.23", "A person at the junction of 2x – 3y + 4 = 0 and 3x + 4y – 5 = 0 wants to reach the path 6x – 7y + 8 = 0 in the least time. Find the equation of the path to follow.")
+        ])
+      ]
+    },
+    {
+      no: 10, title: "Conic Sections", kind: 'Chapter 10',
+      context: "Class 11 Mathematics (NCERT) Chapter 10, Conic Sections. Circle (x – h)² + (y – k)² = r². Parabola y² = 4ax, x² = 4ay: focus, directrix, latus rectum 4a. Ellipse x²/a² + y²/b² = 1 with c² = a² – b², e = c/a < 1, latus rectum 2b²/a. Hyperbola x²/a² – y²/b² = 1 with c² = a² + b², e > 1, latus rectum 2b²/a.",
+      sections: [
+        sec("Exercise 10.1", "conic sections class 11 maths exercise 10.1", [
+          Q("m11c10-1-1", 1, "10.1 Q1", "Find the equation of the circle with centre (0, 2) and radius 2."),
+          Q("m11c10-1-2", 2, "10.1 Q2", "Find the equation of the circle with centre (–2, 3) and radius 4."),
+          Q("m11c10-1-3", 3, "10.1 Q3", "Find the equation of the circle with centre (1/2, 1/4) and radius 1/12."),
+          Q("m11c10-1-4", 4, "10.1 Q4", "Find the equation of the circle with centre (1, 1) and radius √2."),
+          Q("m11c10-1-5", 5, "10.1 Q5", "Find the equation of the circle with centre (–a, –b) and radius √(a² – b²)."),
+          Q("m11c10-1-6", 6, "10.1 Q6", "Find the centre and radius of the circle (x + 5)² + (y – 3)² = 36."),
+          Q("m11c10-1-7", 7, "10.1 Q7", "Find the centre and radius of the circle x² + y² – 4x – 8y – 45 = 0."),
+          Q("m11c10-1-8", 8, "10.1 Q8", "Find the centre and radius of the circle x² + y² – 8x + 10y – 12 = 0."),
+          Q("m11c10-1-9", 9, "10.1 Q9", "Find the centre and radius of the circle 2x² + 2y² – x = 0."),
+          Q("m11c10-1-10", 10, "10.1 Q10", "Find the circle through (4, 1) and (6, 5) with centre on 4x + y = 16."),
+          Q("m11c10-1-11", 11, "10.1 Q11", "Find the circle through (2, 3) and (–1, 1) with centre on x – 3y – 11 = 0."),
+          Q("m11c10-1-12", 12, "10.1 Q12", "Find the circles of radius 5 with centre on the x-axis and passing through (2, 3)."),
+          Q("m11c10-1-13", 13, "10.1 Q13", "Find the circle through (0, 0) making intercepts a and b on the coordinate axes."),
+          Q("m11c10-1-14", 14, "10.1 Q14", "Find the circle with centre (2, 2) passing through (4, 5)."),
+          Q("m11c10-1-15", 15, "10.1 Q15", "Does the point (–2.5, 3.5) lie inside, outside or on the circle x² + y² = 25?")
+        ]),
+        sec("Exercise 10.2", "conic sections class 11 maths exercise 10.2", [
+          Q("m11c10-2-1", 1, "10.2 Q1", "Find the focus, axis, directrix and length of the latus rectum of y² = 12x."),
+          Q("m11c10-2-2", 2, "10.2 Q2", "Find the focus, axis, directrix and length of the latus rectum of x² = 6y."),
+          Q("m11c10-2-3", 3, "10.2 Q3", "Find the focus, axis, directrix and length of the latus rectum of y² = –8x."),
+          Q("m11c10-2-4", 4, "10.2 Q4", "Find the focus, axis, directrix and length of the latus rectum of x² = –16y."),
+          Q("m11c10-2-5", 5, "10.2 Q5", "Find the focus, axis, directrix and length of the latus rectum of y² = 10x."),
+          Q("m11c10-2-6", 6, "10.2 Q6", "Find the focus, axis, directrix and length of the latus rectum of x² = –9y."),
+          Q("m11c10-2-7", 7, "10.2 Q7", "Find the equation of the parabola with focus (6, 0) and directrix x = –6."),
+          Q("m11c10-2-8", 8, "10.2 Q8", "Find the equation of the parabola with focus (0, –3) and directrix y = 3."),
+          Q("m11c10-2-9", 9, "10.2 Q9", "Find the equation of the parabola with vertex (0, 0) and focus (3, 0)."),
+          Q("m11c10-2-10", 10, "10.2 Q10", "Find the equation of the parabola with vertex (0, 0) and focus (–2, 0)."),
+          Q("m11c10-2-11", 11, "10.2 Q11", "Find the equation of the parabola with vertex (0, 0), passing through (2, 3), axis along the x-axis."),
+          Q("m11c10-2-12", 12, "10.2 Q12", "Find the equation of the parabola with vertex (0, 0), passing through (5, 2), symmetric about the y-axis.")
+        ]),
+        sec("Exercise 10.3", "conic sections class 11 maths exercise 10.3", [
+          Q("m11c10-3-1", 1, "10.3 Q1", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse x²/36 + y²/16 = 1."),
+          Q("m11c10-3-2", 2, "10.3 Q2", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse x²/4 + y²/25 = 1."),
+          Q("m11c10-3-3", 3, "10.3 Q3", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse x²/16 + y²/9 = 1."),
+          Q("m11c10-3-4", 4, "10.3 Q4", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse x²/25 + y²/100 = 1."),
+          Q("m11c10-3-5", 5, "10.3 Q5", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse x²/49 + y²/36 = 1."),
+          Q("m11c10-3-6", 6, "10.3 Q6", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse x²/100 + y²/400 = 1."),
+          Q("m11c10-3-7", 7, "10.3 Q7", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse 36x² + 4y² = 144."),
+          Q("m11c10-3-8", 8, "10.3 Q8", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse 16x² + y² = 16."),
+          Q("m11c10-3-9", 9, "10.3 Q9", "Find the foci, vertices, lengths of the axes, eccentricity and latus rectum of the ellipse 4x² + 9y² = 36."),
+          Q("m11c10-3-10", 10, "10.3 Q10", "Find the equation of the ellipse with vertices (±5, 0) and foci (±4, 0)."),
+          Q("m11c10-3-11", 11, "10.3 Q11", "Find the equation of the ellipse with vertices (0, ±13) and foci (0, ±5)."),
+          Q("m11c10-3-12", 12, "10.3 Q12", "Find the equation of the ellipse with vertices (±6, 0) and foci (±4, 0)."),
+          Q("m11c10-3-13", 13, "10.3 Q13", "Find the equation of the ellipse with ends of the major axis (±3, 0) and ends of the minor axis (0, ±2)."),
+          Q("m11c10-3-14", 14, "10.3 Q14", "Find the equation of the ellipse with ends of the major axis (0, ±√5) and ends of the minor axis (±1, 0)."),
+          Q("m11c10-3-15", 15, "10.3 Q15", "Find the equation of the ellipse with major axis of length 26 and foci (±5, 0)."),
+          Q("m11c10-3-16", 16, "10.3 Q16", "Find the equation of the ellipse with minor axis of length 16 and foci (0, ±6)."),
+          Q("m11c10-3-17", 17, "10.3 Q17", "Find the equation of the ellipse with foci (±3, 0) and a = 4."),
+          Q("m11c10-3-18", 18, "10.3 Q18", "Find the equation of the ellipse with b = 3, c = 4, centre at the origin and foci on the x-axis."),
+          Q("m11c10-3-19", 19, "10.3 Q19", "Find the equation of the ellipse with centre (0, 0), major axis on the y-axis, passing through (3, 2) and (1, 6)."),
+          Q("m11c10-3-20", 20, "10.3 Q20", "Find the equation of the ellipse with major axis on the x-axis, passing through (4, 3) and (6, 2).")
+        ]),
+        sec("Exercise 10.4", "conic sections class 11 maths exercise 10.4", [
+          Q("m11c10-4-1", 1, "10.4 Q1", "Find the foci, vertices, eccentricity and latus rectum of the hyperbola x²/16 – y²/9 = 1."),
+          Q("m11c10-4-2", 2, "10.4 Q2", "Find the foci, vertices, eccentricity and latus rectum of the hyperbola y²/9 – x²/27 = 1."),
+          Q("m11c10-4-3", 3, "10.4 Q3", "Find the foci, vertices, eccentricity and latus rectum of the hyperbola 9y² – 4x² = 36."),
+          Q("m11c10-4-4", 4, "10.4 Q4", "Find the foci, vertices, eccentricity and latus rectum of the hyperbola 16x² – 9y² = 576."),
+          Q("m11c10-4-5", 5, "10.4 Q5", "Find the foci, vertices, eccentricity and latus rectum of the hyperbola 5y² – 9x² = 36."),
+          Q("m11c10-4-6", 6, "10.4 Q6", "Find the foci, vertices, eccentricity and latus rectum of the hyperbola 49y² – 16x² = 784."),
+          Q("m11c10-4-7", 7, "10.4 Q7", "Find the equation of the hyperbola with vertices (±2, 0) and foci (±3, 0)."),
+          Q("m11c10-4-8", 8, "10.4 Q8", "Find the equation of the hyperbola with vertices (0, ±5) and foci (0, ±8)."),
+          Q("m11c10-4-9", 9, "10.4 Q9", "Find the equation of the hyperbola with vertices (0, ±3) and foci (0, ±5)."),
+          Q("m11c10-4-10", 10, "10.4 Q10", "Find the equation of the hyperbola with foci (±5, 0) and transverse axis of length 8."),
+          Q("m11c10-4-11", 11, "10.4 Q11", "Find the equation of the hyperbola with foci (0, ±13) and conjugate axis of length 24."),
+          Q("m11c10-4-12", 12, "10.4 Q12", "Find the equation of the hyperbola with foci (±3√5, 0) and latus rectum of length 8."),
+          Q("m11c10-4-13", 13, "10.4 Q13", "Find the equation of the hyperbola with foci (±4, 0) and latus rectum of length 12."),
+          Q("m11c10-4-14", 14, "10.4 Q14", "Find the equation of the hyperbola with vertices (±7, 0) and e = 4/3."),
+          Q("m11c10-4-15", 15, "10.4 Q15", "Find the equation of the hyperbola with foci (0, ±√10), passing through (2, 3).")
+        ]),
+        sec("Miscellaneous Exercise", "conic sections class 11 maths miscellaneous exercise", [
+          Q("m11c10-m-1", 1, "M.1", "A parabolic reflector is 20 cm in diameter and 5 cm deep. Find the focus."),
+          Q("m11c10-m-2", 2, "M.2", "A parabolic arch with a vertical axis is 10 m high and 5 m wide at the base. How wide is it 2 m below its vertex?"),
+          Q("m11c10-m-3", 3, "M.3", "The cable of a suspension bridge is a parabola. The horizontal roadway is 100 m long, the longest supporting wire is 30 m and the shortest 6 m. Find the wire 18 m from the middle."),
+          Q("m11c10-m-4", 4, "M.4", "A semi-elliptical arch is 8 m wide and 2 m high at the centre. Find its height 1.5 m from one end."),
+          Q("m11c10-m-5", 5, "M.5", "A rod 12 cm long moves with its ends on the coordinate axes. Find the locus of the point P on it 3 cm from the end on the x-axis."),
+          Q("m11c10-m-6", 6, "M.6", "Find the area of the triangle formed by joining the vertex of x² = 12y to the ends of its latus rectum."),
+          Q("m11c10-m-7", 7, "M.7", "A man running a racecourse notes that the sum of his distances from two flag posts is always 10 m and the posts are 8 m apart. Find the equation of the path he traces."),
+          Q("m11c10-m-8", 8, "M.8", "An equilateral triangle is inscribed in y² = 4ax with one vertex at the vertex of the parabola. Find the side of the triangle.")
+        ])
+      ]
+    },
+    {
+      no: 11, title: "Introduction to Three Dimensional Geometry", kind: 'Chapter 11',
+      context: "Class 11 Mathematics (NCERT) Chapter 11, Introduction to Three Dimensional Geometry. Three axes, three coordinate planes, eight octants. Distance PQ = √[(x₂ – x₁)² + (y₂ – y₁)² + (z₂ – z₁)²].",
+      sections: [
+        sec("Exercise 11.1", "three dimensional geometry class 11 maths exercise 11.1", [
+          Q("m11c11-1-1", 1, "11.1 Q1", "A point lies on the x-axis. What are its y-coordinate and z-coordinate?"),
+          Q("m11c11-1-2", 2, "11.1 Q2", "A point lies in the XZ-plane. What can you say about its y-coordinate?"),
+          Q("m11c11-1-3", 3, "11.1 Q3", "Name the octants in which these points lie: (1, 2, 3), (4, –2, 3), (4, –2, –5), (4, 2, –5), (–4, 2, –5), (–4, 2, 5), (–3, –1, 6), (–2, –4, –7)."),
+          Q("m11c11-1-4", 4, "11.1 Q4", "Fill in the blanks: (i) The x-axis and y-axis together determine a plane called ____. (ii) Coordinates of points in the XY-plane are of the form ____. (iii) The coordinate planes divide space into ____ octants.")
+        ]),
+        sec("Exercise 11.2", "three dimensional geometry class 11 maths exercise 11.2", [
+          Q("m11c11-2-1", 1, "11.2 Q1", "Find the distance between the pairs of points: (i) (2, 3, 5) and (4, 3, 1) (ii) (–3, 7, 2) and (2, 4, –1) (iii) (–1, 3, –4) and (1, –3, 4) (iv) (2, –1, 3) and (–2, 1, 3).", {"parts":["(i)","(ii)","(iii)","(iv)"]}),
+          Q("m11c11-2-2", 2, "11.2 Q2", "Show that the points (–2, 3, 5), (1, 2, 3) and (7, 0, –1) are collinear."),
+          Q("m11c11-2-3", 3, "11.2 Q3", "Verify: (i) (0, 7, –10), (1, 6, –6) and (4, 9, –6) are the vertices of an isosceles triangle. (ii) (0, 7, 10), (–1, 6, 6) and (–4, 9, 6) are the vertices of a right angled triangle. (iii) (–1, 2, 1), (1, –2, 5), (4, –7, 8) and (2, –3, 4) are the vertices of a parallelogram.", {"parts":["(i)","(ii)","(iii)"]}),
+          Q("m11c11-2-4", 4, "11.2 Q4", "Find the equation of the set of points equidistant from (1, 2, 3) and (3, 2, –1)."),
+          Q("m11c11-2-5", 5, "11.2 Q5", "Find the equation of the set of points P, the sum of whose distances from A(4, 0, 0) and B(–4, 0, 0) is equal to 10.")
+        ]),
+        sec("Miscellaneous Exercise", "three dimensional geometry class 11 maths miscellaneous exercise", [
+          Q("m11c11-m-1", 1, "M.1", "Three vertices of a parallelogram ABCD are A(3, –1, 2), B(1, 2, –4) and C(–1, 1, 2). Find the fourth vertex."),
+          Q("m11c11-m-2", 2, "M.2", "Find the lengths of the medians of the triangle with vertices A(0, 0, 6), B(0, 4, 0) and C(6, 0, 0)."),
+          Q("m11c11-m-3", 3, "M.3", "The origin is the centroid of triangle PQR with P(2a, 2, 6), Q(–4, 3b, –10) and R(8, 14, 2c). Find a, b and c."),
+          Q("m11c11-m-4", 4, "M.4", "If A and B are the points (3, 4, 5) and (–1, 3, –7), find the equation of the set of points P such that PA² + PB² = k², where k is a constant.")
+        ])
+      ]
     }
   ]
 };

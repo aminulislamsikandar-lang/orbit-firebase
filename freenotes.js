@@ -1480,6 +1480,146 @@ const NOTES = [
       "Even after death her hands will carry the mark of her hardships.",
       "Her tigers will continue to prance, showing that art outlives the artist."
     ]
+  },
+  {
+    "id": "class-11-maths-linear-inequalities",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 5,
+    "title": "Linear Inequalities",
+    "summary": "This chapter is about statements that compare two expressions with <, >, ≤ or ≥. It explains how to solve linear inequalities in one variable, show the solutions on a number line and use them in word problems.",
+    "points": [
+      "An inequality with < or > is strict; one with ≤ or ≥ is slack.",
+      "Adding or subtracting the same number on both sides keeps the sign.",
+      "Multiplying or dividing both sides by a positive number keeps the sign.",
+      "Multiplying or dividing by a negative number reverses the sign.",
+      "The solution depends on the set allowed for x: natural numbers, integers or real numbers.",
+      "On a number line, an open circle leaves the end point out and a filled circle includes it.",
+      "For a system of inequalities, take only the values that satisfy all of them.",
+      "In word problems, phrases like \"at least\" mean ≥ and \"at most\" mean ≤."
+    ]
+  },
+  {
+    "id": "class-11-maths-permutations-and-combinations",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 6,
+    "title": "Permutations and Combinations",
+    "summary": "This chapter is about counting arrangements and selections without listing them one by one. It covers the multiplication principle, factorials, permutations where order matters and combinations where it does not.",
+    "points": [
+      "If one job can be done in m ways and then another in n ways, both can be done in m × n ways.",
+      "n! is the product of the natural numbers from 1 to n, and 0! = 1.",
+      "ⁿPᵣ = n!/(n – r)! counts arrangements of r things out of n different things.",
+      "If repetition is allowed, the number of arrangements is nʳ.",
+      "For identical objects, divide n! by the factorial of each repeated count.",
+      "ⁿCᵣ = n!/(r!(n – r)!) counts selections where order does not matter.",
+      "ⁿCᵣ = ⁿCₙ₋ᵣ.",
+      "Objects that must stay together can be treated as one block."
+    ]
+  },
+  {
+    "id": "class-11-maths-binomial-theorem",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 7,
+    "title": "Binomial Theorem",
+    "summary": "This chapter gives a direct way to expand a power of a sum of two terms, such as (a + b)ⁿ, when n is a positive integer. It uses binomial coefficients, which also appear in Pascal’s triangle.",
+    "points": [
+      "(a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + … + ⁿCₙbⁿ.",
+      "The expansion of (a + b)ⁿ has n + 1 terms.",
+      "From term to term the power of a falls by 1 and the power of b rises by 1; their sum is always n.",
+      "In Pascal’s triangle each inner number is the sum of the two numbers above it.",
+      "In (a – b)ⁿ the signs of the terms alternate.",
+      "(1 + x)ⁿ = ⁿC₀ + ⁿC₁x + ⁿC₂x² + … + ⁿCₙxⁿ.",
+      "Putting x = 1 shows that the coefficients add up to 2ⁿ.",
+      "Large powers such as 99⁵ are easier after writing the base as 100 – 1."
+    ]
+  },
+  {
+    "id": "class-11-maths-sequences-and-series",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 8,
+    "title": "Sequences and Series",
+    "summary": "This chapter studies lists of numbers that follow a rule, and the sums of their terms. It concentrates on geometric progressions, the geometric mean and its relation with the arithmetic mean.",
+    "points": [
+      "A sequence is a list of numbers in a definite order; adding its terms gives a series.",
+      "A sequence may be given by a formula for the nth term or by a rule that uses earlier terms.",
+      "In a geometric progression each term is the previous one multiplied by the common ratio r.",
+      "The nth term of a G.P. with first term a is aₙ = arⁿ⁻¹.",
+      "For r ≠ 1, Sₙ = a(rⁿ – 1)/(r – 1); for r = 1, Sₙ = na.",
+      "The geometric mean of two positive numbers a and b is √(ab).",
+      "For positive numbers, A.M. ≥ G.M., with equality only when the numbers are equal.",
+      "Three terms in G.P. can be taken as a/r, a, ar, which makes their product a³."
+    ]
+  },
+  {
+    "id": "class-11-maths-straight-lines",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 9,
+    "title": "Straight Lines",
+    "summary": "This chapter describes straight lines with algebra. It covers slope, the angle between two lines, the common forms of the equation of a line and the distance of a point from a line.",
+    "points": [
+      "If a line makes an angle θ with the positive x-axis, its slope is m = tan θ (θ ≠ 90°).",
+      "The slope through (x₁, y₁) and (x₂, y₂) is (y₂ – y₁)/(x₂ – x₁), when x₁ ≠ x₂.",
+      "Parallel lines have equal slopes; perpendicular lines with slopes m₁ and m₂ satisfy m₁m₂ = –1.",
+      "For the acute angle between two lines, tan θ = |(m₂ – m₁)/(1 + m₁m₂)|.",
+      "Point-slope form: y – y₁ = m(x – x₁). Slope-intercept form: y = mx + c.",
+      "Intercept form: x/a + y/b = 1, where a and b are the intercepts.",
+      "The distance of (x₁, y₁) from Ax + By + C = 0 is |Ax₁ + By₁ + C|/√(A² + B²).",
+      "The distance between Ax + By + C₁ = 0 and Ax + By + C₂ = 0 is |C₁ – C₂|/√(A² + B²)."
+    ]
+  },
+  {
+    "id": "class-11-maths-conic-sections",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 10,
+    "title": "Conic Sections",
+    "summary": "This chapter studies the circle, parabola, ellipse and hyperbola, the curves obtained by cutting a double cone with a plane. Each is described by a distance property and a standard equation.",
+    "points": [
+      "A circle with centre (h, k) and radius r has the equation (x – h)² + (y – k)² = r².",
+      "A parabola is the set of points equally distant from a fixed point (focus) and a fixed line (directrix).",
+      "For y² = 4ax the focus is (a, 0), the directrix is x = –a and the latus rectum is 4a.",
+      "For an ellipse, the sum of the distances from the two foci is constant.",
+      "For x²/a² + y²/b² = 1 with a > b, c² = a² – b² and e = c/a < 1.",
+      "For a hyperbola, the difference of the distances from the two foci is constant.",
+      "For x²/a² – y²/b² = 1, c² = a² + b² and e = c/a > 1.",
+      "The latus rectum of the standard ellipse and hyperbola has length 2b²/a."
+    ]
+  },
+  {
+    "id": "class-11-maths-introduction-to-three-dimensional-geometry",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 11,
+    "title": "Introduction to Three Dimensional Geometry",
+    "summary": "This chapter extends coordinate geometry from the plane to space. It introduces three coordinate axes, coordinate planes and octants, and gives the formula for the distance between two points.",
+    "points": [
+      "Three mutually perpendicular lines through one point O are the x, y and z axes.",
+      "The XY, YZ and ZX planes divide space into eight octants.",
+      "A point is written as (x, y, z): its signed distances from the YZ, ZX and XY planes.",
+      "On the x-axis a point is (x, 0, 0); in the XY-plane it is (x, y, 0).",
+      "The signs of x, y and z tell the octant of a point.",
+      "Distance PQ = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²].",
+      "Distance of (x, y, z) from the origin is √(x² + y² + z²).",
+      "Three points are collinear if one of the three distances equals the sum of the other two."
+    ]
   }
 ];
 
