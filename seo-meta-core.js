@@ -86,7 +86,7 @@ function asCourseMeta(c, nChapters, answered, total) {
   const title = pick([name + mk + word + as, name + mk + word, name + mk]);
   const board = c.class === 9 || c.class === 10 ? ' (SEBA/ASSEB)' : (c.class === 6 || c.class === 7 ? ' (SCERT)' : '');
   const head = name + (mk ? ' Assamese medium' : '') + board + ': ' + nChapters + (nChapters === 1 ? ' chapter, ' : ' chapters, ') + total + ' textbook questions' +
-    (answered > 0 ? ', ' + answered + ' with solutions' : ', listed chapter-wise') + '.';
+    (answered >= total && total > 0 ? ', all with step-by-step solutions' : answered > 0 ? ', ' + answered + ' with solutions' : ', listed chapter-wise') + '.';
   const local = asCls && asSub ? ' ' + asCls + ' শ্ৰেণীৰ ' + asSub + 'ৰ প্ৰশ্ন।' : '';
   const desc = [head + local + ' Free on Jonaki AI.', head + local, head + ' Free on Jonaki AI.'].find(d => d.length <= MAX_DESC) || head;
   // Students also type "class x science assamese medium", so this page names both spellings.

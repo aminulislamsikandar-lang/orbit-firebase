@@ -47,6 +47,7 @@ for (const n of NOTES) {
 <!--chapter-link-->
 <p class="mut">${as ? 'এই অধ্যায়ৰ AI উত্তৰ, ব্লেকব\'ৰ্ড ভিডিঅ\' আৰু অনুশীলন Jonaki AI এপত পোৱা যাব (বিনামূলীয়া Google লগইন)।' : 'AI answers, whiteboard videos and practice for this chapter are inside the Jonaki AI app (free Google login).'}</p>
 <a class="btn" href="/">${as ? 'Jonaki AI খোলক' : 'Open Jonaki AI'}</a><a class="btn" href="/notes/">${as ? 'আটাইবোৰ বিনামূলীয়া নোট' : 'All free notes'}</a><a class="btn" href="${share}">${as ? 'WhatsApp ত শ্বেয়াৰ কৰক' : 'Share on WhatsApp'}</a><a class="btn" href="/notes/${n.id}${as ? '' : '-as'}.html">${as ? 'English' : 'অসমীয়া'}</a>
+<p class="mut"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </main></body></html>`);
   }
 }
@@ -62,5 +63,6 @@ fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <p class="mut">No login needed. English and Assamese medium. For AI answers and videos, open the Jonaki AI app.</p>
 <ul>${NOTES.map(n => `<li>Class ${n.cls} ${x(n.subject)}: Chapter ${n.no} ${x(n.title)} — <a href="/notes/${n.id}.html">English</a> · <a href="/notes/${n.id}-as.html" lang="as">অসমীয়া (${x(n.as.title.split(' (')[0])})</a></li>`).join('\n')}</ul>
 <a class="btn" href="/">Open Jonaki AI</a>
+<p class="mut"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </main></body></html>`);
 console.log('public/questions.json, public/videos.json, public/publicvideos.json, public/free-notes.json, public/notes/*.html (English + Assamese) written');

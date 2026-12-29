@@ -19,7 +19,7 @@ t('on: unit needs a numeric slot id', A.adSlot({ ...on, slot: '' }, 10, true) ==
 t('on: ad is labelled "Advertisement"', /aria-label="Advertisement"/.test(A.adSlot(on, 10, true)) && />Advertisement</.test(A.adSlot(on, 10, true)));
 t('ads.txt line is the AdSense format', A.adsTxt(on) === 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n');
 t('on: privacy page says there are no ads in the app, Kid mode or Class 8 and below', /no ads inside the Jonaki app/.test(A.privacyAds(on)) && /Class 8 and below/.test(A.privacyAds(on)));
-t('build-seo adds ads only to indexable (rich) chapter pages', (seo.match(/if \(rich\) b \+= AD\.adSlot/g) || []).length === 2);
+t('build-seo adds ads only to chapter pages with original content', (seo.match(/if \(original\) b \+= AD\.adSlot/g) || []).length === 2);
 t('the app and service worker never load AdSense', !/googlesyndication|adsbygoogle/.test(idx) && !/googlesyndication|adsbygoogle/.test(sw));
 t('generated ads.txt is git-ignored', /^public\/ads\.txt$/m.test(ign));
 t('on: adult exam-practice pages get the unit at any class; off without a slot', /adsbygoogle/.test(A.adSlotAdult(on, true)) && A.adSlotAdult(on, false).indexOf('<script async') < 0 && A.adSlotAdult(cfg0, true) === '');

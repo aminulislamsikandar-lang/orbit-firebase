@@ -96,10 +96,12 @@ for (const c of Q.courses) {
     if (ex && ex.summary) b += '<h2>Chapter summary</h2><p>' + esc(ex.summary) + '</p>';
     if (ex && ex.keyPoints && ex.keyPoints.length) b += '<h2>Key points</h2><ul>' + ex.keyPoints.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>';
     if (ex && ex.as && ex.as.summary) b += '<div lang="as"><h2>অসমীয়াত সাৰাংশ আৰু মূল কথা</h2><p>' + esc(ex.as.summary) + '</p><ul>' + ex.as.points.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></div>';
-    if (rich) b += AD.adSlot(ADS, c.class, true);   // ads only on Class 9+ and only on indexable (non-thin) pages; empty until ads-config.js has a publisher id
+    // AdSense "low value content": a bare list of textbook questions is not enough, ads need our own solutions, summary or MCQs on the page
+    const original = answered > 0 || mcqN > 0 || !!(ex && ex.summary);
+    if (original) b += AD.adSlot(ADS, c.class, true);   // ads also only on Class 9+; empty until ads-config.js has a publisher id and slot
     for (const s of ch.sections) b += '<h2' + (hasAs(s.title) ? ' lang="as"' : '') + '>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, !sols[q.id] && ex && ex.answers && ex.answers[q.id], sols[q.id])).join('') + '</ol>';
     if (mcqN) b += QZC.renderQuiz(mcq);
-    if (rich) b += AD.adSlot(ADS, c.class, false);
+    if (original) b += AD.adSlot(ADS, c.class, false);
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
     b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + nm(prev) + '</a>' : '') + (prev && next ? ' | ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + nm(next) + '</a> →' : '') + '</p>';
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';

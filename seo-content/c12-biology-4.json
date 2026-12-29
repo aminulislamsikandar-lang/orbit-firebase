@@ -1,0 +1,13 @@
+{
+ "summary": "Genetics studies how characters pass from parents to offspring and why offspring differ. This chapter covers Mendel's laws, exceptions to simple dominance, the chromosomal theory, linkage, sex determination, mutation, pedigree analysis and common genetic disorders.",
+ "keyPoints": [
+  "Mendel studied 7 pairs of contrasting traits in the garden pea.",
+  "Law of dominance: in a pair of unlike factors, one (dominant) expresses itself. Law of segregation: the two alleles separate during gamete formation.",
+  "Monohybrid F2 ratio: phenotype 3 : 1, genotype 1 : 2 : 1. Dihybrid F2 phenotype ratio: 9 : 3 : 3 : 1.",
+  "Incomplete dominance gives an intermediate F1 (pink snapdragon). In co-dominance both alleles show (blood group AB).",
+  "Sutton and Boveri proposed the chromosomal theory; Morgan proved it with Drosophila and described linkage and recombination.",
+  "Humans have XY type sex determination; birds have ZW type; honey bees are haplodiploid.",
+  "A point mutation changes one base pair, as in sickle-cell anaemia (GAG to GUG).",
+  "Down's syndrome is trisomy of chromosome 21, Klinefelter's syndrome is XXY and Turner's syndrome is XO."
+ ]
+}

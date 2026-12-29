@@ -5,6 +5,11 @@
 // short form for long id lists: solnIds('s10c1','a1 a2') -> ['s10c1-a1','s10c1-a2']
 function solnIds(c, keys) { return keys.split(' ').map(function (k) { return c + '-' + k; }); }
 window.SOLN_INDEX = {
+ "ch12b2": solnIds("ch12b2","1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21"),
+ "ch12b3": solnIds("ch12b3","1 2 3 4 5 6 7 8 9 10 11 12"),
+ "ch12b4": solnIds("ch12b4","1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"),
+ "mt9c5": solnIds("mt9c5","a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 b1 b2"),
+ "mt9c8": solnIds("mt9c8","a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10"),
  "am10en1": ["am10en1-e1_1-1", "am10en1-e1_1-2", "am10en1-e1_1-3", "am10en1-e1_1-6", "am10en1-e1_1-7", "am10en1-e1_1-8", "am10en1-e1_1-9", "am10en1-e1_1-10", "am10en1-e1_1-11", "am10en1-e1_2-1", "am10en1-e1_2-2", "am10en1-e1_2-5", "am10en1-e1_2-7", "am10en1-e1_2-8", "am10en1-e1_2-9", "am10en1-e1_2-11", "am10en1-e1_2-14", "am10en1-e1_3-1", "am10en1-e1_3-2", "am10en1-e1_3-3", "am10en1-e1_3-4", "am10en1-e1_3-5", "am10en1-e1_3-6", "am10en1-e1_3-9", "am10en1-e1_3-10", "am10en1-e1_3-11", "am10en1-e1_3-12", "am10en1-e1_3-14", "am10en1-e1_3-15", "am10en1-e1_4-2", "am10en1-e1_4-3", "am10en1-e1_4-4", "am10en1-e1_4-5", "am10en1-e1_4-9", "am10en1-e1_4-11", "am10en1-e1_4-12"],
  "am10en2": ["am10en2-e2_1-1", "am10en2-e2_1-3", "am10en2-e2_1-4", "am10en2-e2_1-5", "am10en2-e2_1-6", "am10en2-e2_1-7", "am10en2-e2_1-8", "am10en2-e2_1-10", "am10en2-e2_2-1", "am10en2-e2_2-3", "am10en2-e2_2-5", "am10en2-e2_2-7", "am10en2-e2_2-9", "am10en2-e2_2-10", "am10en2-e2_2-12", "am10en2-e2_3-2", "am10en2-e2_3-3", "am10en2-e2_4-1", "am10en2-e2_4-2", "am10en2-e2_4-3", "am10en2-e2_4-7", "am10en2-e2_5-1", "am10en2-e2_5-2", "am10en2-e2_5-4", "am10en2-e2_5-5", "am10en2-e2_5-7", "am10en2-e2_5-10", "am10en2-e2_5-11"],
  "am10en3": ["am10en3-e3_3-7", "am10en3-e3_3-8", "am10en3-e3_3-10", "am10en3-e3_4-2", "am10en3-e3_4-3", "am10en3-e3_4-8", "am10en3-e3_4-11", "am10en3-e3_5-1", "am10en3-e3_5-2", "am10en3-e3_5-3", "am10en3-e3_5-4", "am10en3-e3_5-5", "am10en3-e3_5-6", "am10en3-e3_5-7", "am10en3-e3_5-9", "am10en3-e3_5-10"],
