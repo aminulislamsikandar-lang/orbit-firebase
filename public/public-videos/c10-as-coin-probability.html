@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – মুদ্ৰা উৰুৱাই সম্ভাৱ্যতা</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="মুদ্ৰা উৰুৱাই সম্ভাৱ্যতাৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',GOLD='#e8b84a';
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const RES=[],HC=[0];{const r=mb(56);for(let k=0;k<100;k++){const h=r()<.5;RES.push(h);HC.push(HC[k]+(h?1:0))}}
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function coin(x,y,r,face,sy,al){g.save();g.globalAlpha=al;g.translate(x,y);g.scale(1,Math.max(.04,sy));g.shadowColor=GOLD;g.shadowBlur=18;g.fillStyle=GOLD;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.shadowBlur=0;g.strokeStyle='#a97c1c';g.lineWidth=4;g.beginPath();g.arc(0,0,r-5,0,7);g.stroke();g.restore();if(sy>.3)tx(face,x,y+r*.28,r*.9,'#6b4a0b','center',al*cl((sy-.3)/.4))}
+const GX0=640,GW=290,GY0=470,GH=230;
+const caps=[[0,"মুদ্ৰা উৰুৱালে হেড পোৱাৰ সম্ভাৱ্যতা কিমান? আজি সঁচাকৈয়ে মুদ্ৰা উৰুৱাই চাম!"],[4.4,"প্ৰশ্ন: এটা মুদ্ৰা উৰুৱালে হেড (H) পোৱাৰ সম্ভাৱ্যতা কিমান? তত্ত্ব আৰু পৰীক্ষাৰে মিলাই চোৱা।"],[5.5,"মুদ্ৰাত দুটা মাত্ৰ ফলাফল: হেড (H) আৰু টেইল (T)। দুয়োটাৰে পোৱাৰ সুযোগ সমান।"],[9,"গতিকে তত্ত্ব অনুসৰি P(H) = অনুকূল ফলাফল ÷ মুঠ ফলাফল = 1/2।"],[12.5,"এতিয়া মুদ্ৰাটো 100 বাৰ উৰুৱাওঁ আৰু প্ৰতিবাৰ ফলাফল গণোঁ।"],[16,"শুৰুত হেডৰ অনুপাত বহুত বেলেগ বেলেগ হয়, কেতিয়াবা 1, কেতিয়াবা 0.67।"],[24,"উৰুৱা সংখ্যা বাঢ়ি যাওঁতে অনুপাতটো লাহে লাহে 0.5 ৰ ওচৰ চাপি আহিছে!"],[32,"100 বাৰ উৰুৱা হ’ল। হেড আৰু টেইলৰ স্তম্ভ প্ৰায় সমান।"],[36,"পৰীক্ষাৰ সম্ভাৱ্যতা = হেড পোৱা বাৰ ÷ মুঠ বাৰ উৰুৱা।"],[39,"আমাৰ পৰীক্ষাত 50 ÷ 100 = 0.5 পালোঁ, যি তত্ত্বীয় 1/2 ৰ সৈতে একে!"],[41.5,"বাহ! P(H) = 1/2।"],[45.2,"মনত ৰাখিবা: পৰীক্ষা যিমান বেছি বাৰ কৰা যায়, পৰীক্ষাৰ সম্ভাৱ্যতা তত্ত্বীয় সম্ভাৱ্যতাৰ ওচৰ চাপে!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),sy=Math.abs(Math.cos(t*5));coin(440,350,60,'H',sy,a);coin(560,350,60,'T',Math.abs(Math.cos(t*5+1.4)),a);
+ tx('সম্ভাৱ্যতা',W/2,120,48,'#fff','center',a);tx('মুদ্ৰা উৰুৱাই পৰীক্ষা',W/2,168,34,BL,'center',a);tx('দশম শ্ৰেণী  •  সম্ভাৱ্যতা',W/2,204,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('এটা মুদ্ৰা উৰুৱালে',30,72,22,'#fff','left',qa);tx('P(হেড) = ?',30,114,30,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+const n=Math.floor(100*ss(p(t,12.5,36))),fr=100*ss(p(t,12.5,36))-n,nn=Math.min(n,100),hc=HC[nn],tc=nn-hc;
+// coin area
+const ca=eo(p(t,5.4,6.4));
+if(t<12.5){const th=t>=9?0:0;coin(480,150,52,'H',1,ca*(t<8?1:1));coin(580,150,52,'T',1,ca);tx('হেড',480,226,20,GOLD,'center',ca);tx('টেইল',580,226,20,GOLD,'center',ca);
+ const boxA=eo(p(t,7,8));g.globalAlpha=boxA;g.strokeStyle=BL;g.lineWidth=3;g.strokeRect(430,260,200,70);g.fillStyle='rgba(88,196,221,.15)';g.fillRect(430,260,100,70);g.globalAlpha=1;tx('H',480,308,34,'#fff','center',boxA);tx('T',580,308,34,'#fff','center',boxA);tx('মুঠ 2 টা সমান ফলাফল',530,356,22,'#fff','center',boxA);tx('অনুকূল: 1 টা (H)',530,392,20,GR,'center',eo(p(t,8.4,9.2)));
+ tx('P(H) = 1/2',530,448,40,YE,'center',eo(p(t,9.6,10.6)))}
+// experiment
+if(t>=12.5){const ea=eo(p(t,12.5,13.5)),done=nn>=100;
+ const face=nn===0?'?':(RES[nn-1]?'H':'T'),sy=done?1:Math.abs(Math.cos(fr*Math.PI));coin(500,130,46,face,sy,ea);
+ // bars
+ const bh=2.4;g.globalAlpha=ea;ln(410,GY0,610,GY0,'#fff',2);g.globalAlpha=1;
+ g.fillStyle=BL;g.globalAlpha=.9*ea;g.fillRect(440,GY0-hc*bh,50,hc*bh);g.fillStyle=OR;g.fillRect(540,GY0-tc*bh,50,tc*bh);g.globalAlpha=1;
+ tx(hc,465,GY0-hc*bh-8,22,BL,'center',ea);tx(tc,565,GY0-tc*bh-8,22,OR,'center',ea);tx('H',465,GY0+24,22,BL,'center',ea);tx('T',565,GY0+24,22,OR,'center',ea);
+ // graph
+ const X=k=>GX0+k*GW/100,Y=f=>GY0-f*GH;
+ g.globalAlpha=ea;ln(GX0,GY0,GX0+GW+6,GY0,'#fff',2);ln(GX0,GY0,GX0,GY0-GH-10,'#fff',2);for(let f=0;f<=1;f+=.25)tx(f.toFixed(2).replace(/0+$/,'').replace(/\.$/,''),GX0-6,Y(f)+5,13,GY,'right',1);for(let k=0;k<=100;k+=25)tx(k,X(k),GY0+18,13,GY,'center',1);g.globalAlpha=1;
+ ln(GX0,Y(.5),GX0+GW,Y(.5),YE,2,ea,[7,6]);tx('1/2',GX0+GW+8,Y(.5)+5,16,YE,'left',ea);tx('H ৰ অনুপাত',GX0+GW/2,Y(1)-18,17,'#fff','center',ea);tx('উৰুৱা সংখ্যা n',GX0+GW/2,GY0+40,16,GY,'center',ea);
+ if(nn>=1){g.save();g.shadowColor=GR;g.shadowBlur=8;g.strokeStyle=GR;g.lineWidth=2.5;g.beginPath();for(let k=1;k<=nn;k++){const f=HC[k]/k;k===1?g.moveTo(X(k),Y(f)):g.lineTo(X(k),Y(f))}g.stroke();g.restore();g.fillStyle=YE;g.beginPath();g.arc(X(nn),Y(HC[nn]/nn),5,0,7);g.fill()}}
+// panels
+panel(t,5,11.9,a=>{tx('মুদ্ৰা',30,215,26,'#fff','left',a);tx('ফলাফল: H আৰু T',30,262,22,BL,'left',a*eo(p(t,6.4,7)));tx('সমান সুযোগ',30,306,22,GR,'left',a*eo(p(t,8,8.6)));tx('P(H) = 1/2',30,362,34,YE,'left',a*eo(p(t,9.6,10.2)))});
+panel(t,12.5,35.9,a=>{tx('n = '+nn,30,222,34,'#fff','left',a);tx('H = '+hc+'   T = '+tc,30,272,26,BL,'left',a);tx('H/n = '+(nn?(hc/nn).toFixed(2):'—'),30,330,34,GR,'left',a);tx('তত্ত্ব: 0.50',30,382,22,YE,'left',a)});
+panel(t,36,44.9,a=>{tx('পৰীক্ষাৰ সম্ভাৱ্যতা',30,215,22,'#fff','left',a);tx('= H ÷ n',30,262,26,BL,'left',a*eo(p(t,36.4,37)));tx('= '+HC[100]+' ÷ 100',30,312,26,GR,'left',a*eo(p(t,39,39.6)));tx('= '+(HC[100]/100).toFixed(2),30,366,36,YE,'left',a*eo(p(t,40,40.6)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,60);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-170,-28,340,56,14);g.fill();g.stroke();tx('P(হেড) = 1/2',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(GX0+GW/2+Math.cos(ang)*sp*pr*1.6,GY0-GH/2+Math.sin(ang)*sp*pr*1.5,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('বেছি পৰীক্ষা',30,222,28,BL,'left',a);tx('→ তত্ত্বৰ ওচৰ',30,270,28,YE,'left',a*eo(p(t,46,46.8)));tx('P(H) = 1/2',30,326,34,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

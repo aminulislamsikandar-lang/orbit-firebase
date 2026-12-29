@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – গোলক গলাই চোঙা (3D)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="গোলক গলাই চোঙা বনোৱাৰ 3D এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3';
+const N=36,SX=650,SY=300,SPX=-6,CYX=5;
+let S=24,TH=.45,cT=Math.cos(TH),sT=Math.sin(TH),TX=-.5,TZ=2.5,PH=0;
+const KF=[[0,.6,.45,24,-.5,2.5],[5,.9,.5,26,-.5,2.5],[10,2.0,.4,28,-6,3],[13,2.8,.4,28,5,3],[16.5,3.2,.35,24,-.5,3],[24,4.2,.35,26,0,3],[29.5,5.6,.2,28,5,3],[31,6.2832,.1,32,5,3],[37,6.2832,.1,32,5,3],[40,7.5,.45,28,5,3],[45,8.6,.5,22,-.5,3],[51,9.6,.5,22,-.5,3]];
+function setCam(t){let i=0;while(i<KF.length-2&&t>=KF[i+1][0])i++;const a=KF[i],b=KF[i+1],u=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))),w=u*u*(3-2*u),m=j=>a[j]+(b[j]-a[j])*w;PH=m(1);TH=m(2);S=m(3);TX=m(4);TZ=m(5);cT=Math.cos(TH);sT=Math.sin(TH)}
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function P(x,y,z){const c=Math.cos(PH),s=Math.sin(PH),dx=x-TX,xr=dx*c-y*s,yr=dx*s+y*c;return[SX+xr*S,SY-((z-TZ)*cT+yr*sT)*S,yr]}
+function fillPoly(pts,col,b,al){b=Math.max(.2,Math.min(1.1,b));const s='rgba('+Math.min(255,Math.round(col[0]*b))+','+Math.min(255,Math.round(col[1]*b))+','+Math.min(255,Math.round(col[2]*b))+','+al+')';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=s;g.fill();g.strokeStyle=s;g.lineWidth=.7;g.stroke()}
+function mesh(cx,rad,z0,z1,nb,col,col2,al,Q){if(z1-z0<.02||al<=.01)return;const c=Math.cos(PH),s=Math.sin(PH);
+ for(let j=0;j<nb;j++){const za=z0+(z1-z0)*j/nb,zb=z0+(z1-z0)*(j+1)/nb,ra=rad(za),rb=rad(zb),dr=(rb-ra)/(zb-za),L=Math.hypot(1,dr);
+  for(let i=0;i<N;i++){const a0=i/N*6.2832,a1=(i+1)/N*6.2832,am=(a0+a1)/2,nx=Math.cos(am)/L,ny=Math.sin(am)/L,nz=-dr/L,nxr=nx*c-ny*s,nyr=nx*s+ny*c,vis=-nyr*cT+nz*sT;
+   if(al>=.85&&vis<=-.05)continue;
+   const v=[P(cx+ra*Math.cos(a0),ra*Math.sin(a0),za),P(cx+ra*Math.cos(a1),ra*Math.sin(a1),za),P(cx+rb*Math.cos(a1),rb*Math.sin(a1),zb),P(cx+rb*Math.cos(a0),rb*Math.sin(a0),zb)];
+   Q.push({v,d:(v[0][2]+v[1][2]+v[2][2]+v[3][2])/4,b:.6-.3*nyr+.2*nxr,c:(i%2?col2:col),al})}}}
+function discQ(cx,r,z,col,b,al,Q){if(r<.02)return;const pts=[];for(let i=0;i<N;i++){const an=i/N*6.2832;pts.push(P(cx+r*Math.cos(an),r*Math.sin(an),z))}Q.push({disc:1,v:pts,d:P(cx,0,z)[2]+.001,c:col,b,al})}
+function ell(cx,r,z,col,w,a,dash){g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();for(let i=0;i<=N;i++){const an=i/N*6.2832,q=P(cx+r*Math.cos(an),r*Math.sin(an),z);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();g.setLineDash([]);g.globalAlpha=1}
+const lerp3=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];
+const STEEL=[150,172,198],STEEL2=[110,132,160],HOT=[255,150,60],HOT2=[235,110,40],GLS=[220,235,255];
+const caps=[[0,"এটা গোলক গলাই চোঙা বনালে আয়তন বাঢ়ে নে কমে? আজি 3D ত চাম!"],[4.4,"প্ৰশ্ন: 3 cm ব্যাসাৰ্ধৰ এটা ধাতুৰ গোলক গলাই 3 cm ব্যাসাৰ্ধৰ এটা চোঙা বনোৱা হ’ল। চোঙাৰ উচ্চতা কিমান?"],[5.5,"এইয়া ধাতুৰ গোলক, ব্যাসাৰ্ধ 3 cm। কাষত একে ব্যাসাৰ্ধৰ খালী চোঙা।"],[11,"গোলকৰ আয়তন উলিয়াওঁ: V = 4/3 π r³।"],[13.5,"= 4/3 × π × 27 = 36π।"],[15.5,"গলালে ধাতুৰ আয়তন সলনি নহয়, কেৱল আকৃতি সলনি হয়।"],[17,"এতিয়া গোলকটো গলাই চোঙালৈ ঢালোঁ।"],[20,"গোলক সৰু হৈ আহিছে আৰু চোঙাত ধাতুৰ স্তৰ উঠি আছে।"],[26,"প্ৰায় সম্পূৰ্ণ ঢলা হ’ল…"],[28.5,"গোলকৰ সকলো ধাতু চোঙালৈ গ’ল! চোঙাৰ স্তৰ ঠিক 4 cm।"],[30,"ক্যামেৰা কাষলৈ আনিলোঁ। গোলকৰ আয়তন = চোঙাৰ আয়তন।"],[31,"36π = π × 3² × h = 9π h।"],[33,"গতিকে h = 36π ÷ 9π = 4 cm।"],[37,"পৰীক্ষা: চোঙাৰ আয়তন = π × 3² × 4 = 36π ✓"],[41.5,"বাহ! চোঙাৰ উচ্চতা 4 cm।"],[45.2,"মনত ৰাখিবা: গলাই আকৃতি সলনি কৰিলে আয়তন একে থাকে, গতিকে V₁ = V₂!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);setCam(t);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.8));g.save();g.globalAlpha=a;const gr=g.createRadialGradient(400,340,8,420,360,60*k+1);gr.addColorStop(0,'#e8f2ff');gr.addColorStop(1,'#587090');g.fillStyle=gr;g.beginPath();g.arc(420,360,55*k,0,7);g.fill();g.fillStyle=OR;g.fillRect(540,420-80*k,80,80*k);g.restore();
+ tx('আয়তন সংৰক্ষণ',W/2,120,46,'#fff','center',a);tx('গোলক গলাই চোঙা, 3D ত',W/2,166,32,BL,'center',a);tx('দশম শ্ৰেণী  •  পৃষ্ঠতলৰ কালি আৰু আয়তন',W/2,202,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,34,15,GY,'left',qa);tx('গোলক r = 3 cm',30,66,22,GR,'left',qa);tx('গলাই চোঙা (r = 3 cm)',30,96,20,BL,'left',qa);tx('উচ্চতা h = ?',30,130,26,YE,'left',qa);ln(30,146,340,146,'#2a3440',1,qa);
+const m=ss(p(t,18,28.2)),heat=ss(p(t,17,19)),cool=ss(p(t,29,33)),rs=3*Math.pow(Math.max(1e-6,1-m),1/3),hw=4*m;
+const Q=[],cy=eo(p(t,8,10));
+const sph=eo(p(t,5.2,7.4));
+if(m<.999){const r=rs*Math.max(.01,sph);const sc=lerp3(STEEL,HOT,heat),sc2=lerp3(STEEL2,HOT2,heat);mesh(SPX,z=>Math.sqrt(Math.max(0,r*r-(z-r)*(z-r))),0,2*r,18,sc,sc2,1,Q)}
+// cylinder
+if(cy>0){const wc=lerp3(HOT,STEEL,cool),wc2=lerp3(HOT2,STEEL2,cool);if(hw>.02){mesh(CYX,()=>2.95,0,hw,8,wc,wc2,.9,Q);discQ(CYX,2.95,hw,wc,1.05,.95,Q)}
+ mesh(CYX,()=>3,0,6,2,GLS,GLS,.12*cy,Q)}
+Q.sort((a,b)=>b.d-a.d);Q.forEach(q=>{if(q.disc)fillPoly(q.v,q.c,q.b,q.al);else fillPoly(q.v,q.c,q.b,q.al)});
+// cylinder outlines
+if(cy>0){const B0=P(CYX,0,0);ell(CYX,3,0,'#fff',2,cy);ell(CYX,3,6*cy,'#fff',2,cy);ln(B0[0]-3*S,B0[1],B0[0]-3*S,B0[1]-6*cT*S*cy,'#fff',2,cy);ln(B0[0]+3*S,B0[1],B0[0]+3*S,B0[1]-6*cT*S*cy,'#fff',2,cy);tx('চোঙা',B0[0],B0[1]+3*sT*S+30,20,'#fff','center',cy)}
+if(t>=5.6){const B1=P(SPX,0,0);tx('গোলক',B1[0],B1[1]+3*sT*S+30,20,'#fff','center',eo(p(t,5.6,6.6))*(m<.9?1:1-p(t,26,28)))}
+// markers
+const ma=eo(p(t,7.6,8.6))*(1-p(t,10.2,11)),Sc=P(SPX,0,3);if(ma>0){ln(Sc[0],Sc[1],Sc[0]+3*S,Sc[1],GR,3,ma);tx('3 cm',Sc[0]+1.5*S,Sc[1]-10,20,GR,'center',ma)}
+// pour stream
+if(t>=18.2&&t<28.6){const A=P(SPX+rs*.8,0,rs*1.6),Bp=P(CYX-1.2,0,6.4),mx=(A[0]+Bp[0])/2,my=Math.min(A[1],Bp[1])-70,fa=eo(p(t,18.2,19))*(1-p(t,27.8,28.6));
+ for(let i=0;i<9;i++){const u=((t*.9+i/9)%1),x=(1-u)*(1-u)*A[0]+2*(1-u)*u*mx+u*u*Bp[0],y=(1-u)*(1-u)*A[1]+2*(1-u)*u*my+u*u*Bp[1];g.fillStyle='rgba(255,160,70,'+(.9*fa)+')';g.beginPath();g.arc(x,y,5,0,7);g.fill()}}
+// level marker
+if(t>=28.5){const la=eo(p(t,28.5,30)),B0=P(CYX,0,0),yy=B0[1]-4*cT*S;ell(CYX,3,4,YE,2.5,la,[8,6]);ln(B0[0]+3*S+10,B0[1],B0[0]+3*S+10,yy,YE,3,la);ln(B0[0]+3*S+4,yy,B0[0]+3*S+16,yy,YE,3,la);tx('h = 4 cm',B0[0]+3*S+22,(B0[1]+yy)/2+7,22,YE,'left',la*eo(p(t,29.4,30.4)))}
+// panels
+panel(t,5,10.9,a=>{tx('ধাতুৰ গোলক',30,215,26,'#fff','left',a);tx('r = 3 cm',30,265,28,GR,'left',a*eo(p(t,7.6,8.2)));tx('খালী চোঙা, r = 3 cm',30,312,21,BL,'left',a*eo(p(t,9,9.6)))});
+panel(t,11,16.9,a=>{tx('গোলকৰ আয়তন',30,212,22,'#fff','left',a*eo(p(t,11.2,11.8)));tx('V = 4/3 π r³',30,258,24,BL,'left',a*eo(p(t,11.6,12.2)));tx('= 4/3 π × 27',30,304,22,BL,'left',a*eo(p(t,13.5,14.1)));tx('= 36π',30,360,40,YE,'left',a*eo(p(t,14.8,15.4)))});
+panel(t,17,29.9,a=>{tx('গলাই ঢালোঁ',30,215,26,OR,'left',a);tx('গলা: '+Math.round(m*100)+'%',30,270,28,GR,'left',a);tx('h = '+hw.toFixed(1)+' cm',30,330,36,YE,'left',a)});
+panel(t,30,36.9,a=>{tx('গোলক = চোঙা (আয়তন)',30,210,19,GY,'left',a);tx('36π = π × 3² × h',30,262,22,BL,'left',a*eo(p(t,31,31.6)));tx('36π = 9π h',30,306,24,BL,'left',a*eo(p(t,32,32.6)));tx('h = 4 cm',30,368,42,YE,'left',a*eo(p(t,33.2,33.8)))});
+panel(t,37,44.9,a=>{tx('পৰীক্ষা',30,215,26,'#fff','left',a);tx('π × 3² × 4',30,266,24,BL,'left',a*eo(p(t,37.4,38)));tx('= 36π ✓',30,320,36,YE,'left',a*eo(p(t,38.6,39.2)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,62);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-190,-30,380,60,14);g.fill();g.stroke();tx('চোঙাৰ উচ্চতা = 4 cm',0,10,26,YE,'center');g.restore();
+ const B=P(CYX,0,2),pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(B[0]+Math.cos(ang)*sp*pr*1.8,B[1]+Math.sin(ang)*sp*pr*1.5,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('আকৃতি সলনি',30,222,28,BL,'left',a);tx('আয়তন একে',30,274,30,YE,'left',a*eo(p(t,46,46.8)));tx('V₁ = V₂',30,326,36,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

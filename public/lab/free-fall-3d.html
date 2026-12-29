@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Free Fall 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Free Fall 3D', 'মুক্ত অধোগমন 3D'),
+    k: { a: N('Stone and feather in air', 'বায়ুত শিল আৰু পাখি'), v: N('Stone and feather in a vacuum', 'শূন্যত শিল আৰু পাখি'), b: N('Heavy and light ball', 'গধুৰ আৰু পাতল বল') },
+    nm: { a: [N('stone', 'শিল'), N('feather', 'পাখি')], v: [N('stone', 'শিল'), N('feather', 'পাখি')], b: [N('heavy ball (5 kg)', 'গধুৰ বল (৫ kg)'), N('light ball (1 kg)', 'পাতল বল (১ kg)')] },
+    cap: {
+      a: N('In air the feather drifts down slowly because air resistance is large compared with its tiny weight. The stone falls almost freely.', 'বায়ুত পাখিডাল লাহে লাহে পৰে কাৰণ ইয়াৰ সৰু ওজনৰ তুলনাত বায়ুৰ বাধা বেছি। শিলে প্ৰায় মুক্তভাৱে পৰে।'),
+      v: N('With no air, there is no air resistance. The stone and the feather fall together and hit the ground at the same time.', 'বায়ু নথকাত বায়ুৰ বাধা নাই। শিল আৰু পাখি একেলগে পৰে আৰু একে সময়তে মাটিত লাগে।'),
+      b: N('The heavy and the light ball reach the ground together: the acceleration due to gravity does not depend on the mass.', 'গধুৰ আৰু পাতল বল একেলগে মাটিত পায়: মহাকৰ্ষণজনিত ত্বৰণ ভৰৰ ওপৰত নিৰ্ভৰ নকৰে।')
+    },
+    h1: N('Free fall', 'মুক্ত অধোগমন'), h2: N('Equations (g = 9.8 m/s²)', 'সমীকৰণ (g = ৯.৮ m/s²)'),
+    b1: N('When an object falls towards the Earth under gravity alone, it is in free fall. All objects have the same acceleration g, whatever their mass.', 'কেৱল মহাকৰ্ষণৰ প্ৰভাৱত বস্তু পৃথিৱীৰ ফালে পৰিলে ইয়াক মুক্ত অধোগমন বোলে। ভৰ যিয়েই নহওক, সকলো বস্তুৰ ত্বৰণ g একে।'),
+    t_: N('time', 'সময়'), leg: N('Tower height 20 m. In the vacuum case the feather falls exactly like the stone.', 'টাৱাৰৰ উচ্চতা ২০ m। শূন্য অৱস্থাত পাখি ঠিক শিলৰ দৰেই পৰে।')
+  };
+  const g = 9.8, H = 20, TMAX = Math.sqrt(2 * H / g);
+  let k = 'a';
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1));
+  const T = K.three($('cv'), { vw: 6.4, vh: 5.2, frame(now) { T.G.rotation.y = K.low ? 0 : .2 * Math.sin(now / 3000); } });
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(5, .15, 1.6), mt(0x65a30d)); ground.position.y = -2.35; T.G.add(ground);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(.06, 4.6, .06), mt(0x94a3b8)); post.position.set(-1.9, 0, 0); T.G.add(post);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(4.2, .08, .1), mt(0x94a3b8)); arm.position.set(0, 2.3, 0); T.G.add(arm);
+  let O1 = null, O2 = null, ticks = [];
+  for (let i = 0; i <= 4; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .02, .02), mt(0xcbd5e1)); m.position.set(-1.9 + .2, 2.3 - i, 0); T.G.add(m); }
+  function objs() {
+    [O1, O2].forEach(o => o && T.G.remove(o));
+    if (k === 'b') { O1 = new THREE.Mesh(new THREE.SphereGeometry(.34, 18, 14), mt(0xef4444)); O2 = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), mt(0x3b82f6)); }
+    else { O1 = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), mt(0x6b7280)); O2 = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mt(0xf8fafc)); O2.scale.set(.45, .04, .2); }
+    O1.position.x = -.8; O2.position.x = .8; T.G.add(O1); T.G.add(O2);
+  }
+  const fallS = (tt, vt) => vt ? (vt * vt / g) * Math.log(Math.cosh(g * tt / vt)) : .5 * g * tt * tt;
+  const vOf = (tt, vt) => vt ? vt * Math.tanh(g * tt / vt) : g * tt;
+  function set(p) {
+    const tt = p * 2.6; let vt1 = 0, vt2 = 0;
+    if (k === 'a') { vt1 = 60; vt2 = 1.4; }
+    const s1 = Math.min(H, fallS(tt, vt1)), s2 = Math.min(H, fallS(tt, vt2)), y = s => 2.3 - .15 - 4.2 * s / H;
+    O1.position.y = y(s1); O2.position.y = y(s2); if (k !== 'b') O2.rotation.z = vt2 ? .3 * Math.sin(tt * 4) : 0;
+    const v1 = s1 >= H ? Math.min(vOf(tt, vt1), vOf(tt, vt1)) : vOf(tt, vt1), v2 = vOf(tt, vt2);
+    $('eq').textContent = t(TX.t_) + ' = ' + Math.min(tt, 9).toFixed(2) + ' s'; $('pill').textContent = t(TX.nm[k][0]) + ': ' + s1.toFixed(1) + ' m · ' + t(TX.nm[k][1]) + ': ' + s2.toFixed(1) + ' m';
+    $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>v = gt = ' + g + ' × ' + tt.toFixed(2) + ' = ' + (g * tt).toFixed(1) + ' m/s<br>s = ½gt² = ½ × ' + g + ' × ' + tt.toFixed(2) + '² = ' + (.5 * g * tt * tt).toFixed(1) + ' m <i>(' + t(TX.k.v) + ')</i>';
+  }
+  const PL = K.player({ button: 'play', dur: 4.5, set });
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { PL.stop(); k = b.dataset.m; ui(); PL.set(0); PL.label(); } };
+  function ui() { $('chips').innerHTML = K.chips(['a', 'v', 'b'].map(x => [x, esc(t(TX.k[x]))]), k, 'm'); $('cap').textContent = t(TX.cap[k]); objs(); }
+  ui(); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

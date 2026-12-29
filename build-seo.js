@@ -48,6 +48,10 @@ function qHtml(q, ans, sol) {
   if (sol) h += sol;   // ready-made solution as plain HTML (only where the solution data really exists)
   return h + '</li>';
 }
+// Answers of the practice test bank (public/adre-bank.js, the app shows them in the chapter test after sign-in): printed under the same question on the public chapter page too.
+const BANK = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(PUB, 'adre-bank.js'), 'utf8'))(w); return w.ADRE_BANK || {} })();
+const flat = s => String(s || '').replace(/\s+/g, ' ').trim();
+const bankAnswer = (e, q) => '<div class="sol"><p><strong>Answer:</strong> ' + esc((q.options && q.options[e.a]) || e.o[e.a]) + '</p>' + (e.e ? '<p>' + esc(e.e) + '</p>' : '') + '</div>';
 const out = (url, html) => { const d = path.join(PUB, url.replace(/^\//, '')); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html) };
 const sm = [], hub = {}, seenTitle = new Map(), seenDesc = new Map();
 const add = (loc, pr, lm, grp) => { const i = sm.findIndex(u => u.loc === loc), row = { loc, pr, lm: lm || null, grp: grp || 'main' }; if (i < 0) sm.push(row); else sm[i] = row; };   // one row per URL
@@ -71,6 +75,12 @@ for (const c of Q.courses) {
     const sols = {}, solFiles = new Set();
     let answered = 0;
     for (const s of ch.sections) for (const q of s.questions) { const h = SOL.renderSolution(SOLN[q.id]); if (h) { sols[q.id] = h; answered++; solFiles.add(SOLN[q.id]._path || 'public/solutions/' + SOLN[q.id]._file); } }
+    const bank = new Map((BANK[c.id + '|' + ch.no] || []).map(e => [flat(e.q), e]));
+    let fromBank = 0;
+    for (const s of ch.sections) for (const q of s.questions) {
+      const e = !sols[q.id] && !(ex && ex.answers && ex.answers[q.id]) && bank.get(flat(q.text));
+      if (e) { sols[q.id] = bankAnswer(e, q); answered++; fromBank++; solFiles.add('public/adre-bank.js'); }
+    }
     const mcq = QUIZ_BY_CH[c.id + '-' + ch.no], mcqN = QZC.count(mcq);
     const rich = !!ex || n >= MIN_Q || answered > 0 || mcqN > 0;
     const meta = META.chapterMeta(c, ch, n, answered), names = META.chapterNames(ch);
@@ -94,6 +104,7 @@ for (const c of Q.courses) {
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';
     if (c.class === 10 && /math/i.test(c.subject) && !/advanced/i.test(c.subject)) b += '<p><a href="/class-10/maths-formulas/">Class 10 Maths formula sheet</a></p>';
     // one tap to report a wrong answer, with the class, subject and chapter already typed
+    if (fromBank) b += '<p>The multiple choice answers on this page were prepared by Jonaki AI for practice. They are not an official answer key.</p>';
     if (answered) b += '<p><a href="https://wa.me/919350633795?text=' + encodeURIComponent('Jonaki AI: mistake in ' + cName + ', Chapter ' + ch.no + ', question ') + '" rel="noopener nofollow">Found a mistake? Tell us on WhatsApp · ভুল দেখিলে জনাওক</a></p>';
     const lang = langOf(ch.sections.flatMap(s => s.questions.map(q => q.text)));
     const ld = [crumbs([['Jonaki', '/'], [clsName, clsBase], [cName, cBase], ['Chapter ' + ch.no + ': ' + ch.title, url]]), Object.assign({
@@ -294,7 +305,33 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
     '<p>Please do not send passwords or one-time codes.</p>' +
     '<p>You can also read the <a href="/faq/">FAQ</a> and the <a href="/privacy/">Privacy</a> page.</p>', '0.4');
 }
-out('/learn/', page({ title: 'Classes and Subjects – Jonaki AI (Assam)', desc: 'All classes and subjects on Jonaki AI: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Jonaki', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Jonaki</a></nav><h1>Classes and subjects</h1>' + learnList.join('') }));
+out('/learn/', page({ title: 'Classes and Subjects – Jonaki AI (Assam)', desc: 'All classes and subjects on Jonaki AI: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Jonaki', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Jonaki</a></nav><h1>Classes and subjects</h1><p><a href="/videos-and-labs/">Free videos, 3D models and virtual labs</a></p>' + learnList.join('') }));
+// ---- Videos and labs: the same free videos and 3D / virtual labs the app has, listed here so they open without sign-in ----
+const PVIDEOS = require('./publicvideos.js');
+const LABS = (() => {   // the app's own list (public/lab3d.js), read without a browser
+  const vm = require('vm'), sandbox = { window: {} };
+  const src = fs.readFileSync(path.join(PUB, 'lab3d.js'), 'utf8').replace('const ITEMS = {', 'const ITEMS = g.LAB_ITEMS = {');
+  vm.createContext(sandbox);
+  try { vm.runInContext(src, sandbox, { timeout: 5000 }); } catch (e) { if (!sandbox.window.LAB_ITEMS) throw e; }
+  return sandbox.window.LAB_ITEMS;
+})();
+{
+  const li = (url, name, note) => '<li><a href="' + url + '">' + esc(name) + '</a>' + (note ? ' · ' + esc(note) : '') + '</li>';
+  let b = '<nav><a href="/">Jonaki</a> · <a href="/learn/">Classes and subjects</a></nav><h1>Free videos, 3D models and virtual labs</h1><p>Open any of these without signing in.</p>';
+  for (const [cls, subject] of [...new Set(PVIDEOS.map(v => v.cls + '|' + v.subject))].map(x => x.split('|')))
+    b += '<h2>Class ' + esc(cls) + ' ' + esc(subject) + ' videos</h2><ul>' + PVIDEOS.filter(v => v.cls === +cls && v.subject === subject).map(v => li('/public-videos/' + v.file, v.title, v.med ? v.med + ' medium' : '')).join('') + '</ul>';
+  const seen = new Set();
+  for (const key of Object.keys(LABS)) {
+    const [id, no] = key.split('|'), c = Q.courses.find(x => x.id === id), ch = c && c.chapters.find(h => String(h.no) === no);
+    const items = LABS[key].filter(x => x.u && !seen.has(x.u));
+    if (!c || !ch || !items.length) continue;
+    items.forEach(x => seen.add(x.u));
+    b += '<h2>Class ' + c.class + ' ' + esc(c.subject) + ', Chapter ' + ch.no + ': ' + esc(ch.title) + '</h2><ul>' + items.map(x => li(x.u, x.n, x.t === '3d' ? '3D model' : 'virtual lab')).join('') + '</ul>';
+  }
+  out('/videos-and-labs/', page({ title: 'Free Videos, 3D Models and Virtual Labs | Jonaki AI', desc: 'Free chapter videos, 3D models and virtual labs for SEBA Class 9 and 10 students in Assam. Open them without signing in.', url: '/videos-and-labs/', ld: crumbs([['Jonaki', '/'], ['Videos and labs', '/videos-and-labs/']]), body: b }));
+  add('/videos-and-labs/', '0.7', null);
+}
+
 // ---- Exam updates: /exam-updates/ hub + one page per exam (exam-data.js). Updates come from seo-content/exam-updates.json. ----
 const EXD = require('./exam-data.js');
 // Ordering and age use addedAt (the day the bot first saw a notice) and fall back to publishedAt; entries older than 180 days are not shown.

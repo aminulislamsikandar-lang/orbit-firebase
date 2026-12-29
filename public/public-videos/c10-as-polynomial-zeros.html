@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – বহুপদৰ শূণ্য আৰু সহগ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="বহুপদৰ শূণ্যৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',ox=520,oy=284,u=34;
+const X=x=>ox+x*u,Y=y=>oy-y*u,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+const f=x=>x*x-3*x-4;
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function arrow(x1,y1,x2,y2,col,w,a){ln(x1,y1,x2,y2,col,w,a);const an=Math.atan2(y2-y1,x2-x1);g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-12*Math.cos(an-.4),y2-12*Math.sin(an-.4));g.lineTo(x2-12*Math.cos(an+.4),y2-12*Math.sin(an+.4));g.closePath();g.fill();g.globalAlpha=1}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),(r||8)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function ripple(x,y,t0,t){const q=t-t0;if(q>0&&q<1.6){const ph=q/1.6;g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(X(x),Y(y),10+ph*40,0,7);g.stroke();g.globalAlpha=1}}
+const caps=[[0,"বহুপদৰ শূণ্যবোৰৰ সৈতে তাৰ সহগৰ কি সম্পৰ্ক? আজি গ্ৰাফেৰে চাম!"],[4.4,"প্ৰশ্ন: p(x) = x² − 3x − 4 ৰ শূণ্যবোৰ উলিয়াই শূণ্যৰ সমষ্টি আৰু পূৰণফলৰ সৈতে সহগৰ সম্পৰ্ক পৰীক্ষা কৰা।"],[5.5,"y = x² − 3x − 4 ৰ গ্ৰাফ আঁকোঁ।"],[8.5,"গ্ৰাফে x-অক্ষ কটা ঠাই x = −1 আৰু x = 4। এইবোৰেই বহুপদৰ শূণ্য।"],[12,"পৰীক্ষা কৰোঁ: p(4) = 16 − 12 − 4 = 0।"],[15,"p(−1) = 1 + 3 − 4 = 0। দুয়োটাই শূণ্য ✓"],[18,"এতিয়া শূণ্য দুটাৰ সমষ্টি চাওঁ: 4 + (−1) = 3।"],[21,"x² ৰ সহগ 1, x ৰ সহগ −3। −(−3) ÷ 1 = 3। সমষ্টি = −b/a ✓"],[24,"দুয়োটা শূণ্যৰ মধ্যবিন্দু 3/2 = 1.5 তেই গ্ৰাফৰ সমতাৰ অক্ষ।"],[27,"এতিয়া পূৰণফল: 4 × (−1) = −4।"],[30,"ধ্ৰুৱক পদ −4, x² ৰ সহগ 1। c/a = −4/1 = −4। পূৰণফল = c/a ✓"],[36,"শূণ্যৰ পৰা উলটাই বহুপদ বনাওঁ: (x − 4)(x + 1)।"],[38.5,"= x² + x − 4x − 4 = x² − 3x − 4।"],[41.5,"বাহ! সমষ্টি 3 আৰু পূৰণফল −4, দুয়ো সূত্ৰৰে মিলিছে।"],[45.2,"মনত ৰাখিবা: ax² + bx + c ৰ শূণ্যৰ সমষ্টি = −b/a আৰু পূৰণফল = c/a!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),pr=eo(p(t,.4,2.4));g.save();g.globalAlpha=a;g.strokeStyle=BL;g.lineWidth=5;g.shadowColor=BL;g.shadowBlur=14;g.beginPath();for(let i=0;i<=60*pr;i++){const x=-2+4*i/60;i?g.lineTo(480+x*70,300+x*x*40):g.moveTo(480+x*70,300+x*x*40)}g.stroke();g.restore();
+ tx('বহুপদ',W/2,130,48,'#fff','center',a);tx('শূণ্যৰ যোগফল আৰু পূৰণফল',W/2,178,32,BL,'center',a);tx('দশম শ্ৰেণী  •  বহুপদ',W/2,214,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=-3;i<=8;i++)ln(X(i),Y(-7),X(i),Y(6),'#16313d',1,ga);
+for(let j=-7;j<=6;j++)ln(X(-3),Y(j),X(8),Y(j),'#16313d',1,ga);
+const ap=eo(p(t,5,6.8));ln(X(-3),Y(0),X(-3)+(X(8)-X(-3))*ap,Y(0),'#fff',2);ln(X(0),Y(-7),X(0),Y(-7)-(Y(-7)-Y(6))*ap,'#fff',2);
+const ta=eo(p(t,6,7.2));
+for(let i=-3;i<=8;i++)if(i)tx(i,X(i),Y(0)+(i<0?-8:16),13,GY,'center',ta);
+for(let j=-7;j<=6;j++)if(j)tx(j,X(0)-8,Y(j)+5,13,GY,'right',ta);
+tx('x',X(8)+6,Y(0)+6,20,'#fff','left',ta);tx('y',X(0)+10,Y(6)+6,20,'#fff','left',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('p(x) = x² − 3x − 4',30,76,26,BL,'left',qa);tx('শূণ্য আৰু সহগ',30,110,22,'#fff','left',qa);tx('সম্পৰ্ক = ?',30,138,24,YE,'left',qa);ln(30,152,340,152,'#2a3440',1,qa);
+// curve
+const cp=eo(p(t,5.8,8.2));g.save();g.beginPath();g.rect(X(-3),Y(6),X(8)-X(-3),Y(-7)-Y(6));g.clip();g.shadowColor=BL;g.shadowBlur=14;g.strokeStyle=BL;g.lineWidth=5;g.beginPath();const n=140,m=Math.floor(n*cp);for(let i=0;i<=m;i++){const x=-2.5+7.7*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)))}g.stroke();g.restore();
+// zeros
+const z1=eb(p(t,8.6,9.2)),z2=eb(p(t,9.2,9.8));dot(-1,0,YE,z1);dot(4,0,YE,z2);
+tx('x = −1',X(-1),Y(0)+38,20,YE,'center',eo(p(t,9,9.8))*(t<18?1:.4));tx('x = 4',X(4),Y(0)+38,20,YE,'center',eo(p(t,9.4,10.2))*(t<18?1:.4));
+ripple(4,0,12,t);ripple(-1,0,15,t);
+// sum scene
+if(t>=18&&t<27.6){const sa=eo(p(t,18,19))*(1-p(t,26.8,27.6));
+ arrow(X(0),Y(1.2),X(0)+(X(4)-X(0))*eo(p(t,18.4,20)),Y(1.2),BL,5,sa);tx('4',X(2),Y(1.2)-12,22,BL,'center',sa*eo(p(t,19.6,20.2)));
+ if(t>=20.2){const q=eo(p(t,20.2,21.6));arrow(X(4),Y(2.4),X(4)+(X(3)-X(4))*q,Y(2.4),GR,5,sa);tx('−1',X(3.5),Y(2.4)-12,22,GR,'center',sa*eo(p(t,21.2,21.8)));ln(X(4),Y(1.2),X(4),Y(2.4),'#fff',1.5,sa*.6,[4,4])}
+ if(t>=21.6){const q=eo(p(t,21.6,22.4));ln(X(3),Y(2.4),X(3),Y(2.4)+(Y(0)-Y(2.4))*q,YE,2.5,sa,[6,5]);dot(3,0,YE,eb(p(t,22.2,22.8))*sa,8);tx('সমষ্টি = 3',X(3),Y(0)+40,22,YE,'center',sa*eo(p(t,22.4,23.2)))}
+ if(t>=24){const q=eo(p(t,24,25.4));ln(X(1.5),Y(6),X(1.5),Y(6)+(Y(-6.25)-Y(6))*q,OR,2.5,sa,[8,6]);dot(1.5,0,OR,eb(p(t,25,25.6))*sa,7);tx('x = 1.5',X(1.5)+10,Y(5)+4,20,OR,'left',sa*eo(p(t,25,25.8)))}}
+// product scene
+if(t>=27&&t<36.5){const pa=eo(p(t,27,28))*(1-p(t,35.4,36.4)),q=eo(p(t,28,30));g.globalAlpha=.3*pa;g.fillStyle=RD;g.fillRect(X(0),Y(0),(X(4)-X(0))*q,(Y(-1)-Y(0)));g.globalAlpha=pa;g.strokeStyle=RD;g.lineWidth=3;g.strokeRect(X(0),Y(0),(X(4)-X(0))*q,(Y(-1)-Y(0)));g.globalAlpha=1;
+ tx('4 × (−1) = −4',X(2),Y(-.5)+7,19,'#fff','center',pa*eo(p(t,29.4,30.2)));tx('4',X(2),Y(0)-14,22,BL,'center',pa*eo(p(t,28.6,29.4)));tx('−1',X(4)+10,Y(-.5)+7,22,GR,'left',pa*eo(p(t,28.8,29.6)))}
+// panels
+panel(t,5,11.9,a=>{tx('p(x) = x² − 3x − 4',30,215,24,'#fff','left',a);tx('শূণ্য কি?',30,262,22,GY,'left',a*eo(p(t,7,7.6)));tx('p(x) = 0',30,304,26,YE,'left',a*eo(p(t,8,8.6)));tx('x = −1 , 4',30,356,32,YE,'left',a*eo(p(t,9.4,10))) });
+panel(t,12,17.9,a=>{tx('পৰীক্ষা',30,215,24,'#fff','left',a);tx('p(4) = 16 − 12 − 4 = 0 ✓',30,266,20,BL,'left',a*eo(p(t,12.6,13.2)));tx('p(−1) = 1 + 3 − 4 = 0 ✓',30,312,20,GR,'left',a*eo(p(t,15.4,16)))});
+panel(t,18,26.9,a=>{tx('সমষ্টি = 4 + (−1) = 3',30,222,22,YE,'left',a*eo(p(t,19.5,20.1)));tx('−b/a = −(−3)/1 = 3 ✓',30,272,22,GR,'left',a*eo(p(t,21.6,22.2)));tx('অক্ষ x = 3/2 = 1.5',30,322,22,OR,'left',a*eo(p(t,24.6,25.2)))});
+panel(t,27,35.9,a=>{tx('পূৰণফল = 4 × (−1) = −4',30,222,22,RD,'left',a*eo(p(t,28,28.6)));tx('c/a = −4/1 = −4 ✓',30,276,22,GR,'left',a*eo(p(t,31,31.6)))});
+panel(t,36,44.9,a=>{tx('(x − 4)(x + 1)',30,222,26,BL,'left',a*eo(p(t,36.4,37)));tx('= x² + x − 4x − 4',30,272,22,'#fff','left',a*eo(p(t,38.5,39.1)));tx('= x² − 3x − 4',30,320,28,YE,'left',a*eo(p(t,40,40.6)));tx('x² − (সমষ্টি)x + (পূৰণফল)',30,376,17,GY,'left',a*eo(p(t,42,42.6)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,50);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-200,-28,400,56,14);g.fill();g.stroke();tx('সমষ্টি = 3 ,  পূৰণফল = −4',0,9,26,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(1.5)+Math.cos(ang)*sp*pr*2,Y(0)+Math.sin(ang)*sp*pr*1.5,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('ax² + bx + c',30,210,26,'#fff','left',a);tx('সমষ্টি = −b/a',30,262,28,YE,'left',a*eo(p(t,46,46.8)));tx('পূৰণফল = c/a',30,312,28,GR,'left',a*eo(p(t,46.8,47.6)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

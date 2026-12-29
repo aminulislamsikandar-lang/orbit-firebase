@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – মূলৰ প্ৰকৃতি আৰু D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="মূলৰ প্ৰকৃতিৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',ox=450,oy=345,u=38;
+const X=x=>ox+x*u,Y=y=>oy-y*u,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),(r||8)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function kf(t){if(t<11)return 0;if(t<17)return 3.9*ss(p(t,11,17));if(t<19.5)return 3.9+.1*ss(p(t,17,19.5));if(t<21.5)return 4;if(t<25.5)return 4+2*ss(p(t,21.5,25.5));if(t<27)return 6;if(t<29.5)return 6-2*ss(p(t,27,29.5));return 4}
+function curve(k,col,pr){g.save();g.beginPath();g.rect(X(-2),Y(8),X(9)-X(-2),Y(-4)-Y(8));g.clip();g.shadowColor=col;g.shadowBlur=14;g.strokeStyle=col;g.lineWidth=5;g.beginPath();const n=160,m=Math.floor(n*pr);for(let i=0;i<=m;i++){const x=-1.5+7*i/n,y=x*x-4*x+k;i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))}g.stroke();g.restore()}
+const caps=[[0,"দ্বিঘাত সমীকৰণৰ মূল কেইটা হ’ব, সেয়া আগতেই কেনেকৈ জানিব? আজি D ৰ কৌশল চাম!"],[4.4,"প্ৰশ্ন: x² − 4x + k = 0 ৰ মূল দুটা সমান হ’লে k ৰ মান কিমান?"],[5.5,"প্ৰথমে k = 0 লওঁ। গ্ৰাফ y = x² − 4x আঁকোঁ।"],[8,"ই x-অক্ষক দুটা ঠাইত কাটিছে: x = 0 আৰু x = 4। অৰ্থাৎ দুটা মূল।"],[11,"এতিয়া k ৰ মান ধীৰে ধীৰে বঢ়াওঁ। গ্ৰাফখন ওপৰলৈ উঠি আহিছে।"],[15,"দুয়োটা মূল ইটোৰ ওচৰলৈ আহি আছে।"],[19,"k = 4 ত দুয়োটা মূল লগ লাগি এটাই হ’ল, x = 2। গ্ৰাফে x-অক্ষ স্পৰ্শ কৰিছে!"],[21.5,"k আৰু বঢ়ালে গ্ৰাফ x-অক্ষৰ ওপৰলৈ গ’ল। কোনো ৰিয়েল মূল নাই।"],[27,"গতিকে k = 4 ৰ সময়তেই মূল দুটা সমান।"],[29.5,"বীজগণিতেৰে চাওঁ। D = b² − 4ac, য’ত a = 1, b = −4, c = k।"],[32,"D = (−4)² − 4 × 1 × k = 16 − 4k।"],[34,"সমান মূলৰ বাবে D = 0, অৰ্থাৎ 16 − 4k = 0।"],[36,"4k = 16, গতিকে k = 4।"],[38,"পৰীক্ষা: k = 4 হ’লে x² − 4x + 4 = (x − 2)² = 0, অৰ্থাৎ x = 2 দুবাৰ।"],[41.5,"বাহ! k = 4।"],[45.2,"মনত ৰাখিবা: D > 0 হ’লে দুটা মূল, D = 0 হ’লে সমান মূল, D < 0 হ’লে ৰিয়েল মূল নাই!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),pr=eo(p(t,.4,2.4));g.save();g.globalAlpha=a;g.strokeStyle=BL;g.lineWidth=5;g.shadowColor=BL;g.shadowBlur=14;g.beginPath();for(let i=0;i<=60*pr;i++){const x=-2+4*i/60;i?g.lineTo(480+x*70,440-x*x*40):g.moveTo(480+x*70,440-x*x*40)}g.stroke();g.restore();
+ tx('দ্বিঘাত সমীকৰণ',W/2,130,48,'#fff','center',a);tx('মূলৰ প্ৰকৃতি আৰু D',W/2,178,34,BL,'center',a);tx('দশম শ্ৰেণী  •  দ্বিঘাত সমীকৰণ',W/2,214,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=-2;i<=9;i++)ln(X(i),Y(-4),X(i),Y(8),'#16313d',1,ga);
+for(let j=-4;j<=8;j++)ln(X(-2),Y(j),X(9),Y(j),'#16313d',1,ga);
+const ap=eo(p(t,5,6.8));ln(X(-2),Y(0),X(-2)+(X(9)-X(-2))*ap,Y(0),'#fff',2);ln(X(0),Y(-4),X(0),Y(-4)-(Y(-4)-Y(8))*ap,'#fff',2);
+const ta=eo(p(t,6,7.2));
+for(let i=1;i<=9;i++)tx(i,X(i),Y(0)+16,13,GY,'center',ta);
+for(let j=-4;j<=8;j++)if(j)tx(j,X(0)-8,Y(j)+5,13,GY,'right',ta);
+tx('x',X(9)+4,Y(0)-8,20,'#fff','left',ta);tx('y',X(0)+10,Y(8)+6,20,'#fff','left',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('x² − 4x + k = 0',30,74,28,BL,'left',qa);tx('মূল দুটা সমান',30,106,22,'#fff','left',qa);tx('k = ?',30,138,28,YE,'left',qa);ln(30,152,340,152,'#2a3440',1,qa);
+// parabola
+const k=kf(t),D=16-4*k,col=Math.abs(D)<.06?YE:D<0?RD:BL;
+const pr=t<7.5?eo(p(t,7,8)):1;
+if(t>=6.8)curve(k,col,t<8?eo(p(t,6.8,8)):1);
+// vertex
+if(t>=8)dot(2,k-4,'#fff',eo(p(t,8,8.6)),5);
+// roots
+if(t>=8.4&&D>=-.0001){const s=Math.sqrt(Math.max(0,4-k)),ra=eb(p(t,8.4,9));[2-s,2+s].forEach((r,i)=>{if(s<.02&&i)return;dot(r,0,YE,ra*(s<.02?1.5:1),8)});
+ if(t<11)tx('0',X(0),Y(0)+36,20,YE,'center',eo(p(t,9,9.8)));if(t<11)tx('4',X(4),Y(0)+36,20,YE,'center',eo(p(t,9,9.8)))}
+if(t>=19&&t<21.8){const q=t-19.3;if(q>0){const ph=Math.min(1,q/1.6);g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(X(2),Y(0),10+ph*40,0,7);g.stroke();g.globalAlpha=1}tx('x = 2',X(2),Y(0)+40,22,YE,'center',eo(p(t,19.2,20)))}
+if(t>=29.5){tx('k = 4',X(2)+16,Y(0)-14,20,YE,'left',eo(p(t,36,37)))}
+// panels
+panel(t,5,10.9,a=>{tx('y = x² − 4x + k',30,215,24,'#fff','left',a);tx('k = 0',30,268,34,OR,'left',a*eo(p(t,8,8.6)));tx('মূল: 0 আৰু 4',30,322,26,YE,'left',a*eo(p(t,9.2,9.8)))});
+panel(t,11,28.9,a=>{tx('k = '+k.toFixed(1),30,220,34,OR,'left',a);tx('D = 16 − 4k = '+D.toFixed(1),30,272,22,BL,'left',a);
+ tx(Math.abs(D)<.06?'D = 0 : সমান মূল':D<0?'D < 0 : মূল নাই':'D > 0 : দুটা মূল',30,332,26,Math.abs(D)<.06?YE:D<0?RD:GR,'left',a)});
+panel(t,29.5,37.9,a=>{tx('D = b² − 4ac',30,212,22,GY,'left',a*eo(p(t,29.5,30.1)));tx('a = 1, b = −4, c = k',30,254,19,BL,'left',a*eo(p(t,30.2,30.8)));tx('D = 16 − 4k',30,302,26,GR,'left',a*eo(p(t,32,32.6)));tx('D = 0',30,350,28,OR,'left',a*eo(p(t,34,34.6)));tx('16 − 4k = 0',30,394,24,BL,'left',a*eo(p(t,34.5,35.1)));tx('k = 4',30,448,40,YE,'left',a*eo(p(t,36,36.6)))});
+panel(t,38,44.9,a=>{tx('পৰীক্ষা',30,215,24,'#fff','left',a);tx('x² − 4x + 4',30,268,26,BL,'left',a*eo(p(t,38.5,39.1)));tx('= (x − 2)² = 0',30,316,26,GR,'left',a*eo(p(t,40,40.6)));tx('x = 2 (দুবাৰ)',30,372,28,YE,'left',a*eo(p(t,41,41.6)))});
+if(t>=41.5){const kk=eb(p(t,41.5,42.2));g.save();g.translate(640,56);g.scale(kk,kk);g.fillStyle='rgba(255,255,0,.14)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-110,-28,220,56,14);g.fill();g.stroke();tx('k = 4',0,10,30,YE,'center');g.restore();
+ const pr2=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(2)+Math.cos(ang)*sp*pr2*1.8,Y(0)+Math.sin(ang)*sp*pr2*1.4,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('D = b² − 4ac',30,205,28,YE,'left',a);tx('D > 0 : দুটা মূল',30,262,22,GR,'left',a*eo(p(t,46,46.6)));tx('D = 0 : সমান মূল',30,304,22,YE,'left',a*eo(p(t,46.8,47.4)));tx('D < 0 : মূল নাই',30,346,22,RD,'left',a*eo(p(t,47.6,48.2)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

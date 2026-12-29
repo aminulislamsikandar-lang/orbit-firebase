@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Archimedes' principle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const OB = { s: [N('Stone', 'শিল'), 2.5, 100, '#a8a29e'], f: [N('Iron block', 'লোৰ খণ্ড'), 7.8, 50, '#475569'], a: [N('Aluminium block', 'এলুমিনিয়াম খণ্ড'), 2.7, 150, '#cbd5e1'] };
+  const TX = {
+    title: N('Virtual Lab: Archimedes’ principle', 'Virtual Lab: আৰ্কিমিডিছৰ সূত্ৰ'),
+    names: [N('Air', 'বায়ু'), N('Water', 'পানী'), N('Overflow', 'উপচি পৰা'), N('Compare', 'তুলনা')],
+    msg: [
+      N('Hang the object from a spring balance and weigh it in air.', 'বস্তুটো স্প্ৰিং ব্যালেঞ্চত ওলোমাই বায়ুত জোখা।'),
+      N('Lower the object into a can that is filled to the spout. The balance reads less, and water overflows into the beaker.', 'ঠোঁঙা পৰ্যন্ত পানী ভৰোৱা পাত্ৰত বস্তুটো নমাই দিয়া। ব্যালেঞ্চৰ পাঠ কম হয় আৰু পানী বীকাৰত উপচি পৰে।'),
+      N('Weigh the water that overflowed (its weight is the volume × density × g).', 'উপচি পৰা পানী জোখা (ইয়াৰ ওজন = আয়তন × ঘনত্ব × g)।'),
+      N('Compare the loss of weight with the weight of the water that was pushed aside.', 'ওজনৰ হ্ৰাসক ঠেলি দিয়া পানীৰ ওজনৰ লগত তুলনা কৰা।')
+    ],
+    act: [N('Weigh it in air', 'বায়ুত জোখা'), N('Lower it into the water', 'পানীত নমাই দিয়া'), N('Weigh the overflow', 'উপচি পৰা পানী জোখা'), N('Compare', 'তুলনা কৰা'), N('Try another object', 'আন এটা বস্তু চেষ্টা কৰা')],
+    air: N('Weight in air', 'বায়ুত ওজন'), wat: N('Weight in water', 'পানীত ওজন'), loss: N('Loss of weight', 'ওজনৰ হ্ৰাস'), ovf: N('Weight of overflow water', 'উপচি পৰা পানীৰ ওজন'), vol: N('Volume', 'আয়তন'),
+    safe: N('Safety: wipe up any spilt water, and lower the object slowly.', 'সুৰক্ষা: ছিটিকি পৰা পানী মচি পেলোৱা, আৰু বস্তুটো লাহে লাহে নমাওক।'),
+    res: N('The loss of weight of the object in water equals the weight of the water it pushed aside. This is Archimedes’ principle: the upward (buoyant) force on a body in a fluid equals the weight of the fluid displaced.', 'পানীত বস্তুৰ ওজনৰ হ্ৰাস ইয়ে ঠেলি দিয়া পানীৰ ওজনৰ সমান। এইটোৱেই আৰ্কিমিডিছৰ সূত্ৰ: তৰলত বস্তুৰ ওপৰত ওপৰমুৱা (প্লাৱতা) বল বিস্থাপিত তৰলৰ ওজনৰ সমান।')
+  };
+  const g = 9.8;
+  let step = 0, ob = 's';
+  const W = () => OB[ob][1] * OB[ob][2] / 1000 * g, FB = () => OB[ob][2] / 1000 * g, SZ = () => 22 + OB[ob][2] / 150 * 20;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  function draw() {
+    const w = W(), fb = FB(), sz = SZ(), inW = step >= 2, y = inW ? 186 : 128, read = inW ? w - fb : w, hOf = step >= 2 ? OB[ob][2] / 150 * 38 : 0;
+    let s = `<rect x="40" y="36" width="110" height="5" fill="var(--ln)"/><rect x="82" y="40" width="26" height="62" rx="4" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/><line x1="86" y1="50" x2="104" y2="50" stroke="var(--ln)"/><line x1="86" y1="64" x2="104" y2="64" stroke="var(--ln)"/><line x1="86" y1="78" x2="104" y2="78" stroke="var(--ln)"/>`;
+    if (step >= 1) s += `<rect x="92" y="${46 + (read / 5) * 40}" width="6" height="4" fill="#e53935" />` + tx(95, 120, read.toFixed(2) + ' N', 12, 'var(--hot)');
+    s += `<path d="M95 102 L95 ${y - sz / 2}" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><rect x="${95 - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}" rx="3" fill="${OB[ob][3]}" stroke="#334155" stroke-width="2"/>`;
+    s += `<path d="M150 150V226a8 8 0 0 0 8 8H242a8 8 0 0 0 8-8V150" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/><rect x="152" y="170" width="96" height="62" fill="#6ab7ff" fill-opacity=".4"/><path d="M250 168h26l8 8" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>`;
+    s += `<path d="M285 192V226a6 6 0 0 0 6 6H330a6 6 0 0 0 6-6V192" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>`;
+    if (step >= 2) s += `<rect x="287" y="${230 - hOf}" width="47" height="${hOf}" fill="#6ab7ff" fill-opacity=".55"/><path d="M276 168 Q280 180 286 ${228 - hOf}" fill="none" stroke="#6ab7ff" stroke-width="2.5"/>`;
+    if (step >= 3) s += tx(310, 186, fb.toFixed(2) + ' N', 12, 'var(--cold)');
+    const y0 = 60, X0 = 200;
+    if (step >= 1) s += tx(X0, y0, esc(t(TX.air)) + ' = ' + w.toFixed(2) + ' N', 12, 'var(--tx)', 'start');
+    if (step >= 2) s += tx(X0, y0 + 18, esc(t(TX.wat)) + ' = ' + (w - fb).toFixed(2) + ' N', 12, 'var(--tx)', 'start');
+    if (step >= 3) s += tx(X0, y0 + 36, esc(t(TX.loss)) + ' = ' + fb.toFixed(2) + ' N', 12, 'var(--hot)', 'start') + tx(X0, y0 + 54, esc(t(TX.ovf)) + ' = ' + fb.toFixed(2) + ' N', 12, 'var(--cold)', 'start');
+    s += tx(95, 28, esc(t(OB[ob][0])) + ' · ' + esc(t(TX.vol)) + ' ' + OB[ob][2] + ' cm³', 11, 'var(--mut)');
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(Object.keys(OB).map(k => [k, esc(t(OB[k][0]))]), ob, 'o'); K.steps(TX.names, Math.min(step, 3)); $('msg').textContent = t(TX.msg[Math.min(step, 3)]); $('act').textContent = t(TX.act[step]); if (step >= 4) $('msg').innerHTML = '<b>' + esc(t(TX.res)) + '</b>'; draw(); }
+  $('act').onclick = () => { step = step >= 4 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { ob = b.dataset.o; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

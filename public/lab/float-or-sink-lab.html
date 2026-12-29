@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Float or sink?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const OB = {
+    cork: [N('Cork', 'কৰ্ক'), .25, '#d6a36b'], pine: [N('Pine wood', 'পাইন কাঠ'), .5, '#b7791f'], apple: [N('Apple', 'আপেল'), .8, '#ef4444'], ice: [N('Ice cube', 'বৰফৰ টুকুৰা'), .92, '#bfe3f5'], egg: [N('Egg', 'কণী'), 1.03, '#fde68a'],
+    bead: [N('Plastic (PVC) bead', 'প্লাষ্টিক (PVC) গুটি'), 1.4, '#7c3aed'], stone: [N('Stone', 'শিল'), 2.5, '#a8a29e'], alum: [N('Aluminium piece', 'এলুমিনিয়ামৰ টুকুৰা'), 2.7, '#cbd5e1'], nail: [N('Iron nail', 'লোৰ কাঁইট'), 7.8, '#475569'], coin: [N('Copper coin', 'তামৰ মুদ্ৰা'), 8.9, '#c2662b']
+  };
+  const FL = { w: [N('Water', 'পানী'), 1.0, '#6ab7ff'], s: [N('Salt water', 'নিমখীয়া পানী'), 1.2, '#38bdf8'] };
+  const TX = {
+    title: N('Virtual Lab: Will it float or sink?', 'Virtual Lab: ইয়াক ভাহিব নে বুৰিব?'),
+    q: N('Will it float or sink?', 'ই ভাহিব নে বুৰিব?'), fl: N('Floats', 'ভাহে'), sk: N('Sinks', 'বুৰে'), score: N('Score', 'স্ক’ৰ'),
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite.', 'ঠিক নহয়।'), next: N('Next object', 'পৰৱৰ্তী বস্তু'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:'),
+    dens: N('density', 'ঘনত্ব'), why: { f: N('is less dense than', 'ৰ ঘনত্ব কম'), s: N('is denser than', 'ৰ ঘনত্ব বেছি') },
+    pf: N('floats with', 'ভাহে, ইয়াৰ'), pf2: N('of it under the liquid', 'ডুবি থাকে'),
+    safe: N('Rule: an object floats if its density is less than the liquid’s, and sinks if its density is more. Salt water is denser than fresh water.', 'নিয়ম: বস্তুৰ ঘনত্ব তৰলতকৈ কম হ’লে ই ভাহে, বেছি হ’লে বুৰে। নিমখীয়া পানী সৰু পানীতকৈ ঘন।')
+  };
+  const ROUND = 8;
+  let order = [], qi = 0, score = 0, answered = false, fl = 'w', anim = null, u = 0, floats = false;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="fl"></div><div class="bar"><span class="eq" id="eq"></span></div>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips"></div>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  function draw() {
+    const fin = qi >= order.length, k = order[qi], o = fin ? null : OB[k], rf = FL[fl][1], S = 34, surf = 150;
+    let s = `<rect x="80" y="${surf}" width="240" height="${236 - surf}" fill="${FL[fl][2]}" fill-opacity=".4"/><path d="M80 110V232a10 10 0 0 0 10 10H310a10 10 0 0 0 10-10V110" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/>`;
+    s += tx(200, 262, esc(t(FL[fl][0])) + ' · ' + esc(t(TX.dens)) + ' ' + rf + ' g/cm³', 11, 'var(--mut)');
+    if (o) {
+      let cy;
+      const yTop = 66, yWater = surf - S / 2, yEnd = floats ? surf + (o[1] / rf) * S - S / 2 : 236 - S / 2;
+      if (!answered) cy = yTop; else if (u < .4) cy = yTop + (yWater - yTop) * (u / .4) * (u / .4) * 1; else { const e = (u - .4) / .6; cy = yWater + (yEnd - yWater) * (e * e * (3 - 2 * e)); }
+      s += `<rect x="${200 - S / 2}" y="${cy - S / 2}" width="${S}" height="${S}" rx="5" fill="${o[2]}" stroke="#334155" stroke-width="2.5"/>` + tx(200, 46, esc(t(o[0])) + ' · ' + esc(t(TX.dens)) + ' ' + o[1] + ' g/cm³', 13, 'var(--tx)');
+    }
+    $('sv').innerHTML = s;
+  }
+  function newGame() { order = shuffle(Object.keys(OB)).slice(0, ROUND); qi = 0; score = 0; answered = false; u = 0; ui(); }
+  function ui() {
+    const fin = qi >= order.length; $('fl').innerHTML = K.chips(['w', 's'].map(k => [k, esc(t(FL[k][0]))]), fl, 'f');
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + Math.min(qi + (answered ? 1 : 0), ROUND) + (fin ? '' : '  (' + (qi + 1) + '/' + ROUND + ')');
+    if (fin) { $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + ROUND + '</b>'; $('chips').innerHTML = ''; $('act').textContent = t(TX.again); $('act').disabled = false; draw(); return; }
+    $('chips').innerHTML = answered ? '' : K.chips([['f', esc(t(TX.fl))], ['s', esc(t(TX.sk))]], null, 'p'); $('act').textContent = t(TX.next); $('act').disabled = !answered;
+    if (!answered) $('msg').innerHTML = '<b>' + esc(t(TX.q)) + '</b>'; draw();
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-p]'); if (!b || answered || anim) return; const k = order[qi], o = OB[k], rf = FL[fl][1]; floats = o[1] < rf; const ok = (b.dataset.p === 'f') === floats; if (ok) score++; answered = true; u = 0;
+    const why = floats ? esc(t(TX.why.f)) : esc(t(TX.why.s)), pct = Math.round(o[1] / rf * 100);
+    $('msg').innerHTML = '<b>' + esc(t(ok ? TX.ok : TX.no)) + '</b> ' + esc(t(o[0])) + ' (' + o[1] + ') ' + why + ' ' + esc(t(FL[fl][0])) + ' (' + rf + ')' + (floats ? '. ' + esc(t(TX.pf)) + ' ' + pct + '% ' + esc(t(TX.pf2)) : '.');
+    $('chips').innerHTML = ''; $('act').disabled = true; const t0 = performance.now(); anim = setInterval(() => { u = Math.min(1, (performance.now() - t0) / 1800); draw(); if (u >= 1) { clearInterval(anim); anim = null; $('act').disabled = false; ui(); $('msg').innerHTML = $('msg').innerHTML; } }, 35);
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1);
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; u = 0; ui(); };
+  $('fl').onclick = e => { const b = e.target.closest && e.target.closest('[data-f]'); if (b && !anim) { fl = b.dataset.f; newGame(); } };
+  newGame();
+})();
+</script></body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Thrust and Pressure 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="add"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Thrust and Pressure 3D', 'বল (থ্ৰাষ্ট) আৰু চাপ 3D'),
+    k: { f: N('Lying flat', 'চেপেটাকৈ শোৱা'), s: N('On its side', 'কাষৰ ওপৰত'), e: N('Standing on end', 'থিয় হৈ') },
+    add: N('+ Add a second brick', '+ দ্বিতীয় ইটা যোগ কৰা'), rem: N('− Take the second brick off', '− দ্বিতীয় ইটা আঁতৰোৱা'),
+    th: N('Thrust (weight)', 'থ্ৰাষ্ট (ওজন)'), ar: N('Area', 'ক্ষেত্ৰফল'), pr: N('Pressure', 'চাপ'),
+    cap: {
+      f: N('Lying flat, the brick rests on its largest face. The area is large, so the pressure is small and the brick sinks only a little.', 'চেপেটাকৈ শুলে ইটাডাল ইয়াৰ আটাইতকৈ ডাঙৰ মুখত থাকে। ক্ষেত্ৰফল ডাঙৰ, গতিকে চাপ কম আৰু ইটাডাল অলপহে বহে।'),
+      s: N('On its side, the area is smaller, so the same thrust gives a larger pressure and the brick sinks deeper.', 'কাষৰ ওপৰত থাকিলে ক্ষেত্ৰফল সৰু, গতিকে একে থ্ৰাষ্টে বেছি চাপ দিয়ে আৰু ইটাডাল বেছি বহে।'),
+      e: N('Standing on end, the area is the smallest, so the pressure is the largest and the brick sinks the deepest.', 'থিয় হৈ থাকিলে ক্ষেত্ৰফল আটাইতকৈ সৰু, গতিকে চাপ আটাইতকৈ বেছি আৰু ইটাডাল আটাইতকৈ বেছি বহে।')
+    },
+    h1: N('Thrust', 'থ্ৰাষ্ট'), h2: N('Pressure', 'চাপ'),
+    b1: N('The force acting at right angles to a surface. Here it is the weight of the brick (2 kg × 9.8 m/s² = 19.6 N). Unit: newton.', 'পৃষ্ঠৰ লম্বভাৱে ক্ৰিয়া কৰা বল। ইয়াত ইটাৰ ওজন (২ kg × ৯.৮ m/s² = ১৯.৬ N)। একক: নিউটন।'),
+    b2: N('Thrust per unit area: P = F ÷ A. Unit: pascal (Pa) = N/m². The same force on a smaller area gives more pressure. That is why a knife is sharp and a camel has broad feet.', 'একক ক্ষেত্ৰফলত থ্ৰাষ্ট: P = F ÷ A। একক: পাস্কেল (Pa) = N/m²। সৰু ক্ষেত্ৰফলত একে বলে বেছি চাপ দিয়ে। সেইবাবেই ছুৰী চোকা আৰু ঊটৰ ভৰি বহল।'),
+    leg: N('The brick is 20 cm × 10 cm × 5 cm and has a mass of 2 kg. The yellow block is soft sand.', 'ইটাডাল ২০ cm × ১০ cm × ৫ cm আৰু ইয়াৰ ভৰ ২ kg। হালধীয়া ব্লকটো কোমল বালি।')
+  };
+  const AREA = { f: .02, s: .01, e: .005 }, DIM = { f: [1, .25, .5], s: [1, .5, .25], e: [.25, 1, .5] };
+  let k = 'f', two = false;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 6.4, vh: 4.6, frame(now) { T.G.rotation.y = K.low ? 0 : .4 * Math.sin(now / 3500); } });
+  T.G.rotation.x = .3;
+  const sand = new THREE.Mesh(new THREE.BoxGeometry(5, 1.4, 2.6), new THREE.MeshStandardMaterial({ color: 0xf4d58d, roughness: .9, transparent: true, opacity: .72 })); sand.position.y = -1.3; T.G.add(sand);
+  const b1 = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: .6 })), b2 = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: .6 }));
+  T.G.add(b1); T.G.add(b2);
+  const ar = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 2, 0), 1, 0xf97316, .25, .18); T.G.add(ar);
+  function place() {
+    const d = DIM[k], F = (two ? 2 : 1) * 19.6, P = F / AREA[k], dep = Math.min(.75, P / 6000), top = -.6;   // sand surface at y = -0.6
+    b1.scale.set(d[0], d[1], d[2]); b1.position.y = top - dep + d[1] / 2; b2.visible = two; b2.scale.set(d[0], d[1], d[2]); b2.position.y = b1.position.y + d[1];
+    const h = (two ? 2 : 1) * d[1]; ar.position.set(0, top - dep + h + 1.1, 0); ar.setLength(.9 + (two ? .5 : 0), .25, .18);
+    $('eq').textContent = t(TX.th) + ' = ' + F.toFixed(1) + ' N · ' + t(TX.ar) + ' = ' + AREA[k] + ' m²'; $('pill').textContent = t(TX.pr) + ' = ' + F.toFixed(1) + ' ÷ ' + AREA[k] + ' = ' + P.toFixed(0) + ' Pa';
+    $('chips').innerHTML = K.chips(['f', 's', 'e'].map(x => [x, esc(t(TX.k[x]))]), k, 'o'); $('cap').textContent = t(TX.cap[k]); $('add').textContent = t(two ? TX.rem : TX.add);
+  }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { k = b.dataset.o; place(); } };
+  $('add').onclick = () => { two = !two; place(); };
+  place();
+})();
+</script>
+</body></html>

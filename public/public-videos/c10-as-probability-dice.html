@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – সম্ভাৱ্যতা (দুটা ডাইচ)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="দুটা ডাইচৰ সম্ভাৱ্যতাৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',GY='#8a96a3',GX=430,GY0=150,CS=52;
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const PIPS={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
+function die(x,y,s,f,a,rot){g.save();g.globalAlpha=a;g.translate(x+s/2,y+s/2);g.rotate(rot||0);g.fillStyle='#f4f4f4';g.beginPath();g.roundRect(-s/2,-s/2,s,s,s*.18);g.fill();g.fillStyle='#111';PIPS[f].forEach(q=>{g.beginPath();g.arc((q[0]-1)*s*.27,(q[1]-1)*s*.27,s*.075,0,7);g.fill()});g.restore()}
+const HL=[0,1,2,3,4,5].map(j=>[j,5-j]),HT=j=>19+j*1.5;
+function cnt(t){let k=0;for(let j=0;j<6;j++)if(t>=HT(j)+.4)k++;return k}
+const caps=[[0,"দুটা ডাইচ দলিয়ালে যোগফল 7 হোৱাৰ সম্ভাৱনা কিমান? আজি চকুৰে গণি চাম!"],[4.4,"প্ৰশ্ন: দুটা ডাইচ একেলগে দলিয়ালে যোগফল 7 হোৱাৰ সম্ভাৱনা কিমান?"],[5.5,"ডাইচ দুটা দলিয়াওঁ। এইবাৰ 3 আৰু 4 পালোঁ, যোগফল 7!"],[9,"এতিয়া সকলো সম্ভাৱ্য ফলাফল সজাওঁ। প্ৰথম ডাইচ 6 ধৰণৰ, দ্বিতীয় ডাইচো 6 ধৰণৰ।"],[15,"প্ৰতিটো ঘৰত দুয়োটা ডাইচৰ যোগফল লিখা আছে।"],[17.5,"মুঠ সম্ভাৱ্য ফলাফল 6 × 6 = 36 টা।"],[18.5,"এতিয়া যোগফল ঠিক 7 হোৱা ঘৰবোৰ বিচাৰোঁ।"],[19,"(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)। একোটা একোটাকৈ গণোঁ।"],[28,"এইবোৰ এটা কোণীয়া ৰেখাত আছে! মুঠ 6 টা অনুকূল ফলাফল।"],[30,"সম্ভাৱ্যতা = অনুকূল ফলাফল ÷ মুঠ ফলাফল।"],[33,"P(যোগফল 7) = 6/36।"],[36,"6 ৰে লব আৰু হৰ ভাগ কৰিলে 1/6।"],[40,"বাহ! যোগফল 7 হোৱাৰ সম্ভাৱনা 1/6।"],[45.2,"মনত ৰাখিবা: সম্ভাৱ্যতা = অনুকূল ফলাফল ÷ মুঠ ফলাফল, আৰু ইয়াৰ মান 0 ৰ পৰা 1 ৰ ভিতৰত থাকে!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.6));die(400,300,90*k,5,a,-.2);die(520,310,90*k,2,a,.18);
+ tx('সম্ভাৱ্যতা',W/2,130,48,'#fff','center',a);tx('দুটা ডাইচ, যোগফল 7',W/2,178,32,BL,'center',a);tx('দশম শ্ৰেণী  •  সম্ভাৱ্যতা',W/2,214,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('দুটা ডাইচ দলিয়ালে',30,76,22,BL,'left',qa);tx('P(যোগফল 7) = ?',30,120,28,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// dice roll
+const da=eo(p(t,5.4,6))*(1-p(t,8.4,9));
+if(da>0){let f1=3,f2=4,sh=0;if(t<7.6){const q=Math.floor(t*9);f1=(q*5+1)%6+1;f2=(q*3+4)%6+1;sh=Math.sin(t*40)*(1-p(t,6.8,7.6))}
+ die(520+sh*8,56+Math.abs(sh)*6,46,f1,da,sh*.25);die(590-sh*8,56+Math.abs(sh)*6,46,f2,da,-sh*.25);
+ if(t>=7.6)tx('3 + 4 = 7',700,92,28,YE,'left',da*eo(p(t,7.6,8.2)))}
+// grid
+const ha=eo(p(t,9,10));
+if(ha>0){tx('ডাইচ ১ →',GX+CS*3,GY0-30,18,BL,'center',ha);tx('ডাইচ ২ ↓',GX-10,GY0-30,18,GR,'right',ha);
+ for(let i=0;i<6;i++){tx(i+1,GX+i*CS+CS/2,GY0-8,20,BL,'center',ha);tx(i+1,GX-14,GY0+i*CS+CS/2+7,20,GR,'right',ha)}}
+const dimA=1-.65*p(t,18.5,19.5);
+for(let r=0;r<6;r++)for(let c=0;c<6;c++){const k=r*6+c,s=9.5+k*.22,pp0=eb(p(t,s,s+.4));if(pp0<=0)continue;
+ let hi=-1;for(let j=0;j<6;j++)if(HL[j][0]===r&&HL[j][1]===c)hi=j;
+ const x=GX+c*CS,y=GY0+r*CS,sum=r+c+2,isH=hi>=0,hp=isH?eo(p(t,HT(hi),HT(hi)+.5)):0;
+ g.save();g.translate(x+CS/2,y+CS/2);g.scale(pp0,pp0);g.globalAlpha=isH?1:dimA;g.fillStyle=isH&&hp>0?'rgba(255,255,0,'+(.18+.55*hp)+')':'#0f2a35';g.strokeStyle=isH&&hp>0?YE:'#1f4a5a';g.lineWidth=isH&&hp>0?3:1.5;g.beginPath();g.roundRect(-CS/2+2,-CS/2+2,CS-4,CS-4,6);g.fill();g.stroke();
+ g.globalAlpha=1;tx(sum,0,8,22,isH&&hp>.4?'#fff':(sum===7?'#9fd8e8':GY),'center',isH?1:dimA);g.restore()}
+if(t>=28){const la=eo(p(t,28,29));ln(GX+CS*6,GY0,GX,GY0+CS*6,YE,3,la*.8,[8,6])}
+// panels
+panel(t,5,8.9,a=>{tx('দুটা ডাইচ',30,210,28,'#fff','left',a);tx('দলিয়াইছোঁ…',30,255,24,GY,'left',a);tx('3 + 4 = 7',30,315,36,YE,'left',a*eo(p(t,7.6,8.2)))});
+panel(t,9,18.4,a=>{tx('সকলো ফলাফল',30,210,26,'#fff','left',a);tx('6 × 6',30,270,34,BL,'left',a*eo(p(t,10,10.6)));tx('= 36',30,326,38,YE,'left',a*eo(p(t,17.5,18.1)))});
+panel(t,18.5,29.9,a=>{const k=cnt(t);tx('যোগফল = 7',30,212,28,YE,'left',a);tx('অনুকূল: '+k,30,274,36,GR,'left',a);tx('মুঠ: 36',30,326,26,GY,'left',a)});
+panel(t,30,44.9,a=>{tx('P = অনুকূল ÷ মুঠ',30,210,20,GY,'left',a);tx('P(7) = 6/36',30,264,32,BL,'left',a*eo(p(t,33,33.6)));tx('= 1/6',30,326,42,YE,'left',a*eo(p(t,36,36.6)));tx('≈ 0.167',30,374,26,GR,'left',a*eo(p(t,38,38.6)))});
+if(t>=40){const k=eb(p(t,40,40.7));g.save();g.translate(850,300);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-85,-32,170,64,14);g.fill();g.stroke();tx('P = 1/6',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,40,42)),fa=1-p(t,41.2,43),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=35+(i*37%60);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(850+Math.cos(ang)*sp*pr*1.6,300+Math.sin(ang)*sp*pr*1.6,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('সম্ভাৱ্যতা',30,222,30,BL,'left',a);tx('=  অনুকূল ÷ মুঠ',30,276,26,YE,'left',a*eo(p(t,46,46.8)));tx('মান: 0 ৰ পৰা 1',30,326,24,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

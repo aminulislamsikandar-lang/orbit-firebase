@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – বৃত্তৰ কালি πr² কিয়?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="বৃত্তৰ কালিৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',GY='#8a96a3';
+const CX=650,CY=215,RP=80,NR=8,DR=RP/NR,TX=650,AY=335,TP=Math.PI*2;
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const startT=i=>11+(NR-1-i)*1.4,u_=(t,i)=>ss(p(t,startT(i),startT(i)+1.6));
+function ring(i,u,k){const a=i*DR,b=(i+1)*DR,M=64,pts=[];
+ for(let q=0;q<=M;q++){const f=q/M*TP,th=f-Math.PI/2;const cx1=CX+b*k*Math.cos(th),cy1=CY+b*k*Math.sin(th),tx1=TX+(f-Math.PI)*b,ty1=AY+(i+1)*DR;pts.push([cx1+(tx1-cx1)*u,cy1+(ty1-cy1)*u])}
+ for(let q=M;q>=0;q--){const f=q/M*TP,th=f-Math.PI/2;const cx1=CX+a*k*Math.cos(th),cy1=CY+a*k*Math.sin(th),tx1=TX+(f-Math.PI)*a,ty1=AY+i*DR;pts.push([cx1+(tx1-cx1)*u,cy1+(ty1-cy1)*u])}
+ g.beginPath();pts.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=i%2?'#2c86a0':BL;g.fill();g.strokeStyle='#04141a';g.lineWidth=1.2;g.stroke()}
+const caps=[[0,"বৃত্তৰ কালি πr² কিয় হয়? আজি চকুৰে দেখিম!"],[4.4,"প্ৰশ্ন: 7 cm ব্যাসাৰ্ধৰ এটা বৃত্তৰ কালি উলিওৱা।"],[5.5,"এইটো আমাৰ বৃত্ত, ব্যাসাৰ্ধ r = 7 cm।"],[8,"বৃত্তটোক 8 টা পাতল ৰিঙত ভাগ কৰোঁ।"],[11,"এতিয়া প্ৰতিটো ৰিঙ কাটি সোজাকৈ মেলি দিওঁ। বাহিৰৰ ৰিঙটো প্ৰথমে।"],[15,"ৰিঙবোৰ একোডালৰ ওপৰত আন এডাল বহুৱাই যাওঁ।"],[19,"ভিতৰৰ ৰিঙবোৰ সৰু, গতিকে ওপৰলৈ ক্ৰমে দৈৰ্ঘ্য কমি যায়।"],[22.5,"আচৰিত! ৰিঙবোৰে এটা ত্ৰিভুজ তৈয়াৰ কৰিলে!"],[24.5,"ত্ৰিভুজৰ ভূমি হৈছে বাহিৰৰ ৰিঙৰ দৈৰ্ঘ্য, অৰ্থাৎ বৃত্তৰ পৰিধি 2πr।"],[28,"আৰু ত্ৰিভুজৰ উচ্চতা হৈছে বৃত্তৰ ব্যাসাৰ্ধ r।"],[32,"ত্ৰিভুজৰ কালি = ½ × ভূমি × উচ্চতা।"],[34,"= ½ × 2πr × r।"],[36,"গতিকে বৃত্তৰ কালি = πr²!"],[38,"মান বহুৱাওঁ: r = 7, π = 22/7। কালি = 22/7 × 7 × 7।"],[40,"= 22 × 7 = 154 বৰ্গ চেণ্টিমিটাৰ।"],[41.5,"বাহ! বৃত্তটোৰ কালি 154 cm²।"],[45.2,"মনত ৰাখিবা: বৃত্তক ৰিঙত কাটি সজালে ত্ৰিভুজ হয়, সেয়ে কালি = πr²!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);g.save();g.globalAlpha=a;for(let i=5;i>=1;i--){const k=eo(p(t,.3+(5-i)*.15,1.6+(5-i)*.15));g.fillStyle=i%2?BL:'#2c86a0';g.beginPath();g.arc(480,370,i*20*k,0,7);g.fill();g.strokeStyle='#04141a';g.lineWidth=1.5;g.stroke()}g.restore();
+ tx('বৃত্তৰ কালি',W/2,130,48,'#fff','center',a);tx('πr² কিয় হয়?',W/2,180,34,BL,'center',a);tx('দশম শ্ৰেণী  •  বৃত্তৰ সম্পৰ্কীয় ক্ষেত্ৰফল',W/2,218,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('বৃত্ত: r = 7 cm',30,80,26,BL,'left',qa);tx('কালি = ?',30,122,28,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// rings
+let done=0;for(let i=0;i<NR;i++){const k=eo(p(t,5.6+i*.2,6.8+i*.2)),u=u_(t,i);if(u>.98)done++;if(k>0)ring(i,u,k)}
+// radius label
+const ra=eo(p(t,7,8))*(1-p(t,10.5,11.2));if(ra>0){ln(CX,CY,CX+RP,CY,GR,3,ra);g.globalAlpha=ra;g.fillStyle='#fff';g.beginPath();g.arc(CX,CY,4,0,7);g.fill();g.globalAlpha=1;tx('7 cm',CX+RP/2,CY-10,18,GR,'center',ra)}
+// triangle outline and brackets
+const hw=Math.PI*RP;
+if(t>=22.5){const oa=eo(p(t,22.5,23.5));g.shadowColor=YE;g.shadowBlur=12;g.globalAlpha=oa;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.moveTo(TX,AY);g.lineTo(TX+hw,AY+RP);g.lineTo(TX-hw,AY+RP);g.closePath();g.stroke();g.globalAlpha=1;g.shadowBlur=0}
+if(t>=24.5){const ba=eo(p(t,24.5,25.5)),y=AY+RP+26;ln(TX-hw,y,TX+hw,y,YE,2,ba);ln(TX-hw,y-7,TX-hw,y+7,YE,2,ba);ln(TX+hw,y-7,TX+hw,y+7,YE,2,ba);tx(t<38?'2πr':'2πr = 44 cm',TX,y+30,24,YE,'center',ba)}
+if(t>=28){const ha=eo(p(t,28,29)),x=TX-hw-22;ln(x,AY,x,AY+RP,GR,2,ha);ln(x-7,AY,x+7,AY,GR,2,ha);ln(x-7,AY+RP,x+7,AY+RP,GR,2,ha);tx(t<38?'r':'r = 7',x-10,AY+RP/2+8,24,GR,'right',ha)}
+// panels
+panel(t,5.5,10.9,a=>{tx('বৃত্ত',30,210,28,'#fff','left',a);tx('r = 7 cm',30,262,28,GR,'left',a*eo(p(t,7,7.6)));tx('ৰিঙ: 8 টা',30,312,28,BL,'left',a*eo(p(t,8.2,8.8)))});
+panel(t,11,22.4,a=>{tx('ৰিঙ সজাওঁ',30,210,26,'#fff','left',a);tx('সজোৱা: '+done+' / 8',30,265,30,YE,'left',a);tx('ওপৰলৈ ক্ৰমে সৰু',30,315,22,GY,'left',a*eo(p(t,19,19.6)))});
+panel(t,22.5,31.9,a=>{tx('ত্ৰিভুজ!',30,220,38,YE,'left',a*eo(p(t,22.8,23.4)));tx('ভূমি = 2πr',30,285,28,BL,'left',a*eo(p(t,24.5,25.1)));tx('উচ্চতা = r',30,335,28,GR,'left',a*eo(p(t,28,28.6)))});
+panel(t,32,44.9,a=>{tx('কালি = ½ × ভূমি × উচ্চতা',30,210,19,GY,'left',a);tx('= ½ × 2πr × r',30,258,24,BL,'left',a*eo(p(t,34,34.6)));tx('= πr²',30,312,38,YE,'left',a*eo(p(t,36,36.6)));
+ tx('r = 7 :  22/7 × 7 × 7',30,364,20,BL,'left',a*eo(p(t,38,38.6)));tx('= 154 cm²',30,414,32,GR,'left',a*eo(p(t,40,40.6)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,85);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-150,-32,300,64,14);g.fill();g.stroke();tx('কালি = 154 cm²',0,10,28,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(TX+Math.cos(ang)*sp*pr*2.6,AY+40+Math.sin(ang)*sp*pr*1.1,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('বৃত্তৰ কালি',30,225,30,BL,'left',a);tx('=  πr²',30,282,38,YE,'left',a*eo(p(t,46,46.8)));tx('ৰিঙ  →  ত্ৰিভুজ',30,332,24,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

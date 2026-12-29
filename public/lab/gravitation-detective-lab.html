@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Gravitation detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const C = {
+    1: N('Universal law of gravitation', 'মহাকৰ্ষণৰ বিশ্বজনীন সূত্ৰ'), 2: N('Free fall and g', 'মুক্ত অধোগমন আৰু g'), 3: N('Mass and weight', 'ভৰ আৰু ওজন'), 4: N('Thrust and pressure', 'থ্ৰাষ্ট আৰু চাপ'), 5: N('Buoyancy and Archimedes’ principle', 'প্লাৱতা আৰু আৰ্কিমিডিছৰ সূত্ৰ')
+  };
+  // [category, situation, reason]
+  const Q = [
+    [1, N('If the distance between two bodies is doubled, the force between them becomes one quarter.', 'দুটা বস্তুৰ মাজৰ দূৰত্ব দুগুণ কৰিলে মাজৰ বল এক চতুৰ্থাংশ হয়।'), N('F = G m₁ m₂ ÷ r²: the force is inversely proportional to the square of the distance.', 'F = G m₁ m₂ ÷ r²: বল দূৰত্বৰ বৰ্গৰ ব্যস্তানুপাতিক।')],
+    [1, N('The Moon keeps moving around the Earth because the Earth pulls it.', 'পৃথিৱীয়ে টানি ৰখাৰ বাবে চন্দ্ৰ ইয়াৰ চাৰিওফালে ঘূৰি থাকে।'), N('The gravitational force between the Earth and the Moon provides the pull towards the centre.', 'পৃথিৱী আৰু চন্দ্ৰৰ মাজৰ মহাকৰ্ষণ বলে কেন্দ্ৰলৈ টান দিয়ে।')],
+    [1, N('The force between two bodies depends on the product of their masses.', 'দুটা বস্তুৰ মাজৰ বল সিহঁতৰ ভৰৰ পূৰণফলৰ ওপৰত নিৰ্ভৰ কৰে।'), N('F is directly proportional to m₁ × m₂ in the law of gravitation.', 'মহাকৰ্ষণ সূত্ৰত F, m₁ × m₂ ৰ সমানুপাতিক।')],
+    [2, N('A stone and a feather dropped together in a vacuum reach the ground at the same time.', 'শূন্যত একেলগে এৰি দিয়া শিল আৰু পাখি একে সময়তে মাটিত পায়।'), N('With no air resistance every object falls with the same acceleration g.', 'বায়ুৰ বাধা নাথাকিলে সকলো বস্তু একে ত্বৰণ g ৰে পৰে।')],
+    [2, N('An object dropped from rest falls about 4.9 m in the first second.', 'স্থিৰ অৱস্থাৰ পৰা পেলোৱা বস্তু প্ৰথম ছেকেণ্ডত প্ৰায় ৪.৯ m পৰে।'), N('s = ½ g t² = ½ × 9.8 × 1² = 4.9 m.', 's = ½ g t² = ½ × ৯.৮ × ১² = ৪.৯ m।')],
+    [2, N('A ball thrown straight up slows down by about 9.8 m/s every second.', 'পোনপটীয়াকৈ ওপৰলৈ দলিওৱা বল প্ৰতি ছেকেণ্ডত প্ৰায় ৯.৮ m/s কমে।'), N('The acceleration due to gravity is 9.8 m/s² downwards.', 'মহাকৰ্ষণজনিত ত্বৰণ তললৈ ৯.৮ m/s²।')],
+    [3, N('An astronaut weighs about one sixth as much on the Moon, but her mass is the same.', 'এগৰাকী মহাকাশচাৰীৰ ওজন চন্দ্ৰত প্ৰায় ছয় ভাগৰ এভাগ, কিন্তু ভৰ একে।'), N('Weight W = mg changes with g, mass does not.', 'ওজন W = mg, g ৰ লগত সলনি হয়, ভৰ নহয়।')],
+    [3, N('A spring balance reading changes from place to place, but a beam balance reading does not.', 'স্প্ৰিং ব্যালেঞ্চৰ পাঠ ঠাইভেদে সলনি হয়, কিন্তু দণ্ড তুলাৰ পাঠ নহয়।'), N('The spring balance measures weight; the beam balance compares masses.', 'স্প্ৰিং ব্যালেঞ্চে ওজন জোখে; দণ্ড তুলাই ভৰ তুলনা কৰে।')],
+    [3, N('Mass is measured in kilograms, and weight is measured in newtons.', 'ভৰ কিলোগ্ৰামত আৰু ওজন নিউটনত জোখা হয়।'), N('Mass is a quantity of matter; weight is a force.', 'ভৰ পদাৰ্থৰ পৰিমাণ; ওজন এটা বল।')],
+    [4, N('A sharp knife cuts better than a blunt knife.', 'চোকা ছুৰীয়ে ভোঁতা ছুৰীতকৈ ভালকৈ কাটে।'), N('The same force on a smaller area gives a larger pressure.', 'সৰু ক্ষেত্ৰফলত একে বলে বেছি চাপ দিয়ে।')],
+    [4, N('A camel has broad feet so that it does not sink into the sand.', 'ঊটৰ ভৰি বহল যাতে ই বালিত নবহে।'), N('A larger area gives a smaller pressure for the same weight.', 'একে ওজনত ডাঙৰ ক্ষেত্ৰফলে কম চাপ দিয়ে।')],
+    [4, N('Nails have pointed tips so that they go into wood easily.', 'কাঁইটৰ আগ চোকা যাতে কাঠত সহজে সোমায়।'), N('A tiny area under the tip gives a very large pressure.', 'আগৰ অতি সৰু ক্ষেত্ৰফলে অতি বেছি চাপ দিয়ে।')],
+    [5, N('A huge iron ship floats on water because it pushes aside a very large volume of water.', 'এখন বিশাল লোৰ জাহাজ পানীত ভাহে কাৰণ ই বহুত বেছি আয়তনৰ পানী ঠেলি দিয়ে।'), N('The weight of the water displaced equals the weight of the ship: the buoyant force balances it.', 'বিস্থাপিত পানীৰ ওজন জাহাজৰ ওজনৰ সমান: প্লাৱতা বলে ইয়াক সন্তুলিত কৰে।')],
+    [5, N('A stone feels lighter when you lift it under water.', 'পানীৰ তলত শিল তোলাৰ সময়ত ইয়াক পাতল অনুভৱ হয়।'), N('The water pushes it upwards with a buoyant force.', 'পানীয়ে ইয়াক প্লাৱতা বলেৰে ওপৰলৈ ঠেলে।')],
+    [5, N('An egg sinks in fresh water but floats in salt water.', 'কণী সৰু পানীত বুৰে কিন্তু নিমখীয়া পানীত ভাহে।'), N('Salt water is denser than the egg, fresh water is not.', 'নিমখীয়া পানী কণীতকৈ ঘন, সৰু পানী নহয়।')],
+    [5, N('A piece of cork floats because its density is less than that of water.', 'কৰ্কৰ টুকুৰা ভাহে কাৰণ ইয়াৰ ঘনত্ব পানীতকৈ কম।'), N('An object floats when its density is less than the liquid’s.', 'বস্তুৰ ঘনত্ব তৰলতকৈ কম হ’লে ই ভাহে।')]
+  ];
+  const TX = {
+    title: N('Virtual Lab: Gravitation detective', 'Virtual Lab: মহাকৰ্ষণ গোয়েন্দা'),
+    q: N('Which idea explains this?', 'কোনটো ধাৰণাই ইয়াক ব্যাখ্যা কৰে?'), score: N('Score', 'স্ক’ৰ'),
+    ok: N('Correct!', 'শুদ্ধ!'), no: N('Not quite. It is', 'ঠিক নহয়। এইটো'), next: N('Next question', 'পৰৱৰ্তী প্ৰশ্ন'), again: N('Play again', 'আকৌ খেলা'), done: N('All done! Your score:', 'সম্পূৰ্ণ হ’ল! তোমাৰ স্ক’ৰ:')
+  };
+  const ROUND = 10;
+  let order = [], qi = 0, score = 0, answered = false, picked = null;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="bar"><span class="eq" id="eq"></span></div>
+<div class="boxes"><div class="box on" id="card"></div></div>
+<p class="msg" id="msg"></p><div class="chips" id="chips" style="flex-direction:column;align-items:stretch"></div>
+<button class="btn" id="act" style="width:100%"></button>`;
+  const chips = () => K.chips([1, 2, 3, 4, 5].map(k => [k, esc(t(C[k]))]), picked, 'k');
+  function newGame() { order = shuffle(Q.map((_, i) => i)).slice(0, ROUND); qi = 0; score = 0; answered = false; picked = null; ui(); }
+  function ui() {
+    const fin = qi >= order.length, q = Q[order[qi]];
+    $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + Math.min(qi, ROUND) + (fin ? '' : '  (' + (qi + 1) + '/' + ROUND + ')');
+    if (fin) { $('card').innerHTML = ''; $('msg').innerHTML = '<b>' + esc(t(TX.done)) + ' ' + score + ' / ' + ROUND + '</b>'; $('chips').innerHTML = ''; $('act').textContent = t(TX.again); $('act').disabled = false; return; }
+    $('card').innerHTML = '<b>' + esc(t(TX.q)) + '</b>' + esc(t(q[1])); $('chips').innerHTML = chips(); $('act').textContent = t(TX.next);
+    if (!answered) { $('msg').textContent = ''; $('act').disabled = true; } else $('act').disabled = false;
+  }
+  $('chips').onclick = e => {
+    const b = e.target.closest && e.target.closest('[data-k]'); if (!b || answered) return; picked = +b.dataset.k; answered = true; const q = Q[order[qi]], ok = picked === q[0]; if (ok) score++;
+    $('msg').innerHTML = (ok ? '<b>' + esc(t(TX.ok)) + '</b> ' : '<b>' + esc(t(TX.no)) + ' ' + esc(t(C[q[0]])) + '.</b> ') + esc(t(q[2]));
+    $('chips').innerHTML = chips(); $('eq').textContent = t(TX.score) + ': ' + score + ' / ' + (qi + 1); $('act').disabled = false;
+  };
+  $('act').onclick = () => { if (qi >= order.length) { newGame(); return; } qi++; answered = false; picked = null; ui(); };
+  newGame();
+})();
+</script></body></html>

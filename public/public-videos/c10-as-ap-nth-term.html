@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – AP ৰ n তম পদ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="AP ৰ n তম পদৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',OR2='#d9701f',GY='#8a96a3',ox=430,oy=480,ux=40,uy=8.5,BW=26;
+const X=n=>ox+n*ux,Y=v=>oy-v*uy,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const bs=n=>n<=4?6+(n-1)*1.1:12+(n-5)*.55;
+function bar(n,pr,flash){const x=X(n)-BW/2,baseH=2*uy,sh=5*uy;g.fillStyle=BL;g.globalAlpha=.92;g.fillRect(x,oy-baseH*Math.min(1,pr*3),BW,baseH*Math.min(1,pr*3));g.globalAlpha=1;
+ const steps=(n-1)*cl((pr-.2)/.8);for(let j=0;j<n-1;j++){const f=cl(steps-j);if(f<=0)continue;const y=oy-baseH-(j+1)*sh+sh*(1-f);g.fillStyle=(j%2)?OR2:OR;g.globalAlpha=.95;g.fillRect(x,y+ (sh*f<sh?0:0),BW,sh*f);g.globalAlpha=1;g.strokeStyle='#000';g.lineWidth=1.5;g.strokeRect(x,y,BW,sh*f);
+  if(flash&&t_now>=flash.t0+j*.32){const fa=Math.max(0,1-(t_now-flash.t0-j*.32)/.6);g.globalAlpha=fa*.6;g.fillStyle='#fff';g.fillRect(x,y,BW,sh*f);g.globalAlpha=1}
+  if(flash&&t_now>=flash.t0+j*.32)tx(j+1,X(n),y+sh/2+5,15,'#000','center',1)}
+ g.strokeStyle='#000';g.lineWidth=1.5;g.strokeRect(x,oy-baseH*Math.min(1,pr*3),BW,baseH*Math.min(1,pr*3))}
+let t_now=0;
+const caps=[[0,"সমান্তৰ প্ৰগতিৰ 100 ম পদ উলিয়াবলৈ 100 টা পদ লিখিব লাগে নেকি? নালাগে! আজি সূত্ৰটো চকুৰে দেখিম!"],[4.4,"প্ৰশ্ন: AP 2, 7, 12, … ৰ 10 ম পদ উলিওৱা।"],[5.5,"প্ৰতিটো পদক এডাল স্তম্ভ হিচাপে দেখুৱাওঁ। প্ৰথম পদ 2, তাৰ পাছত প্ৰতিবাৰ 5 কৈ বাঢ়ে।"],[9,"প্ৰতিটো স্তম্ভত নীলা অংশ প্ৰথম পদ a = 2, আৰু কমলা অংশবোৰ প্ৰতিবাৰ যোগ হোৱা d = 5।"],[12,"বাকী পদবোৰো একেদৰে সজাওঁ। দ্বিতীয় স্তম্ভত 1 টা d, তৃতীয়ত 2 টা d, আৰু ক্ৰমে বাঢ়ি গৈছে।"],[16,"সকলো স্তম্ভৰ ওপৰৰ বিন্দুবোৰ এডাল সৰলৰেখাত আছে। ৰেখাৰ ঢাল হৈছে d = 5।"],[18.4,"চতুৰ্থ স্তম্ভ চাওঁ: a₄ = a + 3d। তৃতীয়ত 2 টা d, দ্বিতীয়ত 1 টা d।"],[21,"n তম স্তম্ভত a ৰ ওপৰত (n − 1) টা d থাকে।"],[23,"গতিকে aₙ = a + (n − 1)d।"],[26,"এতিয়া 10 ম পদ উলিয়াওঁ। a = 2, d = 5, n = 10।"],[28,"দশম স্তম্ভৰ কমলা ঘৰবোৰ গণি চোৱা: ঠিক 9 টা!"],[31,"a₁₀ = 2 + (10 − 1) × 5 = 2 + 45।"],[33.5,"= 47।"],[36,"গ্ৰাফত চাওঁ: 10 ম স্তম্ভৰ উচ্চতা 47, ঠিক ৰেখাডালৰ ওপৰত!"],[41.5,"বাহ! 10 ম পদ = 47।"],[45.2,"মনত ৰাখিবা: aₙ = a + (n − 1)d, অৰ্থাৎ প্ৰথম পদত (n − 1) টা d যোগ!"]];
+function draw(t){
+t_now=t;g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);g.save();g.globalAlpha=a;for(let k=0;k<6;k++){const s=eo(p(t,.3+k*.25,1.3+k*.25));g.fillStyle=BL;g.fillRect(360+k*40,420-20*s,26,20*s);g.fillStyle=OR;g.fillRect(360+k*40,420-20*s-k*20*s,26,k*20*s)}g.restore();
+ tx('সমান্তৰ প্ৰগতি',W/2,120,48,'#fff','center',a);tx('n তম পদৰ সূত্ৰ',W/2,168,34,BL,'center',a);tx('দশম শ্ৰেণী  •  সমান্তৰ প্ৰগতি',W/2,204,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=0;i<=11;i++)ln(X(i),Y(0),X(i),Y(52),'#14303c',1,ga);
+for(let v=0;v<=50;v+=10)ln(X(0),Y(v),X(11),Y(v),'#14303c',1,ga);
+const ap=eo(p(t,5,6.5));ln(X(0),Y(0),X(0)+(X(11.3)-X(0))*ap,Y(0),'#fff',2);ln(X(0),Y(0),X(0),Y(0)-(Y(0)-Y(54))*ap,'#fff',2);
+const ta=eo(p(t,6,7));for(let i=1;i<=10;i++)tx(i,X(i),Y(0)+17,14,GY,'center',ta);for(let v=10;v<=50;v+=10)tx(v,X(0)-8,Y(v)+5,13,GY,'right',ta);
+tx('n',X(11.3)+6,Y(0)+6,20,'#fff','left',ta);tx('aₙ',X(0)+10,Y(54)+4,20,'#fff','left',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('AP: 2, 7, 12, …',30,76,26,BL,'left',qa);tx('10 ম পদ = ?',30,118,26,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// bars
+const vals=n=>2+(n-1)*5;
+for(let n=1;n<=10;n++){const pr=eo(p(t,bs(n),bs(n)+1.4));if(pr<=0)continue;const fl=(n===10&&t>=28&&t<36)?{t0:28}:null;bar(n,pr,fl);tx(vals(n),X(n),Y(vals(n))-8,n===10?18:15,n===10?YE:'#fff','center',eo(p(t,bs(n)+1,bs(n)+1.8)))}
+// plus-5 arrows (first four)
+for(let n=1;n<=3;n++){const s=bs(n+1)+1.2;if(t>=s&&t<12.5){const a=eo(p(t,s,s+.6))*(1-p(t,11.8,12.5));tx('+5',(X(n)+X(n+1))/2,Y(vals(n+1))-30,17,YE,'center',a)}}
+// line through tops
+if(t>=16){const lp=eo(p(t,16,18)),x1=X(1),y1=Y(2),x2=X(10),y2=Y(47);g.shadowColor=YE;g.shadowBlur=12;ln(x1,y1,x1+(x2-x1)*lp,y1+(y2-y1)*lp,YE,3.5,1);g.shadowBlur=0;
+ if(t>=17){const sa=eo(p(t,17,18.2))*(1-p(t,18.4,19.2));ln(X(1),Y(2),X(2),Y(2),'#fff',2,sa,[4,4]);ln(X(2),Y(2),X(2),Y(7),'#fff',2,sa,[4,4]);tx('1',X(1.5),Y(2)+18,16,'#fff','center',sa);tx('5',X(2)+10,Y(4.5)+5,16,'#fff','left',sa)}}
+// bar 4 bracket
+if(t>=18.4&&t<26.2){const ba=eo(p(t,18.4,19.4))*(1-p(t,25.4,26.2)),x=X(4)+20;
+ ln(x,Y(0),x,Y(2),BL,3,ba);tx('a',x+10,Y(1)+5,18,BL,'left',ba);ln(x,Y(2),x,Y(17),OR,3,ba);tx('3 টা d',x+10,Y(9.5)+5,18,OR,'left',ba*eo(p(t,19.4,20.2)))}
+// pulse on 10th
+if(t>=36&&t<44){const q=t-36.4;for(let i=0;i<2;i++){const r=q-i*.6;if(r>0&&r<1.6){const ph=r/1.6;g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(X(10),Y(47),10+ph*44,0,7);g.stroke();g.globalAlpha=1}}}
+// panels
+panel(t,5,11.9,a=>{tx('পদ: 2, 7, 12, 17, …',30,212,20,'#fff','left',a);tx('a = 2',30,262,30,BL,'left',a*eo(p(t,9.5,10.1)));tx('d = 7 − 2 = 5',30,312,26,OR,'left',a*eo(p(t,10.2,10.8)))});
+panel(t,12,17.9,a=>{tx('বাকী পদবোৰো',30,215,24,'#fff','left',a);tx('a₅ … a₁₀',30,262,22,GY,'left',a*eo(p(t,13,13.6)));tx('সৰলৰেখা!',30,322,34,YE,'left',a*eo(p(t,16.4,17))) });
+panel(t,18,25.9,a=>{tx('a₁ = a',30,215,22,BL,'left',a*eo(p(t,18.6,19.2)));tx('a₂ = a + d',30,255,22,BL,'left',a*eo(p(t,19.4,20)));tx('a₃ = a + 2d',30,295,22,BL,'left',a*eo(p(t,20.2,20.8)));tx('a₄ = a + 3d',30,335,22,BL,'left',a*eo(p(t,21,21.6)));tx('aₙ = a + (n−1)d',30,395,28,YE,'left',a*eo(p(t,23.2,23.8)))});
+panel(t,26,35.9,a=>{tx('a = 2 , d = 5 , n = 10',30,215,19,'#fff','left',a*eo(p(t,26.4,27)));tx('9 টা কমলা ঘৰ',30,262,22,OR,'left',a*eo(p(t,28,28.6)));tx('a₁₀ = 2 + (10−1)×5',30,310,21,BL,'left',a*eo(p(t,31,31.6)));tx('= 2 + 45',30,352,24,GR,'left',a*eo(p(t,32.2,32.8)));tx('= 47',30,408,42,YE,'left',a*eo(p(t,33.5,34.1)))});
+panel(t,36,44.9,a=>{tx('10 ম স্তম্ভ',30,215,24,'#fff','left',a);tx('উচ্চতা = 47',30,270,32,YE,'left',a*eo(p(t,37,37.6)));tx('ৰেখাৰ ওপৰত ✓',30,322,24,GR,'left',a*eo(p(t,38.4,39)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(640,32);g.scale(k,k);g.fillStyle='rgba(255,255,0,.14)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-170,-24,340,48,12);g.fill();g.stroke();tx('10 ম পদ = 47',0,9,26,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(10)-40+Math.cos(ang)*sp*pr*1.6,Y(47)+60+Math.sin(ang)*sp*pr*1.6,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('aₙ = a + (n − 1)d',30,222,30,YE,'left',a);tx('a = প্ৰথম পদ',30,276,22,BL,'left',a*eo(p(t,46,46.8)));tx('d = সাধাৰণ অন্তৰ',30,316,22,OR,'left',a*eo(p(t,46.8,47.6)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

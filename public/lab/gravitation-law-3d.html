@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Universal Law of Gravitation 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div id="sliders">
+<div><p class="mut" id="l1" style="margin:2px 0"></p><input class="ph" id="s1" type="range" min="100" max="1000" step="100" value="500"></div>
+<div><p class="mut" id="l2" style="margin:2px 0"></p><input class="ph" id="s2" type="range" min="100" max="1000" step="100" value="500"></div>
+<div><p class="mut" id="l3" style="margin:2px 0"></p><input class="ph" id="s3" type="range" min="1" max="10" step="1" value="5"></div>
+</div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Universal Law of Gravitation 3D', 'মহাকৰ্ষণৰ বিশ্বজনীন সূত্ৰ 3D'),
+    k: { l: N('Two balls', 'দুটা বল'), s: N('Earth and Moon', 'পৃথিৱী আৰু চন্দ্ৰ') },
+    l1: N('Mass m₁', 'ভৰ m₁'), l2: N('Mass m₂', 'ভৰ m₂'), l3: N('Distance r', 'দূৰত্ব r'), force: N('Force F', 'বল F'), vs: N('compared with the start', 'আৰম্ভণিৰ লগত তুলনা'),
+    cap: {
+      l: N('Every object attracts every other object. Double a mass and the force doubles. Double the distance and the force becomes one quarter. Try it with the sliders.', 'প্ৰতিটো বস্তুৱে প্ৰতিটো আন বস্তুক আকৰ্ষণ কৰে। এটা ভৰ দুগুণ কৰিলে বল দুগুণ হয়। দূৰত্ব দুগুণ কৰিলে বল এক চতুৰ্থাংশ হয়। স্লাইডাৰেৰে চেষ্টা কৰা।'),
+      s: N('The Earth pulls the Moon, and the Moon pulls the Earth, with the same size of force. This force keeps the Moon moving around the Earth. (Not to scale.)', 'পৃথিৱীয়ে চন্দ্ৰক টানে আৰু চন্দ্ৰই পৃথিৱীক সমান মানৰ বলেৰে টানে। এই বলে চন্দ্ৰক পৃথিৱীৰ চাৰিওফালে ঘূৰাই ৰাখে। (মাপ অনুসৰি নহয়।)')
+    },
+    h1: N('The law', 'সূত্ৰ'), h2: N('The constant G', 'ধ্ৰুৱক G'),
+    b1: N('The force between two objects is directly proportional to the product of their masses and inversely proportional to the square of the distance between them: F = G m₁ m₂ ÷ r².', 'দুটা বস্তুৰ মাজৰ বল সিহঁতৰ ভৰৰ পূৰণফলৰ সমানুপাতিক আৰু মাজৰ দূৰত্বৰ বৰ্গৰ ব্যস্তানুপাতিক: F = G m₁ m₂ ÷ r²।'),
+    b2: N('G = 6.67 × 10⁻¹¹ N m² kg⁻². It is very small, so the force between everyday objects is tiny. We feel gravity only from huge bodies like the Earth.', 'G = ৬.৬৭ × ১০⁻¹¹ N m² kg⁻²। ই অতি সৰু, গতিকে দৈনন্দিন বস্তুৰ মাজৰ বল অতি কম। আমি কেৱল পৃথিৱীৰ দৰে বিশাল বস্তুৰ মহাকৰ্ষণহে অনুভৱ কৰোঁ।'),
+    leg: N('The arrows show the two forces: they are equal and opposite. The picture is only a model.', 'কাঁড়বোৰে দুটা বল দেখুৱায়: সিহঁত সমান আৰু বিপৰীত। চিত্ৰ কেৱল এটা মডেল।')
+  };
+  const G = 6.674e-11, F0 = G * 500 * 500 / 25;
+  let mode = 'l', m1 = 500, m2 = 500, r = 5;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); ['s1', 's2', 's3'].forEach((id, i) => $(id).setAttribute('aria-label', t(TX['l' + (i + 1)])));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 3.2, frame(now) { T.G.rotation.y = K.low ? 0 : .15 * Math.sin(now / 3000); } });
+  const mt = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: .45 });
+  const A = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), mt(0x3b82f6)), B = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), mt(0xef4444)); T.G.add(A); T.G.add(B);
+  const mk = c => { const a = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, c, .22, .16); T.G.add(a); return a; };
+  const aA = mk(0xf97316), aB = mk(0xf97316);
+  const sci = x => { if (!x) return '0'; const e = Math.floor(Math.log10(x)); return (x / Math.pow(10, e)).toFixed(2) + ' × 10^' + e; };
+  function place() {
+    let ra, rb, d, F, txt;
+    if (mode === 'l') { ra = .25 + Math.cbrt(m1 / 1000) * .6; rb = .25 + Math.cbrt(m2 / 1000) * .6; d = .4 + r * .6; F = G * m1 * m2 / (r * r); }
+    else { ra = 1.1; rb = .3; d = 4.6; F = G * 5.97e24 * 7.35e22 / Math.pow(3.84e8, 2); A.material.color.setHex(0x2563eb); B.material.color.setHex(0x9ca3af); }
+    if (mode === 'l') { A.material.color.setHex(0x3b82f6); B.material.color.setHex(0xef4444); }
+    A.scale.setScalar(ra); B.scale.setScalar(rb); A.position.set(-d / 2 - ra * 0 - (mode === 's' ? .0 : 0), 0, 0); B.position.set(d / 2, 0, 0);
+    const len = mode === 'l' ? Math.max(.25, Math.min(1.8, .5 * Math.sqrt(F / F0))) : 1.2;
+    aA.position.set(A.position.x + ra, 0, .1); aA.setDirection(new THREE.Vector3(1, 0, 0)); aA.setLength(Math.min(len, d - ra - rb - .1 > .3 ? d - ra - rb - .1 : .3) , .22, .16);
+    aB.position.set(B.position.x - rb, 0, .1); aB.setDirection(new THREE.Vector3(-1, 0, 0)); aB.setLength(Math.min(len, d - ra - rb - .1 > .3 ? d - ra - rb - .1 : .3), .22, .16);
+    const mass = mode === 'l' ? m1 + ' kg, ' + m2 + ' kg, r = ' + r + ' m' : '6.0 × 10²⁴ kg, 7.4 × 10²² kg, r = 3.84 × 10⁸ m';
+    $('eq').textContent = t(TX.force) + ' = ' + sci(F) + ' N'; $('pill').textContent = mode === 'l' ? '× ' + (F / F0).toFixed(2) + ' ' + t(TX.vs) : mass;
+    $('l1').textContent = t(TX.l1) + ' = ' + m1 + ' kg'; $('l2').textContent = t(TX.l2) + ' = ' + m2 + ' kg'; $('l3').textContent = t(TX.l3) + ' = ' + r + ' m';
+    $('sliders').style.display = mode === 'l' ? '' : 'none'; $('chips').innerHTML = K.chips(['l', 's'].map(z => [z, esc(t(TX.k[z]))]), mode, 'm'); $('cap').textContent = t(TX.cap[mode]);
+  }
+  $('s1').oninput = () => { m1 = +$('s1').value; place(); }; $('s2').oninput = () => { m2 = +$('s2').value; place(); }; $('s3').oninput = () => { r = +$('s3').value; place(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; place(); } };
+  place();
+})();
+</script>
+</body></html>

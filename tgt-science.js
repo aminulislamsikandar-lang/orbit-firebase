@@ -4841,6 +4841,632 @@ module.exports = {
      ]
     }
    ]
+  },
+  {
+   "no": 22,
+   "title": "Maths: 2016 paper",
+   "kind": "PYQ · 2016",
+   "context": "Answer key (source of truth), prepared by us, not official:\nQ1 (paper Q101) = B. Selling price is 9/8 of cost price.\nQ2 (paper Q102) = C. 90 x 73/1800 / 365.\nQ3 (paper Q103) = B. A = 10k/3, B = 5k/2, C = 2k.\nQ4 (paper Q104) = B. 20 on 120 is one sixth.\nQ5 (paper Q105) = A. 10 pens gained on 20.\nQ6 (paper Q106) = C. (a + b)(a - b).\nQ7 (paper Q107) = D. 15 x 16 = 240.\nQ8 (paper Q108) = C. 400 - 70.\nQ9 (paper Q109) = C. The roots are 7 and -3.\nQ10 (paper Q110) = A. 8/24 = 1/3 and 5/20 = 1/4.\nQ11 (paper Q111) = B. All three ratios equal 1/2.\nQ12 (paper Q112) = C. Sum 12/7, product 18/7.\nQ13 (paper Q113) = C. 16 + 30 = 46.\nQ14 (paper Q114) = A. 3 log 3 over 3 log 2.\nQ15 (paper Q115) = C. All elements of both sets.\nQ16 (paper Q116) = B. It should be A ∩ B = A.\nQ17 (paper Q117) = B. x ≥ 12.\nQ18 (paper Q118) = C. Take square roots.\nQ19 (paper Q119) = B. 3x = 180°.\nQ20 (paper Q120) = A. R = side/√3.\nQ21 (paper Q121) = D. No tangent passes through an inside point.\nQ22 (paper Q122) = B. 15² + 20² = 25².\nQ23 (paper Q123) = B. By similar triangles.\nQ24 (paper Q124) = C. Equal base and height.\nQ25 (paper Q125) = A. AD = (√3/2) AB.\nQ26 (paper Q126) = B. 180 - 130.\nQ27 (paper Q127) = C. s = 20, so use Heron's formula.\nQ28 (paper Q128) = B. A circle encloses the most area.\nQ29 (paper Q129) = B. 1.5 x 30 x 50.\nQ30 (paper Q130) = C. 98π = 2πr².\nQ31 (paper Q131) = A. The slant height is 13 cm.\nQ32 (paper Q132) = C. The radii are 3 : 4.\nQ33 (paper Q133) = A. The circumference is 88 m.\nQ34 (paper Q134) = D. The side is 12 cm.\nQ35 (paper Q135) = C. A = 45°.\nQ36 (paper Q136) = A. A + B = 90° and A - B = 30°.\nQ37 (paper Q137) = C. cos A = sin² A.\nQ38 (paper Q138) = A. Each fraction equals 1.\nQ39 (paper Q139) = A. 300 - 300/√3.\nQ40 (paper Q140) = B. Divide through by cos θ.\nQ41 (paper Q141) = C. Complementary pairs give 1.\nQ42 (paper Q142) = A. The sides are 4√3 and 4.\nQ43 (paper Q143) = A. m is the average of the limits.\nQ44 (paper Q144) = C. Deviations cancel out.",
+   "sections": [
+    {
+     "title": "2016 · Q101-144",
+     "questions": [
+      {
+       "id": "tgtps22-1",
+       "no": 1,
+       "label": "Q1.",
+       "text": "If the profit on selling a commodity is 12 1/2%, the ratio of cost price to selling price is",
+       "options": [
+        "A) 9 : 8",
+        "B) 8 : 9",
+        "C) 5 : 4",
+        "D) 4 : 5"
+       ]
+      },
+      {
+       "id": "tgtps22-2",
+       "no": 2,
+       "label": "Q2.",
+       "text": "If the rate of simple interest is 4 1/18% per annum, the interest on ₹90 in 1 day is",
+       "options": [
+        "A) ₹0.1",
+        "B) ₹1",
+        "C) ₹0.01",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-3",
+       "no": 3,
+       "label": "Q3.",
+       "text": "If 30% of A = 40% of B = 50% of C, then A : B : C is",
+       "options": [
+        "A) 3 : 4 : 5",
+        "B) 20 : 15 : 12",
+        "C) 5 : 4 : 3",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-4",
+       "no": 4,
+       "label": "Q4.",
+       "text": "The price of a commodity is increased by 20%. To get the previous price, the present price must be reduced by",
+       "options": [
+        "A) 20%",
+        "B) 16 2/3%",
+        "C) 25%",
+        "D) 10%"
+       ]
+      },
+      {
+       "id": "tgtps22-5",
+       "no": 5,
+       "label": "Q5.",
+       "text": "The cost price of 30 pens equals the selling price of 20 pens. The rate of profit is",
+       "options": [
+        "A) 50%",
+        "B) 33 1/3%",
+        "C) 20%",
+        "D) 25%"
+       ]
+      },
+      {
+       "id": "tgtps22-6",
+       "no": 6,
+       "label": "Q6.",
+       "text": "The ratio of the ages of father and son is (a + b) : (a - b). The father is (a² + 2ab + b²) years old. The son's age is",
+       "options": [
+        "A) a + b",
+        "B) a² + b²",
+        "C) a² - b²",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-7",
+       "no": 7,
+       "label": "Q7.",
+       "text": "If 6 1/4% of a number is 15, the number is",
+       "options": [
+        "A) 420",
+        "B) 200",
+        "C) 340",
+        "D) 240"
+       ]
+      },
+      {
+       "id": "tgtps22-8",
+       "no": 8,
+       "label": "Q8.",
+       "text": "In a savings passbook the balance is ₹70. If the next balance is ₹400, the amount in the deposit column of that line is",
+       "options": [
+        "A) ₹300",
+        "B) ₹470",
+        "C) ₹330",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-9",
+       "no": 9,
+       "label": "Q9.",
+       "text": "The factors of x² - 4x - 21 are",
+       "options": [
+        "A) (x - 7) and (x - 3)",
+        "B) (x + 7) and (x - 3)",
+        "C) (x - 7) and (x + 3)",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-10",
+       "no": 10,
+       "label": "Q10.",
+       "text": "If 2 is subtracted from the numerator and 1 added to the denominator, a fraction becomes 1/3. If 5 is subtracted from the numerator and 3 from the denominator, it becomes 1/4. The fraction is",
+       "options": [
+        "A) 10/23",
+        "B) 15/26",
+        "C) 13/24",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-11",
+       "no": 11,
+       "label": "Q11.",
+       "text": "For what value of k does the pair 5x + 2y = 2k and 2(k + 1)x + ky = 3k + 4 have infinitely many solutions?",
+       "options": [
+        "A) k = 5",
+        "B) k = 4",
+        "C) k = 2/3",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-12",
+       "no": 12,
+       "label": "Q12.",
+       "text": "The ratio of the sum to the product of the roots of 7x² - 12x + 18 = 0 is",
+       "options": [
+        "A) 7 : 12",
+        "B) 7 : 18",
+        "C) 2 : 3",
+        "D) 13 : 12"
+       ]
+      },
+      {
+       "id": "tgtps22-13",
+       "no": 13,
+       "label": "Q13.",
+       "text": "For three consecutive positive integers, the square of the first plus the product of the other two is 46. The integers are",
+       "options": [
+        "A) 3, 4, 5",
+        "B) 5, 6, 7",
+        "C) 4, 5, 6",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-14",
+       "no": 14,
+       "label": "Q14.",
+       "text": "If log₂3 = a, then the value of log₈27 is",
+       "options": [
+        "A) a",
+        "B) 3/2",
+        "C) 0",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-15",
+       "no": 15,
+       "label": "Q15.",
+       "text": "If A = {1, 2, 3, 4, 5} and B = {2, 4, 6, 8}, then A ∪ B is",
+       "options": [
+        "A) {1, 2, 3, 4, 5}",
+        "B) {2, 4, 6, 8}",
+        "C) {1, 2, 3, 4, 5, 6, 8}",
+        "D) {2, 4}"
+       ]
+      },
+      {
+       "id": "tgtps22-16",
+       "no": 16,
+       "label": "Q16.",
+       "text": "Which one of the following is not true?",
+       "options": [
+        "A) A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)",
+        "B) If A ⊆ B, then A ∩ B = B",
+        "C) A - (B ∪ C) = (A - B) ∩ (A - C)",
+        "D) A set of n elements has a power set of 2^n elements"
+       ]
+      },
+      {
+       "id": "tgtps22-17",
+       "no": 17,
+       "label": "Q17.",
+       "text": "The least value of x which satisfies 4(x - 2) ≤ 5(x - 4) is",
+       "options": [
+        "A) 10",
+        "B) 12",
+        "C) 15",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-18",
+       "no": 18,
+       "label": "Q18.",
+       "text": "If the areas of two similar triangles are in the ratio 25 : 81, the ratio of their corresponding sides is",
+       "options": [
+        "A) 25 : 81",
+        "B) 81 : 25",
+        "C) 5 : 9",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-19",
+       "no": 19,
+       "label": "Q19.",
+       "text": "If an angle of a parallelogram is twice its adjacent angle, the smallest angle is",
+       "options": [
+        "A) 120°",
+        "B) 60°",
+        "C) 90°",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-20",
+       "no": 20,
+       "label": "Q20.",
+       "text": "An equilateral triangle of side 9 cm is inscribed in a circle. The radius of the circle is",
+       "options": [
+        "A) 3√3 cm",
+        "B) 3√2 cm",
+        "C) 3 cm",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-21",
+       "no": 21,
+       "label": "Q21.",
+       "text": "Which statement is not true?",
+       "options": [
+        "A) A line cutting a circle in two points is a secant",
+        "B) A line meeting a circle at one point only is a tangent",
+        "C) The point at which a line touches the circle is the point of contact",
+        "D) A tangent can be drawn from a point inside the circle"
+       ]
+      },
+      {
+       "id": "tgtps22-22",
+       "no": 22,
+       "label": "Q22.",
+       "text": "The hypotenuse of a right-angled triangle is 25 cm. One side is 5 cm longer than the other. The sides are",
+       "options": [
+        "A) 10 cm, 15 cm",
+        "B) 15 cm, 20 cm",
+        "C) 12 cm, 17 cm",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-23",
+       "no": 23,
+       "label": "Q23.",
+       "text": "In triangle ABC, ∠BAC = 90° and AD ⊥ BC. Which is true?",
+       "options": [
+        "A) AB·AC = BC²",
+        "B) BC·CD = AC²",
+        "C) BD·CD = AC²",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-24",
+       "no": 24,
+       "label": "Q24.",
+       "text": "Two parallelograms stand on equal bases between the same parallels. The ratio of their areas is",
+       "options": [
+        "A) 1 : 2",
+        "B) 2 : 1",
+        "C) 1 : 1",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-25",
+       "no": 25,
+       "label": "Q25.",
+       "text": "In an equilateral triangle ABC, if AD ⊥ BC, then",
+       "options": [
+        "A) 3AB² = 4AD²",
+        "B) 4AB² = 3AD²",
+        "C) 2AB² = 3AD²",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-26",
+       "no": 26,
+       "label": "Q26.",
+       "text": "If the angle between two radii of a circle is 130°, the angle between the tangents at their ends is",
+       "options": [
+        "A) 65°",
+        "B) 50°",
+        "C) 40°",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-27",
+       "no": 27,
+       "label": "Q27.",
+       "text": "The differences between the semi-perimeter and the sides of a triangle are 8 cm, 7 cm and 5 cm. Its area is",
+       "options": [
+        "A) 20√7 cm²",
+        "B) 10√14 cm²",
+        "C) 20√14 cm²",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-28",
+       "no": 28,
+       "label": "Q28.",
+       "text": "If the circumference of a circle and the perimeter of a square are equal, then",
+       "options": [
+        "A) area of circle = area of square",
+        "B) area of circle > area of square",
+        "C) area of circle < area of square",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-29",
+       "no": 29,
+       "label": "Q29.",
+       "text": "A river 1.5 m deep and 30 m wide flows at 3 km/h. The volume of water running into the sea per minute is",
+       "options": [
+        "A) 2000 m³",
+        "B) 2250 m³",
+        "C) 2500 m³",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-30",
+       "no": 30,
+       "label": "Q30.",
+       "text": "A metal cylinder of radius 7 cm and height 2 cm is melted into a cone of height 6 cm. The base radius of the cone is",
+       "options": [
+        "A) 4 cm",
+        "B) 5 cm",
+        "C) 7 cm",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-31",
+       "no": 31,
+       "label": "Q31.",
+       "text": "The base radius of a cone is 5 cm and its height is 12 cm. Its curved surface area is",
+       "options": [
+        "A) 65π cm²",
+        "B) 60π cm²",
+        "C) 30π cm²",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-32",
+       "no": 32,
+       "label": "Q32.",
+       "text": "The volumes of two spheres are in the ratio 27 : 64. The ratio of their surface areas is",
+       "options": [
+        "A) 3 : 4",
+        "B) 4 : 3",
+        "C) 9 : 16",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-33",
+       "no": 33,
+       "label": "Q33.",
+       "text": "A wheel covers 88 km in 1000 revolutions. Its diameter is",
+       "options": [
+        "A) 28 m",
+        "B) 14 m",
+        "C) 24 m",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-34",
+       "no": 34,
+       "label": "Q34.",
+       "text": "The total surface area of a cube is 864 cm². Its volume is",
+       "options": [
+        "A) 3456 cm³",
+        "B) 432 cm³",
+        "C) 3465 cm³",
+        "D) 1728 cm³"
+       ]
+      },
+      {
+       "id": "tgtps22-35",
+       "no": 35,
+       "label": "Q35.",
+       "text": "In triangle ABC, ∠B = 90° and AB : AC = 1 : √2. The value of 2 tan A / (1 + tan² A) is",
+       "options": [
+        "A) 2",
+        "B) 1/2",
+        "C) 1",
+        "D) 3"
+       ]
+      },
+      {
+       "id": "tgtps22-36",
+       "no": 36,
+       "label": "Q36.",
+       "text": "If sin(A + B) = 1 and cos(A - B) = √3/2, where A > B, then B is",
+       "options": [
+        "A) 30°",
+        "B) 45°",
+        "C) 90°",
+        "D) 60°"
+       ]
+      },
+      {
+       "id": "tgtps22-37",
+       "no": 37,
+       "label": "Q37.",
+       "text": "If cos A + cos² A = 1, then sin² A + sin⁴ A is",
+       "options": [
+        "A) 1/2",
+        "B) 2",
+        "C) 1",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-38",
+       "no": 38,
+       "label": "Q38.",
+       "text": "The value of cos 31°/sin 59° - sin 63°/cos 27° is",
+       "options": [
+        "A) 0",
+        "B) 1",
+        "C) -1",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-39",
+       "no": 39,
+       "label": "Q39.",
+       "text": "From the top of a 300 m tower, the angles of depression of two objects on the same side are 45° and 60°. The distance between them is (√3 = 1.73)",
+       "options": [
+        "A) 127 m",
+        "B) 117 m",
+        "C) 217 m",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-40",
+       "no": 40,
+       "label": "Q40.",
+       "text": "If tan θ = a/b, then (a sin θ + b cos θ)/(a sin θ - b cos θ) is",
+       "options": [
+        "A) (a² - b²)/(a² + b²)",
+        "B) (a² + b²)/(a² - b²)",
+        "C) a/b",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-41",
+       "no": 41,
+       "label": "Q41.",
+       "text": "The value of tan 7° tan 13° tan 60° tan 77° tan 83° is",
+       "options": [
+        "A) 1",
+        "B) 1/√3",
+        "C) √3",
+        "D) 2"
+       ]
+      },
+      {
+       "id": "tgtps22-42",
+       "no": 42,
+       "label": "Q42.",
+       "text": "In a rectangle, the angle between a diagonal and a side is 30° and the diagonal is 8 cm. The area is",
+       "options": [
+        "A) 16√3 cm²",
+        "B) 16 cm²",
+        "C) 16/√3 cm²",
+        "D) 32 cm²"
+       ]
+      },
+      {
+       "id": "tgtps22-43",
+       "no": 43,
+       "label": "Q43.",
+       "text": "If m is the midpoint and u the upper limit of a class, the lower limit is",
+       "options": [
+        "A) 2m - u",
+        "B) 2m + u",
+        "C) m - u",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps22-44",
+       "no": 44,
+       "label": "Q44.",
+       "text": "If x̄ is the mean of x1, ..., xn, then the sum of (xi - x̄) is",
+       "options": [
+        "A) -1",
+        "B) 1",
+        "C) 0",
+        "D) None of the above"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 23,
+   "title": "Maths 2: 2016 paper",
+   "kind": "PYQ · 2016",
+   "context": "Answer key (source of truth), prepared by us, not official:\nQ1 (paper Q145) = B. 10 + 15.\nQ2 (paper Q146) = B. x + 3 = 24.\nQ3 (paper Q147) = A. 50 - 37.\nQ4 (paper Q148) = C. 5 x 100 - 10.\nQ5 (paper Q149) = C. 22 + (9/15) x 4.\nQ6 (paper Q150) = A. 8 out of 40.",
+   "sections": [
+    {
+     "title": "2016 · Q145-150",
+     "questions": [
+      {
+       "id": "tgtps23-1",
+       "no": 1,
+       "label": "Q1.",
+       "text": "For classes 0-5, 5-10, 10-15, 15-20, 20-25 with frequencies 10, 15, 12, 20, 9, the sum of the lower limits of the median class and the modal class is",
+       "options": [
+        "A) 15",
+        "B) 25",
+        "C) 30",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps23-2",
+       "no": 2,
+       "label": "Q2.",
+       "text": "The median of 8, 9, 12, 18, x+2, x+4, 30, 31, 34, 39 is 24. The value of x is",
+       "options": [
+        "A) 22",
+        "B) 21",
+        "C) 20",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps23-3",
+       "no": 3,
+       "label": "Q3.",
+       "text": "The cumulative frequencies below 10, 20, 30, 40, 50, 60 marks are 17, 22, 29, 37, 50, 60. The number of students from 40 to 50 is",
+       "options": [
+        "A) 13",
+        "B) 8",
+        "C) 10",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps23-4",
+       "no": 4,
+       "label": "Q4.",
+       "text": "If the mean of x is 100, the mean of 5x - 10 is",
+       "options": [
+        "A) 500",
+        "B) -1000",
+        "C) 490",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps23-5",
+       "no": 5,
+       "label": "Q5.",
+       "text": "For classes 10-14, 14-18, 18-22, 22-26, 26-30 with frequencies 5, 11, 16, 25, 19, the mode is",
+       "options": [
+        "A) 23.5",
+        "B) 24",
+        "C) 24.4",
+        "D) None of the above"
+       ]
+      },
+      {
+       "id": "tgtps23-6",
+       "no": 6,
+       "label": "Q6.",
+       "text": "For classes of width 10 from 0 to 100 with frequencies 1, 4, 4, 8, 5, 1, 6, 7, 3, 1, the percentage frequency of class 30-40 is",
+       "options": [
+        "A) 20",
+        "B) 40",
+        "C) 60",
+        "D) None of the above"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 };

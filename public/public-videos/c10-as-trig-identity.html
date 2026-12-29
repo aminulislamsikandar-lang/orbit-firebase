@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – sin²θ + cos²θ = 1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="ত্ৰিকোণমিতিক অভেদৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',OX=530,OY=335,L=165;
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function quad(v,col,al){g.beginPath();v.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.globalAlpha=al*.3;g.fillStyle=col;g.fill();g.globalAlpha=al;g.shadowColor=col;g.shadowBlur=10;g.strokeStyle=col;g.lineWidth=3;g.stroke();g.shadowBlur=0;g.globalAlpha=1}
+function thd(t){if(t<25)return 30;if(t<28)return 30+45*ss(p(t,25,28));if(t<33)return 75-60*ss(p(t,28,33));if(t<36.5)return 15+15*ss(p(t,33,36.5));return 30}
+const caps=[[0,"sin²θ + cos²θ = 1 কিয় সদায় সঁচা? আজি বৰ্গ আঁকি চাম!"],[4.4,"প্ৰশ্ন: প্ৰমাণ কৰা: sin²θ + cos²θ = 1। তাৰ পাছত θ = 30° ত পৰীক্ষা কৰা।"],[5.5,"অতিভুজ 1 একক লোৱা এটা সমকোণী ত্ৰিভুজ লওঁ, য’ত এটা কোণ θ।"],[8.5,"তেতিয়া θ ৰ কাষৰ বাহু cos θ আৰু বিপৰীত বাহু sin θ।"],[11,"এতিয়া তিনিওটা বাহুৰ ওপৰত বৰ্গ আঁকোঁ।"],[13,"cos θ বাহুৰ বৰ্গৰ কালি cos²θ, sin θ বাহুৰ বৰ্গৰ কালি sin²θ আৰু অতিভুজৰ বৰ্গৰ কালি 1² = 1।"],[17,"পাইথাগোৰাছ উপপাদ্য: দুটা সৰু বৰ্গৰ কালিৰ যোগফল = ডাঙৰ বৰ্গৰ কালি।"],[19,"গতিকে cos²θ + sin²θ = 1।"],[25,"এতিয়া কোণ θ বঢ়াই-কমাই চাওঁ।"],[28,"θ বাঢ়িলে sin²θ ডাঙৰ আৰু cos²θ সৰু হয়।"],[31,"θ কমিলে ঠিক ওলোটা হয়। কিন্তু দুয়োটাৰ যোগফল সদায় 1!"],[36.5,"θ = 30° ত পৰীক্ষা কৰোঁ: sin 30° = 1/2, cos 30° = √3/2।"],[39,"(1/2)² + (√3/2)² = 1/4 + 3/4 = 1 ✓"],[41.5,"বাহ! sin²θ + cos²θ = 1।"],[45.2,"মনত ৰাখিবা: sin²θ + cos²θ = 1 যিকোনো কোণ θ ৰ বাবে সঁচা!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.8));g.save();g.globalAlpha=a;g.fillStyle=BL;g.fillRect(420,380-60*k,60*k,60*k);g.fillStyle=GR;g.fillRect(480,380-40*k,40*k,40*k);g.fillStyle=YE;g.fillRect(520,380-80*k,80*k,80*k);g.restore();
+ tx('ত্ৰিকোণমিতিক অভেদ',W/2,120,46,'#fff','center',a);tx('sin²θ + cos²θ = 1',W/2,168,36,BL,'center',a);tx('দশম শ্ৰেণী  •  ত্ৰিকোণমিতি',W/2,204,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('প্ৰমাণ কৰা:',30,72,22,'#fff','left',qa);tx('sin²θ + cos²θ = 1',30,110,28,BL,'left',qa);tx('θ = 30° ত পৰীক্ষা',30,140,19,YE,'left',qa);ln(30,152,340,152,'#2a3440',1,qa);
+const th=thd(t)*Math.PI/180,s=Math.sin(th),c=Math.cos(th);
+const O=[OX,OY],A=[OX+c*L,OY],B=[OX+c*L,OY-s*L];
+// triangle
+const tp=eo(p(t,5.6,7.4));
+g.shadowColor='#fff';g.shadowBlur=8;ln(O[0],O[1],O[0]+(A[0]-O[0])*tp,O[1],'#fff',4);ln(A[0],A[1],A[0],A[1]+(B[1]-A[1])*tp,'#fff',4);ln(O[0],O[1],O[0]+(B[0]-O[0])*tp,O[1]+(B[1]-O[1])*tp,'#fff',4);g.shadowBlur=0;
+// right angle
+if(tp>.95){g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(A[0]-12,A[1]);g.lineTo(A[0]-12,A[1]-12);g.lineTo(A[0],A[1]-12);g.stroke()}
+// angle arc
+const aa=eo(p(t,7.4,8.4));g.globalAlpha=aa;g.strokeStyle=OR;g.lineWidth=3;g.beginPath();g.arc(O[0],O[1],40,-th,0);g.stroke();g.globalAlpha=1;tx('θ',O[0]+52,O[1]-10,22,OR,'left',aa);
+// side labels
+tx('cos θ',(O[0]+A[0])/2,O[1]-12,20,BL,'center',eo(p(t,8.6,9.4))*(t<11?1:.0));tx('sin θ',A[0]+10,(A[1]+B[1])/2+6,20,GR,'left',eo(p(t,9,9.8))*(t<11?1:.0));tx('1',(O[0]+B[0])/2-14,(O[1]+B[1])/2-12,24,YE,'right',eo(p(t,9.4,10.2))*(t<11?1:.0));
+// squares
+const q1=eo(p(t,11.2,13)),q2=eo(p(t,12,13.8)),q3=eo(p(t,12.8,14.6));
+if(q1>0){const d=c*L*q1;quad([O,A,[A[0],A[1]+d],[O[0],O[1]+d]],BL,1)}
+if(q2>0){const d=s*L*q2;quad([A,B,[B[0]+d,B[1]],[A[0]+d,A[1]]],GR,1)}
+if(q3>0){const d=L*q3;quad([O,B,[B[0]-s*d,B[1]-c*d],[O[0]-s*d,O[1]-c*d]],YE,1)}
+const la=eo(p(t,14,15));
+if(la>0){if(c*L>60)tx(t<25?'cos²θ':'cos²θ',O[0]+c*L/2,O[1]+c*L/2+7,22,'#fff','center',la);if(s*L>60)tx('sin²θ',A[0]+s*L/2,(A[1]+B[1])/2+7,22,'#fff','center',la);tx('1',(O[0]+B[0])/2-s*L/2,(O[1]+B[1])/2-c*L/2+10,34,'#fff','center',la)}
+// values live
+if(t>=25&&t<37){const va=eo(p(t,25,26))*(1-p(t,36,37));tx('cos²θ = '+(c*c).toFixed(2),O[0]+c*L/2,O[1]+c*L+22,18,BL,'center',va);tx('sin²θ = '+(s*s).toFixed(2),A[0]+s*L+8,A[1]+22,18,GR,'left',va)}
+// panels
+panel(t,5,10.9,a=>{tx('অতিভুজ = 1',30,215,30,YE,'left',a*eo(p(t,5.8,6.4)));tx('cos θ = কাষৰ বাহু',30,268,21,BL,'left',a*eo(p(t,8.5,9.1)));tx('sin θ = বিপৰীত বাহু',30,310,21,GR,'left',a*eo(p(t,9.2,9.8)))});
+panel(t,11,16.9,a=>{tx('বৰ্গৰ কালি',30,215,26,'#fff','left',a);tx('cos²θ',30,266,30,BL,'left',a*eo(p(t,13,13.6)));tx('sin²θ',30,314,30,GR,'left',a*eo(p(t,13.4,14)));tx('1² = 1',30,364,32,YE,'left',a*eo(p(t,13.8,14.4)))});
+panel(t,17,24.9,a=>{tx('পাইথাগোৰাছ',30,215,24,'#fff','left',a);tx('সৰু দুটা = ডাঙৰটো',30,262,20,GY,'left',a*eo(p(t,17.4,18)));tx('cos²θ + sin²θ = 1',30,326,28,YE,'left',a*eo(p(t,19,19.6)))});
+panel(t,25,36.9,a=>{const sv=Math.sin(th)**2,cv=Math.cos(th)**2;tx('θ = '+(th*180/Math.PI).toFixed(0)+'°',30,225,36,OR,'left',a);tx('sin²θ = '+sv.toFixed(2),30,285,26,GR,'left',a);tx('cos²θ = '+cv.toFixed(2),30,330,26,BL,'left',a);tx('যোগফল = '+(sv+cv).toFixed(2),30,392,32,YE,'left',a)});
+panel(t,37,44.9,a=>{tx('θ = 30°',30,212,26,OR,'left',a);tx('sin 30° = 1/2',30,258,22,GR,'left',a*eo(p(t,37.4,38)));tx('cos 30° = √3/2',30,298,22,BL,'left',a*eo(p(t,38,38.6)));tx('(1/2)² + (√3/2)²',30,344,20,'#fff','left',a*eo(p(t,39,39.6)));tx('= 1/4 + 3/4 = 1 ✓',30,392,28,YE,'left',a*eo(p(t,40,40.6)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,62);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-190,-30,380,60,14);g.fill();g.stroke();tx('sin²θ + cos²θ = 1',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(OX+Math.cos(ang)*sp*pr*2.2,OY-60+Math.sin(ang)*sp*pr*1.6,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('sin²θ + cos²θ = 1',30,225,30,YE,'left',a);tx('যিকোনো কোণ θ ৰ বাবে',30,275,22,'#fff','left',a*eo(p(t,46,46.8)));tx('বৰ্গৰ কালি = পাইথাগোৰাছ',30,318,19,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

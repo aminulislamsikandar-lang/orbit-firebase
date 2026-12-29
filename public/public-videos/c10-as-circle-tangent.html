@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – বৃত্তৰ স্পৰ্শকৰ দৈৰ্ঘ্য</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="বৃত্তৰ স্পৰ্শকৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3';
+const U=24,R=5*U,OX=520,OY=300,PX=OX+13*U,PY=OY,DP=13*U;
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function seg(x1,y1,x2,y2,pr,col,w,a,dash){if(pr<=0)return;g.shadowColor=col;g.shadowBlur=12;ln(x1,y1,x1+(x2-x1)*pr,y1+(y2-y1)*pr,col,w||4,a,dash);g.shadowBlur=0}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(x,y,(r||7)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const cosA=5/13,sinA=12/13,A=[OX+R*cosA,OY-R*sinA],B=[OX+R*cosA,OY+R*sinA],PSI=Math.asin(5/13);
+function rmark(v,P1,P2,al){const l1=Math.hypot(P1[0]-v[0],P1[1]-v[1]),l2=Math.hypot(P2[0]-v[0],P2[1]-v[1]),a=[(P1[0]-v[0])/l1*14,(P1[1]-v[1])/l1*14],b=[(P2[0]-v[0])/l2*14,(P2[1]-v[1])/l2*14];g.globalAlpha=al;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(v[0]+a[0],v[1]+a[1]);g.lineTo(v[0]+a[0]+b[0],v[1]+a[1]+b[1]);g.lineTo(v[0]+b[0],v[1]+b[1]);g.stroke();g.globalAlpha=1}
+const caps=[[0,"বৃত্তৰ স্পৰ্শকৰ দৈৰ্ঘ্য কেনেকৈ উলিয়াম? আজি এডাল ৰেখা ঘূৰাই চাম!"],[4.4,"প্ৰশ্ন: O কেন্দ্ৰৰ বৃত্তৰ ব্যাসাৰ্ধ 5 cm। বাহিৰৰ বিন্দু P, O ৰ পৰা 13 cm দূৰত্বত। P ৰ পৰা স্পৰ্শক PA ৰ দৈৰ্ঘ্য কিমান?"],[5.5,"এইয়া বৃত্ত আৰু ইয়াৰ কেন্দ্ৰ O।"],[8,"বৃত্তৰ বাহিৰত P বিন্দু, যাৰ দূৰত্ব OP = 13 cm।"],[10.5,"P ৰ মাজেদি এডাল ৰেখা ঘূৰাওঁ। এতিয়া ৰেখাডালে বৃত্তক দুটা ঠাইত কাটিছে।"],[13,"আৰু অলপ ঘূৰালে দুটা বিন্দু লগ লাগি এটা হৈ যায়। ৰেখাডালে বৃত্তক মাত্ৰ এটা বিন্দুত স্পৰ্শ কৰিলে!"],[14.5,"এইডালেই স্পৰ্শক, আৰু স্পৰ্শ কৰা বিন্দু A।"],[15.5,"A ত ব্যাসাৰ্ধ OA টানিলে ই স্পৰ্শকৰ ওপৰত লম্ব, অৰ্থাৎ ∠OAP = 90°।"],[17,"গতিকে ΔOAP এটা সমকোণী ত্ৰিভুজ, য’ত OA = 5 আৰু অতিভুজ OP = 13।"],[24,"পাইথাগোৰাছ উপপাদ্যৰ পৰা: OP² = OA² + AP²।"],[26,"13² = 5² + AP², অৰ্থাৎ 169 = 25 + AP²।"],[28.5,"AP² = 169 − 25 = 144।"],[30,"গতিকে AP = √144 = 12 cm।"],[32,"বৃত্তৰ তলৰ ফালেও P ৰ পৰা আন এডাল স্পৰ্শক PB টানিব পাৰি।"],[35,"দুয়োডাল ত্ৰিভুজ একে, গতিকে PB = 12 cm। অৰ্থাৎ PA = PB।"],[41.5,"বাহ! স্পৰ্শকৰ দৈৰ্ঘ্য PA = 12 cm।"],[45.2,"মনত ৰাখিবা: বাহিৰৰ বিন্দুৰ পৰা টনা দুডাল স্পৰ্শকৰ দৈৰ্ঘ্য সমান!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);g.save();g.globalAlpha=a;const pr=eo(p(t,.3,1.6));g.strokeStyle=BL;g.lineWidth=5;g.beginPath();g.arc(400,330,60*pr,0,7);g.stroke();seg(430,360-0,620,360,eo(p(t,1,2.4)),GR,4,a);g.restore();
+ tx('বৃত্ত আৰু স্পৰ্শক',W/2,130,48,'#fff','center',a);tx('স্পৰ্শকৰ দৈৰ্ঘ্য কেনেকৈ উলিয়াম?',W/2,180,30,BL,'center',a);tx('দশম শ্ৰেণী  •  বৃত্ত',W/2,218,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('r = 5 cm ,  OP = 13 cm',30,80,24,BL,'left',qa);tx('PA = ?',30,122,28,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// circle
+const cp=eo(p(t,5.6,7));g.save();g.globalAlpha=.12*cp;g.fillStyle=BL;g.beginPath();g.arc(OX,OY,R,0,7);g.fill();g.restore();
+g.shadowColor=BL;g.shadowBlur=14;g.strokeStyle=BL;g.lineWidth=5;g.beginPath();g.arc(OX,OY,R,-Math.PI/2,-Math.PI/2+TWO()*cp);g.stroke();g.shadowBlur=0;
+function TWO(){return Math.PI*2}
+dot(OX,OY,'#fff',eb(p(t,6.5,7.1)),5);tx('O',OX-14,OY+24,22,'#fff','center',eo(p(t,6.5,7.1)));
+dot(PX,PY,YE,eb(p(t,8,8.6)),8);tx('P',PX+18,PY+8,22,YE,'left',eo(p(t,8,8.6)));
+if(t>=8.6){const dp=eo(p(t,8.6,9.8));seg(OX,OY,PX,PY,dp,'#fff',2.5,1,[8,6]);tx('13',(OX+PX)/2,OY+28,22,'#fff','center',eo(p(t,9.6,10.2)))}
+// sweeping line
+if(t>=10.4&&t<32.5){const sw=t<13.6?PSI*eo(p(t,10.6,13.6)):PSI,isT=sw>=PSI-.003,col=isT?GR:RD,la=eo(p(t,10.4,11))*(1-p(t,32,32.5));
+ const dx=-Math.cos(sw),dy=-Math.sin(sw);g.globalAlpha=la;seg(PX-dx*30,PY-dy*30,PX+dx*440,PY+dy*440,1,col,4);g.globalAlpha=1;
+ const wd=-DP*Math.cos(sw),disc=wd*wd-(DP*DP-R*R);
+ if(!isT&&disc>0){[-wd-Math.sqrt(disc),-wd+Math.sqrt(disc)].forEach(s=>dot(PX+dx*s,PY+dy*s,YE,la,6))}
+ // rotating angle arc at P
+ if(t<13.7){g.globalAlpha=la;g.strokeStyle=OR;g.lineWidth=2;g.beginPath();g.arc(PX,PY,50,Math.PI,Math.PI+sw);g.stroke();g.globalAlpha=1}}
+// A
+if(t>=13.6){const k=eb(p(t,13.6,14.2));dot(A[0],A[1],YE,k*1.3,8);tx('A',A[0]-8,A[1]-14,22,YE,'center',eo(p(t,13.8,14.4)));const q=t-13.8;if(q>0&&q<1.8){const ph=q/1.8;g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(A[0],A[1],10+ph*36,0,7);g.stroke();g.globalAlpha=1}}
+// OA and right angle
+if(t>=15.5){const ra=eo(p(t,15.5,16.5));seg(OX,OY,A[0],A[1],ra,GR,4);rmark(A,[OX,OY],[PX,PY],eo(p(t,16.2,17)));tx('5',(OX+A[0])/2-14,(OY+A[1])/2-6,22,GR,'center',eo(p(t,16.4,17.2)))}
+// triangle fill
+if(t>=17){const fa=eo(p(t,17,18.5))*(1-p(t,32,33));g.globalAlpha=.22*fa;g.fillStyle=BL;g.beginPath();g.moveTo(OX,OY);g.lineTo(A[0],A[1]);g.lineTo(PX,PY);g.closePath();g.fill();g.globalAlpha=1}
+if(t>=17)tx(t<30?'AP = ?':'AP = 12',(A[0]+PX)/2+14,(A[1]+PY)/2-14,24,YE,'left',eo(p(t,17.5,18.3)));
+// B
+if(t>=32.4){const bp=eo(p(t,32.4,34));seg(PX,PY,B[0],B[1],bp,GR,4);seg(OX,OY,B[0],B[1],eo(p(t,33.6,34.6)),GR,4);dot(B[0],B[1],YE,eb(p(t,33.8,34.4))*1.3,8);tx('B',B[0]-8,B[1]+28,22,YE,'center',eo(p(t,34,34.6)));rmark(B,[OX,OY],[PX,PY],eo(p(t,34.4,35)));
+ if(t>=35){const fa=eo(p(t,35,36));g.globalAlpha=.22*fa;g.fillStyle=OR;g.beginPath();g.moveTo(OX,OY);g.lineTo(B[0],B[1]);g.lineTo(PX,PY);g.closePath();g.fill();g.globalAlpha=1;tx('PB = 12',(B[0]+PX)/2+14,(B[1]+PY)/2+30,24,OR,'left',fa)}}
+// panels
+panel(t,5,9.9,a=>{tx('বৃত্ত',30,210,26,'#fff','left',a);tx('r = OA = 5 cm',30,262,26,GR,'left',a*eo(p(t,6.5,7.1)));tx('OP = 13 cm',30,312,26,YE,'left',a*eo(p(t,8.6,9.2)))});
+panel(t,10.4,16.9,a=>{tx('স্পৰ্শক',30,210,28,'#fff','left',a);tx('বৃত্তক এটা বিন্দুত স্পৰ্শ',30,258,19,GY,'left',a*eo(p(t,13.5,14.1)));tx('∠OAP = 90°',30,320,32,YE,'left',a*eo(p(t,15.8,16.4)))});
+panel(t,17,23.9,a=>{tx('ΔOAP সমকোণী',30,210,26,'#fff','left',a);tx('অতিভুজ OP = 13',30,262,24,BL,'left',a*eo(p(t,17.5,18.1)));tx('OA = 5',30,306,24,GR,'left',a*eo(p(t,18.5,19.1)));tx('AP = ?',30,356,30,YE,'left',a*eo(p(t,19.5,20.1)))});
+panel(t,24,31.9,a=>{tx('OP² = OA² + AP²',30,210,22,GY,'left',a);tx('13² = 5² + AP²',30,258,24,BL,'left',a*eo(p(t,26,26.6)));tx('169 = 25 + AP²',30,302,24,BL,'left',a*eo(p(t,27,27.6)));tx('AP² = 144',30,350,28,GR,'left',a*eo(p(t,28.5,29.1)));tx('AP = 12 cm',30,406,34,YE,'left',a*eo(p(t,30,30.6)))});
+panel(t,32,44.9,a=>{tx('দ্বিতীয় স্পৰ্শক PB',30,210,22,'#fff','left',a);tx('ΔOBP ≅ ΔOAP',30,258,22,GY,'left',a*eo(p(t,34.5,35.1)));tx('PB = 12 cm',30,312,30,OR,'left',a*eo(p(t,35.5,36.1)));tx('PA = PB',30,368,34,YE,'left',a*eo(p(t,37.5,38.1)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,75);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-150,-30,300,60,14);g.fill();g.stroke();tx('PA = 12 cm',0,10,28,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(A[0]+(PX-A[0])/2+Math.cos(ang)*sp*pr*2,OY+Math.sin(ang)*sp*pr*1.6,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('বাহিৰৰ বিন্দুৰ পৰা',30,222,24,'#fff','left',a);tx('স্পৰ্শক দুডাল সমান',30,272,28,YE,'left',a*eo(p(t,46,46.8)));tx('PA = PB',30,326,34,BL,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

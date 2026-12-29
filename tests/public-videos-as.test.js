@@ -6,9 +6,9 @@ const V = require(path.join(ROOT, 'publicvideos.js')), html = fs.readFileSync(pa
 let pass = 0, fail = 0;
 const t = (n, ok, x) => { if (ok) pass++; else { fail++; console.log('FAIL  ' + n + (x ? '  ' + x : '')); } };
 const as = V.filter(v => v.med === 'Assamese');
-t('8 Assamese Class 10 videos listed', as.length === 8 && as.every(v => v.cls === 10 && v.org === 'seba'));
+t('45 Assamese Class 10 videos listed', as.length === 45 && as.every(v => v.cls === 10 && v.org === 'seba'));
 t('the older English video has no medium lock (everyone in Class 10)', V.find(v => v.id === 'pv-c10-sky-blue') && !V.find(v => v.id === 'pv-c10-sky-blue').med);
-t('every video sits in a subject folder: Maths x7, Science x2', V.every(v => v.subject) && V.filter(v => v.subject === 'Mathematics').length === 7 && V.filter(v => v.subject === 'Science').length === 2 && V.find(v => v.id === 'pv-c10as-concave-mirror').subject === 'Science');
+t('every video sits in a subject folder: Maths x46, Science x2', V.every(v => v.subject) && V.filter(v => v.subject === 'Mathematics').length === 46 && V.filter(v => v.subject === 'Science').length === 2 && V.find(v => v.id === 'pv-c10as-concave-mirror').subject === 'Science');
 t('ids are unique and every file exists', new Set(V.map(v => v.id)).size === V.length && V.every(v => fs.existsSync(path.join(ROOT, 'public/public-videos', v.file))));
 t('titles are Assamese script and short', as.every(v => /[\u0980-\u09FF]/.test(v.title) && v.title.length < 60 && /[\u0980-\u09FF]/.test(v.desc)));
 for (const v of as) {
@@ -22,8 +22,8 @@ t('index.html: Public Videos filter checks class, board and medium', !!m && /v\.
 if (m) {
   const f = new Function('PVS', 'COURSE', 'return PVS.filter(v=>' + m[1] + ')');
   const list = f(V, { org: 'seba', cls: 10, med: 'Assamese' }).map(v => v.id), eng = f(V, { org: 'seba', cls: 10, med: 'English' }).map(v => v.id);
-  t('SEBA 10 Assamese student sees all 9', list.length === 9);
-  t('SEBA 10 English student sees only the English-voice one', eng.length === 1 && eng[0] === 'pv-c10-sky-blue');
+  t('SEBA 10 Assamese student sees all 46', list.length === 46);
+  t('SEBA 10 English student sees only the English ones', eng.length === 3 && eng[0] === 'pv-c10-sky-blue' && eng.every(id => !/c10as/.test(id)));
   t('Class 9 student and a CBSE Class 10 Assamese lock see none of the Assamese videos', f(V, { org: 'seba', cls: 9, med: 'Assamese' }).length === 0 && f(V, { org: 'cbse', cls: 10, med: 'Assamese' }).every(id => !/c10as/.test(id.id)));
   t('no course yet (null) or own course: all listed (old behaviour)', f(V, null).length === V.length && f(V, { own: true }).length === V.length);
 }

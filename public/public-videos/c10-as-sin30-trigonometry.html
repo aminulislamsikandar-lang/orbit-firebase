@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – sin 30° = 1/2 কিয়?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="sin 30° ৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3';
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function seg(x1,y1,x2,y2,pr,col,w,a){if(pr<=0)return;const ex=x1+(x2-x1)*pr,ey=y1+(y2-y1)*pr;g.shadowColor=col;g.shadowBlur=12;ln(x1,y1,ex,ey,col,w||4,a);g.shadowBlur=0}
+function arc(x,y,r,a0,a1,col,al){g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke();g.globalAlpha=1}
+const Pp=[650,160],Q=[550,333.2],Rr=[750,333.2],M=[650,333.2];
+const CXc=505,CYc=300,RC=110,WX=640,WS=290/360;
+const caps=[[0,"sin 30° ৰ মান 1/2 কিয় হয়? আজি ত্ৰিভুজ আৰু বৃত্তৰে চাম!"],[4.4,"প্ৰশ্ন: sin 30° ৰ মান উলিওৱা।"],[5,"আমি এটা সমবাহু ত্ৰিভুজ লওঁ, য’ত প্ৰতিটো বাহু 2 cm আৰু প্ৰতিটো কোণ 60°।"],[10,"এতিয়া P ৰ পৰা QR লৈ লম্ব টানোঁ। ই QR ৰ মধ্যবিন্দু M ত লগ লাগে।"],[12.5,"লম্বই 60° কোণটোক দুভাগ কৰিলে, প্ৰতিভাগ 30°।"],[15,"এতিয়া এটা সমকোণী ত্ৰিভুজ PQM পালোঁ। 30° কোণৰ বিপৰীত বাহু QM = 1 cm।"],[18,"অতিভুজ PQ = 2 cm, আৰু সংলগ্ন বাহু PM = √3 cm (পাইথাগোৰাছ)।"],[21,"ত্ৰিকোণমিতিত sin θ = বিপৰীত বাহু ÷ অতিভুজ।"],[23,"গতিকে sin 30° = 1 ÷ 2 = 1/2 = 0.5!"],[27,"একে ত্ৰিভুজেৰে cos 30° = সংলগ্ন ÷ অতিভুজ = √3/2।"],[29.5,"আৰু tan 30° = বিপৰীত ÷ সংলগ্ন = 1/√3।"],[33,"এতিয়া একক বৃত্তত চাওঁ। ব্যাসাৰ্ধ 1, আৰু ঘূৰি থকা বিন্দুৰ উচ্চতাই sin θ।"],[34.5,"ব্যাসাৰ্ধ 30° লৈকে ঘূৰোৱা হ’ল।"],[37,"বিন্দুটোৰ উচ্চতা ঠিক 0.5! এইটোৱেই sin 30° = 1/2।"],[40,"আৰু ঘূৰাওঁ। উচ্চতা বাঢ়ি 90° ত 1 হয়, তাৰ পাছত কমে। ঢৌৰ আকৃতি পালোঁ!"],[45.2,"বাহ! ত্ৰিভুজ আৰু বৃত্ত দুয়োটাই কয়: sin 30° = 1/2।"],[47,"মনত ৰাখিবা: ত্ৰিভুজ যিমানেই ডাঙৰ হওক, sin 30° সদায় 1/2!"]];
+function theta(t){if(t<34.5)return 0;if(t<37)return 30*eo(p(t,34.5,37));if(t<40)return 30;return 30+330*ss(p(t,40,45))}
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4);g.save();g.globalAlpha=a;const pr=eo(p(t,.4,2.4));g.beginPath();g.moveTo(480,260);g.lineTo(480-60*pr,260+104*pr);g.lineTo(480+60*pr,260+104*pr);g.closePath();g.strokeStyle=BL;g.lineWidth=4;g.stroke();g.restore();
+ tx('ত্ৰিকোণমিতি',W/2,140,48,'#fff','center',a);tx('sin 30° = 1/2 কিয়?',W/2,190,34,BL,'center',a);tx('দশম শ্ৰেণী  •  ত্ৰিকোণমিতিৰ পৰিচয়',W/2,228,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,38,15,GY,'left',qa);tx('sin 30° = ?',30,92,34,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+const tf=1-p(t,32.5,33.5);
+if(tf>0){g.save();g.globalAlpha=tf;
+ // right-half fade and highlight
+ const hl=eo(p(t,15,16.5));
+ if(hl>0){g.globalAlpha=tf*.28*hl;g.fillStyle=BL;g.beginPath();g.moveTo(...Pp);g.lineTo(...Q);g.lineTo(...M);g.closePath();g.fill();g.globalAlpha=tf}
+ const dim=1-.6*hl;
+ g.globalAlpha=tf*dim;seg(Pp[0],Pp[1],Rr[0],Rr[1],eo(p(t,5.3,6.8)),BL,4);seg(Rr[0],Rr[1],Q[0],Q[1],eo(p(t,6.3,7.8)),BL,4);g.globalAlpha=tf;seg(Q[0],Q[1],Pp[0],Pp[1],eo(p(t,5.3,6.8)),BL,4);
+ g.globalAlpha=tf;
+ const sa=eo(p(t,8,9));
+ tx('P',Pp[0],Pp[1]-14,22,'#fff','center',eo(p(t,5.5,6.2)));tx('Q',Q[0]-14,Q[1]+22,22,'#fff','center',eo(p(t,6.5,7.2)));tx('R',Rr[0]+14,Rr[1]+22,22,'#fff','center',eo(p(t,7,7.7)));
+ tx('2',(Pp[0]+Q[0])/2-16,(Pp[1]+Q[1])/2,22,GR,'center',sa*(t<15?1:1));tx('2',(Pp[0]+Rr[0])/2+16,(Pp[1]+Rr[1])/2,22,GR,'center',sa*dim);
+ tx('60°',Q[0]+30,Q[1]-8,16,YE,'left',eo(p(t,8.5,9.5)));tx('60°',Rr[0]-30,Rr[1]-8,16,YE,'right',eo(p(t,8.5,9.5))*dim);arc(Q[0],Q[1],26,-1.047,0,YE,eo(p(t,8.5,9.5)));arc(Rr[0],Rr[1],26,Math.PI,4.189,YE,eo(p(t,8.5,9.5))*dim);
+ // altitude
+ const ap=eo(p(t,10,11.5));g.setLineDash([7,6]);seg(Pp[0],Pp[1],M[0],M[1],ap,OR,3);g.setLineDash([]);
+ tx('M',M[0],M[1]+24,22,'#fff','center',eo(p(t,11,11.8)));
+ const ra=eo(p(t,11.5,12.3));g.globalAlpha=tf*ra;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(M[0]-12,M[1]);g.lineTo(M[0]-12,M[1]-12);g.lineTo(M[0],M[1]-12);g.stroke();g.globalAlpha=tf;
+ const ha=eo(p(t,12.5,13.5));arc(Pp[0],Pp[1],40,1.571,2.094,YE,ha);arc(Pp[0],Pp[1],40,1.047,1.571,YE,ha*dim);tx('30°',Pp[0]-34,Pp[1]+66,17,YE,'center',ha);tx('30°',Pp[0]+34,Pp[1]+66,17,YE,'center',ha*dim);
+ // side labels of right triangle
+ tx('1',(Q[0]+M[0])/2,Q[1]+26,26,GR,'center',eo(p(t,15.2,16)));tx('√3',M[0]+8,(Pp[1]+M[1])/2+10,24,OR,'left',eo(p(t,18,18.8)));tx('2',(Pp[0]+Q[0])/2-16,(Pp[1]+Q[1])/2,22,GR,'center',0);
+ // highlights for cos/tan
+ if(t>=27&&t<33){const c1=eo(p(t,27,27.6))*(t<29.5?1:.3);seg(M[0],M[1],Pp[0],Pp[1],c1,BL,6);const c2=eo(p(t,29.5,30.1));seg(Q[0],Q[1],M[0],M[1],c2,GR,6)}
+ g.restore()}
+// unit circle
+if(t>=33){const ca=eo(p(t,33,34.4)),th=theta(t),rad=th*Math.PI/180,px=CXc+RC*Math.cos(rad),py=CYc-RC*Math.sin(rad);
+ g.globalAlpha=ca;g.strokeStyle='#4a5a66';g.lineWidth=2;g.beginPath();g.arc(CXc,CYc,RC,0,7);g.stroke();g.globalAlpha=1;
+ ln(CXc-RC-14,CYc,CXc+RC+14,CYc,'#fff',1.5,ca);ln(CXc,CYc-RC-14,CXc,CYc+RC+14,'#fff',1.5,ca);ln(WX,CYc,WX+300,CYc,'#fff',1.5,ca);tx('1',CXc+RC+6,CYc+20,16,GY,'left',ca);
+ [90,180,270,360].forEach(d=>{const x=WX+d*WS;ln(x,CYc-5,x,CYc+5,'#fff',1.5,ca);tx(d+'°',x,CYc+24,14,GY,'center',ca)});
+ // wave
+ g.shadowColor=BL;g.shadowBlur=12;g.strokeStyle=BL;g.lineWidth=4;g.beginPath();for(let d=0;d<=th;d+=1){const x=WX+d*WS,y=CYc-RC*Math.sin(d*Math.PI/180);d?g.lineTo(x,y):g.moveTo(x,y)}g.lineTo(WX+th*WS,py);g.stroke();g.shadowBlur=0;
+ // radius, dot, guides
+ ln(CXc,CYc,px,py,'#fff',3,ca);ln(px,py,WX+th*WS,py,GY,1.5,ca*.8,[5,5]);ln(px,py,px,CYc,YE,4,ca);
+ g.shadowColor=YE;g.shadowBlur=14;g.fillStyle=YE;g.beginPath();g.arc(px,py,8,0,7);g.fill();g.beginPath();g.arc(WX+th*WS,py,6,0,7);g.fill();g.shadowBlur=0;
+ if(th>1)arc(CXc,CYc,26,-rad,0,OR,ca);
+ if(t>=36.5&&t<40.5){const la=eo(p(t,36.5,37.3))*(1-p(t,39.8,40.5));tx('0.5',px+10,(py+CYc)/2+6,22,YE,'left',la);tx('30°',CXc+34,CYc-8,18,OR,'left',la);
+  const q=t-37;if(q>0&&q<1.8){const ph=q/1.8;g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(px,py,10+ph*40,0,7);g.stroke();g.globalAlpha=1}}
+ }
+// panels
+panel(t,5,9.9,a=>{tx('সমবাহু ত্ৰিভুজ',30,210,26,'#fff','left',a);tx('বাহু = 2 cm',30,262,28,GR,'left',a*eo(p(t,8,8.6)));tx('প্ৰতিটো কোণ = 60°',30,310,22,YE,'left',a*eo(p(t,8.6,9.2)))});
+panel(t,10,14.9,a=>{tx('লম্ব PM টানোঁ',30,210,26,OR,'left',a);tx('M = QR ৰ মধ্যবিন্দু',30,260,20,'#fff','left',a*eo(p(t,11,11.6)));tx('∠P = 30° + 30°',30,308,24,YE,'left',a*eo(p(t,12.5,13.1)))});
+panel(t,15,20.9,a=>{tx('সমকোণী ত্ৰিভুজ PQM',30,208,22,'#fff','left',a);tx('বিপৰীত QM = 1',30,260,24,GR,'left',a*eo(p(t,15.2,15.8)));tx('অতিভুজ PQ = 2',30,306,24,GR,'left',a*eo(p(t,18,18.6)));tx('সংলগ্ন PM = √3',30,352,24,OR,'left',a*eo(p(t,18.4,19)))});
+panel(t,21,26.9,a=>{tx('sin θ = বিপৰীত ÷ অতিভুজ',30,210,19,GY,'left',a);tx('sin 30° = 1/2',30,275,36,YE,'left',a*eo(p(t,23,23.6)));tx('= 0.5',30,325,30,GR,'left',a*eo(p(t,25,25.6)))});
+panel(t,27,32.9,a=>{tx('cos 30° = √3/2',30,225,30,BL,'left',a*eo(p(t,27.2,27.8)));tx('tan 30° = 1/√3',30,285,30,GR,'left',a*eo(p(t,29.5,30.1)));tx('tan = বিপৰীত ÷ সংলগ্ন',30,330,18,GY,'left',a*eo(p(t,30.3,30.9)))});
+panel(t,33,45.9,a=>{const th=theta(t),sv=Math.sin(th*Math.PI/180);tx('একক বৃত্ত  (r = 1)',30,208,22,'#fff','left',a);tx('θ = '+Math.round(th)+'°',30,262,32,OR,'left',a);tx('sin θ = '+sv.toFixed(2),30,314,30,BL,'left',a);
+ if(t>=37&&t<40.5)tx('sin 30° = 1/2',30,372,30,YE,'left',a*eo(p(t,37,37.6)))});
+if(t>=45.2){const k=eb(p(t,45.2,45.9));g.save();g.translate(650,85);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-150,-32,300,64,14);g.fill();g.stroke();tx('sin 30° = 1/2',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,45.2,47)),fa=1-p(t,46.4,48),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(650+Math.cos(ang)*sp*pr*2.4,85+Math.sin(ang)*sp*pr*1.2,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('sin 30° = 1/2',30,225,34,YE,'left',a);tx('ত্ৰিভুজ যিমান ডাঙৰ',30,280,22,'#fff','left',a*eo(p(t,47,47.8)));tx('অনুপাত সদায় একে',30,314,22,GR,'left',a*eo(p(t,47.6,48.4)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – তাচৰ পেকৰ সম্ভাৱ্যতা</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI","Segoe UI Symbol",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="তাচৰ পেকৰ সম্ভাৱ্যতাৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',GX=408,GYY=150,CWW=34,CHH=52,SPX=38,SPY=60;
+const RANK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUIT=['♥','♦','♠','♣'];
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Segoe UI Symbol","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const mode=t=>t>=12&&t<20?1:t>=20&&t<28?2:t>=28&&t<36?3:0;
+function hs(m,r,c){if(m===1)return r===0?12.4+c*.18:null;if(m===2)return c===12&&r<2?20.6+r*1:null;if(m===3)return c>=10?28.4+(r*3+(c-10))*.18:null;return null}
+const caps=[[0,"তাচৰ পেকৰ পৰা এখন তাচ তুলিলে বিশেষ তাচ পোৱাৰ সম্ভাৱনা কিমান? চাওঁ আহা!"],[4.4,"প্ৰশ্ন: ভালদৰে মিহলোৱা 52 খন তাচৰ পেকৰ পৰা এখন তাচ তোলা হ’ল। (i) হাৰ্ট (ii) ৰঙা ৰজা (iii) ফেচ কাৰ্ড হোৱাৰ সম্ভাৱ্যতা উলিওৱা।"],[5.5,"পেকত 4 টা জাত আৰু প্ৰতিটো জাতত 13 খন, মুঠ 52 খন।"],[9.5,"ৰঙা জাত দুটা: হাৰ্ট আৰু ডায়মণ্ড। কলা জাত দুটা: স্পেড আৰু ক্লাব।"],[12,"(i) হাৰ্ট: এই জাতত 13 খন তাচ আছে।"],[16,"P(হাৰ্ট) = অনুকূল ÷ মুঠ = 13/52 = 1/4।"],[20,"(ii) ৰঙা ৰজা: হাৰ্টৰ ৰজা আৰু ডায়মণ্ডৰ ৰজা, মাত্ৰ 2 খন।"],[24,"P(ৰঙা ৰজা) = 2/52 = 1/26।"],[28,"(iii) ফেচ কাৰ্ড: প্ৰতিটো জাতত J, Q, K, অৰ্থাৎ 3 × 4 = 12 খন।"],[32,"P(ফেচ কাৰ্ড) = 12/52 = 3/13।"],[36,"তিনিওটা উত্তৰ: 1/4, 1/26 আৰু 3/13।"],[41.5,"বাহ! সম্ভাৱ্যতাৰ মান সদায় 0 ৰ পৰা 1 ৰ ভিতৰত।"],[45.2,"মনত ৰাখিবা: P(ঘটনা) = অনুকূল ফলাফল ÷ মুঠ ফলাফল!"]];
+function card(x,y,r,c,al,hi,glowcol){const red=r<2;g.save();g.globalAlpha=al;g.translate(x+CWW/2,y+CHH/2);if(hi>0){const s=1+.08*hi;g.scale(s,s)}
+ g.fillStyle='#f6f6f6';g.shadowColor=hi>0?glowcol:'rgba(0,0,0,0)';g.shadowBlur=hi>0?16*hi:0;g.beginPath();g.roundRect(-CWW/2,-CHH/2,CWW,CHH,5);g.fill();g.shadowBlur=0;
+ if(hi>0){g.strokeStyle=glowcol;g.lineWidth=3;g.stroke()}
+ g.fillStyle=red?'#d93a2f':'#1b1b1b';g.font='bold '+(c===9?14:17)+'px "Cambria Math","Segoe UI Symbol",serif';g.textAlign='center';g.fillText(RANK[c],0,-4);g.font='20px "Segoe UI Symbol","Noto Sans Symbols2","Cambria Math",serif';g.fillText(SUIT[r],0,17);g.restore()}
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.8));for(let i=0;i<5;i++){card(380+i*52,350-i*6*k,i%4,i*3,a*k,0,YE)}
+ tx('সম্ভাৱ্যতা',W/2,120,48,'#fff','center',a);tx('তাচৰ পেকৰ পৰা এখন তাচ',W/2,168,32,BL,'center',a);tx('দশম শ্ৰেণী  •  সম্ভাৱ্যতা',W/2,204,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,34,15,GY,'left',qa);tx('52 খন তাচ, এখন তোলা',30,66,20,'#fff','left',qa);tx('(i) হাৰ্ট  (ii) ৰঙা ৰজা',30,98,19,BL,'left',qa);tx('(iii) ফেচ কাৰ্ড  P = ?',30,128,19,YE,'left',qa);ln(30,146,340,146,'#2a3440',1,qa);
+const m=mode(t);let cnt=0;
+for(let r=0;r<4;r++)for(let c=0;c<13;c++){const k=r*13+c,pr=eo(p(t,5.8+k*.08,6.4+k*.08));if(pr<=0)continue;const st=hs(m,r,c);let hi=0,al=1;if(m>0){if(st!==null){hi=eo(p(t,st,st+.5));if(t>=st+.25)cnt++;al=1}else al=.2+.0}
+ const col=m===1?RD:m===2?YE:OR;card(GX+c*SPX,GYY+r*SPY+(1-pr)*-30,r,c,al*pr,hi,col)}
+// labels
+tx('♥ হাৰ্ট',GX-6,GYY+CHH/2+6,15,RD,'right',eo(p(t,9.5,10.5)));tx('♦ ডায়মণ্ড',GX-6,GYY+SPY+CHH/2+6,15,RD,'right',eo(p(t,9.7,10.7)));tx('♠ স্পেড',GX-6,GYY+2*SPY+CHH/2+6,15,'#c7d2da','right',eo(p(t,9.9,10.9)));tx('♣ ক্লাব',GX-6,GYY+3*SPY+CHH/2+6,15,'#c7d2da','right',eo(p(t,10.1,11.1)));
+// counter area (below grid)
+const cy=GYY+4*SPY+30;
+if(m>0)tx('অনুকূল: '+cnt+'   মুঠ: 52',GX+250,cy,26,m===1?RD:m===2?YE:OR,'center',1);
+if(t>=5.8&&t<12)tx('মুঠ তাচ: 52',GX+250,cy,26,'#fff','center',eo(p(t,9,10)));
+// panels
+panel(t,5,11.9,a=>{tx('52 খন তাচ',30,215,30,'#fff','left',a);tx('4 জাত × 13 খন',30,262,22,BL,'left',a*eo(p(t,6,6.6)));tx('26 ৰঙা + 26 কলা',30,308,22,GR,'left',a*eo(p(t,9.5,10.1)))});
+panel(t,12,19.9,a=>{tx('হাৰ্ট (♥)',30,215,28,RD,'left',a);tx('অনুকূল = 13',30,262,22,'#fff','left',a*eo(p(t,13,13.6)));tx('P = 13/52',30,316,28,BL,'left',a*eo(p(t,16,16.6)));tx('= 1/4',30,372,42,YE,'left',a*eo(p(t,17.4,18)))});
+panel(t,20,27.9,a=>{tx('ৰঙা ৰজা',30,215,28,YE,'left',a);tx('অনুকূল = 2',30,262,22,'#fff','left',a*eo(p(t,21.6,22.2)));tx('P = 2/52',30,316,28,BL,'left',a*eo(p(t,24,24.6)));tx('= 1/26',30,372,42,YE,'left',a*eo(p(t,25,25.6)))});
+panel(t,28,35.9,a=>{tx('ফেচ কাৰ্ড (J, Q, K)',30,215,22,OR,'left',a);tx('3 × 4 = 12',30,262,24,'#fff','left',a*eo(p(t,30.4,31)));tx('P = 12/52',30,316,28,BL,'left',a*eo(p(t,32,32.6)));tx('= 3/13',30,372,42,YE,'left',a*eo(p(t,33,33.6)))});
+panel(t,36,44.9,a=>{tx('হাৰ্ট: 1/4',30,225,28,RD,'left',a*eo(p(t,36.4,37)));tx('ৰঙা ৰজা: 1/26',30,275,28,YE,'left',a*eo(p(t,37.4,38)));tx('ফেচ কাৰ্ড: 3/13',30,325,28,OR,'left',a*eo(p(t,38.4,39)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(660,66);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-230,-30,460,60,14);g.fill();g.stroke();tx('1/4 ,  1/26 ,  3/13',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(660+Math.cos(ang)*sp*pr*2.2,66+Math.sin(ang)*sp*pr*1.2,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('P(ঘটনা)',30,222,30,BL,'left',a);tx('= অনুকূল ÷ মুঠ',30,272,26,YE,'left',a*eo(p(t,46,46.8)));tx('0 ≤ P ≤ 1',30,326,30,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

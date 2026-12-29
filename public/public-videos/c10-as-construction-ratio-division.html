@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – নিৰ্মাণ: ৰেখাখণ্ডক 3 : 2 অনুপাতত ভাগ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="ৰেখাখণ্ড ভাগৰ নিৰ্মাণৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3';
+const A=[400,430],B=[750,430],D=45,COS=.5,SIN=Math.sqrt(3)/2;
+const AK=k=>[A[0]+k*D*COS,A[1]-k*D*SIN];
+const cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function seg(P1,P2,pr,col,w,glow){if(pr<=0)return;g.shadowColor=col;g.shadowBlur=glow==null?10:glow;ln(P1[0],P1[1],P1[0]+(P2[0]-P1[0])*pr,P1[1]+(P2[1]-P1[1])*pr,col,w,1);g.shadowBlur=0}
+function dot(P1,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=12;g.fillStyle=col;g.beginPath();g.arc(P1[0],P1[1],(r||6)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const A5=AK(5),A3=AK(3),dirB=[B[0]-A5[0],B[1]-A5[1]],PP=(()=>{const s=(A[1]-A3[1])/dirB[1];return[A3[0]+s*dirB[0],A[1]]})();
+const ang1=Math.atan2(dirB[1],dirB[0]),ang2=Math.atan2(SIN,-COS);
+const caps=[[0,"এডাল ৰেখাখণ্ডক নিৰ্দিষ্ট অনুপাতত ভাগ কেনেকৈ কৰিব, কম্পাছ আৰু স্কেলেৰে? চাওঁ আহা!"],[4.4,"প্ৰশ্ন: 7 cm দীঘল ৰেখাখণ্ড AB ক 3 : 2 অনুপাতত ভাগ কৰা।"],[5.5,"প্ৰথমে 7 cm দীঘল ৰেখাখণ্ড AB আঁকোঁ।"],[9,"A বিন্দুত AB ৰ সৈতে এটা সূক্ষ্মকোণ কৰি AX ৰশ্মি আঁকোঁ।"],[13,"কম্পাছৰ মুখ এটা নিৰ্দিষ্ট দূৰত্বত ৰাখি AX ত পাঁচটা সমান দূৰত্বৰ বিন্দু A₁, A₂, A₃, A₄, A₅ চিহ্নিত কৰোঁ।"],[19.5,"কিয় পাঁচটা? কাৰণ 3 + 2 = 5।"],[21,"A₅ আৰু B সংযোগ কৰোঁ।"],[25,"এতিয়া A₃ ৰ পৰা A₅B ৰ সমান্তৰালকৈ এডাল ৰেখা টানোঁ, যিয়ে AB ক P ত কাটে।"],[29,"A₅ আৰু A₃ ত সংশ্লিষ্ট কোণ সমান, গতিকে ৰেখা দুডাল সমান্তৰাল।"],[32,"সমানুপাতিকতা উপপাদ্য অনুসৰি AP/PB = AA₃/A₃A₅ = 3/2।"],[36,"জুখি চালে AP = 4.2 cm আৰু PB = 2.8 cm। অনুপাত 4.2 : 2.8 = 3 : 2 ✓"],[41.5,"বাহ! P বিন্দুৱে AB ক 3 : 2 অনুপাতত ভাগ কৰিলে।"],[45.2,"মনত ৰাখিবা: m : n অনুপাতত ভাগ কৰিবলৈ m + n টা সমান ভাগ লোৱা!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.8));g.save();g.globalAlpha=a;ln(380,400,380+260*k,400,'#fff',4);g.strokeStyle=BL;g.lineWidth=3;g.beginPath();g.arc(380,400,70*k,-.9,-.2);g.stroke();g.beginPath();g.arc(450,330,40*k,0,6.28);g.stroke();g.restore();
+ tx('জ্যামিতিক নিৰ্মাণ',W/2,120,46,'#fff','center',a);tx('ৰেখাখণ্ডক 3 : 2 অনুপাতত ভাগ',W/2,166,32,BL,'center',a);tx('দশম শ্ৰেণী  •  নিৰ্মাণ',W/2,202,20,GY,'center',a)}
+if(t<4)return;
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('AB = 7 cm',30,76,28,BL,'left',qa);tx('অনুপাত 3 : 2',30,114,24,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// AB
+seg(A,B,eo(p(t,5.8,8)),'#fff',4,6);dot(A,'#fff',eb(p(t,5.8,6.4)),6);dot(B,'#fff',eb(p(t,7.2,7.8)),6);
+tx('A',A[0]-14,A[1]+26,24,'#fff','center',eo(p(t,5.8,6.4)));tx('B',B[0]+8,B[1]+26,24,'#fff','center',eo(p(t,7.2,7.8)));tx('7 cm',(A[0]+B[0])/2,A[1]+42,20,GY,'center',eo(p(t,7.6,8.6)));
+// AX
+const AX=AK(7.2);seg(A,AX,eo(p(t,9.2,11.4)),GY,3,0);tx('X',AX[0]+10,AX[1]-8,24,'#fff','center',eo(p(t,11,11.8)));
+g.globalAlpha=eo(p(t,10.6,11.6));g.strokeStyle=OR;g.lineWidth=3;g.beginPath();g.arc(A[0],A[1],36,-Math.PI/3,0);g.stroke();g.globalAlpha=1;tx('সূক্ষ্মকোণ',A[0]+44,A[1]-30,16,OR,'left',eo(p(t,11,12)));
+// arcs and points
+for(let k=1;k<=5;k++){const s=13.4+(k-1)*1.2,pr=eo(p(t,s,s+.8));if(pr<=0)continue;const Pk=AK(k-1);g.save();g.shadowColor=BL;g.shadowBlur=8;g.strokeStyle=BL;g.lineWidth=3;g.beginPath();g.arc(Pk[0],Pk[1],D,-Math.PI/3-.45,-Math.PI/3-.45+.9*pr);g.stroke();g.restore();
+ const Q=AK(k);dot(Q,k===3||k===5?YE:BL,eb(p(t,s+.6,s+1.1)),6);tx('A'+'₀₁₂₃₄₅'[k],Q[0]-16,Q[1]+4,20,k===3||k===5?YE:BL,'right',eo(p(t,s+.7,s+1.2)))}
+// A5B
+seg(A5,B,eo(p(t,21,23.5)),RD,4);
+// parallel
+const pl=eo(p(t,25.4,28));seg(A3,PP,pl,YE,4);
+if(pl>.95){dot(PP,YE,eb(p(t,27.8,28.4)),8);tx('P',PP[0],PP[1]+28,26,YE,'center',eo(p(t,28,28.8)))}
+// angle marks
+if(t>=29){const ma=eo(p(t,29,30));g.globalAlpha=ma;g.strokeStyle=OR;g.lineWidth=3;[A5,A3].forEach(c=>{g.beginPath();g.arc(c[0],c[1],22,ang1,ang2);g.stroke()});g.globalAlpha=1}
+// ratio braces
+if(t>=32){const ba=eo(p(t,32,33.2));g.globalAlpha=ba;ln(A[0],A[1]+66,PP[0],A[1]+66,BL,3,1);ln(PP[0],A[1]+66,B[0],A[1]+66,GR,3,1);g.globalAlpha=1;tx('AP : 3 ভাগ',(A[0]+PP[0])/2,A[1]+92,20,BL,'center',ba);tx('PB : 2 ভাগ',(PP[0]+B[0])/2,A[1]+92,20,GR,'center',ba)}
+if(t>=36){const ma=eo(p(t,36,37.2));tx('4.2 cm',(A[0]+PP[0])/2,A[1]-14,20,BL,'center',ma);tx('2.8 cm',(PP[0]+B[0])/2,A[1]-14,20,GR,'center',ma)}
+// panels
+panel(t,5,8.9,a=>{tx('ৰেখাখণ্ড AB',30,215,28,'#fff','left',a);tx('দীঘল = 7 cm',30,264,26,BL,'left',a*eo(p(t,7.6,8.2)))});
+panel(t,9,12.9,a=>{tx('AX ৰশ্মি',30,215,28,GY,'left',a);tx('A ত সূক্ষ্মকোণ',30,264,24,OR,'left',a*eo(p(t,10.6,11.2)))});
+panel(t,13,24.9,a=>{let k=0;for(let i=1;i<=5;i++)if(t>=13.4+(i-1)*1.2+1)k++;tx('সমান বিন্দু: '+k+' / 5',30,225,28,BL,'left',a);tx('3 + 2 = 5',30,278,34,YE,'left',a*eo(p(t,19.5,20.1)));tx('A₅ — B সংযোগ',30,334,24,RD,'left',a*eo(p(t,21.2,21.8)))});
+panel(t,25,31.9,a=>{tx('A₃ ৰ পৰা সমান্তৰাল',30,215,22,YE,'left',a*eo(p(t,25.4,26)));tx('P বিন্দু ওলাল',30,262,24,'#fff','left',a*eo(p(t,28,28.6)));tx('সংশ্লিষ্ট কোণ সমান',30,314,22,OR,'left',a*eo(p(t,29.4,30)))});
+panel(t,32,44.9,a=>{tx('AP/PB = AA₃/A₃A₅',30,215,22,'#fff','left',a*eo(p(t,32.2,32.8)));tx('= 3/2',30,266,36,YE,'left',a*eo(p(t,33.6,34.2)));tx('AP = 4.2 , PB = 2.8',30,326,22,GR,'left',a*eo(p(t,36.2,36.8)));tx('4.2 : 2.8 = 3 : 2 ✓',30,372,24,YE,'left',a*eo(p(t,37.6,38.2)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,66);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-210,-30,420,60,14);g.fill();g.stroke();tx('AP : PB = 3 : 2',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(PP[0]+Math.cos(ang)*sp*pr*1.8,PP[1]-60+Math.sin(ang)*sp*pr*1.5,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('m : n অনুপাত',30,222,30,BL,'left',a);tx('→ m + n সমান ভাগ',30,272,26,YE,'left',a*eo(p(t,46,46.8)));tx('→ A_m ৰ পৰা সমান্তৰাল',30,320,21,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

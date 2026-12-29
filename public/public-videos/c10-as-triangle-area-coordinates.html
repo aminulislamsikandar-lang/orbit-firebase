@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – স্থানাংকৰ পৰা ত্ৰিভুজৰ কালি</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="ত্ৰিভুজৰ কালিৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',ox=400,oy=470,u=48;
+const X=x=>ox+x*u,Y=y=>oy-y*u,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),(r||8)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function tri(v,col,fa,sa,dx,dy){g.save();g.translate(dx||0,dy||0);g.beginPath();v.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();g.globalAlpha=fa;g.fillStyle=col;g.fill();g.globalAlpha=sa;g.shadowColor=col;g.shadowBlur=10;g.strokeStyle=col;g.lineWidth=3;g.stroke();g.shadowBlur=0;g.restore();g.globalAlpha=1}
+const A=[2,1],B=[8,3],Cc=[4,7];
+const T1=[[2,1],[8,1],[8,3]],T2=[[8,3],[8,7],[4,7]],T3=[[2,1],[2,7],[4,7]];
+const caps=[[0,"তিনিটা বিন্দুৰ স্থানাংক জানিলেই ত্ৰিভুজৰ কালি উলিয়াব পাৰি! আজি আয়ত কাটি কাটি চাম।"],[4.4,"প্ৰশ্ন: A(2, 1), B(8, 3) আৰু C(4, 7) শীৰ্ষবিন্দুৰ ত্ৰিভুজৰ কালি উলিওৱা।"],[5.5,"প্ৰথমে স্থানাংক সমতলত A, B, C বহুৱাওঁ।"],[9,"বিন্দু তিনিটা সংযোগ কৰি ত্ৰিভুজ ABC পালোঁ।"],[11,"এতিয়া ত্ৰিভুজটোক ঢাকি থকা সৰু আয়ত আঁকোঁ। ইয়াৰ দৈৰ্ঘ্য 8 − 2 = 6, প্ৰস্থ 7 − 1 = 6।"],[14,"আয়তৰ কালি = 6 × 6 = 36।"],[16,"আয়তৰ চুকত ত্ৰিভুজৰ বাহিৰত তিনিটা সমকোণী ত্ৰিভুজ আছে। প্ৰথমটো: ভূমি 6, উচ্চতা 2।"],[19.5,"ইয়াৰ কালি = ½ × 6 × 2 = 6।"],[20.3,"দ্বিতীয়টো: ভূমি 4, উচ্চতা 4। কালি = ½ × 4 × 4 = 8।"],[23.3,"তৃতীয়টো: ভূমি 2, উচ্চতা 6। কালি = ½ × 2 × 6 = 6।"],[27,"তিনিটা কোণৰ ত্ৰিভুজৰ মুঠ কালি = 6 + 8 + 6 = 20।"],[29,"আয়তৰ পৰা এইবোৰ আঁতৰালে ত্ৰিভুজ ABC ৰ কালি = 36 − 20 = 16।"],[33,"সূত্ৰেৰে পৰীক্ষা কৰোঁ: কালি = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|।"],[36,"মান বহুৱাওঁ: ½ |2(3 − 7) + 8(7 − 1) + 4(1 − 3)|।"],[38.5,"= ½ |−8 + 48 − 8| = ½ × 32 = 16 ✓"],[41.5,"বাহ! ত্ৰিভুজ ABC ৰ কালি 16 বৰ্গ একক।"],[45.2,"মনত ৰাখিবা: তিনিটা বিন্দুৰ স্থানাংকৰ পৰাই ত্ৰিভুজৰ কালি উলিয়াব পাৰি!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.8));g.save();g.globalAlpha=a;g.strokeStyle=YE;g.lineWidth=5;g.shadowColor=YE;g.shadowBlur=12;g.beginPath();g.moveTo(400,400);g.lineTo(400+160*k,400-40*k);g.lineTo(400+60*k,400-140*k);g.closePath();g.stroke();g.restore();
+ tx('ত্ৰিভুজৰ কালি',W/2,130,48,'#fff','center',a);tx('স্থানাংকৰ পৰা উলিয়াওঁ',W/2,178,32,BL,'center',a);tx('দশম শ্ৰেণী  •  স্থানাংক জ্যামিতি',W/2,214,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=0;i<=9;i++)ln(X(i),Y(0),X(i),Y(8),'#16313d',1,ga);
+for(let j=0;j<=8;j++)ln(X(0),Y(j),X(9),Y(j),'#16313d',1,ga);
+const ap=eo(p(t,5,6.5));ln(X(0),Y(0),X(0)+(X(9.4)-X(0))*ap,Y(0),'#fff',2);ln(X(0),Y(0),X(0),Y(0)-(Y(0)-Y(8.4))*ap,'#fff',2);
+const ta=eo(p(t,6,7));for(let i=1;i<=9;i++)tx(i,X(i),Y(0)+17,13,GY,'center',ta);for(let j=1;j<=8;j++)tx(j,X(0)-9,Y(j)+5,13,GY,'right',ta);
+tx('x',X(9.4)+6,Y(0)+6,20,'#fff','left',ta);tx('y',X(0)+10,Y(8.4)+6,20,'#fff','left',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('A(2,1) , B(8,3) , C(4,7)',30,76,22,BL,'left',qa);tx('ত্ৰিভুজৰ কালি = ?',30,118,26,YE,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// rectangle
+if(t>=11){const rp=eo(p(t,11,13.4));g.save();g.globalAlpha=rp*(1-.0);g.strokeStyle=GY;g.lineWidth=2.5;g.setLineDash([9,7]);g.strokeRect(X(2),Y(7),(X(8)-X(2))*rp,(Y(1)-Y(7))*rp);g.setLineDash([]);g.restore();
+ tx('6',X(5),Y(7)-12,22,'#fff','center',eo(p(t,12.5,13.3)));tx('6',X(8)+14,Y(4)+8,22,'#fff','left',eo(p(t,12.7,13.5)))}
+// corner triangles
+const s1=eo(p(t,16.2,17.6)),s2=eo(p(t,20.3,21.6)),s3=eo(p(t,23.3,24.6)),out=eo(p(t,29,31));
+if(t>=16.2){const fade=1-out;tri(T1,BL,.3*s1*fade,s1*fade,out*40,out*40);tri(T2,GR,.3*s2*fade,s2*fade,out*40,-out*40);tri(T3,OR,.3*s3*fade,s3*fade,-out*40,-out*20)}
+if(t>=16.2&&t<29){tx('6',X(5),Y(1)+22,20,BL,'center',s1);tx('2',X(8)+14,Y(2)+6,20,BL,'left',s1);tx('4',X(6),Y(7)-12,20,GR,'center',s2);tx('4',X(8)+14,Y(5)+6,20,GR,'left',s2);tx('2',X(3),Y(7)-12,20,OR,'center',s3);tx('6',X(2)-14,Y(4)+6,20,OR,'right',s3)}
+// triangle ABC
+const abc=eo(p(t,8,10)),af=eo(p(t,30,32));
+g.save();g.shadowColor=YE;g.shadowBlur=14;g.strokeStyle=YE;g.lineWidth=5;g.beginPath();g.moveTo(X(A[0]),Y(A[1]));g.lineTo(X(A[0])+(X(B[0])-X(A[0]))*Math.min(1,abc*2),Y(A[1])+(Y(B[1])-Y(A[1]))*Math.min(1,abc*2));if(abc>.5){const q=(abc-.5)*2;g.lineTo(X(B[0])+(X(Cc[0])-X(B[0]))*q,Y(B[1])+(Y(Cc[1])-Y(B[1]))*q)}g.stroke();g.restore();
+if(abc>=1){g.save();g.shadowColor=YE;g.shadowBlur=14;g.strokeStyle=YE;g.lineWidth=5;g.beginPath();g.moveTo(X(Cc[0]),Y(Cc[1]));g.lineTo(X(A[0]),Y(A[1]));g.stroke();g.restore();if(af>0){g.globalAlpha=.32*af;g.fillStyle=YE;g.beginPath();g.moveTo(X(A[0]),Y(A[1]));g.lineTo(X(B[0]),Y(B[1]));g.lineTo(X(Cc[0]),Y(Cc[1]));g.closePath();g.fill();g.globalAlpha=1;tx('16',X(4.7),Y(3.6)+10,36,'#fff','center',af)}}
+dot(2,1,BL,eb(p(t,6.8,7.4)));dot(8,3,GR,eb(p(t,7.4,8)));dot(4,7,OR,eb(p(t,8,8.6)));
+tx('A(2, 1)',X(2)-14,Y(1)+26,19,BL,'right',eo(p(t,6.8,7.4)));tx('B(8, 3)',X(8)+14,Y(3)+6,19,GR,'left',eo(p(t,7.4,8)));tx('C(4, 7)',X(4)+12,Y(7)-10,19,OR,'left',eo(p(t,8,8.6)));
+// panels
+panel(t,5,10.9,a=>{tx('A(2, 1)',30,215,28,BL,'left',a*eo(p(t,7.5,8.1)));tx('B(8, 3)',30,262,28,GR,'left',a*eo(p(t,8.2,8.8)));tx('C(4, 7)',30,309,28,OR,'left',a*eo(p(t,8.9,9.5)))});
+panel(t,11,15.9,a=>{tx('ঢাকি থকা আয়ত',30,215,24,'#fff','left',a);tx('6 × 6',30,266,32,GY,'left',a*eo(p(t,13,13.6)));tx('= 36',30,320,40,YE,'left',a*eo(p(t,14.2,14.8)))});
+panel(t,16,26.9,a=>{tx('চুকৰ ত্ৰিভুজ',30,210,22,'#fff','left',a);tx('½ × 6 × 2 = 6',30,258,22,BL,'left',a*eo(p(t,19.5,20.1)));tx('½ × 4 × 4 = 8',30,304,22,GR,'left',a*eo(p(t,22.5,23.1)));tx('½ × 2 × 6 = 6',30,350,22,OR,'left',a*eo(p(t,25.5,26.1)))});
+panel(t,27,32.9,a=>{tx('মুঠ = 6 + 8 + 6 = 20',30,222,22,'#fff','left',a*eo(p(t,27.4,28)));tx('36 − 20',30,278,28,GY,'left',a*eo(p(t,29.2,29.8)));tx('= 16',30,336,44,YE,'left',a*eo(p(t,30.8,31.4)))});
+panel(t,33,44.9,a=>{tx('½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|',30,208,15,GY,'left',a);tx('½|2(3−7)+8(7−1)+4(1−3)|',30,254,19,BL,'left',a*eo(p(t,36,36.6)));tx('= ½|−8 + 48 − 8|',30,302,22,GR,'left',a*eo(p(t,38.5,39.1)));tx('= ½ × 32 = 16 ✓',30,352,26,YE,'left',a*eo(p(t,39.5,40.1)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(650,56);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-190,-28,380,56,14);g.fill();g.stroke();tx('কালি = 16 বৰ্গ একক',0,9,26,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(4.7)+Math.cos(ang)*sp*pr*1.8,Y(3.6)+Math.sin(ang)*sp*pr*1.6,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('তিনিটা বিন্দু',30,222,28,BL,'left',a);tx('→ ত্ৰিভুজৰ কালি',30,270,26,YE,'left',a*eo(p(t,46,46.8)));tx('আয়ত − চুকৰ ত্ৰিভুজ',30,316,22,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

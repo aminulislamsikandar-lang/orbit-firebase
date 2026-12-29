@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Measuring g by free fall</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const TX = {
+    title: N('Virtual Lab: Measuring g by dropping a ball', 'Virtual Lab: বল পেলাই g জুখা'),
+    names: [N('Set up', 'সাজু'), N('Drop 1', 'পেলোৱা ১'), N('Drop 2', 'পেলোৱা ২'), N('Drop 3', 'পেলোৱা ৩'), N('Drop 4', 'পেলোৱা ৪'), N('Result', 'ফল')],
+    msg: [
+      N('A ball is held at a height and a timer starts as it is released. We will drop it from four heights and note the time to reach the ground.', 'এটা বল কোনো উচ্চতাত ধৰি এৰি দিয়াৰ লগে লগে টাইমাৰ আৰম্ভ হয়। আমি চাৰিটা উচ্চতাৰ পৰা পেলাই মাটিত পোৱাৰ সময় লিখিম।'),
+      N('Drop the ball from the first height.', 'প্ৰথম উচ্চতাৰ পৰা বলটো পেলোৱা।'), N('Drop the ball from the second height.', 'দ্বিতীয় উচ্চতাৰ পৰা বলটো পেলোৱা।'), N('Drop the ball from the third height.', 'তৃতীয় উচ্চতাৰ পৰা বলটো পেলোৱা।'), N('Drop the ball from the last height.', 'শেষ উচ্চতাৰ পৰা বলটো পেলোৱা।'),
+      N('For free fall from rest, h = ½ g t², so g = 2h ÷ t². Look at the last column.', 'স্থিৰ অৱস্থাৰ পৰা মুক্ত অধোগমনৰ বাবে h = ½ g t², গতিকে g = 2h ÷ t²। শেষৰ স্তম্ভটো চোৱা।')
+    ],
+    act: [N('Set up the timer', 'টাইমাৰ সাজু কৰা'), N('Drop from 1 m', '১ m ৰ পৰা পেলোৱা'), N('Drop from 2 m', '২ m ৰ পৰা পেলোৱা'), N('Drop from 4 m', '৪ m ৰ পৰা পেলোৱা'), N('Drop from 8 m', '৮ m ৰ পৰা পেলোৱা'), N('Do it again', 'আকৌ কৰা')],
+    res: N('g works out the same, about 9.8 m/s², for every height. The time grows as the square root of the height: dropping from 4 times the height takes twice the time. The mass of the ball does not matter.', 'প্ৰতিটো উচ্চতাতে g একেই আহে, প্ৰায় ৯.৮ m/s²। সময় উচ্চতাৰ বৰ্গমূলৰ লগে লগে বাঢ়ে: ৪ গুণ উচ্চতাৰ পৰা পেলালে দুগুণ সময় লাগে। বলৰ ভৰে একো পাৰ্থক্য নকৰে।'),
+    sw: N('stopwatch', 'ষ্টপৱাচ'), safe: N('Safety: drop the ball away from other people and from your feet.', 'সুৰক্ষা: বলটো আনৰ পৰা আৰু নিজৰ ভৰিৰ পৰা আঁতৰাই পেলোৱা।')
+  };
+  const HS = [1, 2, 4, 8], g = 9.8;
+  let step = 0, anim = null, tNow = 0, ball = null;
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const GY = 232, SC = 22;
+  function draw() {
+    let s = `<line x1="20" y1="${GY}" x2="190" y2="${GY}" stroke="var(--ln)" stroke-width="3"/><line x1="40" y1="${GY}" x2="40" y2="${GY - 8 * SC}" stroke="var(--ln)" stroke-width="2"/>`;
+    HS.forEach(h => { s += `<line x1="36" y1="${GY - h * SC}" x2="46" y2="${GY - h * SC}" stroke="var(--ln)" stroke-width="2"/>` + tx(26, GY - h * SC + 4, h + 'm', 10, 'var(--mut)', 'end'); });
+    if (step >= 0) { const hh = step >= 1 && step <= 4 ? HS[step - 1] : HS[0]; const dropped = ball != null ? ball : hh; s += `<circle cx="110" cy="${GY - 9 - dropped * SC}" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>` + `<line x1="60" y1="${GY - hh * SC}" x2="100" y2="${GY - hh * SC}" stroke="var(--hot)" stroke-dasharray="4 3"/>`; }
+    if (step >= 1) s += tx(150, 60, esc(t(TX.sw)) + ': ' + tNow.toFixed(2) + ' s', 13, 'var(--hot)');
+    const cx = [215, 262, 318], y0 = 96; s += tx(cx[0], y0, 'h (m)', 11, 'var(--mut)', 'start') + tx(cx[1], y0, 't (s)', 11, 'var(--mut)', 'start') + (step >= 5 ? tx(cx[2], y0, 'g = 2h ÷ t²', 11, 'var(--mut)', 'start') : '');
+    HS.forEach((h, i) => { if (step < i + 2) return; const tt = Math.sqrt(2 * h / g), y = y0 + 22 + i * 24; s += tx(cx[0], y, h, 15, 'var(--tx)', 'start') + tx(cx[1], y, tt.toFixed(2), 15, 'var(--hot)', 'start'); if (step >= 5) s += tx(cx[2], y, (2 * h / (tt * tt)).toFixed(1), 15, 'var(--cold)', 'start'); });
+    $('sv').innerHTML = s;
+  }
+  function ui() { K.steps(TX.names, step); $('msg').textContent = t(TX.msg[step]); $('act').textContent = t(TX.act[step]); if (step === 5) $('msg').innerHTML = '<b>' + esc(t(TX.res)) + '</b>'; draw(); }
+  function drop() {
+    if (anim) return; const h = HS[step - 1], T0 = Math.sqrt(2 * h / g), t0 = performance.now(); $('act').disabled = true; tNow = 0;
+    anim = setInterval(() => { const tt = Math.min(T0, (performance.now() - t0) / 1000); tNow = tt; ball = h - .5 * g * tt * tt; draw(); if (tt >= T0) { clearInterval(anim); anim = null; ball = null; step++; $('act').disabled = false; ui(); } }, 30);
+  }
+  $('act').onclick = () => { if (step === 0) { step = 1; tNow = 0; ui(); } else if (step <= 4) drop(); else { step = 0; tNow = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

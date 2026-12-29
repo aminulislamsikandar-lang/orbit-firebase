@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী গণিত – মধ্যমা আৰু ওগিভ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="মধ্যমা আৰু ওগিভৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',ox=410,oy=480,ux=10,uy=7.6;
+const X=v=>ox+v*ux,Y=c=>oy-c*uy,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),(r||8)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+const CLS=['0–10','10–20','20–30','30–40','40–50'],FQ=[5,10,15,12,8],CF=[5,15,30,42,50],PTS=[[0,0],[10,5],[20,15],[30,30],[40,42],[50,50]],MED=20+(25-15)/15*10;
+const caps=[[0,"ছাত্ৰ-ছাত্ৰীৰ নম্বৰৰ মধ্যমা (মাজৰ মান) কেনেকৈ উলিয়াম? আজি গ্ৰাফেৰে চাম!"],[4.4,"প্ৰশ্ন: তলৰ তথ্যৰ মধ্যমা উলিওৱা। শ্ৰেণী 0–10, 10–20, 20–30, 30–40, 40–50 আৰু পৰিসংখ্যা 5, 10, 15, 12, 8।"],[5.5,"প্ৰথমে তথ্যৰ তালিকা লিখোঁ।"],[12,"এতিয়া ক্ৰমবৰ্ধমান পৰিসংখ্যা (cf) উলিয়াওঁ। 5, তাৰ পাছত 5 + 10 = 15, 15 + 15 = 30, 30 + 12 = 42, 42 + 8 = 50।"],[16,"মুঠ n = 50, গতিকে n/2 = 25।"],[18,"এতিয়া প্ৰতিটো শ্ৰেণীৰ ওপৰৰ সীমা আৰু তাৰ cf ৰে বিন্দু বহুৱাওঁ।"],[24,"বিন্দুবোৰ সংযোগ কৰিলে ওগিভ বক্ৰ (ogive) পালোঁ।"],[27,"y-অক্ষত 25 (n/2) ৰ পৰা আনুভূমিক ৰেখা টানি বক্ৰৰ লগত লগাওঁ।"],[30,"তাৰ পৰা x-অক্ষলৈ লম্ব নমালে প্ৰায় 26–27 পাওঁ। এইয়া মধ্যমা।"],[33,"সূত্ৰেৰে সঠিক মান উলিয়াওঁ: মধ্যমা = l + ((n/2 − cf) ÷ f) × h।"],[35,"মধ্যমা শ্ৰেণী 20–30, কাৰণ 25 হ’ল cf 15 আৰু 30 ৰ মাজত। l = 20, cf = 15, f = 15, h = 10।"],[38,"= 20 + (25 − 15)/15 × 10 = 20 + 6.67 = 26.67।"],[41.5,"বাহ! মধ্যমা ≈ 26.67।"],[45.2,"মনত ৰাখিবা: ওগিভৰ n/2 বিন্দুটোৱেই মধ্যমা, আৰু সূত্ৰই সঠিক মান দিয়ে!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),pr=eo(p(t,.4,2.4));g.save();g.globalAlpha=a;g.strokeStyle=BL;g.lineWidth=5;g.shadowColor=BL;g.shadowBlur=12;g.beginPath();for(let i=0;i<=40*pr;i++){const x=380+i*6,y=420-100/(1+Math.exp(-(i-20)/5));i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore();
+ tx('মধ্যমা  (Median)',W/2,120,48,'#fff','center',a);tx('শ্ৰেণীবদ্ধ তথ্যৰ মধ্যমা, গ্ৰাফেৰে',W/2,168,30,BL,'center',a);tx('দশম শ্ৰেণী  •  পৰিসংখ্যা',W/2,204,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=0;i<=50;i+=10)ln(X(i),Y(0),X(i),Y(52),'#14303c',1,ga);
+for(let c=0;c<=50;c+=10)ln(X(0),Y(c),X(52),Y(c),'#14303c',1,ga);
+const ap=eo(p(t,5,6.5));ln(X(0),Y(0),X(0)+(X(53)-X(0))*ap,Y(0),'#fff',2);ln(X(0),Y(0),X(0),Y(0)-(Y(0)-Y(55))*ap,'#fff',2);
+const ta=eo(p(t,6,7));for(let i=10;i<=50;i+=10){tx(i,X(i),Y(0)+17,14,GY,'center',ta);tx(i,X(0)-8,Y(i)+5,14,GY,'right',ta)}
+tx('শ্ৰেণীৰ ওপৰৰ সীমা',X(25),Y(0)+40,17,GY,'center',ta);tx('cf',X(0)+10,Y(55)+4,18,'#fff','left',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,36,15,GY,'left',qa);tx('মধ্যমা = ?',30,80,30,YE,'left',qa);tx('n = 50 , শ্ৰেণী বিস্তাৰ 10',30,114,19,BL,'left',qa);ln(30,140,340,140,'#2a3440',1,qa);
+// ogive points and line
+for(let i=1;i<=5;i++){const s=18.6+(i-1)*1.1;dot(PTS[i][0],PTS[i][1],BL,eb(p(t,s,s+.5)),7);tx('('+PTS[i][0]+', '+PTS[i][1]+')',X(PTS[i][0])+8,Y(PTS[i][1])-14,16,BL,'left',eo(p(t,s+.2,s+.8))*(1-.5*p(t,27,28)))}
+dot(0,0,BL,eb(p(t,18,18.5)),6);
+if(t>=24){const lp=eo(p(t,24,26.4)),segs=5*lp;g.save();g.shadowColor=BL;g.shadowBlur=12;g.strokeStyle=BL;g.lineWidth=4;g.beginPath();g.moveTo(X(0),Y(0));for(let i=1;i<=5;i++){if(segs>=i)g.lineTo(X(PTS[i][0]),Y(PTS[i][1]));else if(segs>i-1){const q=segs-(i-1);g.lineTo(X(PTS[i-1][0]+(PTS[i][0]-PTS[i-1][0])*q),Y(PTS[i-1][1]+(PTS[i][1]-PTS[i-1][1])*q))}}g.stroke();g.restore()}
+// median class highlight
+if(t>=35){const ha=eo(p(t,35,36));g.save();g.shadowColor=OR;g.shadowBlur=14;ln(X(20),Y(15),X(30),Y(30),OR,6,ha);g.restore();tx('মধ্যমা শ্ৰেণী 20–30',X(31),Y(18)+6,18,OR,'left',ha)}
+// median reading
+if(t>=27){const h=eo(p(t,27,29)),v=eo(p(t,29.4,31)),nf=eo(p(t,27,27.8));ln(X(0),Y(25),X(0)+(X(MED)-X(0))*h,Y(25),OR,3,1,[8,6]);tx('n/2 = 25',X(0)+8,Y(25)-10,18,OR,'left',nf);
+ if(h>.98){ln(X(MED),Y(25),X(MED),Y(25)+(Y(0)-Y(25))*v,YE,3,1,[8,6]);dot(MED,25,YE,eb(p(t,28.8,29.4)),8)}
+ if(v>.98){dot(MED,0,YE,eb(p(t,30.8,31.4)),8);tx(t<38?'≈ 26.7':'26.67',X(MED),Y(0)+66,24,YE,'center',eo(p(t,31,31.8)));const q=t-31;for(let i=0;i<2;i++){const r=q-i*.6;if(r>0&&r<1.6){const ph=r/1.6;g.globalAlpha=(1-ph)*.9;g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.arc(X(MED),Y(0),10+ph*40,0,7);g.stroke();g.globalAlpha=1}}}}
+// panels: table
+panel(t,5,17.9,a=>{tx('শ্ৰেণী',30,212,19,GY,'left',a*eo(p(t,5.8,6.4)));tx('f',160,212,19,GY,'left',a*eo(p(t,5.8,6.4)));tx('cf',230,212,19,YE,'left',a*eo(p(t,12,12.6)));
+ for(let i=0;i<5;i++){const r=eo(p(t,6.6+i*.8,7.2+i*.8))*a,c=eo(p(t,12.6+i*.7,13.2+i*.7))*a;tx(CLS[i],30,248+i*36,22,'#fff','left',r);tx(FQ[i],160,248+i*36,22,BL,'left',r);tx(CF[i],230,248+i*36,22,YE,'left',c)}
+ tx('n = 50',30,448,24,GR,'left',a*eo(p(t,16,16.6)));tx('n/2 = 25',160,448,24,OR,'left',a*eo(p(t,16.4,17)))});
+panel(t,18,26.9,a=>{tx('ওগিভৰ বিন্দু',30,215,24,'#fff','left',a);for(let i=1;i<=5;i++){const s=18.6+(i-1)*1.1;tx('('+PTS[i][0]+', '+PTS[i][1]+')',30,262+(i-1)*36,22,BL,'left',a*eo(p(t,s,s+.6)))}});
+panel(t,27,32.9,a=>{tx('n/2 = 25',30,225,34,OR,'left',a*eo(p(t,27.3,27.9)));tx('গ্ৰাফৰ পৰা',30,280,20,GY,'left',a*eo(p(t,30,30.6)));tx('মধ্যমা ≈ 26.7',30,326,32,YE,'left',a*eo(p(t,31,31.6)))});
+panel(t,33,44.9,a=>{tx('l + ((n/2 − cf)/f) × h',30,208,19,GY,'left',a*eo(p(t,33.2,33.8)));tx('l=20, cf=15, f=15, h=10',30,252,18,BL,'left',a*eo(p(t,35.2,35.8)));tx('= 20 + (25−15)/15 × 10',30,302,20,GR,'left',a*eo(p(t,38,38.6)));tx('= 20 + 6.67',30,346,24,GR,'left',a*eo(p(t,39.2,39.8)));tx('= 26.67',30,404,40,YE,'left',a*eo(p(t,40.2,40.8)))});
+if(t>=41.5){const k=eb(p(t,41.5,42.2));g.save();g.translate(700,52);g.scale(k,k);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-170,-26,340,52,14);g.fill();g.stroke();tx('মধ্যমা ≈ 26.67',0,9,26,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(MED)+Math.cos(ang)*sp*pr*1.8,Y(25)+Math.sin(ang)*sp*pr*1.6,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('মধ্যমা',30,222,32,BL,'left',a);tx('= ওগিভৰ n/2 বিন্দু',30,272,24,YE,'left',a*eo(p(t,46,46.8)));tx('সূত্ৰই সঠিক মান',30,316,22,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

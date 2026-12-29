@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Lab: Relative density</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab" id="app"></section>
+<script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, esc, N } = K;
+  const OB = { a: [N('Aluminium', 'এলুমিনিয়াম'), 2.7, '#cbd5e1'], i: [N('Iron', 'লো'), 7.8, '#475569'], b: [N('Brass', 'পিতল'), 8.4, '#d4a73a'], c: [N('Copper', 'তাম'), 8.9, '#c2662b'] };
+  const TX = {
+    title: N('Virtual Lab: Relative density of a solid', 'Virtual Lab: কঠিন পদাৰ্থৰ আপেক্ষিক ঘনত্ব'),
+    names: [N('Air', 'বায়ু'), N('Water', 'পানী'), N('Calculate', 'গণনা'), N('Compare', 'তুলনা')],
+    msg: [
+      N('Take a 100 g solid. Hang it from a spring balance and weigh it in air.', '১০০ g ৰ এটা কঠিন বস্তু লোৱা। স্প্ৰিং ব্যালেঞ্চত ওলোমাই বায়ুত জোখা।'),
+      N('Now lower it completely into water, without touching the sides, and read the balance again.', 'এতিয়া ইয়াক কাষ নুচুই সম্পূৰ্ণ পানীত ডুবাই ব্যালেঞ্চ আকৌ পঢ়া।'),
+      N('The loss of weight is the buoyant force, the weight of an equal volume of water. So the relative density is the weight in air ÷ the loss of weight.', 'ওজনৰ হ্ৰাস প্লাৱতা বল, অৰ্থাৎ সমান আয়তনৰ পানীৰ ওজন। গতিকে আপেক্ষিক ঘনত্ব = বায়ুত ওজন ÷ ওজনৰ হ্ৰাস।'),
+      N('Compare with the other solids.', 'আন কঠিন পদাৰ্থৰ লগত তুলনা কৰা।')
+    ],
+    act: [N('Weigh it in air', 'বায়ুত জোখা'), N('Weigh it in water', 'পানীত জোখা'), N('Find the relative density', 'আপেক্ষিক ঘনত্ব উলিওৱা'), N('Compare', 'তুলনা কৰা'), N('Try another solid', 'আন এটা কঠিন চেষ্টা কৰা')],
+    air: N('Weight in air W₁', 'বায়ুত ওজন W₁'), wat: N('Weight in water W₂', 'পানীত ওজন W₂'), rd: N('Relative density', 'আপেক্ষিক ঘনত্ব'), den: N('Density', 'ঘনত্ব'),
+    safe: N('Relative density = density of the substance ÷ density of water. It is a ratio, so it has no unit.', 'আপেক্ষিক ঘনত্ব = পদাৰ্থৰ ঘনত্ব ÷ পানীৰ ঘনত্ব। ই এটা অনুপাত, গতিকে ইয়াৰ একক নাই।'),
+    res: N('Relative density = W₁ ÷ (W₁ − W₂). A substance with relative density greater than 1 sinks in water; less than 1, it floats. Multiply the relative density by 1000 kg/m³ to get its density.', 'আপেক্ষিক ঘনত্ব = W₁ ÷ (W₁ − W₂)। ১ তকৈ বেছি আপেক্ষিক ঘনত্বৰ পদাৰ্থ পানীত বুৰ যায়; ১ তকৈ কম হ’লে ভাহে। আপেক্ষিক ঘনত্বক ১০০০ kg/m³ ৰে পূৰণ কৰিলে ঘনত্ব পোৱা যায়।')
+  };
+  const g = 9.8, W1 = .1 * g;
+  let step = 0, ob = 'a';
+  const W2 = () => W1 * (1 - 1 / OB[ob][1]);
+  $('app').innerHTML = `<h2 class="sec">${esc(t(TX.title))}</h2><div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div><p class="stp" id="stp"></p>
+<div class="view"><svg id="sv" viewBox="0 20 400 250" role="img" aria-label="${esc(t(TX.title))}"></svg></div>
+<p class="msg" id="msg"></p>
+<button class="btn" id="act" style="width:100%"></button>
+<p class="safe">${esc(t(TX.safe))}</p>`;
+  const tx = (X, Y, s, sz, col, anc) => `<text x="${X}" y="${Y}" text-anchor="${anc || 'middle'}" style="fill:${col || 'var(--tx)'};font-size:${sz}px;font-weight:700">${s}</text>`;
+  const f2 = x => (Math.round(x * 100) / 100).toString();
+  function draw() {
+    const w1 = W1, w2 = W2(), rd = OB[ob][1]; let s = '';
+    const bal = (cx, read, show) => `<rect x="${cx - 13}" y="40" width="26" height="60" rx="4" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="2.5"/><line x1="${cx - 9}" y1="52" x2="${cx + 9}" y2="52" stroke="var(--ln)"/><line x1="${cx - 9}" y1="66" x2="${cx + 9}" y2="66" stroke="var(--ln)"/><line x1="${cx - 9}" y1="80" x2="${cx + 9}" y2="80" stroke="var(--ln)"/>` + (show ? `<rect x="${cx - 3}" y="${46 + read / 1 * 40}" width="6" height="4" fill="#e53935"/>` + tx(cx, 116, read.toFixed(2) + ' N', 12, 'var(--hot)') : '');
+    const obj = (cx, y) => `<path d="M${cx} 100L${cx} ${y - 12}" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><rect x="${cx - 12}" y="${y - 12}" width="24" height="24" rx="3" fill="${OB[ob][2]}" stroke="#334155" stroke-width="2"/>`;
+    s += bal(90, w1, step >= 1) + obj(90, 140) + tx(90, 30, 'W₁', 11, 'var(--mut)');
+    s += `<path d="M230 130V218a10 10 0 0 0 10 10H290a10 10 0 0 0 10-10V130" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3"/><rect x="232" y="150" width="66" height="76" fill="#6ab7ff" fill-opacity=".4"/>`;
+    s += bal(265, w2, step >= 2) + obj(265, step >= 2 ? 190 : 140) + tx(265, 30, 'W₂', 11, 'var(--mut)');
+    const X0 = 18, y0 = 164; let k = 0;
+    if (step >= 1) s += tx(X0, y0, esc(t(TX.air)) + ' = ' + f2(w1) + ' N', 12, 'var(--tx)', 'start');
+    if (step >= 2) s += tx(X0, y0 + 18, esc(t(TX.wat)) + ' = ' + f2(w2) + ' N', 12, 'var(--tx)', 'start');
+    if (step >= 3) s += tx(X0, y0 + 40, esc(t(TX.rd)) + ' = ' + f2(w1) + ' ÷ (' + f2(w1) + ' − ' + f2(w2) + ') = ' + rd.toFixed(1), 14, 'var(--hot)', 'start') + tx(X0, y0 + 58, esc(t(TX.den)) + ' = ' + (rd * 1000).toFixed(0) + ' kg/m³', 12, 'var(--cold)', 'start');
+    if (step >= 4) Object.keys(OB).forEach((kk, i) => { s += tx(318, 160 + i * 18, esc(t(OB[kk][0])) + ' ' + OB[kk][1], 11, kk === ob ? 'var(--hot)' : 'var(--mut)', 'start'); });
+    $('sv').innerHTML = s;
+  }
+  function ui() { $('chips').innerHTML = K.chips(Object.keys(OB).map(k => [k, esc(t(OB[k][0]))]), ob, 'o'); K.steps(TX.names, Math.min(step, 3)); $('msg').textContent = t(TX.msg[Math.min(step, 3)]); $('act').textContent = t(TX.act[step]); if (step >= 4) $('msg').innerHTML = '<b>' + esc(t(TX.res)) + '</b>'; draw(); }
+  $('act').onclick = () => { step = step >= 4 ? 0 : step + 1; ui(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { ob = b.dataset.o; step = 0; ui(); } };
+  ui();
+})();
+</script></body></html>

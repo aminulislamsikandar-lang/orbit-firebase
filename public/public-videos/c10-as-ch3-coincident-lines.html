@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দশম শ্ৰেণী অধ্যায় ৩ – অসংখ্য সমাধান (ৰেখা ঘূৰাই)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",sans-serif;display:flex;justify-content:center}
+#w{width:100%;max-width:960px}
+canvas{width:100%;display:block;background:#000}
+#cap{padding:12px 16px;min-height:62px;text-align:center;font-size:clamp(15px,2.7vw,21px);line-height:1.5;color:#ffe9a8;background:#12161c}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#12161c}
+button{background:#58C4DD;color:#001018;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFFF00;outline-offset:2px}
+input[type=range]{flex:1;accent-color:#58C4DD}
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c" aria-label="অসংখ্য সমাধানৰ শৰ্তৰ এনিমেচন"></canvas>
+<div id="cap"></div>
+<div id="bar"><button id="pp">ৰখাওক</button><input id="sl" type="range" min="0" max="51" step="0.01" value="0" aria-label="ভিডিঅ’ৰ স্থান"><button id="rp">আকৌ চলাওক</button></div>
+</div>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=960,H=540,END=51;
+C.width=W*2;C.height=H*2;
+const BL='#58C4DD',YE='#FFFF00',GR='#83C167',RD='#FC6255',OR='#FF862F',GY='#8a96a3',ox=600,oy=420,u=40;
+const X=x=>ox+x*u,Y=y=>oy-y*u,cl=v=>Math.max(0,Math.min(1,v)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=v=>1-Math.pow(1-v,3),eb=v=>1+2.70158*Math.pow(v-1,3)+1.70158*Math.pow(v-1,2),ss=v=>v*v*(3-2*v);
+function tx(s,x,y,sz,col,al,a){g.globalAlpha=a==null?1:a;g.fillStyle=col;g.font=sz+'px "Cambria Math","Noto Sans Bengali","Nirmala UI","Vrinda","Shonar Bangla","Times New Roman",serif';g.textAlign=al||'left';g.fillText(s,x,y);g.globalAlpha=1}
+function ln(x1,y1,x2,y2,col,w,a,dash){g.globalAlpha=a==null?1:a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function dot(x,y,col,s,r){if(s<=0)return;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(X(x),Y(y),(r||8)*s,0,7);g.fill();g.shadowBlur=0}
+function panel(t,a,b,fn){if(t<a||t>b+.5)return;const al=Math.min(eo(p(t,a,a+.5)),1-p(t,b,b+.4));g.save();g.translate((1-al)*-16,0);fn(al);g.restore()}
+function line(m,pr,col,w,a,glow){if(pr<=0)return;g.save();g.beginPath();g.rect(X(-4),Y(7),X(8)-X(-4),Y(-2)-Y(7));g.clip();g.globalAlpha=a==null?1:a;g.shadowColor=col;g.shadowBlur=glow||12;g.strokeStyle=col;g.lineWidth=w;g.beginPath();const x0=-4,x1=-4+12*pr;g.moveTo(X(x0),Y(3+m*x0));g.lineTo(X(x1),Y(3+m*x1));g.stroke();g.restore()}
+function kf(t){if(t<17)return 1;if(t<21)return 1+3*ss(p(t,17,21));if(t<23.5)return 4;if(t<27)return 4+4*ss(p(t,23.5,27));if(t<30)return 8-4*ss(p(t,27,30));return 4}
+const caps=[[0,"দুডাল ৰেখাই ক’ত লগ লাগে? কেতিয়া একেডালেই হৈ যায়? আজি ঘূৰাই ঘূৰাই চাম!"],[4.4,"প্ৰশ্ন: 2x + 3y = 9 আৰু kx + 6y = 18 ৰ অসংখ্য সমাধান থাকিবলৈ k ৰ মান কিমান?"],[5.5,"প্ৰথম সমীকৰণ 2x + 3y = 9 ৰ ৰেখা আঁকোঁ। ই (0, 3) বিন্দুৰ মাজেদি যায়।"],[11,"দ্বিতীয় সমীকৰণ kx + 6y = 18 ৰ ৰেখা k = 1 লৈ আঁকোঁ। ই-ও (0, 3) ৰ মাজেদি যায়।"],[14,"দুডাল ৰেখা (0, 3) ত লগ লাগিছে, গতিকে এটা সমাধান।"],[17,"এতিয়া k বঢ়াই চাওঁ। ৰেখাডাল (0, 3) ৰ চাৰিওফালে ঘূৰিছে।"],[21,"k = 4 ত দুয়োডাল ৰেখা ঠিক একেডাল হৈ গ’ল! অসংখ্য সমাধান।"],[23.5,"k আৰু বঢ়ালে ৰেখা আকৌ আঁতৰি যায়, আকৌ এটা সমাধান।"],[27,"আকৌ k = 4 লৈ পিছুৱাই আনোঁ।"],[30,"অসংখ্য সমাধানৰ চৰ্ত: a₁/a₂ = b₁/b₂ = c₁/c₂।"],[32,"2/k = 3/6 = 9/18। 3/6 = 1/2 আৰু 9/18 = 1/2।"],[35,"গতিকে 2/k = 1/2, অৰ্থাৎ k = 4।"],[38,"পৰীক্ষা: k = 4 বহুৱালে সমীকৰণ 4x + 6y = 18, যাক 2 ৰে ভাগ কৰিলে 2x + 3y = 9 — একেটা!"],[41.5,"বাহ! k = 4।"],[45.2,"মনত ৰাখিবা: অনুপাত তিনিটা সমান হ’লে ৰেখা একেটা, অসংখ্য সমাধান!"]];
+function draw(t){
+g.setTransform(2,0,0,2,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+if(t<4.4){const a=t<3.6?eo(p(t,.2,1.2)):1-p(t,3.6,4.4),k=eo(p(t,.3,1.8));g.save();g.globalAlpha=a;ln(380,360,380+260*k,360-100*k,BL,5);ln(380,330,380+260*k,330-10*k+(-80)*0,GR,5);g.restore();
+ tx('ৰৈখিক সমীকৰণৰ যোৰ',W/2,120,46,'#fff','center',a);tx('অসংখ্য সমাধান কেতিয়া?',W/2,168,34,BL,'center',a);tx('দশম শ্ৰেণী  •  তৃতীয় অধ্যায়',W/2,204,20,GY,'center',a)}
+if(t<4)return;
+const ga=eo(p(t,4,5.5));
+for(let i=-4;i<=8;i++)ln(X(i),Y(-2),X(i),Y(7),'#16313d',1,ga);
+for(let j=-2;j<=7;j++)ln(X(-4),Y(j),X(8),Y(j),'#16313d',1,ga);
+const ap=eo(p(t,5,6.5));ln(X(-4),Y(0),X(-4)+(X(8)-X(-4))*ap,Y(0),'#fff',2);ln(X(0),Y(-2),X(0),Y(-2)-(Y(-2)-Y(7))*ap,'#fff',2);
+const ta=eo(p(t,6,7));for(let i=-4;i<=8;i++)if(i)tx(i,X(i),Y(0)+16,13,GY,'center',ta);for(let j=-2;j<=7;j++)if(j)tx(j,X(0)-8,Y(j)+5,13,GY,'right',ta);
+const qa=eo(p(t,4.4,5.2));tx('প্ৰশ্ন',30,34,15,GY,'left',qa);tx('2x + 3y = 9',30,66,24,BL,'left',qa);tx('kx + 6y = 18',30,98,24,GR,'left',qa);tx('অসংখ্য সমাধান, k = ?',30,130,20,YE,'left',qa);ln(30,146,340,146,'#2a3440',1,qa);
+const k=kf(t),m2=-k/6,onTop=Math.abs(k-4)<.03;
+line(-2/3,eo(p(t,5.8,8)),BL,6,1);
+if(t>=11){line(m2,eo(p(t,11,13)),onTop?YE:GR,onTop?3:5,1,onTop?20:12)}
+dot(0,3,YE,eb(p(t,13.6,14.2)),9);
+tx('(0, 3)',X(0)+14,Y(3)-12,20,YE,'left',eo(p(t,14,15)));
+if(onTop&&t>=20.5&&t<24.5){const fa=eo(p(t,20.6,21.6))*(1-p(t,23.4,24.4));tx('একত্ৰিত! অসংখ্য সমাধান',X(3.5),Y(5.5),22,YE,'center',fa)}
+// panels
+panel(t,5,10.9,a=>{tx('2x + 3y = 9',30,215,32,BL,'left',a*eo(p(t,6.4,7)));tx('(0, 3) ৰ মাজেদি',30,264,22,YE,'left',a*eo(p(t,8.8,9.4)));tx('ঢাল = −2/3',30,310,22,'#fff','left',a*eo(p(t,9.6,10.2)))});
+panel(t,11,16.9,a=>{tx('kx + 6y = 18',30,215,30,GR,'left',a);tx('k = 1',30,264,30,OR,'left',a*eo(p(t,12,12.6)));tx('(0, 3) ৰ মাজেদি',30,310,22,YE,'left',a*eo(p(t,13.4,14)));tx('১ টা সমাধান',30,362,28,'#fff','left',a*eo(p(t,14.8,15.4)))});
+panel(t,17,29.9,a=>{const r=2/k;tx('k = '+k.toFixed(1),30,225,38,OR,'left',a);tx('a₁/a₂ = 2/k = '+r.toFixed(2),30,276,20,BL,'left',a);tx('b₁/b₂ = 3/6 = 0.50',30,314,20,'#fff','left',a);tx('c₁/c₂ = 9/18 = 0.50',30,352,20,'#fff','left',a);
+ tx(onTop?'অসংখ্য সমাধান ✓':'এটা সমাধান',30,412,onTop?28:24,onTop?YE:GR,'left',a)});
+panel(t,30,37.9,a=>{tx('a₁/a₂ = b₁/b₂ = c₁/c₂',30,215,19,GY,'left',a*eo(p(t,30.2,30.8)));tx('2/k = 3/6 = 9/18',30,262,24,BL,'left',a*eo(p(t,32,32.6)));tx('2/k = 1/2',30,312,28,BL,'left',a*eo(p(t,34,34.6)));tx('k = 4',30,372,44,YE,'left',a*eo(p(t,35.4,36)))});
+panel(t,38,44.9,a=>{tx('k = 4',30,215,26,'#fff','left',a);tx('4x + 6y = 18',30,262,24,GR,'left',a*eo(p(t,38.4,39)));tx('÷ 2 → 2x + 3y = 9',30,310,22,BL,'left',a*eo(p(t,39.6,40.2)));tx('একেটা ✓',30,366,36,YE,'left',a*eo(p(t,40.6,41.2)))});
+if(t>=41.5){const kk=eb(p(t,41.5,42.2));g.save();g.translate(650,56);g.scale(kk,kk);g.fillStyle='rgba(255,255,0,.12)';g.strokeStyle=YE;g.lineWidth=3;g.beginPath();g.roundRect(-110,-28,220,56,14);g.fill();g.stroke();tx('k = 4',0,10,30,YE,'center');g.restore();
+ const pr=eo(p(t,41.5,43.5)),fa=1-p(t,42.7,44.5),cols=[BL,GR,YE,RD,'#fff'];
+ for(let i=0;i<40;i++){const ang=i*2.399,sp=45+(i*37%80);g.globalAlpha=Math.max(0,fa);g.fillStyle=cols[i%5];g.beginPath();g.arc(X(2)+Math.cos(ang)*sp*pr*1.8,Y(1.7)+Math.sin(ang)*sp*pr*1.5,4,0,7);g.fill();g.globalAlpha=1}}
+panel(t,45.2,99,a=>{tx('অনুপাত তিনিটা সমান',30,222,26,BL,'left',a);tx('→ একেডাল ৰেখা',30,270,26,YE,'left',a*eo(p(t,46,46.8)));tx('→ অসংখ্য সমাধান',30,318,26,GR,'left',a*eo(p(t,47,47.8)))});
+}
+const cap=document.getElementById('cap'),sl=document.getElementById('sl'),pp=document.getElementById('pp'),rp=document.getElementById('rp');
+let T=0,playing=true,last=null,lastCap=-1;
+function upd(){pp.textContent=playing?'ৰখাওক':'চলাওক'}
+function loop(ts){if(last===null)last=ts;const d=(ts-last)/1000;last=ts;
+ if(playing){T+=d;if(T>=END){T=END;playing=false;upd()}}
+ draw(T);sl.value=T;let ci=0;caps.forEach((c,i)=>{if(T>=c[0])ci=i});if(ci!==lastCap){cap.textContent=caps[ci][1];lastCap=ci}
+ requestAnimationFrame(loop)}
+pp.onclick=()=>{if(T>=END)T=0;playing=!playing;upd()};
+rp.onclick=()=>{T=0;playing=true;upd()};
+sl.oninput=()=>{T=+sl.value};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();pp.click()}});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

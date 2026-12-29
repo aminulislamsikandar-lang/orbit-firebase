@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Buoyancy 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css"></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div><div class="chips" id="fl"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div class="bar"><button class="btn" id="play"></button></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const OB = { c: [N('Cork', 'কৰ্ক'), .25, 0xd6a36b], w: [N('Wood', 'কাঠ'), .7, 0x92400e], i: [N('Ice', 'বৰফ'), .92, 0xbfe3f5], a: [N('Aluminium', 'এলুমিনিয়াম'), 2.7, 0xa8b2bd], f: [N('Iron', 'লো'), 7.8, 0x4b5563] };
+  const TX = {
+    title: N('Buoyancy 3D: Archimedes’ principle', 'প্লাৱতা 3D: আৰ্কিমিডিছৰ সূত্ৰ'),
+    fl: { w: N('Water (1.0 g/cm³)', 'পানী (১.০ g/cm³)'), s: N('Salt water (1.2 g/cm³)', 'নিমখীয়া পানী (১.২ g/cm³)') },
+    wt: N('Weight', 'ওজন'), bf: N('Buoyant force', 'প্লাৱতা বল'), fl_: N('Floats', 'ভাহি থাকে'), sk: N('Sinks', 'বুৰ যায়'), sub: N('submerged', 'ডুবি থকা'), ap: N('apparent weight', 'আপাত ওজন'),
+    cap: {
+      f: N('The object is less dense than the liquid, so the buoyant force balances its weight before it is fully under water. It floats with part of it submerged.', 'বস্তুটো তৰলতকৈ কম ঘন, গতিকে সম্পূৰ্ণ ডুবাৰ আগতেই প্লাৱতা বলে ইয়াৰ ওজন সন্তুলিত কৰে। ইয়াৰ কিছু অংশ ডুবি ভাহি থাকে।'),
+      s: N('The object is denser than the liquid. Even when fully under water the buoyant force is less than its weight, so it sinks. It feels lighter in water (apparent weight).', 'বস্তুটো তৰলতকৈ ঘন। সম্পূৰ্ণ ডুবিলেও প্লাৱতা বল ইয়াৰ ওজনতকৈ কম, গতিকে ই বুৰ যায়। পানীত ই পাতল অনুভৱ হয় (আপাত ওজন)।')
+    },
+    h1: N('Buoyancy', 'প্লাৱতা'), h2: N('Archimedes’ principle', 'আৰ্কিমিডিছৰ সূত্ৰ'),
+    b1: N('A liquid pushes an object upwards with a force called the buoyant force. The object floats if its density is less than the liquid’s, and sinks if it is more.', 'তৰলে বস্তুক ওপৰলৈ ঠেলে, এই বলক প্লাৱতা বল বোলে। বস্তুৰ ঘনত্ব তৰলতকৈ কম হ’লে ই ভাহে, বেছি হ’লে বুৰ যায়।'),
+    b2: N('When a body is partly or fully immersed in a fluid, it feels an upward force equal to the weight of the fluid it displaces.', 'বস্তু তৰলত আংশিক বা সম্পূৰ্ণ ডুবিলে ই বিস্থাপন কৰা তৰলৰ ওজনৰ সমান ওপৰমুৱা বল অনুভৱ কৰে।'),
+    leg: N('Every object has a volume of 500 cm³. Red arrow = weight, green arrow = buoyant force. The water level rises by the volume pushed aside.', 'প্ৰতিটো বস্তুৰ আয়তন ৫০০ cm³। ৰঙা কাঁড় = ওজন, সেউজীয়া কাঁড় = প্লাৱতা বল। ঠেলি দিয়া আয়তন অনুসৰি পানীৰ উচ্চতা বাঢ়ে।')
+  };
+  const V = 500, g = 9.8, FD = { w: 1.0, s: 1.2 }, S = 1.0, H0 = 2.0, TW = 3.4, TD = 1.6;
+  let ob = 'w', fl = 'w';
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg);
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 6.4, vh: 5.4, frame(now) { T.G.rotation.y = K.low ? 0 : .3 * Math.sin(now / 3500); } });
+  const glass = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(TW, 3.2, TD)), new THREE.LineBasicMaterial({ color: 0x94a3b8 })); glass.position.y = -.3; T.G.add(glass);
+  const water = new THREE.Mesh(new THREE.BoxGeometry(TW - .04, 1, TD - .04), new THREE.MeshStandardMaterial({ color: 0x60a5fa, transparent: true, opacity: .35, depthWrite: false })); T.G.add(water);
+  const cube = new THREE.Mesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: .6 })); T.G.add(cube);
+  const aW = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.7, 0, .6), 1, 0xdc2626, .2, .14), aB = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-.7, 0, .6), 1, 0x16a34a, .2, .14); T.G.add(aW); T.G.add(aB);
+  const BOT = -1.9;   // tank bottom
+  function equilibrium() { const rho = OB[ob][1], rf = FD[fl], floats = rho < rf, frac = floats ? rho / rf : 1; return { rho, rf, floats, frac, W: rho * V / 1000 * g, FB: rf * V / 1000 * g * frac }; }
+  const kS = S * S / (TW * TD) * 1.6;   // how much the water level rises per unit of submerged depth (a little exaggerated)
+  function set(p) {
+    const q = equilibrium(), surfF = BOT + H0 + kS * q.frac * S;
+    const u = Math.max(0, Math.min(1, (p - .35) / .65)), e = u * u * (3 - 2 * u), y0 = BOT + H0 + S * .5, yTop = BOT + H0 + 1.6;
+    const yEnd = q.floats ? surfF - q.frac * S + S / 2 : BOT + S / 2;
+    const y = p < .35 ? yTop - (yTop - y0) * (p / .35) * (p / .35) : y0 + (yEnd - y0) * e;
+    const bottom = y - S / 2, sub = Math.max(0, Math.min(S, (BOT + H0 - bottom) / (1 - kS))), h = H0 + kS * sub;   // the water rises as the object goes in: sub = (level0 - bottom) + kS * sub   // depth under water and the water level that goes with it
+    cube.position.y = y; cube.material.color.setHex(OB[ob][2]); water.scale.y = h; water.position.y = BOT + h / 2; water.material.color.setHex(fl === 's' ? 0x38bdf8 : 0x60a5fa);
+    const fb = q.rf * V / 1000 * g * (sub / S), done = p >= .98;
+    aW.position.set(.7, y, .6); aW.setLength(Math.max(.25, q.W * .07), .2, .14); aB.position.set(-.7, y, .6); aB.visible = fb > .05; aB.setLength(Math.max(.25, fb * .07), .2, .14);
+    $('eq').textContent = t(TX.wt) + ' = ' + q.W.toFixed(1) + ' N · ' + t(TX.bf) + ' = ' + fb.toFixed(1) + ' N';
+    $('pill').textContent = done ? (q.floats ? t(TX.fl_) + ' · ' + Math.round(q.frac * 100) + '% ' + t(TX.sub) : t(TX.sk) + ' · ' + t(TX.ap) + ' = ' + (q.W - fb).toFixed(1) + ' N') : '…';
+  }
+  const PL = K.player({ button: 'play', dur: 5, set });
+  function ui() { const q = equilibrium(); $('chips').innerHTML = K.chips(Object.keys(OB).map(k => [k, esc(t(OB[k][0])) + ' ' + OB[k][1]]), ob, 'o'); $('fl').innerHTML = K.chips(['w', 's'].map(k => [k, esc(t(TX.fl[k]))]), fl, 'f'); $('cap').textContent = t(q.floats ? TX.cap.f : TX.cap.s); }
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-o]'); if (b) { PL.stop(); ob = b.dataset.o; ui(); PL.set(0); PL.label(); } };
+  $('fl').onclick = e => { const b = e.target.closest && e.target.closest('[data-f]'); if (b) { PL.stop(); fl = b.dataset.f; ui(); PL.set(0); PL.label(); } };
+  ui(); PL.set(0); PL.label();
+})();
+</script>
+</body></html>

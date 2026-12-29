@@ -33,13 +33,13 @@ async function boot(lock) {
   const tabs = [...s.app().querySelectorAll('.gtabs [data-v]')].map(b => b.textContent.trim());
   t('tabs: Public Videos first, Get Video second', tabs[0] === 'Public Videos' && tabs[1] === 'Get Video', tabs.join('|'));
   const folders = () => [...s.app().querySelectorAll('[data-act=pvfold]')];
-  t('two subject folders: Mathematics then Science, with counts', folders().length === 2 && /Mathematics/.test(folders()[0].textContent) && /7 videos/.test(folders()[0].textContent) && /Science/.test(folders()[1].textContent) && /2 videos/.test(folders()[1].textContent), folders().map(f => f.textContent.replace(/\s+/g, ' ')).join(' | '));
+  t('two subject folders: Mathematics then Science, with counts', folders().length === 2 && /Mathematics/.test(folders()[0].textContent) && /44 videos/.test(folders()[0].textContent) && /Science/.test(folders()[1].textContent) && /2 videos/.test(folders()[1].textContent), folders().map(f => f.textContent.replace(/\s+/g, ' ')).join(' | '));
   t('folders start closed: no video rows yet', s.app().querySelectorAll('[data-act=pvopen]').length === 0);
   s.click('[data-act=pvfold][data-id="10|Mathematics"]'); await tick();
-  t('opening Mathematics shows its 7 videos, none of Science', s.app().querySelectorAll('[data-act=pvopen]').length === 7 && !s.app().querySelector('[data-act=pvopen][data-id="pv-c10-sky-blue"]'));
+  t('opening Mathematics shows its 44 videos, none of Science', s.app().querySelectorAll('[data-act=pvopen]').length === 44 && !s.app().querySelector('[data-act=pvopen][data-id="pv-c10-sky-blue"]'));
   t('the folder row says it is open (aria-expanded)', s.app().querySelector('[data-act=pvfold][data-id="10|Mathematics"]').getAttribute('aria-expanded') === 'true');
   s.click('[data-act=pvfold][data-id="10|Science"]'); await tick();
-  t('opening Science too shows the sky video and the mirror video (9 in all)', s.app().querySelectorAll('[data-act=pvopen]').length === 9 && !!s.app().querySelector('[data-act=pvopen][data-id="pv-c10as-concave-mirror"]') && !!s.app().querySelector('[data-act=pvopen][data-id="pv-c10-sky-blue"]'));
+  t('opening Science too shows the sky video and the mirror video (46 in all)', s.app().querySelectorAll('[data-act=pvopen]').length === 46 && !!s.app().querySelector('[data-act=pvopen][data-id="pv-c10as-concave-mirror"]') && !!s.app().querySelector('[data-act=pvopen][data-id="pv-c10-sky-blue"]'));
   s.click('[data-act=pvfold][data-id="10|Mathematics"]'); await tick();
   t('closing Mathematics hides its videos again', s.app().querySelectorAll('[data-act=pvopen]').length === 2);
   s.click('[data-act=pvopen][data-id="pv-c10-sky-blue"]'); await tick();
@@ -50,6 +50,7 @@ async function boot(lock) {
   t('Get Video tab still works', s.w.eval('VIEW') === 'getvideo');
   s = await boot({ org: 'seba', cls: 10, med: 'English' });
   s.click('.sitem[data-v=pubvideo]'); await tick();
-  t('English-medium student: only Science with the sky video, folder open by itself (single folder)', s.app().querySelectorAll('[data-act=pvfold]').length === 1 && s.app().querySelectorAll('[data-act=pvopen]').length === 1 && !!s.app().querySelector('[data-act=pvopen][data-id="pv-c10-sky-blue"]'));
+  s.click('[data-act=pvfold][data-id="10|Science"]'); await tick();
+  t('English-medium student: Maths and Science folders, Science holds the sky video', s.app().querySelectorAll('[data-act=pvfold]').length === 2 && s.app().querySelectorAll('[data-act=pvopen]').length === 1 && !!s.app().querySelector('[data-act=pvopen][data-id="pv-c10-sky-blue"]'));
   console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('CRASH ' + (e && e.stack || e)); process.exit(1); });

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mass and Weight 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/lab/kit.css">
+<style>
+.ph{display:block;width:100%;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ph::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--ln),var(--tx))}
+.ph::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+.ph::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--tx)}
+</style></head>
+<body>
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p>
+<div><p class="mut" id="lm" style="margin:2px 0"></p><input class="ph" id="sm" type="range" min="10" max="100" step="10" value="50"></div>
+<div class="boxes"><div class="box on" id="c1"></div><div class="box on" id="c2"></div></div>
+<p class="mut" id="leg"></p></section>
+<script src="/three.min.js"></script><script src="/lab/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, esc } = K;
+  const TX = {
+    title: N('Mass and Weight 3D', 'ভৰ আৰু ওজন 3D'),
+    p: { e: N('Earth', 'পৃথিৱী'), m: N('Moon', 'চন্দ্ৰ'), r: N('Mars', 'মংগল'), j: N('Jupiter', 'বৃহস্পতি') },
+    lm: N('Mass of the object', 'বস্তুৰ ভৰ'), mass: N('Mass', 'ভৰ'), wt: N('Weight', 'ওজন'), same: N('same everywhere', 'সকলোতে একে'), spring: N('spring balance', 'স্প্ৰিং ব্যালেঞ্চ'), beam: N('beam balance', 'দণ্ড তুলা'),
+    cap: {
+      e: N('On the Earth g = 9.8 m/s². The weight is W = m × g.', 'পৃথিৱীত g = ৯.৮ m/s²। ওজন W = m × g।'),
+      m: N('On the Moon g is about one sixth of the Earth’s, so the weight is about one sixth. The mass is the same, so the beam balance still balances.', 'চন্দ্ৰত g পৃথিৱীৰ প্ৰায় ছয় ভাগৰ এভাগ, গতিকে ওজনো প্ৰায় ছয় ভাগৰ এভাগ। ভৰ একে, গতিকে দণ্ড তুলা এতিয়াও সন্তুলিত।'),
+      r: N('On Mars g is about 3.7 m/s², so the same object weighs less than on the Earth.', 'মংগলত g প্ৰায় ৩.৭ m/s², গতিকে একে বস্তুৰ ওজন পৃথিৱীতকৈ কম।'),
+      j: N('On Jupiter g is about 24.8 m/s², so the object weighs much more. Its mass has not changed.', 'বৃহস্পতিত g প্ৰায় ২৪.৮ m/s², গতিকে বস্তুৰ ওজন বহুত বেছি। ইয়াৰ ভৰ সলনি হোৱা নাই।')
+    },
+    h1: N('Mass', 'ভৰ'), h2: N('Weight', 'ওজন'),
+    b1: N('The amount of matter in a body and a measure of its inertia. It is a scalar (unit kg) and it is the same everywhere. Measured with a beam balance.', 'বস্তুত থকা পদাৰ্থৰ পৰিমাণ আৰু ইয়াৰ জড়তাৰ জোখ। ই স্কেলাৰ (একক kg) আৰু সকলোতে একে। দণ্ড তুলাৰে জোখা হয়।'),
+    b2: N('The force with which the Earth (or a planet) attracts a body: W = mg. It is a vector (unit N) and it changes with g. Measured with a spring balance.', 'পৃথিৱীয়ে (বা গ্ৰহে) বস্তুক আকৰ্ষণ কৰা বল: W = mg। ই ভেক্টৰ (একক N) আৰু g ৰ লগত সলনি হয়। স্প্ৰিং ব্যালেঞ্চেৰে জোখা হয়।'),
+    leg: N('g: Earth 9.8, Moon 1.6, Mars 3.7, Jupiter 24.8 m/s². The spring stretches more when the weight is more.', 'g: পৃথিৱী ৯.৮, চন্দ্ৰ ১.৬, মংগল ৩.৭, বৃহস্পতি ২৪.৮ m/s²। ওজন বেছি হ’লে স্প্ৰিং বেছি দীঘল হয়।')
+  };
+  const G = { e: 9.8, m: 1.6, r: 3.7, j: 24.8 }, COL = { e: 0x65a30d, m: 0x9ca3af, r: 0xc2410c, j: 0xd6a36b };
+  let k = 'e', M = 50;
+  $('ttl').textContent = t(TX.title); $('leg').textContent = t(TX.leg); $('sm').setAttribute('aria-label', t(TX.lm));
+  $('c1').innerHTML = '<b>' + esc(t(TX.h1)) + '</b>' + esc(t(TX.b1)); $('c2').innerHTML = '<b>' + esc(t(TX.h2)) + '</b>' + esc(t(TX.b2));
+  const T = K.three($('cv'), { vw: 7.4, vh: 4.6, frame(now) { T.G.rotation.y = K.low ? 0 : .15 * Math.sin(now / 3000); } });
+  const mt = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(7.4, .2, 1.8), mt(0x65a30d)); ground.position.y = -2.2; T.G.add(ground);
+  // spring balance on the left
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(.7, 3.6, .15), mt(0xe2e8f0)); frame.position.set(-2.2, .1, -.1); T.G.add(frame);
+  for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.2 + (i % 2) * .15, .02, .02), mt(0x334155)); m.position.set(-2.2, 1.7 - i * .33, 0); T.G.add(m); }
+  const spring = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 1, 10), mt(0xf59e0b)); T.G.add(spring);
+  const hang = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mt(0xef4444)); T.G.add(hang);
+  // beam balance on the right
+  const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.6, .12), mt(0x64748b)); post.position.set(2.2, -1.3, 0); T.G.add(post);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(2.8, .08, .1), mt(0x64748b)); beam.position.set(2.2, -.5, 0); T.G.add(beam);
+  const objB = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mt(0xef4444)); T.G.add(objB);
+  const weights = Array.from({ length: 10 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.32, .12, .32), mt(0xf59e0b)); T.G.add(m); return m; });
+  const pans = [-1.2, 1.2].map(dx => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .05, 20), mt(0x94a3b8)); p.position.set(2.2 + dx, -1.45, 0); T.G.add(p); return p; });
+  const gArrow = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-3.4, 1.8, 0), 1, 0x2563eb, .22, .16); T.G.add(gArrow);
+  function place() {
+    const g = G[k], W = M * g, s = .35 + Math.cbrt(M / 100) * .55, ext = Math.min(2.3, .5 + W / 1100 * 1.8);
+    ground.material.color.setHex(COL[k]);
+    spring.scale.y = ext; spring.position.set(-2.2, 1.85 - ext / 2, .05);
+    hang.scale.setScalar(s); hang.position.set(-2.2, 1.85 - ext - s / 2, .05);
+    objB.scale.setScalar(s); objB.position.set(1.0, -1.42 + s / 2 + .03, 0);
+    weights.forEach((w, i) => { w.visible = i < M / 10; w.position.set(3.4, -1.38 + .03 + .06 + i * .13, 0); });
+    gArrow.setLength(.3 + g * .05, .22, .16);
+    $('eq').textContent = t(TX.mass) + ' = ' + M + ' kg (' + t(TX.same) + ')'; $('pill').textContent = t(TX.wt) + ' = ' + M + ' × ' + g + ' = ' + W.toFixed(0) + ' N';
+    $('lm').textContent = t(TX.lm) + ' = ' + M + ' kg'; $('chips').innerHTML = K.chips(['e', 'm', 'r', 'j'].map(x => [x, esc(t(TX.p[x]))]), k, 'p'); $('cap').textContent = t(TX.cap[k]);
+  }
+  $('sm').oninput = () => { M = +$('sm').value; place(); };
+  $('chips').onclick = e => { const b = e.target.closest && e.target.closest('[data-p]'); if (b) { k = b.dataset.p; place(); } };
+  place();
+})();
+</script>
+</body></html>
