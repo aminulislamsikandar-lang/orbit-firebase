@@ -6,10 +6,10 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Reads every public/solutions/*.js file in a sandbox (they only set window.SOLN_DATA) and returns { questionId: entry }.
-function loadSolutions(dir) {
+function loadSolutions(dir, only = /^[A-Za-z0-9_-]+\.js$/) {
   const data = {};
   let files = [];
-  try { files = fs.readdirSync(dir).filter(f => /^[A-Za-z0-9_-]+\.js$/.test(f)).sort(); } catch (e) { return data; }
+  try { files = fs.readdirSync(dir).filter(f => only.test(f)).sort(); } catch (e) { return data; }
   for (const f of files) {
     const sandbox = { window: {} };
     try { vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), sandbox, { timeout: 5000 }); } catch (e) { continue; }
@@ -39,7 +39,7 @@ function loadAnswers(dir) {
 const safeSvg = s => typeof s === 'string' && /^<svg[\s>]/.test(s) && /<\/svg>$/.test(s) && !/<script|<foreignObject|<image|<a[\s>]|<use|<style|href=|javascript:|\son[a-z]+\s*=/i.test(s);
 // fit: every diagram shrinks to the screen width (added to its own style when it already has one)
 const fit = svg => svg.replace(/^<svg [^>]*>/, tag => /\sstyle="/.test(tag) ? tag.replace(/\sstyle="/, ' style="max-width:100%;height:auto;') : tag.replace(/^<svg /, '<svg style="max-width:100%;height:auto" '));
-const figure = (svg, cap) => safeSvg(svg) ? '<figure style="margin:10px 0">' + fit(svg) + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>' : '';
+const figure = (svg, cap) => safeSvg(svg) ? '<figure>' + fit(svg) + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>' : '';
 
 // Inline text: **bold**, {{top|bottom}} fractions (can be nested), newline = line break, spaces after a newline = indent.
 function inline(text) {

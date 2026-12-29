@@ -1,22 +1,25 @@
-// NCERT Class 12 Chemistry: every question has a public answer (before sign-in) and an app answer (after sign-in).
+// NCERT Class 12 Chemistry: one full answer per question, shown both in the app and on the public chapter page.
 const fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '..'), SOL = require('../seo-solutions-core.js');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL ' + m); } };
 const course = require('../chemistry12.js');
-global.window = global;
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const answers = SOL.loadSolutions(path.join(root, 'public'), /^answers-chem12-c\d+\.js$/);
 for (const ch of course.chapters) {
-  const hasApp = fs.existsSync(path.join(root, 'public/answers-chem12-c' + ch.no + '.js'));   // a chapter's app answers come in its second commit
-  if (hasApp) require('../public/answers-chem12-c' + ch.no + '.js');
-  const pub = JSON.parse(fs.readFileSync(path.join(root, 'seo-content', course.id + '-' + ch.no + '.json'), 'utf8'));
-  for (const q of ch.sections.flatMap(s => s.questions)) {
-    ok(pub.answers[q.id], q.id + ' has a public answer');
-    if (hasApp) ok(global.SOLN_DATA[q.id] && global.SOLN_DATA[q.id].blocks.length, q.id + ' has an app answer');
-  }
-  if (!hasApp) continue;
   const file = '/answers-chem12-c' + ch.no + '.js';
-  ok(fs.readFileSync(path.join(root, 'public/index.html'), 'utf8').includes('src="' + file + '"'), 'index.html loads ' + file);
-  ok(fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8').includes("'" + file + "'"), 'sw.js caches ' + file);
+  const note = JSON.parse(read('seo-content/' + course.id + '-' + ch.no + '.json'));
+  ok(note.summary && note.keyPoints.length, 'chapter ' + ch.no + ' has a summary and key points');
+  for (const q of ch.sections.flatMap(s => s.questions)) {
+    const e = answers[q.id];
+    ok(e && SOL.renderSolution(e), q.id + ' has an answer');
+    if (!e) continue;
+    const figs = e.blocks.filter(b => b.t === 'fig').length;
+    ok((SOL.renderSolution(e).match(/<figure>/g) || []).length === figs, q.id + ' shows every diagram on the public page');
+  }
+  ok(read('public/index.html').includes('src="' + file + '"'), 'index.html loads ' + file);
+  ok(read('public/sw.js').includes("'" + file + "'"), 'sw.js caches ' + file);
 }
+ok(read('build-seo.js').includes('answers-chem12-c'), 'build-seo.js publishes the answers');
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

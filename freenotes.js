@@ -1204,6 +1204,282 @@ const NOTES = [
       "Edla treats him with kindness even after learning that he is not the Captain.",
       "He leaves the money to be returned, showing that love and respect can change a person."
     ]
+  },
+  {
+    "id": "class-11-physics-gravitation",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 7,
+    "title": "Gravitation",
+    "summary": "This chapter covers Kepler's laws, Newton's law of gravitation and the motion of planets and satellites.",
+    "points": [
+      "Planets move in ellipses with the sun at a focus, and T² ∝ a³.",
+      "F = Gm₁m₂/r², attractive along the line joining the masses.",
+      "g = GM/R² at the surface; it decreases with height and with depth.",
+      "Gravitational potential energy is U = −GMm/r.",
+      "Escape speed is √(2GM/R), about 11.2 km/s for the earth.",
+      "Orbital speed near the surface is √(GM/R).",
+      "An orbiting satellite has negative total energy."
+    ]
+  },
+  {
+    "id": "class-11-physics-thermal-properties-of-matter",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 10,
+    "title": "Thermal Properties of Matter",
+    "summary": "This chapter deals with temperature, thermal expansion, heat capacity, change of state and heat transfer.",
+    "points": [
+      "t(C)/100 = (t(F) − 32)/180 and T = t(C) + 273.15.",
+      "Linear expansion ΔL = αLΔT; volume coefficient is about 3α.",
+      "Heat for temperature change Q = msΔT; for change of state Q = mL.",
+      "Conduction rate H = KA(T₁ − T₂)/L.",
+      "Convection moves heat with the fluid; radiation needs no medium.",
+      "Wien’s law: λm T is constant.",
+      "Newton’s law of cooling: rate of cooling is proportional to the excess temperature, for small differences."
+    ]
+  },
+  {
+    "id": "class-11-physics-thermodynamics",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 11,
+    "title": "Thermodynamics",
+    "summary": "This chapter studies the relation between heat, work and internal energy, and the limits on heat engines.",
+    "points": [
+      "Zeroth law: two systems in equilibrium with a third are in equilibrium with each other.",
+      "First law: ΔQ = ΔU + ΔW.",
+      "For an ideal gas Cp − Cv = R.",
+      "Isothermal work is nRT ln(V₂/V₁); adiabatic change obeys PV^γ = constant.",
+      "Free expansion of an ideal gas does not change its temperature.",
+      "Second law: no engine can turn heat completely into work in a cycle.",
+      "Carnot efficiency is 1 − T₂/T₁."
+    ]
+  },
+  {
+    "id": "class-11-physics-kinetic-theory",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 12,
+    "title": "Kinetic Theory",
+    "summary": "This chapter explains the behaviour of gases through the motion of their molecules.",
+    "points": [
+      "Ideal gas: PV = μRT = NkT.",
+      "Pressure P = (1/3) n m v̄², the mean square speed.",
+      "Average translational kinetic energy per molecule is (3/2)kT.",
+      "v(rms) = √(3kT/m).",
+      "Equipartition: each degree of freedom has average energy ½kT.",
+      "Monatomic Cv = (3/2)R; rigid diatomic Cv = (5/2)R.",
+      "Mean free path l = 1/(√2 π n d²)."
+    ]
+  },
+  {
+    "id": "class-11-physics-oscillations",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 13,
+    "title": "Oscillations",
+    "summary": "This chapter studies periodic motion, especially simple harmonic motion, with springs and pendulums.",
+    "points": [
+      "Every SHM is periodic, but not every periodic motion is SHM.",
+      "In SHM the force is F = −kx, directed to the mean position.",
+      "x = A cos(ωt + φ) with ω = 2π/T.",
+      "SHM is the projection of uniform circular motion on a diameter.",
+      "Total energy ½kA² is constant.",
+      "Spring-mass period T = 2π√(m/k).",
+      "Simple pendulum period T = 2π√(L/g) for small swings."
+    ]
+  },
+  {
+    "id": "class-11-physics-waves",
+    "course": "c11-physics",
+    "cls": 11,
+    "subject": "Physics",
+    "medium": "English",
+    "no": 14,
+    "title": "Waves",
+    "summary": "This chapter describes how disturbances travel as waves, and how they combine to form standing waves and beats.",
+    "points": [
+      "Transverse waves oscillate across the direction of travel; longitudinal waves along it.",
+      "y = a sin(kx − ωt + φ), with v = ω/k = νλ.",
+      "Speed on a string v = √(T/μ).",
+      "Speed of sound in a gas v = √(γP/ρ).",
+      "Superposition: displacements add.",
+      "A stretched string has harmonics nv/2L; a closed pipe only odd multiples of v/4L.",
+      "Beat frequency equals the difference of the two frequencies."
+    ]
+  },
+  {
+    "id": "class-12-english-indigo",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 5,
+    "title": "Indigo",
+    "summary": "Louis Fischer narrates how Gandhi, urged by the peasant Rajkumar Shukla, went to Champaran in 1917 to help indigo sharecroppers. His peaceful resistance won them justice and taught them courage and self-reliance.",
+    "points": [
+      "The chapter is an excerpt from Louis Fischer’s book The Life of Mahatma Gandhi.",
+      "Rajkumar Shukla, a poor and illiterate but determined sharecropper, brought Gandhi to Champaran.",
+      "British landlords forced tenants to grow indigo on 15 per cent of their land and give up the harvest as rent.",
+      "Gandhi refused to obey the order to leave, and the case against him was later dropped.",
+      "The planters agreed to refund 25 per cent, which broke their prestige and removed the peasants’ fear.",
+      "Gandhi also worked for schools, sanitation and health, and taught people to rely on themselves."
+    ]
+  },
+  {
+    "id": "class-12-english-poets-and-pancakes",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 6,
+    "title": "Poets and Pancakes",
+    "summary": "Asokamitran recalls life at Gemini Studios in Madras with gentle humour: the make-up department, the talented Subbu, the poets, the legal adviser and a puzzling visit by the English poet Stephen Spender.",
+    "points": [
+      "The chapter is an excerpt from Asokamitran’s book My Years with Boss.",
+      "Pancake was the brand of make-up material that Gemini Studios bought in large quantities.",
+      "Kothamangalam Subbu was a gifted and loyal man who was No. 2 at the Studios.",
+      "Most people there wore khadi and admired Gandhiji but knew little about politics.",
+      "The Moral Re-Armament army staged two plays that impressed the Tamil drama world.",
+      "Later the author learnt that the visiting Englishman was Stephen Spender, editor of The Encounter and a writer in The God That Failed."
+    ]
+  },
+  {
+    "id": "class-12-english-the-interview",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 7,
+    "title": "The Interview",
+    "summary": "The chapter first presents Christopher Silvester’s account of the interview and the different views about it. The second part is Mukund Padmanabhan’s interview with Umberto Eco, a scholar who also wrote famous novels.",
+    "points": [
+      "The interview was invented a little over 130 years ago and is now common in journalism.",
+      "Some see it as a source of truth and an art, while many celebrities see it as an intrusion.",
+      "It is still a very useful medium and gives the interviewer great power and influence.",
+      "Eco says that he uses the empty spaces, or interstices, of life to work.",
+      "His scholarly writing has a narrative style, telling the story of the research.",
+      "He sees himself as a professor who writes novels on Sundays, although The Name of the Rose made him famous."
+    ]
+  },
+  {
+    "id": "class-12-english-going-places",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 8,
+    "title": "Going Places",
+    "summary": "A. R. Barton tells of Sophie, a school-going girl from a working-class family, who dreams of a glamorous future and imagines meeting the young football star Danny Casey. The story explores teenage fantasy and hero worship.",
+    "points": [
+      "Sophie dreams of owning a boutique or becoming an actress or fashion designer.",
+      "Her friend Jansie is practical and knows that both are likely to work in a biscuit factory.",
+      "Sophie is close to her brother Geoff, a quiet apprentice mechanic who stands for the wider world.",
+      "She says that she met Danny Casey, a young Irish footballer, in the arcade.",
+      "She waits for him by the canal, but he does not come.",
+      "The meeting is a product of her imagination, which gives her an escape from her dull life."
+    ]
+  },
+  {
+    "id": "class-12-english-my-mother-at-sixty-six",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 9,
+    "title": "My Mother at Sixty-six",
+    "summary": "In this poem Kamala Das describes a drive to the airport during which she notices how old and weak her mother has become. She feels the fear of losing her, but hides it behind a cheerful goodbye and a smile.",
+    "points": [
+      "The poem is written by Kamala Das.",
+      "The poet sees her mother dozing beside her in the car, looking pale and lifeless.",
+      "The running trees and playing children stand for youth and energy, in contrast with old age.",
+      "The mother is compared to a late winter’s moon, faded and dim.",
+      "The poet’s childhood fear of being separated from her mother returns.",
+      "The whole poem is a single sentence, showing one continuous flow of thought."
+    ]
+  },
+  {
+    "id": "class-12-english-keeping-quiet",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 10,
+    "title": "Keeping Quiet",
+    "summary": "Pablo Neruda asks everyone to stop and be still for a short while. This silence can help people to look within, understand one another and give up violence against each other and against nature.",
+    "points": [
+      "The poet is Pablo Neruda of Chile, winner of the Nobel Prize for Literature.",
+      "He asks people to count to twelve and keep quiet.",
+      "A moment of stillness would bring a feeling of unity and brotherhood.",
+      "He speaks against wars and the harm done to nature.",
+      "Keeping quiet does not mean total inactivity or death.",
+      "The Earth teaches that there can be life under apparent stillness."
+    ]
+  },
+  {
+    "id": "class-12-english-a-thing-of-beauty",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 11,
+    "title": "A Thing of Beauty",
+    "summary": "John Keats says that beauty gives lasting joy. In spite of sorrow and disappointment, beautiful things in nature and great stories remove gloom from our minds and make us love life.",
+    "points": [
+      "The lines are an excerpt from Keats’s poem Endymion, based on a Greek legend.",
+      "A beautiful thing gives joy that increases and never fades away.",
+      "Beauty gives us peace, sweet dreams and good health.",
+      "Human life has despair, a lack of noble people and gloomy days.",
+      "The sun, moon, trees, sheep, daffodils, streams and musk-roses are things of beauty.",
+      "Beauty is like an endless fountain of immortal drink poured from heaven."
+    ]
+  },
+  {
+    "id": "class-12-english-a-roadside-stand",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 12,
+    "title": "A Roadside Stand",
+    "summary": "Robert Frost describes poor rural people who set up a stand by the road hoping to earn some city money. Passing city people ignore them, and so-called helpers exploit them. The poet feels deep pain at their plight.",
+    "points": [
+      "The poet is Robert Frost of America.",
+      "A farmer’s family puts up a new shed at the edge of the road to sell berries and squash.",
+      "City people rush past, and some only complain that the signs spoil the landscape.",
+      "The rural poor want city money so that they can live a better life.",
+      "The poet criticises greedy people who claim to help but take away their independence.",
+      "The poem shows the gap between city and village life."
+    ]
+  },
+  {
+    "id": "class-12-english-aunt-jennifers-tigers",
+    "course": "c12-english",
+    "cls": 12,
+    "subject": "English",
+    "medium": "English",
+    "no": 13,
+    "title": "Aunt Jennifer’s Tigers",
+    "summary": "Adrienne Rich presents Aunt Jennifer, a woman burdened by her married life, who embroiders bold and fearless tigers. Her art expresses the freedom and courage that she lacks, and it will live on after her.",
+    "points": [
+      "The poet is Adrienne Rich of the United States.",
+      "The tigers on the embroidered panel are bright, proud and unafraid of men.",
+      "Aunt Jennifer’s nervous fingers find it hard to pull even a light ivory needle.",
+      "The wedding band stands for the burden of marriage and male control.",
+      "Even after death her hands will carry the mark of her hardships.",
+      "Her tigers will continue to prance, showing that art outlives the artist."
+    ]
   }
 ];
 

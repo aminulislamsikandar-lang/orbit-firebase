@@ -1,0 +1,12 @@
+{
+ "summary": "Amines are derivatives of ammonia in which hydrogen is replaced by alkyl or aryl groups. The chapter covers classification and naming, preparation, physical properties, basic strength, reactions, tests to separate primary, secondary and tertiary amines, and the preparation and uses of diazonium salts.",
+ "keyPoints": [
+  "Aliphatic amines are stronger bases than ammonia; aromatic amines are weaker.",
+  "In water the basic order of ethyl and methyl amines is 2° > 3° > 1° (and 3° > 2° > 1° in the gas phase).",
+  "Hofmann bromamide reaction gives a primary amine with one carbon less than the amide.",
+  "Gabriel phthalimide synthesis gives pure primary aliphatic amines only.",
+  "Carbylamine test (CHCl₃ + KOH) is given only by primary amines.",
+  "Hinsberg's reagent (benzenesulphonyl chloride) separates primary, secondary and tertiary amines.",
+  "Diazonium salts give substitution (Sandmeyer, Gattermann) and coupling reactions."
+ ]
+}

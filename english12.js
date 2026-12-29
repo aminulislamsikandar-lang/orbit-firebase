@@ -220,6 +220,162 @@ module.exports = {
           Q("ch12e6-r1", 2, "W1.", "Write a humorous piece about an interesting character you know.")
         ])
       ]
+    },
+    {
+      no: 7, title: 'The Interview', kind: 'Chapter 7',
+      context: "Class 12 English (NCERT Flamingo) Prose Chapter 7, The Interview. Part I: from Christopher Silvester's introduction to The Penguin Book of Interviews, views of Naipaul, Lewis Carroll, Kipling, H.G. Wells, Saul Bellow and Denis Brian. Part II: Mukund Padmanabhan of The Hindu interviews Umberto Eco about interstices, narrative style, being a professor first, and The Name of the Rose.",
+      sections: [
+        sec("Think as you read", 'the interview class 12 english', [
+          Q("ch12e7-t1", 1, "T1.", "What are some of the positive views on interviews?"),
+          Q("ch12e7-t2", 2, "T2.", "Why do most celebrity writers despise being interviewed?"),
+          Q("ch12e7-t3", 3, "T3.", "What is the belief in some primitive cultures about being photographed?"),
+          Q("ch12e7-t4", 4, "T4.", "What do you understand by the expression “thumbprints on his windpipe”?"),
+          Q("ch12e7-t5", 5, "T5.", "Who, in today’s world, is our chief source of information about personalities?")
+        ]),
+        sec("Understanding the text", 'the interview class 12 english', [
+          Q("ch12e7-u1", 1, "1.", "Do you think Umberto Eco likes being interviewed? Give reasons."),
+          Q("ch12e7-u2", 2, "2.", "How does Eco find the time to write so much?"),
+          Q("ch12e7-u3", 3, "3.", "What was distinctive about Eco’s academic writing style?"),
+          Q("ch12e7-u4", 4, "4.", "Did Eco consider himself a novelist first or an academic scholar?"),
+          Q("ch12e7-u5", 5, "5.", "What is the reason for the huge success of The Name of the Rose?")
+        ]),
+        sec("Talking about the text", 'the interview class 12 english', [
+          Q("ch12e7-d1", 1, "1.", "Talk about an interview you have watched or read. What did it add to your understanding?"),
+          Q("ch12e7-d2", 2, "2.", "Which medium do you like best for an interview: print, radio or television?"),
+          Q("ch12e7-d3", 3, "3.", "Famous people have a right to privacy, but interviewers sometimes ask very personal questions. Discuss.")
+        ]),
+        sec("Noticing linkers and signallers, and Writing", 'the interview class 12 english', [
+          Q("ch12e7-n1", 1, "N1.", "How are the utterances of the interviewer and the interviewee linked?"),
+          Q("ch12e7-n2", 2, "N2.", "What are signallers? Give examples from the interview."),
+          Q("ch12e7-r1", 3, "W1.", "Write a short report of Mukund Padmanabhan’s interview with Umberto Eco.")
+        ])
+      ]
+    },
+    {
+      no: 8, title: 'Going Places', kind: 'Chapter 8',
+      context: "Class 12 English (NCERT Flamingo) Prose Chapter 8, Going Places, by A. R. Barton. Sophie, a working-class schoolgirl, dreams of a boutique or acting; friend Jansie is practical; brother Geoff is an apprentice mechanic; she imagines meeting the young Irish footballer Danny Casey and waits for him by the canal. Themes: adolescent fantasy, hero worship, class and family.",
+      sections: [
+        sec("Think as you read", 'going places class 12 english', [
+          Q("ch12e8-t1", 1, "T1.", "Where was it most likely that the two girls would find work after school?"),
+          Q("ch12e8-t2", 2, "T2.", "What were the options that Sophie was dreaming of? Why does Jansie discourage her?"),
+          Q("ch12e8-t3", 3, "T3.", "Why did Sophie wriggle when Geoff told her father that she had met Danny Casey?"),
+          Q("ch12e8-t4", 4, "T4.", "Does Geoff believe what Sophie says about her meeting with Danny Casey?"),
+          Q("ch12e8-t5", 5, "T5.", "Does her father believe her story?"),
+          Q("ch12e8-t6", 6, "T6.", "How does Sophie include her brother Geoff in her fantasy of her future?"),
+          Q("ch12e8-t7", 7, "T7.", "Which country did Danny Casey play for?"),
+          Q("ch12e8-t8", 8, "T8.", "Why didn’t Sophie want Jansie to know about her story with Danny?"),
+          Q("ch12e8-t9", 9, "T9.", "Did Sophie really meet Danny Casey?"),
+          Q("ch12e8-t10", 10, "T10.", "Which was the only occasion when she got to see Casey in person?")
+        ]),
+        sec("Understanding the text", 'going places class 12 english', [
+          Q("ch12e8-u1", 1, "1.", "What were the differences between Sophie and Jansie that show up in the story?"),
+          Q("ch12e8-u2", 2, "2.", "How would you describe the character and temperament of Sophie’s father?"),
+          Q("ch12e8-u3", 3, "3.", "Why did Sophie like her brother Geoff more than any other person? What did he symbolise for her?"),
+          Q("ch12e8-u4", 4, "4.", "What socio-economic background did Sophie belong to? What are the indicators?")
+        ]),
+        sec("Talking about the text", 'going places class 12 english', [
+          Q("ch12e8-d1", 1, "1.", "Sophie’s dreams and disappointments are all in her mind. Discuss."),
+          Q("ch12e8-d2", 2, "2.", "What are the benefits and disadvantages of teenage fantasising?")
+        ]),
+        sec("Working with words and Noticing form", 'going places class 12 english', [
+          Q("ch12e8-w1", 1, "1.", "Explain the non-literal expressions: prized out like stones; a tightening in her throat; keeps his head on his shoulders; weekly pilgrimage; ghost past the defenders."),
+          Q("ch12e8-n1", 2, "N1.", "Pick out five sentences from the story in which present participles show actions happening at the same time.")
+        ]),
+        sec("Thinking about language and Writing", 'going places class 12 english', [
+          Q("ch12e8-l1", 1, "1.", "Make a list of ten informal words like chuffed, nosey and gawky."),
+          Q("ch12e8-r1", 2, "W1.", "Think of a role model and write the questions you would ask in a television interview.")
+        ])
+      ]
+    },
+    {
+      no: 9, title: 'My Mother at Sixty-six', kind: 'Poem 1',
+      context: "Class 12 English (NCERT Flamingo) Poem 1, My Mother at Sixty-six, by Kamala Das. On a drive to Cochin airport the poet notices her ageing mother dozing, pale; young trees and merry children contrast with old age; mother compared to a late winter's moon; childhood fear of separation; parting with a smile. One single sentence. Themes: ageing, mother-daughter bond, fear of loss.",
+      sections: [
+        sec("Think it out", 'my mother at sixty-six class 12 english', [
+          Q("ch12e9-t1", 1, "1.", "What is the kind of pain and ache that the poet feels?"),
+          Q("ch12e9-t2", 2, "2.", "Why are the young trees described as “sprinting”?"),
+          Q("ch12e9-t3", 3, "3.", "Why has the poet brought in the image of the merry children?"),
+          Q("ch12e9-t4", 4, "4.", "Why has the mother been compared to the “late winter’s moon”?"),
+          Q("ch12e9-t5", 5, "5.", "What do the parting words and the smile of the poet signify?")
+        ]),
+        sec("Poetic devices", 'my mother at sixty-six class 12 english', [
+          Q("ch12e9-p1", 1, "P1.", "Identify the chief poetic devices in the poem."),
+          Q("ch12e9-p2", 2, "P2.", "What is the central idea of the poem?")
+        ])
+      ]
+    },
+    {
+      no: 10, title: 'Keeping Quiet', kind: 'Poem 2',
+      context: "Class 12 English (NCERT Flamingo) Poem 2, Keeping Quiet, by Pablo Neruda. Calls for counting to twelve and keeping still; no language or movement; fishermen and whales, salt gatherer, wars; stillness is not total inactivity; the Earth shows life under apparent death. Themes: introspection, peace, brotherhood, nature.",
+      sections: [
+        sec("Think it out", 'keeping quiet class 12 english', [
+          Q("ch12e10-t1", 1, "1.", "What will counting up to twelve and keeping still help us achieve?"),
+          Q("ch12e10-t2", 2, "2.", "Do you think the poet advocates total inactivity and death?"),
+          Q("ch12e10-t3", 3, "3.", "What is the “sadness” that the poet refers to?"),
+          Q("ch12e10-t4", 4, "4.", "What symbol from Nature does the poet use to say that there can be life under apparent stillness?")
+        ]),
+        sec("Poetic devices", 'keeping quiet class 12 english', [
+          Q("ch12e10-p1", 1, "P1.", "Identify the chief poetic devices in the poem."),
+          Q("ch12e10-p2", 2, "P2.", "What is the central idea of the poem?")
+        ])
+      ]
+    },
+    {
+      no: 11, title: 'A Thing of Beauty', kind: 'Poem 3',
+      context: "Class 12 English (NCERT Flamingo) Poem 3, A Thing of Beauty, by John Keats, excerpt from Endymion. Beauty is a lasting joy; flowery band binds us to earth despite despondence; examples from nature and tales of the mighty dead; fountain of immortal drink from heaven. Themes: beauty, nature, hope. Rhyming couplets.",
+      sections: [
+        sec("Think it out", 'a thing of beauty class 12 english', [
+          Q("ch12e11-t1", 1, "1.", "List the things of beauty mentioned in the poem."),
+          Q("ch12e11-t2", 2, "2.", "List the things that cause suffering and pain."),
+          Q("ch12e11-t3", 3, "3.", "What does the image of weaving a flowery band to bind us to the earth suggest?"),
+          Q("ch12e11-t4", 4, "4.", "What makes human beings love life in spite of troubles and sufferings?"),
+          Q("ch12e11-t5", 5, "5.", "Why is “grandeur” associated with the “mighty dead”?"),
+          Q("ch12e11-t6", 6, "6.", "Do we experience things of beauty only for short moments or do they make a lasting impression on us?"),
+          Q("ch12e11-t7", 7, "7.", "What image does the poet use for the beautiful bounty of the earth?")
+        ]),
+        sec("Poetic devices", 'a thing of beauty class 12 english', [
+          Q("ch12e11-p1", 1, "P1.", "Identify the chief poetic devices in the poem."),
+          Q("ch12e11-p2", 2, "P2.", "What is the central idea of the poem?")
+        ])
+      ]
+    },
+    {
+      no: 12, title: 'A Roadside Stand', kind: 'Poem 4',
+      context: "Class 12 English (NCERT Flamingo) Poem 4, A Roadside Stand, by Robert Frost. A poor rural family sells berries and squash at a roadside stand; city traffic passes; complaint about signs; hope for city money; criticism of greedy good-doers; poet's pain. Themes: rural-urban divide, neglect, exploitation.",
+      sections: [
+        sec("Think it out", 'a roadside stand class 12 english', [
+          Q("ch12e12-t1", 1, "1.", "How do the city folk treat the roadside stand? What is their complaint?"),
+          Q("ch12e12-t2", 2, "2.", "What was the plea of the people who had put up the stand?"),
+          Q("ch12e12-t3", 3, "3.", "Pick out words and phrases that show the double standards of the government and social agencies."),
+          Q("ch12e12-t4", 4, "4.", "What is the “childish longing” that the poet refers to? Why is it “vain”?"),
+          Q("ch12e12-t5", 5, "5.", "Which lines tell us about the unbearable pain the poet feels?")
+        ]),
+        sec("Talk about it and Poetic devices", 'a roadside stand class 12 english', [
+          Q("ch12e12-d1", 1, "D1.", "“The economic well-being of a country depends on a balanced development of villages and cities.” Discuss."),
+          Q("ch12e12-p1", 2, "P1.", "Identify the chief poetic devices in the poem."),
+          Q("ch12e12-p2", 3, "P2.", "What is the central idea of the poem?")
+        ])
+      ]
+    },
+    {
+      no: 13, title: 'Aunt Jennifer’s Tigers', kind: 'Poem 5',
+      context: "Class 12 English (NCERT Flamingo) Poem 5, Aunt Jennifer's Tigers, by Adrienne Rich. Aunt Jennifer embroiders fearless tigers; her trembling fingers and heavy wedding band show oppression in marriage; after death her hands stay ringed with ordeals; the tigers go on prancing. Themes: patriarchy, fear, freedom, art.",
+      sections: [
+        sec("Think it out", 'aunt jennifer\'s tigers class 12 english', [
+          Q("ch12e13-t1", 1, "1.", "How do “denizens” and “chivalric” add to our understanding of the tigers’ attitude?"),
+          Q("ch12e13-t2", 2, "2.", "Why are Aunt Jennifer’s hands fluttering through her wool? Why is the needle so hard to pull?"),
+          Q("ch12e13-t3", 3, "3.", "What is suggested by the image of the “massive weight” of the wedding band?"),
+          Q("ch12e13-t4", 4, "4.", "Of what or of whom is Aunt Jennifer terrified in the third stanza?"),
+          Q("ch12e13-t5", 5, "5.", "What are the “ordeals” around Aunt Jennifer? Why is the word “ringed” significant?"),
+          Q("ch12e13-t6", 6, "6.", "Why did Aunt Jennifer create animals so different from herself? What might the poet be suggesting?"),
+          Q("ch12e13-t7", 7, "7.", "Interpret the symbols found in the poem."),
+          Q("ch12e13-t8", 8, "8.", "Do you sympathise with Aunt Jennifer? What is the speaker’s attitude towards her?")
+        ]),
+        sec("Poetic devices", 'aunt jennifer\'s tigers class 12 english', [
+          Q("ch12e13-p1", 1, "P1.", "Identify the chief poetic devices in the poem."),
+          Q("ch12e13-p2", 2, "P2.", "What is the central idea of the poem?")
+        ])
+      ]
     }
   ]
 };

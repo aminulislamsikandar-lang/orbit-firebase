@@ -177,6 +177,35 @@ const COURSE = module.exports = {
       ]
     },
     {
+      no: 7, title: 'Gravitation', kind: 'Chapter 7',
+      context: "Class 11 Physics (NCERT) Chapter 7, Gravitation. Kepler's laws, universal gravitation, acceleration due to gravity, gravitational potential energy, escape speed, satellites.",
+      sections: [
+        sec('Exercises', 'gravitation class 11 physics', [
+          Q('ch11p7-1', 1, '7.1', "Answer the following:", { parts: ["(a) Can a body be shielded from the gravity of nearby matter by putting it inside a hollow sphere or otherwise?", "(b) Can an astronaut in a large space station orbiting the earth hope to detect gravity?", "(c) The sun pulls the earth more strongly than the moon does, yet the moon’s tidal effect is greater. Why?"] }),
+          Q('ch11p7-2', 2, '7.2', "Choose the correct alternative:", { parts: ["(a) Acceleration due to gravity increases/decreases with altitude", "(b) It increases/decreases with depth (uniform earth)", "(c) It is independent of the mass of the earth/mass of the body", "(d) −GMm(1/r₂ − 1/r₁) is more/less accurate than mg(r₂ − r₁) for the potential energy difference"] }),
+          Q('ch11p7-3', 3, '7.3', "A planet goes round the sun twice as fast as the earth. Compare its orbital size with that of the earth."),
+          Q('ch11p7-4', 4, '7.4', "Io, a satellite of Jupiter, has period 1.769 days and orbit radius 4.22 × 10⁸ m. Show that Jupiter’s mass is about one-thousandth of the sun’s."),
+          Q('ch11p7-5', 5, '7.5', "Our galaxy has 2.5 × 10¹¹ stars of one solar mass each. How long does a star 50 000 ly from the centre take for one revolution? (Galaxy diameter 10⁵ ly)"),
+          Q('ch11p7-6', 6, '7.6', "Choose the correct alternative:", { parts: ["(a) With potential energy zero at infinity, the total energy of an orbiting satellite is the negative of its kinetic/potential energy", "(b) The energy needed to send an orbiting satellite out of the earth’s influence is more/less than for a stationary object at the same height"] }),
+          Q('ch11p7-7', 7, '7.7', "Does the escape speed from the earth depend on:", { parts: ["(a) the mass of the body", "(b) the location of projection", "(c) the direction of projection", "(d) the height of the launch point"] }),
+          Q('ch11p7-8', 8, '7.8', "A comet moves round the sun in a very elongated ellipse. Are these constant: (a) linear speed, (b) angular speed, (c) angular momentum, (d) kinetic energy, (e) potential energy, (f) total energy?"),
+          Q('ch11p7-9', 9, '7.9', "Which symptoms are likely to affect an astronaut in space?", { parts: ["(a) swollen feet", "(b) swollen face", "(c) headache", "(d) orientation problem"] }),
+          Q('ch11p7-10', 10, '7.10', "The figure shows a hemispherical shell of uniform mass density. Which arrow (a, b, c or zero) gives the direction of the gravitational intensity at its centre O?"),
+          Q('ch11p7-11', 11, '7.11', "For the same hemispherical shell, which arrow (d, e, f or g) gives the direction of the intensity at the point P?"),
+          Q('ch11p7-12', 12, '7.12', "A rocket goes from the earth towards the sun. At what distance from the earth’s centre is the gravitational force on it zero? (Ms = 2 × 10³⁰ kg, Me = 6 × 10²⁴ kg, orbit radius 1.5 × 10¹¹ m)"),
+          Q('ch11p7-13', 13, '7.13', "How will you weigh the sun? The earth’s mean orbital radius is 1.5 × 10⁸ km."),
+          Q('ch11p7-14', 14, '7.14', "A Saturn year is 29.5 earth years. How far is Saturn from the sun if the earth is 1.50 × 10⁸ km away?"),
+          Q('ch11p7-15', 15, '7.15', "A body weighs 63 N on the earth’s surface. What is the gravitational force on it at a height equal to half the earth’s radius?"),
+          Q('ch11p7-16', 16, '7.16', "A body weighs 250 N on the surface. What would it weigh halfway down to the centre of a uniform earth?"),
+          Q('ch11p7-17', 17, '7.17', "A rocket is fired vertically at 5 km s⁻¹. How far from the earth’s centre does it go? (R = 6.4 × 10⁶ m)"),
+          Q('ch11p7-18', 18, '7.18', "The escape speed is 11.2 km s⁻¹. A body is projected at three times this speed. Find its speed far from the earth."),
+          Q('ch11p7-19', 19, '7.19', "A 200 kg satellite orbits 400 km above the earth. How much energy is needed to take it out of the earth’s influence? (M = 6.0 × 10²⁴ kg, R = 6.4 × 10⁶ m)"),
+          Q('ch11p7-20', 20, '7.20', "Two stars of one solar mass (2 × 10³⁰ kg), radius 10⁴ km, start almost at rest 10⁹ km apart. Find their speed when they collide head-on."),
+          Q('ch11p7-21', 21, '7.21', "Two spheres of mass 100 kg and radius 0.10 m are 1.0 m apart. Find the gravitational force and potential midway. Is an object there in equilibrium, and is it stable?")
+        ])
+      ]
+    },
+    {
       no: 8, title: 'Mechanical Properties of Solids', kind: 'Chapter 8',
       context: "Class 11 Physics (NCERT) Chapter 8, Mechanical Properties of Solids. Stress, strain, Hooke's law, Young's, shear and bulk moduli, stress-strain curve.",
       sections: [
@@ -225,6 +254,121 @@ const COURSE = module.exports = {
           Q('ch11p9-18', 18, '9.18', "A film in figure (a) supports 4.5 × 10⁻² N. What weight do films in (b) and (c) support?"),
           Q('ch11p9-19', 19, '9.19', "Find the pressure inside a mercury drop of radius 3.00 mm (S = 4.65 × 10⁻¹ N m⁻¹, atmospheric pressure 1.01 × 10⁵ Pa), and the excess pressure."),
           Q('ch11p9-20', 20, '9.20', "Find the excess pressure in a soap bubble of radius 5.00 mm (S = 2.50 × 10⁻² N m⁻¹). Find the pressure in an air bubble of the same size 40.0 cm deep in soap solution of relative density 1.20.")
+        ])
+      ]
+    },
+    {
+      no: 10, title: 'Thermal Properties of Matter', kind: 'Chapter 10',
+      context: "Class 11 Physics (NCERT) Chapter 10, Thermal Properties of Matter. Temperature scales, thermal expansion, calorimetry, latent heat, conduction, convection, radiation, Newton's law of cooling.",
+      sections: [
+        sec('Exercises', 'thermal properties of matter class 11 physics', [
+          Q('ch11p10-1', 1, '10.1', "The triple points of neon and carbon dioxide are 24.57 K and 216.55 K. Express them on the Celsius and Fahrenheit scales."),
+          Q('ch11p10-2', 2, '10.2', "Two absolute scales A and B give the triple point of water as 200 A and 350 B. Relate TA and TB."),
+          Q('ch11p10-3', 3, '10.3', "A thermometer’s resistance follows R = R₀[1 + α(T − T₀)]. R = 101.6 Ω at 273.16 K and 165.5 Ω at 600.5 K. Find T when R = 123.4 Ω."),
+          Q('ch11p10-4', 4, '10.4', "Answer the following:", { parts: ["(a) Why is the triple point of water used as a fixed point rather than the ice and steam points?", "(b) What is the other fixed point on the Kelvin scale?", "(c) Why is it 273.15, not 273.16, in t = T − 273.15?", "(d) Find the triple point on an absolute scale with Fahrenheit-size degrees"] }),
+          Q('ch11p10-5', 5, '10.5', "Gas thermometers A (oxygen) and B (hydrogen) read 1.250 × 10⁵ Pa and 0.200 × 10⁵ Pa at the triple point of water, and 1.797 × 10⁵ Pa and 0.287 × 10⁵ Pa at the melting point of sulphur.", { parts: ["(a) Find the melting point of sulphur from each", "(b) Why do they differ, and how can the difference be reduced?"] }),
+          Q('ch11p10-6', 6, '10.6', "A steel tape correct at 27.0 °C measures a steel rod as 63.0 cm at 45.0 °C. Find its actual length at 45 °C and its length at 27 °C (α = 1.20 × 10⁻⁵ K⁻¹)."),
+          Q('ch11p10-7', 7, '10.7', "A shaft of diameter 8.70 cm at 27 °C must fit a wheel hole of 8.69 cm. At what shaft temperature does the wheel slip on (α = 1.20 × 10⁻⁵ K⁻¹)?"),
+          Q('ch11p10-8', 8, '10.8', "A hole in a copper sheet is 4.24 cm across at 27 °C. Find the change in diameter at 227 °C (α = 1.70 × 10⁻⁵ K⁻¹)."),
+          Q('ch11p10-9', 9, '10.9', "A brass wire 1.8 m long and 2.0 mm in diameter is held taut at 27 °C between rigid supports and cooled to −39 °C. Find the tension (α = 2.0 × 10⁻⁵ K⁻¹, Y = 0.91 × 10¹¹ Pa)."),
+          Q('ch11p10-10', 10, '10.10', "A brass rod and a steel rod, each 50 cm long and 3.0 mm in diameter, are joined and heated from 40 °C to 250 °C with free ends. Find the change in length. Is there thermal stress? (α brass 2.0 × 10⁻⁵, steel 1.2 × 10⁻⁵ K⁻¹)"),
+          Q('ch11p10-11', 11, '10.11', "The coefficient of volume expansion of glycerine is 49 × 10⁻⁵ K⁻¹. Find the fractional change in density for a 30 °C rise."),
+          Q('ch11p10-12', 12, '10.12', "A 10 kW drill bores an 8.0 kg aluminium block. Find the temperature rise in 2.5 min if 50% of the power is lost (c = 0.91 J g⁻¹ K⁻¹)."),
+          Q('ch11p10-13', 13, '10.13', "A 2.5 kg copper block at 500 °C is placed on ice. Find the maximum ice melted (c = 0.39 J g⁻¹ K⁻¹, L = 335 J g⁻¹)."),
+          Q('ch11p10-14', 14, '10.14', "A 0.20 kg metal block at 150 °C is dropped into a copper calorimeter (water equivalent 0.025 kg) with 150 cm³ of water at 27 °C. The final temperature is 40 °C. Find the specific heat. With heat losses, is the answer too high or low?"),
+          Q('ch11p10-15', 15, '10.15', "Molar specific heats Cv (cal mol⁻¹ K⁻¹): H₂ 4.87, N₂ 4.97, O₂ 5.02, NO 4.99, CO 5.01, Cl₂ 6.17. A monatomic gas has about 2.92. Explain the difference and the larger value for chlorine."),
+          Q('ch11p10-16', 16, '10.16', "A 30 kg child’s fever falls from 101 °F to 98 °F in 20 min by extra evaporation. Find the average rate (c as water, L = 580 cal g⁻¹)."),
+          Q('ch11p10-17', 17, '10.17', "A cubical thermacole box of side 30 cm and wall 5.0 cm holds 4.0 kg of ice. Outside is 45 °C. Estimate the ice left after 6 h (K = 0.01 J s⁻¹ m⁻¹ K⁻¹, L = 335 × 10³ J kg⁻¹)."),
+          Q('ch11p10-18', 18, '10.18', "A brass boiler (base 0.15 m², thickness 1.0 cm) boils water at 6.0 kg/min. Estimate the flame temperature at the base (K = 109 J s⁻¹ m⁻¹ K⁻¹, L = 2256 × 10³ J kg⁻¹)."),
+          Q('ch11p10-19', 19, '10.19', "Explain why:", { parts: ["(a) a good reflector is a poor emitter", "(b) a brass tumbler feels colder than a wooden tray", "(c) a pyrometer calibrated for a black body reads low for hot iron in the open but correctly in a furnace", "(d) the earth without its atmosphere would be very cold", "(e) steam heating is better than hot water heating"] }),
+          Q('ch11p10-20', 20, '10.20', "A body cools from 80 °C to 50 °C in 5 minutes in surroundings at 20 °C. Find the time to cool from 60 °C to 30 °C.")
+        ])
+      ]
+    },
+    {
+      no: 11, title: 'Thermodynamics', kind: 'Chapter 11',
+      context: "Class 11 Physics (NCERT) Chapter 11, Thermodynamics. Zeroth, first and second laws, specific heats, isothermal and adiabatic processes, heat engines.",
+      sections: [
+        sec('Exercises', 'thermodynamics class 11 physics', [
+          Q('ch11p11-1', 1, '11.1', "A gas geyser heats 3.0 L of water per minute from 27 °C to 77 °C. Find the rate of fuel use if its heat of combustion is 4.0 × 10⁴ J/g."),
+          Q('ch11p11-2', 2, '11.2', "How much heat raises 2.0 × 10⁻² kg of nitrogen by 45 °C at constant pressure? (M = 28, R = 8.3 J mol⁻¹ K⁻¹)"),
+          Q('ch11p11-3', 3, '11.3', "Explain why:", { parts: ["(a) two bodies in contact need not settle at (T₁ + T₂)/2", "(b) a coolant in a plant should have high specific heat", "(c) tyre air pressure rises during driving", "(d) a harbour town has a milder climate than a desert town at the same latitude"] }),
+          Q('ch11p11-4', 4, '11.4', "Three moles of hydrogen at STP in an insulated cylinder are compressed to half the volume. By what factor does the pressure increase?"),
+          Q('ch11p11-5', 5, '11.5', "Taking a gas adiabatically from A to B needs 22.3 J of work done on it. In another process from A to B it absorbs 9.35 cal. Find the net work done by the system (1 cal = 4.19 J)."),
+          Q('ch11p11-6', 6, '11.6', "Insulated cylinder A holds gas at STP and equal cylinder B is evacuated. The stopcock is suddenly opened.", { parts: ["(a) Final pressure?", "(b) Change in internal energy?", "(c) Change in temperature?", "(d) Do intermediate states lie on the P-V-T surface?"] }),
+          Q('ch11p11-7', 7, '11.7', "A heater supplies heat at 100 W and the system does work at 75 J/s. Find the rate of increase of internal energy."),
+          Q('ch11p11-8', 8, '11.8', "A system goes from D to E along a straight line on the P-V graph shown, then from E to F at constant pressure. Find the total work done by the gas from D to E to F.")
+        ])
+      ]
+    },
+    {
+      no: 12, title: 'Kinetic Theory', kind: 'Chapter 12',
+      context: "Class 11 Physics (NCERT) Chapter 12, Kinetic Theory. Ideal gas equation, pressure from molecular motion, rms speed, equipartition, specific heats, mean free path.",
+      sections: [
+        sec('Exercises', 'kinetic theory class 11 physics', [
+          Q('ch11p12-1', 1, '12.1', "Estimate the fraction of the volume occupied by oxygen molecules (diameter 3 Å) in oxygen gas at STP."),
+          Q('ch11p12-2', 2, '12.2', "Show that the molar volume of an ideal gas at STP is 22.4 litres."),
+          Q('ch11p12-3', 3, '12.3', "The figure shows PV/T against P for 1.00 × 10⁻³ kg of oxygen at two temperatures.", { parts: ["(a) What does the dotted line signify?", "(b) Is T₁ > T₂ or T₁ < T₂?", "(c) Find PV/T where the curves meet the y-axis", "(d) Would 1.00 × 10⁻³ kg of hydrogen give the same value? If not, what mass would?"] }),
+          Q('ch11p12-4', 4, '12.4', "A 30 L oxygen cylinder is at 15 atm gauge pressure and 27 °C. Later it is at 11 atm gauge and 17 °C. Find the mass of oxygen removed."),
+          Q('ch11p12-5', 5, '12.5', "An air bubble of 1.0 cm³ rises from the bottom of a 40 m lake at 12 °C to the surface at 35 °C. Find its final volume."),
+          Q('ch11p12-6', 6, '12.6', "Estimate the number of air molecules in a 25.0 m³ room at 27 °C and 1 atm."),
+          Q('ch11p12-7', 7, '12.7', "Estimate the average thermal energy of a helium atom at:", { parts: ["(i) 27 °C", "(ii) 6000 K", "(iii) 10⁷ K"] }),
+          Q('ch11p12-8', 8, '12.8', "Equal vessels hold neon, chlorine and uranium hexafluoride at the same temperature and pressure. Do they contain equal numbers of molecules? Is v(rms) the same?"),
+          Q('ch11p12-9', 9, '12.9', "At what temperature is the rms speed of argon atoms equal to that of helium atoms at −20 °C? (Ar 39.9 u, He 4.0 u)"),
+          Q('ch11p12-10', 10, '12.10', "Estimate the mean free path and collision frequency of N₂ at 2.0 atm and 17 °C (radius 1.0 Å, M = 28 u). Compare the collision time with the free time.")
+        ])
+      ]
+    },
+    {
+      no: 13, title: 'Oscillations', kind: 'Chapter 13',
+      context: "Class 11 Physics (NCERT) Chapter 13, Oscillations. Periodic motion, simple harmonic motion, reference circle, energy, spring-mass system, simple pendulum.",
+      sections: [
+        sec('Exercises', 'oscillations class 11 physics', [
+          Q('ch11p13-1', 1, '13.1', "Which of these represent periodic motion?", { parts: ["(a) A swimmer making one return trip across a river", "(b) A freely suspended bar magnet displaced from N-S and released", "(c) A hydrogen molecule rotating about its centre of mass", "(d) An arrow released from a bow"] }),
+          Q('ch11p13-2', 2, '13.2', "Which are (nearly) simple harmonic and which are periodic but not SHM?", { parts: ["(a) Rotation of the earth about its axis", "(b) Oscillating mercury column in a U-tube", "(c) Ball bearing in a smooth bowl released slightly above the lowest point", "(d) General vibrations of a polyatomic molecule"] }),
+          Q('ch11p13-3', 3, '13.3', "Which of the four x-t plots in the figure show periodic motion? Give the period."),
+          Q('ch11p13-4', 4, '13.4', "Classify each function as SHM, periodic but not SHM, or non-periodic, and give the period (ω > 0).", { parts: ["(a) sin ωt − cos ωt", "(b) sin³ ωt", "(c) 3 cos(π/4 − 2ωt)", "(d) cos ωt + cos 3ωt + cos 5ωt", "(e) exp(−ω²t²)", "(f) 1 + ωt + ω²t²"] }),
+          Q('ch11p13-5', 5, '13.5', "A particle is in SHM between A and B, 10 cm apart, with A to B positive. Give the signs of velocity, acceleration and force:", { parts: ["(a) at A", "(b) at B", "(c) at the mid-point going towards A", "(d) 2 cm from B going towards A", "(e) 3 cm from A going towards B", "(f) 4 cm from B going towards A"] }),
+          Q('ch11p13-6', 6, '13.6', "Which relation between acceleration a and displacement x is SHM?", { parts: ["(a) a = 0.7x", "(b) a = −200x²", "(c) a = −10x", "(d) a = 100x³"] }),
+          Q('ch11p13-7', 7, '13.7', "x = A cos(ωt + φ). At t = 0, x = 1 cm and v = ω cm/s, ω = π s⁻¹. Find A and φ. For x = B sin(ωt + α), find B and α."),
+          Q('ch11p13-8', 8, '13.8', "A spring balance reads 0 to 50 kg over 20 cm. A body hung from it oscillates with period 0.6 s. Find its weight."),
+          Q('ch11p13-9', 9, '13.9', "A 3 kg mass on a spring (k = 1200 N m⁻¹) on a table is pulled 2.0 cm and released. Find:", { parts: ["(i) frequency", "(ii) maximum acceleration", "(iii) maximum speed"] }),
+          Q('ch11p13-10', 10, '13.10', "In Exercise 13.9, with right positive, write x(t) if at t = 0 the mass is:", { parts: ["(a) at the mean position", "(b) at maximum stretch", "(c) at maximum compression"] }),
+          Q('ch11p13-11', 11, '13.11', "The figures show two circular motions with radius, period, starting point and sense. Find the SHM of the x-projection of P in each."),
+          Q('ch11p13-12', 12, '13.12', "Draw the reference circle for each SHM (x in cm, t in s), taking anticlockwise rotation.", { parts: ["(a) x = −2 sin(3t + π/3)", "(b) x = cos(π/6 − t)", "(c) x = 3 sin(2πt + π/4)", "(d) x = 2 cos πt"] }),
+          Q('ch11p13-13', 13, '13.13', "A spring (constant k) is (a) fixed at one end with mass m at the other, pulled by F; (b) free with mass m at each end, each end pulled by F. Find the maximum extension and period in each."),
+          Q('ch11p13-14', 14, '13.14', "A locomotive piston has stroke 1.0 m and angular frequency 200 rad/min. Find its maximum speed."),
+          Q('ch11p13-15', 15, '13.15', "A pendulum has period 3.5 s on earth (g = 9.8). Find its period on the moon (g = 1.7 m s⁻²)."),
+          Q('ch11p13-16', 16, '13.16', "A pendulum (length l, bob M) is in a car moving at speed v on a circle of radius R. Find the period of small radial oscillations."),
+          Q('ch11p13-17', 17, '13.17', "A cork cylinder (density ρ, base area A, height h) floats in a liquid of density ρ₁. Show that when pushed down it performs SHM with T = 2π√(hρ/ρ₁g)."),
+          Q('ch11p13-18', 18, '13.18', "A suction pump keeps a small level difference in a mercury U-tube. Show that on removing it the column performs SHM.")
+        ])
+      ]
+    },
+    {
+      no: 14, title: 'Waves', kind: 'Chapter 14',
+      context: "Class 11 Physics (NCERT) Chapter 14, Waves. Transverse and longitudinal waves, wave speed, superposition, standing waves, beats.",
+      sections: [
+        sec('Exercises', 'waves class 11 physics', [
+          Q('ch11p14-1', 1, '14.1', "A 2.50 kg string of length 20.0 m is under 200 N tension. How long does a transverse jerk take to reach the other end?"),
+          Q('ch11p14-2', 2, '14.2', "A stone is dropped from a 300 m tower into a pond. When is the splash heard at the top? (v = 340 m s⁻¹, g = 9.8 m s⁻²)"),
+          Q('ch11p14-3', 3, '14.3', "A steel wire 12.0 m long has mass 2.10 kg. What tension gives a transverse wave speed of 343 m s⁻¹?"),
+          Q('ch11p14-4', 4, '14.4', "Using v = √(γP/ρ), explain why the speed of sound in air:", { parts: ["(a) is independent of pressure", "(b) increases with temperature", "(c) increases with humidity"] }),
+          Q('ch11p14-5', 5, '14.5', "A travelling wave has the form f(x ± vt). Is the converse true? Can these represent travelling waves?", { parts: ["(a) (x − vt)²", "(b) log[(x + vt)/x₀]", "(c) 1/(x + vt)"] }),
+          Q('ch11p14-6', 6, '14.6', "A bat emits 1000 kHz sound in air, which meets water. Find the wavelength of (speeds 340 and 1486 m s⁻¹):", { parts: ["(a) the reflected sound", "(b) the transmitted sound"] }),
+          Q('ch11p14-7', 7, '14.7', "An ultrasonic scanner works at 4.2 MHz. Find the wavelength in tissue where sound travels at 1.7 km s⁻¹."),
+          Q('ch11p14-8', 8, '14.8', "For y = 3.0 sin(36t + 0.018x + π/4) (x, y in cm, t in s):", { parts: ["(a) Travelling or stationary? Speed and direction?", "(b) Amplitude and frequency?", "(c) Initial phase at the origin?", "(d) Distance between successive crests?"] }),
+          Q('ch11p14-9', 9, '14.9', "For the wave of Exercise 14.8, plot y against t at x = 0, 2 and 4 cm. What differs from point to point?"),
+          Q('ch11p14-10', 10, '14.10', "For y = 2.0 cos 2π(10t − 0.0080x + 0.35) (cm, s), find the phase difference between points separated by:", { parts: ["(a) 4 m", "(b) 0.5 m", "(c) λ/2", "(d) 3λ/4"] }),
+          Q('ch11p14-11', 11, '14.11', "A clamped string (length 1.5 m, mass 3.0 × 10⁻² kg) has y = 0.06 sin(2πx/3) cos 120πt (m, s).", { parts: ["(a) Travelling or stationary?", "(b) Wavelength, frequency and speed of the component waves?", "(c) Tension?"] }),
+          Q('ch11p14-12', 12, '14.12', "For the string of Exercise 14.11:", { parts: ["(i) Do all points have the same frequency, phase and amplitude?", "(ii) Amplitude 0.375 m from one end?"] }),
+          Q('ch11p14-13', 13, '14.13', "Which represent a travelling wave, a stationary wave or neither?", { parts: ["(a) y = 2 cos 3x sin 10t", "(b) y = 2√(x − vt)", "(c) y = 3 sin(5x − 0.5t) + 4 cos(5x − 0.5t)", "(d) y = cos x sin t + cos 2x sin 2t"] }),
+          Q('ch11p14-14', 14, '14.14', "A stretched wire of mass 3.5 × 10⁻² kg and linear density 4.0 × 10⁻² kg m⁻¹ has a fundamental of 45 Hz. Find:", { parts: ["(a) wave speed", "(b) tension"] }),
+          Q('ch11p14-15', 15, '14.15', "A tube with a movable piston resonates with a 340 Hz fork at lengths 25.5 cm and 79.3 cm. Estimate the speed of sound."),
+          Q('ch11p14-16', 16, '14.16', "A 100 cm steel rod clamped at the middle has fundamental 2.53 kHz. Find the speed of sound in steel."),
+          Q('ch11p14-17', 17, '14.17', "Which harmonic of a 20 cm pipe closed at one end is excited by 430 Hz? Will it resonate if both ends are open? (v = 340 m s⁻¹)"),
+          Q('ch11p14-18', 18, '14.18', "Sitar strings A and B give 6 Hz beats. Loosening A slightly reduces the beats to 3 Hz. A was 324 Hz. Find B."),
+          Q('ch11p14-19', 19, '14.19', "Explain:", { parts: ["(a) a displacement node is a pressure antinode and vice versa", "(b) bats sense obstacles without eyes", "(c) violin and sitar notes of the same frequency differ", "(d) solids carry both wave types but gases only longitudinal", "(e) a pulse is distorted in a dispersive medium"] })
         ])
       ]
     }
