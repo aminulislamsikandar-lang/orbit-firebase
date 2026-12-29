@@ -1620,6 +1620,26 @@ const NOTES = [
       "Distance of (x, y, z) from the origin is √(x² + y² + z²).",
       "Three points are collinear if one of the three distances equals the sum of the other two."
     ]
+  },
+  {
+    "id": "class-11-maths-limits-and-derivatives",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 12,
+    "title": "Limits and Derivatives",
+    "summary": "This chapter introduces calculus. It explains the limit of a function at a point, including left and right limits, and defines the derivative as a rate of change, with rules for differentiating common functions.",
+    "points": [
+      "A limit exists at a point only when the left and right limits are equal.",
+      "For a polynomial, the limit at a point is its value there.",
+      "For a 0/0 form, factorise and cancel the common factor before putting the value.",
+      "lim (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ as x → a.",
+      "lim sin x / x = 1 and lim (1 − cos x)/x = 0 as x → 0.",
+      "f′(x) = lim [f(x + h) − f(x)]/h as h → 0.",
+      "(uv)′ = u′v + uv′ and (u/v)′ = (u′v − uv′)/v².",
+      "d(xⁿ) = nxⁿ⁻¹, d(sin x) = cos x, d(cos x) = −sin x, d(tan x) = sec² x."
+    ]
   }
 ];
 
