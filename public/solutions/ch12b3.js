@@ -206,7 +206,7 @@ Object.assign(window.SOLN_DATA, {
    },
    {
     "t": "p",
-    "x": "They should be used on the advice of qualified medical personnel, as some can have side effects such as nausea, abdominal pain or irregular bleeding."
+    "x": "They should be used on the advice of qualified medical personnel, as they can have side effects such as nausea, abdominal pain, breakthrough bleeding, irregular menstrual bleeding or even breast cancer, though these are not very significant."
    }
   ]
  },
@@ -352,7 +352,7 @@ Object.assign(window.SOLN_DATA, {
      ],
      [
       "(b) Infertility is the inability to produce viable offspring and is always due to abnormalities in the female partner.",
-      "**False.** The cause may be in the male or the female partner."
+      "**False.** Infertility means being unable to have children even after 2 years of unprotected sexual cohabitation. The cause may be in the male or the female partner; often it is in the male."
      ],
      [
       "(c) Complete lactation could help as a natural method of contraception.",

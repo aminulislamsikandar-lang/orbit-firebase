@@ -5,6 +5,15 @@
 // short form for long id lists: solnIds('s10c1','a1 a2') -> ['s10c1-a1','s10c1-a2']
 function solnIds(c, keys) { return keys.split(' ').map(function (k) { return c + '-' + k; }); }
 window.SOLN_INDEX = {
+ "ch12b13": solnIds("ch12b13","1 2 3 4 5 6 7 8 9 10"),
+ "ch12b12": solnIds("ch12b12","1 2 3 4 5 6 7 8 9 10 11"),
+ "ch12b11": solnIds("ch12b11","1 2 3 4 5 6 7 8 9 10"),
+ "ch12b8": solnIds("ch12b8","1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"),
+ "ch12b10": solnIds("ch12b10","1 2 3 4 5 6 7 8 9 10 11 12 13"),
+ "ch12b9": solnIds("ch12b9","1 2 3 4 5 6 7 8 9 10 11 12"),
+ "ch12b7": solnIds("ch12b7","1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17"),
+ "ch12b6": solnIds("ch12b6","1 2 3 4 5 6 7 8 9 10"),
+ "ch12b5": solnIds("ch12b5","1 2 3 4 5 6 7 8 9 10 11 12 13 14"),
  "ch12b2": solnIds("ch12b2","1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21"),
  "ch12b3": solnIds("ch12b3","1 2 3 4 5 6 7 8 9 10 11 12"),
  "ch12b4": solnIds("ch12b4","1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"),

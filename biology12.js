@@ -4,6 +4,15 @@ const Q = (no, text, extra = {}) => ({ id: 'ch12b1-' + no, no, label: '1.' + no,
 const Q2 = (no, text, extra = {}) => ({ id: 'ch12b2-' + no, no, label: '2.' + no, text, ...extra });
 const Q3 = (no, text, extra = {}) => ({ id: 'ch12b3-' + no, no, label: '3.' + no, text, ...extra });
 const Q4 = (no, text, extra = {}) => ({ id: 'ch12b4-' + no, no, label: '4.' + no, text, ...extra });
+const Q5 = (no, text, extra = {}) => ({ id: 'ch12b5-' + no, no, label: '5.' + no, text, ...extra });
+const Q6 = (no, text, extra = {}) => ({ id: 'ch12b6-' + no, no, label: '6.' + no, text, ...extra });
+const Q7 = (no, text, extra = {}) => ({ id: 'ch12b7-' + no, no, label: '7.' + no, text, ...extra });
+const Q9 = (no, text, extra = {}) => ({ id: 'ch12b9-' + no, no, label: '9.' + no, text, ...extra });
+const Q10 = (no, text, extra = {}) => ({ id: 'ch12b10-' + no, no, label: '10.' + no, text, ...extra });
+const Q8 = (no, text, extra = {}) => ({ id: 'ch12b8-' + no, no, label: '8.' + no, text, ...extra });
+const Q11 = (no, text, extra = {}) => ({ id: 'ch12b11-' + no, no, label: '11.' + no, text, ...extra });
+const Q12 = (no, text, extra = {}) => ({ id: 'ch12b12-' + no, no, label: '12.' + no, text, ...extra });
+const Q13 = (no, text, extra = {}) => ({ id: 'ch12b13-' + no, no, label: '13.' + no, text, ...extra });
 const sec = (title, video, qs) => ({ title, questions: qs.map(q => ({ video, ...q })) });
 
 module.exports = {
@@ -93,11 +102,11 @@ module.exports = {
         sec('Exercises', 'principles of inheritance and variation class 12 biology', [
           Q4(1, "What advantages did Mendel get by choosing the garden pea for his experiments?"),
           Q4(2, "Differentiate between the following pairs.", { parts: ["(a) Dominance and recessiveness", "(b) Homozygous and heterozygous", "(c) Monohybrid and dihybrid"] }),
-          Q4(3, "A diploid organism is heterozygous at 6 loci. How many types of gametes can it produce?"),
+          Q4(3, "A diploid organism is heterozygous at 4 loci. How many types of gametes can it produce?"),
           Q4(4, "Explain the law of dominance using a monohybrid cross."),
           Q4(5, "Define a test cross and draw it."),
           Q4(6, "Using a Punnett square, find the distribution of phenotypes in the first filial generation when a female homozygous at one locus is crossed with a male heterozygous at that locus."),
-          Q4(7, "A tall plant with yellow seeds (YyTt) is crossed with a tall plant with green seeds (yyTt). What proportion of the offspring is expected to be the following?", { parts: ["(a) Tall and green", "(b) Dwarf and green"] }),
+          Q4(7, "A tall plant with yellow seeds (TtYy) is crossed with a tall plant with green seeds (Ttyy). What proportion of the offspring is expected to be the following?", { parts: ["(a) Tall and green", "(b) Dwarf and green"] }),
           Q4(8, "Two heterozygous parents are crossed. If the two loci are linked, what would be the distribution of phenotypic features in the F1 generation of this dihybrid cross?"),
           Q4(9, "Briefly describe the contribution of T. H. Morgan to genetics."),
           Q4(10, "What is pedigree analysis? How is it useful?"),
@@ -107,6 +116,190 @@ module.exports = {
           Q4(14, "What is a point mutation? Give an example."),
           Q4(15, "Who proposed the chromosomal theory of inheritance?"),
           Q4(16, "Mention any two autosomal genetic disorders with their symptoms.")
+        ])
+      ]
+    },
+    {
+      no: 5, title: 'Molecular Basis of Inheritance', kind: 'Chapter 5',
+      context: "Class 12 Biology (NCERT) Chapter 5, Molecular Basis of Inheritance. DNA structure and packaging, search for the genetic material (Griffith, Avery, Hershey and Chase), RNA world, semi-conservative replication (Meselson and Stahl), transcription and processing, genetic code, tRNA, translation, lac operon, Human Genome Project and DNA fingerprinting.",
+      sections: [
+        sec('Exercises', 'molecular basis of inheritance class 12 biology', [
+          Q5(1, "Group the following as nitrogenous bases and nucleosides: adenine, cytidine, thymine, guanosine, uracil and cytosine."),
+          Q5(2, "A double-stranded DNA has 20% cytosine. Calculate the percentage of adenine in it."),
+          Q5(3, "The sequence of one strand of DNA is 5′-ATGCATGCATGCATGCATGCATGCATGC-3′. Write the sequence of the complementary strand in the 5′ → 3′ direction."),
+          Q5(4, "The coding strand of a transcription unit has the sequence 5′-ATGCATGCATGCATGCATGCATGCATGC-3′. Write the sequence of the mRNA."),
+          Q5(5, "Which property of the DNA double helix led Watson and Crick to suggest the semi-conservative mode of DNA replication? Explain."),
+          Q5(6, "List the types of nucleic acid polymerases, based on the chemical nature of the template (DNA or RNA) and of the nucleic acid made from it (DNA or RNA)."),
+          Q5(7, "How did Hershey and Chase differentiate between DNA and protein in their experiment to prove that DNA is the genetic material?"),
+          Q5(8, "Differentiate between the following.", { parts: ["(a) Repetitive DNA and satellite DNA", "(b) mRNA and tRNA", "(c) Template strand and coding strand"] }),
+          Q5(9, "List two essential roles of the ribosome during translation."),
+          Q5(10, "In the medium where E. coli was growing, lactose was added, which induced the lac operon. Why does the lac operon shut down some time after the addition of lactose to the medium?"),
+          Q5(11, "Explain in one or two lines the function of each of the following.", { parts: ["(a) Promoter", "(b) tRNA", "(c) Exons"] }),
+          Q5(12, "Why is the Human Genome Project called a mega project?"),
+          Q5(13, "What is DNA fingerprinting? Mention its applications."),
+          Q5(14, "Briefly describe the following.", { parts: ["(a) Transcription", "(b) Polymorphism", "(c) Translation", "(d) Bioinformatics"] })
+        ])
+      ]
+    },
+    {
+      no: 6, title: 'Evolution', kind: 'Chapter 6',
+      context: "Class 12 Biology (NCERT) Chapter 6, Evolution. Origin of life (Big Bang, Oparin and Haldane, Miller's experiment), Darwin's natural selection, evidences for evolution (fossils, homologous and analogous organs, industrial melanism), adaptive radiation, Lamarck, mutation theory of de Vries, Hardy-Weinberg principle, brief account of evolution and origin of man.",
+      sections: [
+        sec('Exercises', 'evolution class 12 biology', [
+          Q6(1, "Explain the antibiotic resistance seen in bacteria in the light of Darwin's theory of natural selection."),
+          Q6(2, "Find out about new fossil discoveries or controversies about evolution from newspapers and popular science articles."),
+          Q6(3, "Try to give a clear definition of the term species."),
+          Q6(4, "Trace the various components of human evolution (hint: brain size and function, skeletal structure, dietary preference, etc.)."),
+          Q6(5, "Find out from the internet and popular science articles whether animals other than humans have self-consciousness."),
+          Q6(6, "List 10 modern-day animals and, using internet resources, link each to a corresponding ancient fossil. Name both."),
+          Q6(7, "Practise drawing various animals and plants."),
+          Q6(8, "Describe one example of adaptive radiation."),
+          Q6(9, "Can we call human evolution an adaptive radiation?"),
+          Q6(10, "Using books, the internet and discussions with your teacher, trace the evolutionary stages of any one animal, such as the horse.")
+        ])
+      ]
+    },
+    {
+      no: 7, title: "Human Health and Disease", kind: 'Chapter 7',
+      context: "Class 12 Biology (NCERT) Chapter 7, Human Health and Disease. Pathogens and common diseases, innate and acquired immunity, active and passive immunity, vaccination, allergy, autoimmunity, lymphoid organs, AIDS, cancer, drugs and alcohol abuse.",
+      sections: [
+        sec('Exercises', "human health and disease class 12 biology", [
+          Q7(1, "What public health measures would you suggest as safeguards against infectious diseases?"),
+          Q7(2, "How has the study of biology helped us to control infectious diseases?"),
+          Q7(3, "How is each of the following diseases transmitted?", { parts: ["(a) Amoebiasis", "(b) Malaria", "(c) Ascariasis", "(d) Pneumonia"] }),
+          Q7(4, "What measures would you take to prevent water-borne diseases?"),
+          Q7(5, "In the context of DNA vaccines, what does 'a suitable gene' mean?"),
+          Q7(6, "Name the primary and secondary lymphoid organs."),
+          Q7(7, "Write the full forms of these abbreviations.", { parts: ["(a) MALT", "(b) CMI", "(c) AIDS", "(d) NACO", "(e) HIV"] }),
+          Q7(8, "Differentiate between the following and give examples of each.", { parts: ["(a) Innate and acquired immunity", "(b) Active and passive immunity"] }),
+          Q7(9, "Draw a well-labelled diagram of an antibody molecule."),
+          Q7(10, "What are the routes by which the human immunodeficiency virus (HIV) is transmitted?"),
+          Q7(11, "How does the AIDS virus cause deficiency of the immune system in an infected person?"),
+          Q7(12, "How is a cancerous cell different from a normal cell?"),
+          Q7(13, "Explain what is meant by metastasis."),
+          Q7(14, "List the harmful effects caused by alcohol and drug abuse."),
+          Q7(15, "Do you think friends can influence one to take alcohol or drugs? If yes, how may one protect oneself from such influence?"),
+          Q7(16, "Why is it difficult to give up alcohol or drugs once a person starts taking them?"),
+          Q7(17, "In your view, what motivates youngsters to take alcohol or drugs, and how can this be avoided?")
+        ])
+      ]
+    },
+    {
+      no: 8, title: "Microbes in Human Welfare", kind: 'Chapter 8',
+      context: "Class 12 Biology (NCERT) Chapter 8, Microbes in Human Welfare. Microbes in household and industrial products, antibiotics, sewage treatment, BOD, biogas, biocontrol agents and biofertilisers.",
+      sections: [
+        sec('Exercises', "microbes in human welfare class 12 biology", [
+          Q8(1, "Bacteria cannot be seen with the naked eyes, but can be seen with a microscope. If you have to carry a sample from your home to your biology laboratory to demonstrate the presence of microbes with a microscope, which sample would you carry and why?"),
+          Q8(2, "Give examples to prove that microbes release gases during metabolism."),
+          Q8(3, "In which food would you find lactic acid bacteria? Mention some of their useful applications."),
+          Q8(4, "Name some traditional Indian foods made of wheat, rice and Bengal gram (or their products) which involve the use of microbes."),
+          Q8(5, "In which way have microbes played a major role in controlling diseases caused by harmful bacteria?"),
+          Q8(6, "Name any two species of fungus which are used in the production of antibiotics."),
+          Q8(7, "What is sewage? In which way can sewage be harmful to us?"),
+          Q8(8, "What is the key difference between primary and secondary sewage treatment?"),
+          Q8(9, "Do you think microbes can also be used as a source of energy? If yes, how?"),
+          Q8(10, "Microbes can be used to decrease the use of chemical fertilisers and pesticides. Explain how this can be accomplished."),
+          Q8(11, "Three water samples, namely river water, untreated sewage water and secondary effluent from a sewage treatment plant, were given a BOD test. The samples were labelled A, B and C, but the attendant did not note which was which. The BOD values of A, B and C were 20 mg/L, 8 mg/L and 400 mg/L. Which sample is most polluted? Can you assign the correct label to each, assuming the river water is relatively clean?"),
+          Q8(12, "Find out the names of the microbes from which cyclosporin A (an immunosuppressive drug) and statins (blood cholesterol lowering agents) are obtained."),
+          Q8(13, "Find out the role of microbes in the following and discuss it with your teacher.", { parts: ["(a) Single cell protein (SCP)", "(b) Soil"] }),
+          Q8(14, "Arrange the following in decreasing order of their importance for the welfare of human society, giving reasons: biogas, citric acid, penicillin and curd."),
+          Q8(15, "How do biofertilisers enrich the fertility of the soil?")
+        ])
+      ]
+    },
+    {
+      no: 9, title: "Biotechnology: Principles and Processes", kind: 'Chapter 9',
+      context: "Class 12 Biology (NCERT) Chapter 9, Biotechnology: Principles and Processes. Genetic engineering, restriction enzymes, gel electrophoresis, cloning vectors (pBR322), competent hosts, DNA isolation, PCR, bioreactors and downstream processing.",
+      sections: [
+        sec('Exercises', "biotechnology: principles and processes class 12 biology", [
+          Q9(1, "List 10 recombinant proteins used in medical practice and find out what each is used for."),
+          Q9(2, "Make a chart, with a diagram, showing a restriction enzyme, the DNA it acts on, the site where it cuts and the product formed."),
+          Q9(3, "Which are bigger in molecular size, enzymes or DNA? How do you know?"),
+          Q9(4, "What would be the molar concentration of human DNA in a human cell?"),
+          Q9(5, "Do eukaryotic cells have restriction endonucleases? Justify your answer."),
+          Q9(6, "Besides better aeration and mixing, what other advantages do stirred tank bioreactors have over shake flasks?"),
+          Q9(7, "Collect 5 examples of palindromic DNA sequences. You may also make one by following the base-pairing rules."),
+          Q9(8, "At what stage of meiosis is recombinant DNA made?"),
+          Q9(9, "How can a reporter enzyme be used to monitor transformation of host cells by foreign DNA, in addition to a selectable marker?"),
+          Q9(10, "Describe the following briefly.", { parts: ["(a) Origin of replication", "(b) Bioreactors", "(c) Downstream processing"] }),
+          Q9(11, "Explain the following briefly.", { parts: ["(a) PCR", "(b) Restriction enzymes and DNA", "(c) Chitinase"] }),
+          Q9(12, "Find out how to distinguish between the following.", { parts: ["(a) Plasmid DNA and chromosomal DNA", "(b) RNA and DNA", "(c) Exonuclease and endonuclease"] })
+        ])
+      ]
+    },
+    {
+      no: 10, title: "Biotechnology and its Applications", kind: 'Chapter 10',
+      context: "Class 12 Biology (NCERT) Chapter 10, Biotechnology and its Applications. Tissue culture, GM crops, Bt cotton, RNA interference, genetically engineered insulin, gene therapy, molecular diagnosis, transgenic animals, ethical issues and biopiracy.",
+      sections: [
+        sec('Exercises', "biotechnology and its applications class 12 biology", [
+          Q10(1, "Which part of the plant is best suited for making virus-free plants, and why?"),
+          Q10(2, "What is the major advantage of producing plants by micropropagation?"),
+          Q10(3, "What are the components of the medium used to grow an explant in vitro?"),
+          Q10(4, "Crystals of Bt toxin made by some bacteria do not kill the bacteria themselves. Why? (a) bacteria are resistant to the toxin (b) toxin is immature (c) toxin is inactive (d) bacteria enclose the toxin in a special sac"),
+          Q10(5, "What are transgenic bacteria? Illustrate with one example."),
+          Q10(6, "Compare the advantages and disadvantages of producing genetically modified crops."),
+          Q10(7, "What are Cry proteins? Name an organism that produces them. How has man used this protein to his benefit?"),
+          Q10(8, "What is gene therapy? Illustrate it with the example of adenosine deaminase (ADA) deficiency."),
+          Q10(9, "Show by a diagram the steps in cloning and expressing a human gene, such as the gene for growth hormone, in a bacterium like E. coli."),
+          Q10(10, "Suggest a method to remove oil from seeds, based on your understanding of rDNA technology and the chemistry of oil."),
+          Q10(11, "What is golden rice?"),
+          Q10(12, "Does our blood have proteases and nucleases?"),
+          Q10(13, "How can a protein medicine be made orally active? What is the major problem?")
+        ])
+      ]
+    },
+    {
+      no: 11, title: "Organisms and Populations", kind: 'Chapter 11',
+      context: "Class 12 Biology (NCERT) Chapter 11, Organisms and Populations. Population attributes, age pyramids, exponential and logistic growth, life history variation, predation, competition, parasitism, commensalism and mutualism.",
+      sections: [
+        sec('Exercises', "organisms and populations class 12 biology", [
+          Q11(1, "List the attributes that populations possess but not individuals."),
+          Q11(2, "If a population growing exponentially doubles in size in 3 years, what is the intrinsic rate of increase (r) of the population?"),
+          Q11(3, "Name important defence mechanisms in plants against herbivory."),
+          Q11(4, "An orchid plant is growing on the branch of a mango tree. How do you describe this interaction between the orchid and the mango tree?"),
+          Q11(5, "What is the ecological principle behind the biological control method of managing pest insects?"),
+          Q11(6, "Define population and community."),
+          Q11(7, "Define the following terms and give one example for each.", { parts: ["(a) Commensalism", "(b) Parasitism", "(c) Camouflage", "(d) Mutualism", "(e) Interspecific competition"] }),
+          Q11(8, "With the help of a suitable diagram, describe the logistic population growth curve."),
+          Q11(9, "Select the statement which best explains parasitism. (a) One organism is benefited. (b) Both the organisms are benefited. (c) One organism is benefited, other is not affected. (d) One organism is benefited, other is affected."),
+          Q11(10, "List any three important characteristics of a population and explain.")
+        ])
+      ]
+    },
+    {
+      no: 12, title: "Ecosystem", kind: 'Chapter 12',
+      context: "Class 12 Biology (NCERT) Chapter 12, Ecosystem. Structure and function of ecosystems, productivity, decomposition, energy flow, food chains, food webs and ecological pyramids.",
+      sections: [
+        sec('Exercises', "ecosystem class 12 biology", [
+          Q12(1, "Fill in the blanks.", { parts: ["(a) Plants are called ____ because they fix carbon dioxide.", "(b) In an ecosystem dominated by trees, the pyramid (of numbers) is ____ type.", "(c) In aquatic ecosystems, the limiting factor for productivity is ____.", "(d) Common detritivores in our ecosystem are ____.", "(e) The major reservoir of carbon on earth is ____."] }),
+          Q12(2, "Which one of the following has the largest population in a food chain?", { parts: ["(a) Producers", "(b) Primary consumers", "(c) Secondary consumers", "(d) Decomposers"] }),
+          Q12(3, "The second trophic level in a lake is", { parts: ["(a) Phytoplankton", "(b) Zooplankton", "(c) Benthos", "(d) Fishes"] }),
+          Q12(4, "Secondary producers are", { parts: ["(a) Herbivores", "(b) Producers", "(c) Carnivores", "(d) None of the above"] }),
+          Q12(5, "What is the percentage of photosynthetically active radiation (PAR) in the incident solar radiation?", { parts: ["(a) 100%", "(b) 50%", "(c) 1-5%", "(d) 2-10%"] }),
+          Q12(6, "Distinguish between the following.", { parts: ["(a) Grazing food chain and detritus food chain", "(b) Production and decomposition", "(c) Upright and inverted pyramid", "(d) Food chain and food web", "(e) Litter and detritus", "(f) Primary and secondary productivity"] }),
+          Q12(7, "Describe the components of an ecosystem."),
+          Q12(8, "Define ecological pyramids and describe, with examples, the pyramids of number and biomass."),
+          Q12(9, "What is primary productivity? Give a brief description of the factors that affect primary productivity."),
+          Q12(10, "Define decomposition and describe the processes and products of decomposition."),
+          Q12(11, "Give an account of energy flow in an ecosystem.")
+        ])
+      ]
+    },
+    {
+      no: 13, title: "Biodiversity and Conservation", kind: 'Chapter 13',
+      context: "Class 12 Biology (NCERT) Chapter 13, Biodiversity and Conservation. Levels of biodiversity, patterns, species-area relationship, loss of biodiversity, the Evil Quartet, in situ and ex situ conservation, hotspots and sacred groves.",
+      sections: [
+        sec('Exercises', "biodiversity and conservation class 12 biology", [
+          Q13(1, "Name the three important components of biodiversity."),
+          Q13(2, "How do ecologists estimate the total number of species present in the world?"),
+          Q13(3, "Give three hypotheses for explaining why the tropics show the greatest levels of species richness."),
+          Q13(4, "What is the significance of the slope of regression in a species–area relationship?"),
+          Q13(5, "What are the major causes of species losses in a geographical region?"),
+          Q13(6, "How is biodiversity important for ecosystem functioning?"),
+          Q13(7, "What are sacred groves? What is their role in conservation?"),
+          Q13(8, "Among the ecosystem services are control of floods and soil erosion. How is this achieved by the biotic components of the ecosystem?"),
+          Q13(9, "The species diversity of plants (22 per cent) is much less than that of animals (72 per cent). What could be the explanation for animals achieving greater diversification?"),
+          Q13(10, "Can you think of a situation where we deliberately want to make a species extinct? How would you justify it?")
         ])
       ]
     }

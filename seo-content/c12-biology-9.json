@@ -1,0 +1,12 @@
+{
+ "summary": "Biotechnology uses living organisms, cells or enzymes to make products. This chapter covers the tools and steps of recombinant DNA technology, PCR, bioreactors and downstream processing.",
+ "keyPoints": [
+  "The two core techniques are genetic engineering and bioprocess engineering.",
+  "Restriction enzymes cut DNA at specific palindromic sequences; DNA ligase joins the fragments.",
+  "A cloning vector needs an origin of replication, a selectable marker and cloning sites.",
+  "Gel electrophoresis separates DNA fragments by size.",
+  "PCR has three steps in each cycle: denaturation, primer annealing and extension.",
+  "Bioreactors give the best conditions for large-scale production.",
+  "Separation and purification of the product is called downstream processing."
+ ]
+}

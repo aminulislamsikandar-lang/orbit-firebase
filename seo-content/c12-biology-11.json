@@ -1,0 +1,11 @@
+{
+ "summary": "Ecology studies how organisms interact with each other and their environment. This chapter covers population attributes, growth models and interactions between species.",
+ "keyPoints": [
+  "Populations have birth rate, death rate, sex ratio and age distribution.",
+  "Density changes through natality, mortality, immigration and emigration.",
+  "Exponential growth gives a J-shaped curve; logistic growth gives an S-shaped curve.",
+  "Carrying capacity (K) is the largest population a habitat can support.",
+  "Predators control prey numbers and help maintain species diversity.",
+  "Interactions include mutualism, competition, predation, parasitism, commensalism and amensalism."
+ ]
+}

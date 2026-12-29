@@ -118,7 +118,7 @@ Object.assign(window.SOLN_DATA, {
   "lbl": "Answer:",
   "ex": "Chapter 4 Exercises",
   "no": "4.3",
-  "q": "A diploid organism is heterozygous at 6 loci. How many types of gametes can it produce?",
+  "q": "A diploid organism is heterozygous at 4 loci. How many types of gametes can it produce?",
   "blocks": [
    {
     "t": "p",
@@ -126,11 +126,11 @@ Object.assign(window.SOLN_DATA, {
    },
    {
     "t": "p",
-    "x": "Here n = 6, so 2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = 64."
+    "x": "Here n = 4, so 2⁴ = 2 × 2 × 2 × 2 = 16."
    },
    {
     "t": "ans",
-    "x": "Answer: 64 types of gametes (when the 6 genes assort independently, that is, they are not linked)."
+    "x": "Answer: 16 types of gametes (when the 4 genes assort independently, that is, they are not linked)."
    }
   ]
  },
@@ -262,35 +262,35 @@ Object.assign(window.SOLN_DATA, {
   "lbl": "Answer:",
   "ex": "Chapter 4 Exercises",
   "no": "4.7",
-  "q": "A tall plant with yellow seeds (YyTt) is crossed with a tall plant with green seeds (yyTt). What proportion of the offspring is expected to be the following? (a) Tall and green (b) Dwarf and green",
+  "q": "A tall plant with yellow seeds (TtYy) is crossed with a tall plant with green seeds (Ttyy). What proportion of the offspring is expected to be the following? (a) Tall and green (b) Dwarf and green",
   "blocks": [
    {
     "t": "p",
-    "x": "Gametes of YyTt: **YT, Yt, yT, yt**. Gametes of yyTt: **yT, yt**."
+    "x": "Gametes of TtYy: **TY, Ty, tY, ty**. Gametes of Ttyy: **Ty, ty**."
    },
    {
     "t": "table",
     "head": [
      "",
-     "YT",
-     "Yt",
-     "yT",
-     "yt"
+     "TY",
+     "Ty",
+     "tY",
+     "ty"
     ],
     "rows": [
      [
-      "yT",
-      "YyTT\ntall, yellow",
-      "YyTt\ntall, yellow",
-      "yyTT\ntall, green",
-      "yyTt\ntall, green"
+      "Ty",
+      "TTYy\ntall, yellow",
+      "TTyy\ntall, green",
+      "TtYy\ntall, yellow",
+      "Ttyy\ntall, green"
      ],
      [
-      "yt",
-      "YyTt\ntall, yellow",
-      "Yytt\ndwarf, yellow",
-      "yyTt\ntall, green",
-      "yytt\ndwarf, green"
+      "ty",
+      "TtYy\ntall, yellow",
+      "Ttyy\ntall, green",
+      "ttYy\ndwarf, yellow",
+      "ttyy\ndwarf, green"
      ]
     ]
    },

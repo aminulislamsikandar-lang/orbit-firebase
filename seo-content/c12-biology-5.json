@@ -1,0 +1,14 @@
+{
+ "summary": "This chapter explains how DNA carries genetic information and how it is used. It covers DNA structure and packaging, the proof that DNA is the genetic material, replication, transcription, the genetic code, translation, gene regulation, the Human Genome Project and DNA fingerprinting.",
+ "keyPoints": [
+  "DNA is a double helix of two antiparallel chains; A pairs with T (2 hydrogen bonds) and G with C (3).",
+  "In eukaryotes DNA winds round a histone octamer to form nucleosomes.",
+  "Griffith showed transformation; Avery, MacLeod and McCarty showed the transforming substance is DNA; Hershey and Chase confirmed it with phages.",
+  "Replication is semi-conservative: continuous on one template and discontinuous on the other.",
+  "Central dogma: DNA → RNA → protein.",
+  "The genetic code is triplet, degenerate, unambiguous and nearly universal. AUG is the start codon; UAA, UAG and UGA are stop codons.",
+  "In the lac operon, lactose (inducer) inactivates the repressor and switches the genes on.",
+  "The human genome has about 3164.7 million base pairs; less than 2% of it codes for proteins.",
+  "DNA fingerprinting compares variable number tandem repeats (VNTRs)."
+ ]
+}
