@@ -875,16 +875,17 @@ app.post('/api/visit', async (req, res) => {
   const old = /^\d{4}-\d{2}-\d{2}$/.test(b.old) ? b.old : '';   // counted by the first version of this counter
   const date = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
   const col = FSDB.collection('siteStats'), all = col.doc('visitors'), today = col.doc('day-' + date);
-  let off = false;
+  let off = false, owner = false;
   const h = req.headers.authorization || '';
   if (NOCOUNT.size && h.startsWith('Bearer ')) {
-    try { const u = await admin.auth().verifyIdToken(h.slice(7)); off = !!u.email_verified && NOCOUNT.has(String(u.email).toLowerCase()); } catch (e) {}
+    try { const u = await admin.auth().verifyIdToken(h.slice(7)); owner = !!u.email_verified && NOCOUNT.has(String(u.email).toLowerCase()); } catch (e) {}
   }
+  off = owner || b.nocount === true;   // ?nocount=1: a browser may take only its own count back
   try {
     if (id && ua && !BOTS.test(ua)) {
       const who = FSDB.collection('siteVisitors').doc(require('crypto').createHash('sha256').update(id).digest('hex'));
       await FSDB.runTransaction(async (tx) => {
-        const seen = await tx.get(who), last = seen.exists ? seen.data().last : old;
+        const seen = await tx.get(who), last = seen.exists ? seen.data().last : (b.nocount === true && !owner ? '' : old);   // without a login, trust only the server's own record
         if (seen.exists && seen.data().off) return;
         if (off) {   // take back what this browser already added
           const dec = admin.firestore.FieldValue.increment(-1);

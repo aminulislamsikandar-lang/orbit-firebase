@@ -29,6 +29,8 @@
   try {
     var q = /[?&]nocount=([01])/.exec(location.search);
     if (q) localStorage.setItem('jonaki-nocount', q[1]);
+    // ?nocount=1 also takes back what this browser already added (no login needed)
+    if (q && q[1] === '1' && localStorage.getItem('jonaki-vid')) send({ id: localStorage.getItem('jonaki-vid'), nocount: true });
     if (localStorage.getItem('jonaki-nocount') === '1' || navigator.webdriver) return;
     id = localStorage.getItem('jonaki-vid');
     if (!id) {
