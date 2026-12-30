@@ -26,6 +26,7 @@ sci.chapters.forEach(c => (c.sections || []).forEach(x => x.questions.forEach(y 
 require(path.join(ROOT, 'social9.js')).chapters.forEach(c => c.sections.forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 9 Social Science has geography diagrams
 require(path.join(ROOT, 'maths9as.js')).chapters.forEach(c => (c.sections || []).forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 9 Maths (Assamese medium) has geometry diagrams (circles)
 require(path.join(ROOT, 'biology12.js')).chapters.forEach(c => c.sections.forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 12 Biology has labelled diagrams
+require(path.join(ROOT, 'maths10en.js')).chapters.forEach(c => c.sections.forEach(x => x.questions.forEach(y => qids.add(y.id))));   // Class 10 Maths (English medium) has graphs
 
 // every figure of every solution
 const figs = [];   // [id, svg]
