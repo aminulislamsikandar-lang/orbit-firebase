@@ -61,6 +61,7 @@ const uniq = (seen, text, extra, url) => { let t = text; if (seen.has(t) && seen
 const ORG = { '@type': 'Organization', name: 'Jonaki AI', url: SITE };
 const langOf = texts => { const t = texts.filter(Boolean), share = re => t.filter(x => re.test(x)).length / (t.length || 1); return share(/[\u0980-\u09FF]/) > .5 ? 'as' : share(/[\u0900-\u097F]/) > .5 ? 'hi' : share(/[\u0600-\u06FF]/) > .5 ? 'ar' : 'en' };
 let made = 0, thin = 0, withSol = 0, solQ = 0;
+const chapterList = [];   // indexable chapter pages, for the search page
 const noteUrl = {}, c10 = [];   // note id -> chapter page url (when that page exists); class 10 course pages for the SEBA hub
 const classes = {};             // class number -> [course hub info], used for the class hub pages
 const mediumName = c => c.medium === 'Assamese' ? 'Assamese medium' : (c.medium === 'English' ? 'English medium' : '');
@@ -129,7 +130,7 @@ for (const c of Q.courses) {
       }
     }
     links.push('<li><a href="' + url + '">Chapter ' + ch.no + ': ' + esc(ch.title) + '</a> (' + n + ' questions' + (answered ? ', ' + answered + ' with solutions' : '') + ')</li>');
-    if (rich) add(url, '0.8', lm, 'class-' + c.class); else thin++;
+    if (rich) { add(url, '0.8', lm, 'class-' + c.class); chapterList.push({ title: cName + ', Chapter ' + ch.no + ': ' + ch.title, url }); } else thin++;
     if (answered) { withSol++; solQ += answered; }
     cSol += answered; cQ += n;
     made++;
@@ -402,6 +403,9 @@ out('/exam-updates/', page({ title: 'Assam Exams List and Updates – HSLC, HS, 
     '<script>(function(){var i=document.getElementById("xs");if(!i)return;i.addEventListener("input",function(){var q=i.value.toLowerCase();document.querySelectorAll("[data-x]").forEach(function(e){e.hidden=!!q&&e.getAttribute("data-x").indexOf(q)<0})})})()</script>' }));
 add('/exam-updates/', '0.8', EXU.length ? (exKey(EXU[0]) || LM.gitDate('exam-data.js')) : LM.gitDate('exam-data.js'));
 add('/', '1.0', LM.gitDate('public/index.html'));
+// Study portal: Boards, Govt exams and Search (seo-portal.js)
+require('./seo-portal.js').build({ classes, chapters: chapterList, STATIC, out, page, add, crumbs, esc, lastmod: LM.newest,
+  exams: EXD.GROUPS.flatMap(g => g.exams).map(x => x.slug), write: (name, text) => fs.writeFileSync(path.join(PUB, name), text), clean: d => fs.rmSync(path.join(PUB, d), { recursive: true, force: true }) });
 // Page-turn books are hand-written pages in public/, so list them here.
 ['adre-book', 'adre-book-complete', 'adre-book-maths', 'adre-book-gk', 'adre-book-assamese', 'police-si-book', 'python-book'].forEach(n => add('/' + n + '.html', '0.8', LM.gitDate('public/' + n + '.html')));
 add('/learn/', '0.9', LM.newest(Object.values(classes).flat().map(x => x.date)));
