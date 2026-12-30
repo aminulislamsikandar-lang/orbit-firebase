@@ -15,10 +15,10 @@ const JUNIOR = ['English', 'English Grammar', 'Assamese', 'Hindi', 'Arabic', 'Ma
 const SENIOR9 = ['English', 'English Grammar', 'Assamese', 'Hindi', 'Arabic', 'Mathematics', 'Advanced Maths', 'Science', 'Social Science'];
 const STREAMS = [
   ['science', 'Science', ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'English']],
-  ['arts', 'Arts', ['Political Science', 'History', 'Geography', 'Economics', 'Education', 'English']],
+  ['arts', 'Arts', ['Political Science', 'History', 'Geography', 'Indian Geography', 'Economics', 'Education', 'Logic and Philosophy', 'Sociology', 'Understanding Society', 'English']],
   ['commerce', 'Commerce', ['Accountancy', 'Business Studies', 'Economics', 'English']]
 ];
-const AS_SUBJECT = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'Political Science': 'ৰাষ্ট্ৰবিজ্ঞান', 'History': 'বুৰঞ্জী', 'Geography': 'ভূগোল', 'Physics': 'পদাৰ্থ বিজ্ঞান', 'Chemistry': 'ৰসায়ন বিজ্ঞান', 'Biology': 'জীৱ বিজ্ঞান' };
+const AS_SUBJECT = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'Political Science': 'ৰাষ্ট্ৰবিজ্ঞান', 'History': 'বুৰঞ্জী', 'Geography': 'ভূগোল', 'Indian Geography': 'ভাৰতৰ ভূগোল', 'Logic and Philosophy': 'তৰ্কবিজ্ঞান', 'Sociology': 'সমাজবিজ্ঞান', 'Understanding Society': 'সমাজক বুজা', 'Physics': 'পদাৰ্থ বিজ্ঞান', 'Chemistry': 'ৰসায়ন বিজ্ঞান', 'Biology': 'জীৱ বিজ্ঞান' };
 const subjectKey = s => s === 'First Flight' ? 'English' : s === 'General Science' ? 'Science' : s;
 
 const soon = label => '<span class="ps">' + label + '<em>Coming soon</em></span>';

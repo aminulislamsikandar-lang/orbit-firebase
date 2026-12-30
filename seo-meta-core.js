@@ -4,7 +4,7 @@ const hasAs = s => /[\u0980-\u09FF]/.test(String(s || ''));
 const MAX_TITLE = 60, MAX_DESC = 158;
 
 const SUBJECT_SHORT = { 'Mathematics': 'Maths' };
-const SUBJECT_AS = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'First Flight': 'ইংৰাজী', 'Political Science': 'ৰাষ্ট্ৰবিজ্ঞান', 'History': 'বুৰঞ্জী', 'Geography': 'ভূগোল' };
+const SUBJECT_AS = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'First Flight': 'ইংৰাজী', 'Political Science': 'ৰাষ্ট্ৰবিজ্ঞান', 'History': 'বুৰঞ্জী', 'Geography': 'ভূগোল', 'Indian Geography': 'ভাৰতৰ ভূগোল', 'Logic and Philosophy': 'তৰ্কবিজ্ঞান', 'Sociology': 'সমাজবিজ্ঞান', 'Understanding Society': 'সমাজক বুজা' };
 const CLASS_AS = { 2: 'দ্বিতীয়', 3: 'তৃতীয়', 6: 'ষষ্ঠ', 7: 'সপ্তম', 8: 'অষ্টম', 9: 'নৱম', 10: 'দশম', 11: 'একাদশ' };
 
 const subShort = c => SUBJECT_SHORT[c.subject] || c.subject;
