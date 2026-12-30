@@ -26,6 +26,10 @@ function chapterNames(ch) {
 const pick = cands => cands.find(s => s.length <= MAX_TITLE) || cands[cands.length - 1];
 const clip = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,;:|–-]+\S*$/, '') + '…';
 
+// Exercise numbers of a chapter ("Exercise 10.1" sections). Students search by exercise: "class 9 maths 10.1 assamese medium".
+const exNo = sec => (/Exercise\s+(\d+\.\d+)/i.exec((sec && sec.title) || '') || [])[1] || null;
+const exList = ch => (ch.sections || []).map(exNo).filter(Boolean);
+
 // Title and description of one chapter page. `answered` = how many questions have a ready-made solution printed on the page.
 function chapterMeta(c, ch, total, answered) {
   const nm = chapterNames(ch), n = ch.no;
@@ -35,6 +39,22 @@ function chapterMeta(c, ch, total, answered) {
   const mk = isAsMedium(c) && !nm.as && !isAdre(c) ? ' (Assamese Medium)' : '';   // ADRE subject names already say the language
   const P2 = (isAdre(c) ? c.subject : P) + mk, P3 = (isAdre(c) ? c.subject : P0) + mk;
   const cands = [];
+  const ex = exList(ch), med = isAsMedium(c) && !isAdre(c) && c.subject !== 'Assamese' ? ' Assamese Medium' : '';
+  if (ex.length && withSol) {
+    const r = ex.length > 1 ? ex[0] + '–' + ex[ex.length - 1] : ex[0], h = P0 + ' Ch ' + n, as = nm.as ? ' | ' + nm.as : '';
+    // a chapter with an Assamese name keeps it in every variant; "Assamese Medium" is dropped first when the title is too long
+    if (nm.as) cands.push(h + ' Exercise ' + r + med + as, h + ' Ex ' + r + med + as, h + ' Ex ' + r + as, P0 + ' Ex ' + r + as, P0 + ' Ch ' + n + ' | ' + nm.as);
+    else cands.push(h + ' Exercise ' + r + med + ' Solutions', h + ' Ex ' + r + med + ' Solutions', h + ' Ex ' + r + med, P0 + ' Ex ' + r + med);
+    const list = ex.length > 6 ? r : ex.join(', ');
+    const head = P0 + med.replace(' Medium', ' medium') + ' Chapter ' + n + ' Exercise ' + list + ': step-by-step solutions to ' + (answered >= total ? 'all ' + total : answered + ' of ' + total) + ' textbook questions.';
+    const what = nm.as || nm.en, long = head + (what ? ' ' + what + (nm.as ? '।' : '') : '');
+    return { title: pick(cands), desc: clip(long.length <= MAX_DESC ? long : head, MAX_DESC), asName: nm.as, enName: nm.en };
+  }
+  // "assamese medium" is part of what students type, so it goes in the title whenever it fits.
+  if (med && nm.as) {
+    const h = P0 + ' Ch ' + n + med, both = [h + ' | ' + nm.as + ' ' + asTail, h + ' | ' + nm.as].find(s => s.length <= MAX_TITLE);
+    if (both) cands.push(both);
+  }
   if (nm.as) {
     // Assamese chapter name first (students search in Assamese); shorter English parts are dropped only when the title would be too long
     cands.push(P + ' Ch ' + n + ' ' + tail + ' | ' + nm.as + ' ' + asTail, P + ' Ch ' + n + ' ' + tail + ' | ' + nm.as,
@@ -104,4 +124,4 @@ function classMeta(cls, subjects, questions) {
   return { title, desc, c };
 }
 
-module.exports = { chapterMeta, courseMeta, classMeta, chapterNames, boardLabel, classLabel, subShort, hasAs, MAX_TITLE, MAX_DESC };
+module.exports = { exNo, chapterMeta, courseMeta, classMeta, chapterNames, boardLabel, classLabel, subShort, hasAs, MAX_TITLE, MAX_DESC };

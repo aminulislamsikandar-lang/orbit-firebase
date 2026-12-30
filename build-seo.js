@@ -24,6 +24,18 @@ const board = c => c.class === 10 ? 'SEBA HSLC Class 10' : c.class === 19 ? '' :
 const fullName = c => [board(c), c.subject].filter(Boolean).join(' ') + (c.medium === 'Assamese' ? ' (Assamese medium)' : '');
 const subSlug = c => slug(c.subject) + (c.medium === 'Assamese' ? '-assamese-medium' : '') + (isAjb(c) ? '-ajb' : '');
 const chSlug = ch => { const m = /\(([^)]*[A-Za-z][^)]*)\)/.exec(ch.title); return slug(m ? m[1] : ch.title) || 'chapter-' + ch.no; };
+// Section heading. An exercise gets the words students search for and an anchor to jump to.
+const exHead = (c, s, answered) => {
+  const x = META.exNo(s);
+  if (!x) return '<h2' + (hasAs(s.title) ? ' lang="as"' : '') + '>' + esc(s.title) + '</h2>';
+  const med = c.medium === 'Assamese' ? ' (Assamese medium)' : '', opt = /optional/i.test(s.title) ? ' (Optional)' : '';
+  return '<h2 id="ex-' + x.replace('.', '-') + '">Class ' + c.class + ' ' + esc(c.subject === 'Mathematics' ? 'Maths' : c.subject) + ' Exercise ' + x + opt + (answered ? ' Solutions' : ' Questions') + med +
+    (hasAs(s.title) ? ' – <span lang="as">অনুশীলনী ' + x + '</span>' : '') + '</h2>';
+};
+// link from a chapter to the board page(s) of its class (/boards/<board>/<medium>/class-N/, made by seo-portal.js for the same courses)
+const boardLinks = c => PORTAL.BOARDS.filter(b => b.has(c)).slice(0, 1).map(b => [['assamese-medium', 'Assamese'], ['english-medium', 'English']]
+  .filter(m => CATALOG.inMedium(c, m[1])).map(m => ' · <a href="/boards/' + b.id + '/' + m[0] + '/class-' + c.class + '/">' + b.name + ' Class ' + c.class + ' ' + m[1] + ' medium</a>').join('')).join('');
+const PORTAL = require('./seo-portal.js'), CATALOG = require('./public/catalog.js');
 const qCount = ch => (ch.sections || []).reduce((n, s) => n + s.questions.length, 0);
 const NOTES = (() => { try { return require('./freenotes') } catch (e) { return [] } })();   // free notes (no login): their summary and points also fill the chapter page
 const noteOf = (c, ch) => NOTES.find(n => n.course === c.id && n.no === ch.no);
@@ -34,8 +46,14 @@ const extra = (c, ch) => {
   return Object.assign({}, n ? { summary: n.summary, keyPoints: n.points, as: n.as } : {}, f || {});   // a seo-content file wins over the free note
 };
 const css = 'li p,.sol p{overflow-wrap:anywhere}figure{margin:10px 0}body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111;background:#fff}a{color:#0b57d0}h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.15rem;margin-top:1.6em}li{margin:.5em 0}nav,footer{font-size:.9rem;color:#444}.cta{display:inline-block;background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:12px 0}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8ab4f8}.cta{background:#eee;color:#111}nav,footer{color:#bbb}.sol{border-color:#555}.sol .sl,.sol .note{color:#bbb}}.sol{margin:.6em 0 1em;padding-left:12px;border-left:3px solid #bbb}.sol h4{margin:.9em 0 .2em;font-size:1rem}.sol p{margin:.4em 0}.sol .sl{margin:0 0 .3em;color:#444}.sol .note{color:#555}.fr sup,.fr sub{font-size:.75em}table.ladder{display:inline-table;margin:4px 12px 4px 0}.ad{margin:1.5em 0;min-height:90px;text-align:center}.ad small{display:block;color:#666;font-size:.75rem;margin-bottom:4px}';
+// Social share tags with the wide share image (WhatsApp, Facebook, X).
+const SHARE_IMG = SITE + '/og.png';
+const shareImage = '<meta property="og:image" content="' + SHARE_IMG + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">';
 function page({ title, desc, url, body, ld, robots, xcss }) {
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>if(location.hostname.indexOf("orbittutorial.")==0)location.replace("https://jonakiai.in"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#2dbe6f"><meta property="og:type" content="website"><meta property="og:site_name" content="Jonaki AI"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + (xcss || '') + TH.CSS + '</style>' + '</head><body class="jv">' + TH.HEADER + '<main class="jw">' + body.split('<nav>').join('<nav class="bc">') + '</main>' + TH.FOOTER + '</body></html>';
+  // search results cut long text: drop the site name from a long title, and end a long description on a whole word
+  if (title.length > 65) title = title.replace(/\s*\|\s*Jonaki AI$/, '');
+  if (desc.length > 165) desc = desc.slice(0, 157).replace(/[\s,;:.|–-]+\S*$/, '') + '…';
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>if(location.hostname.indexOf("orbittutorial.")==0)location.replace("https://jonakiai.in"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><link rel="canonical" href="' + SITE + url + '"><meta name="robots" content="' + (robots || 'index, follow') + '"><meta name="theme-color" content="#2dbe6f"><meta property="og:type" content="website"><meta property="og:site_name" content="Jonaki AI"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '">' + shareImage + '<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/icon-192.png"><script type="application/ld+json">' + JSON.stringify(ld) + '</script><style>' + css + (xcss || '') + TH.CSS + '</style>' + '</head><body class="jv">' + TH.HEADER + '<main class="jw">' + body.split('<nav>').join('<nav class="bc">') + '</main>' + TH.FOOTER + '</body></html>';
 }
 function crumbs(items) { return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) } }
 function qHtml(q, ans, sol) {
@@ -100,12 +118,14 @@ for (const c of Q.courses) {
     // AdSense "low value content": a bare list of textbook questions is not enough, ads need our own solutions, summary or MCQs on the page
     const original = answered > 0 || mcqN > 0 || !!(ex && ex.summary);
     if (original) b += AD.adSlot(ADS, c.class, true);   // ads also only on Class 9+; empty until ads-config.js has a publisher id and slot
-    for (const s of ch.sections) b += '<h2' + (hasAs(s.title) ? ' lang="as"' : '') + '>' + esc(s.title) + '</h2><ol>' + s.questions.map(q => qHtml(q, !sols[q.id] && ex && ex.answers && ex.answers[q.id], sols[q.id])).join('') + '</ol>';
+    const jump = ch.sections.map(META.exNo).filter(Boolean);
+    if (jump.length > 1) b += '<p>Jump to: ' + jump.map(x => '<a href="#ex-' + x.replace('.', '-') + '">Exercise ' + x + '</a>').join(' · ') + '</p>';
+    for (const s of ch.sections) b += exHead(c, s, answered) + '<ol>' + s.questions.map(q => qHtml(q, !sols[q.id] && ex && ex.answers && ex.answers[q.id], sols[q.id])).join('') + '</ol>';
     if (mcqN) b += QZC.renderQuiz(mcq);
     if (original) b += AD.adSlot(ADS, c.class, false);
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
     b += '<nav class="jpn" aria-label="Chapters">' + (prev ? '<a href="' + cBase + chSlug(prev) + '/"><small>&larr; Previous</small>' + nm(prev) + '</a>' : '') + (next ? '<a class="jnx" href="' + cBase + chSlug(next) + '/"><small>Next &rarr;</small>' + nm(next) + '</a>' : '') + '</nav>';
-    b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';
+    b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a>' + boardLinks(c) + '</p>';
     if (c.class === 10 && /math/i.test(c.subject) && !/advanced/i.test(c.subject)) b += '<p><a href="/class-10/maths-formulas/">Class 10 Maths formula sheet</a></p>';
     // one tap to report a wrong answer, with the class, subject and chapter already typed
     if (fromBank) b += '<p>The multiple choice answers on this page were prepared by Jonaki AI for practice. They are not an official answer key.</p>';
@@ -164,7 +184,7 @@ const themed = h => h.replace('</head>', '<style>' + TH.CSS + '</style></head>')
     const desc = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '', ttl = t ? t[1].replace(/\s*\|.*$/, '') : slug;
     const ldj = html.includes('application/ld+json') ? '' : '<script type="application/ld+json">' + JSON.stringify([crumbs([['Jonaki', '/'], ['Class ' + cd.replace('class-', ''), '/' + cd + '/'], [ttl, url]]),
       { '@context': 'https://schema.org', '@type': 'LearningResource', name: ttl, description: desc, url: SITE + url, inLanguage: /lang="as"/.test(html) ? ['en', 'as'] : 'en', isAccessibleForFree: true, provider: ORG, educationalLevel: 'Class ' + cd.replace('class-', '') }]).replace(/</g, '\\u003c') + '</script>';
-    const d = path.join(PUB, cd, slug); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), themed(ldj ? html.replace('</head>', ldj + '</head>') : html));
+    const d = path.join(PUB, cd, slug); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), themed(html.replace('</head>', (html.includes('og:title') ? '' : '<meta property="og:type" content="article"><meta property="og:title" content="' + (t ? t[1] : ttl) + '"><meta property="og:description" content="' + desc + '"><meta property="og:url" content="' + SITE + url + '">' + shareImage) + ldj + '</head>')));
     add(url, '0.7', LM.gitDate('seo-static/' + cd + '/' + slug + '/index.html'), cd);
     (STATIC[cd] = STATIC[cd] || []).push({ url, title: ttl });
   } }

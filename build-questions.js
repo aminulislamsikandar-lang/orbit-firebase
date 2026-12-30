@@ -36,7 +36,7 @@ for (const n of NOTES) {
 <meta name="description" content="${x(desc)}">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="en" href="${SITE}/notes/${n.id}.html"><link rel="alternate" hreflang="as" href="${SITE}/notes/${n.id}-as.html">
-<meta property="og:type" content="article"><meta property="og:title" content="${x(title)}"><meta property="og:description" content="${x(desc)}"><meta property="og:image" content="${SITE}/icon-512.png"><meta property="og:url" content="${url}">
+<meta property="og:type" content="article"><meta property="og:title" content="${x(title)}"><meta property="og:description" content="${x(desc)}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="${url}">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: d.title, description: d.summary, inLanguage: lang, educationalLevel: 'Class ' + n.cls, about: n.subject, isAccessibleForFree: true, provider: { '@type': 'Organization', name: 'Jonaki AI' } }).replace(/</g, '\\u003c')}</script>
 <style>${CSS}</style>
 </head><body class="jv">${HEADER}<main class="jw">
@@ -58,6 +58,7 @@ fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <title>${x(ititle)}</title>
 <meta name="description" content="Free chapter notes and key points in English and Assamese for school students in Assam: Maths, Science, Social Science and English Grammar. No login needed.">
 <link rel="canonical" href="${SITE}/notes/">
+<meta property="og:type" content="website"><meta property="og:title" content="${x(ititle)}"><meta property="og:description" content="Free chapter notes and key points in English and Assamese for school students in Assam."><meta property="og:url" content="${SITE}/notes/"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>${CSS}</style>
 </head><body class="jv">${HEADER}<main class="jw">
 <h1>Free chapter notes · বিনামূলীয়া নোট</h1>
