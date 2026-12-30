@@ -1640,6 +1640,46 @@ const NOTES = [
       "(uv)′ = u′v + uv′ and (u/v)′ = (u′v − uv′)/v².",
       "d(xⁿ) = nxⁿ⁻¹, d(sin x) = cos x, d(cos x) = −sin x, d(tan x) = sec² x."
     ]
+  },
+  {
+    "id": "class-11-maths-statistics",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 13,
+    "title": "Statistics",
+    "summary": "This chapter studies measures of dispersion, which tell how spread out data is. It covers mean deviation about the mean and median, and variance and standard deviation for ungrouped and grouped data.",
+    "points": [
+      "Range = largest value − smallest value.",
+      "Mean deviation about a value a: Σf|x − a| / N.",
+      "Median of grouped data = l + (N/2 − C)/f × h.",
+      "Variance σ² = Σf(x − x̄)² / N.",
+      "Standard deviation σ is the positive square root of the variance.",
+      "Short-cut method: y = (x − A)/h, then σ² = (h²/N²)[NΣfy² − (Σfy)²].",
+      "Adding a constant to every value does not change the variance.",
+      "Multiplying every value by a multiplies the variance by a² and σ by |a|."
+    ]
+  },
+  {
+    "id": "class-11-maths-probability",
+    "course": "c11-maths",
+    "cls": 11,
+    "subject": "Mathematics",
+    "medium": "English",
+    "no": 14,
+    "title": "Probability",
+    "summary": "This chapter studies events as sets of outcomes and the axiomatic approach to probability. It covers types of events, operations on events and the rules for finding probabilities.",
+    "points": [
+      "An event is a subset of the sample space S.",
+      "A and B are mutually exclusive if A ∩ B = φ.",
+      "Events are exhaustive if their union is S.",
+      "Axioms: P(E) ≥ 0, P(S) = 1, and P(E ∪ F) = P(E) + P(F) for mutually exclusive E and F.",
+      "For equally likely outcomes, P(A) = n(A)/n(S).",
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+      "P(not A) = 1 − P(A).",
+      "P(A′ ∩ B′) = 1 − P(A ∪ B)."
+    ]
   }
 ];
 

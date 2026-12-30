@@ -722,6 +722,96 @@ module.exports = {
           Q("m11c12-m-30", 30, "M.30", "Find the derivative of x/sinⁿ x.")
         ])
       ]
+    },
+    {
+      no: 13, title: "Statistics", kind: 'Chapter 13',
+      context: "Class 11 Mathematics (NCERT) Chapter 13, Statistics. Mean deviation about mean or median = Σf|x – a|/N. Median of grouped data = l + (N/2 – C)/f × h. Variance σ² = Σf(x – x̄)²/N; standard deviation σ = √σ².",
+      sections: [
+        sec("Exercise 13.1", "statistics class 11 maths exercise 13.1", [
+          Q("m11c13-1-1", 1, "13.1 Q1", "Find the mean deviation about the mean for the data: 4, 7, 8, 9, 10, 12, 13, 17."),
+          Q("m11c13-1-2", 2, "13.1 Q2", "Find the mean deviation about the mean for the data: 38, 70, 48, 40, 42, 55, 63, 46, 54, 44."),
+          Q("m11c13-1-3", 3, "13.1 Q3", "Find the mean deviation about the median for the data: 13, 17, 16, 14, 11, 13, 10, 16, 11, 18, 12, 17."),
+          Q("m11c13-1-4", 4, "13.1 Q4", "Find the mean deviation about the median for the data: 36, 72, 46, 42, 60, 45, 53, 46, 51, 49."),
+          Q("m11c13-1-5", 5, "13.1 Q5", "Find the mean deviation about the mean for the data: xᵢ: 5, 10, 15, 20, 25; fᵢ: 7, 4, 6, 3, 5."),
+          Q("m11c13-1-6", 6, "13.1 Q6", "Find the mean deviation about the mean for the data: xᵢ: 10, 30, 50, 70, 90; fᵢ: 4, 24, 28, 16, 8."),
+          Q("m11c13-1-7", 7, "13.1 Q7", "Find the mean deviation about the median for the data: xᵢ: 5, 7, 9, 10, 12, 15; fᵢ: 8, 6, 2, 2, 2, 6."),
+          Q("m11c13-1-8", 8, "13.1 Q8", "Find the mean deviation about the median for the data: xᵢ: 15, 21, 27, 30, 35; fᵢ: 3, 5, 6, 7, 8."),
+          Q("m11c13-1-9", 9, "13.1 Q9", "Find the mean deviation about the mean for the data. Income per day (in ₹): 0–100, 100–200, 200–300, 300–400, 400–500, 500–600, 600–700, 700–800; Number of persons: 4, 8, 9, 10, 7, 5, 4, 3."),
+          Q("m11c13-1-10", 10, "13.1 Q10", "Find the mean deviation about the mean for the data. Height (in cm): 95–105, 105–115, 115–125, 125–135, 135–145, 145–155; Number of boys: 9, 13, 26, 30, 12, 10."),
+          Q("m11c13-1-11", 11, "13.1 Q11", "Find the mean deviation about the median for the data. Marks: 0–10, 10–20, 20–30, 30–40, 40–50, 50–60; Number of girls: 6, 8, 14, 16, 4, 2."),
+          Q("m11c13-1-12", 12, "13.1 Q12", "Calculate the mean deviation about the median age for 100 persons. Age (in years): 16–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50, 51–55; Number: 5, 6, 12, 14, 26, 12, 16, 9.")
+        ]),
+        sec("Exercise 13.2", "statistics class 11 maths exercise 13.2", [
+          Q("m11c13-2-1", 1, "13.2 Q1", "Find the mean and variance for the data 6, 7, 10, 12, 13, 4, 8, 12."),
+          Q("m11c13-2-2", 2, "13.2 Q2", "Find the mean and variance of the first n natural numbers."),
+          Q("m11c13-2-3", 3, "13.2 Q3", "Find the mean and variance for the first 10 multiples of 3."),
+          Q("m11c13-2-4", 4, "13.2 Q4", "Find the mean and variance for the data: xᵢ: 6, 10, 14, 18, 24, 28, 30; fᵢ: 2, 4, 7, 12, 8, 4, 3."),
+          Q("m11c13-2-5", 5, "13.2 Q5", "Find the mean and variance for the data: xᵢ: 92, 93, 97, 98, 102, 104, 109; fᵢ: 3, 2, 3, 2, 6, 3, 3."),
+          Q("m11c13-2-6", 6, "13.2 Q6", "Find the mean and standard deviation using the short-cut method: xᵢ: 60, 61, 62, 63, 64, 65, 66, 67, 68; fᵢ: 2, 1, 12, 29, 25, 12, 10, 4, 5."),
+          Q("m11c13-2-7", 7, "13.2 Q7", "Find the mean and variance. Classes: 0–30, 30–60, 60–90, 90–120, 120–150, 150–180, 180–210; frequencies: 2, 3, 5, 10, 3, 5, 2."),
+          Q("m11c13-2-8", 8, "13.2 Q8", "Find the mean and variance. Classes: 0–10, 10–20, 20–30, 30–40, 40–50; frequencies: 5, 8, 15, 16, 6."),
+          Q("m11c13-2-9", 9, "13.2 Q9", "Find the mean, variance and standard deviation by the short-cut method. Height (in cm): 70–75, 75–80, 80–85, 85–90, 90–95, 95–100, 100–105, 105–110, 110–115; number of children: 3, 4, 7, 7, 15, 9, 6, 6, 3."),
+          Q("m11c13-2-10", 10, "13.2 Q10", "The diameters of circles (in mm) are: 33–36, 37–40, 41–44, 45–48, 49–52; number of circles: 15, 17, 21, 22, 25. Calculate the standard deviation and mean diameter.")
+        ]),
+        sec("Miscellaneous Exercise", "statistics class 11 maths miscellaneous exercise", [
+          Q("m11c13-m-1", 1, "M.1", "The mean and variance of eight observations are 9 and 9.25. Six of them are 6, 7, 10, 12, 12, 13. Find the remaining two."),
+          Q("m11c13-m-2", 2, "M.2", "The mean and variance of 7 observations are 8 and 16. Five of them are 2, 4, 10, 12, 14. Find the remaining two."),
+          Q("m11c13-m-3", 3, "M.3", "The mean and standard deviation of six observations are 8 and 4. If each observation is multiplied by 3, find the new mean and new standard deviation."),
+          Q("m11c13-m-4", 4, "M.4", "Given that x̄ is the mean and σ² is the variance of n observations x₁, x₂, ..., xₙ, prove that the mean and variance of ax₁, ax₂, ..., axₙ are ax̄ and a²σ² (a ≠ 0)."),
+          Q("m11c13-m-5", 5, "M.5", "The mean and standard deviation of 20 observations are 10 and 2. On rechecking, the observation 8 was found to be incorrect. Find the correct mean and standard deviation if (i) the wrong item is omitted (ii) it is replaced by 12.", {"parts":["(i)","(ii)"]}),
+          Q("m11c13-m-6", 6, "M.6", "The mean and standard deviation of 100 observations were found to be 20 and 3. Later three observations, recorded as 21, 21 and 18, were found to be incorrect. Find the mean and standard deviation if these are omitted.")
+        ])
+      ]
+    },
+    {
+      no: 14, title: "Probability", kind: 'Chapter 14',
+      context: "Class 11 Mathematics (NCERT) Chapter 14, Probability. Events as subsets of the sample space; mutually exclusive and exhaustive events; P(A ∪ B) = P(A) + P(B) – P(A ∩ B); P(not A) = 1 – P(A).",
+      sections: [
+        sec("Exercise 14.1", "probability class 11 maths exercise 14.1", [
+          Q("m11c14-1-1", 1, "14.1 Q1", "A die is rolled. Let E be the event \"die shows 4\" and F be the event \"die shows even number\". Are E and F mutually exclusive?"),
+          Q("m11c14-1-2", 2, "14.1 Q2", "A die is thrown. Describe the events: (i) A: a number less than 7 (ii) B: a number greater than 7 (iii) C: a multiple of 3 (iv) D: a number less than 4 (v) E: an even number greater than 4 (vi) F: a number not less than 3. Also find A ∪ B, A ∩ B, B ∪ C, E ∩ F, D ∩ E, A – C, D – E, E ∩ F′, F′.", {"parts":["(i)","(ii)","(iii)","(iv)","(v)","(vi)"]}),
+          Q("m11c14-1-3", 3, "14.1 Q3", "A pair of dice is rolled. A: the sum is greater than 8; B: 2 occurs on either die; C: the sum is at least 7 and a multiple of 3. Which pairs of these events are mutually exclusive?"),
+          Q("m11c14-1-4", 4, "14.1 Q4", "Three coins are tossed once. A: three heads show; B: two heads and one tail show; C: three tails show; D: a head shows on the first coin. Which events are (i) mutually exclusive (ii) simple (iii) compound?"),
+          Q("m11c14-1-5", 5, "14.1 Q5", "Three coins are tossed. Describe: (i) two events which are mutually exclusive (ii) three events which are mutually exclusive and exhaustive (iii) two events which are not mutually exclusive (iv) two events which are mutually exclusive but not exhaustive (v) three events which are mutually exclusive but not exhaustive.", {"parts":["(i)","(ii)","(iii)","(iv)","(v)"]}),
+          Q("m11c14-1-6", 6, "14.1 Q6", "Two dice are thrown. A: an even number on the first die; B: an odd number on the first die; C: the sum of the numbers is at most 5. Describe the events (i) A′ (ii) not B (iii) A or B (iv) A and B (v) A but not C (vi) B or C (vii) B and C (viii) A ∩ B′ ∩ C′.", {"parts":["(i)","(ii)","(iii)","(iv)","(v)","(vi)","(vii)","(viii)"]}),
+          Q("m11c14-1-7", 7, "14.1 Q7", "With the events of question 6, state true or false with reason: (i) A and B are mutually exclusive (ii) A and B are mutually exclusive and exhaustive (iii) A = B′ (iv) A and C are mutually exclusive (v) A and B′ are mutually exclusive (vi) A′, B′, C are mutually exclusive and exhaustive.")
+        ]),
+        sec("Exercise 14.2", "probability class 11 maths exercise 14.2", [
+          Q("m11c14-2-1", 1, "14.2 Q1", "Which of the following cannot be valid assignments of probabilities for the outcomes ω₁ to ω₇ of a sample space S? (a) 0.1, 0.01, 0.05, 0.03, 0.01, 0.2, 0.6 (b) 1/7 each (c) 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7 (d) –0.1, 0.2, 0.3, 0.4, –0.2, 0.1, 0.3 (e) 1/14, 2/14, 3/14, 4/14, 5/14, 6/14, 15/14.", {"parts":["(a)","(b)","(c)","(d)","(e)"]}),
+          Q("m11c14-2-2", 2, "14.2 Q2", "A coin is tossed twice. What is the probability that at least one tail occurs?"),
+          Q("m11c14-2-3", 3, "14.2 Q3", "A die is thrown. Find the probability of: (i) a prime number (ii) a number greater than or equal to 3 (iii) a number less than or equal to 1 (iv) a number more than 6 (v) a number less than 6.", {"parts":["(i)","(ii)","(iii)","(iv)","(v)"]}),
+          Q("m11c14-2-4", 4, "14.2 Q4", "A card is selected from a pack of 52 cards. (a) How many points are there in the sample space? (b) Find the probability that the card is an ace of spades. (c) Find the probability that the card is (i) an ace (ii) a black card.", {"parts":["(a)","(b)","(c)(i)","(c)(ii)"]}),
+          Q("m11c14-2-5", 5, "14.2 Q5", "A fair coin with 1 marked on one face and 6 on the other, and a fair die, are tossed together. Find the probability that the sum of the numbers is (i) 3 (ii) 12.", {"parts":["(i)","(ii)"]}),
+          Q("m11c14-2-6", 6, "14.2 Q6", "There are four men and six women on a city council. If one member is selected at random for a committee, how likely is it that it is a woman?"),
+          Q("m11c14-2-7", 7, "14.2 Q7", "A fair coin is tossed four times. A person wins Re 1 for each head and loses Rs 1.50 for each tail. Find the different amounts of money possible after four tosses and the probability of each."),
+          Q("m11c14-2-8", 8, "14.2 Q8", "Three coins are tossed once. Find the probability of getting: (i) 3 heads (ii) 2 heads (iii) at least 2 heads (iv) at most 2 heads (v) no head (vi) 3 tails (vii) exactly 2 tails (viii) no tail (ix) at most 2 tails.", {"parts":["(i)","(ii)","(iii)","(iv)","(v)","(vi)","(vii)","(viii)","(ix)"]}),
+          Q("m11c14-2-9", 9, "14.2 Q9", "If 2/11 is the probability of an event A, what is the probability of the event \"not A\"?"),
+          Q("m11c14-2-10", 10, "14.2 Q10", "A letter is chosen at random from the word 'ASSASSINATION'. Find the probability that the letter is (i) a vowel (ii) a consonant.", {"parts":["(i)","(ii)"]}),
+          Q("m11c14-2-11", 11, "14.2 Q11", "In a lottery, a person chooses six different natural numbers from 1 to 20. If they match the six numbers fixed by the committee, he wins. What is the probability of winning?"),
+          Q("m11c14-2-12", 12, "14.2 Q12", "Check whether P(A) and P(B) are consistently defined: (i) P(A) = 0.5, P(B) = 0.7, P(A ∩ B) = 0.6 (ii) P(A) = 0.5, P(B) = 0.4, P(A ∪ B) = 0.8.", {"parts":["(i)","(ii)"]}),
+          Q("m11c14-2-13", 13, "14.2 Q13", "Fill in the blanks: (i) P(A) = 1/3, P(B) = 1/5, P(A ∩ B) = 1/15, P(A ∪ B) = ? (ii) P(A) = 0.35, P(B) = ?, P(A ∩ B) = 0.25, P(A ∪ B) = 0.6 (iii) P(A) = 0.5, P(B) = 0.35, P(A ∩ B) = ?, P(A ∪ B) = 0.7.", {"parts":["(i)","(ii)","(iii)"]}),
+          Q("m11c14-2-14", 14, "14.2 Q14", "Given P(A) = 3/5 and P(B) = 1/5, find P(A or B) if A and B are mutually exclusive."),
+          Q("m11c14-2-15", 15, "14.2 Q15", "E and F are events with P(E) = 1/4, P(F) = 1/2 and P(E and F) = 1/8. Find (i) P(E or F) (ii) P(not E and not F).", {"parts":["(i)","(ii)"]}),
+          Q("m11c14-2-16", 16, "14.2 Q16", "Events E and F are such that P(not E or not F) = 0.25. State whether E and F are mutually exclusive."),
+          Q("m11c14-2-17", 17, "14.2 Q17", "A and B are events with P(A) = 0.42, P(B) = 0.48 and P(A and B) = 0.16. Determine (i) P(not A) (ii) P(not B) (iii) P(A or B).", {"parts":["(i)","(ii)","(iii)"]}),
+          Q("m11c14-2-18", 18, "14.2 Q18", "In Class XI of a school 40% of students study Mathematics and 30% study Biology. 10% study both. Find the probability that a student chosen at random studies Mathematics or Biology."),
+          Q("m11c14-2-19", 19, "14.2 Q19", "The probability of passing the first examination is 0.8, the second 0.7, and at least one of them 0.95. What is the probability of passing both?"),
+          Q("m11c14-2-20", 20, "14.2 Q20", "The probability that a student passes both English and Hindi is 0.5 and passes neither is 0.1. If the probability of passing English is 0.75, find the probability of passing Hindi."),
+          Q("m11c14-2-21", 21, "14.2 Q21", "In a class of 60 students, 30 opted for NCC, 32 for NSS and 24 for both. A student is selected at random. Find the probability that the student (i) opted for NCC or NSS (ii) opted for neither (iii) opted for NSS but not NCC.", {"parts":["(i)","(ii)","(iii)"]})
+        ]),
+        sec("Miscellaneous Exercise", "probability class 11 maths miscellaneous exercise", [
+          Q("m11c14-m-1", 1, "M.1", "A box contains 10 red, 20 blue and 30 green marbles. 5 marbles are drawn. What is the probability that (i) all will be blue (ii) at least one will be green?", {"parts":["(i)","(ii)"]}),
+          Q("m11c14-m-2", 2, "M.2", "4 cards are drawn from a well shuffled deck of 52 cards. What is the probability of obtaining 3 diamonds and one spade?"),
+          Q("m11c14-m-3", 3, "M.3", "A die has two faces each marked 1, three faces each marked 2 and one face marked 3. If it is rolled once, find (i) P(2) (ii) P(1 or 3) (iii) P(not 3).", {"parts":["(i)","(ii)","(iii)"]}),
+          Q("m11c14-m-4", 4, "M.4", "In a lottery 10,000 tickets are sold and ten equal prizes are awarded. What is the probability of not getting a prize if you buy (a) one ticket (b) two tickets (c) 10 tickets?", {"parts":["(a)","(b)","(c)"]}),
+          Q("m11c14-m-5", 5, "M.5", "Out of 100 students, two sections of 40 and 60 are formed. You and your friend are among the 100. What is the probability that (a) you both enter the same section (b) you enter different sections?", {"parts":["(a)","(b)"]}),
+          Q("m11c14-m-6", 6, "M.6", "Three letters are dictated to three persons and an envelope is addressed to each. The letters are put into the envelopes at random, one in each. Find the probability that at least one letter is in its proper envelope."),
+          Q("m11c14-m-7", 7, "M.7", "A and B are events with P(A) = 0.54, P(B) = 0.69 and P(A ∩ B) = 0.35. Find (i) P(A ∪ B) (ii) P(A′ ∩ B′) (iii) P(A ∩ B′) (iv) P(B ∩ A′).", {"parts":["(i)","(ii)","(iii)","(iv)"]}),
+          Q("m11c14-m-8", 8, "M.8", "Five persons form a committee: Harish (M, 30), Rohan (M, 33), Sheetal (F, 46), Alis (F, 28), Salim (M, 41). One is selected at random as spokesperson. What is the probability that the spokesperson is male or over 35 years?"),
+          Q("m11c14-m-9", 9, "M.9", "Four-digit numbers greater than 5000 are randomly formed from the digits 0, 1, 3, 5 and 7. What is the probability of forming a number divisible by 5 when (i) digits may be repeated (ii) repetition is not allowed?", {"parts":["(i)","(ii)"]}),
+          Q("m11c14-m-10", 10, "M.10", "The number lock of a suitcase has 4 wheels, each labelled with digits 0 to 9. The lock opens with a sequence of four digits with no repeats. What is the probability of getting the right sequence?")
+        ])
+      ]
     }
   ]
 };
