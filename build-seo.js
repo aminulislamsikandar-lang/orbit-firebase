@@ -104,7 +104,7 @@ for (const c of Q.courses) {
     if (mcqN) b += QZC.renderQuiz(mcq);
     if (original) b += AD.adSlot(ADS, c.class, false);
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
-    b += '<p>' + (prev ? '← <a href="' + cBase + chSlug(prev) + '/">' + nm(prev) + '</a>' : '') + (prev && next ? ' | ' : '') + (next ? '<a href="' + cBase + chSlug(next) + '/">' + nm(next) + '</a> →' : '') + '</p>';
+    b += '<nav class="jpn" aria-label="Chapters">' + (prev ? '<a href="' + cBase + chSlug(prev) + '/"><small>&larr; Previous</small>' + nm(prev) + '</a>' : '') + (next ? '<a class="jnx" href="' + cBase + chSlug(next) + '/"><small>Next &rarr;</small>' + nm(next) + '</a>' : '') + '</nav>';
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a></p>';
     if (c.class === 10 && /math/i.test(c.subject) && !/advanced/i.test(c.subject)) b += '<p><a href="/class-10/maths-formulas/">Class 10 Maths formula sheet</a></p>';
     // one tap to report a wrong answer, with the class, subject and chapter already typed

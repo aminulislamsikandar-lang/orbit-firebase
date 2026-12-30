@@ -27,6 +27,29 @@ const grid = items => '<div class="pg">' + items.join('') + '</div>';
 const sec = (id, title, html) => '<section class="pc" id="' + id + '"><h2>' + title + '</h2>' + html + '</section>';
 const jump = list => '<p class="pj">' + list.map(x => '<a href="#' + x[0] + '">' + x[1] + '</a>').join('') + '</p>';
 
+// runs in the browser on /search/ (its source is copied into the page)
+function searchPage() {
+  var q = new URLSearchParams(location.search).get('q') || '', i = document.getElementById('sq'), o = document.getElementById('sr'), d = [];
+  var SAME = { maths: 'math', mathematic: 'math', sst: 'social science', gk: 'gk', phy: 'physics', chem: 'chemistry', bio: 'biology', eng: 'english', pol: 'political', polsci: 'political science', geo: 'geography', eco: 'economics', hslc: 'class 10', '6th': '6', '7th': '7', '8th': '8', '9th': '9', '10th': '10', '11th': '11', '12th': '12', x: '10', ix: '9', xi: '11', xii: '12', si: 'si', গণিত: 'math', বিজ্ঞান: 'science', অসমীয়া: 'assamese', ইংৰাজী: 'english', শ্ৰেণী: 'class', অধ্যায়: 'chapter' };
+  var SKIP = { notes: 1, note: 1, solution: 1, solutions: 1, question: 1, questions: 1, answer: 1, answers: 1, the: 1, of: 1, in: 1 };
+  i.value = q;
+  function n(s) { return s.toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, ' ').trim(); }
+  function words(s) { return n(s).split(' ').map(function (w) { return Object.prototype.hasOwnProperty.call(SAME, w) ? SAME[w] : w; }).join(' ').split(' ').filter(function (w) { return w && !SKIP[w]; }); }
+  function run() {
+    var w = words(i.value); o.textContent = '';
+    if (!w.length) { o.textContent = 'Type a class, subject, chapter or exam, or tap an example above.'; return; }
+    // "class 10" means that class, not "chapter 10" of another one
+    var cm = (' ' + w.join(' ') + ' ').match(/ class (\d+) /);
+    var r = d.filter(function (x) { var t = ' ' + n(x[0]) + ' '; if (cm && t.indexOf(' class ' + cm[1] + ' ') < 0) return false; return w.every(function (k) { return /^\d+$/.test(k) ? t.indexOf(' ' + k + ' ') >= 0 : t.indexOf(' ' + k) >= 0; }); });
+    var rank = { Subject: 0, 'Govt exam': 0, Class: 1, Board: 1, 'Book and notes': 2, Chapter: 3 };
+    r.sort(function (a, b) { return rank[a[2]] - rank[b[2]] || a[0].length - b[0].length; });
+    if (!r.length) { o.textContent = 'Nothing found. Try the subject name with the class number, for example Class 10 Science.'; return; }
+    r.slice(0, 60).forEach(function (x) { var a = document.createElement('a'); a.className = 'pt'; a.href = x[1]; var s = document.createElement('strong'); s.textContent = x[0]; var g = document.createElement('span'); g.textContent = x[2]; a.append(s, g); o.append(a); });
+  }
+  i.addEventListener('input', run);
+  fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (j) { d = j; run(); }).catch(function () { o.textContent = 'Search could not load. Please refresh.'; });
+}
+
 function build(ctx) {
   const { classes, out, page, add, crumbs, esc, lastmod } = ctx;
   const all = Object.values(classes).flat();   // { c, cBase, nCh, nQ, nSol, date }
@@ -76,15 +99,17 @@ function build(ctx) {
     const updates = n === 10 && b.id === 'seba' ? [tile('/exam-updates/hslc-class-10/', 'HSLC Class 10', 'Dates, admit card, result')]
       : n === 12 ? [tile('/exam-updates/hs-class-12/', 'HS Class 12', 'Dates, admit card, result')] : [];
     const notes = b.id === 'seba' && n === 10 ? [tile('/seba-class-10-notes/', 'Class 10 notes', 'Summary and key points, both mediums')] : [];
+    // Books, PYQ and sample papers follow the same subjects as the answers above, so each one has its place ready
+    const bySubject = tail => senior ? STREAMS.map(s => '<h3>' + s[1] + '</h3>' + soonList(s[2].map(x => x + tail))).join('') : soonList(names.map(x => x + tail));
     const body = '<h1>' + esc(name) + '</h1>' +
       '<p class="pl">Textbook question answers for ' + esc(b.name) + ' Class ' + n + ', ' + med + ' medium' + (med === 'Assamese' ? ' (' + medAs + ')' : '') + '. Pick a subject, then a chapter.</p>' +
       '<p class="pm">' + MEDIUMS.map(x => x[0] === mslug ? '<b>' + x[1] + ' medium</b>' : (boardRows(b).some(r => r.c.class === n && inMed(r, x[1])) ? '<a href="' + classUrl(b, x, n) + '">' + x[1] + ' medium</a>' : '')).join('') + '</p>' +
       jump([['qa', 'Question answers'], ['books', 'Books'], ['pyq', 'PYQ'], ['sample', 'Sample papers'], ['updates', 'Exam updates']].concat(senior ? STREAMS.map(s => [s[0], s[1]]) : [])) +
       sec('qa', 'Textbook question answers', qa) +
       (notes.length + revision.length ? sec('notes', 'Notes and quick revision', grid(notes.concat(revision))) : '') +
-      sec('books', 'Books', soonList(senior ? ['Science books', 'Arts books', 'Commerce books'] : ['Textbooks', 'Guide books'])) +
-      sec('pyq', 'Previous year question papers', soonList(n === 10 || n === 12 ? ['2026 papers', '2025 papers', '2024 papers'] : ['Half yearly papers', 'Annual exam papers'])) +
-      sec('sample', 'Sample papers', soonList(['Sample paper 1', 'Sample paper 2', 'Model questions with answers'])) +
+      sec('books', 'Books', bySubject(' book')) +
+      sec('pyq', 'Previous year question papers', '<p class="pl">' + (n === 10 || n === 12 ? 'Board exam papers, subject by subject.' : 'School exam papers, subject by subject.') + '</p>' + bySubject(' papers')) +
+      sec('sample', 'Sample papers', bySubject(' sample paper')) +
       sec('updates', 'Exam updates', grid(updates.length ? updates : [soon('Class ' + n + ' notices')]));
     const solved = rows.reduce((t, x) => t + x.nSol, 0);
     emit(url, name + ' Question Answer | Jonaki AI',
@@ -131,14 +156,14 @@ function build(ctx) {
   examPage('/govt-exams/adre/', 'ADRE Grade 3 and 4: Syllabus, PYQ, Books, Practice | Jonaki AI',
     'ADRE Grade III and IV in one place: eligibility, syllabus, practice MCQs with answers, guide books and latest exam updates.', 'ADRE', 'ADRE Grade 3 and Grade 4',
     'Eligibility, syllabus, practice and books for the Assam Direct Recruitment Examination.', [
-      ['info', 'Eligibility and syllabus', grid([ex('adre-grade-3', 'Grade III', 'Eligibility, syllabus, job roles'), ex('adre-grade-4', 'Grade IV', 'Eligibility, syllabus, job roles')])],
+      ['grade-3', 'Grade III', grid([ex('adre-grade-3', 'Eligibility', 'Who can apply'), ex('adre-grade-3', 'Syllabus', 'What to study'), tile('#practice', 'Practice MCQs', 'With answers'), soon('Grade III mock test'), ex('adre-grade-3', 'Exam updates', 'Notices and dates')])],
+      ['grade-4', 'Grade IV', grid([ex('adre-grade-4', 'Eligibility', 'Who can apply'), ex('adre-grade-4', 'Syllabus', 'What to study'), tile('#practice', 'Practice MCQs', 'With answers'), soon('Grade IV mock test'), ex('adre-grade-4', 'Exam updates', 'Notices and dates')])],
       ['practice', 'Practice and mock test', grid([tile('/adre-gk-mcq/', 'GK MCQs', 'With answers, English'), tile('/adre-gk-mcq-as/', 'GK MCQs <i lang="as">অসমীয়া</i>', 'With answers'),
         tile('/adre-maths-reasoning-english-mcq/', 'Maths, Reasoning, English', 'MCQs with answers'), tile('/adre-maths-reasoning-english-mcq-as/', 'Maths, Reasoning <i lang="as">অসমীয়া</i>', 'MCQs with answers'),
         tile('/assam-history-culture-mcq/', 'Assam history and culture', 'MCQs with answers'), soon('Full-length mock test')])],
       ['pyq', 'Previous year questions', soonList(['ADRE 2022 Grade III', 'ADRE 2022 Grade IV', 'ADRE 2020', 'PYQ solutions'])],
       ['books', 'Books', grid([tile('/adre-book-complete.html', 'Complete guide book', 'All subjects'), tile('/adre-book-assamese.html', 'Guide book <i lang="as">অসমীয়া</i>', 'ADRE in Assamese')])],
-      ['subjects', 'Subject-wise books', grid([tile('/adre-book-gk.html', 'GK', 'Guide book'), tile('/adre-book-maths.html', 'Maths', 'Guide book'), soon('English'), soon('Reasoning'), soon('Science')])],
-      ['updates', 'Exam updates', grid([ex('adre-grade-3', 'ADRE Grade III updates', 'Notices and dates'), ex('adre-grade-4', 'ADRE Grade IV updates', 'Notices and dates')])]
+      ['subjects', 'Subject-wise books', grid([tile('/adre-book-gk.html', 'GK', 'Guide book'), tile('/adre-book-maths.html', 'Maths', 'Guide book'), soon('English'), soon('Reasoning'), soon('Science')])]
     ]);
   examPage('/govt-exams/assam-police-si/', 'Assam Police SI: Syllabus, PYQ, Book, Exam Updates | Jonaki AI',
     'Assam Police Sub-Inspector preparation: eligibility, syllabus, previous year questions with answers, guide book and exam updates.', 'Assam Police SI', 'Assam Police Sub-Inspector (SI)',
@@ -169,14 +194,8 @@ function build(ctx) {
   for (const ch of ctx.chapters) search.push([ch.title, ch.url, 'Chapter']);
   for (const [t, u] of [['ADRE guide book', '/adre-book-complete.html'], ['Police SI guide book', '/police-si-book.html'], ['Class 10 Maths formulas', '/class-10/maths-formulas/'], ['SEBA Class 10 notes', '/seba-class-10-notes/']]) search.push([t, u, 'Book and notes']);
   ctx.write('search-index.json', JSON.stringify(search));
-  const script = '<script>(function(){var q=new URLSearchParams(location.search).get("q")||"",i=document.getElementById("sq"),o=document.getElementById("sr"),d=[];i.value=q;' +
-    'function n(s){return s.toLowerCase().replace(/[^a-z0-9\\u0980-\\u09ff]+/g," ").trim()}' +
-    'function run(){var w=n(i.value).split(" ").filter(Boolean);o.textContent="";if(!w.length){o.textContent="Type a class, subject, chapter or exam.";return}' +
-    'var r=d.filter(function(x){var t=" "+n(x[0]);return w.every(function(k){return t.indexOf(/^\\d+$/.test(k)?" "+k:k)>=0})});' +
-    'if(!r.length){o.textContent="Nothing found. Try the subject name or the class number.";return}' +
-    'r.slice(0,60).forEach(function(x){var a=document.createElement("a");a.className="pt";a.href=x[1];var s=document.createElement("strong");s.textContent=x[0];var g=document.createElement("span");g.textContent=x[2];a.append(s,g);o.append(a)})}' +
-    'i.addEventListener("input",run);fetch("/search-index.json").then(function(r){return r.json()}).then(function(j){d=j;run()}).catch(function(){o.textContent="Search could not load. Please refresh."})})()</script>';
+  const script = '<script>(' + searchPage.toString() + ')()</script>';
   emit('/search/', 'Search Jonaki AI', 'Search classes, subjects, chapters and exams on Jonaki AI.', [['Search', '/search/']],
-    '<h1>Search</h1><form class="pf" action="/search/"><input id="sq" name="q" type="search" placeholder="Class 10 science, ADRE, history chapter 2" aria-label="Search"><button>Search</button></form><div class="pg" id="sr"></div>' + script, { noindex: true });
+    '<h1>Search</h1><form class="pf" action="/search/"><input id="sq" name="q" type="search" placeholder="Class 10 science, ADRE, history chapter 2" aria-label="Search"><button>Search</button></form><p class="pj" id="se">' + ['Class 10 Maths', 'Class 10 Science', 'Class 12 Chemistry', 'Class 9 SST', 'ADRE', 'Police SI'].map(t => '<a href="/search/?q=' + encodeURIComponent(t) + '">' + t + '</a>').join('') + '</p><div class="pg" id="sr"></div>' + script, { noindex: true });
 }
 module.exports = { build, BOARDS };

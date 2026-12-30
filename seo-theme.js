@@ -55,6 +55,7 @@ const CSS = '@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@
 '.jv table{border-collapse:collapse;background:#fff}.jv td,.jv th{border:1px solid #b9c6c0;padding:6px 10px}' +
 '.jv .sol{border-left:4px solid var(--jg);background:var(--jg2);border-radius:0 10px 10px 0;padding:6px 12px;margin:.8em 0}.jv .sol .sl,.jv .sol .note{color:var(--jt)}' +
 '.jv .ad small{color:var(--jt)}' +
+'.jpn{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:24px 0 12px}.jv .jpn a{display:block;padding:10px 14px;background:#fff;border:1px solid var(--jl);border-radius:12px;color:var(--jk);font-weight:600;line-height:1.4;text-decoration:none}.jv .jpn a:hover{background:var(--jg2);border-color:var(--jg)}.jpn small{display:block;color:var(--jg);font-weight:700}.jpn .jnx{text-align:right}' +
 // portal pages (boards, govt exams, search)
 '.jv .pl{color:var(--jt);margin:0 0 12px}.pg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin:0 0 8px}' +
 '.jv .pt,.jv .ps{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 14px;border-radius:12px;line-height:1.35}' +
