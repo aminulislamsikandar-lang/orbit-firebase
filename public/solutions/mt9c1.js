@@ -1510,6 +1510,13 @@ Object.assign(window.SOLN_DATA, {
    }
   ],
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><text x=\"40\" y=\"16\" font-size=\"12\">চিত্ৰ (i)</text><line x1=\"40\" y1=\"30\" x2=\"40\" y2=\"120\" stroke=\"#111\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"120\" x2=\"130\" y2=\"120\" stroke=\"#111\" stroke-width=\"2.5\"/><rect x=\"40\" y=\"110\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><text x=\"28\" y=\"78\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"85\" y=\"136\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"185\" y=\"16\" font-size=\"12\">চিত্ৰ (ii)</text><polygon points=\"190,30 190,120 280,120\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"110\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><text x=\"178\" y=\"78\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"235\" y=\"136\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"250\" y=\"70\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">√2</text></svg>",
-  "figPub": true
+  "figPub": true,
+  "tail": [
+   {
+    "t": "fig",
+    "cap": "দুডাল 1 একক কাঠিৰে সমকোণ; তৃতীয় কাঠিডাল √(1² + 1²) = √2",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><text x=\"40\" y=\"16\" font-size=\"12\">চিত্ৰ (i)</text><line x1=\"40\" y1=\"30\" x2=\"40\" y2=\"120\" stroke=\"#111\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"120\" x2=\"130\" y2=\"120\" stroke=\"#111\" stroke-width=\"2.5\"/><rect x=\"40\" y=\"110\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><text x=\"28\" y=\"78\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"85\" y=\"136\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"185\" y=\"16\" font-size=\"12\">চিত্ৰ (ii)</text><polygon points=\"190,30 190,120 280,120\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"110\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><text x=\"178\" y=\"78\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"235\" y=\"136\" font-size=\"12\" text-anchor=\"middle\">1</text><text x=\"250\" y=\"70\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">√2</text></svg>"
+   }
+  ]
  }
 });

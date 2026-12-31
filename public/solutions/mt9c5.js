@@ -11,8 +11,12 @@ Object.assign(window.SOLN_DATA, {
     "h": "(i) এটা বিন্দুৰ মাজেৰে মাথোঁ এডাল ৰেখাহে পাব পাৰি।",
     "blocks": [
      {
+      "t": "p",
+      "x": "এটা বিন্দুৰ মাজেৰে **অসংখ্য** সৰলৰেখা টানিব পাৰি (বিভিন্ন দিশত)। \"মাথোঁ এডাল\" বুলি কোৱা কথা ভুল।"
+     },
+     {
       "t": "ans",
-      "x": "অসত্য। এটা বিন্দুৰ মাজেৰে অসীম সংখ্যক ৰেখা আঁকিব পাৰি।"
+      "x": "উত্তৰ: মিছা।"
      }
     ]
    },
@@ -20,8 +24,12 @@ Object.assign(window.SOLN_DATA, {
     "h": "(ii) দুটা বিন্দুৰ মাজেৰে অসীম সংখ্যক ৰেখা পাব পাৰি।",
     "blocks": [
      {
+      "t": "p",
+      "x": "দুটা ভিন্ন বিন্দুৰ মাজেৰে **কেৱল এডালহে** সৰলৰেখা টানিব পাৰি (ইউক্লিডৰ স্বতঃসিদ্ধ)। \"অসীম সংখ্যক\" বুলি কোৱা কথা ভুল।"
+     },
+     {
       "t": "ans",
-      "x": "অসত্য। দুটা পৃথক বিন্দুৰ মাজেৰে এডাল আৰু মাত্ৰ এডালহে ৰেখা আঁকিব পাৰি।"
+      "x": "উত্তৰ: মিছা।"
      }
     ]
    },
@@ -29,8 +37,12 @@ Object.assign(window.SOLN_DATA, {
     "h": "(iii) এডাল সীমিত ৰেখাখণ্ড অসীমভাৱে দুই মুৰে বৃদ্ধি কৰিব পাৰি।",
     "blocks": [
      {
+      "t": "p",
+      "x": "ইউক্লিডৰ দ্বিতীয় স্বীকাৰ্য: এডাল সীমিত ৰেখা (ৰেখাখণ্ড)ক অসীমভাৱে দুয়োফালে বঢ়াই দিব পাৰি।"
+     },
+     {
       "t": "ans",
-      "x": "সত্য। ইউক্লিডৰ স্বীকাৰ্য 2 অনুসৰি সীমিত ৰেখাখণ্ডক দুয়োফালে অনিৰ্দিষ্টভাৱে বঢ়াব পাৰি।"
+      "x": "উত্তৰ: সত্য।"
      }
     ]
    },
@@ -38,8 +50,12 @@ Object.assign(window.SOLN_DATA, {
     "h": "(iv) যদি দুটা বৃত্ত সমান, তেন্তে সিহঁতৰ ব্যাসাৰ্ধও সমান।",
     "blocks": [
      {
+      "t": "p",
+      "x": "দুটা বৃত্ত সমান (সৰ্বসম) হ'লে সিহঁতৰ ব্যাসাৰ্ধ সমান — সিহঁত ওপৰা-ওপৰিকৈ পৰিলে আপোনা-আপুনি মিলি যায়।"
+     },
+     {
       "t": "ans",
-      "x": "সত্য। সমান বৃত্ত দুটা ইটোৰ ওপৰত সিটো সম্পূৰ্ণকৈ মিলি যায়, গতিকে সিহঁতৰ ব্যাসাৰ্ধ সমান।"
+      "x": "উত্তৰ: সত্য।"
      }
     ]
    },
@@ -48,17 +64,34 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "AB = PQ আৰু PQ = XY। একেটা বস্তুৰ সমান বস্তুবোৰ পৰস্পৰ সমান (স্বতঃসিদ্ধ 1)।"
+      "x": "একে বস্তুৰ লগত সমান বস্তুবোৰ ইজনে-সিজনৰ লগত সমান (ইউক্লিডৰ প্ৰথম স্বতঃসিদ্ধ)। AB = PQ আৰু PQ = XY ⟹ AB = XY।"
      },
      {
       "t": "ans",
-      "x": "সত্য। AB = XY।"
+      "x": "উত্তৰ: সত্য।"
      }
     ]
    }
   ],
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 120\" width=\"320\" height=\"120\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"100\" x2=\"120\" y2=\"70\" stroke=\"#111\"/><circle cx=\"20\" cy=\"100\" r=\"2.5\"/><text x=\"16\" y=\"116\" font-size=\"13\">A</text><circle cx=\"120\" cy=\"70\" r=\"2.5\"/><text x=\"116\" y=\"62\" font-size=\"13\">B</text><line x1=\"140\" y1=\"105\" x2=\"240\" y2=\"75\" stroke=\"#111\"/><circle cx=\"140\" cy=\"105\" r=\"2.5\"/><text x=\"136\" y=\"121\" font-size=\"13\">P</text><circle cx=\"240\" cy=\"75\" r=\"2.5\"/><text x=\"236\" y=\"67\" font-size=\"13\">Q</text><line x1=\"190\" y1=\"40\" x2=\"290\" y2=\"10\" stroke=\"#111\" transform=\"translate(0,20)\"/><circle cx=\"190\" cy=\"60\" r=\"2.5\"/><text x=\"186\" y=\"76\" font-size=\"13\">X</text><circle cx=\"290\" cy=\"30\" r=\"2.5\"/><text x=\"286\" y=\"22\" font-size=\"13\">Y</text></svg>",
-  "figPub": true
+  "figPub": true,
+  "tail": [
+   {
+    "t": "fig",
+    "cap": "P বিন্দুৰ মাজেৰে যোৱা কেইডালমান ৰেখা",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 140\" width=\"300\" height=\"140\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"50\" y1=\"70\" x2=\"250\" y2=\"70\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"63\" y1=\"100\" x2=\"237\" y2=\"40\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"122\" x2=\"200\" y2=\"18\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"130\" x2=\"150\" y2=\"10\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"122\" x2=\"100\" y2=\"18\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"237\" y1=\"100\" x2=\"63\" y2=\"40\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"150\" cy=\"70\" r=\"3.2\"/><text x=\"160\" y=\"62\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">P</text></svg>"
+   },
+   {
+    "t": "fig",
+    "cap": "A আৰু B ৰ মাজেৰে যোৱা অদ্বিতীয় ৰেখা",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\" width=\"300\" height=\"110\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"30\" y1=\"85\" x2=\"270\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"100\" cy=\"67.5\" r=\"3.2\"/><circle cx=\"200\" cy=\"42.5\" r=\"3.2\"/><text x=\"100\" y=\"90\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"200\" y=\"66\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"150\" y=\"104\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">A আৰু B ৰ মাজেৰে মাত্ৰ এডাল ৰেখা</text></svg>"
+   },
+   {
+    "t": "fig",
+    "cap": "AB = PQ আৰু PQ = XY (সমান দৈৰ্ঘ্যৰ চিনেৰে) ⟹ AB = XY",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 105\" width=\"280\" height=\"105\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"60\" y1=\"25\" x2=\"200\" y2=\"25\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"60\" cy=\"25\" r=\"3.2\"/><circle cx=\"200\" cy=\"25\" r=\"3.2\"/><text x=\"52\" y=\"29\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"210\" y=\"29\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><line x1=\"130\" y1=\"19\" x2=\"130\" y2=\"31\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"60\" y1=\"55\" x2=\"200\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"60\" cy=\"55\" r=\"3.2\"/><circle cx=\"200\" cy=\"55\" r=\"3.2\"/><text x=\"52\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"210\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">Q</text><line x1=\"130\" y1=\"49\" x2=\"130\" y2=\"61\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"60\" y1=\"85\" x2=\"200\" y2=\"85\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"60\" cy=\"85\" r=\"3.2\"/><circle cx=\"200\" cy=\"85\" r=\"3.2\"/><text x=\"52\" y=\"89\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">X</text><text x=\"210\" y=\"89\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">Y</text><line x1=\"130\" y1=\"79\" x2=\"130\" y2=\"91\" stroke=\"#111\" stroke-width=\"1.4\"/></svg>"
+   }
+  ]
  },
  "mt9c5-a2": {
   "ex": "অনুশীলনী 5.1",
@@ -70,11 +103,20 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "যিবোৰ ৰেখা একে সমতলত থাকে আৰু যিমানেই বঢ়োৱা নহওক কেতিয়াও লগ নালাগে, সেইবোৰ সমান্তৰাল ৰেখা।"
+      "x": "**সংজ্ঞা:** এটাই সমতলত থকা দুডাল ৰেখা যিবোৰ যিমানেই বঢ়াই দিয়া নহওক কেতিয়াও পৰস্পৰক ছেদ নকৰে, সিহঁতক সমান্তৰাল ৰেখা বোলে।"
      },
      {
       "t": "p",
-      "x": "আগতে জানিব লগা পদ: বিন্দু, ৰেখা, সমতল। এইকেইটা সংজ্ঞাহীন পদ, চিত্ৰৰে বুজা যায়।"
+      "x": "**আন পদ যাৰ সংজ্ঞা লাগে:** ৰেখা, সমতল (এইবোৰ অসংজ্ঞাবদ্ধ পদ — বিন্দু, ৰেখা, সমতল বুজি লোৱা হয়)।"
+     },
+     {
+      "t": "fig",
+      "cap": "সমান্তৰাল ৰেখা",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\" width=\"300\" height=\"110\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"30\" y1=\"35\" x2=\"270\" y2=\"35\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"75\" x2=\"270\" y2=\"75\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"280\" y=\"39\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">l</text><text x=\"280\" y=\"79\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">m</text><text x=\"150\" y=\"103\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">l ∥ m (কেতিয়াও নিমিলে)</text></svg>"
+     },
+     {
+      "t": "ans",
+      "x": "উত্তৰ: এটাই সমতলৰ দুডাল ৰেখা যিবোৰে কেতিয়াও ছেদ নকৰে।"
      }
     ]
    },
@@ -83,11 +125,20 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "দুডাল ৰেখাই ছেদ কৰি সমকোণ (90°) উৎপন্ন কৰিলে সিহঁতক লম্ব ৰেখা বোলে।"
+      "x": "**সংজ্ঞা:** দুডাল ৰেখাই পৰস্পৰক ছেদ কৰোঁতে যদি এটা কোণ 90° হয় (সমকোণ), তেন্তে ৰেখা দুডালক লম্ব ৰেখা বোলে।"
      },
      {
       "t": "p",
-      "x": "আগতে জানিব লগা পদ: ৰেখা, কোণ, সমকোণ। দুডাল ৰশ্মিৰে উৎপন্ন আকৃতিয়েই কোণ; সৰল কোণৰ আধা সমকোণ।"
+      "x": "**আন পদ যাৰ সংজ্ঞা লাগে:** ৰেখা, কোণ, সমকোণ (সমকোণ = 90° ৰ কোণ — ই এটা সংজ্ঞাবদ্ধ পদ)।"
+     },
+     {
+      "t": "fig",
+      "cap": "লম্ব ৰেখা",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\" width=\"300\" height=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"40\" y1=\"80\" x2=\"260\" y2=\"80\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"120\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"150\" y=\"70\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><text x=\"175\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">90°</text></svg>"
+     },
+     {
+      "t": "ans",
+      "x": "উত্তৰ: যিকোনো দুডাল ৰেখা যিয়ে পৰস্পৰক সমকোণত ছেদ কৰে।"
      }
     ]
    },
@@ -96,11 +147,20 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "ৰেখাৰ দুটা প্ৰান্ত বিন্দুৰে সীমিত অংশক ৰেখাখণ্ড বোলে।"
+      "x": "**সংজ্ঞা:** এডাল ৰেখাৰ দুটা বিন্দুৰ মাজৰ অংশক (দুটা প্ৰান্তবিন্দুসহ) ৰেখাখণ্ড বোলে।"
      },
      {
       "t": "p",
-      "x": "আগতে জানিব লগা পদ: বিন্দু, ৰেখা (সংজ্ঞাহীন পদ)।"
+      "x": "**আন পদ যাৰ সংজ্ঞা লাগে:** বিন্দু, ৰেখা (অসংজ্ঞাবদ্ধ পদ)।"
+     },
+     {
+      "t": "fig",
+      "cap": "ৰেখাখণ্ড AB",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 90\" width=\"300\" height=\"90\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"70\" y1=\"55\" x2=\"230\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"90\" cy=\"55\" r=\"3.2\"/><text x=\"90\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><circle cx=\"210\" cy=\"55\" r=\"3.2\"/><text x=\"210\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text></svg>"
+     },
+     {
+      "t": "ans",
+      "x": "উত্তৰ: এডাল ৰেখাৰ দুটা নিৰ্দিষ্ট বিন্দুৰ মাজৰ অংশ।"
      }
     ]
    },
@@ -109,11 +169,20 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "বৃত্তৰ কেন্দ্ৰৰ পৰা পৰিধিৰ যিকোনো বিন্দুলৈ টনা ৰেখাখণ্ডক ব্যাসাৰ্ধ বোলে।"
+      "x": "**সংজ্ঞা:** বৃত্তৰ কেন্দ্ৰ আৰু বৃত্তৰ যিকোনো এটা বিন্দু সংযোগী ৰেখাখণ্ডক বৃত্তটোৰ ব্যাসাৰ্ধ বোলে।"
      },
      {
       "t": "p",
-      "x": "আগতে জানিব লগা পদ: কেন্দ্ৰ (স্থিৰ বিন্দু), বৃত্ত (কেন্দ্ৰৰ পৰা সমদূৰত্বত থকা বিন্দুবোৰৰ সমষ্টি)।"
+      "x": "**আন পদ যাৰ সংজ্ঞা লাগে:** বৃত্ত, কেন্দ্ৰ, বিন্দু।"
+     },
+     {
+      "t": "fig",
+      "cap": "বৃত্তৰ ব্যাসাৰ্ধ OP",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><circle cx=\"150\" cy=\"75\" r=\"55\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"75\" x2=\"205\" y2=\"75\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"150\" cy=\"75\" r=\"3.2\"/><circle cx=\"205\" cy=\"75\" r=\"3.2\"/><text x=\"144\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">O</text><text x=\"215\" y=\"79\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"178\" y=\"92\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">ব্যাসাৰ্ধ OP</text></svg>"
+     },
+     {
+      "t": "ans",
+      "x": "উত্তৰ: কেন্দ্ৰৰ পৰা বৃত্তৰ কোনো বিন্দুলৈ টনা ৰেখাখণ্ড।"
      }
     ]
    },
@@ -122,11 +191,20 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "যি চতুৰ্ভুজৰ চাৰিওটা বাহু সমান আৰু প্ৰতিটো কোণ 90°, তাক বৰ্গ বোলে।"
+      "x": "**সংজ্ঞা:** চাৰিটা বাহুয়েই সমান আৰু চাৰিটা কোণেই সমকোণ (90°) থকা চতুৰ্ভুজক বৰ্গ বোলে।"
      },
      {
       "t": "p",
-      "x": "আগতে জানিব লগা পদ: চতুৰ্ভুজ (চাৰিটা ৰেখাখণ্ডৰে আবদ্ধ আকৃতি), বাহু, কোণ।"
+      "x": "**আন পদ যাৰ সংজ্ঞা লাগে:** চতুৰ্ভুজ, বাহু, কোণ, সমকোণ।"
+     },
+     {
+      "t": "fig",
+      "cap": "বৰ্গ (সমান বাহুৰ চিন আৰু সমকোণৰ চিনসহ)",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><rect x=\"100\" y=\"25\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"150\" y1=\"20\" x2=\"150\" y2=\"30\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"120\" x2=\"150\" y2=\"130\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"95\" y1=\"75\" x2=\"105\" y2=\"75\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"195\" y1=\"75\" x2=\"205\" y2=\"75\" stroke=\"#111\" stroke-width=\"1.4\"/><rect x=\"100\" y=\"115\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><rect x=\"190\" y=\"115\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><rect x=\"190\" y=\"25\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/><rect x=\"100\" y=\"25\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#111\"/></svg>"
+     },
+     {
+      "t": "ans",
+      "x": "উত্তৰ: চাৰিটা সমান বাহু আৰু চাৰিটা সমকোণ থকা চতুৰ্ভুজ।"
      }
     ]
    }
@@ -142,7 +220,7 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "স্বীকাৰ্য (i): A আৰু B ৰ মাজত এটা বিন্দু C আছে।"
+      "x": "**স্বীকাৰ্য (i):** দুটা ভিন্ন বিন্দু A আৰু B ৰ মাজত তৃতীয় বিন্দু C পোৱা যায়। ইয়াত **\"মাজত (between)\"** শব্দটোৰ সংজ্ঞা দিয়া হোৱা নাই।"
      }
     ]
    },
@@ -151,7 +229,7 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "স্বীকাৰ্য (ii): একে ৰেখাত নথকা অতি কমেও তিনিটা বিন্দু আছে।"
+      "x": "**স্বীকাৰ্য (ii):** একে ৰেখাত নথকা অতি কমেও তিনিটা বিন্দু আছে। ইয়াত **\"ৰেখা\"** অসংজ্ঞাবদ্ধ পদ আৰু \"একে ৰেখাত\" (সমৰেখীয়) ব্যৱহাৰ কৰা হৈছে।"
      }
     ]
    },
@@ -160,15 +238,19 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "**সংজ্ঞাহীন পদ:** হয়, 'বিন্দু' আৰু 'ৰেখা' সংজ্ঞাহীন।"
+      "x": "দুয়োটা স্বীকাৰ্য **সংগত (consistent)** — সিহঁতে ইজনে সিজনৰ বিৰোধিতা নকৰে (সংখ্যাৰেখাত বা সমতলত দুয়োটা সত্য)।"
      },
      {
       "t": "p",
-      "x": "**সংগত নে:** হয়। দুয়োটা বেলেগ পৰিস্থিতিৰ কথা কয় আৰু ইটোৱে সিটোৰ বিৰোধিতা নকৰে।"
+      "x": "ইউক্লিডৰ স্বীকাৰ্যৰ পৰা এই দুটা **পোনপটীয়াকৈ নোলায়**; কিন্তু \"দুটা ভিন্ন বিন্দুৰ মাজেৰে এডাল আৰু মাত্ৰ এডাল ৰেখা যায়\" এই স্বতঃসিদ্ধৰ সহায়ত ইহঁতক বুজিব পৰা যায়।"
      },
      {
-      "t": "p",
-      "x": "**ইউক্লিডৰ স্বীকাৰ্য:** এই দুটা ইউক্লিডৰ স্বীকাৰ্যৰ পৰা পোৱা নাযায়। কিন্তু \"দুটা পৃথক বিন্দুৰ মাজেৰে এডাল অনন্য ৰেখা যায়\" স্বতঃসিদ্ধটোৰ লগত সংগতি আছে।"
+      "t": "ans",
+      "x": "উত্তৰ: \"মাজত\" আৰু \"ৰেখা\" সংজ্ঞাহীন পদ; স্বীকাৰ্য দুটা সংগত; ইউক্লিডৰ স্বীকাৰ্যৰ পৰা পোনে পোনে নোলায়।"
+     },
+     {
+      "t": "note",
+      "x": "(এই প্ৰশ্নৰ উত্তৰ শিক্ষকৰ সৈতে আলোচনা কৰি লোৱা ভাল।)"
      }
     ]
    }
@@ -180,45 +262,29 @@ Object.assign(window.SOLN_DATA, {
   "q": "যদি এটা বিন্দু C, দুটা বিন্দু A আৰু B ৰ মাজত থাকে যাতে AC = BC, তেন্তে প্ৰমাণ কৰা যে, AC = ½AB। চিত্ৰসহ ব্যাখ্যা কৰা।",
   "blocks": [
    {
+    "t": "p",
+    "x": "**দিয়া আছে:** C বিন্দুটো A আৰু B ৰ মাজত আৰু AC = BC।\n**প্ৰমাণ কৰিব লাগে:** AC = ½AB"
+   },
+   {
     "t": "fig",
-    "pub": true,
-    "svg": "<svg style=\"max-width:100%;height:auto;background:#fff\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 75\" width=\"300\" height=\"75\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"30\" y1=\"40\" x2=\"270\" y2=\"40\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"30\" cy=\"40\" r=\"2\"/><text x=\"26\" y=\"60\" font-size=\"13\" font-style=\"italic\">A</text><circle cx=\"150\" cy=\"40\" r=\"2\"/><text x=\"146\" y=\"60\" font-size=\"13\" font-style=\"italic\">C</text><circle cx=\"270\" cy=\"40\" r=\"2\"/><text x=\"266\" y=\"60\" font-size=\"13\" font-style=\"italic\">B</text></svg>"
-   },
-   {
-    "t": "lbl",
-    "x": "দিয়া আছে:"
+    "cap": "AC = BC (সমান চিন)",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\" width=\"320\" height=\"90\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"40\" y1=\"55\" x2=\"280\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"60\" cy=\"55\" r=\"3.2\"/><text x=\"60\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><circle cx=\"160\" cy=\"55\" r=\"3.2\"/><text x=\"160\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">C</text><circle cx=\"260\" cy=\"55\" r=\"3.2\"/><text x=\"260\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><line x1=\"110\" y1=\"37\" x2=\"110\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"210\" y1=\"37\" x2=\"210\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/></svg>"
    },
    {
     "t": "p",
-    "x": "C বিন্দু A আৰু B ৰ মাজত, AC = BC"
-   },
-   {
-    "t": "lbl",
-    "x": "প্ৰমাণ কৰিব লাগে:"
+    "x": "**প্ৰমাণ:** চিত্ৰত AC + CB = AB (C, A আৰু B ৰ মাজত আৰু একে ৰেখাখণ্ডত — স্বতঃসিদ্ধ 4: যিবোৰ বস্তু ইজনে-সিজনৰ লগত সম্পূৰ্ণকৈ মিলি যায়, সিহঁত সমান)।"
    },
    {
     "t": "p",
-    "x": "AC = ½AB"
-   },
-   {
-    "t": "lbl",
-    "x": "প্ৰমাণ:"
+    "x": "AC = BC গতিকে AC + AC = AB ⟹ 2AC = AB"
    },
    {
     "t": "p",
-    "x": "AC = BC"
-   },
-   {
-    "t": "p",
-    "x": "AC + AC = BC + AC (সমানত সমান যোগ কৰিলে যোগফল সমান)"
-   },
-   {
-    "t": "p",
-    "x": "2AC = AB (BC + AC ৰেখাখণ্ড AB ৰ সৈতে মিলি যায়)"
+    "x": "দুয়ো ফালে ২ ৰে হৰণ কৰিলে (স্বতঃসিদ্ধ 7: একে বস্তুৰ আধাবোৰ সমান): AC = ½AB"
    },
    {
     "t": "ans",
-    "x": "∴ AC = ½AB (প্ৰমাণিত)"
+    "x": "প্ৰমাণিত: AC = ½AB"
    }
   ]
  },
@@ -228,41 +294,29 @@ Object.assign(window.SOLN_DATA, {
   "q": "4 নং প্ৰশ্নত C বিন্দুক AB ৰেখাখণ্ডৰ মধ্যবিন্দু বোলে। প্ৰমাণ কৰা যে, যিকোনো ৰেখাখণ্ডৰ এটা আৰু মাত্ৰ এটাহে মধ্যবিন্দু থাকে।",
   "blocks": [
    {
+    "t": "p",
+    "x": "**প্ৰমাণ কৰিব লাগে:** এডাল ৰেখাখণ্ডৰ মধ্যবিন্দু অদ্বিতীয়।"
+   },
+   {
+    "t": "p",
+    "x": "ধৰা হ'ল AB ৰ দুটা মধ্যবিন্দু C আৰু D আছে।\nC মধ্যবিন্দু ⟹ AC = ½AB। D মধ্যবিন্দু ⟹ AD = ½AB।"
+   },
+   {
+    "t": "p",
+    "x": "গতিকে AC = AD (একে বস্তুৰ আধাবোৰ সমান — স্বতঃসিদ্ধ 7)।"
+   },
+   {
+    "t": "p",
+    "x": "কিন্তু C আৰু D দুয়ো AB ত A ৰ পৰা একে দূৰত্বত আৰু একে ফালে, গতিকে C আৰু D একে বিন্দু। এয়া অসম্ভৱ (C ≠ D ধৰিছিলোঁ), গতিকে ৰেখাখণ্ডৰ মধ্যবিন্দু এটা আৰু মাত্ৰ এটাহে।"
+   },
+   {
     "t": "fig",
-    "pub": true,
-    "svg": "<svg style=\"max-width:100%;height:auto;background:#fff\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 75\" width=\"300\" height=\"75\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"30\" y1=\"40\" x2=\"270\" y2=\"40\" stroke=\"#111\" stroke-width=\"1.3\"/><circle cx=\"30\" cy=\"40\" r=\"2\"/><text x=\"26\" y=\"60\" font-size=\"13\" font-style=\"italic\">A</text><circle cx=\"150\" cy=\"40\" r=\"2\"/><text x=\"144\" y=\"60\" font-size=\"13\" font-style=\"italic\">C</text><circle cx=\"185\" cy=\"40\" r=\"2\"/><text x=\"183\" y=\"32\" font-size=\"13\" font-style=\"italic\">D</text><circle cx=\"270\" cy=\"40\" r=\"2\"/><text x=\"266\" y=\"60\" font-size=\"13\" font-style=\"italic\">B</text></svg>"
-   },
-   {
-    "t": "lbl",
-    "x": "ধৰা হ'ল:"
-   },
-   {
-    "t": "p",
-    "x": "AB ৰেখাখণ্ডৰ দুটা মধ্যবিন্দু C আৰু D আছে।"
-   },
-   {
-    "t": "lbl",
-    "x": "প্ৰমাণ:"
-   },
-   {
-    "t": "p",
-    "x": "C মধ্যবিন্দু, গতিকে AC = ½AB"
-   },
-   {
-    "t": "p",
-    "x": "D মধ্যবিন্দু, গতিকে AD = ½AB"
-   },
-   {
-    "t": "p",
-    "x": "∴ AC = AD (একেটা বস্তুৰ আধাবোৰ সমান)"
-   },
-   {
-    "t": "p",
-    "x": "কিন্তু AC আৰু AD একেডাল ৰেখাত A ৰ পৰা একে দিশত আছে, গতিকে অংশ আৰু সম্পূৰ্ণ সমান হ'ব নোৱাৰে যদিহে C আৰু D একে বিন্দু নহয়।"
+    "cap": "AC = CB = ½AB; D ও একেটা বিন্দু C",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\" width=\"320\" height=\"90\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"55\" x2=\"300\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"55\" r=\"3.2\"/><text x=\"40\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><circle cx=\"160\" cy=\"55\" r=\"3.2\"/><text x=\"160\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">C = D</text><circle cx=\"280\" cy=\"55\" r=\"3.2\"/><text x=\"280\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><line x1=\"100\" y1=\"37\" x2=\"100\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"220\" y1=\"37\" x2=\"220\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/></svg>"
    },
    {
     "t": "ans",
-    "x": "∴ যিকোনো ৰেখাখণ্ডৰ এটা আৰু মাত্ৰ এটাহে মধ্যবিন্দু থাকে (প্ৰমাণিত)"
+    "x": "প্ৰমাণিত: এডাল ৰেখাখণ্ডৰ মধ্যবিন্দু অদ্বিতীয়।"
    }
   ]
  },
@@ -272,49 +326,29 @@ Object.assign(window.SOLN_DATA, {
   "q": "চিত্ৰ 5.10 ত, যদি AC = BD, তেন্তে প্ৰমাণ কৰা যে AB = CD",
   "blocks": [
    {
+    "t": "p",
+    "x": "**দিয়া আছে:** A, B, C, D এডাল ৰেখাত ক্ৰমে আছে আৰু AC = BD।\n**প্ৰমাণ কৰিব লাগে:** AB = CD"
+   },
+   {
     "t": "fig",
-    "pub": true,
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 60\" width=\"300\" height=\"60\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"30\" x2=\"280\" y2=\"30\" stroke=\"#111\"/><circle cx=\"20\" cy=\"30\" r=\"2.5\"/><text x=\"16\" y=\"48\" font-size=\"13\">A</text><circle cx=\"100\" cy=\"30\" r=\"2.5\"/><text x=\"96\" y=\"48\" font-size=\"13\">B</text><circle cx=\"170\" cy=\"30\" r=\"2.5\"/><text x=\"166\" y=\"48\" font-size=\"13\">C</text><circle cx=\"270\" cy=\"30\" r=\"2.5\"/><text x=\"266\" y=\"48\" font-size=\"13\">D</text></svg>"
-   },
-   {
-    "t": "lbl",
-    "x": "দিয়া আছে:"
+    "cap": "AC আৰু BD সমান (দুটা চিন)",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\" width=\"320\" height=\"90\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"55\" x2=\"300\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"55\" r=\"3.2\"/><text x=\"40\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><circle cx=\"120\" cy=\"55\" r=\"3.2\"/><text x=\"120\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><circle cx=\"200\" cy=\"55\" r=\"3.2\"/><text x=\"200\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">C</text><circle cx=\"280\" cy=\"55\" r=\"3.2\"/><text x=\"280\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">D</text><line x1=\"117.5\" y1=\"37\" x2=\"117.5\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"122.5\" y1=\"37\" x2=\"122.5\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"197.5\" y1=\"37\" x2=\"197.5\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"202.5\" y1=\"37\" x2=\"202.5\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.4\"/></svg>"
    },
    {
     "t": "p",
-    "x": "AC = BD"
-   },
-   {
-    "t": "lbl",
-    "x": "প্ৰমাণ কৰিব লাগে:"
+    "x": "**প্ৰমাণ:** AC = AB + BC আৰু BD = BC + CD।"
    },
    {
     "t": "p",
-    "x": "AB = CD"
-   },
-   {
-    "t": "lbl",
-    "x": "প্ৰমাণ:"
+    "x": "AC = BD দিয়া আছে, গতিকে AB + BC = BC + CD"
    },
    {
     "t": "p",
-    "x": "AC = AB + BC"
-   },
-   {
-    "t": "p",
-    "x": "BD = BC + CD"
-   },
-   {
-    "t": "p",
-    "x": "AC = BD, গতিকে AB + BC = BC + CD"
-   },
-   {
-    "t": "p",
-    "x": "দুয়োফালৰ পৰা BC বিয়োগ কৰিলে (স্বতঃসিদ্ধ 3)"
+    "x": "দুয়ো ফালৰ পৰা সমান BC বিয়োগ কৰিলে (স্বতঃসিদ্ধ 3: সমান বস্তুৰ পৰা সমান বস্তু বিয়োগ কৰিলে ভাগশেষ সমান): AB = CD"
    },
    {
     "t": "ans",
-    "x": "AB = CD (প্ৰমাণিত)"
+    "x": "প্ৰমাণিত: AB = CD"
    }
   ]
  },
@@ -325,15 +359,19 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "স্বতঃসিদ্ধ 5: সম্পূৰ্ণ বস্তু এটা তাৰ অংশতকৈ ডাঙৰ।"
+    "x": "ইউক্লিডৰ **স্বতঃসিদ্ধ (axioms)** এনে সাধাৰণ ধাৰণা যিবোৰ গণিতৰ সকলো শাখাতে আৰু দৈনন্দিন জীৱনতো সত্য — কেৱল জ্যামিতিত নহয়।"
    },
    {
     "t": "p",
-    "x": "এই কথাটো কেৱল জ্যামিতিতে নহয়, গণিতৰ সকলো শাখা আৰু দৈনন্দিন জীৱনতো যিকোনো ৰাশিৰ বাবে সত্য। যেনে, এটা গোটা পিঠা তাৰ এটুকুৰাতকৈ ডাঙৰ।"
+    "x": "স্বতঃসিদ্ধ 5: \"গোটেই বস্তুটো তাৰ অংশতকৈ ডাঙৰ\" — এই কথা যিকোনো বস্তুৰ (ৰেখা, কাঠ, সংখ্যা) ক্ষেত্ৰত সঁচা; সেয়ে ইয়াক **চিৰসত্য (universal truth)** বুলি গণ্য কৰা হয়।"
+   },
+   {
+    "t": "p",
+    "x": "কিন্তু স্বীকাৰ্য (postulates) কেৱল জ্যামিতিৰ বাবেহে নিৰ্দিষ্ট ধাৰণা (যেনে সৰলৰেখা, বৃত্ত) — গতিকে সিবোৰ সকলো গণিতৰ বাবে চিৰসত্য বুলি ধৰা নহয়।"
    },
    {
     "t": "ans",
-    "x": "সেইবাবে ইয়াক 'চিৰসত্য' বুলি ধৰা হয়।"
+    "x": "উত্তৰ: কাৰণ ই গণিতৰ সকলো শাখাতে আৰু সকলো বস্তুৰ বাবে সত্য, কেৱল জ্যামিতিৰ বাবে নিৰ্দিষ্ট নহয়।"
    }
   ]
  },
@@ -344,11 +382,11 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "ইউক্লিডে 'এলিমেণ্টচ' গ্ৰন্থখন 13 টা খণ্ডত ভাগ কৰিছিল।"
+    "x": "ইউক্লিডৰ বিখ্যাত গ্ৰন্থ \"এলিমেণ্টচ\" **13 টা অধ্যায় (খণ্ড)** ত বিভক্ত।"
    },
    {
     "t": "ans",
-    "x": "(D) 13 টা"
+    "x": "উত্তৰ: (D) 13 টা"
    }
   ]
  },
@@ -359,11 +397,19 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "ঘৰুৱা ৰীতি-নীতিত বৰ্গ আৰু বৃত্তাকাৰ ভেটি, আৰু ৰাজহুৱা পূজাত আয়ত, ত্ৰিভুজ আৰু ট্ৰেপিজিয়ামৰ সংযোজনেৰে ভেটি সজা হৈছিল। পিৰামিড ভেটি হিচাপে ব্যৱহাৰ হোৱা নাছিল।"
+    "x": "প্ৰাচীন ভাৰতত বেদীৰ আকাৰবোৰত বৰ্গ, বৃত্ত, ত্ৰিভুজ, আয়ত আৰু ট্ৰেপিজিয়ামৰ আকাৰ ব্যৱহাৰ কৰা হৈছিল।"
+   },
+   {
+    "t": "p",
+    "x": "(i) বৰ্গ আৰু বৃত্ত — শুদ্ধ\n(ii) ত্ৰিভুজ আৰু আয়ত — শুদ্ধ\n(iii) ট্ৰেপিজিয়াম — শুদ্ধ\n(iv) পিৰামিড — ইয়াক ভেটিৰ আকাৰ হিচাপে লোৱা নহয় (পিৰামিড ত্ৰিমাত্ৰিক আকৃতি, সমতলীয় নহয়) — ভুল"
    },
    {
     "t": "ans",
-    "x": "(C) (i), (ii), (iii)"
+    "x": "উত্তৰ: (C) (i), (ii), (iii)"
+   },
+   {
+    "t": "note",
+    "x": "(এই প্ৰশ্নৰ উত্তৰ পাঠ্যপুথিৰ উত্তৰমালাৰ লগত মিলাই লোৱা।)"
    }
   ]
  },
@@ -374,23 +420,11 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "P) সমতলৰ দাঁতি → 3) ৰেখা"
-   },
-   {
-    "t": "p",
-    "x": "Q) ৰেখাখণ্ডৰ প্ৰান্ত → 1) বিন্দু"
-   },
-   {
-    "t": "p",
-    "x": "R) বিন্দুৰ → 4) কোনো অংশ নাই"
-   },
-   {
-    "t": "p",
-    "x": "S) গোটা বস্তুৰ সীমাৰেখা → 2) সমতল (পৃষ্ঠ)"
+    "x": "P) সমতলৰ দাঁতিবোৰ হ'ল ৰেখা ⟹ 3)\nQ) ৰেখাখণ্ডৰ প্ৰান্ত দুটা হ'ল বিন্দু ⟹ 1)\nR) এটা বিন্দুৰ কোনো অংশ নাই ⟹ 4)\nS) গোটাবস্তুৰ সীমাৰেখা হ'ল সমতল (পৃষ্ঠ) ⟹ 2)"
    },
    {
     "t": "ans",
-    "x": "(B) P→3, Q→1, R→4, S→2"
+    "x": "উত্তৰ: (B) P → 3, Q → 1, R → 4, S → 2"
    }
   ]
  },
@@ -401,15 +435,15 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "P সত্য (স্বতঃসিদ্ধ 1)।"
+    "x": "**P)** একেটা বস্তুৰ লগত সমান বস্তুবোৰ ইজনে সিজনৰ লগত সমান — ইউক্লিডৰ প্ৰথম স্বতঃসিদ্ধ, সত্য।"
    },
    {
     "t": "p",
-    "x": "Q অসত্য, কাৰণ সমানত সমান যোগ কৰিলে যোগফল সমান হয় (স্বতঃসিদ্ধ 2)।"
+    "x": "**Q)** সমান পৰিমানৰ লগত সমান পৰিমান যোগ কৰিলে যোগফলবোৰ **সমান** হয় (স্বতঃসিদ্ধ 2), \"অসমান\" নহয় — অসত্য।"
    },
    {
     "t": "ans",
-    "x": "A) P সত্য, Q অসত্য"
+    "x": "উত্তৰ: (A) P সত্য, Q অসত্য"
    }
   ]
  },
@@ -420,15 +454,15 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "উক্তিটো সত্য: গোটা বস্তুৰ সীমা হ'ল পৃষ্ঠ।"
+    "x": "**উক্তি (A):** গোটাবস্তুৰ কাষবোৰ (boundaries) হ'ল পৃষ্ঠ — সত্য।\n**যুক্তি (R):** পৃষ্ঠৰ কাষবোৰ হ'ল ৰেখা বা বক্ৰ — সত্য।"
    },
    {
     "t": "p",
-    "x": "যুক্তিটোও সত্য: পৃষ্ঠৰ সীমা হ'ল ৰেখা বা বক্ৰ। কিন্তু ই উক্তিটোৰ ব্যাখ্যা নকৰে।"
+    "x": "(R) এ (A) ৰ বিষয়ে কোনো ব্যাখ্যা নিদিয়ে; (R) পৃষ্ঠৰ কাষৰ বিষয়ে, (A) বস্তুৰ কাষ পৃষ্ঠ বুলি কয়। গতিকে (R) এ (A) ৰ শুদ্ধ ব্যাখ্যা নহয়।"
    },
    {
     "t": "ans",
-    "x": "(B)"
+    "x": "উত্তৰ: (B) উক্তিটো সত্য, যুক্তিটোও সত্য কিন্তু যুক্তিটো উক্তিৰ প্ৰকৃত ব্যাখ্যা নহয়।"
    }
   ]
  },
@@ -439,15 +473,20 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "AC = AB + BC"
+    "x": "B বিন্দুটো A আৰু C ৰ মাজত, গতিকে AB + BC = AC।"
    },
    {
     "t": "p",
     "x": "AB = AC – BC = 9.5 – 4.7 = 4.8 ছেমি"
    },
    {
+    "t": "fig",
+    "cap": "AC = AB + BC",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\" width=\"320\" height=\"90\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"55\" x2=\"300\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"55\" r=\"3.2\"/><text x=\"40\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><circle cx=\"170\" cy=\"55\" r=\"3.2\"/><text x=\"170\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><circle cx=\"280\" cy=\"55\" r=\"3.2\"/><text x=\"280\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"105\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">AB = ?</text><text x=\"225\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">BC = 4.7</text><text x=\"160\" y=\"85\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">AC = 9.5</text></svg>"
+   },
+   {
     "t": "ans",
-    "x": "(D) 4.8 ছেমি"
+    "x": "উত্তৰ: (D) 4.8 ছেমি"
    }
   ]
  },
@@ -458,27 +497,15 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "P = 13 (অধ্যায়ৰ সংখ্যা)"
+    "x": "P) ইউক্লিডৰ \"এলিমেণ্টচ\" ৰ অধ্যায়ৰ সংখ্যা = 13\nQ) প্ৰথম পুথিৰ সংজ্ঞাৰ সংখ্যা = 23\nR) গোটাবস্তুৰ মাত্ৰাৰ সংখ্যা = 3\nS) শ্ৰীযন্ত্ৰৰ ছেদী সমদ্বিবাহু ত্ৰিভুজৰ সংখ্যা = 9"
    },
    {
     "t": "p",
-    "x": "Q = 23 (প্ৰথম পুথিৰ সংজ্ঞা)"
-   },
-   {
-    "t": "p",
-    "x": "R = 3 (গোটা বস্তুৰ মাত্ৰা)"
-   },
-   {
-    "t": "p",
-    "x": "S = 9 (শ্ৰীযন্ত্ৰৰ সমদ্বিবাহু ত্ৰিভুজ)"
-   },
-   {
-    "t": "p",
-    "x": "ঊৰ্ধ্বক্ৰম: 3 < 9 < 13 < 23"
+    "x": "ঊৰ্ধ্বক্ৰমত: 3 (R) < 9 (S) < 13 (P) < 23 (Q)"
    },
    {
     "t": "ans",
-    "x": "B) R, S, P, Q"
+    "x": "উত্তৰ: (B) R, S, P, Q"
    }
   ]
  },
@@ -492,11 +519,16 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "তিনিওটা বিন্দু থকা ৰেখাডালক লৈ অসীম সংখ্যক সমতল ঘূৰাই ল'ব পাৰি।"
+      "x": "তিনিটা বিন্দু একেডাল ৰেখাত থাকিলে সেই ৰেখাডালেৰে **অসংখ্য সমতল** পাৰ হৈ যায় (কিতাপৰ পৃষ্ঠাবোৰ যেনেকৈ মেৰুদণ্ডৰ চাৰিওফালে ঘূৰে)।"
+     },
+     {
+      "t": "fig",
+      "cap": "একেডাল ৰেখাৰ ওপৰৰ তিনিটা বিন্দুৰ মাজেৰে অসংখ্য সমতল",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"60\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#111\" stroke-width=\"1.4\"/><polygon points=\"60,100 240,100 280,40 100,40\" fill=\"none\" stroke=\"#111\"/><polygon points=\"60,100 240,100 250,30 70,30\" fill=\"none\" stroke=\"#111\"/><polygon points=\"60,100 240,100 210,45 30,45\" fill=\"none\" stroke=\"#111\"/><circle cx=\"90\" cy=\"100\" r=\"3.2\"/><circle cx=\"150\" cy=\"100\" r=\"3.2\"/><circle cx=\"210\" cy=\"100\" r=\"3.2\"/><text x=\"90\" y=\"116\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"150\" y=\"116\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"210\" y=\"116\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"150\" y=\"143\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">একেডাল ৰেখাত A, B, C — অসংখ্য সমতল</text></svg>"
      },
      {
       "t": "ans",
-      "x": "অসীম সংখ্যক সমতল।"
+      "x": "উত্তৰ: অসংখ্য (অসীম) সংখ্যক সমতল।"
      }
     ]
    },
@@ -505,11 +537,16 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "একে ৰেখাত নথকা তিনিটা বিন্দুৱে এখন সমতল নিৰ্ধাৰণ কৰে।"
+      "x": "তিনিটা বিন্দু একেডাল ৰেখাত নাথাকিলে সিহঁতৰ মাজেৰে **এখন আৰু মাত্ৰ এখন সমতল** পাৰ হয় (তিনিটা ঠেঙৰ টিপাই)।"
+     },
+     {
+      "t": "fig",
+      "cap": "একেৰেখীয় নোহোৱা তিনিটা বিন্দুৰে নিৰ্ণীত অদ্বিতীয় সমতল",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><polygon points=\"40,120 230,120 270,45 80,45\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"100\" cy=\"100\" r=\"3.2\"/><circle cx=\"200\" cy=\"95\" r=\"3.2\"/><circle cx=\"150\" cy=\"65\" r=\"3.2\"/><text x=\"92\" y=\"108\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"208\" y=\"103\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"150\" y=\"57\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">C</text><line x1=\"100\" y1=\"100\" x2=\"200\" y2=\"95\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><line x1=\"100\" y1=\"100\" x2=\"150\" y2=\"65\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><line x1=\"200\" y1=\"95\" x2=\"150\" y2=\"65\" stroke=\"#111\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><text x=\"150\" y=\"143\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">এডাল একেৰেখীয় নোহোৱা A, B, C — এখন মাত্ৰ সমতল</text></svg>"
      },
      {
       "t": "ans",
-      "x": "মাত্ৰ এখন সমতল।"
+      "x": "উত্তৰ: কেৱল এখন সমতল।"
      }
     ]
    }
@@ -525,15 +562,11 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "XZ = 40 কিমি, YZ = 15 কিমি"
-     },
-     {
-      "t": "p",
-      "x": "XY = XZ – YZ = 40 – 15"
+      "x": "X ৰ পৰা Z লৈ মুঠ দূৰত্ব 40 কিমি আৰু Z ৰ পৰা Y লৈ 15 কিমি। Y, X আৰু Z ৰ মাজত, গতিকে XY + YZ = XZ।\nXY = 40 – 15 = 25 কিমি"
      },
      {
       "t": "ans",
-      "x": "XY = 25 কিমি"
+      "x": "উত্তৰ: 25 কিমি"
      }
     ]
    },
@@ -542,11 +575,11 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "XY = 25 কিমি, YZ = 15 কিমি, XY ≠ YZ"
+      "x": "XY = 25 কিমি আৰু YZ = 15 কিমি; 25 ≠ 15, গতিকে Y চহৰ X আৰু Z ৰ পৰা সমান দূৰত্বত নহয়।"
      },
      {
       "t": "ans",
-      "x": "নহয়, Y চহৰ দুয়োখনৰ পৰা সমান দূৰত্বত নাই।"
+      "x": "উত্তৰ: নহয়।"
      }
     ]
    },
@@ -555,11 +588,11 @@ Object.assign(window.SOLN_DATA, {
     "blocks": [
      {
       "t": "p",
-      "x": "XY – YZ = 25 – 15"
+      "x": "XY – YZ = 25 – 15 = 10 কিমি"
      },
      {
       "t": "ans",
-      "x": "10 কিমি"
+      "x": "উত্তৰ: 10 কিমি"
      }
     ]
    },
@@ -567,14 +600,29 @@ Object.assign(window.SOLN_DATA, {
     "h": "(iv) চৰকাৰৰ দ্বাৰা কি মূল্যবোধ দেখুওৱা হৈছে?",
     "blocks": [
      {
+      "t": "p",
+      "x": "চৰকাৰে প্ৰত্যেক অঞ্চলৰ মানুহৰ স্বাস্থ্যসেৱা আৰু কল্যাণৰ প্ৰতি গুৰুত্ব দিছে, সমান সুযোগ আৰু সেৱাৰ সুবিধা সকলোৰে বাবে নিশ্চিত কৰিবলৈ চেষ্টা কৰিছে।"
+     },
+     {
       "t": "ans",
-      "x": "মানুহৰ স্বাস্থ্যৰ প্ৰতি যত্ন, সকলোকে সমানে চিকিৎসা সুবিধা দিয়া আৰু জনকল্যাণৰ মনোভাৱ।"
+      "x": "উত্তৰ: স্বাস্থ্যসেৱাৰ ওচৰত সকলোৰে পাবলগীয়া সুবিধা আৰু সামাজিক কল্যাণৰ মূল্যবোধ।"
+     },
+     {
+      "t": "note",
+      "x": "(মুক্ত প্ৰশ্ন: তোমাৰ নিজৰ ভাষাত উত্তৰ লিখিব পাৰা।)"
      }
     ]
    }
   ],
   "fig": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 60\" width=\"300\" height=\"60\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"30\" x2=\"280\" y2=\"30\" stroke=\"#111\"/><circle cx=\"20\" cy=\"30\" r=\"2.5\"/><text x=\"16\" y=\"48\" font-size=\"13\">X</text><circle cx=\"190\" cy=\"30\" r=\"2.5\"/><text x=\"186\" y=\"48\" font-size=\"13\">Y</text><circle cx=\"270\" cy=\"30\" r=\"2.5\"/><text x=\"266\" y=\"48\" font-size=\"13\">Z</text></svg>",
-  "figPub": true
+  "figPub": true,
+  "tail": [
+   {
+    "t": "fig",
+    "cap": "X, Y, Z একেডাল পথত",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\" width=\"320\" height=\"90\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"20\" y1=\"55\" x2=\"300\" y2=\"55\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"55\" r=\"3.2\"/><text x=\"40\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">X</text><circle cx=\"180\" cy=\"55\" r=\"3.2\"/><text x=\"180\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">Y</text><circle cx=\"280\" cy=\"55\" r=\"3.2\"/><text x=\"280\" y=\"75\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">Z</text><text x=\"110\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">XY = 25 কিমি</text><text x=\"230\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">YZ = 15 কিমি</text><text x=\"160\" y=\"85\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">XZ = 40 কিমি</text></svg>"
+   }
+  ]
  },
  "mt9c5-b1": {
   "ex": "অনুশীলনী 5.2",
@@ -583,11 +631,24 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "যদি এডাল ৰেখা l আৰু তাৰ বাহিৰত এটা বিন্দু P থাকে, তেন্তে P ৰ মাজেৰে l ৰ সমান্তৰাল এডাল আৰু মাত্ৰ এডালহে ৰেখা টানিব পাৰি (প্লেফেয়াৰৰ স্বতঃসিদ্ধ)।"
+    "x": "ইউক্লিডৰ পঞ্চম স্বীকাৰ্য জটিল; সহজ ৰূপ প্লেফেয়াৰৰ স্বতঃসিদ্ধ:"
+   },
+   {
+    "t": "p",
+    "x": "**\"যিকোনো ৰেখা l আৰু ইয়াৰ বাহিৰৰ যিকোনো বিন্দু P ৰ বাবে, P ৰ মাজেৰে l ৰ সমান্তৰাল এডাল আৰু মাত্ৰ এডাল ৰেখা m টানিব পাৰি।\"**"
+   },
+   {
+    "t": "p",
+    "x": "আন ধৰণে: \"দুডাল ভিন্ন পৰস্পৰ ছেদী ৰেখা কেতিয়াও একেডাল ৰেখাৰ সমান্তৰাল হ'ব নোৱাৰে।\""
+   },
+   {
+    "t": "fig",
+    "cap": "প্লেফেয়াৰৰ স্বতঃসিদ্ধ",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\" width=\"300\" height=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"30\" y1=\"95\" x2=\"270\" y2=\"95\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"45\" x2=\"270\" y2=\"45\" stroke=\"#111\" stroke-width=\"1.4\"/><circle cx=\"150\" cy=\"45\" r=\"3.2\"/><text x=\"280\" y=\"99\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">l</text><text x=\"280\" y=\"49\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">m</text><text x=\"150\" y=\"36\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"150\" y=\"122\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">P ৰ মাজেৰে l ৰ সমান্তৰাল এডাল (m) ৰেখা</text></svg>"
    },
    {
     "t": "ans",
-    "x": "অৰ্থাৎ, পৰস্পৰ ছেদ কৰা দুডাল ৰেখা একেডাল ৰেখাৰ সমান্তৰাল হ'ব নোৱাৰে।"
+    "x": "উত্তৰ: l ৰ বাহিৰৰ প্ৰতিটো বিন্দু P ৰ মাজেৰে l ৰ সমান্তৰাল অদ্বিতীয় ৰেখা m আছে।"
    }
   ]
  },
@@ -598,15 +659,24 @@ Object.assign(window.SOLN_DATA, {
   "blocks": [
    {
     "t": "p",
-    "x": "হয়। দুডাল ৰেখাক এডাল ৰেখাই ছেদ কৰোঁতে যদি এফালৰ অন্তঃকোণ দুটাৰ যোগফল 180° হয়, তেন্তে আনফালৰ যোগফলো 180° হয়।"
+    "x": "ইউক্লিডৰ পঞ্চম স্বীকাৰ্য: এডাল ৰেখাই দুডাল ৰেখাক ছেদ কৰি একেফালে অন্তঃকোণ দুটাৰ যোগফল 180° তকৈ কম কৰিলে ৰেখা দুডাল সেইফালে মিলিত হয়।"
    },
    {
     "t": "p",
-    "x": "তেতিয়া স্বীকাৰ্য 5 অনুসৰি ৰেখা দুডাল কোনো ফালেই লগ নালাগে।"
+    "x": "গতিকে অন্তঃকোণ দুটাৰ যোগফল **ঠিক 180°** হ'লে ৰেখা দুডাল কোনোফালেই মিলিত নহয় — অৰ্থাৎ সিহঁত সমান্তৰাল। (দুয়োফালে অন্তঃকোণৰ যোগফল 180° হ'লে ছেদ নকৰে।)"
+   },
+   {
+    "t": "fig",
+    "cap": "তীৰ্যক ৰেখাই l আৰু m ক ছেদ কৰাত ∠1 + ∠2 = 180°, গতিকে l ∥ m",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" style=\"max-width:100%;height:auto\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#111\"><line x1=\"30\" y1=\"40\" x2=\"270\" y2=\"40\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"100\" x2=\"270\" y2=\"100\" stroke=\"#111\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"10\" x2=\"190\" y2=\"130\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"143\" y=\"36\" font-size=\"12\" text-anchor=\"middle\">∠1</text><text x=\"157\" y=\"117\" font-size=\"12\" text-anchor=\"middle\">∠2</text><text x=\"280\" y=\"44\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">l</text><text x=\"280\" y=\"104\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">m</text><text x=\"80\" y=\"144\" font-size=\"12\" text-anchor=\"middle\" font-size=\"11\">∠1 + ∠2 = 180° ⟹ l ∥ m</text></svg>"
+   },
+   {
+    "t": "p",
+    "x": "প্লেফেয়াৰৰ স্বতঃসিদ্ধৰ লগত মিলাই ক'ব পাৰি: সমান্তৰাল ৰেখা **আছে আৰু অদ্বিতীয়**।"
    },
    {
     "t": "ans",
-    "x": "∴ ৰেখা দুডাল সমান্তৰাল। গতিকে পঞ্চম স্বীকাৰ্যই সমান্তৰাল ৰেখাৰ অৱস্থিতি সূচায়।"
+    "x": "উত্তৰ: হয়, পঞ্চম স্বীকাৰ্যই সমান্তৰাল ৰেখাৰ অস্তিত্ব সূচায় (অন্তঃকোণৰ যোগফল 180° হ'লে ৰেখা সমান্তৰাল)।"
    }
   ]
  }
