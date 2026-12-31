@@ -7,6 +7,7 @@ const SUBJECT_SHORT = { 'Mathematics': 'Maths' };
 const SUBJECT_AS = { 'Mathematics': 'গণিত', 'Advanced Maths': 'উচ্চতৰ গণিত', 'Science': 'বিজ্ঞান', 'Social Science': 'সমাজ বিজ্ঞান', 'English': 'ইংৰাজী', 'Assamese': 'অসমীয়া', 'Hindi': 'হিন্দী', 'Arabic': 'আৰবী', 'English Grammar': 'ইংৰাজী ব্যাকৰণ', 'First Flight': 'ইংৰাজী', 'Political Science': 'ৰাষ্ট্ৰবিজ্ঞান', 'History': 'বুৰঞ্জী', 'Geography': 'ভূগোল', 'Indian Geography': 'ভাৰতৰ ভূগোল', 'Logic and Philosophy': 'তৰ্কবিজ্ঞান', 'Sociology': 'সমাজবিজ্ঞান', 'Understanding Society': 'সমাজক বুজা' };
 const CLASS_AS = { 2: 'দ্বিতীয়', 3: 'তৃতীয়', 6: 'ষষ্ঠ', 7: 'সপ্তম', 8: 'অষ্টম', 9: 'নৱম', 10: 'দশম', 11: 'একাদশ' };
 
+const ROMAN = { 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII' };
 const subShort = c => SUBJECT_SHORT[c.subject] || c.subject;
 const isAdre = c => c.class === 19;
 const classLabel = c => isAdre(c) ? (c.exam === 'SSC CHSL' ? c.exam : 'ADRE') : 'Class ' + c.class;
@@ -109,9 +110,10 @@ function asCourseMeta(c, nChapters, answered, total) {
     (answered >= total && total > 0 ? ', all with step-by-step solutions' : answered > 0 ? ', ' + answered + ' with solutions' : ', listed chapter-wise') + '.';
   const local = asCls && asSub ? ' ' + asCls + ' শ্ৰেণীৰ ' + asSub + 'ৰ প্ৰশ্ন।' : '';
   const desc = [head + local + ' Free on Jonaki AI.', head + local, head + ' Free on Jonaki AI.'].find(d => d.length <= MAX_DESC) || head;
-  // Students also type "class x science assamese medium", so this page names both spellings.
+  // Students also type "class x science" or "class vii english assamese medium", so the description names both spellings when it still fits.
+  const roman = ROMAN[c.class], both = roman && desc.replace('Class ' + c.class, 'Class ' + c.class + ' (Class ' + roman + ')');
   if (c.class === 10 && c.subject === 'Science') return { title, desc: clip(head.replace('Class 10', 'Class 10 (Class X)') + ' Free on Jonaki AI.', MAX_DESC) };
-  return { title, desc: clip(desc, MAX_DESC) };
+  return { title, desc: clip(both && both.length <= MAX_DESC ? both : desc, MAX_DESC) };
 }
 
 // Class hub page (/class-N/).
