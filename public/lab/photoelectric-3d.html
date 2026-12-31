@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Photoelectric Effect 3D</title>
+<meta name="claude:search" content="The photoelectric effect in 3D for Class 12 physics. Change light colour, brightness and reverse voltage and watch electrons and the ammeter.">
+<style>
+/* Jonaki lab kit: old Virtual Lab / 3D Models look. Each lab fits ONE screen (the frame in public/lab3d.js is a fixed height), nothing scrolls.
+   Colours come from the app's theme variables that lab3d.js copies in; the values below are only a fallback for opening a lab file alone. */
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);--ok:#1f8f4d;--bad:#d9363e;--hot:#e8552b;--cold:#2f6fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1);--ok:#4ade80;--bad:#f87171;--hot:#ff8a3d;--cold:#60a5fa}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body{color:var(--tx);font:15px/1.4 Hind,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-family:'Baloo 2',system-ui,sans-serif;margin:0;line-height:1.2}
+.vlab{height:100%;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--card);overflow:hidden}
+.sec{font-size:18px}
+.eq{font-weight:700;font-size:clamp(15px,4.6vw,21px);text-align:center;line-height:1.25}
+.view{position:relative;flex:1;min-height:90px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.view canvas,.view svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.view svg{color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{min-height:30px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:2px 11px;font-size:13px;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
+.btn{min-height:40px;background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:6px 16px;font-weight:600;font-size:15px}
+.btn:disabled{opacity:.5;cursor:wait}
+.cap{text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:0}
+.mut{color:var(--mut);font-size:12px;margin:0;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.zl{position:absolute;top:5px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.zdiv{position:absolute;left:50%;top:22px;bottom:6px;border-left:1px dashed var(--ln)}
+.zar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--mut);font-style:normal}
+.pill{align-self:center;padding:3px 14px;border-radius:99px;border:1.5px solid;font-weight:700;font-size:13px;text-align:center}
+.pill.ok,.ct.ok{color:var(--ok);border-color:var(--ok)}.pill.bad,.ct.bad{color:var(--bad);border-color:var(--bad)}
+.sp{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:2px 5px 2px 12px;font-size:15px}
+.sp button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ans);font-size:18px;line-height:1}
+.sp i{min-width:14px;text-align:center;font-style:normal;font-weight:700}
+.ct{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.box{background:var(--ans);border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.3;border:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.box b{display:block;font-size:13px}
+.box.on{opacity:1;border-color:var(--tx)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:4px;border-radius:9px;background:var(--ln)}.dots i.d{background:var(--tx)}
+.stp{font-size:12px;color:var(--mut);margin:0}
+.msg{font-size:13px;line-height:1.35;min-height:3.9em;margin:0}
+.msg b{display:block;font-size:14px}
+.safe{font-size:11px;color:var(--mut);margin:0}
+.row2{display:flex;gap:8px;align-items:stretch}.row2>div{flex:1;min-width:0}
+.tnum{font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.tbar{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#9aa0a6 42%,#ff8a3d 70%,#e5483f);margin:8px 4px 2px}
+.tbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--tx);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.tsc{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.dgh{font-size:11px;font-weight:700;text-align:center;margin:0}
+@media(max-height:560px){.safe{display:none}}
+/* 3D physics labs (opt-in with <body class="lab3d">): page scrolls, the model keeps a usable height on any screen */
+html:has(body.lab3d){height:auto;overflow:auto}
+body.lab3d{height:auto;min-height:100%;overflow:visible}
+.lab3d .vlab{display:block;max-width:980px;margin:0 auto;height:auto}
+.lab3d .view{height:clamp(300px,62vh,600px);flex:none;background:radial-gradient(circle,#1f2a40,#070b14)!important}
+.lab3d .view+canvas{display:block;width:100%;height:auto;max-height:26vh;object-fit:contain}
+.lab3d .boxes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lab3d .box{flex:1 1 240px}
+
+body{padding:12px}</style></head>
+<body class="lab3d">
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv" style="touch-action:none"></canvas></div><p class="cap" id="cap"></p><div class="boxes" id="boxes"></div></section>
+<script src="/three.min.js"></script><script>
+// Jonaki lab kit (public/lab/kit.js). public/lab3d.js puts window.ORBIT = { lang: 'as' | 'en', low } in front of this file (the course's medium).
+(function (g) {
+  'use strict';
+  const O = g.ORBIT || {}, lang = O.lang === 'as' ? 'as' : 'en', low = !!O.low;
+  const t = o => typeof o === 'string' ? o : (o[lang] || o.en || '');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const N = (a, b, c) => c === undefined ? { en: a, as: b } : { en: b, as: c };   // N(en, as); older calls N(hinglish, en, as) still work
+  const COM = { play: N('▶ Play', '▶ আৰম্ভ কৰা'), pause: N('❚❚ Pause', '❚❚ ৰখোৱা'), replay: N('↻ Replay', '↻ পুনৰ'), reset: N('Reset', 'পুনৰ'), step: N('Step', 'পদক্ষেপ') };
+  // atoms: colour, size, label, name
+  const EL = {
+    H: [0xf1f1f1, .22, 'H', N('Hydrogen', 'হাইড্ৰ’জেন')], O: [0xe5483f, .32, 'O', N('Oxygen', 'অক্সিজেন')], C: [0x4a4f57, .32, 'C', N('Carbon', 'কাৰ্বন')], N: [0x3b82f6, .3, 'N', N('Nitrogen', 'নাইট্ৰ’জেন')],
+    Mg: [0x34d399, .4, 'Mg', N('Magnesium', 'মেগনেছিয়াম')], Ca: [0xc4b5fd, .45, 'Ca', N('Calcium', 'কেলছিয়াম')], Zn: [0x94a3b8, .42, 'Zn', N('Zinc', 'জিংক')], Cu: [0xd97706, .4, 'Cu', N('Copper', 'তাম')],
+    S: [0xfacc15, .5, 'SO₄', N('Sulphate', 'ছালফেট')], Ba: [0xa855f7, .5, 'Ba', N('Barium', 'বেৰিয়াম')], Cl: [0x4ade80, .35, 'Cl', N('Chlorine', 'ক্ল’ৰিন')], Na: [0xf59e0b, .38, 'Na', N('Sodium', 'ছডিয়াম')]
+  };
+  const legend = list => list.map(k => '<b style="color:var(--tx)">' + esc(EL[k][2]) + '</b> = ' + esc(t(EL[k][3]))).join(' · ');
+  const lum = n => (((n >> 16) & 255) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) / 255;
+
+  // ---- three.js stage: the canvas fills its box (.view); the camera backs off until a world of vw x vh units fits ----
+  function three(cv, o) {
+    const box = cv.parentNode, ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100);
+    scene.add(new THREE.AmbientLight(0xffffff, .75)); const dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(3, 6, 8); scene.add(dl);
+    const T = { ren, scene, cam, G: new THREE.Group(), vw: o.vw || 8, vh: o.vh || 5, W: 1, H: 1, mats: {}, geos: {}, lt: {} };
+    scene.add(T.G);
+    const UP = new THREE.Vector3(0, 1, 0), bgeo = new THREE.CylinderGeometry(.06, .06, 1, 10);
+    T.label = (txt, r, col) => {
+      const key = txt + col; let tx = T.lt[key];
+      if (!tx) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = lum(col) > .55 ? '#1b1b1b' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold ' + (txt.length < 2 ? 80 : txt.length < 3 ? 64 : 46) + 'px system-ui,sans-serif'; x.fillText(txt, 64, 68); tx = T.lt[key] = new THREE.CanvasTexture(c); }
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false })); s.scale.setScalar(r * 2.8); s.renderOrder = 10; return s;
+    };
+    T.atom = sym => {
+      const d = EL[sym]; const mat = T.mats[sym] || (T.mats[sym] = new THREE.MeshStandardMaterial({ color: d[0], roughness: .35, metalness: .1 })), geo = T.geos[sym] || (T.geos[sym] = new THREE.SphereGeometry(d[1], 24, 18));
+      const m = new THREE.Mesh(geo, mat); m.add(T.label(d[2], d[1], d[0])); return m;
+    };
+    T.bond = () => new THREE.Mesh(bgeo, new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: .5, transparent: true }));
+    T.link = (b, P, Q, op) => { const d = Q.clone().sub(P), L = d.length(); b.visible = op > .02; b.material.opacity = op; b.scale.y = Math.max(.01, L); b.position.copy(P).add(Q).multiplyScalar(.5); b.quaternion.setFromUnitVectors(UP, d.normalize()); };
+    T.clear = () => { while (T.G.children.length) T.G.remove(T.G.children[0]); };
+    T.fit = () => {
+      const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+      ren.setPixelRatio(Math.min(g.devicePixelRatio || 1, 2)); ren.setSize(w, h, false); cam.aspect = w / h;
+      const th = Math.tan(22.5 * Math.PI / 180); cam.position.z = Math.max(T.vh / 2 / th, T.vw / 2 / (cam.aspect * th)); cam.updateProjectionMatrix();
+      T.H = 2 * th * cam.position.z; T.W = T.H * cam.aspect; if (o.onfit) o.onfit(T);
+    };
+    if (g.ResizeObserver) new ResizeObserver(T.fit).observe(box); g.addEventListener('resize', T.fit);
+    let last = 0;
+    function frame(now) { requestAnimationFrame(frame); if (document.hidden) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (o.frame) o.frame(now, dt, T); ren.render(scene, cam); }
+    T.fit(); requestAnimationFrame(frame); return T;
+  }
+
+  // ---- play button only (no slider): set(p) is called with 0..1 ----
+  function player(o) {
+    const P = { p: 0, playing: false, last: 0, raf: 0 }, bt = $(o.button);
+    const label = () => { if (bt) bt.textContent = t(P.playing ? COM.pause : P.p >= 1 ? COM.replay : COM.play); };
+    function set(v) { P.p = Math.max(0, Math.min(1, v)); o.set(P.p); }
+    function tick(ts) { if (!P.playing) return; const dt = P.last ? Math.min((ts - P.last) / 1000, .05) : 0; P.last = ts; set(P.p + dt / o.dur); if (P.p >= 1) { P.playing = false; label(); return; } P.raf = requestAnimationFrame(tick); }
+    P.stop = () => { P.playing = false; if (P.raf) cancelAnimationFrame(P.raf); label(); };
+    P.play = () => { if (P.p >= 1) set(0); P.playing = true; P.last = 0; label(); P.raf = requestAnimationFrame(tick); };
+    P.set = set; P.label = label;
+    if (bt) bt.onclick = () => P.playing ? P.stop() : P.play();
+    return P;
+  }
+  const chips = (list, cur, a) => list.map(([k, n]) => '<button class="chip" data-' + a + '="' + esc(k) + '" aria-pressed="' + (String(cur) === String(k)) + '">' + n + '</button>').join('');
+  const svgEl = (n, at) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  function steps(names, cur) {
+    const n = names.length, c = Math.min(cur, n - 1);
+    $('dots').innerHTML = names.map((x, i) => '<i class="' + (cur >= n || i <= c ? 'd' : '') + '"></i>').join('');
+    $('stp').innerHTML = esc(t(COM.step)) + ' <b style="color:var(--tx)">' + Math.min(cur + 1, n) + ' / ' + n + '</b> · ' + esc(t(names[c]));
+  }
+  g.K = { lang, low, t, $, esc, sm, N, COM, EL, legend, three, player, chips, svgEl, steps };
+})(window);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, chips } = K;
+  const PHI = 2.28;   // work function of sodium, eV
+  const C = [[1.91, 0xff3b30, N('Red light', 'ৰঙা পোহৰ')], [2.33, 0x34e06a, N('Green light', 'সেউজীয়া পোহৰ')], [3.1, 0x9b6bff, N('Violet light', 'বেঙুনীয়া পোহৰ')], [4, 0xd9a8ff, N('UV light', 'অতিবেঙুনীয়া')]];
+  const I = [[8, N('Dim', 'ক্ষীণ')], [24, N('Bright', 'উজ্জ্বল')]];
+  let ci = 2, ii = 1, volt = 0, ry = -.25, rx = .25, last = null, ph = [], el = [], needle = null;
+  const cv = $('cv'), T = K.three(cv, {}), V = THREE.Vector3;
+  // fit the model to the box on every screen size
+  const draw0 = T.ren.render.bind(T.ren); let key = '';
+  T.ren.render = (scene, cam) => {
+    const touring = typeof tour !== 'undefined' && tour >= 0, k = touring ? 'tour' : cam.aspect.toFixed(2) + '|' + cam.position.z.toFixed(1) + '|' + cv.width + 'x' + cv.height + (T.G.children[0] || {}).uuid;
+    if (k !== key) {
+      key = k; cam.zoom = 1; cam.updateProjectionMatrix();
+      if (!touring) { T.G.updateMatrixWorld(true); cam.updateMatrixWorld(); const all = [], tails = [], v = new THREE.Vector3(), add = (list, o, x, y, z) => { v.set(x, y, z).applyMatrix4(o.matrixWorld).project(cam); list.push(Math.max(Math.abs(v.x), Math.abs(v.y) * 1.08)); };
+        T.G.traverseVisible(o => {
+          const g = o.geometry; if (!g) return;
+          if (o.isSprite) { const c = o.getWorldPosition(v.clone()), d = o.scale.x * T.G.scale.x / 2; for (const k of [-d, d]) { v.copy(c); v.x += k; v.project(cam); all.push(Math.max(Math.abs(v.x), Math.abs(v.y) * 1.08)); } return; }
+          if (o.isLine) { const p = g.attributes.position; for (let i = 0; i < p.count; i += 3) add(tails, o, p.getX(i), p.getY(i), p.getZ(i)); return; }
+          g.computeBoundingBox(); const b = g.boundingBox;
+          for (let i = 0; i < 8; i++) add(all, o, i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z);
+        });
+        tails.sort((a, b) => a - b);   // long field-line tails may run off the edge
+        const m = Math.max(0, ...all, tails[Math.floor(tails.length * .88)] || 0);
+        if (m) cam.zoom = Math.min(3.5, .95 / m); cam.updateProjectionMatrix(); }
+    }
+    draw0(scene, cam);
+  };
+  cv.parentNode.style.background = 'radial-gradient(circle, #1f2a40, #070b14)';
+  const info = document.createElement('div'); info.style.cssText = 'position:absolute;left:8px;right:8px;bottom:8px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.7);color:#fff;font-size:14px;pointer-events:none';
+  cv.parentNode.style.position = 'relative'; cv.parentNode.appendChild(info);
+  const size = () => { const w = cv.parentNode.clientWidth, h = cv.parentNode.clientHeight || w; T.ren.setPixelRatio(Math.min(2, devicePixelRatio || 1)); T.ren.setSize(w, h, false); T.cam.aspect = w / h; T.cam.updateProjectionMatrix(); T.G.scale.setScalar(Math.min(1, .35 + T.cam.aspect * .75)); };
+  const add = o => { T.G.add(o); return o; };
+  const solid = (geo, color, x, y, z) => { const m = add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, metalness: .55, roughness: .35 }))); m.position.set(x, y, z || 0); return m; };
+  const ball = (r, color) => add(new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color })));
+  const wire = pts => add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p => new V(...p))), new THREE.LineBasicMaterial({ color: 0xcfd6de })));
+  const tag = (s, x, y, z) => {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 48px system-ui, sans-serif';
+    g.font = font; c.width = Math.ceil(g.measureText(s).width) + 16; c.height = 64;
+    g.font = font; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(s, 8, 32);
+    const l = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+    l.material.map.minFilter = THREE.LinearFilter; l.scale.set(c.width / 180, 64 / 180, 1); l.position.set(x, y, z || 0); add(l);
+  };
+  const src = new V(.6, 2.6, 0);
+  function build() {
+    const [E, hex] = C[ci], K0 = E - PHI, flows = K0 > volt;
+    T.G.children.slice().forEach(o => { T.G.remove(o); if (o.geometry) o.geometry.dispose(); });
+    // evacuated glass tube with emitter (left) and collector (right)
+    const tube = add(new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 5.2, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xbfe6ff, metalness: .3, roughness: .05, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false }))); tube.rotation.z = Math.PI / 2;
+    for (const x of [-2.6, 2.6]) solid(new THREE.TorusGeometry(1.35, .06, 10, 48), 0x8d99a8, x, 0).rotation.y = Math.PI / 2;
+    solid(new THREE.BoxGeometry(.18, 1.8, 1.4), 0xc9cdd3, -2, 0); solid(new THREE.BoxGeometry(.18, 1.8, 1.4), 0xb87333, 2, 0);
+    // lamp aimed at the emitter
+    const aim = new V(-1.9, 0, 0), dir = aim.clone().sub(src).normalize();
+    solid(new THREE.CylinderGeometry(.45, .3, .7, 24), 0x2b313b, src.x, src.y).quaternion.setFromUnitVectors(new V(0, -1, 0), dir);
+    const beam = add(new THREE.Mesh(new THREE.CylinderGeometry(.3, .6, src.distanceTo(aim), 24, 1, true), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: ii ? .22 : .09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })));
+    beam.position.copy(src).add(aim).multiplyScalar(.5); beam.quaternion.setFromUnitVectors(new V(0, -1, 0), dir);
+    // external circuit: battery and ammeter
+    wire([[-2, -.9, 0], [-2, -2.5, 0], [2, -2.5, 0], [2, -.9, 0]]);
+    solid(new THREE.BoxGeometry(.8, .5, .5), 0x2f7d4f, -.9, -2.5);
+    solid(new THREE.CylinderGeometry(.55, .55, .25, 32), 0xe8ecf2, 1, -2.5).rotation.x = Math.PI / 2;
+    needle = add(new THREE.Group()); needle.position.set(1, -2.5, .16);
+    const n = new THREE.Mesh(new THREE.BoxGeometry(.04, .44, .02), new THREE.MeshBasicMaterial({ color: 0xd8261c })); n.position.y = .2; needle.add(n);
+    needle.userData.to = .9 - (flows ? (ii ? 1.7 : .7) : 0);
+    needle.rotation.z = needle.userData.to;
+    ph = Array.from({ length: I[ii][0] }, () => ({ m: ball(.07, hex), y: (Math.random() - .5) * 1.2, z: (Math.random() - .5) * .9 }));
+    el = K0 > 0 ? ph.map(p => ({ m: ball(.08, 0x5fd8ff), y: p.y, z: p.z })) : [];
+    tag(t(N('Light source', 'পোহৰৰ উৎস')), .6, 3.25); tag(t(N('Photons', 'ফ’টন')), -1.3, 2);
+    tag(t(N('Emitter (sodium)', 'নিঃসাৰক (ছ’ডিয়াম)')), -2.2, -1.65); tag(t(N('Collector', 'সংগ্ৰাহক')), 2.2, -1.65);
+    if (el.length) tag(t(N('Photoelectrons', 'ফ’ট’ইলেক্ট্ৰন')), .4, 1); tag(t(N('Battery', 'বেটাৰী')), -.9, -3.05); tag(t(N('Ammeter', 'এমিটাৰ')), 1, -3.3);
+    info.innerHTML = 'hν = ' + E.toFixed(2) + ' eV · φ = ' + PHI + ' eV<br>' + (K0 <= 0 ? t(N('No photoelectrons: below threshold frequency', 'ইলেক্ট্ৰন নোলায়: ডেহলি কম্পনাংকতকৈ কম')) : 'K<sub>max</sub> = ' + K0.toFixed(2) + ' eV' + (flows ? '' : ' · ' + t(N('stopped by the reverse voltage', 'বিপৰীত বিভৱে ৰখাই দিয়ে'))));
+    $('ttl').textContent = t(N('Photoelectric Effect 3D', 'আলোক-বিদ্যুৎ ক্ৰিয়া 3D'));
+    $('chips').innerHTML = chips(C.map((c, i) => [i, t(c[2])]), ci, 'c') + chips(I.map((x, i) => [i, t(x[1])]), ii, 'i') + chips([0, 1, 2].map(v => [v, (v ? '−' : '') + v + ' V']), volt, 'v');
+    $('cap').textContent = 'hν = φ + Kmax';
+  }
+  $('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.c) ci = +d.c; else if (d.i) ii = +d.i; else if (d.v) volt = +d.v; build(); };
+  cv.onpointerdown = e => { last = e; cv.setPointerCapture(e.pointerId); };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  cv.onpointermove = e => { if (!last) return; ry += (e.clientX - last.clientX) * .01; rx += (e.clientY - last.clientY) * .01; last = e; };
+  addEventListener('resize', size);
+  T.cam.position.set(0, 0, 12); build(); size();
+  (function frame(ms) {
+    const s = (ms || 0) / 1000, K0 = C[ci][0] - PHI;
+    ph.forEach((p, i) => p.m.position.copy(src).lerp(new V(-1.9, p.y, p.z), (s * .9 + i / ph.length) % 1));
+    el.forEach((e, i) => {
+      // same start energy for all; a reverse voltage slows them, and turns them back if eV > K
+      const v0 = 2.6 * Math.sqrt(K0), a = volt ? v0 * v0 * volt / (2 * 3.8 * K0) : 0;
+      const life = !a ? 3.8 / v0 : volt < K0 ? (v0 - Math.sqrt(v0 * v0 - 7.6 * a)) / a : 2 * v0 / a;
+      const u = ((s / life + i / el.length) % 1) * life;
+      e.m.position.set(-1.85 + v0 * u - a * u * u / 2, e.y, e.z);
+    });
+    T.G.rotation.set(rx, ry, 0); T.G.position.y = -.1; T.ren.render(T.scene, T.cam); requestAnimationFrame(frame);
+  })();
+  K.$('boxes').innerHTML = [["Threshold", "Below the threshold frequency no electron leaves, however bright.", "ডেহলি কম্পনাংক", "ইয়াৰ তলত পোহৰ যিমানেই উজ্জ্বল নহওক, ইলেক্ট্ৰন নোলায়।"], ["Einstein", "hν = φ + Kmax.", "আইনষ্টাইন", "hν = φ + Kmax।"]].map(c => '<div class="box"><b>' + K.t(K.N(c[0], c[2])) + '</b><br>' + K.t(K.N(c[1], c[3])) + '</div>').join('');
+})();
+</script></body></html>

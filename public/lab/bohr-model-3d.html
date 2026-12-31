@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Bohr Atom 3D</title>
+<meta name="claude:search" content="Bohr’s model of the hydrogen atom in 3D for Class 12 physics. Choose an orbit, watch the electron jump, a photon appear and the energy levels.">
+<style>
+/* Jonaki lab kit: old Virtual Lab / 3D Models look. Each lab fits ONE screen (the frame in public/lab3d.js is a fixed height), nothing scrolls.
+   Colours come from the app's theme variables that lab3d.js copies in; the values below are only a fallback for opening a lab file alone. */
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);--ok:#1f8f4d;--bad:#d9363e;--hot:#e8552b;--cold:#2f6fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1);--ok:#4ade80;--bad:#f87171;--hot:#ff8a3d;--cold:#60a5fa}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body{color:var(--tx);font:15px/1.4 Hind,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-family:'Baloo 2',system-ui,sans-serif;margin:0;line-height:1.2}
+.vlab{height:100%;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--card);overflow:hidden}
+.sec{font-size:18px}
+.eq{font-weight:700;font-size:clamp(15px,4.6vw,21px);text-align:center;line-height:1.25}
+.view{position:relative;flex:1;min-height:90px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.view canvas,.view svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.view svg{color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{min-height:30px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:2px 11px;font-size:13px;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
+.btn{min-height:40px;background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:6px 16px;font-weight:600;font-size:15px}
+.btn:disabled{opacity:.5;cursor:wait}
+.cap{text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:0}
+.mut{color:var(--mut);font-size:12px;margin:0;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.zl{position:absolute;top:5px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.zdiv{position:absolute;left:50%;top:22px;bottom:6px;border-left:1px dashed var(--ln)}
+.zar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--mut);font-style:normal}
+.pill{align-self:center;padding:3px 14px;border-radius:99px;border:1.5px solid;font-weight:700;font-size:13px;text-align:center}
+.pill.ok,.ct.ok{color:var(--ok);border-color:var(--ok)}.pill.bad,.ct.bad{color:var(--bad);border-color:var(--bad)}
+.sp{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:2px 5px 2px 12px;font-size:15px}
+.sp button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ans);font-size:18px;line-height:1}
+.sp i{min-width:14px;text-align:center;font-style:normal;font-weight:700}
+.ct{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.box{background:var(--ans);border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.3;border:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.box b{display:block;font-size:13px}
+.box.on{opacity:1;border-color:var(--tx)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:4px;border-radius:9px;background:var(--ln)}.dots i.d{background:var(--tx)}
+.stp{font-size:12px;color:var(--mut);margin:0}
+.msg{font-size:13px;line-height:1.35;min-height:3.9em;margin:0}
+.msg b{display:block;font-size:14px}
+.safe{font-size:11px;color:var(--mut);margin:0}
+.row2{display:flex;gap:8px;align-items:stretch}.row2>div{flex:1;min-width:0}
+.tnum{font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.tbar{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#9aa0a6 42%,#ff8a3d 70%,#e5483f);margin:8px 4px 2px}
+.tbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--tx);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.tsc{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.dgh{font-size:11px;font-weight:700;text-align:center;margin:0}
+@media(max-height:560px){.safe{display:none}}
+/* 3D physics labs (opt-in with <body class="lab3d">): page scrolls, the model keeps a usable height on any screen */
+html:has(body.lab3d){height:auto;overflow:auto}
+body.lab3d{height:auto;min-height:100%;overflow:visible}
+.lab3d .vlab{display:block;max-width:980px;margin:0 auto;height:auto}
+.lab3d .view{height:clamp(300px,62vh,600px);flex:none;background:radial-gradient(circle,#1f2a40,#070b14)!important}
+.lab3d .view+canvas{display:block;width:100%;height:auto;max-height:26vh;object-fit:contain}
+.lab3d .boxes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lab3d .box{flex:1 1 240px}
+
+body{padding:12px}</style></head>
+<body class="lab3d">
+<section class="vlab"><h2 class="sec" id="ttl"></h2>
+<div class="chips" id="chips"></div>
+<div class="view"><canvas id="cv" style="touch-action:none"></canvas></div><p class="cap" id="cap"></p><div class="boxes" id="boxes"></div></section>
+<script src="/three.min.js"></script><script>
+// Jonaki lab kit (public/lab/kit.js). public/lab3d.js puts window.ORBIT = { lang: 'as' | 'en', low } in front of this file (the course's medium).
+(function (g) {
+  'use strict';
+  const O = g.ORBIT || {}, lang = O.lang === 'as' ? 'as' : 'en', low = !!O.low;
+  const t = o => typeof o === 'string' ? o : (o[lang] || o.en || '');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const N = (a, b, c) => c === undefined ? { en: a, as: b } : { en: b, as: c };   // N(en, as); older calls N(hinglish, en, as) still work
+  const COM = { play: N('▶ Play', '▶ আৰম্ভ কৰা'), pause: N('❚❚ Pause', '❚❚ ৰখোৱা'), replay: N('↻ Replay', '↻ পুনৰ'), reset: N('Reset', 'পুনৰ'), step: N('Step', 'পদক্ষেপ') };
+  // atoms: colour, size, label, name
+  const EL = {
+    H: [0xf1f1f1, .22, 'H', N('Hydrogen', 'হাইড্ৰ’জেন')], O: [0xe5483f, .32, 'O', N('Oxygen', 'অক্সিজেন')], C: [0x4a4f57, .32, 'C', N('Carbon', 'কাৰ্বন')], N: [0x3b82f6, .3, 'N', N('Nitrogen', 'নাইট্ৰ’জেন')],
+    Mg: [0x34d399, .4, 'Mg', N('Magnesium', 'মেগনেছিয়াম')], Ca: [0xc4b5fd, .45, 'Ca', N('Calcium', 'কেলছিয়াম')], Zn: [0x94a3b8, .42, 'Zn', N('Zinc', 'জিংক')], Cu: [0xd97706, .4, 'Cu', N('Copper', 'তাম')],
+    S: [0xfacc15, .5, 'SO₄', N('Sulphate', 'ছালফেট')], Ba: [0xa855f7, .5, 'Ba', N('Barium', 'বেৰিয়াম')], Cl: [0x4ade80, .35, 'Cl', N('Chlorine', 'ক্ল’ৰিন')], Na: [0xf59e0b, .38, 'Na', N('Sodium', 'ছডিয়াম')]
+  };
+  const legend = list => list.map(k => '<b style="color:var(--tx)">' + esc(EL[k][2]) + '</b> = ' + esc(t(EL[k][3]))).join(' · ');
+  const lum = n => (((n >> 16) & 255) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) / 255;
+
+  // ---- three.js stage: the canvas fills its box (.view); the camera backs off until a world of vw x vh units fits ----
+  function three(cv, o) {
+    const box = cv.parentNode, ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100);
+    scene.add(new THREE.AmbientLight(0xffffff, .75)); const dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(3, 6, 8); scene.add(dl);
+    const T = { ren, scene, cam, G: new THREE.Group(), vw: o.vw || 8, vh: o.vh || 5, W: 1, H: 1, mats: {}, geos: {}, lt: {} };
+    scene.add(T.G);
+    const UP = new THREE.Vector3(0, 1, 0), bgeo = new THREE.CylinderGeometry(.06, .06, 1, 10);
+    T.label = (txt, r, col) => {
+      const key = txt + col; let tx = T.lt[key];
+      if (!tx) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = lum(col) > .55 ? '#1b1b1b' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold ' + (txt.length < 2 ? 80 : txt.length < 3 ? 64 : 46) + 'px system-ui,sans-serif'; x.fillText(txt, 64, 68); tx = T.lt[key] = new THREE.CanvasTexture(c); }
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false })); s.scale.setScalar(r * 2.8); s.renderOrder = 10; return s;
+    };
+    T.atom = sym => {
+      const d = EL[sym]; const mat = T.mats[sym] || (T.mats[sym] = new THREE.MeshStandardMaterial({ color: d[0], roughness: .35, metalness: .1 })), geo = T.geos[sym] || (T.geos[sym] = new THREE.SphereGeometry(d[1], 24, 18));
+      const m = new THREE.Mesh(geo, mat); m.add(T.label(d[2], d[1], d[0])); return m;
+    };
+    T.bond = () => new THREE.Mesh(bgeo, new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: .5, transparent: true }));
+    T.link = (b, P, Q, op) => { const d = Q.clone().sub(P), L = d.length(); b.visible = op > .02; b.material.opacity = op; b.scale.y = Math.max(.01, L); b.position.copy(P).add(Q).multiplyScalar(.5); b.quaternion.setFromUnitVectors(UP, d.normalize()); };
+    T.clear = () => { while (T.G.children.length) T.G.remove(T.G.children[0]); };
+    T.fit = () => {
+      const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+      ren.setPixelRatio(Math.min(g.devicePixelRatio || 1, 2)); ren.setSize(w, h, false); cam.aspect = w / h;
+      const th = Math.tan(22.5 * Math.PI / 180); cam.position.z = Math.max(T.vh / 2 / th, T.vw / 2 / (cam.aspect * th)); cam.updateProjectionMatrix();
+      T.H = 2 * th * cam.position.z; T.W = T.H * cam.aspect; if (o.onfit) o.onfit(T);
+    };
+    if (g.ResizeObserver) new ResizeObserver(T.fit).observe(box); g.addEventListener('resize', T.fit);
+    let last = 0;
+    function frame(now) { requestAnimationFrame(frame); if (document.hidden) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (o.frame) o.frame(now, dt, T); ren.render(scene, cam); }
+    T.fit(); requestAnimationFrame(frame); return T;
+  }
+
+  // ---- play button only (no slider): set(p) is called with 0..1 ----
+  function player(o) {
+    const P = { p: 0, playing: false, last: 0, raf: 0 }, bt = $(o.button);
+    const label = () => { if (bt) bt.textContent = t(P.playing ? COM.pause : P.p >= 1 ? COM.replay : COM.play); };
+    function set(v) { P.p = Math.max(0, Math.min(1, v)); o.set(P.p); }
+    function tick(ts) { if (!P.playing) return; const dt = P.last ? Math.min((ts - P.last) / 1000, .05) : 0; P.last = ts; set(P.p + dt / o.dur); if (P.p >= 1) { P.playing = false; label(); return; } P.raf = requestAnimationFrame(tick); }
+    P.stop = () => { P.playing = false; if (P.raf) cancelAnimationFrame(P.raf); label(); };
+    P.play = () => { if (P.p >= 1) set(0); P.playing = true; P.last = 0; label(); P.raf = requestAnimationFrame(tick); };
+    P.set = set; P.label = label;
+    if (bt) bt.onclick = () => P.playing ? P.stop() : P.play();
+    return P;
+  }
+  const chips = (list, cur, a) => list.map(([k, n]) => '<button class="chip" data-' + a + '="' + esc(k) + '" aria-pressed="' + (String(cur) === String(k)) + '">' + n + '</button>').join('');
+  const svgEl = (n, at) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  function steps(names, cur) {
+    const n = names.length, c = Math.min(cur, n - 1);
+    $('dots').innerHTML = names.map((x, i) => '<i class="' + (cur >= n || i <= c ? 'd' : '') + '"></i>').join('');
+    $('stp').innerHTML = esc(t(COM.step)) + ' <b style="color:var(--tx)">' + Math.min(cur + 1, n) + ' / ' + n + '</b> · ' + esc(t(names[c]));
+  }
+  g.K = { lang, low, t, $, esc, sm, N, COM, EL, legend, three, player, chips, svgEl, steps };
+})(window);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const { t, $, N, chips } = K;
+  const E = n => -13.6 / (n * n), R = n => .15 * n * n;   // true Bohr ratios: r ∝ n²
+  let n = 3, prevN = 0, start = -9, wave = false, clock = 0, ry = 0, rx = -.85, last = null, electron, ripple, photon;
+  const cv = $('cv'), T = K.three(cv, {}), V = THREE.Vector3;
+  // fit the model to the box on every screen size
+  const draw0 = T.ren.render.bind(T.ren); let key = '';
+  T.ren.render = (scene, cam) => {
+    const touring = typeof tour !== 'undefined' && tour >= 0, k = touring ? 'tour' : cam.aspect.toFixed(2) + '|' + cam.position.z.toFixed(1) + '|' + cv.width + 'x' + cv.height + (T.G.children[0] || {}).uuid;
+    if (k !== key) {
+      key = k; cam.zoom = 1; cam.updateProjectionMatrix();
+      if (!touring) { T.G.updateMatrixWorld(true); cam.updateMatrixWorld(); const all = [], tails = [], v = new THREE.Vector3(), add = (list, o, x, y, z) => { v.set(x, y, z).applyMatrix4(o.matrixWorld).project(cam); list.push(Math.max(Math.abs(v.x), Math.abs(v.y) * 1.08)); };
+        T.G.traverseVisible(o => {
+          const g = o.geometry; if (!g) return;
+          if (o.isSprite) { const c = o.getWorldPosition(v.clone()), d = o.scale.x * T.G.scale.x / 2; for (const k of [-d, d]) { v.copy(c); v.x += k; v.project(cam); all.push(Math.max(Math.abs(v.x), Math.abs(v.y) * 1.08)); } return; }
+          if (o.isLine) { const p = g.attributes.position; for (let i = 0; i < p.count; i += 3) add(tails, o, p.getX(i), p.getY(i), p.getZ(i)); return; }
+          g.computeBoundingBox(); const b = g.boundingBox;
+          for (let i = 0; i < 8; i++) add(all, o, i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z);
+        });
+        tails.sort((a, b) => a - b);   // long field-line tails may run off the edge
+        const m = Math.max(0, ...all, tails[Math.floor(tails.length * .88)] || 0);
+        if (m) cam.zoom = Math.min(3.5, .95 / m); cam.updateProjectionMatrix(); }
+    }
+    draw0(scene, cam);
+  };
+  cv.parentNode.style.background = 'radial-gradient(circle, #1f2a40, #05070d)';
+  const info = document.createElement('div'); info.style.cssText = 'position:absolute;left:8px;right:8px;bottom:8px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.7);color:#fff;font-size:14px;pointer-events:none';
+  cv.parentNode.style.position = 'relative'; cv.parentNode.appendChild(info);
+  const g2 = document.createElement('canvas'); g2.width = 700; g2.height = 320; g2.style.cssText = 'width:100%;margin-top:8px;border-radius:12px;background:#0b1220'; cv.parentNode.after(g2);
+  const G = g2.getContext('2d');
+  const size = () => { const w = cv.parentNode.clientWidth, h = cv.parentNode.clientHeight || w; T.ren.setPixelRatio(Math.min(2, devicePixelRatio || 1)); T.ren.setSize(w, h, false); T.cam.aspect = w / h; T.cam.updateProjectionMatrix(); T.G.scale.setScalar(Math.min(1, .2 + T.cam.aspect * .9)); };
+  const add = o => { T.G.add(o); return o; };
+  const ball = (r, color, x, y, z) => { const m = add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), new THREE.MeshPhongMaterial({ color, emissive: color, emissiveIntensity: .35, specular: 0xffffff, shininess: 80 }))); m.position.set(x || 0, y || 0, z || 0); return m; };
+  const path = (pts, color, op) => add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity: op })));
+  const circle = (r, wob, m, ph) => Array.from({ length: 241 }, (_, i) => { const a = i / 240 * 2 * Math.PI, k = r + wob * Math.sin(m * a) * Math.cos(ph); return new V(k * Math.cos(a), k * Math.sin(a), 0); });
+  const tag = (s, x, y, z) => {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 48px system-ui, sans-serif';
+    g.font = font; c.width = Math.ceil(g.measureText(s).width) + 16; c.height = 64;
+    g.font = font; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(s, 8, 32);
+    const l = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+    l.material.map.minFilter = THREE.LinearFilter; l.scale.set(c.width / 180, 64 / 180, 1); l.position.set(x, y, z || 0); add(l);
+  };
+  const hue = nm => nm < 380 ? 0xd9a8ff : nm < 450 ? 0x8a5cff : nm < 495 ? 0x3d8bff : nm < 570 ? 0x34e06a : nm < 590 ? 0xffe14a : nm < 620 ? 0xff9500 : nm <= 750 ? 0xff3b30 : 0x8b1e1e;
+  function jump() {
+    if (!prevN) return null;
+    const dE = Math.abs(E(n) - E(prevN)), nm = 1240 / dE, low = Math.min(n, prevN);
+    return { dE, nm, down: n < prevN, color: hue(nm), series: ['', 'Lyman (UV)', 'Balmer', 'Paschen (IR)', 'Brackett (IR)'][low] };
+  }
+  function build() {
+    T.G.children.slice().forEach(o => { T.G.remove(o); if (o.geometry) o.geometry.dispose(); });
+    for (let i = 0; i < 7; i++) ball(.045, i % 2 ? 0x99a2ad : 0xff5a45, i ? .04 * Math.cos(i) : 0, i ? .04 * Math.sin(i) : 0, i ? (i % 3 - 1) * .035 : 0).visible = i < 1;   // hydrogen: one proton
+    for (let i = 1; i <= 5; i++) { path(circle(R(i), 0, 0, 0), i === n ? 0x5fd8ff : 0x7b8798, i === n ? 1 : .55); if (i > 1) tag('n=' + i, 0, R(i)); }
+    electron = ball(.09, 0x5fd8ff);
+    ripple = wave ? path(circle(R(n), .08 + .02 * n, n, 0), 0xffc233, 1) : null;
+    const j = jump(); photon = j ? path(Array.from({ length: 60 }, () => new V()), j.color, 1) : null;
+    tag(t(N('Nucleus (proton)', 'নিউক্লিয়াছ (প্ৰ’টন)')), 0, -.33); tag(t(N('Electron', 'ইলেক্ট্ৰন')), -2.2, 4.2); if (wave) tag(t(N('de Broglie wave', 'দ্য ব্ৰগলি তৰংগ')), 2.2, 4.2);
+    info.innerHTML = 'n = ' + n + ' · E = ' + E(n).toFixed(2) + ' eV · r = ' + n * n + 'a₀' + (j ? '<br>' + t(j.down ? N('Photon emitted', 'ফ’টন নিৰ্গত') : N('Photon absorbed', 'ফ’টন শোষিত')) + ': ' + j.dE.toFixed(2) + ' eV · λ = ' + Math.round(j.nm) + ' nm · ' + j.series : '');
+    $('ttl').textContent = t(N('Bohr Atom 3D', 'ব’ৰ পৰমাণু 3D'));
+    $('chips').innerHTML = chips([1, 2, 3, 4, 5].map(i => [i, 'n = ' + i]), n, 'n') + chips([['w', t(N('〰 Standing wave', '〰 স্থাণু তৰংগ'))]], wave ? 'w' : '', 'w');
+    $('cap').textContent = wave ? '2πr = nλ' : 'hν = Ei − Ef';
+    levels(j);
+  }
+  function levels(j) {
+    G.clearRect(0, 0, 700, 320); G.font = '22px system-ui, sans-serif'; G.lineWidth = 3;
+    const y = k => [0, 295, 190, 125, 80, 40][k];   // schematic spacing so every level is readable
+    for (let i = 1; i <= 5; i++) { G.strokeStyle = i === n ? '#5fd8ff' : '#56647a'; G.beginPath(); G.moveTo(90, y(i)); G.lineTo(560, y(i)); G.stroke(); G.fillStyle = '#fff'; G.fillText('n=' + i, 30, y(i) + 7); G.fillText(E(i).toFixed(2) + ' eV', 580, y(i) + 7); }
+    if (!j) return;
+    const c = '#' + j.color.toString(16).padStart(6, '0'), a = y(prevN), b = y(n), d = b > a ? -12 : 12;
+    G.strokeStyle = c; G.lineWidth = 5; G.beginPath(); G.moveTo(320, a); G.lineTo(320, b); G.moveTo(310, b + d); G.lineTo(320, b); G.lineTo(330, b + d); G.stroke();
+  }
+  $('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) wave = !wave; else if (b.dataset.n && +b.dataset.n !== n) { prevN = n; n = +b.dataset.n; start = clock; } else return; build(); };
+  cv.onpointerdown = e => { last = e; cv.setPointerCapture(e.pointerId); };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  cv.onpointermove = e => { if (!last) return; ry += (e.clientX - last.clientX) * .01; rx += (e.clientY - last.clientY) * .01; last = e; };
+  addEventListener('resize', size);
+  T.cam.position.set(0, 0, 11); build(); size();
+  (function frame(ms) {
+    clock = (ms || 0) / 1000;
+    const a = clock * 6 / (n * n) * 1.8, r = R(n) + (wave ? (.08 + .02 * n) * Math.sin(n * a) * Math.cos(clock * 4) : 0);
+    electron.position.set(r * Math.cos(a), r * Math.sin(a), 0);
+    if (ripple) ripple.geometry.setFromPoints(circle(R(n), .08 + .02 * n, n, clock * 4));
+    if (photon) {   // a wave packet that leaves the atom (emission) or comes in (absorption)
+      const j = jump(), k = (clock - start) / 1.6, head = j.down ? R(n) + k * 5 : R(prevN) + 5 * (1 - k), lam = Math.min(.8, j.nm / 900 + .12);
+      photon.visible = k < 1;
+      photon.geometry.setFromPoints(Array.from({ length: 60 }, (_, i) => { const d = i / 59 * 1.4, x = head + (j.down ? -d : d); return new V(x * .87 - .5 * .16 * Math.sin(d / lam * 6.283), x * .5 + .87 * .16 * Math.sin(d / lam * 6.283), 0); }));
+    }
+    T.G.rotation.set(rx, ry, 0); T.ren.render(T.scene, T.cam); requestAnimationFrame(frame);
+  })();
+  K.$('boxes').innerHTML = [["Allowed orbits", "Angular momentum is mvr = nh/2π.", "অনুমোদিত কক্ষ", "কৌণিক ভৰবেগ mvr = nh/2π।"], ["Spectrum", "A jump down gives out a photon of hν = Ei − Ef.", "বৰ্ণালী", "তললৈ জাঁপ দিলে hν = Ei − Ef ফ’টন ওলায়।"]].map(c => '<div class="box"><b>' + K.t(K.N(c[0], c[2])) + '</b><br>' + K.t(K.N(c[1], c[3])) + '</div>').join('');
+})();
+</script></body></html>

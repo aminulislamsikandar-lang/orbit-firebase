@@ -332,11 +332,13 @@ for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
 out('/learn/', page({ title: 'Classes and Subjects – Jonaki AI (Assam)', desc: 'All classes and subjects on Jonaki AI: chapter-wise textbook questions, ready-made solutions and a free AI study helper for school students in Assam.', url: '/learn/', ld: crumbs([['Jonaki', '/'], ['Classes and subjects', '/learn/']]), body: '<nav><a href="/">Jonaki</a></nav><h1>Classes and subjects</h1><p><a href="/videos-and-labs/">Free videos, 3D models and virtual labs</a></p>' + learnList.join('') }));
 // ---- Videos and labs: the same free videos and 3D / virtual labs the app has, listed here so they open without sign-in ----
 const PVIDEOS = require('./publicvideos.js');
+let LAB_EXTRA = [];
 const LABS = (() => {   // the app's own list (public/lab3d.js), read without a browser
   const vm = require('vm'), sandbox = { window: {} };
   const src = fs.readFileSync(path.join(PUB, 'lab3d.js'), 'utf8').replace('const ITEMS = {', 'const ITEMS = g.LAB_ITEMS = {');
   vm.createContext(sandbox);
   try { vm.runInContext(src, sandbox, { timeout: 5000 }); } catch (e) { if (!sandbox.window.LAB_ITEMS) throw e; }
+  LAB_EXTRA = sandbox.window.LAB_EXTRA || [];
   return sandbox.window.LAB_ITEMS;
 })();
 {
@@ -352,7 +354,8 @@ const LABS = (() => {   // the app's own list (public/lab3d.js), read without a 
     items.forEach(x => seen.add(x.u));
     b += '<h2>Class ' + c.class + ' ' + esc(c.subject) + ', Chapter ' + ch.no + ': ' + esc(ch.title) + '</h2><ul>' + items.map(x => li(x.u, x.n, x.t === '3d' ? '3D model' : 'virtual lab')).join('') + '</ul>';
   }
-  out('/videos-and-labs/', page({ title: 'Free Videos, 3D Models and Virtual Labs | Jonaki AI', desc: 'Free chapter videos, 3D models and virtual labs for SEBA Class 9 and 10 students in Assam. Open them without signing in.', url: '/videos-and-labs/', ld: crumbs([['Jonaki', '/'], ['Videos and labs', '/videos-and-labs/']]), body: b }));
+  for (const [title, items] of LAB_EXTRA) b += '<h2>' + esc(title) + '</h2><ul>' + items.map(x => li(x.u, x.n, x.t === '3d' ? '3D model' : 'virtual lab')).join('') + '</ul>';
+  out('/videos-and-labs/', page({ title: 'Free Videos, 3D Models and Virtual Labs | Jonaki AI', desc: 'Free chapter videos, 3D models and virtual labs for Class 9, 10 and 12 students in Assam. Open them without signing in.', url: '/videos-and-labs/', ld: crumbs([['Jonaki', '/'], ['Videos and labs', '/videos-and-labs/']]), body: b }));
   add('/videos-and-labs/', '0.7', null);
 }
 

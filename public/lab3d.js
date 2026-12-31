@@ -265,7 +265,55 @@
     { t: 'lb', ic: '🥚', n: 'Float or Sink?', d: 'Pehle andaza lagao ki cheez tairegi ya doobegi, phir dekho. Namak ke paani me ande ka kya hota hai?', e: 'Compare the densities', u: A + 'float-or-sink-lab.html' },
     { t: 'lb', ic: '🕵️', n: 'Gravitation Detective', d: 'Sthiti padho aur batao gravitation, free fall, mass-weight, pressure ya buoyancy. 15 me se 10 sawaal.', e: 'Gravitation quiz', u: A + 'gravitation-detective-lab.html' }
   ];
-  const ITEMS = { 'c9-science-as|1': CH9_1, 'c9-science|1': CH9_1, 'c9-science-as|2': CH9_2, 'c9-science|2': CH9_2, 'c9-science-as|3': CH9_3, 'c9-science|3': CH9_3, 'c9-science-as|4': CH9_4, 'c9-science|4': CH9_4, 'c9-science-as|5': CH9_5, 'c9-science|5': CH9_5, 'c9-science-as|6': CH9_6, 'c9-science|6': CH9_6, 'c9-science-as|7': CH9_7, 'c9-science|7': CH9_7, 'c9-science-as|8': CH9_8, 'c9-science|8': CH9_8, 'c9-science-as|9': CH9_9, 'c9-science|9': CH9_9,  'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4, 'c10-science-as|5': CH10_5, 'c10-science|5': CH10_5, 'c10-science-as|6': CH10_6, 'c10-science|6': CH10_6, 'c10-science-as|7': CH10_7, 'c10-science|7': CH10_7, 'c10-science-as|8': CH10_8, 'c10-science|8': CH10_8, 'c10-science-as|9': CH10_9, 'c10-science|9': CH10_9, 'c10-science-as|10': CH10_10, 'c10-science|10': CH10_10, 'c10-science-as|11': CH10_11, 'c10-science|11': CH10_11, 'c10-science-as|12': CH10_12, 'c10-science|12': CH10_12, 'c10-science-as|13': CH10_13, 'c10-science|13': CH10_13, 'c10-science-as|14': CH10_14, 'c10-science|14': CH10_14, 'c10-science-as|15': CH10_15, 'c10-science|15': CH10_15, 'c10-science-as|16': CH10_16, 'c10-science|16': CH10_16 , 'c9-science-as|10': CH9_10, 'c9-science|10': CH9_10 };
+  const CH12C_1 = [
+    { t: '3d', ic: '', n: 'Osmosis and Reverse Osmosis 3D', d: 'Concentration, solute aur pressure badlo, osmotic pressure dekho.', e: 'π = iCRT', u: A + 'osmosis-12-3d.html' }
+  ];
+  const CH12C_2 = [
+    { t: '3d', ic: '', n: 'Daniell Cell 3D', d: 'Salt bridge lagao, concentration badlo aur cell voltage dekho.', e: 'Zn + Cu²⁺ → Zn²⁺ + Cu', u: A + 'daniell-cell-3d.html' },
+    { t: '3d', ic: '', n: 'Water Electrolysis 3D', d: 'Current set karo, H₂ aur O₂ jama hote dekho.', e: '2H₂O → 2H₂ + O₂', u: A + 'electrolysis-3d.html' }
+  ];
+  const CH12C_3 = [
+    { t: '3d', ic: '', n: 'Collision Theory 3D', d: 'Temperature badlo ya catalyst dalo, reaction ki speed dekho.', e: 'Activation energy', u: A + 'kinetics-3d.html' }
+  ];
+  const CH12C_4 = [
+    { t: '3d', ic: '', n: 'KMnO₄ Titration 3D', d: 'Titration karke end point pehchano.', e: 'MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O', u: A + 'kmno4-titration-3d.html' }
+  ];
+  const CH12C_5 = [
+    { t: '3d', ic: '', n: 'Coordination Compounds 3D', d: 'Complex chuno: shape, hybridisation aur magnetism dekho.', e: 'Isomerism and shapes', u: A + 'coordination-3d.html' }
+  ];
+  const CH12C_6 = [
+    { t: '3d', ic: '', n: 'SN1 and SN2 Reactions 3D', d: 'Backside attack, inversion aur carbocation dekho.', e: 'SN1 / SN2', u: A + 'sn-reaction-3d.html' }
+  ];
+  const CH12C_7 = [
+    { t: '3d', ic: '', n: 'Organic Molecules 3D', d: 'Ball and stick models ghumakar dekho.', e: 'Ethanol, phenol and more', u: A + 'organic-3d.html' }
+  ];
+  const CH12C_8 = [
+    { t: 'lb', ic: '', n: 'Organic Tests 3D', d: 'Tollens, Fehling, iodoform aur NaHCO₃ test karo.', e: 'Functional group tests', u: A + 'organic-tests-3d.html' }
+  ];
+  const CH12C_10 = [
+    { t: '3d', ic: '', n: 'DNA Double Helix 3D', d: 'Base pair dabao aur hydrogen bonds dekho.', e: 'A=T, G≡C', u: A + 'dna-3d.html' }
+  ];
+  // Class 12 labs with no chapter in the app yet: listed on the public /videos-and-labs/ page.
+  g.LAB_EXTRA = [
+    ['Class 12 Chemistry: more 3D labs', [
+      { t: '3d', ic: '', n: 'Unit Cell 3D', d: 'Simple cubic, BCC aur FCC.', e: 'Solid state', u: A + 'unit-cell-3d.html' },
+      { t: 'lb', ic: '', n: 'Flame Test 3D', d: 'Flame ka rang dekhkar cation pehchano.', e: 'Salt analysis', u: A + 'flame-test-3d.html' }
+    ]],
+    ['Class 12 Physics 3D labs', [
+      { t: '3d', ic: '', n: 'Electric Field Lines 3D', d: '', e: '', u: A + 'electric-field-3d.html' },
+      { t: '3d', ic: '', n: 'Equipotential Surfaces 3D', d: '', e: '', u: A + 'equipotential-3d.html' },
+      { t: '3d', ic: '', n: 'Current Electricity 3D', d: '', e: '', u: A + 'current-electricity-3d.html' },
+      { t: '3d', ic: '', n: 'Magnetic Field of a Current 3D', d: '', e: '', u: A + 'magnetic-field-3d.html' },
+      { t: '3d', ic: '', n: 'AC Generator 3D', d: '', e: '', u: A + 'ac-generator-3d.html' },
+      { t: '3d', ic: '', n: 'Electromagnetic Waves 3D', d: '', e: '', u: A + 'em-waves-3d.html' },
+      { t: '3d', ic: '', n: 'Ray Optics 3D', d: '', e: '', u: A + 'ray-optics-3d.html' },
+      { t: '3d', ic: '', n: "Young's Double Slit 3D", d: '', e: '', u: A + 'double-slit-3d.html' },
+      { t: '3d', ic: '', n: 'Photoelectric Effect 3D', d: '', e: '', u: A + 'photoelectric-3d.html' },
+      { t: '3d', ic: '', n: 'Bohr Model of Hydrogen 3D', d: '', e: '', u: A + 'bohr-model-3d.html' },
+      { t: '3d', ic: '', n: 'p-n Junction Diode 3D', d: '', e: '', u: A + 'pn-junction-3d.html' }
+    ]]
+  ];
+  const ITEMS = { 'c12-chemistry|1': CH12C_1, 'c12-chemistry|2': CH12C_2, 'c12-chemistry|3': CH12C_3, 'c12-chemistry|4': CH12C_4, 'c12-chemistry|5': CH12C_5, 'c12-chemistry|6': CH12C_6, 'c12-chemistry|7': CH12C_7, 'c12-chemistry|8': CH12C_8, 'c12-chemistry|10': CH12C_10, 'c9-science-as|1': CH9_1, 'c9-science|1': CH9_1, 'c9-science-as|2': CH9_2, 'c9-science|2': CH9_2, 'c9-science-as|3': CH9_3, 'c9-science|3': CH9_3, 'c9-science-as|4': CH9_4, 'c9-science|4': CH9_4, 'c9-science-as|5': CH9_5, 'c9-science|5': CH9_5, 'c9-science-as|6': CH9_6, 'c9-science|6': CH9_6, 'c9-science-as|7': CH9_7, 'c9-science|7': CH9_7, 'c9-science-as|8': CH9_8, 'c9-science|8': CH9_8, 'c9-science-as|9': CH9_9, 'c9-science|9': CH9_9,  'c10-science-as|1': CH10_1, 'c10-science|1': CH10_1, 'c10-science-as|2': CH10_2, 'c10-science|2': CH10_2, 'c10-science-as|3': CH10_3, 'c10-science|3': CH10_3, 'c10-science-as|4': CH10_4, 'c10-science|4': CH10_4, 'c10-science-as|5': CH10_5, 'c10-science|5': CH10_5, 'c10-science-as|6': CH10_6, 'c10-science|6': CH10_6, 'c10-science-as|7': CH10_7, 'c10-science|7': CH10_7, 'c10-science-as|8': CH10_8, 'c10-science|8': CH10_8, 'c10-science-as|9': CH10_9, 'c10-science|9': CH10_9, 'c10-science-as|10': CH10_10, 'c10-science|10': CH10_10, 'c10-science-as|11': CH10_11, 'c10-science|11': CH10_11, 'c10-science-as|12': CH10_12, 'c10-science|12': CH10_12, 'c10-science-as|13': CH10_13, 'c10-science|13': CH10_13, 'c10-science-as|14': CH10_14, 'c10-science|14': CH10_14, 'c10-science-as|15': CH10_15, 'c10-science|15': CH10_15, 'c10-science-as|16': CH10_16, 'c10-science|16': CH10_16 , 'c9-science-as|10': CH9_10, 'c9-science|10': CH9_10 };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => { const u = g.orbitUser ? g.orbitUser() : null; return (u && u.uid) || ''; };

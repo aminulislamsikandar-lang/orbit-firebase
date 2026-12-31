@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SN1 and SN2 Reactions 3D</title>
+<meta name="claude:search" content="Class 12 Chemistry haloalkanes prototype showing SN1 and SN2 reaction mechanisms in 3D, with backside attack, inversion and the planar carbocation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f2ec;--tx:#111;--card:#fff;--ln:#cfcac0;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--tx:#f2f2f2;--card:#1c1c1c;--ln:#3a3a3a}}
+:root[data-theme="dark"]{--bg:#111;--tx:#f2f2f2;--card:#1c1c1c;--ln:#3a3a3a}
+body{margin:0;padding:12px;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;max-width:640px;margin-inline:auto}
+h1{font-size:20px;margin:0 0 8px}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;margin:0 4px 6px 0}
+button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+canvas{display:block;width:100%;height:320px;background:var(--card);border:1px solid var(--ln);border-radius:12px}
+input{width:100%}
+.rx{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:8px 0;text-align:center;font:500 18px/1.6 Cambria,'Times New Roman',serif}
+</style><style id="kit">/* Jonaki lab kit: old Virtual Lab / 3D Models look. Each lab fits ONE screen (the frame in public/lab3d.js is a fixed height), nothing scrolls.
+   Colours come from the app's theme variables that lab3d.js copies in; the values below are only a fallback for opening a lab file alone. */
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);--ok:#1f8f4d;--bad:#d9363e;--hot:#e8552b;--cold:#2f6fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1);--ok:#4ade80;--bad:#f87171;--hot:#ff8a3d;--cold:#60a5fa}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body{color:var(--tx);font:15px/1.4 Hind,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-family:'Baloo 2',system-ui,sans-serif;margin:0;line-height:1.2}
+.vlab{height:100%;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--card);overflow:hidden}
+.sec{font-size:18px}
+.eq{font-weight:700;font-size:clamp(15px,4.6vw,21px);text-align:center;line-height:1.25}
+.view{position:relative;flex:1;min-height:90px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.view canvas,.view svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.view svg{color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{min-height:30px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:2px 11px;font-size:13px;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
+.btn{min-height:40px;background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:6px 16px;font-weight:600;font-size:15px}
+.btn:disabled{opacity:.5;cursor:wait}
+.cap{text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:0}
+.mut{color:var(--mut);font-size:12px;margin:0;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.zl{position:absolute;top:5px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.zdiv{position:absolute;left:50%;top:22px;bottom:6px;border-left:1px dashed var(--ln)}
+.zar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--mut);font-style:normal}
+.pill{align-self:center;padding:3px 14px;border-radius:99px;border:1.5px solid;font-weight:700;font-size:13px;text-align:center}
+.pill.ok,.ct.ok{color:var(--ok);border-color:var(--ok)}.pill.bad,.ct.bad{color:var(--bad);border-color:var(--bad)}
+.sp{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:2px 5px 2px 12px;font-size:15px}
+.sp button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ans);font-size:18px;line-height:1}
+.sp i{min-width:14px;text-align:center;font-style:normal;font-weight:700}
+.ct{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.box{background:var(--ans);border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.3;border:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.box b{display:block;font-size:13px}
+.box.on{opacity:1;border-color:var(--tx)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:4px;border-radius:9px;background:var(--ln)}.dots i.d{background:var(--tx)}
+.stp{font-size:12px;color:var(--mut);margin:0}
+.msg{font-size:13px;line-height:1.35;min-height:3.9em;margin:0}
+.msg b{display:block;font-size:14px}
+.safe{font-size:11px;color:var(--mut);margin:0}
+.row2{display:flex;gap:8px;align-items:stretch}.row2>div{flex:1;min-width:0}
+.tnum{font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.tbar{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#9aa0a6 42%,#ff8a3d 70%,#e5483f);margin:8px 4px 2px}
+.tbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--tx);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.tsc{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.dgh{font-size:11px;font-weight:700;text-align:center;margin:0}
+@media(max-height:560px){.safe{display:none}}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{display:flex;flex-direction:column;gap:5px;padding:8px;margin:0 auto;max-width:640px;height:100%;background:var(--bg)}
+body>*{flex:none;margin:0}
+h1{font:700 17px/1.2 'Baloo 2',system-ui,sans-serif;margin:0}
+body>canvas{flex:1 1 0;min-height:0;height:0!important;margin:0;border-radius:12px}
+body>p{font-size:12px;line-height:1.3;text-align:center}
+body>p:not([id]){color:var(--mut);font-size:11px}
+body>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+body>div>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+button{min-height:28px;margin:0!important;padding:2px 9px;font-size:12px;border-radius:99px}
+#play,#unk,#go,#re,#cat,#sb,#sol,#cut{font-weight:600}
+body>button{align-self:center;min-height:34px;font-size:13px;padding:4px 14px}
+body>label{margin:0;font-size:12px;line-height:1.2}
+input[type=range]{display:block;width:100%;margin:2px 0;height:20px}
+.rx,#out.rx,body>#out[style]{margin:0}
+body>.rx{display:block;margin:0;padding:3px 8px;font-size:14px;line-height:1.35}
+.rx b{font-size:14px;line-height:1.35}.rx small{font-size:11px}
+@media(max-height:640px){body>p:not([id]){display:none}}
+</style>
+<script>addEventListener('DOMContentLoaded',function(){var c=document.getElementById('cv');if(c&&window.ResizeObserver)new ResizeObserver(function(){dispatchEvent(new Event('resize'));}).observe(c);});</script>
+<style id="samebg">html,body{background:var(--card,#fff)!important}</style></head>
+<body>
+<h1>SN1 aur SN2 Reactions 3D</h1>
+<div><button id="m2">SN2</button><button id="m1">SN1</button><button id="play">Play</button></div>
+<canvas id="cv"></canvas>
+<input id="p" type="range" min="0" max="100" value="0" aria-label="Reaction progress">
+<p id="out" aria-live="polite">3D load ho raha hai…</p>
+<div class="rx" id="eq"></div>
+<script src="/three.min.js"></script>
+<script>
+(function () {
+  var $=function(i){return document.getElementById(i);}, cv=$('cv');
+  if (!window.THREE) { $('out').textContent='3D load nahi hua. Internet check karke page dobara kholo.'; return; }
+  var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}), S=new THREE.Scene(), C=new THREE.PerspectiveCamera(40,1,.1,60), G=new THREE.Group();
+  S.add(G,new THREE.AmbientLight(0xffffff,.6));
+  var L=new THREE.DirectionalLight(0xffffff,.75); L.position.set(3,4,5); S.add(L);
+  function std(c,o){return new THREE.MeshStandardMaterial({color:c,metalness:.25,roughness:.38,transparent:true,opacity:o||1});}
+  function atom(text,r,color){
+    var m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),std(color)); G.add(m);
+    var c=document.createElement('canvas'); c.width=c.height=128; var g=c.getContext('2d');
+    g.font='400 52px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillStyle='#fff'; g.shadowColor='#000'; g.shadowBlur=4; g.fillText(text,64,64);
+    var s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.85,depthTest:false})); s.scale.set(1,1,1); m.add(s);
+    return m;
+  }
+  var up=new THREE.Vector3(0,1,0), cyl=new THREE.CylinderGeometry(.08,.08,1,12);
+  function bond(){var m=new THREE.Mesh(cyl,std(0x9ca3af)); G.add(m); return m;}
+  function link(b,a,c,o){ var d=c.position.clone().sub(a.position), len=d.length(); b.position.copy(a.position).add(c.position).multiplyScalar(.5); b.scale.y=len; b.quaternion.setFromUnitVectors(up,d.normalize()); b.material.opacity=o; b.visible=o>.05; }
+  var carbon=atom('C',.42,0x4b5563), br=atom('Br',.55,0x92400e), o=atom('O⁻',.36,0xef4444), h=atom('H',.22,0xcbd5e1);
+  var subs=[0,1,2].map(function(){return atom('H',.26,0x9ca3af);});
+  var methyls=[0,1,2].map(function(){return atom('CH₃',.4,0x6b7280);});
+  var bonds=[0,1,2,3,4,5].map(bond);
+  var sn1=false, p=0, playing=false, before=0;
+  function clamp(x){return Math.max(0,Math.min(1,x));}
+  function setMode(v){ sn1=v; p=0; playing=false; $('p').value=0; $('m1').setAttribute('aria-pressed',v); $('m2').setAttribute('aria-pressed',!v); }
+  $('m1').onclick=function(){setMode(true);}; $('m2').onclick=function(){setMode(false);};
+  $('play').onclick=function(){ if(p>=1) p=0; playing=!playing; };
+  $('p').oninput=function(){ p=this.value/100; playing=false; };
+  function frame(now){
+    var dt=Math.min(.05,(now-before)/1000||0); before=now;
+    if(playing){ p=clamp(p+dt/6); $('p').value=p*100; if(p===1) playing=false; }
+    var x, group=sn1?methyls:subs, brx, ox, cbr, co, msg;
+    if(!sn1){
+      x=-1/3+2/3*clamp((p-.2)/.6); brx=1.55+2.4*clamp((p-.5)/.5); ox=-3.3+1.85*clamp(p/.75);
+      cbr=p<.4?1:p<.65?.4:0; co=p<.35?0:p<.6?.4:1;
+      msg=p<.35?'OH⁻ carbon par Br ke ulti taraf (peeche) se aa raha hai.':p<.65?'Transition state: C−O ban raha hai aur C−Br toot raha hai, ek hi step mein.':'Br⁻ nikal gaya. Teeno H palat gaye: inversion (Walden).';
+      $('eq').textContent='CH₃Br + OH⁻ → CH₃OH + Br⁻ · Rate = k [CH₃Br][OH⁻]';
+    } else {
+      var one=clamp(p/.45), two=clamp((p-.55)/.45);
+      x=p<.55?-1/3*(1-one):two/3; brx=1.55+2.6*one; ox=-3.3+1.85*two;
+      cbr=p<.15?1:p<.3?.4:0; co=two<.6?0:two<.9?.4:1;
+      msg=p<.45?'Step 1 (slow): C−Br bond toot kar Br⁻ alag hota hai.':p<.6?'Carbocation: teeno CH₃ ek plane mein (sp²).':'Step 2 (fast): OH⁻ plane ke kisi bhi taraf se jud sakta hai. Yahan ek taraf dikhayi hai.';
+      $('eq').textContent='(CH₃)₃CBr + OH⁻ → (CH₃)₃COH + Br⁻ · Rate = k [(CH₃)₃CBr]';
+    }
+    subs.forEach(function(m){m.visible=!sn1;}); methyls.forEach(function(m){m.visible=sn1;});
+    var side=Math.sqrt(1-x*x), len=sn1?1.55:1.25;
+    group.forEach(function(m,i){ var a=Math.PI/2+i*Math.PI*2/3; m.position.set(x*len,Math.cos(a-Math.PI/2)*side*len,Math.sin(a-Math.PI/2)*side*len); link(bonds[i],carbon,m,1); });
+    br.position.set(brx,0,0); o.position.set(ox,0,0); h.position.set(ox-.4,.45,0);
+    link(bonds[3],carbon,br,cbr); link(bonds[4],carbon,o,co); link(bonds[5],o,h,1);
+    $('out').textContent=msg;
+    G.rotation.y=.35+Math.sin(now/4000)*.15; G.rotation.x=.2;
+    var W=cv.clientWidth,H=cv.clientHeight;
+    R.setPixelRatio(window.devicePixelRatio||1); R.setSize(W,H,false); C.aspect=W/H; C.position.z=Math.max(8,13/C.aspect); C.updateProjectionMatrix(); R.render(S,C);
+    requestAnimationFrame(frame);
+  }
+  setMode(false); requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>KMnO4 Titration 3D</title>
+<style>/* Jonaki lab kit: old Virtual Lab / 3D Models look. Each lab fits ONE screen (the frame in public/lab3d.js is a fixed height), nothing scrolls.
+   Colours come from the app's theme variables that lab3d.js copies in; the values below are only a fallback for opening a lab file alone. */
+:root{--bg:#f4f2ec;--card:#fff;--tx:#111;--mut:#6b6b6b;--ln:#cfcac0;--ans:#f1f1ee;--on:#111;--onbg:#f4f2ec;--hov:rgba(0,0,0,.07);--ok:#1f8f4d;--bad:#d9363e;--hot:#e8552b;--cold:#2f6fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f2f2f2;--mut:#9a9a9a;--ln:#3a3a3a;--ans:#262626;--on:#f2f2f2;--onbg:#111;--hov:rgba(255,255,255,.1);--ok:#4ade80;--bad:#f87171;--hot:#ff8a3d;--cold:#60a5fa}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+body{color:var(--tx);font:15px/1.4 Hind,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-family:'Baloo 2',system-ui,sans-serif;margin:0;line-height:1.2}
+.vlab{height:100%;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--card);overflow:hidden}
+.sec{font-size:18px}
+.eq{font-weight:700;font-size:clamp(15px,4.6vw,21px);text-align:center;line-height:1.25}
+.view{position:relative;flex:1;min-height:90px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.view canvas,.view svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.view svg{color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{min-height:30px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:2px 11px;font-size:13px;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onbg);border-color:var(--on)}
+.btn{min-height:40px;background:var(--on);color:var(--onbg);border:0;border-radius:12px;padding:6px 16px;font-weight:600;font-size:15px}
+.btn:disabled{opacity:.5;cursor:wait}
+.cap{text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:0}
+.mut{color:var(--mut);font-size:12px;margin:0;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.zl{position:absolute;top:5px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.zdiv{position:absolute;left:50%;top:22px;bottom:6px;border-left:1px dashed var(--ln)}
+.zar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--mut);font-style:normal}
+.pill{align-self:center;padding:3px 14px;border-radius:99px;border:1.5px solid;font-weight:700;font-size:13px;text-align:center}
+.pill.ok,.ct.ok{color:var(--ok);border-color:var(--ok)}.pill.bad,.ct.bad{color:var(--bad);border-color:var(--bad)}
+.sp{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:2px 5px 2px 12px;font-size:15px}
+.sp button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ans);font-size:18px;line-height:1}
+.sp i{min-width:14px;text-align:center;font-style:normal;font-weight:700}
+.ct{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.box{background:var(--ans);border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.3;border:1px solid transparent;opacity:.55;transition:opacity .3s,border-color .3s}
+.box b{display:block;font-size:13px}
+.box.on{opacity:1;border-color:var(--tx)}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:4px;border-radius:9px;background:var(--ln)}.dots i.d{background:var(--tx)}
+.stp{font-size:12px;color:var(--mut);margin:0}
+.msg{font-size:13px;line-height:1.35;min-height:3.9em;margin:0}
+.msg b{display:block;font-size:14px}
+.safe{font-size:11px;color:var(--mut);margin:0}
+.row2{display:flex;gap:8px;align-items:stretch}.row2>div{flex:1;min-width:0}
+.tnum{font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.tbar{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#9aa0a6 42%,#ff8a3d 70%,#e5483f);margin:8px 4px 2px}
+.tbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--tx);transform:translateX(-2px);box-shadow:0 0 0 2px var(--card)}
+.tsc{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.dgh{font-size:11px;font-weight:700;text-align:center;margin:0}
+@media(max-height:560px){.safe{display:none}}
+</style>
+<style>.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}input[type=number]{width:96px;font:inherit;color:inherit;background:var(--ans);border:1px solid var(--ln);border-radius:8px;padding:6px}</style></head>
+<body>
+<section class="vlab"><h2 class="sec">KMnO₄ vs Oxalic Acid Titration</h2>
+<div class="bar"><span class="eq" id="eq"></span><span class="pill" id="pill"></span></div>
+<div class="view"><canvas id="cv"></canvas></div><p class="cap" id="cap" aria-live="polite"></p>
+<div class="row"><button class="btn" id="acid">Add dil. H₂SO₄</button><button class="btn" id="heat">Heat to 60°C</button><button class="btn" id="d1">+1 mL</button><button class="btn" id="d2">+0.1 mL</button><button class="btn" id="re">Reset</button></div>
+<div class="row"><label for="ans">KMnO₄ molarity</label><input id="ans" type="number" step="0.0001" inputmode="decimal"><button class="btn" id="chk">Check</button></div>
+<p class="mut">Flask: 10 mL of 0.05 M oxalic acid. 2 mol KMnO₄ reacts with 5 mol oxalic acid.</p></section>
+<script src="/three.min.js"></script>
+<script>// Jonaki lab kit (public/lab/kit.js). public/lab3d.js puts window.ORBIT = { lang: 'as' | 'en', low } in front of this file (the course's medium).
+(function (g) {
+  'use strict';
+  const O = g.ORBIT || {}, lang = O.lang === 'as' ? 'as' : 'en', low = !!O.low;
+  const t = o => typeof o === 'string' ? o : (o[lang] || o.en || '');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const N = (a, b, c) => c === undefined ? { en: a, as: b } : { en: b, as: c };   // N(en, as); older calls N(hinglish, en, as) still work
+  const COM = { play: N('▶ Play', '▶ আৰম্ভ কৰা'), pause: N('❚❚ Pause', '❚❚ ৰখোৱা'), replay: N('↻ Replay', '↻ পুনৰ'), reset: N('Reset', 'পুনৰ'), step: N('Step', 'পদক্ষেপ') };
+  // atoms: colour, size, label, name
+  const EL = {
+    H: [0xf1f1f1, .22, 'H', N('Hydrogen', 'হাইড্ৰ’জেন')], O: [0xe5483f, .32, 'O', N('Oxygen', 'অক্সিজেন')], C: [0x4a4f57, .32, 'C', N('Carbon', 'কাৰ্বন')], N: [0x3b82f6, .3, 'N', N('Nitrogen', 'নাইট্ৰ’জেন')],
+    Mg: [0x34d399, .4, 'Mg', N('Magnesium', 'মেগনেছিয়াম')], Ca: [0xc4b5fd, .45, 'Ca', N('Calcium', 'কেলছিয়াম')], Zn: [0x94a3b8, .42, 'Zn', N('Zinc', 'জিংক')], Cu: [0xd97706, .4, 'Cu', N('Copper', 'তাম')],
+    S: [0xfacc15, .5, 'SO₄', N('Sulphate', 'ছালফেট')], Ba: [0xa855f7, .5, 'Ba', N('Barium', 'বেৰিয়াম')], Cl: [0x4ade80, .35, 'Cl', N('Chlorine', 'ক্ল’ৰিন')], Na: [0xf59e0b, .38, 'Na', N('Sodium', 'ছডিয়াম')]
+  };
+  const legend = list => list.map(k => '<b style="color:var(--tx)">' + esc(EL[k][2]) + '</b> = ' + esc(t(EL[k][3]))).join(' · ');
+  const lum = n => (((n >> 16) & 255) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) / 255;
+
+  // ---- three.js stage: the canvas fills its box (.view); the camera backs off until a world of vw x vh units fits ----
+  function three(cv, o) {
+    const box = cv.parentNode, ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100);
+    scene.add(new THREE.AmbientLight(0xffffff, .75)); const dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(3, 6, 8); scene.add(dl);
+    const T = { ren, scene, cam, G: new THREE.Group(), vw: o.vw || 8, vh: o.vh || 5, W: 1, H: 1, mats: {}, geos: {}, lt: {} };
+    scene.add(T.G);
+    const UP = new THREE.Vector3(0, 1, 0), bgeo = new THREE.CylinderGeometry(.06, .06, 1, 10);
+    T.label = (txt, r, col) => {
+      const key = txt + col; let tx = T.lt[key];
+      if (!tx) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = lum(col) > .55 ? '#1b1b1b' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold ' + (txt.length < 2 ? 80 : txt.length < 3 ? 64 : 46) + 'px system-ui,sans-serif'; x.fillText(txt, 64, 68); tx = T.lt[key] = new THREE.CanvasTexture(c); }
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false })); s.scale.setScalar(r * 2.8); s.renderOrder = 10; return s;
+    };
+    T.atom = sym => {
+      const d = EL[sym]; const mat = T.mats[sym] || (T.mats[sym] = new THREE.MeshStandardMaterial({ color: d[0], roughness: .35, metalness: .1 })), geo = T.geos[sym] || (T.geos[sym] = new THREE.SphereGeometry(d[1], 24, 18));
+      const m = new THREE.Mesh(geo, mat); m.add(T.label(d[2], d[1], d[0])); return m;
+    };
+    T.bond = () => new THREE.Mesh(bgeo, new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: .5, transparent: true }));
+    T.link = (b, P, Q, op) => { const d = Q.clone().sub(P), L = d.length(); b.visible = op > .02; b.material.opacity = op; b.scale.y = Math.max(.01, L); b.position.copy(P).add(Q).multiplyScalar(.5); b.quaternion.setFromUnitVectors(UP, d.normalize()); };
+    T.clear = () => { while (T.G.children.length) T.G.remove(T.G.children[0]); };
+    T.fit = () => {
+      const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+      ren.setPixelRatio(Math.min(g.devicePixelRatio || 1, 2)); ren.setSize(w, h, false); cam.aspect = w / h;
+      const th = Math.tan(22.5 * Math.PI / 180); cam.position.z = Math.max(T.vh / 2 / th, T.vw / 2 / (cam.aspect * th)); cam.updateProjectionMatrix();
+      T.H = 2 * th * cam.position.z; T.W = T.H * cam.aspect; if (o.onfit) o.onfit(T);
+    };
+    if (g.ResizeObserver) new ResizeObserver(T.fit).observe(box); g.addEventListener('resize', T.fit);
+    let last = 0;
+    function frame(now) { requestAnimationFrame(frame); if (document.hidden) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (o.frame) o.frame(now, dt, T); ren.render(scene, cam); }
+    T.fit(); requestAnimationFrame(frame); return T;
+  }
+
+  // ---- play button only (no slider): set(p) is called with 0..1 ----
+  function player(o) {
+    const P = { p: 0, playing: false, last: 0, raf: 0 }, bt = $(o.button);
+    const label = () => { if (bt) bt.textContent = t(P.playing ? COM.pause : P.p >= 1 ? COM.replay : COM.play); };
+    function set(v) { P.p = Math.max(0, Math.min(1, v)); o.set(P.p); }
+    function tick(ts) { if (!P.playing) return; const dt = P.last ? Math.min((ts - P.last) / 1000, .05) : 0; P.last = ts; set(P.p + dt / o.dur); if (P.p >= 1) { P.playing = false; label(); return; } P.raf = requestAnimationFrame(tick); }
+    P.stop = () => { P.playing = false; if (P.raf) cancelAnimationFrame(P.raf); label(); };
+    P.play = () => { if (P.p >= 1) set(0); P.playing = true; P.last = 0; label(); P.raf = requestAnimationFrame(tick); };
+    P.set = set; P.label = label;
+    if (bt) bt.onclick = () => P.playing ? P.stop() : P.play();
+    return P;
+  }
+  const chips = (list, cur, a) => list.map(([k, n]) => '<button class="chip" data-' + a + '="' + esc(k) + '" aria-pressed="' + (String(cur) === String(k)) + '">' + n + '</button>').join('');
+  const svgEl = (n, at) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  function steps(names, cur) {
+    const n = names.length, c = Math.min(cur, n - 1);
+    $('dots').innerHTML = names.map((x, i) => '<i class="' + (cur >= n || i <= c ? 'd' : '') + '"></i>').join('');
+    $('stp').innerHTML = esc(t(COM.step)) + ' <b style="color:var(--tx)">' + Math.min(cur + 1, n) + ' / ' + n + '</b> · ' + esc(t(names[c]));
+  }
+  g.K = { lang, low, t, $, esc, sm, N, COM, EL, legend, three, player, chips, svgEl, steps };
+})(window);
+</script>
+<script>
+(function () {
+  'use strict';
+  const { $ } = K;
+  let M, end, v, acid, hot, fall;
+  const T = K.three($('cv'), { vw: 4, vh: 4.6, frame(now, dt) {
+    if (fall > 0) { fall = Math.max(0, fall - dt * 2.5); drop.position.y = -.55 - (1 - fall) * .8; }
+    drop.visible = fall > 0;
+  } });
+  const G = T.G;
+  const glass = new THREE.MeshStandardMaterial({ color: 0x9fc4e8, transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false });
+  const solid = c => new THREE.MeshStandardMaterial({ color: c, roughness: .6 });
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z || 0); G.add(m); return m; };
+  const cyl = (a, b, h, open) => new THREE.CylinderGeometry(a, b, h, 32, 1, !!open);
+  add(new THREE.BoxGeometry(2, .12, 1.1), solid(0x64748b), .3, -2.15);             // stand base
+  add(cyl(.05, .05, 4.2), solid(0x94a3b8), 1.1, -.05);                              // rod
+  add(new THREE.BoxGeometry(1.1, .08, .1), solid(0x94a3b8), .55, .9);               // clamp
+  add(cyl(.14, .14, 2.4, true), glass, 0, .8);                                      // burette
+  add(cyl(.05, .02, .4), glass, 0, -.6);                                            // nozzle
+  add(new THREE.BoxGeometry(.34, .08, .08), solid(0x111827), 0, -.42);              // stopcock
+  for (let i = 0; i <= 10; i++) add(new THREE.BoxGeometry(i % 5 ? .07 : .13, .01, .01), solid(0x64748b), -.14, 1.9 - i * .21, .08);
+  const KM = new THREE.MeshStandardMaterial({ color: 0x6b1470, transparent: true, opacity: .92 });
+  const col = add(cyl(.12, .12, 1), KM, 0, 0);
+  add(cyl(.18, .62, 1.1, true), glass, 0, -1.5);                                    // conical flask
+  add(cyl(.18, .18, .25, true), glass, 0, -.83);
+  const LM = new THREE.MeshStandardMaterial({ color: 0xdbeafe, transparent: true, opacity: .6 });
+  const liq = add(cyl(.4, .6, .5), LM, 0, -1.78);
+  const drop = add(new THREE.SphereGeometry(.05, 12, 12), KM, 0, -.85); drop.visible = false;
+
+  function draw(msg) {
+    const h = 2.1 * (1 - v / 25); col.scale.y = h; col.position.y = -.2 + h / 2;
+    const over = v - end, ready = acid && hot;
+    let c = 0xdbeafe, o = .6, state = 'Colourless';
+    if (v > 0 && !ready) { c = 0x8b5a2b; o = .8; state = 'Brown'; }
+    else if (over >= .25) { c = 0x8e2a8b; o = .85; state = 'Dark pink (overshoot)'; }
+    else if (over >= 0) { c = 0xf4a6cf; o = .75; state = 'Faint pink: end point'; }
+    LM.color.setHex(c); LM.opacity = o;
+    liq.scale.y = 1 + v / 60;
+    $('eq').textContent = 'Burette reading: ' + v.toFixed(1) + ' mL'; $('pill').textContent = state;
+    $('acid').disabled = acid || v > 0; $('heat').disabled = hot || v > 0;
+    $('cap').textContent = msg || (v > 0 && !ready ? 'Brown MnO₂ bana: acid aur heating dono titration se pehle zaroori hain. Reset karo.' :
+      over >= .25 ? 'End point paar ho gaya. Reset karke aakhri boondein 0.1 mL se dalo.' :
+      over >= 0 ? 'Halka pink rang tik gaya. Reading note karo aur molarity nikalo.' :
+      !acid ? 'Pehle flask mein dilute H₂SO₄ dalo.' : !hot ? 'Ab flask ko 60–70°C tak garam karo.' : 'KMnO₄ dalo. Rang ud raha hai to aur dalo.');
+  }
+  function reset() { M = .018 + Math.floor(Math.random() * 13) * .0005; end = Math.round(2 / M) / 10; v = 0; acid = hot = false; fall = 0; $('ans').value = ''; draw(); }
+  function pour(x) { if (v >= 25) return; v = Math.min(25, Math.round((v + x) * 10) / 10); fall = 1; draw(); }
+  $('acid').onclick = () => { acid = true; draw(); };
+  $('heat').onclick = () => { hot = true; draw(); };
+  $('d1').onclick = () => pour(1); $('d2').onclick = () => pour(.1); $('re').onclick = reset;
+  $('chk').onclick = () => {
+    const a = parseFloat($('ans').value), over = v - end;
+    if (!(acid && hot && over >= 0 && over < .25)) return draw('Pehle sahi end point tak titration poora karo.');
+    const right = 2 * 10 * .05 / (5 * v);
+    draw(Math.abs(a - right) <= right * .01 ? 'Sahi! M = (2 × 10 × 0.05) / (5 × ' + v.toFixed(1) + ') = ' + right.toFixed(4) + ' M' : 'Dobara try karo: M₁V₁/2 = M₂V₂/5 (1 = KMnO₄, 2 = oxalic acid).');
+  };
+  reset();
+})();
+</script>
+</body></html>
