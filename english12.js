@@ -102,6 +102,9 @@ module.exports = {
         sec("Writing", 'deep water class 12 english', [
           Q("ch12e3-r1", 1, "W1.", "Write an essay of about five paragraphs on how you overcame fear while learning something."),
           Q("ch12e3-r2", 2, "W2.", "Write a short letter to someone about having learnt to do something new.")
+        ]),
+        sec("Things to do", 'deep water class 12 english', [
+          Q("ch12e3-x1", 1, "1.", "Are there any water sports in India? Find out about the areas or places known for them.")
         ])
       ]
     },
