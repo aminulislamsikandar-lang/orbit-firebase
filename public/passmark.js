@@ -43,6 +43,7 @@
     let h = '<div class="card pmq"><div class="pmh"><b>' + esc(markWord(it.m)) + '</b><span class="mut">' + esc(chance(it.seen)) + '</span></div>';
     h += '<p class="mut pms">' + esc(it.src) + (it.topic ? ' · ' + esc(it.topic) : '') + '</p>';
     h += '<p dir="auto" class="pmt">' + esc(it.q) + '</p>';
+    if (/^[a-z0-9-]+$/.test(it.img || '')) h += '<img src="/pyq/img/' + it.img + '.png" alt="' + esc(it.src) + ' ka figure" loading="lazy" style="display:block;max-width:100%;height:auto;background:#fff;border-radius:6px">';
     if (mcq) {
       const pk = S.picked[k];
       h += '<div class="pmo">' + it.o.map((o, i) => {
