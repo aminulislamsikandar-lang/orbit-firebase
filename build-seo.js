@@ -437,7 +437,7 @@ add('/', '1.0', LM.gitDate('public/index.html'));
 require('./seo-portal.js').build({ classes, chapters: chapterList, STATIC, out, page, add, crumbs, esc, lastmod: LM.newest,
   exams: EXD.GROUPS.flatMap(g => g.exams).map(x => x.slug), write: (name, text) => fs.writeFileSync(path.join(PUB, name), text), clean: d => fs.rmSync(path.join(PUB, d), { recursive: true, force: true }) });
 // Page-turn books are hand-written pages in public/, so list them here.
-['adre-book', 'adre-book-complete', 'adre-book-maths', 'adre-book-gk', 'adre-book-assamese', 'police-si-book', 'python-book'].forEach(n => add('/' + n + '.html', '0.8', LM.gitDate('public/' + n + '.html')));
+['adre-book', 'adre-book-complete', 'adre-book-maths', 'adre-book-gk', 'adre-book-assamese', 'police-si-book', 'python-book', 'haloalkanes-solutions-book'].forEach(n => add('/' + n + '.html', '0.8', LM.gitDate('public/' + n + '.html')));
 add('/learn/', '0.9', LM.newest(Object.values(classes).flat().map(x => x.date)));
 add('/notes/', '0.7', LM.gitDate('freenotes.js'));
 // Sitemaps: sitemap.xml is an index; one file for the general pages and one per class, so Search Console shows indexing per class.

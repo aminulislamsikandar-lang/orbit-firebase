@@ -85,7 +85,8 @@ const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAI
     'public/adre-book-complete.html': '2ff51014d6fdff770502865264a029a8400975436b14b2592ff5bc43050c25bd',
     'public/adre-book-gk.html': '639abada3275315f2338a1898d06af403b741aee7e181ee1d146315a63fdeadc',
     'public/police-si-book.html': 'e8979bb587fe6afddd1a6c39f6cdcd9f1acf0f0da52c6514210bf90e68a46d6f',
-    'public/python-book.html': 'd8b65e2bb92996b7bca99bc940f99bae06812d49a69efe2ee87dcb1b568d557b' };
+    'public/python-book.html': 'd8b65e2bb92996b7bca99bc940f99bae06812d49a69efe2ee87dcb1b568d557b',
+    'public/haloalkanes-solutions-book.html': 'e3b88b063af71169fe10970b13dac9d7907370c16fea5e2acefb0b0da0747cb2' };
   const hosts = new Set(); for (const f of fs.readdirSync(path.join(ROOT, 'public')).filter(x => /\.(js|html)$/.test(x)).map(x => 'public/' + x).filter(f => !VENDORED[f])) for (const m of read(f).matchAll(/https:\/\/([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) hosts.add(m[1]);
   const covered = h => csp.split(/[\s;]+/).some(tok => { const x = tok.replace(/^https:\/\//, ''); return x === h || (x.startsWith('*.') && h.endsWith(x.slice(1))); });
   const missing = [...hosts].filter(h => !NAV_ONLY.has(h) && !covered(h));
