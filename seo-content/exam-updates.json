@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "exam": "gauhati-university",
+    "category": "Notification",
+    "title": "Notification regarding Ombudsperson and the Students&#039; Grievance Redressal Cell (SGRC), G.U. &#8599;",
+    "sourceUrl": "https://notifications.gauhati.ac.in/notice/6330/",
+    "sourceName": "notifications.gauhati.ac.in",
+    "addedAt": "2027-01-01",
+    "publishedAt": "2026-12-31"
+  },
+  {
+    "exam": "gauhati-university",
+    "category": "Notification",
+    "title": "General University-wide notifications",
+    "sourceUrl": "https://notifications.gauhati.ac.in/category/notifications-general/",
+    "sourceName": "notifications.gauhati.ac.in",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "exam": "gauhati-university",
+    "category": "Notification",
+    "title": "For Colleges Notifications for affiliated colleges",
+    "sourceUrl": "https://notifications.gauhati.ac.in/category/for-colleges/",
+    "sourceName": "notifications.gauhati.ac.in",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "exam": "gauhati-university",
+    "category": "Notification",
+    "title": "Examinations Examination notifications",
+    "sourceUrl": "https://notifications.gauhati.ac.in/category/examination/",
+    "sourceName": "notifications.gauhati.ac.in",
+    "addedAt": "2027-01-01"
+  }
+]

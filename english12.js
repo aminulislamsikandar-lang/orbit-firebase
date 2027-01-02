@@ -15,7 +15,9 @@ module.exports = {
         sec("Think as you read", 'the last lesson class 12 english', [
           Q("ch12e1-t1", 1, "T1.", "What was Franz expected to be ready with for school that day?"),
           Q("ch12e1-t2", 2, "T2.", "What did Franz find unusual about the school that day?"),
-          Q("ch12e1-t3", 3, "T3.", "What notice had been put up on the bulletin board?")
+          Q("ch12e1-t3", 3, "T3.", "What notice had been put up on the bulletin board?"),
+          Q("ch12e1-t4", 4, "T4.", "What changes did the order from Berlin cause in school that day?"),
+          Q("ch12e1-t5", 5, "T5.", "How did Franz’s feelings about M. Hamel and school change?")
         ]),
         sec("Understanding the text", 'the last lesson class 12 english', [
           Q("ch12e1-u1", 1, "1.", "How do the people in the story show that their language has suddenly become precious to them? Why does this happen?"),
@@ -35,6 +37,10 @@ module.exports = {
           Q("ch12e1-r1", 2, "W1.", "Write a notice for your school bulletin board."),
           Q("ch12e1-r2", 3, "W2.", "Write about 100 words for or against studying three languages at school."),
           Q("ch12e1-r3", 4, "W3.", "Narrate how you changed your opinion about someone or something you had liked or disliked.")
+        ]),
+        sec("Things to do", 'the last lesson class 12 english', [
+          Q("ch12e1-x1", 1, "1.", "Find out about (a) linguistic human rights and (b) constitutional guarantees for linguistic minorities in India."),
+          Q("ch12e1-x2", 2, "2.", "Survey at least five classmates about the languages they know and use at home, in the neighbourhood, in the town and at school.")
         ])
       ]
     },
@@ -96,6 +102,9 @@ module.exports = {
         sec("Writing", 'deep water class 12 english', [
           Q("ch12e3-r1", 1, "W1.", "Write an essay of about five paragraphs on how you overcame fear while learning something."),
           Q("ch12e3-r2", 2, "W2.", "Write a short letter to someone about having learnt to do something new.")
+        ]),
+        sec("Things to do", 'deep water class 12 english', [
+          Q("ch12e3-x1", 1, "1.", "Are there any water sports in India? Find out about the areas or places known for them.")
         ])
       ]
     },
