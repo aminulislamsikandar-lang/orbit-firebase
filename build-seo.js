@@ -129,6 +129,8 @@ for (const c of Q.courses) {
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
     b += '<nav class="jpn" aria-label="Chapters">' + (prev ? '<a href="' + cBase + chSlug(prev) + '/"><small>&larr; Previous</small>' + nm(prev) + '</a>' : '') + (next ? '<a class="jnx" href="' + cBase + chSlug(next) + '/"><small>Next &rarr;</small>' + nm(next) + '</a>' : '') + '</nav>';
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a>' + boardLinks(c) + '</p>';
+    const hs = c.class === 10 && [[/^(general )?math/i, 'gm'], [/^(general )?science/i, 'gs'], [/social/i, 'ss'], [/english|first flight|footprints/i, 'en'], [/^assamese/i, 'asm']].find(x => x[0].test(c.subject));
+    if (hs) b += '<p><a href="/hslc-important-questions/' + hs[1] + '/">HSLC important questions for this subject</a> · <a href="/hslc-pyq/">Previous year papers</a></p>';
     if (FORMULA.link[c.id + '|' + ch.no]) b += '<p><a href="' + FORMULA.link[c.id + '|' + ch.no] + '">' + (c.medium === 'Assamese' ? 'এই অধ্যায়ৰ সূত্ৰ (formula sheet)' : 'Formula sheet of this chapter') + '</a></p>';
     // one tap to report a wrong answer, with the class, subject and chapter already typed
     if (fromBank) b += '<p>The multiple choice answers on this page were prepared by Jonaki AI for practice. They are not an official answer key.</p>';
@@ -479,6 +481,7 @@ for (const P of PYQ_SOLVED) {   // answers behind <details>, no script; question
   const note = '<p><b>These papers have no official answer key.</b> Jonaki AI worked out the answers (explanations are mostly in Hinglish). Check them with your teacher before the exam.</p>';
   const nav = '<nav><a href="/">Jonaki</a> › <a href="' + root + '">HSLC question papers</a></nav>';
   fs.rmSync(path.join(PUB, 'hslc-pyq'), { recursive: true, force: true });
+  fs.rmSync(path.join(PUB, 'hslc-important-questions'), { recursive: true, force: true });
   for (const sub of IDX.subjects) for (const meta of sub.papers) {
     const P = file(meta.id), url = root + meta.id + '/', name = 'HSLC ' + P.year + ' ' + sub.name + ' Question Paper', part = /adhura/.test(meta.title);
     list.push({ sub: sub.name, year: P.year, url, part });
@@ -493,10 +496,25 @@ for (const P of PYQ_SOLVED) {   // answers behind <details>, no script; question
         '</ol><p><a href="' + root + '">All HSLC question papers</a></p>' }));
     add(url, '0.7', LM.gitDate('public/pyq/' + meta.id + '.json'));
   }
+  // Important questions by marks: the app's Ranked Questions (public/pyq/ranked.json). Paper questions are links into the pages above.
+  const R = file('ranked'), imp = [];
+  for (const s of R.subjects) {
+    const url = '/hslc-important-questions/' + s.id + '/', name = 'HSLC ' + s.name + ' Important Questions', years = s.papers.map(id => id.slice(-4)).sort().join(', ');
+    const link = ref => { const r = /^(\d\d)\.(\d+)[ab]?$/.exec(ref); if (!r) return ''; const id = s.id + '-20' + r[1]; return '<li><a href="' + root + id + '/#q' + r[2] + '">HSLC 20' + r[1] + ', Q' + r[2] + '</a></li>'; };
+    imp.push({ url, name });
+    out(url, page({ title: name + ' with Answers | Jonaki AI', url, xcss,
+      desc: 'SEBA Class 10 ' + s.name + ' important questions by marks, from the topics in HSLC ' + years + ' papers. Free, no login.',
+      ld: crumbs([['Jonaki', '/'], ['HSLC question papers', root], [name, url]]),
+      body: nav + '<h1>' + esc('SEBA ' + name) + '</h1><p><b>This is not a guarantee of what will be asked.</b> Topics are ranked from only ' + s.papers.length + ' papers (' + years + '). Sample questions and their answers were written by Jonaki AI and are not from any paper or official key.</p>' +
+        s.marks.map(x => '<h2>' + x.m + ' mark</h2>' + x.topics.map(t => '<h3' + L(t.name) + '>' + esc(t.name) + '</h3><p>Came in ' + t.years.length + ' of ' + s.papers.length + ' papers.</p><ul>' + t.refs.map(link).join('') + '</ul>' +
+          t.samples.map(q => '<p class="q"' + L(q.q) + '><b>Sample:</b> ' + esc(q.q) + '</p><details><summary>Show answer</summary><p class="q"' + L(q.a) + '>' + esc(q.a) + '</p></details>').join('')).join('')).join('') }));
+    add(url, '0.7', LM.gitDate('public/pyq/ranked.json'));
+  }
   out(root, page({ title: 'HSLC Previous Year Question Papers with Answers | Jonaki AI', url: root,
     desc: 'SEBA Class 10 HSLC previous year question papers with answers: General Maths, General Science, English, Social Science and Assamese.',
     ld: crumbs([['Jonaki', '/'], ['HSLC question papers', root]]),
     body: '<nav><a href="/">Jonaki</a></nav><h1>SEBA HSLC Class 10 previous year question papers</h1>' + note +
+      '<h2>Important questions</h2><ul>' + imp.map(x => '<li><a href="' + x.url + '">' + esc(x.name) + '</a></li>').join('') + '</ul>' +
       IDX.subjects.map(s => '<h2>' + esc(s.name) + '</h2><ul>' + list.filter(x => x.sub === s.name).map(x => '<li><a href="' + x.url + '">HSLC ' + x.year + ' ' + esc(s.name) + (x.part ? ' (partial)' : '') + '</a></li>').join('') + '</ul>').join('') }));
   add(root, '0.8', LM.gitDate('public/pyq/index.json'));
 }
