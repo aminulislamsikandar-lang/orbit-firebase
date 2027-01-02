@@ -83,6 +83,9 @@ const chapterList = [];   // indexable chapter pages, for the search page
 const noteUrl = {}, c10 = [];   // note id -> chapter page url (when that page exists); class 10 course pages for the SEBA hub
 const classes = {};             // class number -> [course hub info], used for the class hub pages
 const mediumName = c => c.medium === 'Assamese' ? 'Assamese medium' : (c.medium === 'English' ? 'English medium' : '');
+// Chapter-wise maths formula sheets (Class 9 and 10, both mediums): own pages, linked from the class hubs and the chapter pages.
+const FSTATIC = {};
+const FORMULA = require('./formula-pages.js').build({ courses: Q.courses, out, page, add, crumbs, esc, site: SITE, lastmod: LM.gitDate, statics: FSTATIC });
 for (const c of Q.courses) {
   const chs = c.chapters.filter(ch => qCount(ch) > 0);
   if (!chs.length) continue;
@@ -126,7 +129,7 @@ for (const c of Q.courses) {
     const nm = x => x ? esc('Chapter ' + x.no + ': ' + (META.chapterNames(x).en || META.chapterNames(x).as)) : '';
     b += '<nav class="jpn" aria-label="Chapters">' + (prev ? '<a href="' + cBase + chSlug(prev) + '/"><small>&larr; Previous</small>' + nm(prev) + '</a>' : '') + (next ? '<a class="jnx" href="' + cBase + chSlug(next) + '/"><small>Next &rarr;</small>' + nm(next) + '</a>' : '') + '</nav>';
     b += '<p>All chapters: <a href="' + cBase + '">' + esc(cName) + '</a> · <a href="' + clsBase + '">All ' + esc(clsName) + ' subjects</a>' + boardLinks(c) + '</p>';
-    if (c.class === 10 && /math/i.test(c.subject) && !/advanced/i.test(c.subject)) b += '<p><a href="/class-10/maths-formulas/">Class 10 Maths formula sheet</a></p>';
+    if (FORMULA.link[c.id + '|' + ch.no]) b += '<p><a href="' + FORMULA.link[c.id + '|' + ch.no] + '">' + (c.medium === 'Assamese' ? 'এই অধ্যায়ৰ সূত্ৰ (formula sheet)' : 'Formula sheet of this chapter') + '</a></p>';
     // one tap to report a wrong answer, with the class, subject and chapter already typed
     if (fromBank) b += '<p>The multiple choice answers on this page were prepared by Jonaki AI for practice. They are not an official answer key.</p>';
     if (answered) b += '<p><a href="https://wa.me/919350633795?text=' + encodeURIComponent('Jonaki AI: mistake in ' + cName + ', Chapter ' + ch.no + ', question ') + '" rel="noopener nofollow">Found a mistake? Tell us on WhatsApp · ভুল দেখিলে জনাওক</a></p>';
@@ -188,6 +191,7 @@ const themed = h => h.replace('</head>', '<style>' + TH.CSS + '</style></head>')
     add(url, '0.7', LM.gitDate('seo-static/' + cd + '/' + slug + '/index.html'), cd);
     (STATIC[cd] = STATIC[cd] || []).push({ url, title: ttl });
   } }
+for (const k of Object.keys(FSTATIC)) STATIC[k] = FSTATIC[k].concat(STATIC[k] || []);
 // Class hubs (/class-N/): every subject of a class on one page, so each subject page is two clicks from the home page.
 const learnList = [];
 for (const k of Object.keys(classes).map(Number).sort((a, b) => a - b)) {
