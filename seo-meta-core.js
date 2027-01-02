@@ -100,7 +100,7 @@ function courseMeta(c, nChapters, answered, total) {
 
 // Subject hub page of an Assamese-medium school class.
 function asCourseMeta(c, nChapters, answered, total) {
-  const asSub = SUBJECT_AS[c.subject], asCls = CLASS_AS[c.class], word = answered > 0 ? ' Solutions' : ' Questions';
+  const asSub = SUBJECT_AS[c.subject], asCls = CLASS_AS[c.class], word = answered > 0 ? ' Question Answer' : ' Questions';
   const name = plainLabel(c) + ' ' + (c.subject === 'First Flight' ? 'English First Flight' : subShort(c));
   const mk = c.subject === 'Assamese' ? '' : ' Assamese Medium';   // the subject name already says it
   const as = asCls && asSub ? ' | ' + asCls + ' শ্ৰেণী' + (c.subject === 'Assamese' ? 'ৰ ' : ' ') + asSub : '';

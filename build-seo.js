@@ -416,6 +416,7 @@ for (const g of EXD.GROUPS) for (const x of g.exams) {
   out(url, page({ title: st ? st.title : x.name + (GUIDES[x.slug] ? ' Eligibility, Syllabus, Job Roles' : ' Updates – Results, Admit Card, Dates') + ' | Jonaki AI', desc: st ? st.description : x.desc, url, xcss: XCSS, robots: ups.length || GUIDES[x.slug] || (st && !st.thin) ? 'index, follow' : 'noindex, follow',
     ld: crumbs([['Jonaki', '/'], ['Exam updates', '/exam-updates/'], [x.name, url]]),
     body: '<nav><a href="/">Jonaki</a> › <a href="/exam-updates/">Exam updates</a></nav><p class="xk">' + esc(x.body.toUpperCase()) + '</p><h1>' + esc(x.name) + ' updates</h1><p>' + esc(x.desc) + '</p>' + exStatus(st) + exGuide(x.slug) +
+      (x.slug === 'hslc-class-10' ? '<div class="xu"><h3>Previous year question papers</h3><p><a href="/hslc-pyq/">HSLC papers with answers</a></p></div>' : '') +
       pyqCards(x.slug) + adreCards(x.slug) + (x.slug === 'assam-police-si' ? '<div class="xu"><h3>Practice: Assam Police SI 2020 paper</h3><p>35 recalled GK questions with answers. <a href="/assam-police-si-2020-pyq/">Open the practice page</a></p></div>' : '') + (ups.length ? ups.slice(0, 40).map(u => exUpdate(u, false)).join('') : st || GUIDES[x.slug] ? '' : '<div class="xu"><h3>No updates yet</h3><p>New notices appear here after Jonaki checks the official websites. Check back soon, or see <a href="/exam-updates/">all Assam exams</a>.</p></div>') + exNote }));
   if (ups.length || GUIDES[x.slug] || (st && !st.thin)) add(url, '0.7', (GUIDES[x.slug] && GUIDES[x.slug].checked) || (st && st.checked) || exKey(ups[0]) || null);
   exPages++;
@@ -467,6 +468,37 @@ for (const P of PYQ_SOLVED) {   // answers behind <details>, no script; question
       '<p><b>Answers are not from an official key.</b> The questions come from the question paper issued by SLPRB Assam' + (P.duration ? ' (' + esc(P.duration) + '; ' + esc(P.marking) + ')' : '') + '. The board key was not available, so Jonaki AI worked out each answer. Check them against the official key. Questions that need a figure or a table, and ' + left + ' whose answer we could not confirm, are left out.' + (P.partial ? ' Only part of the paper is listed.' : '') + '</p>' +
       '<a class="cta" href="/">Practise with Jonaki AI</a><ol>' + qs.map(q => { const c = q.ctx && q.ctx !== prev ? '<p class="ctx">' + esc(q.ctx) + '</p>' : ''; prev = q.ctx || ''; return '<li id="q' + q.no + '" value="' + q.no + '">' + c + '<p>' + esc(q.q) + '</p><ul class="opts">' + q.o.map((o, i) => '<li>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul><details><summary>Show answer</summary><p>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</p></details></li>'; }).join('') + '</ol>' }));
   add(url, '0.6', null);
+}
+
+// SEBA HSLC previous year papers: the same public/pyq/*.json the app shows, as crawlable pages (answers behind <details>).
+{
+  const dir = path.join(PUB, 'pyq'), file = n => JSON.parse(fs.readFileSync(path.join(dir, n + '.json'), 'utf8'));
+  const IDX = file('index'), root = '/hslc-pyq/', list = [];
+  const xcss = '.opts{list-style:none;padding:0}.opts li{margin:.25em 0}details{margin:.5em 0}summary{cursor:pointer;font-weight:600;color:#0a7a45}.q{white-space:pre-wrap}img{max-width:100%;height:auto;background:#fff}';
+  const L = t => /[\u0980-\u09FF]/.test(t) ? ' lang="as"' : '';
+  const note = '<p><b>These papers have no official answer key.</b> Jonaki AI worked out the answers (explanations are mostly in Hinglish). Check them with your teacher before the exam.</p>';
+  const nav = '<nav><a href="/">Jonaki</a> › <a href="' + root + '">HSLC question papers</a></nav>';
+  fs.rmSync(path.join(PUB, 'hslc-pyq'), { recursive: true, force: true });
+  for (const sub of IDX.subjects) for (const meta of sub.papers) {
+    const P = file(meta.id), url = root + meta.id + '/', name = 'HSLC ' + P.year + ' ' + sub.name + ' Question Paper', part = /adhura/.test(meta.title);
+    list.push({ sub: sub.name, year: P.year, url, part });
+    out(url, page({ title: name + ' with Answers | Jonaki AI', url, xcss,
+      desc: 'SEBA Class 10 ' + sub.name + ' ' + P.year + ' question paper' + (part ? ' (partial)' : '') + ': ' + P.questions.length + ' questions with answers. Free to read, no login.',
+      ld: crumbs([['Jonaki', '/'], ['HSLC question papers', root], [name, url]]),
+      body: nav + '<h1>' + esc('SEBA ' + name) + '</h1>' + (part ? '<p><b>Only part of this paper is listed.</b></p>' : '') + note + '<ol>' +
+        P.questions.map(q => '<li id="q' + q.no + '" value="' + q.no + '"><p class="q"' + L(q.q) + '>' + (/^\s*\d/.test(q.q) ? '' : '<b>Q' + q.no + '.</b> ') + esc(q.q) + ' <small>(' + esc(q.marks) + (q.marks === 1 ? ' mark' : ' marks') + ')</small></p>' +
+          (q.img ? '<img src="/pyq/img/' + esc(q.img) + '.png" alt="Diagram for question ' + q.no + '" loading="lazy">' : '') +
+          (q.o ? '<ul class="opts">' + q.o.map((o, i) => '<li' + L(o) + '>' + 'ABCD'[i] + '. ' + esc(o) + '</li>').join('') + '</ul>' : '') +
+          '<details><summary>Show answer</summary>' + (q.o ? '<p' + L(q.o[q.a]) + '><strong>' + 'ABCD'[q.a] + '. ' + esc(q.o[q.a]) + '</strong></p>' : '') + '<p class="q">' + esc(q.e) + '</p></details></li>').join('') +
+        '</ol><p><a href="' + root + '">All HSLC question papers</a></p>' }));
+    add(url, '0.7', LM.gitDate('public/pyq/' + meta.id + '.json'));
+  }
+  out(root, page({ title: 'HSLC Previous Year Question Papers with Answers | Jonaki AI', url: root,
+    desc: 'SEBA Class 10 HSLC previous year question papers with answers: General Maths, General Science, English, Social Science and Assamese.',
+    ld: crumbs([['Jonaki', '/'], ['HSLC question papers', root]]),
+    body: '<nav><a href="/">Jonaki</a></nav><h1>SEBA HSLC Class 10 previous year question papers</h1>' + note +
+      IDX.subjects.map(s => '<h2>' + esc(s.name) + '</h2><ul>' + list.filter(x => x.sub === s.name).map(x => '<li><a href="' + x.url + '">HSLC ' + x.year + ' ' + esc(s.name) + (x.part ? ' (partial)' : '') + '</a></li>').join('') + '</ul>').join('') }));
+  add(root, '0.8', LM.gitDate('public/pyq/index.json'));
 }
 
 for (const A of ADREP) {   // answers behind <details>, no script
